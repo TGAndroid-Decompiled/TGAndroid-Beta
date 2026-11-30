@@ -1,60 +1,44 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class kmc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+public final class kmc implements ViewTreeObserver.OnPreDrawListener {
+    public final float a;
+    public final float b;
+    public final mmc c;
 
-    public kmc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    public kmc(mmc mmcVar, float f, float f2) {
+        this.c = mmcVar;
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        mte.d(1, allocate);
-        mte.d(0, allocate);
-        mte.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        mte.d(this.f, allocate);
-        mte.d(this.h, allocate);
-        mte.b(allocate, 72.0d);
-        mte.b(allocate, 72.0d);
-        allocate.putInt(0);
-        mte.d(1, allocate);
-        allocate.put((byte) (t5f.b(this.n) & 255));
-        allocate.put(t5f.a(this.n));
-        int b = t5f.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    public final boolean onPreDraw() {
+        mmc mmcVar = this.c;
+        if (!mmcVar.Q) {
+            ValueAnimator valueAnimator = mmcVar.e0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(mmcVar.K, 0.0f);
+            mmcVar.e0 = ofFloat;
+            ofFloat.addUpdateListener(mmcVar.f0);
+            mmcVar.e0.setDuration(300L);
+            mmcVar.e0.start();
+            float measuredWidth = this.a - ((mmcVar.getMeasuredWidth() - (mmcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+            float measuredHeight = this.b - ((mmcVar.getMeasuredHeight() - (mmcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+            mmcVar.getViewTreeObserver().removeOnPreDrawListener(this);
+            mmcVar.setTranslationX(measuredWidth);
+            mmcVar.setTranslationY(measuredHeight);
+            mmcVar.setScaleX(0.23f);
+            mmcVar.setScaleY(0.23f);
+            mmcVar.animate().setListener(null).cancel();
+            mmcVar.animate().setListener(new epb(this, (byte) 18)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(t43.f).start();
+            return false;
         }
-        mte.d(24, allocate);
-        mte.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 78 + b;
-        if (b + 86 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+        mmcVar.N = false;
+        mmcVar.requestLayout();
+        return false;
     }
 }

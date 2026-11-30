@@ -1,4 +1,6 @@
 package defpackage;
+
+import org.telegram.tgnet.TLObject;
 public interface jfc {
-    Object run();
+    void b(int i, TLObject tLObject);
 }

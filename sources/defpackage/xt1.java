@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-public final class xt1 extends uz4 {
-    public final zv1 m1;
+import android.graphics.RectF;
+public final class xt1 implements Runnable {
+    public final byte a;
+    public final ec2 b;
+    public final RectF c;
 
-    public xt1(zv1 zv1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.m1 = zv1Var;
+    public xt1(ec2 ec2Var, RectF rectF, byte b) {
+        this.a = b;
+        this.b = ec2Var;
+        this.c = rectF;
     }
 
     @Override
-    public final void E0() {
-        zv1 zv1Var = this.m1;
-        zv1Var.i6();
-        UndoView undoView = zv1Var.N3;
-        if (undoView == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        RectF rectF = this.c;
+        ec2 ec2Var = this.b;
+        switch (b) {
+            case 0:
+                gl.e3(new xt1(ec2Var, rectF, (byte) 1), 400L);
+                return;
+            default:
+                if (ec2Var.getScrimBlockBounds() == rectF) {
+                    ec2Var.setScrimBlockBounds(null);
+                    return;
+                }
+                return;
         }
-        undoView.j(75, 0L, null);
-        zv1Var.getMessagesController().w4(zv1Var.l6, "CONVERT_GIGAGROUP");
-    }
-
-    @Override
-    public final void F0() {
-        zv1 zv1Var = this.m1;
-        zv1Var.getMessagesController().Q(zv1Var.getParentActivity(), zv1Var.e, zv1Var, new yc1(this, (byte) 12));
     }
 }

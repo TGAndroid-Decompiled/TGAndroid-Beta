@@ -1,147 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class wac extends a5f {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class wac extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final hpb e;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    public wac(CharSequence charSequence, int i, int i2, byte b, hpb hpbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = hpbVar;
     }
 
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public final void a() {
+        gl.g(this.a.subSequence(this.b, this.c).toString());
     }
 
     @Override
-    public final Typeface a(Context context, fp4 fp4Var, Resources resources, int i) {
-        Object obj;
-        gp4[] gp4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(kha.S0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(pqb.w0(null, pqb.Wc, false));
+        } else {
+            textPaint.setColor(pqb.w0(null, pqb.Vc, false));
         }
-        if (obj != null) {
-            for (gp4 gp4Var : fp4Var.a) {
-                int i2 = gp4Var.f;
-                File c2 = d5f.c(context);
-                if (c2 != null) {
-                    try {
-                        if (d5f.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, gp4Var.e, gp4Var.b, gp4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
+        hpb hpbVar = this.e;
+        if (hpbVar != null) {
+            hpbVar.a(textPaint);
+            return;
         }
-        return null;
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 
     @Override
-    public final Typeface b(Context context, jp4[] jp4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(kha.S0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        hpb hpbVar = this.e;
+        if (hpbVar != null) {
+            hpbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
         }
-        if (obj != null) {
-            int i2 = 0;
-            poa poaVar = new poa(0);
-            int length = jp4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    jp4 jp4Var = jp4VarArr[i2];
-                    Uri uri = jp4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) poaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = d5f.d(context, uri);
-                        poaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, jp4Var.b, jp4Var.c, jp4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
-                }
-            }
-        }
-        return null;
     }
 }

@@ -1,22 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class sx0 extends zp0 {
-    public final wx0 s;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class sx0 extends FrameLayout implements fy0 {
+    public final fy0 a;
 
-    public sx0(wx0 wx0Var, Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.s = wx0Var;
+    public sx0(fy0 fy0Var) {
+        super(fy0Var.getContext());
+        this.a = fy0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && hm.O1() && !hm.E && !hm.N1()) {
-            Point point = hm.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
-        }
-        super.onMeasure(i, i2);
+    public RectF getRect() {
+        return this.a.getRect();
+    }
+
+    @Override
+    public void setDrawingFromOverlay(boolean z) {
+        this.a.setDrawingFromOverlay(z);
+    }
+
+    @Override
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        return this.a.y(canvas, rectF, f, rectF2, f2);
     }
 }

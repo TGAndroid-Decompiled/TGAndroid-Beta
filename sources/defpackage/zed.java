@@ -1,12 +1,7 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class zed extends e7d {
-    public zed(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
-    }
-
-    public final void Z() {
-        W(R(), 1);
-    }
+import java.io.Serializable;
+public final class zed extends xed implements Serializable, fmd {
+    public transient up2 c;
+    public transient int d;
 }

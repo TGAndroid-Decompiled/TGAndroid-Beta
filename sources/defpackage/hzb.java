@@ -1,40 +1,26 @@
 package defpackage;
-public enum hzb extends szb {
+public enum hzb extends izb {
     public hzb() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("EndTagOpen", 8);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nxb nxbVar = szb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            cxbVar.m(this);
-                            cxbVar.j();
-                            return;
-                        }
-                        cxbVar.l(this);
-                        cxbVar.j();
-                        cxbVar.c = nxbVar;
-                        return;
-                    }
-                    cxbVar.m(this);
-                    cxbVar.j();
-                    cxbVar.c = nxbVar;
-                    return;
-                }
-                cxbVar.m(this);
-                cxbVar.c = szb.B0;
-                return;
-            }
-            cxbVar.m(this);
-            cxbVar.c = szb.A0;
-            return;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        boolean j = kk1Var.j();
+        dxb dxbVar = izb.a;
+        if (j) {
+            swbVar.l(this);
+            swbVar.h("</");
+            swbVar.c = dxbVar;
+        } else if (kk1Var.o()) {
+            swbVar.d(false);
+            swbVar.c = izb.r;
+        } else if (kk1Var.m('>')) {
+            swbVar.m(this);
+            swbVar.a(dxbVar);
+        } else {
+            swbVar.m(this);
+            swbVar.a(izb.g0);
         }
-        cxbVar.c = szb.z0;
     }
 }

@@ -1,37 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class wof {
-    public static final hg6 a = new hg6("MediaSessionUtils", null);
+import java.util.Set;
+public abstract class wof extends ngd implements Set {
+    public transient wmf f;
 
-    public static ArrayList a(e1e e1eVar) {
-        try {
-            Parcel T = e1eVar.T(e1eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(ap7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", e1e.class.getSimpleName()};
-            hg6 hg6Var = a;
-            Log.e(hg6Var.a, hg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    public static int[] b(e1e e1eVar) {
-        try {
-            Parcel T = e1eVar.T(e1eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", e1e.class.getSimpleName()};
-            hg6 hg6Var = a;
-            Log.e(hg6Var.a, hg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
+        return i2;
+    }
+
+    public final wmf l() {
+        wmf wmfVar = this.f;
+        if (wmfVar == null) {
+            mpf mpfVar = new mpf((scd) this);
+            this.f = mpfVar;
+            return mpfVar;
+        }
+        return wmfVar;
     }
 }

@@ -1,26 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
-public final class q34 extends df0 {
-    public final r34 H;
+import org.telegram.ui.ActionBar.e;
+public final class q34 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public m34 f;
+    public qo0 h;
 
-    public q34(r34 r34Var, Context context) {
-        super(context);
-        this.H = r34Var;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 15));
+        this.simpleActionBar.setTitle(sc6.M0(2131743628, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        m34 m34Var = new m34(this, new t82(this, (byte) 27), new ou3(this, (byte) 7), null, (byte) 0);
+        this.f = m34Var;
+        m34Var.u1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, que.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        r34 r34Var = this.H;
-        t34 t34Var = r34Var.d;
-        boolean z = r34Var.c;
-        if (!z) {
-            if (iu6.d0(t34Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && t34Var.t1 != null) {
-                canvas.drawCircle(canvas.getWidth() - hm.L(8.0f), hm.L(14.0f), hm.L(3.0f), t34Var.t1);
-            }
-        }
+    public final l99 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

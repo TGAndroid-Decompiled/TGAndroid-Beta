@@ -1,109 +1,132 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class x4a implements Runnable {
-    public final byte a = 1;
-    public final a8 b;
-    public final a8 c;
-    public final a8 d;
-    public final a8 e;
-    public final a8 f;
-    public final boolean h;
-    public final a8 n;
-    public final a8 r;
-    public final Object s;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class x4a extends ja {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public slb l;
+    public slb m;
+    public fec n;
+    public fec o;
+    public View p;
 
-    public x4a(a8 a8Var, vza vzaVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.b = a8Var;
-        this.s = vzaVar;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public x4a(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
+    }
+
+    public static x4a b(String str) {
+        x4a x4aVar = new x4a(8, false);
+        x4aVar.f = str;
+        return x4aVar;
+    }
+
+    public static x4a c(TLRPC.User user, boolean z) {
+        x4a x4aVar = new x4a(3, true);
+        x4aVar.c = user;
+        x4aVar.d = null;
+        x4aVar.j = z;
+        return x4aVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.a;
-        a8 a8Var = this.r;
-        a8 a8Var2 = this.n;
-        boolean z = this.h;
-        a8 a8Var3 = this.f;
-        a8 a8Var4 = this.e;
-        a8 a8Var5 = this.d;
-        a8 a8Var6 = this.c;
-        Object obj = this.s;
-        a8 a8Var7 = this.b;
-        switch (b) {
-            case 0:
-                vza vzaVar = ((y4a) obj).c.T1;
-                if (vzaVar.e) {
-                    i = 2131750124;
-                } else {
-                    i = 2131750125;
-                }
-                String M0 = nd6.M0(i, null);
-                if (vzaVar.e) {
-                    i2 = 2131231895;
-                } else {
-                    i2 = 2131231893;
-                }
-                a8Var7.j(M0, i2, null);
-                a8Var6.setChecked(TLObject.hasFlag(vzaVar.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(vzaVar.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(vzaVar.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(vzaVar.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(vzaVar.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(vzaVar.g, 512));
-                    return;
-                }
-                return;
-            default:
-                vza vzaVar2 = (vza) obj;
-                if (a8Var7 != null) {
-                    if (vzaVar2.e) {
-                        i3 = 2131750124;
-                    } else {
-                        i3 = 2131750125;
+    public final boolean a(ja jaVar) {
+        boolean z;
+        boolean z2;
+        if (this != jaVar) {
+            if (x4a.class == jaVar.getClass()) {
+                x4a x4aVar = (x4a) jaVar;
+                if (this.j == x4aVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, x4aVar.g)) {
+                            if (this.l == null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (x4aVar.l == null) {
+                                z2 = true;
+                            } else {
+                                z2 = false;
+                            }
+                            if (z != z2) {
+                            }
+                        }
                     }
-                    String M02 = nd6.M0(i3, null);
-                    if (vzaVar2.e) {
-                        i4 = 2131231895;
-                    } else {
-                        i4 = 2131231893;
-                    }
-                    a8Var7.j(M02, i4, null);
                 }
-                a8Var6.setChecked(TLObject.hasFlag(vzaVar2.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(vzaVar2.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(vzaVar2.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(vzaVar2.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(vzaVar2.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(vzaVar2.g, 512));
-                    return;
-                }
-                return;
+            }
+            return false;
         }
+        return true;
     }
 
-    public x4a(y4a y4aVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.s = y4aVar;
-        this.b = a8Var;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public final boolean equals(Object obj) {
+        long j;
+        if (this != obj) {
+            if (obj != null && x4a.class == obj.getClass()) {
+                x4a x4aVar = (x4a) obj;
+                int i = this.a;
+                if (i == x4aVar.a) {
+                    if (i != -1 || this.k == x4aVar.k) {
+                        if (i == 3) {
+                            TLRPC.User user = this.c;
+                            long j2 = 0;
+                            if (user != null) {
+                                j = user.id;
+                            } else {
+                                TLRPC.InputPeer inputPeer = this.d;
+                                if (inputPeer != null) {
+                                    j = fg3.m(inputPeer);
+                                } else {
+                                    j = 0;
+                                }
+                            }
+                            TLRPC.User user2 = x4aVar.c;
+                            if (user2 != null) {
+                                j2 = user2.id;
+                            } else {
+                                TLRPC.InputPeer inputPeer2 = x4aVar.d;
+                                if (inputPeer2 != null) {
+                                    j2 = fg3.m(inputPeer2);
+                                }
+                            }
+                            if (j != j2) {
+                                return false;
+                            }
+                        }
+                        int i2 = this.a;
+                        if (i2 != 6 || this.e == x4aVar.e) {
+                            if (i2 != 7 || TextUtils.equals(this.f, x4aVar.f)) {
+                                if (this.a != 8 || TextUtils.equals(this.f, x4aVar.f)) {
+                                    if (this.a != 9 || (TextUtils.equals(this.f, x4aVar.f) && this.h == x4aVar.h && this.i == x4aVar.i)) {
+                                        if (this.a != 10 || this.p == x4aVar.p) {
+                                            return true;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

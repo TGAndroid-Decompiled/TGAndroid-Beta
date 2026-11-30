@@ -1,35 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i4b implements te2 {
-    public final TLRPC.TL_chatChannelParticipant a;
-    public final boolean b;
-    public final boolean[] c;
+import android.content.Context;
+public final class i4b extends u3b {
+    public xo1 E;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public i4b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    public i4b(Context context, int i, int i2, of0 of0Var, int i3) {
+        super(context, i2, of0Var, null);
+        this.w = i;
+        this.x = i3;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-            return;
+    public final void b(w3b w3bVar) {
+        int i;
+        if (w3bVar != null && (i = this.y) >= 0) {
+            w3bVar.a(this.w, this.x, i, this.E);
         }
-        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-        channelParticipant2.admin_rights = tL_chatAdminRights;
-        channelParticipant2.rank = str;
-        if (this.b) {
-            this.c[0] = true;
-        }
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
     }
 }

@@ -1,23 +1,19 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
+import android.content.Context;
+import android.content.SharedPreferences;
 public abstract class i9f {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = ctd.b;
+    public static SharedPreferences a;
+
+    public static SharedPreferences a(Context context) {
+        SharedPreferences sharedPreferences;
+        synchronized (SharedPreferences.class) {
+            sharedPreferences = a;
+            if (sharedPreferences == null) {
+                sharedPreferences = (SharedPreferences) u8f.a(new bi7(context, (byte) 4));
+                a = sharedPreferences;
             }
-        } else if (collection instanceof vrd) {
-            obj = ((vrd) collection).s;
-        } else {
-            return false;
         }
-        return comparator.equals(obj);
+        return sharedPreferences;
     }
 }

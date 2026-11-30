@@ -1,15 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
+import j$.util.DesugarCollections;
+import java.util.List;
 public abstract class hud {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection != null && editorInfo.hintText == null) {
-            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-            }
+    public static final jvd a = new Object();
+    public static final kvd b = new Object();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) h7e.l(j, obj);
+        if (list instanceof cud) {
+            unmodifiableList = ((cud) list).g();
+        } else if (jvd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
+        h7e.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(jqd jqdVar, jqd jqdVar2, long j);
 }

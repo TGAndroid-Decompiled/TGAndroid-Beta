@@ -1,5 +1,6 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface iid extends IInterface {
+public final class iid {
+    public int a;
+    public long b;
+    public Object c;
 }

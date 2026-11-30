@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
-public final class j41 {
-    public final SharedMemory a;
+import android.content.DialogInterface;
+import android.view.View;
+public final class j41 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final View b;
 
-    public j41(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
+    public j41(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public static j41 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                o41.e = null;
+                if (view != null) {
+                    view.requestFocus();
+                    return;
+                }
+                return;
+            case 1:
+                z84.i = null;
+                view.requestFocus();
+                return;
+            case 2:
+                f39.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    return;
+                }
+                return;
+            default:
+                zy9.I = null;
+                view.requestFocus();
+                return;
         }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new j41(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            rid.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
-            return null;
-        }
-    }
-
-    public static byte[] b(android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j41.b(android.os.Bundle):byte[]");
     }
 }

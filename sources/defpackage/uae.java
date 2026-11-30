@@ -1,17 +1,17 @@
 package defpackage;
-public final class uae implements et7 {
-    public static final uae a = new Object();
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class uae {
+    public static final Charset a;
+    public static final byte[] b;
 
     static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

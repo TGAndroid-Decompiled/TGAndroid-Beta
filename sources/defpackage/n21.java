@@ -1,50 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class n21 extends FrameLayout {
-    public final o21 a;
-
-    public n21(o21 o21Var, Context context) {
-        super(context);
-        this.a = o21Var;
-    }
+import android.view.ViewPropertyAnimator;
+public final class n21 extends r11 {
+    public float a;
+    public m21 b;
+    public de0 c;
+    public hn d;
+    public boolean e;
 
     @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
     }
 
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override
-    public final void removeView(View view) {
-        o21 o21Var = this.a;
-        super.removeView(view);
-        try {
-            o21Var.dismiss();
-        } catch (Exception unused) {
-        }
-        v31.h(o21Var.a);
-    }
-
-    public void setTouchable(boolean z) {
-        o21 o21Var = this.a;
-        WindowManager.LayoutParams layoutParams = o21Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
+    public void setProgress(float f) {
+        boolean z;
+        float f2;
+        boolean z2 = this.e;
+        float f3 = 1.0f;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        boolean z3 = false;
+        if (i < 0) {
+            z = true;
         } else {
-            layoutParams.flags = i & (-17);
+            z = false;
         }
-        o21Var.getWindow().setAttributes(layoutParams);
+        if (z2 != z) {
+            if (i < 0) {
+                z3 = true;
+            }
+            this.e = z3;
+            ViewPropertyAnimator animate = this.c.animate();
+            if (this.e) {
+                f2 = 0.78f;
+            } else {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator scaleX = animate.scaleX(f2);
+            if (this.e) {
+                f3 = 0.78f;
+            }
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(t43.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

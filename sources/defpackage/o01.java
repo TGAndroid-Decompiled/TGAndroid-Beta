@@ -1,24 +1,33 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class o01 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class o01 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public t0d d;
 
-    public o01(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        t0d t0dVar = new t0d();
+        this.d = t0dVar;
+        t0dVar.readParams(inputSerializedData, z);
     }
 
-    public o01(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
+        }
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

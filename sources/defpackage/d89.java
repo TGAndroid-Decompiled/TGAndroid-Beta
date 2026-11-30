@@ -1,19 +1,15 @@
 package defpackage;
+public final class d89 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.view.View;
-public final class d89 extends dbc {
-    public static final int b = 0;
-
-    static {
-        dbc.h(new dbc());
+    public d89(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        xl4 xl4Var = new xl4(context, null);
-        xl4Var.setViewType(16);
-        xl4Var.setMinimumHeight(hm.L(48.0f));
-        return xl4Var;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d89.run():void");
     }
 }

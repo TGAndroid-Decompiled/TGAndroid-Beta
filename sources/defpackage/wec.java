@@ -1,41 +1,58 @@
 package defpackage;
+public abstract class wec {
+    public static final uec a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum wec implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<wec> CREATOR = new lhd((byte) 21);
-    public final String a;
-
-    wec(String str) {
-        this.a = str;
+    static {
+        uec uecVar;
+        if (ucc.e && ucc.d && !wj.a()) {
+            uecVar = new uec((byte) 1);
+        } else {
+            uecVar = new uec((byte) 0);
+        }
+        a = uecVar;
     }
 
-    public static wec a(String str) {
-        wec[] values;
-        for (wec wecVar : values()) {
-            if (str.equals(wecVar.a)) {
-                return wecVar;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new vec(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
-        throw new Exception(te4.y("User verification requirement ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
+        if (i2 >= length) {
+            return i2;
+        }
+        m6d.g(i2 + 4294967296L);
         return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

@@ -1,13 +1,18 @@
 package defpackage;
-public final class gja extends if8 {
-    public final zla a;
 
-    public gja(zla zlaVar) {
-        this.a = zlaVar;
+import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
+public final class gja extends ClippingImageView {
+    public final xia S;
+
+    public gja(Context context, xia xiaVar) {
+        super(context);
+        this.S = xiaVar;
     }
 
     @Override
-    public final defpackage.pf8 M(defpackage.s67 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gja.M(s67, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):pf8");
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

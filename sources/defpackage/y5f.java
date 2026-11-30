@@ -1,17 +1,18 @@
 package defpackage;
-public final class y5f implements et7 {
-    public static final y5f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+public abstract class y5f {
+    public static void a(Window window) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 35) {
+            yma.t(window);
+        } else if (i >= 30) {
+            yma.s(window);
+        } else {
+            View decorView = window.getDecorView();
+            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
         }
-        throw new ClassCastException();
     }
 }

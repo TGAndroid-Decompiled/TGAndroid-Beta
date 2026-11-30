@@ -1,134 +1,218 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xy1 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public String c;
-    public boolean d;
-    public boolean e;
-    public final ChatActivityEnterView f;
+import android.util.Log;
+import android.view.View;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class xy1 implements Runnable {
+    public final byte a;
+    public Object b;
+    public Object c;
+    public Object d;
 
-    public xy1(ChatActivityEnterView chatActivityEnterView) {
-        this.f = chatActivityEnterView;
+    public xy1(t8f t8fVar, qkc qkcVar, String str) {
+        this.a = (byte) 10;
+        this.b = t8fVar;
+        this.c = qkcVar;
+        this.d = str;
     }
 
-    @Override
-    public final void afterTextChanged(android.text.Editable r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy1.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (!this.d) {
-            ChatActivityEnterView chatActivityEnterView = this.f;
-            if (chatActivityEnterView.u3 && !chatActivityEnterView.s0()) {
-                this.c = charSequence.toString();
-            }
+    private final void a() {
+        dc9 dc9Var;
+        hmd hmdVar = (hmd) this.b;
+        HashMap hashMap = hmdVar.c.D;
+        String str = (String) this.c;
+        synchronized (hashMap) {
+            dc9Var = (dc9) hmdVar.c.D.get(str);
+        }
+        if (dc9Var != null) {
+            dc9Var.o((String) this.d);
+        } else {
+            omd.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
+    private final void b() {
+        int i;
+        Task u;
+        ek2 ek2Var = (ek2) this.c;
+        Intent intent = ek2Var.a;
+        String stringExtra = intent.getStringExtra("google.message_id");
+        if (stringExtra == null) {
+            stringExtra = intent.getStringExtra("message_id");
+        }
+        boolean isEmpty = TextUtils.isEmpty(stringExtra);
+        Integer num = null;
+        if (isEmpty) {
+            u = Tasks.forResult(null);
+        } else {
+            Bundle bundle = new Bundle();
+            Intent intent2 = ek2Var.a;
+            String stringExtra2 = intent2.getStringExtra("google.message_id");
+            if (stringExtra2 == null) {
+                stringExtra2 = intent2.getStringExtra("message_id");
+            }
+            bundle.putString("google.message_id", stringExtra2);
+            Intent intent3 = ek2Var.a;
+            if (intent3.hasExtra("google.product_id")) {
+                num = Integer.valueOf(intent3.getIntExtra("google.product_id", 0));
+            }
+            if (num != null) {
+                bundle.putInt("google.product_id", num.intValue());
+            }
+            bundle.putBoolean("supports_message_handled", true);
+            vnf t = vnf.t((Context) this.b);
+            synchronized (t) {
+                i = t.a;
+                t.a = i + 1;
+            }
+            u = t.u(new rif(i, 2, bundle, (byte) 0));
+        }
+        u.addOnCompleteListener(xo3.e, new t29((CountDownLatch) this.d, (byte) 29));
+    }
+
+    private final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy1.c():void");
+    }
+
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int currentPage;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        if (!this.d) {
-            ChatActivityEnterView chatActivityEnterView = this.f;
-            mz1 mz1Var = chatActivityEnterView.V0;
-            if (mz1Var == null) {
-                currentPage = ye7.e1().getInt("selected_page", 0);
-            } else {
-                currentPage = mz1Var.getCurrentPage();
-            }
-            if (currentPage != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3)) {
-                z = true;
-            } else {
-                z = false;
-            }
-            boolean isEmpty = TextUtils.isEmpty(charSequence);
-            if (i2 != 0 ? isEmpty : !isEmpty) {
-                if (z) {
-                    chatActivityEnterView.Q1(false, true);
-                }
-            }
-            if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
-                if (chatActivityEnterView.F0.getLineCount() >= 4) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (chatActivityEnterView.U >= 4) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (z3 != z4) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                this.e = z5;
-                if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
-                    chatActivityEnterView.j1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
-                }
-                int lineCount = chatActivityEnterView.F0.getLineCount();
-                chatActivityEnterView.U = lineCount;
-                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                chatActivityEnterView.f2(z6);
-                if (chatActivityEnterView.U > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
-                    z7 = true;
-                } else {
-                    z7 = false;
-                }
-                chatActivityEnterView.m2(z7);
-            } else {
-                this.e = false;
-            }
-            if (chatActivityEnterView.H3 == 1) {
+    public final void run() {
+        d80 d80Var;
+        dc9 dc9Var;
+        Bundle bundle = null;
+        Object obj = null;
+        switch (this.a) {
+            case 0:
+                ((zy1) this.d).K((File) this.c, (ArrayList) this.b);
                 return;
-            }
-            if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
-                this.b = true;
-            }
-            chatActivityEnterView.M2 = false;
-            chatActivityEnterView.P(true);
-            CharSequence m1 = hm.m1(charSequence.toString());
-            if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
-                int i4 = i3 + 1;
-                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
-                    chatActivityEnterView.N3 = true;
+            case 1:
+                be9 be9Var = (be9) this.d;
+                be9Var.b((d80) this.b, (TaskCompletionSource) this.c);
+                ((AtomicInteger) be9Var.i.c).set(0);
+                double min = Math.min(3600000.0d, Math.pow(be9Var.b, be9Var.a()) * (60000.0d / be9Var.a));
+                String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + d80Var.b;
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
                 }
-                xz1 xz1Var = chatActivityEnterView.O3;
-                if (i2 <= i4 && i3 - i2 <= 2) {
-                    z2 = false;
+                try {
+                    Thread.sleep((long) min);
+                    return;
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            case 2:
+                try {
+                    obj = ((vo4) this.b).call();
+                } catch (Exception unused2) {
+                }
+                ((Handler) this.d).post(new ut4((wo4) this.c, obj, (byte) 10));
+                return;
+            case 3:
+                wma wmaVar = (wma) this.d;
+                wmaVar.d.c.remove((String) this.b);
+                cg9 cg9Var = (cg9) this.c;
+                if (!(cg9Var.a instanceof u3)) {
+                    try {
+                        cg9Var.get();
+                        return;
+                    } catch (Exception e) {
+                        wmaVar.c.l(e);
+                        return;
+                    }
+                }
+                return;
+            case 4:
+                p4d.h((View) this.b, (z9b) this.c);
+                ((ValueAnimator) this.d).start();
+                return;
+            case 5:
+                e46 e46Var = (e46) this.b;
+                rg8 rg8Var = (rg8) this.d;
+                if (rg8Var.a > 0) {
+                    Bundle bundle2 = (Bundle) rg8Var.c;
+                    if (bundle2 != null) {
+                        bundle = bundle2.getBundle((String) this.c);
+                    }
+                    e46Var.onCreate(bundle);
+                }
+                if (rg8Var.a >= 2) {
+                    e46Var.onStart();
+                }
+                if (rg8Var.a >= 3) {
+                    e46Var.onResume();
+                }
+                if (rg8Var.a >= 4) {
+                    e46Var.onStop();
+                }
+                if (rg8Var.a >= 5) {
+                    e46Var.onDestroy();
+                    return;
+                }
+                return;
+            case 6:
+                a();
+                return;
+            case 7:
+                zpd.H((zpd) this.b, (t29) this.c, (tg0) this.d);
+                return;
+            case 8:
+                zpd.G((zpd) this.b, (vt2) this.c, (wt2) this.d);
+                return;
+            case 9:
+                b();
+                return;
+            case 10:
+                c();
+                return;
+            default:
+                synchronized (((lof) this.b).I) {
+                    dc9Var = (dc9) ((lof) this.b).I.get((String) this.c);
+                }
+                if (dc9Var != null) {
+                    dc9Var.o((String) this.d);
+                    return;
                 } else {
-                    z2 = true;
+                    lof.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    return;
                 }
-                xz1Var.L0(charSequence, z2, false);
-            }
-            if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
-                this.a = true;
-            }
-            if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && m1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
-                chatActivityEnterView.r3 = System.currentTimeMillis();
-                xz1 xz1Var2 = chatActivityEnterView.O3;
-                if (xz1Var2 != null) {
-                    xz1Var2.o1();
-                }
-            }
-            chatActivityEnterView.O2();
         }
+    }
+
+    public xy1(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public xy1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public xy1() {
+        this.a = (byte) 2;
+    }
+
+    public xy1(View view, t4d t4dVar, z9b z9bVar, ValueAnimator valueAnimator) {
+        this.a = (byte) 4;
+        this.b = view;
+        this.c = z9bVar;
+        this.d = valueAnimator;
     }
 }

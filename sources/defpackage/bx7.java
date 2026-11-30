@@ -1,51 +1,38 @@
 package defpackage;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-public abstract class bx7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+public final class bx7 extends View {
+    public int a;
+    public float b;
+    public final cx7 c;
 
-    public void a(hlc hlcVar, Object obj) {
-        hlcVar.removeView(((mw) obj).b);
+    public bx7(cx7 cx7Var, Context context) {
+        super(context);
+        this.c = cx7Var;
+        setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        setLayoutParams(new z99(-2, 0));
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(hlc hlcVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((mw) obj).b == view) {
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        cx7 cx7Var = this.c;
+        Paint paint = cx7Var.g3;
+        cx7Var.f3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + gl.M(3.0f)) * this.b;
         }
-        return false;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        cx7.D1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - gl.M(2.0f), paint);
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
-    }
-
-    public void h(int i) {
     }
 }

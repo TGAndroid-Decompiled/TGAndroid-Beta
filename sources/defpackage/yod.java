@@ -1,18 +1,58 @@
 package defpackage;
+public final class yod extends lpd {
+    public final transient lpd r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class yod {
-    public static final int a = 0;
-
-    static {
-        yod.class.getClassLoader();
+    public yod(lpd lpdVar) {
+        super((byte) 4);
+        this.r = lpdVar;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        lpd lpdVar = this.r;
+        a8f.a(i, lpdVar.size());
+        return lpdVar.get((lpdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        lpd lpdVar = this.r;
+        int lastIndexOf = lpdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return (lpdVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        lpd lpdVar = this.r;
+        int indexOf = lpdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (lpdVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final lpd y() {
+        return this.r;
+    }
+
+    @Override
+    public final lpd subList(int i, int i2) {
+        lpd lpdVar = this.r;
+        a8f.b(i, i2, lpdVar.size());
+        return lpdVar.subList(lpdVar.size() - i2, lpdVar.size() - i).y();
     }
 }

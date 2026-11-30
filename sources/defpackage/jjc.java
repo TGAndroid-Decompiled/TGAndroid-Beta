@@ -1,15 +1,31 @@
 package defpackage;
-public final class jjc extends k33 {
-    public final n08 b;
-    public final n08 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
 
-    public jjc(y4c y4cVar) {
-        super(y4cVar);
-        this.b = new n08(bjd.a);
-        this.c = new n08(4);
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class jjc implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
+
+    public jjc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
+        }
     }
 }

@@ -1,22 +1,28 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hy1 implements k99 {
-    public final ChatActivityEnterView a;
+public final class hy1 extends View {
+    public final byte a;
+    public final eqc b;
 
-    public hy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public hy1(Context context, eqc eqcVar, byte b) {
+        super(context);
+        this.a = b;
+        this.b = eqcVar;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        if (view instanceof cq0) {
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            chatActivityEnterView.setFieldText(((cq0) view).getCommand() + " ");
-            chatActivityEnterView.n0.c();
-            return true;
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                this.b.setLanguagePillAlpha(f);
+                return;
+            default:
+                super.setAlpha(f);
+                this.b.setPillAlpha(f);
+                return;
         }
-        return false;
     }
 }

@@ -1,52 +1,59 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class czc extends d6 {
-    public final WallpapersListActivity a;
+import java.util.List;
+public final class czc implements n84 {
+    public p84 a;
+    public o4c b;
+    public byte c;
+    public long d;
+    public azc e;
+    public int f;
+    public long g;
 
-    public czc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    @Override
+    public final int b(defpackage.o84 r26, defpackage.w11 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.czc.b(o84, w11):int");
     }
 
     @Override
-    public final void b(int i) {
-        eoa eoaVar;
-        eoa eoaVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        if (i == -1) {
-            eoaVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (eoaVar.z()) {
-                longSparseArray.clear();
-                eoaVar2 = ((e) wallpapersListActivity).simpleActionBar;
-                eoaVar2.y();
-                wallpapersListActivity.I0();
-                return;
-            }
-            wallpapersListActivity.finishFragment();
-        } else if (i == 4) {
-            if (wallpapersListActivity.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-                String G = nd6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-                ie ieVar = alertDialog$Builder.a;
-                ieVar.S = G;
-                ieVar.U = nd6.a0("DeleteChatBackgroundsAlert", null, 2131751487, new Object[0]);
-                alertDialog$Builder.j(nd6.M0(2131751531, null), new bzc(this));
-                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                wallpapersListActivity.showDialog(ieVar);
-                TextView textView = (TextView) ieVar.c(-1);
-                if (textView != null) {
-                    asb.X(textView, brb.q7, null);
-                }
-            }
-        } else if (i == 3) {
-            bl3 bl3Var = new bl3(te4.j(3, "onlySelect", "dialogsType", true));
-            bl3Var.E2 = new bzc(this);
-            wallpapersListActivity.presentFragment(bl3Var);
+    public final boolean c(o84 o84Var) {
+        return ald.a((lb3) o84Var);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b;
+        if (j == 0) {
+            b = 0;
+        } else {
+            b = 4;
         }
+        this.c = b;
+        azc azcVar = this.e;
+        if (azcVar != null) {
+            azcVar.b(j2);
+        }
+    }
+
+    @Override
+    public final List e() {
+        mp5 mp5Var = op5.b;
+        return rb9.e;
+    }
+
+    @Override
+    public final void f(p84 p84Var) {
+        this.a = p84Var;
+        this.b = p84Var.e0(0, 1);
+        p84Var.D();
+    }
+
+    @Override
+    public final n84 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

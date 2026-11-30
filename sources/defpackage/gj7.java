@@ -1,24 +1,32 @@
 package defpackage;
-public final class gj7 extends q2 implements Runnable {
-    public final Runnable n;
+public final class gj7 implements k1a {
+    public final long a;
+    public final hj7[] b;
+    public final int c;
 
-    public gj7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public gj7(long j, hj7[] hj7VarArr, int i) {
+        this.a = j;
+        this.b = hj7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final String j() {
-        return "task=[" + this.n + "]";
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.j1a e(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gj7.e(long):j1a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

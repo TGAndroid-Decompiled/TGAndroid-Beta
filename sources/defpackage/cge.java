@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class cge {
-    public static final int a = 0;
+public final class cge implements us7 {
+    public static final cge a = new Object();
 
     static {
-        jie jieVar = jie.c;
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

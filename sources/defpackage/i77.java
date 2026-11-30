@@ -1,34 +1,40 @@
 package defpackage;
 public final class i77 implements Runnable {
     public final byte a;
-    public final j77 b;
+    public final x77 b;
 
-    public i77(j77 j77Var, byte b) {
+    public i77(x77 x77Var, byte b) {
         this.a = b;
-        this.b = j77Var;
+        this.b = x77Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        j77 j77Var = this.b;
+        x77 x77Var = this.b;
         switch (b) {
             case 0:
-                if (j77Var.W != -1) {
-                    op7.f(j77Var.Y.d0.x).j(j77Var.W);
-                    j77Var.W = -1;
-                    return;
-                }
+                x77Var.l();
                 return;
             case 1:
-                j77Var.Y.i();
+                x77Var.getClass();
+                yra.f(false);
+                yra yraVar = x77Var.i0;
+                if (yraVar != null) {
+                    yraVar.b(x77Var.F);
+                }
+                gl.d3(new i77(x77Var, (byte) 0));
+                return;
+            case 2:
+                yra.f(false);
+                yra yraVar2 = x77Var.i0;
+                if (yraVar2 != null) {
+                    yraVar2.b(x77Var.F);
+                }
+                gl.d3(new i77(x77Var, (byte) 3));
                 return;
             default:
-                if (j77Var.W != -1) {
-                    op7.f(j77Var.Y.d0.x).j(j77Var.W);
-                    j77Var.W = -1;
-                    return;
-                }
+                x77Var.k();
                 return;
         }
     }

@@ -1,17 +1,46 @@
 package defpackage;
-public abstract class ylf {
-    public static x6f a;
+public final class ylf extends wmf {
+    public final transient int h;
+    public final transient int n;
+    public final wmf r;
 
-    public static synchronized glf a(jkf jkfVar) {
-        glf glfVar;
-        synchronized (ylf.class) {
-            x6f x6fVar = a;
-            if (x6fVar == null) {
-                x6fVar = new x6f((byte) 3);
-                a = x6fVar;
-            }
-            glfVar = (glf) x6fVar.c(jkfVar);
-        }
-        return glfVar;
+    public ylf(wmf wmfVar, int i, int i2) {
+        super((byte) 3);
+        this.r = wmfVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        oaf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final wmf subList(int i, int i2) {
+        oaf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,19 +1,69 @@
 package defpackage;
-public final class no6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final lo6 c;
-    public final String d;
 
-    public no6(defpackage.np4 r10, defpackage.so6 r11, boolean r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no6.<init>(np4, so6, boolean, int):void");
+import org.telegram.messenger.MediaController;
+public final class no6 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final hd c;
+
+    public no6(hd hdVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = hdVar;
+        this.b = zArr;
     }
 
-    public no6(String str, Throwable th, String str2, boolean z, lo6 lo6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = lo6Var;
-        this.d = str3;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        hd hdVar = this.c;
+        switch (b) {
+            case 0:
+                String[] strArr = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    return;
+                }
+                return;
+            case 1:
+                String[] strArr2 = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    return;
+                }
+                return;
+            case 2:
+                String[] strArr3 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            default:
+                String[] strArr4 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    public no6(boolean[] zArr, hd hdVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = hdVar;
     }
 }

@@ -1,23 +1,25 @@
 package defpackage;
+public final class y01 {
+    public static final y01 a;
+    public static final y01 b;
+    public static final y01 c;
+    public static final y01[] d;
 
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class y01 implements BiFunction {
-    public final byte a;
-
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
+    static {
+        ?? r0 = new Enum("SUSPEND", 0);
+        a = r0;
+        ?? r1 = new Enum("DROP_OLDEST", 1);
+        b = r1;
+        ?? r3 = new Enum("DROP_LATEST", 2);
+        c = r3;
+        d = new y01[]{r0, r1, r3};
     }
 
-    @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
+    public static y01 valueOf(String str) {
+        return (y01) Enum.valueOf(y01.class, str);
+    }
+
+    public static y01[] values() {
+        return (y01[]) d.clone();
     }
 }

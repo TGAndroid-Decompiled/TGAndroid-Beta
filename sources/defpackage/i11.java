@@ -1,59 +1,44 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class i11 {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+public final class i11 implements LeadingMarginSpan {
     public final int a;
-    public final TLRPC.InputGroupCall b;
-    public final int c;
-    public final boolean d;
-    public final Executor e;
-    public final y89 f;
+    public final int b;
 
-    public i11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, y89 y89Var) {
+    public i11(int i, int i2) {
         this.a = i;
-        this.b = inputGroupCall;
-        this.c = i2;
-        this.d = z;
-        this.e = executor;
-        this.f = y89Var;
+        this.b = i2;
     }
 
-    public final wh a(q01 q01Var, p01 p01Var) {
-        int i;
-        TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
-        TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
-        tL_inputGroupCallStream.call = this.b;
-        tL_inputGroupCallStream.time_ms = q01Var.c;
-        tL_inputGroupCallStream.scale = 0;
-        int i2 = q01Var.b;
-        if (i2 != 0) {
-            tL_inputGroupCallStream.flags |= 1;
-            tL_inputGroupCallStream.video_channel = i2;
-            tL_inputGroupCallStream.video_quality = q01Var.d;
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        int i8;
+        if (((Spanned) charSequence).getSpanStart(this) == i6) {
+            Paint.Style style = paint.getStyle();
+            int color = paint.getColor();
+            paint.setColor(-11491093);
+            paint.setStyle(Paint.Style.FILL);
+            if (layout != null) {
+                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
+                    i8 = (int) layout.getSpacingAdd();
+                } else {
+                    i8 = 0;
+                }
+                i5 -= i8;
+            }
+            int i9 = this.b;
+            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
+            paint.setColor(color);
+            paint.setStyle(style);
         }
-        tL_upload_getFile.location = tL_inputGroupCallStream;
-        tL_upload_getFile.offset = 0L;
-        if (i2 != 0) {
-            i = 524288;
-        } else {
-            i = 131072;
-        }
-        tL_upload_getFile.limit = i;
-        return new wh(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new h11(this, p01Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    public final void b(d01 d01Var) {
-        boolean z = this.d;
-        int i = this.a;
-        if (!z) {
-            this.e.execute(new ju(d01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
-            return;
-        }
-        TL_phone.getGroupCallStreamChannels getgroupcallstreamchannels = new TL_phone.getGroupCallStreamChannels();
-        getgroupcallstreamchannels.call = this.b;
-        ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new o(this, d01Var, (byte) 29), 2, 2, this.c);
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return (this.b << 1) + this.a;
     }
 }

@@ -1,28 +1,26 @@
 package defpackage;
-public final class qy8 {
-    public final int a;
-    public final boolean b;
 
-    public qy8(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
+import java.util.HashMap;
+public abstract class qy8 {
+    public static final xy8 a;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qy8.class == obj.getClass()) {
-                qy8 qy8Var = (qy8) obj;
-                if (this.a == qy8Var.a && this.b == qy8Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(qy8.class, k70.a);
+        hashMap2.remove(qy8.class);
+        hashMap.put(qj2.class, d70.a);
+        hashMap2.remove(qj2.class);
+        hashMap.put(lub.class, m70.a);
+        hashMap2.remove(lub.class);
+        hashMap.put(jf6.class, g70.a);
+        hashMap2.remove(jf6.class);
+        hashMap.put(hf6.class, f70.a);
+        hashMap2.remove(hf6.class);
+        hashMap.put(y05.class, e70.a);
+        hashMap2.remove(y05.class);
+        hashMap.put(s7b.class, l70.a);
+        hashMap2.remove(s7b.class);
+        a = new xy8(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

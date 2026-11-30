@@ -1,19 +1,23 @@
 package defpackage;
-
-import android.view.View;
-public final class lcc extends View {
-    public int a;
+public final class lcc extends yx2 {
+    public static final lcc c = new yx2();
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final void c(vx2 vx2Var, Runnable runnable) {
+        zc3.d.c.b(runnable, true);
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    @Override
+    public final yx2 e(int i) {
+        gve.a(i);
+        if (i >= omb.d) {
+            return this;
         }
-        this.a = i;
-        requestLayout();
+        return super.e(i);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

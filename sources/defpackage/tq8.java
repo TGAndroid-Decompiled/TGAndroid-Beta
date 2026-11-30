@@ -1,70 +1,108 @@
 package defpackage;
-public final class tq8 implements cw4 {
-    public static final tq8 a;
-    private static final hba descriptor;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        gj8 gj8Var = new gj8("com.google.firebase.sessions.ProcessData", obj, 2);
-        gj8Var.j("pid", false);
-        gj8Var.j("uuid", false);
-        descriptor = gj8Var;
-    }
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
+public final class tq8 {
+    public static final tq8 a = new Object();
 
-    @Override
-    public final dz5[] a() {
-        return new dz5[]{et5.a, bgb.a};
-    }
-
-    @Override
-    public final void b(c40 c40Var, Object obj) {
-        vq8 vq8Var = (vq8) obj;
-        vq8Var.getClass();
-        hba hbaVar = descriptor;
-        c40 a2 = c40Var.a(hbaVar);
-        int i = vq8Var.a;
-        a2.c(hbaVar, 0);
-        a2.d(i);
-        String str = vq8Var.b;
-        str.getClass();
-        a2.c(hbaVar, 1);
-        a2.k(str);
-        a2.l(hbaVar);
-    }
-
-    @Override
-    public final Object c(hof hofVar) {
-        hba hbaVar = descriptor;
-        hof a2 = hofVar.a(hbaVar);
-        String str = null;
-        boolean z = true;
-        int i = 0;
-        int i2 = 0;
-        while (z) {
-            int b = a2.b(hbaVar);
-            if (b != -1) {
-                if (b != 0) {
-                    if (b == 1) {
-                        str = a2.n(hbaVar, 1);
-                        i |= 2;
-                    } else {
-                        throw new uy5(b);
-                    }
-                } else {
-                    i2 = a2.e(hbaVar, 0);
-                    i |= 1;
-                }
-            } else {
-                z = false;
+    public static ArrayList a(Context context) {
+        ActivityManager activityManager;
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        if (systemService instanceof ActivityManager) {
+            activityManager = (ActivityManager) systemService;
+        } else {
+            activityManager = null;
+        }
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = g34.a;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
             }
         }
-        a2.o(hbaVar);
-        return new vq8(i, i2, str);
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(dm2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            ?? obj4 = new Object();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 != null) {
+                obj4.e = str2;
+                obj4.a = runningAppProcessInfo.pid;
+                obj4.b = runningAppProcessInfo.importance;
+                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
+                obj4.c = us5.a(str2, str);
+                obj4.d = (byte) (obj4.d | 4);
+                arrayList3.add(obj4.a());
+            } else {
+                m6d.h("Null processName");
+                return null;
+            }
+        }
+        return arrayList3;
     }
 
-    @Override
-    public final hba d() {
-        return descriptor;
+    public final a03 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                obj = a2.get(i);
+                i++;
+                if (((d90) ((a03) obj)).b == myPid) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
+            }
+        }
+        a03 a03Var = (a03) obj;
+        if (a03Var == null) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 > 33) {
+                str = Process.myProcessName();
+                str.getClass();
+            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+                str = "";
+            }
+            ?? obj2 = new Object();
+            obj2.e = str;
+            obj2.a = myPid;
+            obj2.b = 0;
+            obj2.c = false;
+            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
+            return obj2.a();
+        }
+        return a03Var;
     }
 }

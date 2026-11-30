@@ -1,56 +1,43 @@
 package defpackage;
 
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class cd7 implements Runnable {
-    public final byte a;
-    public final ye7 b;
-    public final TLRPC.Dialog c;
+public final class cd7 extends c71 {
+    public final ce7 e;
 
-    public cd7(ye7 ye7Var, TLRPC.Dialog dialog, byte b) {
-        this.a = b;
-        this.b = ye7Var;
-        this.c = dialog;
+    public cd7(ce7 ce7Var) {
+        this.e = ce7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Dialog dialog = this.c;
-        ye7 ye7Var = this.b;
-        switch (b) {
-            case 0:
-                if (f21.a) {
-                    fd4.b("checkLastDialogMessage for " + dialog.id + " has not message");
-                }
-                if (ye7Var.getMediaDataController().T(dialog.id, 0L) == null) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ye7Var.R.f(dialog.id);
-                    if (dialog2 == null) {
-                        if (f21.a) {
-                            fd4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
-                        }
-                        nh7 messagesStorage = ye7Var.getMessagesStorage();
-                        messagesStorage.a.c(new as6(messagesStorage, dialog.id, new cd7(ye7Var, dialog, (byte) 2), (byte) 19));
-                        return;
-                    }
-                    if (f21.a) {
-                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
-                        sb.append(dialog.id);
-                        sb.append(" current dialog top message ");
-                        b10.q(dialog2.top_message, sb);
-                    }
-                    if (dialog2.top_message == 0) {
-                        ye7Var.V(3, dialog.id, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ye7Var.U0.e(dialog.id);
-                return;
-            default:
-                ye7Var.V(3, dialog.id, false);
-                return;
-        }
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
+    }
+
+    @Override
+    public final void e(int i, Object obj, zec zecVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.c(new yc7(i, (f) zecVar, (byte) 1));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, b71 b71Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new zc7(b71Var, (byte) 1));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        rg7.a0(i).a.c(new rl3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 26));
+    }
+
+    @Override
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.Y3.edit();
+        edit.putLong("effects_last_" + i, j).apply();
     }
 }

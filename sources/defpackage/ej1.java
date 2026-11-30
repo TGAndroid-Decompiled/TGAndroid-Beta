@@ -1,67 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class ej1 extends RadialProgressView {
-    public final byte O;
-    public final Object P;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class ej1 extends FrameLayout {
+    public final hcc a;
+    public final kqb b;
+    public final int c;
+    public final int d;
+    public final yd e;
+    public final gj1 f;
 
-    public ej1(tp5 tp5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = tp5Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.O) {
-            case 3:
-                super.invalidate();
-                kf8 kf8Var = ((PhotoViewer) this.P).f0;
-                if (kf8Var != null) {
-                    kf8Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
+    public ej1(gj1 gj1Var, Activity activity, int i, int i2, int i3, yd ydVar, kqb kqbVar) {
+        super(activity);
+        this.f = gj1Var;
+        this.d = i;
+        this.c = i2;
+        this.b = kqbVar;
+        this.e = ydVar;
+        hcc hccVar = new hcc(activity, i2, i3, true, new c(this, (byte) 25), new td1(this, (byte) 3), null, kqbVar);
+        this.a = hccVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        hccVar.setClipToPadding(false);
+        hccVar.v1(gl.M(12.0f), gl.M(16.0f), false);
+        hccVar.g3.r = false;
+        hccVar.setCaptureSectionsDecoratorAllowed(true);
+        hccVar.setOverScrollMode(0);
+        addView(hccVar, que.c(-1.0f, -1));
+        hccVar.setOnScrollListener(new dj1(this, ydVar, (byte) 0));
+        sz4 sz4Var = gj1Var.x.d1;
+        if (sz4Var != null) {
+            sz4Var.b(hccVar);
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
-        switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((gj1) obj).h.invalidate();
-                return;
-            case 1:
-                super.setAlpha(f);
-                ((re5) obj).e.invalidate();
-                return;
-            case 2:
-                super.setAlpha(f);
-                ((di6) obj).h.invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                kf8 kf8Var = ((PhotoViewer) obj).f0;
-                if (kf8Var != null) {
-                    kf8Var.invalidate();
-                    return;
-                }
-                return;
-        }
-    }
-
-    public ej1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, wqb wqbVar) {
-        super(contextThemeWrapper, wqbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.g3.O(false);
     }
 }

@@ -1,39 +1,33 @@
 package defpackage;
-
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
 public final class lw2 implements Runnable {
     public final byte a;
-    public final rw2 b;
-    public final HashMap c;
-    public final HashMap d;
+    public final ax2 b;
 
-    public lw2(rw2 rw2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+    public lw2(ax2 ax2Var, byte b) {
         this.a = b;
-        this.b = rw2Var;
-        this.c = hashMap;
-        this.d = hashMap2;
+        this.b = ax2Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ax2 ax2Var = this.b;
+        switch (b) {
             case 0:
-                rw2 rw2Var = this.b;
-                Utilities.e.c(new lw2(rw2Var, this.c, this.d, (byte) 1));
-                if (!rw2Var.e) {
-                    rw2Var.e = true;
-                    nh7 messagesStorage = rw2Var.getMessagesStorage();
-                    messagesStorage.a.c(new ng7(messagesStorage, false, (byte) 0));
+                ax2Var.c0 = null;
+                return;
+            case 1:
+                ax2Var.A.g0(null);
+                nz7 nz7Var = ax2Var.C;
+                if (nz7Var != null) {
+                    nz7Var.a();
+                    ax2Var.z.removeView(ax2Var.C);
+                    ax2Var.C = null;
                     return;
                 }
                 return;
             default:
-                rw2 rw2Var2 = this.b;
-                HashMap hashMap = this.c;
-                HashMap hashMap2 = this.d;
-                rw2Var2.l0 = hashMap;
-                rw2Var2.m0 = hashMap2;
+                ax2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(t43.h).start();
                 return;
         }
     }

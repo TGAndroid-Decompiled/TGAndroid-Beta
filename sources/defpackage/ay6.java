@@ -1,63 +1,20 @@
 package defpackage;
+public interface ay6 {
+    void a(int i, uba ubaVar);
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class ay6 {
-    public static final ay6 c = new ay6(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+    void b(int i);
 
-    public ay6(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
-    }
+    void c(int i, int i2, int i3);
 
-    public static ay6 b(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        return new ay6(bundle, null);
-    }
+    void d(int i, w36 w36Var);
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
+    void e();
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
+    void f(int i, bi8 bi8Var);
 
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
+    void g(int i, tca tcaVar);
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ay6) {
-            ay6 ay6Var = (ay6) obj;
-            a();
-            ay6Var.a();
-            return this.b.equals(ay6Var.b);
-        }
-        return false;
-    }
+    void h(int i, mi8 mi8Var, bi8 bi8Var, boolean z, boolean z2);
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
-    }
+    void i(int i, qca qcaVar, boolean z, boolean z2, int i2);
 }

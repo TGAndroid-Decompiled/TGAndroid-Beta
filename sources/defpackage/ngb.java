@@ -1,55 +1,72 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-public final class ngb extends AsyncTask {
-    public final String a;
-    public final ae1 b;
-    public final a54 c;
-    public final et8 d;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class ngb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final q90 g;
 
-    public ngb(et8 et8Var, String str, ae1 ae1Var, a54 a54Var) {
-        this.d = et8Var;
-        this.a = str;
-        this.b = ae1Var;
-        this.c = a54Var;
+    public ngb(q90 q90Var, int i) {
+        this.g = q90Var;
+        this.a = i;
     }
 
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        Void[] voidArr = (Void[]) objArr;
-        et8 et8Var = this.d;
-        try {
-            gq9 c = qgb.c(u2f.a(this.b), new ae3(this.a));
-            Object obj = et8Var.b;
-            return new ogb(c, null);
-        } catch (rgb e) {
-            Object obj2 = et8Var.b;
-            return new ogb(null, e);
+    public final void a() {
+        Object l;
+        long j;
+        q90 q90Var = this.g;
+        nub nubVar = (nub) q90Var.e;
+        njb njbVar = (njb) q90Var.f;
+        b74 b74Var = (b74) q90Var.a;
+        qub y0 = b74Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(b74Var.A());
         }
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        ogb ogbVar = (ogb) obj;
-        Object obj2 = this.d.b;
-        gq9 gq9Var = ogbVar.a;
-        a54 a54Var = this.c;
-        if (gq9Var != null) {
-            p pVar = (p) a54Var.b;
-            if (pVar.R0) {
+        int k0 = b74Var.k0();
+        int L = b74Var.L();
+        long k = b74Var.k();
+        if (l != null && k0 == -1) {
+            y0.g(l, nubVar);
+            k -= xec.i0(nubVar.e);
+            j = xec.i0(nubVar.d);
+        } else if (k0 != -1) {
+            j = b74Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
+        }
+        boolean i = b74Var.i();
+        if (i && j != -9223372036854775807L && k >= j) {
+            ((ljb) q90Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i2 = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i2) {
+                    ((w64) q90Var.c).a.t1(new n64(2, new pgb(3, i2), 1003));
+                    return;
+                }
                 return;
             }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) gq9Var.c, (String) gq9Var.b);
-            hm.c3(new z48(a54Var, (byte) 0));
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            njbVar.g(3);
+            njbVar.a.sendEmptyMessageDelayed(3, i2);
             return;
         }
-        rgb rgbVar = ogbVar.b;
-        if (rgbVar != null) {
-            a54Var.P(rgbVar);
-        } else {
-            a54Var.P(new RuntimeException("Somehow got neither a token response or an error response"));
+        njbVar.g(3);
+        if (i && j != -9223372036854775807L) {
+            njbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - k)) / b74Var.f().a));
         }
+        this.e = false;
     }
 }

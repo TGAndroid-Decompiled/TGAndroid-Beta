@@ -1,29 +1,54 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class iof extends fff {
-    public final uof h;
+import java.util.Iterator;
+import java.util.Map;
+public final class iof extends gkf {
+    public final transient ved h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public iof(uof uofVar) {
+    public iof(ved vedVar, Object[] objArr) {
         super((byte) 2);
-        this.h = uofVar;
+        this.h = vedVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final Object get(int i) {
-        uof uofVar = this.h;
-        s9f.a(i, uofVar.r ? 1 : 0);
-        Object[] objArr = uofVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        tef tefVar = this.f;
+        if (tefVar == null) {
+            tefVar = new wnf(this);
+            this.f = tefVar;
+        }
+        return tefVar.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        tef tefVar = this.f;
+        if (tefVar == null) {
+            tefVar = new wnf(this);
+            this.f = tefVar;
+        }
+        return tefVar.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.r ? 1 : 0;
     }
 }

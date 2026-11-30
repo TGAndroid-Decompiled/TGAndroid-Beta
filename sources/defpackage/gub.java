@@ -1,71 +1,39 @@
 package defpackage;
+public final class gub implements jv9 {
+    public final jv9 a;
+    public final long b;
 
-import java.util.Arrays;
-public abstract class gub {
-    public static final long b = fy.a.objectFieldOffset(gub.class.getDeclaredField("_size$volatile"));
-    private volatile int _size$volatile;
-    public g64[] a;
+    public gub(jv9 jv9Var, long j) {
+        this.a = jv9Var;
+        this.b = j;
+    }
 
-    public final void a(g64 g64Var) {
-        g64Var.d((h64) this);
-        g64[] g64VarArr = this.a;
-        if (g64VarArr == null) {
-            g64VarArr = new g64[4];
-            this.a = g64VarArr;
-        } else if (b() >= g64VarArr.length) {
-            g64VarArr = (g64[]) Arrays.copyOf(g64VarArr, b() << 1);
-            this.a = g64VarArr;
+    @Override
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void g() {
+        this.a.g();
+    }
+
+    @Override
+    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
+        int i2 = this.a.i(vn4Var, ba3Var, i);
+        if (i2 == -4) {
+            ba3Var.e += this.b;
         }
-        int b2 = b();
-        fy.a.putIntVolatile(this, b, b2 + 1);
-        g64VarArr[b2] = g64Var;
-        g64Var.b = b2;
-        e(b2);
+        return i2;
     }
 
-    public final int b() {
-        return fy.a.getIntVolatile(this, b);
+    @Override
+    public final boolean k() {
+        return this.a.k();
     }
 
-    public final void c(g64 g64Var) {
-        synchronized (this) {
-            if (g64Var.b() != null) {
-                d(g64Var.b);
-            }
-        }
-    }
-
-    public final defpackage.g64 d(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gub.d(int):g64");
-    }
-
-    public final void e(int i) {
-        while (i > 0) {
-            g64[] g64VarArr = this.a;
-            g64VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            g64 g64Var = g64VarArr[i2];
-            g64Var.getClass();
-            g64 g64Var2 = g64VarArr[i];
-            g64Var2.getClass();
-            if (g64Var.compareTo(g64Var2) <= 0) {
-                return;
-            }
-            f(i, i2);
-            i = i2;
-        }
-    }
-
-    public final void f(int i, int i2) {
-        g64[] g64VarArr = this.a;
-        g64VarArr.getClass();
-        g64 g64Var = g64VarArr[i2];
-        g64Var.getClass();
-        g64 g64Var2 = g64VarArr[i];
-        g64Var2.getClass();
-        g64VarArr[i] = g64Var;
-        g64VarArr[i2] = g64Var2;
-        g64Var.b = i;
-        g64Var2.b = i2;
+    @Override
+    public final int o(long j) {
+        return this.a.o(j - this.b);
     }
 }

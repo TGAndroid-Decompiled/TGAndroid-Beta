@@ -1,60 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class y14 extends c04 {
-    public final t34 g0;
+public interface y14 {
+    boolean A();
 
-    public y14(t34 t34Var, Context context, wqb wqbVar, boolean z, l04 l04Var, boolean z2) {
-        super(context, wqbVar, true, false, true, z, 0, l04Var, brb.v0(brb.v6, wqbVar), z2);
-        this.g0 = t34Var;
-    }
+    long a();
 
-    @Override
-    public final boolean d() {
-        return this.g0.V0;
-    }
+    boolean b();
 
-    @Override
-    public final void e() {
-        t34 t34Var = this.g0;
-        ArrayList arrayList = t34Var.o1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && ye7.t1(t34Var.d1).Z3.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            aec.h(aec.t0);
-        }
-    }
+    boolean c();
 
-    @Override
-    public final boolean g(h24 h24Var) {
-        if (!h24Var.f && !this.g0.q1.contains(Long.valueOf(h24Var.b.id))) {
-            return false;
-        }
-        return true;
-    }
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.g0.f2;
-    }
+    void e(Object obj, Object obj2);
 
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y14.h(int):boolean");
-    }
+    int f();
 
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            t34 t34Var = this.g0;
-            View view = t34Var.P;
-            if (view != null) {
-                view.setTranslationY(f);
-            }
-            t34Var.K.invalidate();
-        }
-    }
+    void g(t8c t8cVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

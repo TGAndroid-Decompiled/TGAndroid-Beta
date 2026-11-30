@@ -1,18 +1,153 @@
 package defpackage;
-public final class ft2 extends bt2 {
-    public float d;
 
-    public final gt2 u(pt2 pt2Var) {
-        boolean z;
-        float f = this.d;
-        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
-            z = true;
-        } else {
-            z = false;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ft2 extends c4 {
+    public final int a;
+    public final int b;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final ft2 f = new ft2(0, null, null);
+    public static final Parcelable.Creator<ft2> CREATOR = new jcd((byte) 2);
+
+    public ft2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
+    }
+
+    public static String d(int i) {
+        if (i != 99) {
+            if (i != 1500) {
+                switch (i) {
+                    case -1:
+                        return "UNKNOWN";
+                    case 0:
+                        return "SUCCESS";
+                    case 1:
+                        return "SERVICE_MISSING";
+                    case 2:
+                        return "SERVICE_VERSION_UPDATE_REQUIRED";
+                    case 3:
+                        return "SERVICE_DISABLED";
+                    case 4:
+                        return "SIGN_IN_REQUIRED";
+                    case 5:
+                        return "INVALID_ACCOUNT";
+                    case 6:
+                        return "RESOLUTION_REQUIRED";
+                    case 7:
+                        return "NETWORK_ERROR";
+                    case 8:
+                        return "INTERNAL_ERROR";
+                    case 9:
+                        return "SERVICE_INVALID";
+                    case 10:
+                        return "DEVELOPER_ERROR";
+                    case 11:
+                        return "LICENSE_CHECK_FAILED";
+                    default:
+                        switch (i) {
+                            case 13:
+                                return "CANCELED";
+                            case 14:
+                                return "TIMEOUT";
+                            case 15:
+                                return "INTERRUPTED";
+                            case 16:
+                                return "API_UNAVAILABLE";
+                            case 17:
+                                return "SIGN_IN_FAILED";
+                            case 18:
+                                return "SERVICE_UPDATING";
+                            case 19:
+                                return "SERVICE_MISSING_PERMISSION";
+                            case 20:
+                                return "RESTRICTED_PROFILE";
+                            case 21:
+                                return "API_VERSION_UPDATE_REQUIRED";
+                            case 22:
+                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                            case 23:
+                                return "API_DISABLED";
+                            case 24:
+                                return "API_DISABLED_FOR_CONNECTION";
+                            case 25:
+                                return "API_INSTALL_REQUIRED";
+                            default:
+                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                                sb.append("UNKNOWN_ERROR_CODE(");
+                                sb.append(i);
+                                sb.append(")");
+                                return sb.toString();
+                        }
+                }
+            }
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
         }
-        r(z, Float.valueOf(f));
-        gt2 gt2Var = new gt2(s(), this.a, this.d);
-        q(pt2Var, gt2Var);
-        return gt2Var;
+        return "UNFINISHED";
+    }
+
+    public final boolean b() {
+        if (this.b != 0 && this.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        if (this.b == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ft2)) {
+            return false;
+        }
+        ft2 ft2Var = (ft2) obj;
+        if (this.b == ft2Var.b && txe.a(this.c, ft2Var.c) && txe.a(this.d, ft2Var.d) && txe.a(this.e, ft2Var.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    }
+
+    public final String toString() {
+        rn4 rn4Var = new rn4(this);
+        rn4Var.a(d(this.b), "statusCode");
+        rn4Var.a(this.c, "resolution");
+        rn4Var.a(this.d, "message");
+        rn4Var.a(this.e, "clientMethodKey");
+        return rn4Var.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        a1f.k(parcel, 3, this.c, i);
+        a1f.l(parcel, 4, this.d);
+        a1f.i(parcel, 5, this.e);
+        a1f.s(parcel, r);
+    }
+
+    public ft2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

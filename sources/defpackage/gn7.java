@@ -1,14 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public interface gn7 {
-    void k(int i, View view);
+import android.animation.ValueAnimator;
+public final class gn7 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zn7 b;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public gn7(zn7 zn7Var, byte b) {
+        this.a = b;
+        this.b = zn7Var;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
-
-    void q(View view, View view2, int i, int i2);
-
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zn7 zn7Var = this.b;
+        switch (b) {
+            case 0:
+                zn7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zn7Var.T0();
+                return;
+            default:
+                zn7Var.z0();
+                return;
+        }
+    }
 }

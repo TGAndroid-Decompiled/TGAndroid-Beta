@@ -1,120 +1,86 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-public final class ou6 extends h2 {
-    public static final tk3 E;
-    public static final tk3 F;
-    public static final tk3 G;
-    public static final tk3 H;
-    public static final tk3 I;
-    public static final tk3 J;
-    public static final tk3 s;
-    public static final tk3 w;
-    public static final tk3 x;
-    public static final tk3 y;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public String r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class ou6 extends c4 {
+    public final MediaInfo a;
+    public final hv6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final mf6 E = new mf6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<ou6> CREATOR = new wnd((byte) 9);
 
-    static {
-        x94 x94Var = new x94(ou6.class, "MediaHeaderBox.java");
-        s = x94Var.e(x94Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        w = x94Var.e(x94Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        J = x94Var.e(x94Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        x = x94Var.e(x94Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        y = x94Var.e(x94Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        E = x94Var.e(x94Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        F = x94Var.e(x94Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
-        x94Var.e(x94Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
-        G = x94Var.e(x94Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
-        H = x94Var.e(x94Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
-        I = x94Var.e(x94Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+    public ou6(MediaInfo mediaInfo, hv6 hv6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = hv6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ou6)) {
+            return false;
+        }
+        ou6 ou6Var = (ou6) obj;
+        if (by5.a(this.n, ou6Var.n) && txe.a(this.a, ou6Var.a) && txe.a(this.b, ou6Var.b) && txe.a(this.c, ou6Var.c) && this.d == ou6Var.d && this.e == ou6Var.e && Arrays.equals(this.f, ou6Var.f) && txe.a(this.r, ou6Var.r) && txe.a(this.s, ou6Var.s) && txe.a(this.w, ou6Var.w) && txe.a(this.x, ou6Var.x) && this.y == ou6Var.y) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = uke.b(jte.h(byteBuffer));
-            this.f = uke.b(jte.h(byteBuffer));
-            this.h = jte.g(byteBuffer);
-            this.n = jte.h(byteBuffer);
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.n;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            this.e = uke.b(jte.g(byteBuffer));
-            this.f = uke.b(jte.g(byteBuffer));
-            this.h = jte.g(byteBuffer);
-            this.n = jte.g(byteBuffer);
+            jSONObject = jSONObject2.toString();
         }
-        int f = jte.f(byteBuffer);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
-            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
-        }
-        this.r = sb.toString();
-        jte.f(byteBuffer);
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(uke.a(date));
-            byteBuffer.putLong(uke.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) uke.a(date));
-            byteBuffer.putInt((int) uke.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
-        }
-        String str = this.r;
-        if (str.getBytes().length == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < 3; i2++) {
-                i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
-            }
-            mte.d(i, byteBuffer);
-            mte.d(0, byteBuffer);
-            return;
-        }
-        no5.i(te4.y("\"", str, "\" language string isn't exactly 3 characters long!"));
-    }
-
-    @Override
-    public final long getContentSize() {
-        long j;
-        if (e() == 1) {
-            j = 32;
-        } else {
-            j = 20;
-        }
-        return j + 4;
-    }
-
-    public final String toString() {
-        t1d b = x94.b(J, this, this);
-        te9.a().getClass();
-        te9.b(b);
-        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
-        bq1.r(x94.b(s, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        bq1.r(x94.b(w, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        bq1.r(x94.b(x, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        bq1.r(x94.b(y, this, this));
-        sb.append(this.n);
-        sb.append(";language=");
-        bq1.r(x94.b(E, this, this));
-        return b10.k(sb, this.r, "]");
+        this.h = jSONObject;
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 2, this.a, i);
+        a1f.k(parcel, 3, this.b, i);
+        a1f.a(parcel, 4, this.c);
+        a1f.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        a1f.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        a1f.j(parcel, 7, this.f);
+        a1f.l(parcel, 8, this.h);
+        a1f.l(parcel, 9, this.r);
+        a1f.l(parcel, 10, this.s);
+        a1f.l(parcel, 11, this.w);
+        a1f.l(parcel, 12, this.x);
+        a1f.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        a1f.s(parcel, r);
     }
 }

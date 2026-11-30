@@ -1,64 +1,77 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowInsets;
-public final class yfa implements k05, st7, k8, l05 {
-    public final byte a;
-    public final dha b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class yfa extends l99 {
+    public final byte f3;
+    public final xga g3;
 
-    public yfa(dha dhaVar, byte b) {
-        this.a = b;
-        this.b = dhaVar;
+    public yfa(xga xgaVar, Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.f3 = b;
+        this.g3 = xgaVar;
     }
 
     @Override
-    public final t5d R(View view, t5d t5dVar) {
-        WindowInsets g = t5dVar.g();
-        dha dhaVar = this.b;
-        dhaVar.r0(g);
-        gs5 f = t5dVar.a.f(519);
-        if (!dhaVar.B2.equals(f)) {
-            dhaVar.B2 = f;
-            dhaVar.c.requestLayout();
-        }
-        return t5d.b;
-    }
-
-    @Override
-    public final int i() {
-        return brb.v0(brb.d6, this.b.J0);
-    }
-
-    @Override
-    public final void p(int i) {
-        dha dhaVar = this.b;
-        as3 as3Var = dhaVar.J2;
-        if (Build.VERSION.SDK_INT >= 31 && as3Var != null) {
-            if (nwd.a(i, 4)) {
-                as3Var.h(dhaVar.X0.e());
-            }
-            as3Var.e(dhaVar.O2, dhaVar.b.getWidth(), dhaVar.b.getHeight());
-        }
-    }
-
-    @Override
-    public final void q(KeyEvent keyEvent) {
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        dha dhaVar = this.b;
+    public final boolean H0(float f) {
+        byte b = this.f3;
+        float f2 = 58.0f;
+        xga xgaVar = this.g3;
         switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = dhaVar.E2) != null && m8Var.isShowing()) {
-                    dhaVar.E2.d(true);
+            case 0:
+                if (xgaVar.c2 && xgaVar.j2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f < gl.M(f2) + xgaVar.B2.b) {
+                    return false;
+                }
+                return true;
+            default:
+                if (xgaVar.c2 && xgaVar.j2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f < gl.M(f2) + xgaVar.B2.b) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.f3;
+        float f = 58.0f;
+        xga xgaVar = this.g3;
+        switch (b) {
+            case 0:
+                l99 l99Var = xgaVar.z1;
+                if (l99Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = xgaVar.k2;
+                    if (xgaVar.c2 && xgaVar.j2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, gl.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (l99Var.getVisibility() != 8) {
+                    canvas.restore();
                     return;
                 }
                 return;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var2 = dhaVar.E2) != null && m8Var2.isShowing()) {
-                    dhaVar.E2.d(true);
+                l99 l99Var2 = xgaVar.z1;
+                if (l99Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = xgaVar.k2;
+                    if (xgaVar.c2 && xgaVar.j2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, gl.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (l99Var2.getVisibility() != 8) {
+                    canvas.restore();
                     return;
                 }
                 return;

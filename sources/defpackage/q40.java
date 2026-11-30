@@ -1,51 +1,35 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class q40 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
-
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        mte.d(1, allocate);
-        mte.d(0, allocate);
-        mte.d(0, allocate);
-        allocate.putInt(0);
-        mte.d(this.f, allocate);
-        mte.d(this.h, allocate);
-        mte.d(0, allocate);
-        mte.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
-        }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class q40 {
+    public static void a() {
+        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
+        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
     }
 
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 28 + b;
-        if (b + 36 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
+    public static ArrayList b() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
+        int i = sharedPreferences.getInt("count", 0);
+        if (i == 0) {
+            return null;
         }
-        return j + i;
-    }
-
-    @Override
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < i; i2++) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
+                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
+                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
+                }
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+        return arrayList;
     }
 }

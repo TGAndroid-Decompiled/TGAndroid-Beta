@@ -1,28 +1,40 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
 public abstract class v8f {
-    public static boolean a(yda ydaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof ymd) {
-            collection = ((ymd) collection).zza();
-        }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > ydaVar.size()) {
-            Iterator<E> it = ydaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
+    public void a(m7f m7fVar, m7f m7fVar2) {
+        m7fVar.b = m7fVar2;
+    }
+
+    public void b(m7f m7fVar, Thread thread) {
+        m7fVar.a = thread;
+    }
+
+    public boolean c(mcf mcfVar, tje tjeVar, tje tjeVar2) {
+        synchronized (mcfVar) {
+            if (mcfVar.b == tjeVar) {
+                mcfVar.b = tjeVar2;
+                return true;
             }
-            return z;
+            return false;
         }
-        for (Object obj : collection) {
-            z |= ydaVar.remove(obj);
+    }
+
+    public boolean d(mcf mcfVar, Object obj, Object obj2) {
+        synchronized (mcfVar) {
+            if (mcfVar.a == obj) {
+                mcfVar.a = obj2;
+                return true;
+            }
+            return false;
         }
-        return z;
+    }
+
+    public boolean e(mcf mcfVar, m7f m7fVar, m7f m7fVar2) {
+        synchronized (mcfVar) {
+            if (mcfVar.c == m7fVar) {
+                mcfVar.c = m7fVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

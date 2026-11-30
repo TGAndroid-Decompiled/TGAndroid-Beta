@@ -1,34 +1,19 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class qf2 implements ResultCallback {
-    public final gg2 a;
-    public final uf2 b;
+import java.util.Comparator;
+public final class qf2 implements Comparator {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public qf2(uf2 uf2Var, gg2 gg2Var) {
-        this.b = uf2Var;
-        this.a = gg2Var;
+    public qf2(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        List list = (List) obj;
-        ArrayList d = this.a.d(7);
-        uf2 uf2Var = this.b;
-        op7.f(uf2Var.a).d(new hb2(this, d, (byte) 10));
-        uf2Var.U1 = false;
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+    public final int compare(java.lang.Object r17, java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

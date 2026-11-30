@@ -1,27 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class nl9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+import android.content.Context;
+import android.view.View;
+public final class nl9 extends sac {
+    public static final int b = 0;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    static {
+        sac.h(new sac());
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
-        }
+    @Override
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ol9) view).g((mk0) tacVar.H, (ml9) tacVar.I);
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ol9(i, kqbVar, context);
+    }
+
+    @Override
+    public final boolean f() {
         return false;
     }
 }

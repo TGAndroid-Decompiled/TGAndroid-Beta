@@ -1,57 +1,94 @@
 package defpackage;
 
+import android.os.SystemClock;
 import android.view.View;
-public final class kl implements yt3 {
-    public final byte a = 0;
-    public final float b;
-    public final Object c;
-    public final Object d;
+public final class kl {
+    public final View a;
+    public final Runnable b;
+    public int c;
+    public int d;
+    public boolean e;
+    public final short f;
+    public final t43 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    public kl(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    public kl(View view, long j, t43 t43Var) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
     }
 
-    @Override
-    public final void a(qsa qsaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z && j > 0 && !this.e) {
+            if (this.d != i) {
+                this.h = true;
+                this.d = i;
+                this.j = this.c;
+                this.i = elapsedRealtime;
+            }
+        } else {
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
+        }
+        if (this.h) {
+            float a = bwe.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                t43 t43Var = this.g;
+                if (t43Var == null) {
+                    this.c = en2.f(a, i2, i3);
+                } else {
+                    this.c = en2.f(t43Var.getInterpolation(a), i2, i3);
+                }
+            }
+            if (a >= 1.0f) {
+                this.h = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
                 if (runnable != null) {
                     runnable.run();
                 }
-                view.setTranslationX(f3);
-                view.setTag(2131296665, null);
-                view.setTag(2131296666, null);
-                return;
-            default:
-                kv4 kv4Var = (kv4) obj2;
-                hv4 hv4Var = (hv4) obj;
-                jv4 jv4Var = kv4Var.l1;
-                if (!z) {
-                    jv4Var.setTranslationY(f3);
-                    jv4Var.L = false;
-                    kv4Var.n1 = null;
-                    kv4Var.o1 = null;
-                    if (hv4Var != null) {
-                        hv4Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
         }
+        return this.c;
     }
 
-    public kl(kv4 kv4Var, float f, hv4 hv4Var) {
-        this.c = kv4Var;
-        this.b = f;
-        this.d = hv4Var;
+    public kl(View view) {
+        this.f = (short) 200;
+        this.g = t43.f;
+        this.a = view;
+        this.e = true;
+    }
+
+    public kl(View view, long j, t43 t43Var, int i) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
+    }
+
+    public kl(Runnable runnable, long j, t43 t43Var) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.b = runnable;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
     }
 }

@@ -1,93 +1,137 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class sq6 extends Binder implements dm5 {
-    public final WeakReference a;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class sq6 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final long d;
+    public final Object e;
 
-    public sq6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public sq6(ot6 ot6Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
+        this.a = (byte) 1;
+        this.b = ot6Var;
+        this.c = j;
+        this.d = j2;
+        this.e = tL_channels_getMessages;
     }
 
     @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        xjc.d();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        xjc.d();
-    }
-
-    @Override
-    public final void j(di8 di8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        xjc.d();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        di8 di8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                xjc.d();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                xjc.d();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        long j2;
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ot6 ot6Var = (ot6) obj2;
+                int[] iArr = (int[]) obj;
+                ot6Var.getClass();
+                for (int i3 = 0; i3 < 9; i3++) {
+                    if (iArr[i3] < 0) {
+                        iArr[i3] = 0;
                     }
-                    return true;
                 }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
-            }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
+                boolean z = tLObject instanceof Vector;
+                long j3 = this.c;
+                long j4 = this.d;
+                if (z) {
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
+                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
+                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
+                            i2 = 0;
+                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
+                            i2 = 1;
+                        } else {
+                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
+                                i = 2;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
+                                i = 3;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
+                                i = 4;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
+                                i = 5;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
+                                i = 6;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
+                                i = 7;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
+                                i = 8;
+                            } else {
+                                j = j3;
+                                j2 = j4;
+                                i4++;
+                                j3 = j;
+                                j4 = j2;
+                            }
+                            i2 = i;
+                        }
+                        int i5 = tL_messages_searchCounter.count;
+                        iArr[i2] = i5;
+                        long j5 = j3;
+                        long j6 = j4;
+                        ot6Var.L1(i2, i5, j5, j6);
+                        j = j5;
+                        j2 = j6;
+                        i4++;
+                        j3 = j;
+                        j4 = j2;
+                    }
+                }
+                gl.d3(new rq6(ot6Var, j3, j4, iArr, (byte) 2));
+                return;
+            case 1:
+                ot6 ot6Var2 = (ot6) obj2;
+                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
+                long j7 = this.d;
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    ot6.O1(messages_messages.messages);
+                    if (!messages_messages.messages.isEmpty()) {
+                        ot6Var2.getMessagesController().M0(Long.valueOf(this.c));
+                        ho5.S(messages_messages.messages);
+                        ot6Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
+                        ot6Var2.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                        if (!arrayList.isEmpty()) {
+                            ot6Var2.getMessagesStorage().a.c(new fr6(ot6Var2, arrayList, j7, (byte) 1));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                ot6Var2.getMessagesStorage().e2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
+                return;
+            case 2:
+                kxa kxaVar = (kxa) obj2;
+                gfc gfcVar = (gfc) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    ce7.s1(kxaVar.a).Y3((TLRPC.Updates) tLObject, false);
+                }
+                gl.d3(new e45(kxaVar, gfcVar, tL_error, tLObject, this.c, this.d));
+                return;
+            default:
+                gl.d3(new ew4((h1c) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
+                return;
         }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            di8Var = di8.CREATOR.createFromParcel(parcel);
-        } else {
-            di8Var = null;
-        }
-        j(di8Var);
-        return true;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public sq6(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.d = j2;
     }
 }

@@ -1,36 +1,27 @@
 package defpackage;
-public final class ur3 implements qr3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final vr3 d;
+public final class ur3 implements Runnable {
+    public final byte a;
+    public final wr3 b;
+    public final xr3 c;
 
-    public ur3(vr3 vr3Var, String str) {
-        this.d = vr3Var;
-        this.c = str;
+    public ur3(wr3 wr3Var, xr3 xr3Var, byte b) {
+        this.a = b;
+        this.b = wr3Var;
+        this.c = xr3Var;
     }
 
     @Override
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override
-    public final void A(boolean z) {
-    }
-
-    @Override
-    public final void N(String str) {
-    }
-
-    @Override
-    public final void l(long j, long j2) {
+    public final void run() {
+        byte b = this.a;
+        xr3 xr3Var = this.c;
+        wr3 wr3Var = this.b;
+        switch (b) {
+            case 0:
+                xr3Var.I(wr3Var.a, wr3Var.b);
+                return;
+            default:
+                xr3Var.y(wr3Var.a, wr3Var.b);
+                return;
+        }
     }
 }

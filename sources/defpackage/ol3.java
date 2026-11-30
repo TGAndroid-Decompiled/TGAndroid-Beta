@@ -1,23 +1,52 @@
 package defpackage;
-public final class ol3 implements Runnable {
-    public final byte a;
-    public final tl3 b;
 
-    public ol3(tl3 tl3Var, byte b) {
+import android.view.View;
+public final class ol3 implements View.OnClickListener {
+    public final byte a;
+    public final Runnable b;
+
+    public ol3(Runnable runnable, byte b) {
         this.a = b;
-        this.b = tl3Var;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        tl3 tl3Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                tl3Var.X(false);
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                return;
+            case 4:
+                runnable.run();
+                return;
+            case 5:
+                runnable.run();
+                return;
+            case 6:
+                runnable.run();
+                return;
+            case 7:
+                runnable.run();
+                return;
+            case 8:
+                runnable.run();
                 return;
             default:
-                tl3Var.O(true);
+                runnable.run();
                 return;
         }
     }

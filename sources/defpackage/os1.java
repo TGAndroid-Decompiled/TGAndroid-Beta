@@ -1,50 +1,80 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class os1 extends lw1 {
-    public final zv1 d;
+public final class os1 extends FrameLayout {
+    public float a;
+    public float b;
+    public final cv1 c;
 
-    public os1(zv1 zv1Var, Context context) {
-        super(context);
-        this.d = zv1Var;
+    public os1(cv1 cv1Var, Activity activity) {
+        super(activity);
+        this.c = cv1Var;
+        setOnLongClickListener(new ys(this, (byte) 2));
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        zv1 zv1Var = this.d;
-        ns1 ns1Var = zv1Var.a0;
-        if (ns1Var != null) {
-            ns1Var.invalidate();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        cv1 cv1Var = this.c;
+        if (view == cv1Var.O2) {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), gl.M(48.0f));
         }
-        if (getVisibility() != 8) {
-            zv1Var.H7(true);
-            FrameLayout frameLayout = zv1Var.R;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
+        qoa[] qoaVarArr = cv1Var.S2;
+        if (view != qoaVarArr[0] && view != qoaVarArr[1]) {
+            boolean drawChild = super.drawChild(canvas, view, j);
+            if (view == cv1Var.O2) {
+                canvas.restore();
             }
-            zv1Var.O7();
-            zv1Var.Q7();
-            View view = zv1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
+            return drawChild;
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth() - gl.M(38.0f), getMeasuredHeight());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        cv1 cv1Var = this.c;
+        if (cv1Var.P2) {
+            int i3 = 0;
+            while (true) {
+                AnimatorSet[] animatorSetArr = cv1Var.W2;
+                if (i3 < animatorSetArr.length) {
+                    AnimatorSet animatorSet = animatorSetArr[i3];
+                    if (animatorSet != null) {
+                        animatorSet.start();
+                    }
+                    i3++;
+                } else {
+                    cv1Var.P2 = false;
+                    return;
+                }
             }
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i == 8 && (frameLayout = this.d.R) != null) {
-            frameLayout.setTranslationY(0.0f);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.a = motionEvent.getY();
+        int action = motionEvent.getAction();
+        cv1 cv1Var = this.c;
+        if (action == 1) {
+            cv1Var.finishPreviewFragment();
+        } else if (motionEvent.getAction() == 2) {
+            float f = this.b - this.a;
+            cv1Var.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.b = this.a;
+            }
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -2,67 +2,51 @@ package defpackage;
 
 import sun.misc.Unsafe;
 public abstract class vxd {
-    public static cf3 a(az2 az2Var, kt4 kt4Var) {
-        ?? c2Var = new c2(wge.b(az2Var, z34.a), true);
-        c2Var.R(dz2.a, c2Var, kt4Var);
-        return c2Var;
-    }
-
-    public static pta b(az2 az2Var, kt4 kt4Var) {
-        ?? c2Var = new c2(wge.b(az2Var, z34.a), true);
-        c2Var.R(dz2.a, c2Var, kt4Var);
-        return c2Var;
-    }
-
-    public static final Object c(sy2 sy2Var, kt4 kt4Var, fy2 fy2Var) {
-        sy2 a;
+    public static final xa1 a(ix2 ix2Var) {
         Unsafe unsafe;
-        long j;
-        sy2 context = fy2Var.getContext();
-        if (!((Boolean) sy2Var.fold(Boolean.FALSE, new eo2((byte) 2))).booleanValue()) {
-            a = context.plus(sy2Var);
-        } else {
-            a = wge.a(context, sy2Var, false);
+        xa1 xa1Var;
+        xa1 xa1Var2;
+        if (!(ix2Var instanceof ip3)) {
+            return new xa1(1, ix2Var);
         }
-        qte.a(a);
-        if (a == context) {
-            cx9 cx9Var = new cx9(fy2Var, a);
-            return j5f.a(cx9Var, cx9Var, kt4Var);
-        }
-        yk2 yk2Var = yk2.b;
-        if (pt5.a(a.get(yk2Var), context.get(yk2Var))) {
-            acc accVar = new acc(fy2Var, a);
-            sy2 sy2Var2 = accVar.d;
-            Object c = lld.c(sy2Var2, null);
-            try {
-                return j5f.a(accVar, accVar, kt4Var);
-            } finally {
-                lld.a(sy2Var2, c);
+        ip3 ip3Var = (ip3) ix2Var;
+        long j = ip3.n;
+        loop0: while (true) {
+            unsafe = ex.a;
+            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
+            xa1Var = null;
+            px5 px5Var = iac.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(ip3Var, j, px5Var);
+                xa1Var2 = null;
+                break;
+            } else if (objectVolatile instanceof xa1) {
+                do {
+                    unsafe = ex.a;
+                    if (unsafe.compareAndSwapObject(ip3Var, ip3.n, objectVolatile, px5Var)) {
+                        xa1Var2 = (xa1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(ip3Var, j) == objectVolatile);
+            } else if (objectVolatile != px5Var && !(objectVolatile instanceof Throwable)) {
+                kr5.h(objectVolatile, "Inconsistent state ");
+                return null;
             }
         }
-        cx9 cx9Var2 = new cx9(fy2Var, a);
-        try {
-            tac.c(hte.a(((qg0) kt4Var).create(cx9Var2, cx9Var2)), icc.a);
-            do {
-                unsafe = fy.a;
-                j = gq3.f;
-                int intVolatile = unsafe.getIntVolatile(cx9Var2, j);
-                if (intVolatile != 0) {
-                    if (intVolatile == 2) {
-                        Object a2 = mid.a(cx9Var2.v());
-                        if (a2 instanceof er2) {
-                            throw ((er2) a2).a;
-                        }
-                        return a2;
-                    }
-                    okb.g("Already suspended");
-                    return null;
-                }
-            } while (!unsafe.compareAndSwapInt(cx9Var2, j, 0, 1));
-            return bz2.a;
-        } catch (Throwable th) {
-            cx9Var2.resumeWith(new ah9(th));
-            throw th;
+        if (xa1Var2 != null) {
+            long j2 = xa1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(xa1Var2, j2);
+            if ((objectVolatile2 instanceof fq2) && ((fq2) objectVolatile2).d != null) {
+                xa1Var2.n();
+            } else {
+                unsafe.putIntVolatile(xa1Var2, xa1.f, 536870911);
+                unsafe.putObjectVolatile(xa1Var2, j2, h9.a);
+                xa1Var = xa1Var2;
+            }
+            if (xa1Var != null) {
+                return xa1Var;
+            }
         }
+        return new xa1(2, ix2Var);
     }
 }

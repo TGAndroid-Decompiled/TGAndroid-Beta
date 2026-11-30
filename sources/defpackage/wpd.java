@@ -1,38 +1,17 @@
 package defpackage;
-public abstract class wpd {
-    public static final int[] a;
-    public static final int[] b;
+public final class wpd implements us7 {
+    public static final wpd a = new Object();
 
     static {
-        int[] iArr = new int[gtd.values().length];
-        b = iArr;
-        try {
-            iArr[gtd.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        try {
-            b[gtd.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            gtd gtdVar = gtd.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[um8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw new ClassCastException();
     }
 }

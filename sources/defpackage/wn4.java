@@ -1,20 +1,20 @@
 package defpackage;
-public final class wn4 extends gy2 {
-    public Object a;
-    public int b;
-    public final nz6 c;
-    public nz6 d;
-    public qn4 e;
+public final class wn4 extends jx2 {
+    public xn4 a;
+    public Object b;
+    public Object c;
+    public final xn4 d;
+    public int e;
 
-    public wn4(nz6 nz6Var, fy2 fy2Var) {
-        super(fy2Var);
-        this.c = nz6Var;
+    public wn4(xn4 xn4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = xn4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.j(null, this);
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

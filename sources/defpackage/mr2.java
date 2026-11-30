@@ -1,33 +1,37 @@
 package defpackage;
 
-import java.util.UUID;
-public final class mr2 implements us4 {
-    public final byte a;
-    public final Object b;
+import java.util.List;
+public final class mr2 implements vaa {
+    public final vaa a;
+    public final op5 b;
 
-    public mr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mr2(vaa vaaVar, List list) {
+        this.a = vaaVar;
+        this.b = op5.q(list);
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vr2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((qk4) obj).a.await();
-                return icc.a;
-            default:
-                ((xfc) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
-        }
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override
+    public final long h() {
+        return this.a.h();
+    }
+
+    @Override
+    public final boolean s(bc6 bc6Var) {
+        return this.a.s(bc6Var);
+    }
+
+    @Override
+    public final long t() {
+        return this.a.t();
+    }
+
+    @Override
+    public final void u(long j) {
+        this.a.u(j);
     }
 }

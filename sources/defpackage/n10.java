@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-public final class n10 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
+import android.app.Activity;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class n10 extends m49 {
+    public final i20 E;
+    public float r;
+    public float s;
+    public boolean w;
+    public final p1 x;
+    public final float y;
 
-    public final void a(TextureView textureView) {
-        TextureView textureView2 = (TextureView) this.a;
-        if (textureView2 != textureView) {
-            if (textureView2 != null) {
-                ViewParent parent = textureView2.getParent();
-                if (parent instanceof ViewGroup) {
-                    ((ViewGroup) parent).removeView((TextureView) this.a);
-                }
-                this.a = null;
-            }
-            this.d = false;
-            this.a = textureView;
-            gl3 gl3Var = (gl3) this.b;
-            if (gl3Var != null) {
-                gl3Var.a(textureView);
-            }
-        }
+    public n10(i20 i20Var, Activity activity, float f) {
+        super(activity);
+        this.E = i20Var;
+        this.y = f;
+        this.x = new p1(this, (byte) 3);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n10.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

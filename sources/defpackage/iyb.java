@@ -1,46 +1,35 @@
 package defpackage;
-public enum iyb extends szb {
+public enum iyb extends izb {
     public iyb() {
-        super("AttributeValue_singleQuoted", 38);
+        super("CommentEndDash", 47);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        String g = il1Var.g(szb.F0);
-        int length = g.length();
-        xwb xwbVar = cxbVar.i;
-        if (length > 0) {
-            xwbVar.w(g);
-        } else {
-            xwbVar.j = true;
-        }
-        char d = il1Var.d();
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char d = kk1Var.d();
+        hyb hybVar = izb.k0;
         if (d != 0) {
-            if (d != 65535) {
-                if (d != '&') {
-                    if (d != '\'') {
-                        cxbVar.i.v(d);
-                        return;
-                    } else {
-                        cxbVar.c = szb.e0;
-                        return;
-                    }
-                }
-                int[] c = cxbVar.c('\'', true);
-                xwb xwbVar2 = cxbVar.i;
-                if (c != null) {
-                    xwbVar2.x(c);
-                    return;
-                } else {
-                    xwbVar2.v('&');
+            if (d != '-') {
+                if (d != 65535) {
+                    StringBuilder sb = iwbVar.e;
+                    sb.append('-');
+                    sb.append(d);
+                    swbVar.c = hybVar;
                     return;
                 }
+                swbVar.l(this);
+                swbVar.i();
+                swbVar.c = izb.a;
+                return;
             }
-            cxbVar.l(this);
-            cxbVar.c = szb.a;
+            swbVar.c = izb.m0;
             return;
         }
-        cxbVar.m(this);
-        cxbVar.i.v((char) 65533);
+        swbVar.m(this);
+        StringBuilder sb2 = iwbVar.e;
+        sb2.append('-');
+        sb2.append((char) 65533);
+        swbVar.c = hybVar;
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
-public final class lt5 extends qn5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public lt5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class lt5 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lt5.class == obj.getClass()) {
-                lt5 lt5Var = (lt5) obj;
-                if (this.c.equals(lt5Var.c) && this.b.equals(lt5Var.b) && this.d.equals(lt5Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + ht2.j(ht2.j(527, 31, this.b), 31, this.c);
+    public lt5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt5.run():void");
+    }
+
+    public lt5(Object obj, Object obj2, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = user;
     }
 }

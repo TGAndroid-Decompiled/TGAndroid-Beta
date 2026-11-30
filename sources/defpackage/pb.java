@@ -1,63 +1,66 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_payments;
-public final class pb implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pb implements RequestDelegate {
     public final byte a;
-    public final cc b;
+    public final bc b;
+    public final hd c;
 
-    public pb(cc ccVar, byte b) {
+    public pb(bc bcVar, hd hdVar, byte b) {
         this.a = b;
-        this.b = ccVar;
+        this.b = bcVar;
+        this.c = hdVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        String str = null;
-        cc ccVar = this.b;
-        switch (b) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                Activity parentActivity = ccVar.getParentActivity();
-                if (!ccVar.Z && ccVar.b0.end_date == 0) {
-                    i = 2131754320;
-                } else {
-                    i = 2131754307;
-                }
-                m11.u(parentActivity, nd6.M0(i, null));
-                return;
-            case 1:
-                ub ubVar = ccVar.W;
-                int i2 = ccVar.b0.end_date;
-                if (i2 != 0) {
-                    str = w5a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
-                }
-                ubVar.g(str, true);
-                if (ccVar.b0.end_date != 0 && ccVar.e0) {
-                    hm.d3(ccVar.Y, 1000L);
-                    return;
-                }
+                final bc bcVar = this.b;
+                bcVar.getClass();
+                final hd hdVar = this.c;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        hd hdVar2 = hdVar;
+                        bc bcVar2 = bcVar;
+                        switch (b) {
+                            case 0:
+                                bcVar2.E0(hdVar2, tLObject2, tL_error2);
+                                return;
+                            default:
+                                bcVar2.H0(hdVar2, tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = ccVar.getMessagesController().p1(ccVar.S);
-                TL_payments.starRefProgram starrefprogram = ccVar.b0;
-                updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
-                int i3 = starrefprogram.duration_months;
-                updatestarrefprogram.duration_months = i3;
-                int i4 = updatestarrefprogram.flags;
-                if (i3 > 0) {
-                    updatestarrefprogram.flags = i4 | 1;
-                    starrefprogram.duration_months = i3 | 1;
-                } else {
-                    updatestarrefprogram.flags = i4 & (-2);
-                    starrefprogram.duration_months = i3 & (-2);
-                }
-                ie ieVar = new ie(3, null, ccVar.getParentActivity());
-                ieVar.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, ieVar, (byte) 1));
+                final bc bcVar2 = this.b;
+                final hd hdVar2 = this.c;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        hd hdVar22 = hdVar2;
+                        bc bcVar22 = bcVar2;
+                        switch (b) {
+                            case 0:
+                                bcVar22.E0(hdVar22, tLObject2, tL_error2);
+                                return;
+                            default:
+                                bcVar22.H0(hdVar22, tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

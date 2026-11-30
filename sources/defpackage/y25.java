@@ -1,49 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class y25 {
-    public static y25 b;
-    public final Context a;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class y25 implements zec {
+    public final byte a;
+    public final c b;
 
-    public y25(Context context) {
-        this.a = context.getApplicationContext();
+    public y25(c cVar, byte b) {
+        this.a = b;
+        this.b = cVar;
     }
 
-    public static y25 a(Context context) {
-        y25 y25Var;
-        hze.h(context);
-        synchronized (y25.class) {
-            y25Var = b;
-            if (y25Var == null) {
-                gdf.a(context);
-                y25Var = new y25(context);
-                b = y25Var;
-            }
-        }
-        return y25Var;
-    }
-
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y25.b(android.content.pm.PackageInfo, boolean):boolean");
-    }
-
-    public static wue c(PackageInfo packageInfo, wue... wueVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            d0f d0fVar = new d0f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < wueVarArr.length; i++) {
-                if (wueVarArr[i].equals(d0fVar)) {
-                    return wueVarArr[i];
+    @Override
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
                 }
-            }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.T();
+                    return;
+                }
+                return;
+            case 1:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.C = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    if (tL_error2 != null) {
+                        str = tL_error2.text;
+                    }
+                    sb.append(str);
+                    c.m(sb.toString());
+                    return;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (walletState instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.WalletState walletState2 = cVar.e;
+                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                        if (currentTimeMillis - cVar.k < 30000) {
+                            tL_walletState2.balance = tL_walletState.balance;
+                        } else {
+                            cVar.l = false;
+                        }
+                        cVar.e = walletState;
+                        cVar.V();
+                        cVar.T();
+                        return;
+                    }
+                }
+                cVar.l = false;
+                cVar.e = walletState;
+                cVar.V();
+                cVar.T();
+                return;
+            default:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (updates == null) {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    if (tL_error3 != null) {
+                        str = tL_error3.text;
+                    }
+                    sb2.append(str);
+                    c.m(sb2.toString());
+                    return;
+                }
+                Utilities.d.c(new pf4(cVar, updates, (byte) 15));
+                return;
         }
-        return null;
     }
 }

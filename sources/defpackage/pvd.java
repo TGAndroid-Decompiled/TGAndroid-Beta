@@ -1,15 +1,17 @@
 package defpackage;
+public final class pvd implements us7 {
+    public static final pvd a = new Object();
 
-import dalvik.system.PathClassLoader;
-public final class pvd extends PathClassLoader {
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

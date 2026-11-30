@@ -1,15 +1,50 @@
 package defpackage;
-public final class kj6 implements mfc {
-    public final byte a;
-    public final kp7 b;
 
-    public kj6(kp7 kp7Var, byte b) {
-        this.a = b;
-        this.b = kp7Var;
+import android.media.LoudnessCodecController;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class kj6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
+
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
+            return;
+        }
+        yye.p(this.a.add(mediaCodec));
     }
 
-    @Override
-    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kj6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
+    }
+
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
+            loudnessCodecController.removeMediaCodec(mediaCodec);
+        }
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, wo3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

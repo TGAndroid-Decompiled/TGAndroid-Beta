@@ -1,22 +1,17 @@
 package defpackage;
+public final class ave implements us7 {
+    public static final ave a = new Object();
 
-import android.os.Parcel;
-public abstract class ave extends d7d implements g0f {
-    public ave() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        rod.b(parcel);
-        t((xde) rod.a(parcel, xde.CREATOR));
-        return true;
+        throw new ClassCastException();
     }
 }

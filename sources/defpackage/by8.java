@@ -1,30 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-public final class by8 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
+import android.graphics.Paint;
+public final class by8 {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    public by8(e eVar, TL_wallet.card cardVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new jxc(eVar.getCurrentAccount(), cardVar.address));
-                return;
-            default:
-                eVar.presentFragment(new jxc(eVar.getCurrentAccount(), cardVar.address));
-                return;
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
         }
     }
 }

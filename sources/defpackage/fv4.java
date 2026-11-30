@@ -1,4 +1,6 @@
 package defpackage;
-public interface fv4 {
-    boolean a(lq6 lq6Var);
+public final class fv4 implements d08 {
+    static {
+        e84.a();
+    }
 }

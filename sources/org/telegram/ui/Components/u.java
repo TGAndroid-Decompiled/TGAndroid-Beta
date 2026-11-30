@@ -29,31 +29,31 @@ public final class u extends FrameLayout {
         boolean z2;
         ThemeEditorView.EditorAlert editorAlert = this.d;
         Drawable drawable = editorAlert.x1;
-        int L = hm.L(6.0f) + (editorAlert.y1 - editorAlert.t0);
-        int L2 = (editorAlert.y1 - editorAlert.t0) - hm.L(13.0f);
-        int L3 = hm.L(30.0f) + getMeasuredHeight();
+        int M = gl.M(6.0f) + (editorAlert.y1 - editorAlert.t0);
+        int M2 = (editorAlert.y1 - editorAlert.t0) - gl.M(13.0f);
+        int M3 = gl.M(30.0f) + getMeasuredHeight();
         int i2 = editorAlert.t0;
-        int i3 = L3 + i2;
+        int i3 = M3 + i2;
         boolean z3 = true;
         if (!editorAlert.W) {
-            int i4 = hm.m;
-            L2 += i4;
-            L += i4;
+            int i4 = gl.m;
+            M2 += i4;
+            M += i4;
             i3 -= i4;
             int i5 = i4 << 1;
-            if (L2 + i2 < i5) {
-                int min = Math.min(i4, (i5 - L2) - i2);
-                L2 -= min;
+            if (M2 + i2 < i5) {
+                int min = Math.min(i4, (i5 - M2) - i2);
+                M2 -= min;
                 i3 += min;
-                f = 1.0f - Math.min(1.0f, (min << 1) / hm.m);
+                f = 1.0f - Math.min(1.0f, (min << 1) / gl.m);
             } else {
                 f = 1.0f;
             }
             int i6 = editorAlert.t0;
-            int i7 = L2 + i6;
-            int i8 = hm.m;
+            int i7 = M2 + i6;
+            int i8 = gl.m;
             if (i7 < i8) {
-                i = Math.min(i8, (i8 - L2) - i6);
+                i = Math.min(i8, (i8 - M2) - i6);
             } else {
                 i = 0;
             }
@@ -61,25 +61,25 @@ public final class u extends FrameLayout {
             i = 0;
             f = 1.0f;
         }
-        drawable.setBounds(0, L2, getMeasuredWidth(), i3);
+        drawable.setBounds(0, M2, getMeasuredWidth(), i3);
         drawable.draw(canvas);
         int i9 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
         RectF rectF = this.b;
         if (i9 != 0) {
-            brb.s0.setColor(-1);
-            rectF.set(editorAlert.u0, editorAlert.t0 + L2, getMeasuredWidth() - editorAlert.u0, hm.L(24.0f) + editorAlert.t0 + L2);
-            canvas.drawRoundRect(rectF, hm.L(12.0f) * f, hm.L(12.0f) * f, brb.s0);
+            pqb.s0.setColor(-1);
+            rectF.set(editorAlert.u0, editorAlert.t0 + M2, getMeasuredWidth() - editorAlert.u0, gl.M(24.0f) + editorAlert.t0 + M2);
+            canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, pqb.s0);
         }
-        int L4 = hm.L(36.0f);
-        rectF.set((getMeasuredWidth() - L4) / 2, L, (getMeasuredWidth() + L4) / 2, hm.L(4.0f) + L);
-        brb.s0.setColor(-1973016);
-        brb.s0.setAlpha((int) (editorAlert.m1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), brb.s0);
+        int M4 = gl.M(36.0f);
+        rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, gl.M(4.0f) + M);
+        pqb.s0.setColor(-1973016);
+        pqb.s0.setAlpha((int) (editorAlert.m1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
         if (i > 0) {
-            brb.s0.setColor(brb.w0(null, brb.h5, false));
-            canvas.drawRect(editorAlert.u0, hm.m - i, getMeasuredWidth() - editorAlert.u0, hm.m, brb.s0);
+            pqb.s0.setColor(pqb.w0(null, pqb.h5, false));
+            canvas.drawRect(editorAlert.u0, gl.m - i, getMeasuredWidth() - editorAlert.u0, gl.m, pqb.s0);
         }
-        if (i > hm.m / 2) {
+        if (i > gl.m / 2) {
             z = true;
         } else {
             z = false;
@@ -88,21 +88,21 @@ public final class u extends FrameLayout {
         if (bool != null && bool.booleanValue() == z) {
             return;
         }
-        int i10 = brb.h5;
+        int i10 = pqb.h5;
         int i11 = ThemeEditorView.EditorAlert.G1;
-        if (hm.B(brb.v0(i10, editorAlert.J0)) > 0.721f) {
+        if (gl.B(pqb.v0(i10, editorAlert.J0)) > 0.721f) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (hm.B(brb.v(brb.v0(brb.s8, editorAlert.J0), 855638016)) <= 0.721f) {
+        if (gl.B(pqb.v(pqb.v0(pqb.s8, editorAlert.J0), 855638016)) <= 0.721f) {
             z3 = false;
         }
         this.c = Boolean.valueOf(z);
         if (!z) {
             z2 = z3;
         }
-        hm.n3(editorAlert.getWindow(), z2);
+        gl.o3(editorAlert.getWindow(), z2);
     }
 
     @Override
@@ -134,14 +134,14 @@ public final class u extends FrameLayout {
         if (!editorAlert.W) {
             this.a = true;
             int i4 = editorAlert.u0;
-            setPadding(i4, hm.m, i4, 0);
+            setPadding(i4, gl.m, i4, 0);
             this.a = false;
         }
-        int L = (hm.L(8.0f) + (size2 - hm.m)) - Math.min(size, size2 - hm.m);
-        if (vVar.getPaddingTop() != L) {
+        int M = (gl.M(8.0f) + (size2 - gl.m)) - Math.min(size, size2 - gl.m);
+        if (vVar.getPaddingTop() != M) {
             this.a = true;
             vVar.getPaddingTop();
-            vVar.setPadding(0, L, 0, hm.L(48.0f));
+            vVar.setPadding(0, M, 0, gl.M(48.0f));
             if (editorAlert.l1.getVisibility() == 0) {
                 editorAlert.setScrollOffsetY(vVar.getPaddingTop());
                 editorAlert.A1 = 0;

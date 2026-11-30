@@ -1,151 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class c57 implements v53 {
-    public static final qs2 b = new qs2(new d61(new p41((byte) 14), vm7.b), new d61(new p41((byte) 15), vm7.c));
-    public final ArrayList a = new ArrayList();
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class c57 extends fl1 {
+    public final TextPaint A2;
+    public final e57 B2;
+    public final xl0 z2;
+
+    public c57(e57 e57Var, Context context, g57 g57Var) {
+        super(g57Var, context, false);
+        this.B2 = e57Var;
+        this.z2 = new xl0(e57Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(gl.o());
+        textPaint.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
+        textPaint.setColor(-1);
+    }
 
     @Override
-    public final long a(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            long j3 = ((w53) arrayList.get(i)).b;
-            long j4 = ((w53) arrayList.get(i)).d;
-            if (j < j3) {
-                if (j2 == -9223372036854775807L) {
-                    j2 = j3;
-                } else {
-                    j2 = Math.min(j2, j3);
-                }
-            } else {
-                if (j < j4) {
-                    if (j2 == -9223372036854775807L) {
-                        j2 = j4;
-                    } else {
-                        j2 = Math.min(j2, j4);
+    public final Paint Q(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                ry7 ry7Var = this.B2.h;
+                ry7Var.x0 = true;
+                boolean z = ry7Var.D0;
+                xl0 xl0Var = this.z2;
+                if (xl0Var.r != z) {
+                    xl0Var.r = z;
+                    if (xl0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (xl0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        gl.m2(colorMatrix, f);
+                        if (xl0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        gl.h(colorMatrix, f2);
+                        xl0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        xl0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                     }
                 }
-                i++;
-            }
-        }
-        if (j2 != -9223372036854775807L) {
-            return j2;
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final boolean b(w53 w53Var, long j) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        long j2 = w53Var.b;
-        if (j2 != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        kze.f(z);
-        if (w53Var.c != -9223372036854775807L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        kze.f(z2);
-        if (j2 <= j && j < w53Var.d) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((w53) arrayList.get(size)).b) {
-                arrayList.add(size + 1, w53Var);
-                return z3;
-            }
-        }
-        arrayList.add(0, w53Var);
-        return z3;
-    }
-
-    @Override
-    public final kq5 c(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((w53) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    w53 w53Var = (w53) arrayList.get(i);
-                    if (j >= w53Var.b && j < w53Var.d) {
-                        arrayList2.add(w53Var);
-                    }
-                    if (j < w53Var.b) {
-                        break;
-                    }
+                Paint c = xl0Var.c(1.0f);
+                if (c != null) {
+                    return c;
                 }
-                bc9 w = kq5.w(b, arrayList2);
-                hq5 p = kq5.p();
-                for (int i2 = 0; i2 < w.d; i2++) {
-                    p.d(((w53) w.get(i2)).a);
-                }
-                return p.f();
             }
+            return super.Q(str);
         }
-        iq5 iq5Var = kq5.b;
-        return bc9.e;
-    }
-
-    @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((w53) arrayList.get(0)).b) {
-                long j2 = ((w53) arrayList.get(0)).b;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    long j3 = ((w53) arrayList.get(i)).b;
-                    long j4 = ((w53) arrayList.get(i)).d;
-                    if (j4 <= j) {
-                        j2 = Math.max(j2, j4);
-                    } else if (j3 > j) {
-                        break;
-                    } else {
-                        j2 = Math.max(j2, j3);
-                    }
-                }
-                return j2;
-            }
-            return -9223372036854775807L;
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void e(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i < arrayList.size()) {
-                int i2 = (j > ((w53) arrayList.get(i)).b ? 1 : (j == ((w53) arrayList.get(i)).b ? 0 : -1));
-                if (i2 > 0 && j > ((w53) arrayList.get(i)).d) {
-                    arrayList.remove(i);
-                    i--;
-                } else if (i2 < 0) {
-                    return;
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+        return this.A2;
     }
 }

@@ -1,53 +1,39 @@
 package defpackage;
+public final class hl1 implements yec {
+    public final byte a;
+    public final cv1 b;
 
-import java.util.Iterator;
-public final class hl1 implements Iterable {
-    public final char a;
-    public final char b;
-
-    static {
-        new hl1((char) 1, (char) 0);
-    }
-
-    public hl1(char c, char c2) {
-        this.a = c;
-        this.b = (char) sze.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof hl1) {
-            char c = this.a;
-            char c2 = this.b;
-            if (pt5.b(c, c2) > 0) {
-                hl1 hl1Var = (hl1) obj;
-                if (pt5.b(hl1Var.a, hl1Var.b) > 0) {
-                    return true;
-                }
-            }
-            hl1 hl1Var2 = (hl1) obj;
-            if (c == hl1Var2.a && c2 == hl1Var2.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (pt5.b(c, c2) > 0) {
-            return -1;
-        }
-        return (c * 31) + c2;
+    public hl1(cv1 cv1Var, byte b) {
+        this.a = b;
+        this.b = cv1Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new gl1(this.a, this.b);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+    public final Object run() {
+        byte b = this.a;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                return cv1Var.getSimpleMenuOverlay();
+            default:
+                if (l96.e(65536) && xpb.c()) {
+                    xpb xpbVar = cv1Var.y0;
+                    if (xpbVar == null || xpbVar.e) {
+                        if (cv1Var.getParentActivity() != null && xpb.c() && cv1Var.A0 != null && cv1Var.m1 != null) {
+                            xpb xpbVar2 = cv1Var.y0;
+                            if (xpbVar2 != null) {
+                                gl.C2(xpbVar2);
+                            }
+                            xpb xpbVar3 = new xpb(cv1Var.getParentActivity(), new lj1(cv1Var, r1, (byte) 4));
+                            cv1Var.y0 = xpbVar3;
+                            xpb[] xpbVarArr = {xpbVar3};
+                            qt1 qt1Var = cv1Var.m1;
+                            qt1Var.addView(xpbVar3, qt1Var.indexOfChild(cv1Var.A0) + 1, que.c(-1.0f, -1));
+                        }
+                    }
+                    return cv1Var.y0;
+                }
+                return null;
+        }
     }
 }

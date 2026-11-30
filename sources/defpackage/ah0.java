@@ -1,84 +1,55 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class ah0 implements r21 {
-    public final byte a;
-    public final e b;
-
-    public ah0(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-    }
+import java.nio.ByteBuffer;
+public final class ah0 extends ba3 {
+    public long r;
+    public int s;
+    public byte w;
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        return true;
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(v31 v31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return hm.n;
+    public final boolean e(ba3 ba3Var) {
+        ByteBuffer byteBuffer;
+        yye.f(!ba3Var.getFlag(1073741824));
+        yye.f(!ba3Var.hasSupplementalData());
+        yye.f(!ba3Var.isEndOfStream());
+        if (f()) {
+            if (this.s < this.w) {
+                ByteBuffer byteBuffer2 = ba3Var.c;
+                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                        return false;
+                    }
                 }
-                return 0;
-            default:
-                return eVar.getBottomInset();
+            } else {
+                return false;
+            }
         }
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = ba3Var.e;
+            if (ba3Var.isKeyFrame()) {
+                setFlags(1);
+            }
+        }
+        ByteBuffer byteBuffer3 = ba3Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = ba3Var.e;
+        return true;
     }
 
-    @Override
-    public final boolean f(int i) {
-        byte b = this.a;
+    public final boolean f() {
+        if (this.s > 0) {
+            return true;
+        }
         return false;
-    }
-
-    @Override
-    public final void g(v31 v31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(v31 v31Var) {
-    }
-
-    private final void l(v31 v31Var) {
-    }
-
-    private final void m(v31 v31Var) {
-    }
-
-    private final void n(v31 v31Var) {
     }
 }

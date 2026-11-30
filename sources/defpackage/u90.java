@@ -1,29 +1,41 @@
 package defpackage;
+public final class u90 extends l84 {
+    public final Integer a;
 
-import java.util.List;
-public final class u90 {
-    public w90 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public w03 e;
-    public List f;
-    public int g;
-    public byte h;
+    public u90(Integer num) {
+        this.a = num;
+    }
 
-    public final v90 a() {
-        w90 w90Var;
-        if (this.h == 1 && (w90Var = this.a) != null) {
-            return new v90(w90Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
+        if (!(obj instanceof l84)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
+        Integer num = this.a;
+        u90 u90Var = (u90) ((l84) obj);
+        if (num == null) {
+            if (u90Var.a == null) {
+                return true;
+            }
+            return false;
         }
-        okb.g(ht2.o("Missing required properties:", sb));
-        return null;
+        return num.equals(u90Var.a);
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        return 1000003 ^ hashCode;
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

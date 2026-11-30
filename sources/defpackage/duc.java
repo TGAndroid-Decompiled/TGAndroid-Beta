@@ -1,35 +1,13 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class duc extends FrameLayout {
-    private final Path a;
-
-    public duc(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
-    }
+public final class duc {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

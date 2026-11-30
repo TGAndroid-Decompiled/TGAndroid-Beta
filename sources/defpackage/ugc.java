@@ -1,4 +1,26 @@
 package defpackage;
-public abstract class ugc extends ug9 {
-    public static final int a = 0;
+
+import org.telegram.messenger.video.VideoAds;
+public final class ugc implements Runnable {
+    public final byte a;
+    public final VideoAds b;
+
+    public ugc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.n(videoAds);
+                return;
+        }
+    }
 }

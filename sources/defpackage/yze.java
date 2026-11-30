@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class yze extends d7d implements i4f {
-    public static final int b = 0;
+public abstract class yze {
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

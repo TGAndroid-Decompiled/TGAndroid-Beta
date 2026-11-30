@@ -1,58 +1,23 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class pt5 {
-    public static final lc a = new lc((byte) 1);
+import androidx.recyclerview.widget.RecyclerView;
+public final class pt5 extends da9 {
+    public final a66 a;
+    public final bu5 b;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
+    public pt5(bu5 bu5Var, a66 a66Var) {
+        this.b = bu5Var;
+        this.a = a66Var;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
-    }
-
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        kv2 kv2Var = new kv2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        lc lcVar = a;
-        task.continueWithTask(lcVar, kv2Var);
-        task2.continueWithTask(lcVar, kv2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        bu5 bu5Var = this.b;
+        bu5Var.J0();
+        if (bu5Var.L1 && !bu5Var.K1) {
+            if (bu5Var.M1 - this.a.M0() < 10) {
+                bu5Var.F0();
             }
         }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(te4.y("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, pt5.class.getName());
-        throw runtimeException;
     }
 }

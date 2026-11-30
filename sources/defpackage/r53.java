@@ -1,91 +1,41 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.view.animation.Interpolator;
-import android.view.animation.PathInterpolator;
-public final class r53 implements Interpolator {
-    public static final r53 f = new r53(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final r53 g = new r53(0.0d, 0.0d, 0.58d, 1.0d);
-    public static final r53 h = new r53(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final r53 i = new r53(0.42d, 0.0d, 1.0d, 1.0d);
-    public static final r53 j = new r53(0.42d, 0.0d, 0.58d, 1.0d);
-    public static final r53 k = new r53(0.34d, 1.56d, 0.64d, 1.0d);
-    public static final PathInterpolator l;
-    public final PointF a;
-    public final PointF b;
-    public final PointF c;
-    public final PointF d;
-    public final PointF e;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class r53 extends ImageView {
+    public final byte a = 1;
+    public Object b;
+    public final ViewGroup c;
 
-    static {
-        new PathInterpolator(rye.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
-        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
-        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
-    }
-
-    public r53(float f2, float f3, float f4, float f5) {
-        PointF pointF = new PointF(f2, f3);
-        PointF pointF2 = new PointF(f4, f5);
-        this.c = new PointF();
-        this.d = new PointF();
-        this.e = new PointF();
-        float f6 = pointF.x;
-        if (f6 >= 0.0f && f6 <= 1.0f) {
-            float f7 = pointF2.x;
-            if (f7 >= 0.0f && f7 <= 1.0f) {
-                this.a = pointF;
-                this.b = pointF2;
-                return;
-            }
-            no5.i("endX value must be in the range [0, 1]");
-            throw null;
-        }
-        no5.i("startX value must be in the range [0, 1]");
-        throw null;
+    public r53(t53 t53Var, Context context, hk4 hk4Var) {
+        super(context);
+        this.c = t53Var;
+        this.b = hk4Var;
     }
 
     @Override
-    public final float getInterpolation(float f2) {
-        PointF pointF;
-        PointF pointF2;
-        PointF pointF3;
-        PointF pointF4;
-        PointF pointF5;
-        int i2 = 1;
-        float f3 = f2;
-        while (true) {
-            pointF = this.b;
-            pointF2 = this.a;
-            pointF3 = this.c;
-            pointF4 = this.d;
-            pointF5 = this.e;
-            if (i2 >= 14) {
-                break;
-            }
-            float f4 = pointF2.x * 3.0f;
-            pointF5.x = f4;
-            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
-            pointF4.x = f5;
-            float f6 = (1.0f - pointF5.x) - f5;
-            pointF3.x = f6;
-            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
-            if (Math.abs(f7) < 0.001d) {
-                break;
-            }
-            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
-            i2++;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                t53 t53Var = (t53) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (t53Var.n || t53Var.f)) {
+                    t53Var.n = false;
+                    t53Var.f = false;
+                    removeCallbacks(t53Var.r);
+                    removeCallbacks(t53Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((hk4) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        float f8 = pointF2.y * 3.0f;
-        pointF5.y = f8;
-        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
-        pointF4.y = f9;
-        float f10 = (1.0f - pointF5.y) - f9;
-        pointF3.y = f10;
-        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
     }
 
-    public r53(double d, double d2, double d3, double d4) {
-        this((float) d, (float) d2, (float) d3, (float) d4);
+    public r53(q69 q69Var, Context context) {
+        super(context);
+        this.c = q69Var;
     }
 }

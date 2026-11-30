@@ -4,7 +4,7 @@ public abstract class bof {
 
     static {
         try {
-            aof aofVar = (aof) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+            aof aofVar = (aof) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
         } catch (Exception unused) {
         }
     }

@@ -1,22 +1,19 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-public final class el5 implements gl5, IInterface {
-    public final IBinder a;
+public final class el5 implements fl5 {
+    public IBinder a;
 
-    public el5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
+    public final void a(int i, Bundle bundle) {
         Parcel obtain = Parcel.obtain();
         try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            nre.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
         } finally {
-            parcel.recycle();
             obtain.recycle();
         }
     }

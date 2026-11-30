@@ -1,59 +1,71 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Comparator;
-public final class f42 implements Comparator {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class f42 implements Runnable {
     public final byte a;
-    public final v42 b;
+    public final m42 b;
 
-    public f42(v42 v42Var, byte b) {
+    public f42(m42 m42Var, byte b) {
         this.a = b;
-        this.b = v42Var;
+        this.b = m42Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        v42 v42Var = this.b;
-        o42 o42Var = (o42) obj;
-        o42 o42Var2 = (o42) obj2;
+        m42 m42Var = this.b;
         switch (b) {
             case 0:
-                File file = o42Var.f;
-                if (file != null) {
-                    if (o42Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != o42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !v42Var.d0) {
-                        int i = (o42Var.f.lastModified() > o42Var2.f.lastModified() ? 1 : (o42Var.f.lastModified() == o42Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return o42Var.f.getName().compareToIgnoreCase(o42Var2.f.getName());
-                    }
+                m42Var.Y();
+                return;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = m42Var.T;
+                if (!m42Var.L && !m42Var.O0 && !m42Var.b.J && m42Var.M0 && m42Var.U0 == null && editTextBoldCursor.hasFocus() && m42Var.isShown()) {
+                    gl.F3(editTextBoldCursor);
+                    return;
                 }
-                return -1;
+                return;
+            case 2:
+                if (!m42Var.L && m42Var.M0 && m42Var.isShown()) {
+                    m42Var.b0();
+                    return;
+                }
+                return;
+            case 3:
+                if (!m42Var.L) {
+                    float f = m42Var.n0;
+                    if (f < 1.0f && m42Var.m0 == null) {
+                        hsa hsaVar = new hsa(new tl4(f));
+                        m42Var.m0 = hsaVar;
+                        isa isaVar = new isa(1.0f);
+                        isaVar.a(0.55f);
+                        isaVar.b(65.0f);
+                        hsaVar.m = isaVar;
+                        m42Var.m0.f(0.001f);
+                        m42Var.m0.b(new h10(m42Var, (byte) 4));
+                        m42Var.m0.a(new iw0(m42Var, (byte) 4));
+                        m42Var.m0.h();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                if (m42Var.M0 && !m42Var.L) {
+                    m42Var.a0();
+                    if (m42Var.N0) {
+                        m42Var.b0();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                if (v42Var.d0) {
-                    return o42Var.f.getName().compareToIgnoreCase(o42Var2.f.getName());
+                if (!m42Var.q0) {
+                    m42Var.p0.setVisibility(4);
+                    return;
                 }
-                int i2 = (o42Var.f.lastModified() > o42Var2.f.lastModified() ? 1 : (o42Var.f.lastModified() == o42Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
-                }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
+                return;
         }
     }
 }

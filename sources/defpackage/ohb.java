@@ -1,8 +1,25 @@
 package defpackage;
-public class ohb extends ab3 {
-    public long r;
 
-    public ohb() {
-        super(1, 0);
-    }
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface ohb {
+    boolean a();
+
+    void d(TextWatcher textWatcher);
+
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

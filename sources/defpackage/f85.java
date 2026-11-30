@@ -1,41 +1,17 @@
 package defpackage;
-public final class f85 extends yp {
-    public final db5 c;
 
-    public f85(db5 db5Var) {
-        this.c = db5Var;
+import org.telegram.ui.LaunchActivity;
+public final class f85 extends kv8 {
+    public final ha5 t1;
+
+    public f85(ha5 ha5Var, LaunchActivity launchActivity, b95 b95Var, q95 q95Var, e85 e85Var) {
+        super(launchActivity, b95Var, q95Var, e85Var);
+        this.t1 = ha5Var;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        ya5 ya5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (db5.u5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!db5.v5 && i >= (i3 = (ya5Var = this.c.I1).H) && i < (i4 = ya5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (db5.u5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (db5.u5) {
-                if (i6 == 1) {
-                    return 6;
-                }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
-            }
-            return i5;
-        }
-        return i2;
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

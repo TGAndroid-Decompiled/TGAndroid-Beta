@@ -1,39 +1,31 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
 public final class hr3 implements Runnable {
     public final byte a;
-    public final mr3 b;
-    public final File c;
+    public final gfc b;
+    public final ArrayList c;
 
-    public hr3(mr3 mr3Var, File file, byte b) {
+    public hr3(gfc gfcVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = mr3Var;
-        this.c = file;
+        this.b = gfcVar;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        File file = this.c;
-        mr3 mr3Var = this.b;
+        ArrayList arrayList = this.c;
+        gfc gfcVar = this.b;
         switch (b) {
             case 0:
-                if (mr3Var.c && mr3Var.r != null) {
-                    MediaController.g0(file.getAbsolutePath(), mr3Var.getContext(), 1, null, null, new ir3(mr3Var, (byte) 1));
-                    return;
-                }
-                return;
-            case 1:
-                mr3Var.r.c(file);
-                if (mr3Var.c && mr3Var.r != null) {
-                    hm.c3(new hr3(mr3Var, file, (byte) 2));
-                    return;
-                }
+                gfcVar.a(arrayList);
                 return;
             default:
-                MediaController.g0(file.getAbsolutePath(), mr3Var.getContext(), 0, null, null, new ir3(mr3Var, (byte) 2));
+                if (gfcVar != null) {
+                    gfcVar.a(arrayList);
+                    return;
+                }
                 return;
         }
     }

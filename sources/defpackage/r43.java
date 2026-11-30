@@ -1,66 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class r43 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final s43 s;
-
-    public r43(s43 s43Var, Context context) {
-        super(context);
-        this.s = s43Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
+import android.hardware.biometrics.BiometricPrompt;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public abstract class r43 {
+    public static BiometricPrompt.CryptoObject a(Signature signature) {
+        return new BiometricPrompt.CryptoObject(signature);
     }
 
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = hm.m;
-        } else {
-            f = 0.0f;
-        }
-        return ((getHeight() - f) - this.s.f.E) - hm.L(32.0f);
+    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
+        return new BiometricPrompt.CryptoObject(cipher);
     }
 
-    private float getContainerWidth() {
-        return getWidth() - hm.L(32.0f);
+    public static BiometricPrompt.CryptoObject c(Mac mac) {
+        return new BiometricPrompt.CryptoObject(mac);
     }
 
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r43.a(android.graphics.Matrix, boolean):void");
+    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getCipher();
     }
 
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r43.b(android.graphics.Canvas, boolean):void");
+    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getMac();
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
-        }
-        b(canvas, false);
+    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getSignature();
     }
 }

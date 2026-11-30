@@ -1,67 +1,53 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class l04 implements Runnable {
-    public final byte a;
-    public final t34 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public final class l04 extends FrameLayout {
+    public final Paint a;
+    public final x24 b;
 
-    public l04(t34 t34Var, byte b) {
-        this.a = b;
-        this.b = t34Var;
+    public l04(x24 x24Var, Context context) {
+        super(context);
+        this.b = x24Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t34 t34Var = this.b;
-        switch (b) {
-            case 0:
-                t34Var.Y(false);
-                t34Var.C();
-                return;
-            case 1:
-                d24 d24Var = t34Var.S;
-                if (d24Var != null) {
-                    d24Var.F(true);
-                    return;
-                }
-                return;
-            case 2:
-                u24 u24Var = t34Var.u1;
-                if (u24Var != null) {
-                    u24Var.s(t34Var.S.h);
-                    return;
-                }
-                return;
-            case 3:
-                ArrayList<h24> emojipacks = t34Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = t34Var.S.s;
-                        char[] cArr = py3.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        t34Var.Q.E0();
-                        t34Var.U(i2);
-                        t34Var.E(i2, hm.L(-9.0f));
-                        t34Var.j(0, null);
-                    }
-                }
-                return;
-            case 4:
-                u24 u24Var2 = t34Var.u1;
-                if (u24Var2 != null) {
-                    u24Var2.p();
-                    return;
-                }
-                return;
-            default:
-                t34Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", aec.h(t34Var.d1).e());
-                t34Var.Z1.presentFragment(new zv1(bundle));
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        x24 x24Var = this.b;
+        k04 k04Var = x24Var.C0;
+        float M = gl.M(50.0f) * x24Var.u1.o();
+        if (M > getMeasuredHeight()) {
+            return;
         }
+        canvas.save();
+        if (M != 0.0f) {
+            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        }
+        int y = x24Var.y(pqb.zf);
+        Paint paint = this.a;
+        paint.setColor(y);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), k04Var.getExpandedOffset() + gl.M(36.0f), paint);
+        super.dispatchDraw(canvas);
+        if (k04Var.s != null) {
+            canvas.save();
+            float f = k04Var.d0 - k04Var.e0;
+            float f2 = k04Var.w;
+            if (f2 > 0.0f) {
+                f = ((k04Var.s.getX() - k04Var.getScrollX()) * k04Var.w) + ((1.0f - f2) * f);
+            }
+            canvas.translate(f, 0.0f);
+            k04Var.s.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b.Y();
     }
 }

@@ -1,147 +1,171 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class ym {
-    public static int m;
-    public wm a;
-    public Rect b;
-    public ArrayList c;
-    public View d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public ImageReceiver j;
-    public int k;
-    public long l;
+public final class ym extends View {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final ArrayList e;
+    public float f;
+    public float h;
+    public Integer n;
 
-    public static ym a(wm wmVar, boolean z, boolean z2) {
-        int i = aec.t0;
-        ?? obj = new Object();
-        obj.b = new Rect();
-        obj.c = new ArrayList();
-        obj.g = true;
-        obj.k = -1;
-        obj.a = wmVar;
-        obj.f = z;
-        obj.h = i;
-        obj.i = z2;
-        obj.e = System.currentTimeMillis();
-        if (z2 && ga6.e(4112)) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            obj.j = imageReceiver;
-            if (z) {
-                imageReceiver.b = true;
-            }
-        }
-        return obj;
+    public ym(Context context) {
+        super(context);
+        this.e = new ArrayList();
+        this.a = (byte) 20;
+        this.b = (byte) 60;
+        this.c = (byte) 60;
     }
 
-    public final void b(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym.b(android.graphics.Canvas):void");
-    }
-
-    public final boolean c() {
-        if (System.currentTimeMillis() - this.e > 2500) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(View view) {
-        this.a.o(view);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-            imageReceiver.f();
-        }
-    }
-
-    public final void e(int i, int i2, int i3, int i4) {
-        Rect rect = this.b;
-        rect.set(i, i2, i3, i4);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public final void f(View view) {
-        boolean z;
-        boolean z2;
+    public final void a(e79 e79Var) {
         TLRPC.TL_availableReaction tL_availableReaction;
+        TLRPC.TL_availableReaction tL_availableReaction2;
         TLRPC.Document document;
-        boolean z3 = this.f;
-        int i = this.h;
-        wm wmVar = this.a;
-        wmVar.b(view);
-        this.d = view;
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null && this.i) {
-            imageReceiver.I();
-            TLRPC.Document document2 = wmVar.e;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-            String V = s67.V(document2, null, null);
-            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) iu6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
-                if (z3) {
-                    StringBuilder sb = new StringBuilder();
-                    int i2 = m;
-                    m = i2 + 1;
-                    imageReceiver.w1 = mk9.l(sb, i2, " ");
-                    int f = yw3.f();
-                    TLRPC.Document document3 = tL_availableReaction.around_animation;
-                    z = true;
-                    imageReceiver.d0(ep5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
-                } else {
-                    ep5 b = ep5.b(document);
-                    String a = h79.a();
-                    TLRPC.Document document4 = tL_availableReaction.around_animation;
-                    z = true;
-                    imageReceiver.d0(b, a, null, null, document4, 0);
-                }
-                z2 = z;
-            } else {
-                z = true;
-                z2 = false;
+        vl l;
+        String V;
+        if (e79Var.f != null) {
+            tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(pdc.t0).r.get(e79Var.f);
+        } else {
+            tL_availableReaction = null;
+        }
+        if (tL_availableReaction == null) {
+            document = vl.e(pdc.t0, e79Var.g);
+            if (document != null && (V = y57.V(document, null, null)) != null) {
+                tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(pdc.t0).r.get(V);
             }
-            if (!z2) {
-                String str = aec.h(i).e0;
-                if (str != null && (tL_messages_stickerSet = iu6.d0(i).q0(str)) == null) {
-                    tL_messages_stickerSet = iu6.d0(i).o0(str);
-                }
-                if (tL_messages_stickerSet != null) {
-                    int i3 = this.k;
-                    if (i3 < 0) {
-                        i3 = Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size());
-                        this.k = i3;
-                    }
-                    if (z3) {
-                        StringBuilder sb2 = new StringBuilder();
-                        int i4 = m;
-                        m = i4 + 1;
-                        imageReceiver.w1 = mk9.l(sb2, i4, " ");
-                        int f2 = yw3.f();
-                        imageReceiver.d0(ep5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
-                    } else {
-                        imageReceiver.d0(ep5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
-                    }
-                    z2 = z;
-                }
-            }
-            if (z2) {
-                if (imageReceiver.y() != null) {
-                    imageReceiver.y().I(0, false, z);
-                }
+            tL_availableReaction2 = tL_availableReaction;
+        } else {
+            tL_availableReaction2 = tL_availableReaction;
+            document = null;
+        }
+        ArrayList arrayList = this.e;
+        if (document == null) {
+            if (tL_availableReaction2 != null) {
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.p0(this);
+                int i = this.d;
+                this.d = i + 1;
+                imageReceiver.w1 = Integer.toString(i);
+                io5 b = io5.b(tL_availableReaction2.around_animation);
+                StringBuilder sb = new StringBuilder();
+                byte b2 = this.b;
+                sb.append((int) b2);
+                sb.append("_");
+                sb.append((int) b2);
+                sb.append("_nolimit");
+                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction2, 1);
                 imageReceiver.M(0);
+                imageReceiver.I();
+                arrayList.add(imageReceiver);
+                invalidate();
                 return;
             }
-            imageReceiver.g0(new q49(2131623995, hm.L(60.0f), hm.L(60.0f), false, null));
+            l = vl.m(2, e79Var.g, null, pdc.t0);
+        } else {
+            l = vl.l(2, pdc.t0, document);
+        }
+        if (this.n != null) {
+            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
+        }
+        xl a = xl.a(l, false, !l.c());
+        a.f(this);
+        arrayList.add(a);
+        invalidate();
+    }
+
+    public final void b(float f, float f2) {
+        setTranslationX(f - (getMeasuredWidth() / 2.0f));
+        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
+        this.f = measuredHeight;
+        setTranslationY(measuredHeight + this.h);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int M = gl.M(this.c);
+        int M2 = gl.M(this.b);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                Object obj = arrayList.get(i);
+                if (obj instanceof ImageReceiver) {
+                    ImageReceiver imageReceiver = (ImageReceiver) obj;
+                    float f = M2;
+                    imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
+                    imageReceiver.h(canvas, null);
+                } else if (obj instanceof xl) {
+                    xl xlVar = (xl) obj;
+                    xlVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
+                    xlVar.b(canvas);
+                    if (xlVar.c()) {
+                        xlVar.d(this);
+                        arrayList.remove(xlVar);
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).K();
+                } else if (obj instanceof xl) {
+                    ((xl) obj).d(this);
+                }
+            }
+        }
+        arrayList.clear();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        byte b2 = this.b;
+        int max = Math.max((int) b, (int) b2);
+        byte b3 = this.c;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(Math.max((int) b3, max)), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(Math.max((int) b3, Math.max((int) b, (int) b2))), 1073741824));
+    }
+
+    public void setColor(int i) {
+        this.n = Integer.valueOf(i);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                Object obj = arrayList.get(i2);
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).p1 = porterDuffColorFilter;
+                } else if (obj instanceof xl) {
+                    ((xl) obj).a.setColorFilter(porterDuffColorFilter2);
+                }
+                i2++;
+            } else {
+                return;
+            }
         }
     }
 }

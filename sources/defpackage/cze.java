@@ -1,17 +1,9 @@
 package defpackage;
-public final class cze implements et7 {
-    public static final cze a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class cze {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        throw new ClassCastException();
+        m6d.h(str);
     }
 }

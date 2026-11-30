@@ -1,19 +1,22 @@
 package defpackage;
-public final class hma extends gy2 {
-    public ima a;
-    public Object b;
-    public final ima c;
-    public int d;
+public final class hma {
+    public static final hma a;
+    public static final hma b;
+    public static final hma[] c;
 
-    public hma(ima imaVar, gy2 gy2Var) {
-        super(gy2Var);
-        this.c = imaVar;
+    static {
+        ?? r0 = new Enum("GENERAL", 0);
+        a = r0;
+        ?? r1 = new Enum("FALLBACK", 1);
+        b = r1;
+        c = new hma[]{r0, r1};
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(null, this);
+    public static hma valueOf(String str) {
+        return (hma) Enum.valueOf(hma.class, str);
+    }
+
+    public static hma[] values() {
+        return (hma[]) c.clone();
     }
 }

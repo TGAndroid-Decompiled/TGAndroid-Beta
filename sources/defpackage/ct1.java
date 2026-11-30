@@ -1,8 +1,10 @@
 package defpackage;
-public final class ct1 {
-    public final zv1 a;
 
-    public ct1(zv1 zv1Var) {
-        this.a = zv1Var;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ct1 extends fl1 {
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setVisibleToUser(true);
     }
 }

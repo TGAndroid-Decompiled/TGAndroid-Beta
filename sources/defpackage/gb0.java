@@ -1,35 +1,34 @@
 package defpackage;
-public final class gb0 {
-    public final long a;
-    public final tb0 b;
-    public final ra0 c;
 
-    public gb0(long j, tb0 tb0Var, ra0 ra0Var) {
-        this.a = j;
-        this.b = tb0Var;
-        this.c = ra0Var;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class gb0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final ob0 c;
+
+    public gb0(ob0 ob0Var, Activity activity) {
+        super(activity);
+        this.c = ob0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof gb0) {
-                gb0 gb0Var = (gb0) obj;
-                if (this.a == gb0Var.a && this.b.equals(gb0Var.b) && this.c.equals(gb0Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        pqb.m(paint);
+        paint.setColor(pqb.v0(pqb.G8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

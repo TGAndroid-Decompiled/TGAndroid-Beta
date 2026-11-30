@@ -1,117 +1,277 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class fj3 extends ml3 {
-    public final al3 c0;
-    public final bl3 d0;
+import org.telegram.ui.PhotoViewer;
+public final class fj3 extends ye8 {
+    public final boolean[] a;
+    public final dk3 b;
 
-    public fj3(bl3 bl3Var, bl3 bl3Var2, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType, al3 al3Var) {
-        super(bl3Var2, context, i, i2, z, arrayList, i3, requestPeerType);
-        this.d0 = bl3Var;
-        this.c0 = al3Var;
+    public fj3(dk3 dk3Var, boolean[] zArr) {
+        this.b = dk3Var;
+        this.a = zArr;
     }
 
     @Override
-    public final void K() {
-        this.d0.presentFragment(new ct());
+    public final CharSequence B(int i) {
+        dk3 dk3Var = this.b;
+        if (i >= 0 && i < dk3Var.F2.size() && ((rp6) dk3Var.F2.get(i)).b) {
+            return null;
+        }
+        return dk3Var.D2();
     }
 
     @Override
-    public final void L() {
+    public final void C() {
         int i;
-        bl3 bl3Var = this.d0;
-        ie ieVar = new ie(3, null, bl3Var.getParentActivity());
-        TLRPC.RequestPeerType requestPeerType = bl3Var.H;
-        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = ow6.j(0, "step");
-            Boolean bool = bl3Var.H.has_username;
-            if (bool != null) {
-                j.putBoolean("forcePublic", bool.booleanValue());
-            }
-            gj1 gj1Var = new gj1(j);
-            gj1Var.v0 = new p(bl3Var, gj1Var, ieVar, (byte) 8);
-            bl3Var.presentFragment(gj1Var);
-        } else if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
-            Bundle bundle = new Bundle();
-            Boolean bool2 = bl3Var.H.bot_participant;
-            bundle.putLongArray("result", (bool2 == null || !bool2.booleanValue()) ? new long[]{bl3Var.getUserConfig().e()} : new long[]{bl3Var.getUserConfig().e(), bl3Var.I});
-            Boolean bool3 = bl3Var.H.forum;
-            if (bool3 != null && bool3.booleanValue()) {
-                i = 5;
-            } else {
-                i = 4;
-            }
-            bundle.putInt("chatType", i);
-            bundle.putBoolean("canToggleTopics", false);
-            re5 re5Var = new re5(bundle);
-            re5Var.Z = new xj3(bl3Var, ieVar);
-            bl3Var.presentFragment(re5Var);
+        dk3 dk3Var = this.b;
+        fha fhaVar = dk3Var.I2;
+        if (fhaVar != null) {
+            i = ((e) dk3Var).currentAccount;
+            fhaVar.i(i, dk3Var.F2);
         }
     }
 
     @Override
-    public final void M(TLRPC.User user) {
-        int i;
-        i = ((e) this.d0).currentAccount;
-        ye7.t1(i).H3(null, user, null, 0, null, false, false);
+    public final int G() {
+        ArrayList arrayList = this.b.F2;
+        if (arrayList != null) {
+            return arrayList.size();
+        }
+        return 0;
     }
 
     @Override
-    public final boolean O() {
-        if (this.d0.T0 == 0) {
+    public final boolean H() {
+        return this.b.F2();
+    }
+
+    @Override
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        int i4;
+        ArrayList arrayList;
+        dk3 dk3Var = this.b;
+        ArrayList arrayList2 = dk3Var.K2;
+        if (dk3Var.D1 != null && (arrayList = dk3Var.F2) != null && !arrayList.isEmpty()) {
+            ki3 ki3Var = dk3Var.D1;
+            CharSequence charSequence = ((rp6) dk3Var.F2.get(0)).a;
+            if (charSequence == null) {
+                charSequence = "";
+            }
+            ki3Var.setFieldText(charSequence);
+        }
+        fha fhaVar = dk3Var.I2;
+        if (fhaVar != null) {
+            i4 = ((e) dk3Var).currentAccount;
+            fhaVar.i(i4, dk3Var.F2);
+        }
+        if ((!z || i2 != 0 || z2) && dk3Var.E2 != null && !arrayList2.isEmpty()) {
+            dk3Var.L2 = z;
+            dk3Var.M2 = i2;
+            dk3Var.O2 = z2;
+            ArrayList arrayList3 = new ArrayList();
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                arrayList3.add(qg7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
+            }
+            PhotoViewer.q0().A(true, false);
+            dk3Var.E2.q(dk3Var, arrayList3, dk3Var.D1.getFieldText(), false, z, i2, i3, null);
+            return;
+        }
+        PhotoViewer.q0().A(true, false);
+    }
+
+    @Override
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        de0 de0Var;
+        dk3 dk3Var = this.b;
+        fha fhaVar = dk3Var.I2;
+        if (fhaVar != null) {
+            de0Var = fhaVar.f(i);
+        } else {
+            de0Var = null;
+        }
+        if (de0Var == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        de0Var.getLocationInWindow(iArr);
+        ff8 ff8Var = new ff8();
+        ff8Var.b = iArr[0];
+        ff8Var.c = iArr[1];
+        ff8Var.d = dk3Var.I2;
+        ImageReceiver imageReceiver = de0Var.getImageReceiver();
+        ff8Var.a = imageReceiver;
+        ff8Var.e = imageReceiver.p();
+        ff8Var.k = de0Var.getScaleX();
+        ff8Var.h = new int[]{gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f)};
+        return ff8Var;
+    }
+
+    @Override
+    public final long a() {
+        ArrayList arrayList = this.b.K2;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        return ((Long) arrayList.get(0)).longValue();
+    }
+
+    @Override
+    public final boolean b() {
+        dk3 dk3Var = this.b;
+        ArrayList arrayList = dk3Var.K2;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                long longValue = ((Long) obj).longValue();
+                if (!fg3.B(longValue)) {
+                    if (dk3Var.getMessagesController().M1(longValue) > 0) {
+                    }
+                }
+            }
             return true;
         }
         return false;
     }
 
     @Override
-    public final void f() {
-        int i;
-        b();
-        int i2 = al3.M;
-        try {
-            super.f();
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public final CharSequence d0(int i) {
+        int i2;
+        dk3 dk3Var = this.b;
+        ArrayList arrayList = dk3Var.F2;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
         }
-        bl3 bl3Var = this.d0;
-        if (bl3Var.T0 == 15) {
-            r7 r7Var = bl3Var.k0;
-            if (this.V) {
-                i = 8;
+        int size = dk3Var.F2.size();
+        ArrayList arrayList2 = dk3Var.F2;
+        if (size == 1) {
+            if (((rp6) arrayList2.get(0)).b) {
+                i2 = 2131753918;
             } else {
-                i = 0;
+                i2 = 2131753933;
             }
-            r7Var.setVisibility(i);
+            return sc6.M0(i2, null);
+        }
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (i5 < size2) {
+            Object obj = arrayList2.get(i5);
+            i5++;
+            if (((rp6) obj).b) {
+                i3++;
+            } else {
+                i4++;
+            }
+        }
+        if (i3 == 0) {
+            return sc6.G(size, "ShareSendPhotos", new Object[0]);
+        }
+        if (i4 == 0) {
+            return sc6.G(size, "ShareSendVideos", new Object[0]);
+        }
+        return sc6.G(size, "ShareSendItems", new Object[0]);
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+        dk3 dk3Var = this.b;
+        ki3 ki3Var = dk3Var.D1;
+        if (ki3Var != null) {
+            ki3Var.setFieldText(charSequence);
+        }
+        ArrayList arrayList = dk3Var.F2;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((rp6) obj).a = charSequence;
+            }
         }
     }
 
     @Override
-    public final void o(xg3 xg3Var) {
-        int i;
-        if (xg3Var.getMessage() != null) {
-            bl3 bl3Var = this.d0;
-            i = ((e) bl3Var).currentAccount;
-            TLRPC.TL_forumTopic f = bl3Var.getMessagesController().h4.f(-xg3Var.getDialogId(), s67.b2(i, xg3Var.getMessage().k, true, false));
-            if (f != null) {
-                if (bl3Var.n2) {
-                    bl3Var.k3(xg3Var.getDialogId(), f.id, false, null);
-                } else {
-                    up4.n(bl3Var, -xg3Var.getDialogId(), f, 0);
+    public final boolean i() {
+        dk3 dk3Var = this.b;
+        ArrayList arrayList = dk3Var.K2;
+        if (!arrayList.isEmpty()) {
+            ce7 messagesController = dk3Var.getMessagesController();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Long l = (Long) obj;
+                if (fg3.D(l.longValue())) {
+                    TLRPC.User X1 = messagesController.X1(l);
+                    if (X1 != null) {
+                        if (!X1.bot) {
+                            if (cec.D(X1)) {
+                            }
+                        }
+                    }
                 }
             }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final lo5 k(int i) {
+        de0 de0Var;
+        fha fhaVar = this.b.I2;
+        if (fhaVar != null) {
+            de0Var = fhaVar.f(i);
+        } else {
+            de0Var = null;
+        }
+        if (de0Var == null) {
+            return null;
+        }
+        return de0Var.getImageReceiver().p();
+    }
+
+    @Override
+    public final void r() {
+        ki3 ki3Var;
+        wb1 c0;
+        PhotoViewer q0 = PhotoViewer.q0();
+        CharSequence charSequence = null;
+        if (q0.V0() && (c0 = q0.c0()) != null) {
+            charSequence = c0.getText();
+        }
+        dk3 dk3Var = this.b;
+        if (charSequence != null && (ki3Var = dk3Var.D1) != null) {
+            ki3Var.setFieldText(charSequence);
+        }
+        ArrayList arrayList = dk3Var.F2;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((rp6) obj).a = charSequence;
+            }
         }
     }
 
     @Override
-    public final void v(xg3 xg3Var) {
-        al3 al3Var = this.c0;
-        al3Var.a.getClass();
-        this.d0.D4(xg3Var, RecyclerView.S(xg3Var), 0.0f, al3Var.d);
+    public final boolean w(int i) {
+        return this.a[i];
+    }
+
+    @Override
+    public final int D(int i, fhc fhcVar) {
+        return i;
     }
 }

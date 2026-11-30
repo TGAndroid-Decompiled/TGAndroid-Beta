@@ -1,123 +1,47 @@
 package defpackage;
+public final class edc implements tx2 {
+    public final edc a;
+    public final x83 b;
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-public abstract class edc {
-    public final Unsafe a;
-
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
+    public edc(edc edcVar, x83 x83Var) {
+        this.a = edcVar;
+        this.b = x83Var;
     }
 
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
-    }
-
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
-            return false;
+    public final void a(x83 x83Var) {
+        if (this.b != x83Var) {
+            edc edcVar = this.a;
+            if (edcVar != null) {
+                edcVar.a(x83Var);
+                return;
+            }
+            return;
         }
-        try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
-            return true;
-        } catch (Throwable th) {
-            fdc.i(th);
-            return false;
-        }
+        wtb.i("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    @Override
+    public final Object fold(Object obj, ft4 ft4Var) {
+        return ft4Var.invoke(obj, this);
     }
 
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
+    @Override
+    public final tx2 get(ux2 ux2Var) {
+        return x1e.a(this, ux2Var);
     }
 
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+    @Override
+    public final ux2 getKey() {
+        return zh7.d;
     }
 
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
+    @Override
+    public final vx2 minusKey(ux2 ux2Var) {
+        return x1e.b(this, ux2Var);
     }
 
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    @Override
+    public final vx2 plus(vx2 vx2Var) {
+        return x1e.c(this, vx2Var);
     }
 }

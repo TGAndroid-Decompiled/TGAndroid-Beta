@@ -1,23 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qz9 extends x1 {
-    public static final Parcelable.Creator<qz9> CREATOR = new w1((byte) 2);
-    public boolean c;
+import android.app.Activity;
+public final class qz9 extends cg5 {
+    public final kj3 f0;
 
-    public qz9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
-    }
-
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
+    public qz9(kj3 kj3Var, l99 l99Var, Activity activity, int i) {
+        super(l99Var, activity, i);
+        this.f0 = kj3Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
+    public final void O(boolean z) {
+        super.O(z);
+        mz9 mz9Var = this.f0.v0;
+        mz9Var.e(false, z);
+        mz9Var.d.setText(sc6.M0(2131747890, null));
+        mz9Var.e.setVisibility(8);
     }
 }

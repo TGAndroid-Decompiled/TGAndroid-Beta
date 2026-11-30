@@ -1,8 +1,12 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface do5 extends Closeable, e56, dw7 {
-    @Override
-    @ju7(v46.ON_DESTROY)
-    void close();
+import android.graphics.drawable.BitmapDrawable;
+public final class do5 {
+    public final BitmapDrawable a;
+    public final String b;
+
+    public do5(String str, BitmapDrawable bitmapDrawable) {
+        this.b = str;
+        this.a = bitmapDrawable;
+    }
 }

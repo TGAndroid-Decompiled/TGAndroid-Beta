@@ -1,48 +1,29 @@
 package defpackage;
-public final class wy implements cz8 {
+
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class wy implements View.OnClickListener {
     public final byte a;
+    public final ax0 b;
 
-    public wy(int i) {
-        this.a = i;
+    public wy(ax0 ax0Var, byte b) {
+        this.a = b;
+        this.b = ax0Var;
     }
 
     @Override
-    public final Class annotationType() {
-        return cz8.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof cz8) {
-                cz8 cz8Var = (cz8) obj;
-                if (this.a == cz8Var.tag() && bz8.a.equals(cz8Var.intEncoding())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void onClick(View view) {
+        byte b = this.a;
+        ax0 ax0Var = this.b;
+        switch (b) {
+            case 0:
+                ax0Var.run();
+                return;
+            default:
+                RectF rectF = ProfileActivity.Z6;
+                ax0Var.run();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (bz8.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final bz8 intEncoding() {
-        return bz8.a;
-    }
-
-    @Override
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + bz8.a + ')';
     }
 }

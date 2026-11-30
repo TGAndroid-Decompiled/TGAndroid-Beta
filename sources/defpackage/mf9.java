@@ -1,59 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.PorterDuff;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class mf9 extends dbc {
-    public static final int b = 0;
+public final class mf9 extends a8 {
+    public final int W;
+    public long a0;
+    public kf9 b0;
 
-    static {
-        dbc.h(new dbc());
+    public mf9(int i, kqb kqbVar, Context context) {
+        super(0, kqbVar, context, false, false);
+        this.W = i;
+        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        int i2 = pqb.E8;
+        int i3 = pqb.F8;
+        c(i2, i3);
+        g(pqb.v0(i3, kqbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(gl.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 16));
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        lf9 lf9Var;
-        nf9 nf9Var = (nf9) view;
-        TL_stars.StarGift starGift = (TL_stars.StarGift) ebcVar.H;
-        String str = (String) ebcVar.m;
-        boolean z2 = ebcVar.e;
-        t49 t49Var = nf9Var.c;
-        TLRPC.Document document = starGift.getDocument();
-        if (document != null && ((lf9Var = nf9Var.b0) == null || nf9Var.a0 != document.id)) {
-            nf9Var.a0 = document.id;
-            if (lf9Var != null) {
-                lf9Var.o(t49Var);
-            }
-            nf9Var.b0 = new wm(3, nf9Var.W, document);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = gl.M(250.0f);
         }
-        if (nf9Var.b0 != null && t49Var.isAttachedToWindow()) {
-            nf9Var.b0.b(t49Var);
-        }
-        CharSequence charSequence = starGift.title;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = hm.u1(charSequence, str, nf9Var.P);
-        }
-        SpannableStringBuilder spannableStringBuilder = charSequence;
-        if (starGift.availability_resale > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) nd6.E(starGift.availability_resale, ','));
-            spannableStringBuilder2.setSpan(new bbc(hm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        nf9Var.j(spannableStringBuilder, 0, nf9Var.b0);
-        nf9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new nf9(i, wqbVar, context);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

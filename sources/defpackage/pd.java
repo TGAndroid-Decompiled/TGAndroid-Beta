@@ -1,25 +1,38 @@
 package defpackage;
 
-import android.content.DialogInterface;
 import android.view.View;
-import android.widget.AdapterView;
-public final class pd implements AdapterView.OnItemClickListener {
-    public final td a;
-    public final qd b;
+public final class pd implements View.OnClickListener {
+    public final byte a;
+    public final bh2 b;
 
-    public pd(qd qdVar, td tdVar) {
-        this.b = qdVar;
-        this.a = tdVar;
+    public pd(bh2 bh2Var, byte b) {
+        this.a = b;
+        this.b = bh2Var;
     }
 
     @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        qd qdVar = this.b;
-        DialogInterface.OnClickListener onClickListener = qdVar.j;
-        td tdVar = this.a;
-        onClickListener.onClick(tdVar.b, i);
-        if (!qdVar.l) {
-            tdVar.b.dismiss();
+    public final void onClick(View view) {
+        byte b = this.a;
+        bh2 bh2Var = this.b;
+        switch (b) {
+            case 0:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
+            case 1:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
+            case 2:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
+            case 3:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
+            case 4:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
+            default:
+                bh2Var.c(!bh2Var.b(), true);
+                return;
         }
     }
 }

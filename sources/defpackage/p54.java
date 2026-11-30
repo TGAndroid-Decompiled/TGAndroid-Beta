@@ -1,42 +1,38 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import java.util.Map;
 public final class p54 {
     public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
+    public final long b;
+    public final Map c;
 
-    public p54(String str, Enum r2) {
+    public p54(String str, long j, Map map) {
+        map.getClass();
         this.a = str;
-        this.b = r2;
+        this.b = j;
+        this.c = map;
     }
 
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = sea.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof p54) {
+                p54 p54Var = (p54) obj;
+                if (!this.a.equals(p54Var.a) || this.b != p54Var.b || !us5.a(this.c, p54Var.c)) {
+                    return false;
                 }
+                return true;
             }
+            return false;
         }
-        return this.d;
+        return true;
     }
 
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        sea.a.edit().putString(this.a, r3.name()).apply();
+    public final int hashCode() {
+        long j = this.b;
+        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

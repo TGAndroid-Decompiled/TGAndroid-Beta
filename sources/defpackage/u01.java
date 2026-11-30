@@ -1,10 +1,12 @@
 package defpackage;
-public final class u01 {
-    public final String a;
-    public final int b;
+public final class u01 extends w01 {
+    @Override
+    public final int b() {
+        return -47814;
+    }
 
-    public u01(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
+    @Override
+    public final int d() {
+        return 2131624133;
     }
 }

@@ -1,47 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class jz7 extends FrameLayout {
-    Path a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jz7 extends AnimatorListenerAdapter {
+    public final byte a;
     public final kz7 b;
 
-    public jz7(kz7 kz7Var, Context context) {
-        super(context);
+    public jz7(kz7 kz7Var, byte b) {
+        this.a = b;
         this.b = kz7Var;
-        this.a = new Path();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
         kz7 kz7Var = this.b;
-        if (kz7Var.h != null) {
-            if (kz7Var.f) {
-                if (view == kz7Var.d) {
-                    f = kz7Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == kz7Var.c) {
-                f = 1.0f - kz7Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+        switch (b) {
+            case 0:
+                kz7Var.K = null;
+                kz7Var.f.f(new vi7(this, (byte) 18));
+                return;
+            default:
+                kz7Var.f.f(new vi7(this, (byte) 19));
+                return;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

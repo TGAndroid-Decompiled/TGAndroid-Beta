@@ -1,34 +1,9 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class ho7 extends View implements zv5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final qo7 d;
-
-    public ho7(qo7 qo7Var, Context context) {
-        super(context);
-        this.d = qo7Var;
-        this.a = new Paint();
-    }
+public final class ho7 extends RuntimeException {
+    public Throwable a;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(brb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, b10.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{co2.p(themedColor, (alpha * 232) / 285), co2.p(themedColor, (alpha * 176) / 285), co2.p(themedColor, (alpha * 96) / 285), co2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    public final Throwable getCause() {
+        return this.a;
     }
 }

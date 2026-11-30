@@ -1,44 +1,59 @@
 package defpackage;
+public final class mfa extends ofa {
+    public final byte f;
+    public final lfa g;
+    public final pfa h;
 
-import android.graphics.RectF;
-public final class mfa {
-    public final u11 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-
-    public mfa(u11 u11Var) {
-        this.a = u11Var;
+    public mfa(pfa pfaVar, lfa lfaVar, byte b) {
+        this.f = b;
+        this.h = pfaVar;
+        this.g = lfaVar;
     }
 
-    public final void a(RectF rectF) {
-        u11 u11Var = this.a;
-        if (u11Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (u11Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
+    @Override
+    public final void a() {
+        byte b = this.f;
+        pfa pfaVar = this.h;
+        switch (b) {
+            case 0:
+                gfa gfaVar = pfaVar.h;
+                float f = gfaVar.i;
+                float f2 = gfaVar.j;
+                this.d = f;
+                this.e = f2;
+                return;
+            default:
+                gfa gfaVar2 = pfaVar.h;
+                float f3 = gfaVar2.d;
+                float f4 = gfaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                return;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    }
+
+    @Override
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        lfa lfaVar = this.g;
+        pfa pfaVar = this.h;
+        switch (b) {
+            case 0:
+                gfa gfaVar = pfaVar.h;
+                gfaVar.i = f;
+                gfaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                lfaVar.a();
+                return;
+            default:
+                gfa gfaVar2 = pfaVar.h;
+                gfaVar2.d = f;
+                gfaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                lfaVar.a();
+                return;
+        }
     }
 }

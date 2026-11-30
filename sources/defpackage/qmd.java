@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class qmd {
-    public static final da4 a;
-    public static final da4 b;
-    public static final da4[] c;
+public final class qmd implements us7 {
+    public static final qmd a = new Object();
 
     static {
-        da4 da4Var = new da4("EXECUTE", 1L);
-        a = da4Var;
-        da4 da4Var2 = new da4("INIT", 1L);
-        b = da4Var2;
-        c = new da4[]{da4Var, da4Var2};
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

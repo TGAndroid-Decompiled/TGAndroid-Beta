@@ -1,21 +1,22 @@
 package defpackage;
+public final class gx9 {
+    public static final gx9 a;
+    public static final gx9 b;
+    public static final gx9[] c;
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
-public final class gx9 implements hx9 {
-    public final ScrollFeedbackProvider a;
-
-    public gx9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    static {
+        ?? r0 = new Enum("LINE", 0);
+        a = r0;
+        ?? r1 = new Enum("TAB", 1);
+        b = r1;
+        c = new gx9[]{r0, r1};
     }
 
-    @Override
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public static gx9 valueOf(String str) {
+        return (gx9) Enum.valueOf(gx9.class, str);
     }
 
-    @Override
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public static gx9[] values() {
+        return (gx9[]) c.clone();
     }
 }

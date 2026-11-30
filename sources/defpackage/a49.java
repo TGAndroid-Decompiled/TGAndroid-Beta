@@ -1,15 +1,6 @@
 package defpackage;
-public final class a49 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public int i;
-    public mpb j;
-    public float k;
-    public float l;
+public abstract class a49 {
+    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
+    public static final int[] b = {16842960, 16843161};
+    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
 }

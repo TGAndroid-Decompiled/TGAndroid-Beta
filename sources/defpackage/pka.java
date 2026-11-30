@@ -1,111 +1,281 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class pka extends t99 {
+import org.telegram.ui.ActionBar.e;
+public final class pka extends k99 {
     public final Context c;
-    public final zla d;
+    public x9a e;
+    public int n;
+    public final byte r;
+    public int s;
+    public final sla w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public pka(zla zlaVar, Context context) {
-        this.d = zlaVar;
+    public pka(sla slaVar, Context context, int i) {
+        this.w = slaVar;
         this.c = context;
+        this.r = i;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        ola[] olaVarArr = this.d.w1;
-        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
-            return false;
+    public final boolean D(na9 na9Var) {
+        if (this.f.size() + this.d.size() != 0) {
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    public final y57 E(int i) {
+        if (i < this.d.size()) {
+            return (y57) this.d.get(i);
+        }
+        return (y57) this.f.get(i - this.d.size());
+    }
+
+    public final void F(final int i, long j, long j2, final String str) {
+        e eVar = this.w.y1;
+        if (!fg3.B(j)) {
+            if (this.h != 0) {
+                eVar.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
+            }
+            if (str != null && str.length() != 0) {
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.limit = 50;
+                tL_messages_search.offset_id = i;
+                byte b = this.r;
+                if (b == 1) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                } else if (b == 3) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
+                } else if (b == 4) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
+                }
+                tL_messages_search.q = str;
+                tL_messages_search.peer = eVar.getMessagesController().j1(j);
+                if (j2 != 0) {
+                    int i2 = (j > eVar.getUserConfig().e() ? 1 : (j == eVar.getUserConfig().e() ? 0 : -1));
+                    int i3 = tL_messages_search.flags;
+                    if (i2 == 0) {
+                        tL_messages_search.flags = i3 | 4;
+                        tL_messages_search.saved_peer_id = eVar.getMessagesController().j1(j2);
+                    } else {
+                        tL_messages_search.flags = i3 | 2;
+                        tL_messages_search.top_msg_id = (int) j2;
+                    }
+                }
+                if (tL_messages_search.peer == null) {
+                    return;
+                }
+                final int i4 = this.n + 1;
+                this.n = i4;
+                this.s++;
+                this.h = eVar.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        ArrayList arrayList = new ArrayList();
+                        pka pkaVar = pka.this;
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            for (int i5 = 0; i5 < messages_messages.messages.size(); i5++) {
+                                TLRPC.Message message = messages_messages.messages.get(i5);
+                                int i6 = i;
+                                if (i6 == 0 || message.id <= i6) {
+                                    arrayList.add(new y57(pkaVar.w.y1.getCurrentAccount(), message, false, true));
+                                }
+                            }
+                        }
+                        gl.d3(new fia((byte) 2, i4, str, pkaVar, arrayList));
+                    }
+                }, 2);
+                eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
+                return;
+            }
+            this.f.clear();
+            this.n = 0;
+            f();
+        }
+    }
+
+    public final void G(String str, boolean z) {
+        x9a x9aVar = this.e;
+        if (x9aVar != null) {
+            gl.r(x9aVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        int i = 0;
+        sla slaVar = this.w;
+        if (isEmpty) {
+            if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
+                this.d.clear();
+                this.f.clear();
+                if (this.h != 0) {
+                    slaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                    this.h = 0;
+                    this.s--;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        while (true) {
+            nka[] nkaVarArr = slaVar.n0;
+            if (i < nkaVarArr.length) {
+                nka nkaVar = nkaVarArr[i];
+                if (nkaVar.F == this.r) {
+                    nkaVar.w.e(true, z);
+                }
+                i++;
+            } else {
+                x9a x9aVar2 = new x9a(this, str, (byte) 10);
+                this.e = x9aVar2;
+                gl.e3(x9aVar2, 300L);
+                return;
+            }
+        }
     }
 
     @Override
     public final int b() {
-        ola[] olaVarArr = this.d.w1;
-        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
-            return 1;
+        int size = this.d.size();
+        int size2 = this.f.size();
+        if (size2 != 0) {
+            return size + size2;
         }
-        return olaVarArr[5].a.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        return i;
+        return size;
     }
 
     @Override
     public final int d(int i) {
-        ola[] olaVarArr = this.d.w1;
-        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
-            return 11;
-        }
-        return 12;
+        return 24;
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
+    public final void t(na9 na9Var, int i) {
+        boolean z;
         char c;
-        if (xa9Var.f == 12) {
-            zla zlaVar = this.d;
-            s67 s67Var = (s67) zlaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = s67Var.F0();
-            if (F0 != null) {
-                View view = xa9Var.a;
-                if (view instanceof by2) {
-                    by2 by2Var = (by2) view;
-                    by2Var.d(s67Var.k.date, s67Var, F0);
-                    boolean z = false;
-                    if (zlaVar.F1) {
-                        SparseArray[] sparseArrayArr = zlaVar.c1;
-                        if (s67.B0(s67Var.k) == zlaVar.m1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
-                            z = true;
-                        }
-                        by2Var.c(z, !zlaVar.e1);
-                        return;
-                    }
-                    by2Var.c(false, !zlaVar.e1);
+        boolean z2;
+        char c2;
+        boolean z3;
+        char c3;
+        View view = na9Var.a;
+        sla slaVar = this.w;
+        long j = slaVar.m1;
+        SparseArray[] sparseArrayArr = slaVar.c1;
+        boolean z4 = false;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof mha) {
+                mha mhaVar = (mha) view;
+                y57 E = E(i);
+                if (i != b() - 1) {
+                    z3 = true;
+                } else {
+                    z3 = false;
                 }
+                mhaVar.c(E, z3);
+                if (slaVar.F1) {
+                    if (y57.B0(E.k) == j) {
+                        c3 = 0;
+                    } else {
+                        c3 = 1;
+                    }
+                    if (sparseArrayArr[c3].indexOfKey(E.e1()) >= 0) {
+                        z4 = true;
+                    }
+                    mhaVar.b(z4, !slaVar.e1);
+                    return;
+                }
+                mhaVar.b(false, !slaVar.e1);
             }
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        zla zlaVar = this.d;
-        wqb wqbVar = zlaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            cj G = zla.G(5, zlaVar.m1, wqbVar, context);
-            G.setLayoutParams(new ja9(-1, -1));
-            return new xa9(G);
-        }
-        by2 by2Var = new by2(wqbVar, context, true);
-        by2Var.setCanPreviewGif(true);
-        return new xa9(by2Var);
-    }
-
-    @Override
-    public final void y(xa9 xa9Var) {
-        View view = xa9Var.a;
-        if (view instanceof by2) {
-            ImageReceiver photoImage = ((by2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
+        } else if (b == 3) {
+            if (view instanceof pha) {
+                pha phaVar = (pha) view;
+                y57 E2 = E(i);
+                if (i != b() - 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                phaVar.E = z2;
+                phaVar.e();
+                phaVar.c0 = E2;
+                phaVar.requestLayout();
+                if (slaVar.F1) {
+                    if (y57.B0(E2.k) == j) {
+                        c2 = 0;
+                    } else {
+                        c2 = 1;
+                    }
+                    if (sparseArrayArr[c2].indexOfKey(E2.e1()) >= 0) {
+                        z4 = true;
+                    }
+                    phaVar.f(z4, !slaVar.e1);
+                    return;
+                }
+                phaVar.f(false, !slaVar.e1);
+            }
+        } else if (b == 4 && (view instanceof iha)) {
+            iha ihaVar = (iha) view;
+            y57 E3 = E(i);
+            if (i != b() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            ihaVar.f(E3, z);
+            if (slaVar.F1) {
+                if (y57.B0(E3.k) == j) {
+                    c = 0;
+                } else {
+                    c = 1;
+                }
+                if (sparseArrayArr[c].indexOfKey(E3.e1()) >= 0) {
+                    z4 = true;
+                }
+                ihaVar.e(z4, !slaVar.e1);
                 return;
             }
-            photoImage.u0 = false;
-            photoImage.x0();
+            ihaVar.e(false, !slaVar.e1);
         }
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        FrameLayout ph4Var;
+        sla slaVar = this.w;
+        kqb kqbVar = slaVar.I1;
+        Context context = this.c;
+        byte b = this.r;
+        if (b == 1) {
+            ph4Var = new mha(0, kqbVar, context);
+        } else if (b == 4) {
+            ph4Var = new ph4(this, context, kqbVar, (byte) 1);
+        } else {
+            pha phaVar = new pha(0, kqbVar, context);
+            phaVar.setDelegate(slaVar.W1);
+            ph4Var = phaVar;
+        }
+        ph4Var.setLayoutParams(new z99(-1, -2));
+        return new na9(ph4Var);
     }
 }

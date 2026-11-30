@@ -1,34 +1,21 @@
 package defpackage;
-public final class jbf extends umf {
+public final class jbf extends imf {
     private static final jbf zzb;
     private int zzd;
-    private String zze = "";
-    private String zzf = "";
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
     static {
-        jbf jbfVar = new jbf();
-        zzb = jbfVar;
-        umf.e(jbf.class, jbfVar);
-    }
-
-    public static gbf l() {
-        return (gbf) zzb.j();
-    }
-
-    public static void m(jbf jbfVar, String str) {
-        str.getClass();
-        jbfVar.zzd |= 1;
-        jbfVar.zze = str;
-    }
-
-    public static void n(jbf jbfVar, String str) {
-        str.getClass();
-        jbfVar.zzd |= 2;
-        jbfVar.zzf = str;
+        ?? imfVar = new imf();
+        zzb = imfVar;
+        imf.e(jbf.class, imfVar);
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
+    public final Object h(int i, imf imfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -39,11 +26,11 @@ public final class jbf extends umf {
                         }
                         return zzb;
                     }
-                    return new tmf(zzb);
+                    return new hmf(zzb);
                 }
-                return new jbf();
+                return new imf();
             }
-            return new rof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new fof(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", og5.w, "zzf", pmf.x, "zzg", zj2.w, "zzh", "zzi"});
         }
         return (byte) 1;
     }

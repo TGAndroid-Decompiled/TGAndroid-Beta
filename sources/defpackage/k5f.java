@@ -1,24 +1,8 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class k5f {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof k5f)) {
-            return false;
-        }
-        k5f k5fVar = (k5f) obj;
-        if (fye.a(null, null) && fye.a(this.a, k5fVar.a) && fye.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+import android.view.View;
+public abstract class k5f {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
     }
 }

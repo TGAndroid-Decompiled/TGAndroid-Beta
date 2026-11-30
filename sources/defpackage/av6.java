@@ -1,3 +1,4 @@
 package defpackage;
-public final class av6 extends cv6 {
+public interface av6 extends uaa {
+    void a(bv6 bv6Var);
 }

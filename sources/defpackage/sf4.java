@@ -1,24 +1,22 @@
 package defpackage;
-public final class sf4 implements Runnable {
-    public final byte a;
-    public final rg4 b;
 
-    public sf4(rg4 rg4Var, byte b) {
-        this.a = b;
-        this.b = rg4Var;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class sf4 extends ImageSpan {
+    public int a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rg4 rg4Var = this.b;
-        switch (b) {
-            case 0:
-                rg4Var.p0();
-                return;
-            default:
-                rg4Var.o0();
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

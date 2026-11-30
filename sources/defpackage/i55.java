@@ -1,145 +1,60 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
 import org.telegram.ui.LaunchActivity;
-public final class i55 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+public final class i55 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final byte a;
+    public final Object b;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(nd6.M0(2131742569, null), null);
-                }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
+    public i55(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onGlobalLayout() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((of4) obj).run();
+                return;
+            case 1:
+                ((sy5) obj).d();
+                return;
+            case 2:
+                String str = LaunchActivity.C1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder m = ck9.m(measuredHeight, "height = ", " displayHeight = ");
+                Point point = gl.q;
+                b00.q(point.y, m);
+                int i = (measuredHeight - gl.n) - gl.m;
+                if (i > gl.M(100.0f) && i < point.y && gl.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (g11.a) {
+                        b00.q(point.y, new StringBuilder("fix display size y to "));
+                        return;
+                    }
                     return;
                 }
-                int i = hre.a;
-                int i2 = i + 1;
-                hre.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    hre.a = 22336;
+                return;
+            case 3:
+                ftb ftbVar = (ftb) obj;
+                ftbVar.R = SystemClock.elapsedRealtime() + 1500;
+                ftbVar.m0.invalidate();
+                return;
+            default:
+                uxc uxcVar = (uxc) obj;
+                PopupWindow popupWindow = uxcVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    uxcVar.c();
+                    return;
                 }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                fd4.g(e, true);
-                c("AUTH_UNAVAILABLE");
-            }
+                return;
         }
-    }
-
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(nd6.M0(2131742569, null)).setMessage(nd6.M0(2131742588, null)).setNegativeButton(nd6.M0(2131752538, null), new DialogInterface.OnClickListener(this) {
-                public final i55 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    i55 i55Var = this.b;
-                    switch (b) {
-                        case 0:
-                            i55Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            i55Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(nd6.M0(2131742564, null), new DialogInterface.OnClickListener(this) {
-                public final i55 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    i55 i55Var = this.b;
-                    switch (b) {
-                        case 0:
-                            i55Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            i55Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new dt0(this, (byte) 9)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new h55(this), new Handler(Looper.getMainLooper()));
-            return;
-        }
-        a();
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
-        }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(nd6.M0(2131742569, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new g55(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            fd4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
     }
 }

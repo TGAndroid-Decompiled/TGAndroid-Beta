@@ -1,52 +1,93 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xu2 implements Runnable {
+public final class xu2 implements RequestDelegate {
     public final byte a;
-    public final hv2 b;
-    public final TLRPC.User c;
+    public final uv2 b;
 
-    public xu2(hv2 hv2Var, TLRPC.User user, byte b) {
+    public xu2(uv2 uv2Var, byte b) {
         this.a = b;
-        this.b = hv2Var;
-        this.c = user;
+        this.b = uv2Var;
     }
 
     @Override
-    public final void run() {
-        String str;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        hv2 hv2Var = this.b;
+        final uv2 uv2Var = this.b;
         switch (b) {
             case 0:
-                if (user != null && hv2Var.N == null && hv2Var.O == null) {
-                    if (user.phone == null && (str = hv2Var.M) != null) {
-                        user.phone = o98.h(str, false);
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        uv2 uv2Var2 = uv2Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    uv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
+                                    uv2Var2.H = (byte) 2;
+                                } else {
+                                    uv2Var2.H = (byte) 0;
+                                }
+                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
+                                return;
+                            default:
+                                if (tL_error2 == null) {
+                                    uv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
+                                    uv2Var2.G = (byte) 2;
+                                } else {
+                                    uv2Var2.G = (byte) 0;
+                                }
+                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
+                                return;
+                        }
                     }
-                    hv2Var.b.setText(user.first_name);
-                    hv3 hv3Var = hv2Var.b.d;
-                    hv3Var.setSelection(hv3Var.length());
-                    hv2Var.c.setText(user.last_name);
-                }
-                TLRPC.UserFull Z1 = hv2Var.getMessagesController().Z1(hv2Var.I);
-                if (Z1 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = Z1.note;
-                    iv3 iv3Var = hv2Var.d;
-                    if (tL_textWithEntities != null) {
-                        iv3Var.setText(tL_textWithEntities);
-                    } else {
-                        iv3Var.setText("");
+                });
+                return;
+            case 1:
+                if (tLObject != null) {
+                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
+                    if (tL_help_inviteText.message.length() != 0) {
+                        gl.d3(new ef2(uv2Var, tL_help_inviteText, (byte) 1));
+                        return;
                     }
-                }
-                if (hv2Var.K) {
-                    hv2Var.d.d.requestFocus();
-                    hm.E3(hv2Var.d.d);
                     return;
                 }
                 return;
             default:
-                hv2Var.d0(user);
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        uv2 uv2Var2 = uv2Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    uv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
+                                    uv2Var2.H = (byte) 2;
+                                } else {
+                                    uv2Var2.H = (byte) 0;
+                                }
+                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
+                                return;
+                            default:
+                                if (tL_error2 == null) {
+                                    uv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
+                                    uv2Var2.G = (byte) 2;
+                                } else {
+                                    uv2Var2.G = (byte) 0;
+                                }
+                                uv2Var2.getNotificationCenter().k(48, new Object[0]);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

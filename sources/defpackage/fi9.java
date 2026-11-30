@@ -1,232 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.ui.Components.CheckBoxBase;
-public final class fi9 extends View {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.TLRPC;
+public final class fi9 extends sac {
+    public static final int b = 0;
 
-    public fi9(Context context, wqb wqbVar) {
-        super(context);
-        this.a = (byte) 1;
-        CheckBoxBase checkBoxBase = new CheckBoxBase(20, wqbVar, this);
-        this.b = checkBoxBase;
-        checkBoxBase.h(brb.Yl, brb.z5, brb.k7);
-        checkBoxBase.d(10);
-        checkBoxBase.k(true);
-        checkBoxBase.i(hm.L(5.0f));
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 12:
-                canvas.save();
-                seb sebVar = (seb) this.b;
-                canvas.translate(sebVar.d1.getX() + sebVar.m0.getX(), sebVar.d1.getY() + sebVar.m0.getY());
-                ieb iebVar = sebVar.d1;
-                iebVar.k(canvas, iebVar.getBounds(), sebVar.d1.getOver2Alpha());
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.draw(canvas);
-                dha dhaVar = (dha) this.b;
-                rm0 rm0Var = dhaVar.Q2;
-                rm0Var.setBounds(0, (getMeasuredHeight() - dhaVar.B2.d) - hm.L(72.0f), getMeasuredWidth(), getMeasuredHeight());
-                rm0Var.draw(canvas);
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 8:
-                super.invalidate();
-                ((rpa) this.b).S();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                ((CheckBoxBase) this.b).l = true;
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                ((CheckBoxBase) this.b).l = false;
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi9.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 3:
-                super.onLayout(z, i, i2, i3, i4);
-                v2a v2aVar = (v2a) this.b;
-                int[] iArr = v2aVar.H;
-                getLocationOnScreen(iArr);
-                Rect rect = v2aVar.d;
-                int i5 = iArr[0];
-                rect.set(i5, iArr[1], getWidth() + i5, getHeight() + iArr[1]);
-                hm.V1(v2aVar.c, rect, v2aVar.J, v2aVar.e);
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(24.0f));
-                return;
-            case 2:
-            case 3:
-            case 4:
-            case 6:
-            case 8:
-            case 12:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 5:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((aha) obj).L.E1.R, 1073741824));
-                return;
-            case 7:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((rna) obj).getMeasuredHeight());
-                return;
-            case 9:
-                h2b h2bVar = (h2b) obj;
-                if (h2bVar.I) {
-                    i3 = (h2bVar.p0().getMeasuredHeight() + h2bVar.J) - hm.L(16.0f);
-                } else {
-                    int L = hm.L(140.0f) + h2bVar.J;
-                    if (hm.L(24.0f) + h2bVar.E.getMeasuredHeight() > L) {
-                        i3 = hm.L(24.0f) + h2bVar.E.getMeasuredHeight();
-                    } else {
-                        i3 = L;
-                    }
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        y57 y57Var;
+        t17 t17Var;
+        gi9 gi9Var = (gi9) view;
+        mk0 mk0Var = (mk0) tacVar.H;
+        gi9Var.a = mk0Var;
+        gi9Var.T = (sk9) tacVar.I;
+        gi9Var.N = sc6.a0;
+        gi9Var.c(mk0Var);
+        gi9Var.G.b();
+        TLRPC.Document h = gi9Var.h();
+        if (gi9Var.V != h) {
+            gi9Var.V = h;
+            if (h == null) {
+                y57Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(h.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i = gi9Var.n;
+                long e = pdc.h(i).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = h;
+                tL_message.flags |= 768;
+                mk0 mk0Var2 = gi9Var.a;
+                if (mk0Var2 != null && (t17Var = mk0Var2.g) != null && !TextUtils.isEmpty(t17Var.e)) {
+                    tL_message.attachPath = gi9Var.a.g.e;
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i3 - 0.0f), 1073741824));
-                return;
-            case 10:
-                h5b h5bVar = (h5b) obj;
-                p5b p5bVar = h5bVar.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = ((View) getParent()).getMeasuredWidth();
-                }
-                int size2 = View.MeasureSpec.getSize(i2) - hm.L(4.0f);
-                int i6 = p5bVar.o3;
-                if (i6 > 0) {
-                    i4 = hm.L(4.0f) + i6;
-                } else {
-                    i4 = 0;
-                }
-                int max = Math.max(i4, (int) (size - Math.min(hm.L(4.0f) + ((h5bVar.b() - 1) * size2), p5bVar.f3 * size2)));
-                p5bVar.n3 = max;
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), i2);
-                return;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(40.0f), 1073741824));
-                return;
-            case 13:
-                tkb tkbVar = (tkb) obj;
-                if (tkbVar.I) {
-                    i5 = (tkbVar.p0().getMeasuredHeight() + tkbVar.J) - hm.L(16.0f);
-                } else {
-                    int L2 = hm.L(140.0f) + tkbVar.J;
-                    if (hm.L(24.0f) + tkbVar.E.getMeasuredHeight() > L2) {
-                        i5 = hm.L(24.0f) + tkbVar.E.getMeasuredHeight();
-                    } else {
-                        i5 = L2;
-                    }
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i5 - 0.0f), 1073741824));
-                return;
+                y57Var = new y57(i, tL_message, false, true);
+            }
+            gi9Var.U = y57Var;
         }
+        gi9Var.g(h);
+        gi9Var.m();
+        if (gi9Var.O) {
+            gi9Var.n(false);
+        }
+        gi9Var.requestLayout();
+        gi9Var.invalidate();
     }
 
     @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 14:
-                super.setAlpha(f);
-                View view = ((u2c) this.b).fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        gi9 gi9Var = new gi9(i, kqbVar, context);
+        gi9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
+        gi9Var.a0 = true;
+        return gi9Var;
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        switch (this.a) {
-            case 6:
-                super.setTranslationX(f);
-                invalidate();
-                return;
-            default:
-                super.setTranslationX(f);
-                return;
-        }
-    }
-
-    public fi9(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public final boolean f() {
+        return false;
     }
 }

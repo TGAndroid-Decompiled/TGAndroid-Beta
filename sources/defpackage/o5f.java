@@ -1,17 +1,11 @@
 package defpackage;
-public final class o5f implements et7 {
-    public static final o5f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class o5f {
+    public static boolean a() {
+        if (ce7.e1().getBoolean("asr_live_text", true) && DictationAsr.G()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

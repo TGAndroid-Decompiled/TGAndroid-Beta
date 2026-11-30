@@ -1,105 +1,236 @@
 package defpackage;
 
-import android.util.Log;
-public final class sqc implements Runnable {
-    public final byte a;
-    public final wqc b;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.RadialProgress2;
+public final class sqc implements z47 {
+    public final ec2 a;
+    public final l99 b;
+    public final float c;
+    public float d;
+    public final Paint e = new Paint(1);
+    public final ValueAnimator f;
+    public final ChatActivityEnterView.RecordCircle g;
+    public final int h;
+    public final r12 i;
+    public final kqb j;
+    public float k;
+    public float l;
 
-    public sqc(wqc wqcVar, byte b) {
-        this.a = b;
-        this.b = wqcVar;
+    public sqc(ec2 ec2Var, pr1 pr1Var, l99 l99Var, r12 r12Var, kqb kqbVar) {
+        this.j = kqbVar;
+        this.a = ec2Var;
+        this.i = r12Var;
+        this.b = l99Var;
+        ec2Var.setEnterTransitionInProgress(true);
+        ChatActivityEnterView.RecordCircle recordCircle = pr1Var.getRecordCircle();
+        this.g = recordCircle;
+        if (recordCircle != null) {
+            this.c = recordCircle.M;
+            recordCircle.N = true;
+            recordCircle.O = true;
+        }
+        Paint paint = new Paint(1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint.setShader(new LinearGradient(0.0f, gl.M(12.0f), 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
+        this.h = ec2Var.getMessageObject().m1;
+        ((ArrayList) r12Var.c).add(this);
+        r12Var.a();
+        ((ViewGroup) r12Var.d).invalidate();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new voc(this, r12Var, (byte) 2));
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.setDuration(220L);
+        ofFloat.addListener(new rqc(this, ec2Var, r12Var));
+        if (ec2Var.getSeekBarWaveform() != null) {
+            i1a seekBarWaveform = ec2Var.getSeekBarWaveform();
+            seekBarWaveform.v.e(true, 0.0f);
+            ec2 ec2Var2 = seekBarWaveform.n;
+            if (ec2Var2 != null) {
+                ec2Var2.invalidate();
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        String str;
-        byte b = this.a;
-        boolean z2 = true;
-        wqc wqcVar = this.b;
-        switch (b) {
-            case 0:
-                if (wqcVar.c == 3) {
-                    if (!wqcVar.b.c()) {
-                        wqcVar.k("draft gone", true);
-                        return;
-                    } else {
-                        hm.d3(this, 300L);
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                float[] fArr = wqcVar.W;
-                if (wqcVar.c == 4) {
-                    if (wqcVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        if (fArr[2] > 0.5f) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (Math.abs(f - wqcVar.Q) > 5.0E-4f || Math.abs(f2 - wqcVar.R) > 5.0E-4f || z != wqcVar.U) {
-                            if (z && !wqcVar.U) {
-                                wqcVar.S = wqcVar.Q;
-                                wqcVar.T = wqcVar.R;
-                            }
-                            if (z != wqcVar.U) {
-                                StringBuilder sb = new StringBuilder("field: trim ");
-                                if (z) {
-                                    str = "drag";
-                                } else {
-                                    str = "release";
-                                }
-                                sb.append(str);
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(wqcVar.P);
-                                sb.append(" frozen=");
-                                if (wqcVar.g0 == null) {
-                                    z2 = false;
-                                }
-                                sb.append(z2);
-                                Log.d("VoiceLive", sb.toString());
-                            }
-                            wqcVar.Q = f;
-                            wqcVar.R = f2;
-                            wqcVar.U = z;
-                            wqcVar.q();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z3 : wqcVar.j(wqcVar.b(), wqcVar.Q, wqcVar.R)) {
-                                    if (z3) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder m = mk9.m(i, "field: trim applied, ", " of ");
-                                m.append(wqcVar.b().size());
-                                m.append(" words cut, text ");
-                                m.append(wqcVar.n.length());
-                                m.append(" chars");
-                                Log.d("VoiceLive", m.toString());
-                            }
-                        }
-                    }
-                    hm.d3(this, 50L);
-                    return;
-                }
-                return;
-            default:
-                if (wqcVar.c != 0) {
-                    wqcVar.u();
-                    if (wqcVar.c != 0) {
-                        hm.d3(this, 250L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(final Canvas canvas) {
+        float f;
+        float x;
+        final float y;
+        float y2;
+        float x2;
+        float f2;
+        float f3;
+        final float f4 = this.d;
+        if (f4 > 0.6f) {
+            f = 1.0f;
+        } else {
+            f = f4 / 0.6f;
         }
+        ChatActivityEnterView.RecordCircle recordCircle = this.g;
+        r12 r12Var = this.i;
+        if (recordCircle == null) {
+            x = 0.0f;
+            y = 0.0f;
+        } else {
+            x = (recordCircle.getX() + recordCircle.K) - r12Var.getX();
+            y = (recordCircle.getY() + recordCircle.L) - r12Var.getY();
+        }
+        ec2 ec2Var = this.a;
+        int i = ec2Var.getMessageObject().m1;
+        int i2 = this.h;
+        l99 l99Var = this.b;
+        if (i != i2) {
+            x2 = this.k;
+            y2 = this.l;
+        } else {
+            y2 = (l99Var.getY() + (ec2Var.getY() + ec2Var.getRadialProgress().a.centerY())) - r12Var.getY();
+            x2 = (l99Var.getX() + (ec2Var.getX() + ec2Var.getRadialProgress().a.centerX())) - r12Var.getX();
+        }
+        this.k = x2;
+        this.l = y2;
+        float interpolation = t43.f.getInterpolation(f4);
+        float interpolation2 = t43.h.getInterpolation(f4);
+        final float f5 = (x2 * interpolation2) + ((1.0f - interpolation2) * x);
+        float f6 = 1.0f - interpolation;
+        final float f7 = (y2 * interpolation) + (y * f6);
+        float height = ec2Var.getRadialProgress().a.height() / 2.0f;
+        float f8 = (height * interpolation) + (this.c * f6);
+        l99Var.getY();
+        r12Var.getY();
+        l99Var.getMeasuredHeight();
+        if (r12Var.getMeasuredHeight() > 0) {
+            r12Var.getMeasuredHeight();
+        }
+        int i3 = ec2Var.getRadialProgress().p;
+        int i4 = pqb.Pe;
+        kqb kqbVar = this.j;
+        float f9 = f;
+        int v0 = pqb.v0(i4, kqbVar);
+        if (i3 < 0) {
+            i3 = i4;
+        }
+        int f10 = en2.f(interpolation, v0, pqb.v0(i3, kqbVar));
+        Paint paint = this.e;
+        paint.setColor(f10);
+        if (recordCircle != null) {
+            float f11 = 1.0f - f9;
+            gk0 gk0Var = recordCircle.h;
+            gk0 gk0Var2 = recordCircle.n;
+            f2 = x;
+            float interpolation3 = t43.g.getInterpolation(recordCircle.I);
+            ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
+            float f12 = chatActivityEnterView.X4;
+            if (f12 > 0.7f) {
+                f3 = 1.0f;
+            } else {
+                f3 = f12 / 0.7f;
+            }
+            canvas.save();
+            float f13 = ((gk0Var2.t * 1.4f) + 0.878f) * chatActivityEnterView.V4 * f3 * interpolation3 * f11;
+            canvas.scale(f13, f13, f5, f7);
+            gk0Var2.a(f5, f7, canvas, gk0Var2.d);
+            canvas.restore();
+            float f14 = ((gk0Var.t * 1.4f) + 0.926f) * chatActivityEnterView.V4 * f3 * interpolation3 * f11;
+            canvas.save();
+            canvas.scale(f14, f14, f5, f7);
+            gk0Var.a(f5, f7, canvas, gk0Var.d);
+            canvas.restore();
+        } else {
+            f2 = x;
+        }
+        canvas.drawCircle(f5, f7, f8, paint);
+        canvas.save();
+        final float f15 = f8 / height;
+        canvas.scale(f15, f15, f5, f7);
+        final float centerX = f5 - ec2Var.getRadialProgress().a.centerX();
+        final float centerY = f7 - ec2Var.getRadialProgress().a.centerY();
+        canvas.translate(centerX, centerY);
+        ec2Var.getRadialProgress().E = interpolation;
+        ec2Var.getRadialProgress().B = false;
+        final float f16 = f2;
+        ec2Var.E1(canvas, interpolation, new Runnable() {
+            @Override
+            public final void run() {
+                float f17;
+                Canvas canvas2;
+                Drawable drawable;
+                Drawable drawable2;
+                Drawable drawable3;
+                sqc sqcVar = sqc.this;
+                RadialProgress2 radialProgress = sqcVar.a.getRadialProgress();
+                Canvas canvas3 = canvas;
+                radialProgress.draw(canvas3);
+                float f18 = centerX;
+                float f19 = centerY;
+                canvas3.translate(-f18, -f19);
+                float f20 = f15;
+                float f21 = 1.0f / f20;
+                float f22 = f5;
+                float f23 = f7;
+                canvas3.scale(f21, f21, f22, f23);
+                ChatActivityEnterView.RecordCircle recordCircle2 = sqcVar.g;
+                if (recordCircle2 != null) {
+                    int i5 = (int) f16;
+                    int i6 = (int) y;
+                    float f24 = 1.0f - f4;
+                    recordCircle2.b();
+                    ChatActivityEnterView chatActivityEnterView2 = ChatActivityEnterView.this;
+                    boolean z = chatActivityEnterView2.j5;
+                    Rect rect = chatActivityEnterView2.H4;
+                    Drawable drawable4 = null;
+                    if (z) {
+                        if (recordCircle2.f != 1.0f) {
+                            if (chatActivityEnterView2.d1) {
+                                drawable3 = chatActivityEnterView2.E4;
+                            } else {
+                                drawable3 = chatActivityEnterView2.D4;
+                            }
+                            drawable4 = drawable3;
+                        }
+                        drawable2 = chatActivityEnterView2.F4;
+                        f17 = f24;
+                        canvas2 = canvas3;
+                        rect.set(dp1.A(2, i5, drawable2), dp1.y(2, i6, drawable2), dp1.w(2, i5, drawable2), dp1.i(2, i6, drawable2));
+                        if (drawable4 != null) {
+                            drawable4.setBounds(dp1.A(2, i5, drawable4), dp1.y(2, i6, drawable4), dp1.w(2, i5, drawable4), dp1.i(2, i6, drawable4));
+                        }
+                    } else {
+                        f17 = f24;
+                        canvas2 = canvas3;
+                        if (chatActivityEnterView2.d1) {
+                            drawable = chatActivityEnterView2.E4;
+                        } else {
+                            drawable = chatActivityEnterView2.D4;
+                        }
+                        drawable2 = drawable;
+                        rect.set(i5 - gl.M(12.0f), i6 - gl.M(12.0f), gl.M(12.0f) + i5, gl.M(12.0f) + i6);
+                    }
+                    Drawable drawable5 = drawable2;
+                    Drawable drawable6 = drawable4;
+                    drawable5.setBounds(rect);
+                    recordCircle2.d0 = ChatActivityEnterView.RecordCircle.c((recordCircle2.M - gl.M(19.0f)) / Math.max(1.0f, recordCircle2.r - gl.M(19.0f)));
+                    canvas3 = canvas2;
+                    recordCircle2.d(canvas3, drawable5, drawable6, recordCircle2.f, (int) (255.0f * f17));
+                }
+                canvas3.scale(f20, f20, f22, f23);
+                canvas3.translate(f18, f19);
+            }
+        });
+        ec2Var.getRadialProgress().B = true;
+        ec2Var.getRadialProgress().E = 1.0f;
+        canvas.restore();
     }
 }

@@ -1,86 +1,45 @@
 package defpackage;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class ej7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class ej7 extends jv5 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
 
-    public ej7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
-    }
-
-    public final v96 a(Callable callable) {
-        return (v96) super.submit(callable);
+    public ej7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.f(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new j9c(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (v96) super.submit(runnable);
-    }
-
     public final String toString() {
-        return super.toString() + "[" + this.a + "]";
+        return jv5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
     }
 
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (v96) super.submit(runnable, obj);
+    public final ej7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ej7 ej7Var = (ej7) arrayList.get(i2);
+            if (ej7Var.b == i) {
+                return ej7Var;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final Future submit(Callable callable) {
-        return (v96) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new j9c(callable);
+    public final fj7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            fj7 fj7Var = (fj7) arrayList.get(i2);
+            if (fj7Var.b == i) {
+                return fj7Var;
+            }
+        }
+        return null;
     }
 }

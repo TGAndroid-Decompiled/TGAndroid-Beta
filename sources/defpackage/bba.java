@@ -1,12 +1,24 @@
 package defpackage;
+
+import java.util.List;
 public interface bba {
-    boolean e();
+    String a();
 
-    long f();
+    boolean c();
 
-    boolean s(wc6 wc6Var);
+    int d(String str);
 
-    long t();
+    m1f e();
 
-    void u(long j);
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    bba i(int i);
+
+    boolean isInline();
 }

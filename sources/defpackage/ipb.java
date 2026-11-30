@@ -1,54 +1,57 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class ipb extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class ipb extends MetricAffectingSpan {
+    public final int a;
+    public final hpb b;
 
-    private ipb() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    public ipb(hpb hpbVar, int i) {
+        this.b = hpbVar;
+        if (i > 0) {
+            this.a = i;
+        }
+    }
+
+    public final void a(TextPaint textPaint) {
+        hpb hpbVar = this.b;
+        if (svd.a(hpbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (svd.a(hpbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (svd.a(hpbVar.a, 16384)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
+        }
+    }
+
+    public final boolean b() {
+        if ((this.b.a & 256) > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
-        } else {
-            rectF = new RectF();
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
         }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
         }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
-    }
-
-    public ipb(int i) {
-        this();
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

@@ -1,83 +1,10 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-public final class t6a extends hlc {
-    public boolean x0;
-    public final y6a y0;
-    public final y6a z0;
-
-    public t6a(y6a y6aVar, Context context) {
-        super(context);
-        this.z0 = y6aVar;
-        this.y0 = y6aVar;
-    }
-
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
-    }
+public final class t6a extends rt4 implements ft4 {
+    public static final t6a a = new rt4(2, w6a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y < currentTopOffset && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        y6a y6aVar = this.z0;
-        currentTopOffset = y6aVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = y6aVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - y6aVar.d) > hm.L(1.0f)) {
-                return false;
-            }
-            return A(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        y6a y6aVar = this.z0;
-        currentTopOffset = y6aVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = y6aVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - y6aVar.d) > hm.L(1.0f)) {
-                return false;
-            }
-            return B(motionEvent);
-        }
-        return false;
+    public final Object invoke(Object obj, Object obj2) {
+        int i = w6a.a;
+        return new x6a(((Number) obj).longValue(), (x6a) obj2, 0);
     }
 }

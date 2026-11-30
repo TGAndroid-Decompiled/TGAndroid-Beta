@@ -1,20 +1,21 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class ut2 extends ak6 {
-    public final TimeUnit j;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class ut2 implements saa {
+    public final AtomicReference a;
 
-    public ut2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public ut2(yaa yaaVar) {
+        this.a = new AtomicReference(yaaVar);
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
-    }
-
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    @Override
+    public final Iterator iterator() {
+        saa saaVar = (saa) this.a.getAndSet(null);
+        if (saaVar != null) {
+            return saaVar.iterator();
+        }
+        wtb.i("This sequence can be consumed only once.");
+        return null;
     }
 }

@@ -1,202 +1,33 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Iterator;
-public abstract class pq2 implements Iterator {
-    public final byte a = 0;
-    public int b;
-    public int c;
-    public int d;
-    public final AbstractMap e;
+import java.util.UUID;
+public final class pq2 implements ps4 {
+    public final byte a;
+    public final Object b;
 
-    public pq2(rq2 rq2Var, byte b) {
-        int i;
-        this.e = rq2Var;
-        this.b = rq2Var.f;
-        if (rq2Var.isEmpty()) {
-            i = -1;
-        } else {
-            i = 0;
-        }
-        this.c = i;
-        this.d = -1;
-    }
-
-    public abstract Object a(int i);
-
-    public abstract Object b(int i);
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-        }
+    public pq2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Object next() {
+    public final Object invoke() {
         byte b = this.a;
-        int i = -1;
-        AbstractMap abstractMap = this.e;
-        Object obj = null;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                rq2 rq2Var = (rq2) abstractMap;
-                if (rq2Var.f == this.b) {
-                    if (hasNext()) {
-                        int i2 = this.c;
-                        this.d = i2;
-                        obj = a(i2);
-                        int i3 = this.c + 1;
-                        if (i3 < rq2Var.h) {
-                            i = i3;
-                        }
-                        this.c = i;
-                    } else {
-                        no5.n();
-                    }
-                } else {
-                    bh.b();
-                }
-                return obj;
+                ((yq2) obj).reportFullyDrawn();
+                return null;
             case 1:
-                rq2 rq2Var2 = (rq2) abstractMap;
-                if (rq2Var2.f == this.b) {
-                    if (hasNext()) {
-                        int i4 = this.c;
-                        this.d = i4;
-                        obj = b(i4);
-                        int i5 = this.c + 1;
-                        if (i5 < rq2Var2.h) {
-                            i = i5;
-                        }
-                        this.c = i;
-                    } else {
-                        no5.n();
-                    }
-                } else {
-                    bh.b();
-                }
-                return obj;
+                ((ik4) obj).a.await();
+                return xbc.a;
             default:
-                rq2 rq2Var3 = (rq2) abstractMap;
-                if (rq2Var3.f == this.b) {
-                    if (hasNext()) {
-                        int i6 = this.c;
-                        this.d = i6;
-                        obj = b(i6);
-                        int i7 = this.c + 1;
-                        if (i7 < rq2Var3.h) {
-                            i = i7;
-                        }
-                        this.c = i;
-                    } else {
-                        no5.n();
-                    }
-                } else {
-                    bh.b();
-                }
-                return obj;
+                ((mfc) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
-    }
-
-    @Override
-    public final void remove() {
-        byte b = this.a;
-        boolean z = false;
-        AbstractMap abstractMap = this.e;
-        switch (b) {
-            case 0:
-                rq2 rq2Var = (rq2) abstractMap;
-                if (rq2Var.f == this.b) {
-                    if (this.d >= 0) {
-                        z = true;
-                    }
-                    kze.o("no calls to next() since the last call to remove()", z);
-                    this.b += 32;
-                    int i = this.d;
-                    Object obj = rq2.w;
-                    rq2Var.remove(rq2Var.g(i));
-                    this.c--;
-                    this.d = -1;
-                    return;
-                }
-                bh.b();
-                return;
-            case 1:
-                rq2 rq2Var2 = (rq2) abstractMap;
-                int i2 = rq2Var2.f;
-                int i3 = this.b;
-                if (i2 == i3) {
-                    int i4 = this.d;
-                    if (i4 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i3 + 32;
-                        Object[] objArr = rq2Var2.d;
-                        objArr.getClass();
-                        rq2Var2.remove(objArr[i4]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    okb.g("no calls to next() since the last call to remove()");
-                    return;
-                }
-                bh.b();
-                return;
-            default:
-                rq2 rq2Var3 = (rq2) abstractMap;
-                int i5 = rq2Var3.f;
-                int i6 = this.b;
-                if (i5 == i6) {
-                    int i7 = this.d;
-                    if (i7 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i6 + 32;
-                        Object[] objArr2 = rq2Var3.d;
-                        objArr2.getClass();
-                        rq2Var3.remove(objArr2[i7]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    okb.g("no calls to next() since the last call to remove()");
-                    return;
-                }
-                bh.b();
-                return;
-        }
-    }
-
-    public pq2(rq2 rq2Var, char c) {
-        this.e = rq2Var;
-        this.b = rq2Var.f;
-        this.c = rq2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
-    }
-
-    public pq2(rq2 rq2Var) {
-        this.e = rq2Var;
-        this.b = rq2Var.f;
-        this.c = rq2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
     }
 }

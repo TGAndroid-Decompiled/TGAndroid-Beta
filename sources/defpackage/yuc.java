@@ -1,24 +1,31 @@
 package defpackage;
-public final class yuc implements zt3 {
-    public final byte a;
-    public final evc b;
 
-    public yuc(evc evcVar, byte b) {
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class yuc implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final zec c;
+
+    public yuc(WalletEngine2 walletEngine2, zec zecVar, byte b) {
         this.a = b;
-        this.b = evcVar;
+        this.b = walletEngine2;
+        this.c = zecVar;
     }
 
     @Override
-    public final void a(qsa qsaVar, float f, float f2) {
+    public final void run() {
         byte b = this.a;
-        evc evcVar = this.b;
+        zec zecVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                evcVar.c.setScaleX(f);
-                evcVar.c.setScaleY(f);
+                walletEngine2.lambda$emulateRotateKey$33(zecVar);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(zecVar);
                 return;
             default:
-                evcVar.Q = f2;
+                walletEngine2.lambda$balance$17(zecVar);
                 return;
         }
     }

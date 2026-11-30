@@ -1,17 +1,9 @@
 package defpackage;
-public final class isd implements et7 {
-    public static final isd a = new Object();
-
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class isd {
+    public static final byte a(char c) {
+        if (c < '~') {
+            return zj1.b[c];
         }
-        throw new ClassCastException();
+        return (byte) 0;
     }
 }

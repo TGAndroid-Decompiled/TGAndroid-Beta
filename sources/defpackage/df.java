@@ -1,101 +1,62 @@
 package defpackage;
 
-import android.view.View;
-public final class df implements View.OnClickListener {
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class df implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final boolean[] b;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public df(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public df(int i, int[] iArr, sh5 sh5Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = iArr;
+        this.d = sh5Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        int[] iArr;
         byte b = this.a;
-        boolean[] zArr = this.b;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((ai2) view).c(z, true);
-                return;
-            case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((ai2) view).c(z2, true);
-                return;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((ai2) view).c(z3, true);
-                return;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((ai2) view).c(z4, true);
-                return;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((ai2) view).c(z5, true);
-                return;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((ai2) view).c(z6, true);
-                return;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((ai2) view).c(z7, true);
-                return;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((ai2) view).c(z8, true);
-                return;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((ai2) view).c(z9, true);
-                return;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((ai2) view).c(z10, true);
-                return;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((ai2) view).c(z11, true);
-                return;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((ai2) view).c(z12, true);
+                jm1 jm1Var = (jm1) obj;
+                for (int i2 : (int[]) obj2) {
+                    if (i2 != 0) {
+                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+                    }
+                }
+                if (jm1Var != null) {
+                    jm1Var.run();
                     return;
                 }
                 return;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((ai2) view).c(z13, true);
-                return;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((ai2) view).c(z14, true);
+            case 1:
+                sh5 sh5Var = (sh5) obj;
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
+                if (sh5Var != null) {
+                    sh5Var.run();
                     return;
                 }
                 return;
             default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((ai2) view).c(z15, true);
+                ((ce7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((e) obj).setVisibleDialog(null);
                 return;
         }
+    }
+
+    public df(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

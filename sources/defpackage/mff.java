@@ -1,50 +1,34 @@
 package defpackage;
+public final class mff extends imf {
+    private static final mff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.Parcel;
-public final class mff extends e7d {
-    public final um5 Z(gt7 gt7Var, String str, int i) {
-        Parcel R = R();
-        mod.b(R, gt7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        um5 T = gt7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    static {
+        ?? imfVar = new imf();
+        zzb = imfVar;
+        imf.e(mff.class, imfVar);
     }
 
-    public final um5 a0(gt7 gt7Var, String str, int i) {
-        Parcel R = R();
-        mod.b(R, gt7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        um5 T = gt7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final um5 b0(gt7 gt7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        mod.b(R, gt7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        um5 T = gt7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final um5 c0(gt7 gt7Var, String str, int i, gt7 gt7Var2) {
-        Parcel R = R();
-        mod.b(R, gt7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        mod.b(R, gt7Var2);
-        Parcel P = P(R, 8);
-        um5 T = gt7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new imf();
+            }
+            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", pmf.s, "zzf"});
+        }
+        return (byte) 1;
     }
 }

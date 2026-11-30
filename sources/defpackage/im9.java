@@ -1,15 +1,18 @@
 package defpackage;
-public final class im9 implements Runnable {
-    public final byte a;
-    public final km9 b;
+public final class im9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public im9(km9 km9Var, byte b) {
-        this.a = b;
-        this.b = km9Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.im9.run():void");
+    public im9(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

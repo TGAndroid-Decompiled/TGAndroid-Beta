@@ -1,63 +1,25 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class c60 extends d60 {
-    public static final Parcelable.Creator<c60> CREATOR = new rpe((byte) 25);
-    public final v54 a;
-    public final String b;
-    public final int c;
-
-    public c60(int i, int i2, String str) {
-        try {
-            this.a = v54.a(i);
-            this.b = str;
-            this.c = i2;
-        } catch (u54 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof c60)) {
-            return false;
-        }
-        c60 c60Var = (c60) obj;
-        if (!fye.a(this.a, c60Var.a) || !fye.a(this.b, c60Var.b) || !fye.a(Integer.valueOf(this.c), Integer.valueOf(c60Var.c))) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        gq9 gq9Var = new gq9(getClass().getSimpleName(), (byte) 26);
-        String valueOf = String.valueOf((int) this.a.a);
-        gq9 gq9Var2 = new gq9((byte) 25, false);
-        ((gq9) gq9Var.d).d = gq9Var2;
-        gq9Var.d = gq9Var2;
-        gq9Var2.c = valueOf;
-        gq9Var2.b = "errorCode";
-        String str = this.b;
-        if (str != null) {
-            gq9Var.B(str, "errorMessage");
-        }
-        return gq9Var.toString();
-    }
+public final class c60 implements us7 {
+    public static final c60 a = new Object();
+    public static final ob4 b = ob4.c("execution");
+    public static final ob4 c = ob4.c("customAttributes");
+    public static final ob4 d = ob4.c("internalKeys");
+    public static final ob4 e = ob4.c("background");
+    public static final ob4 f = ob4.c("currentProcessDetails");
+    public static final ob4 g = ob4.c("appProcessDetails");
+    public static final ob4 h = ob4.c("uiOrientation");
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        byte b = this.a.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(b);
-        m1f.l(parcel, 3, this.b);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        b03 b03Var = (b03) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((v80) b03Var).a);
+        v80 v80Var = (v80) b03Var;
+        vs7Var.a(c, v80Var.b);
+        vs7Var.a(d, v80Var.c);
+        vs7Var.a(e, v80Var.d);
+        vs7Var.a(f, v80Var.e);
+        vs7Var.a(g, v80Var.f);
+        vs7Var.e(h, v80Var.g);
     }
 }

@@ -1,17 +1,24 @@
 package defpackage;
-public final class s2e implements et7 {
-    public static final s2e a = new Object();
 
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class s2e extends c4 {
+    public static final Parcelable.Creator<s2e> CREATOR = new exd((byte) 23);
+    public final int a;
+    public final ArrayList b;
+
+    public s2e(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.p(parcel, 3, this.b);
+        a1f.s(parcel, r);
     }
 }

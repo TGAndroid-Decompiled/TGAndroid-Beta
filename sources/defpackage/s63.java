@@ -1,10 +1,22 @@
 package defpackage;
+public interface s63 {
+    long I(long j, long j2);
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class s63 extends GestureDetector.SimpleOnGestureListener {
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        return true;
-    }
+    boolean R();
+
+    long V();
+
+    long Y(long j);
+
+    long a0(long j, long j2);
+
+    long f(long j);
+
+    long j(long j, long j2);
+
+    long r(long j, long j2);
+
+    long v(long j, long j2);
+
+    v49 z(long j);
 }

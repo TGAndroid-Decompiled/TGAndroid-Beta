@@ -1,47 +1,51 @@
 package defpackage;
 
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class gga extends na9 {
+public final class gga implements View.OnTouchListener {
     public final byte a;
-    public final dha b;
+    public final Rect b;
+    public final xga c;
 
-    public gga(dha dhaVar, byte b) {
+    public gga(xga xgaVar, byte b) {
         this.a = b;
-        this.b = dhaVar;
+        switch (b) {
+            case 1:
+                this.c = xgaVar;
+                this.b = new Rect();
+                return;
+            default:
+                this.c = xgaVar;
+                this.b = new Rect();
+                return;
+        }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        z21 z21Var;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        m8 m8Var;
+        m8 m8Var2;
         byte b = this.a;
-        dha dhaVar = this.b;
+        xga xgaVar = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    dhaVar.V0();
-                    dhaVar.l2 = dhaVar.k2;
+                if (motionEvent.getActionMasked() == 0 && (m8Var = xgaVar.E2) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        xgaVar.E2.d(true);
+                    }
                 }
-                v31 v31Var = v31.x;
-                if (v31Var != null && (z21Var = v31Var.e) != null && (z21Var.getParent() instanceof View) && ((View) v31.x.e.getParent()).getParent() == dhaVar.w1) {
-                    v31.e();
-                    return;
-                }
-                return;
-            case 1:
-                if (i2 != 0) {
-                    dhaVar.V0();
-                    dhaVar.l2 = dhaVar.k2;
-                    return;
-                }
-                return;
+                return false;
             default:
-                if (i2 != 0) {
-                    dhaVar.V0();
-                    dhaVar.l2 = dhaVar.k2;
-                    return;
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = xgaVar.E2) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        xgaVar.E2.d(true);
+                    }
                 }
-                return;
+                return false;
         }
     }
 }

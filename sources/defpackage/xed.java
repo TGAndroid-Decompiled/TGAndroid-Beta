@@ -1,17 +1,48 @@
 package defpackage;
-public final class xed {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public xed(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.util.Map;
+import java.util.Set;
+public abstract class xed implements fmd {
+    public transient tcd a;
+    public transient e3 b;
+
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            zed zedVar = (zed) this;
+            e3 e3Var2 = new e3(zedVar, zedVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(ow6.o(String.valueOf(obj), "=", String.valueOf(this.c), yqb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public final Set b() {
+        tcd tcdVar = this.a;
+        if (tcdVar == null) {
+            zed zedVar = (zed) this;
+            tcd tcdVar2 = new tcd(zedVar, zedVar.c);
+            this.a = tcdVar2;
+            return tcdVar2;
+        }
+        return tcdVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof fmd)) {
+            return false;
+        }
+        return a().equals(((xed) ((fmd) obj)).a());
+    }
+
+    public final int hashCode() {
+        return ((up2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((up2) ((e3) a()).d).toString();
     }
 }

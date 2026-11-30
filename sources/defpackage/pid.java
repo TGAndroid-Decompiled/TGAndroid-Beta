@@ -1,3 +1,4 @@
 package defpackage;
-public final class pid extends e7d {
+public abstract class pid {
+    public static final px5 a = new px5("NULL", (byte) 1);
 }

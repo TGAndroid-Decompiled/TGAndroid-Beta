@@ -1,14 +1,27 @@
 package defpackage;
-public final class mx5 extends wt4 implements mt4 {
-    public static final mx5 a = new wt4(3, ox5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public final class mx5 implements Runnable {
+    public final byte a;
+    public final ox5 b;
+    public final boolean c;
+
+    public mx5(ox5 ox5Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ox5Var;
+        this.c = z;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = ox5.c;
-        ((ox5) obj).getClass();
-        if (!(obj3 instanceof er2)) {
-            return obj3;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        ox5 ox5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new mx5(ox5Var, z, (byte) 1));
+                return;
+            default:
+                ox5Var.setJoinRequest(z);
+                return;
         }
-        throw ((er2) obj3).a;
     }
 }

@@ -1,14 +1,13 @@
 package defpackage;
 
 import android.view.View;
-public interface wjc {
-    int A();
+import android.view.WindowInsets;
+public abstract class wjc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    int I();
-
-    View Q(int i);
-
-    int U(View view);
-
-    int r(View view);
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
+    }
 }

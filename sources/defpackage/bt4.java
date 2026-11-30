@@ -1,3 +1,6 @@
 package defpackage;
-public interface bt4 extends lt4 {
+public interface bt4 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

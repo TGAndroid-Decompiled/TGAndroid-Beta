@@ -1,72 +1,174 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-public final class w33 implements us4 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+public final class w33 {
+    public final ScaleGestureDetector a;
+    public k43 b;
+    public float c;
+    public float d;
+    public final float f;
+    public VelocityTracker g;
+    public boolean h;
+    public long k;
+    public boolean l;
+    public final float e = gl.M(1.0f);
+    public int i = -1;
+    public int j = 0;
 
-    public w33(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public w33(Context context) {
+        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
+        this.a = new ScaleGestureDetector(context, new v33(this, (byte) 0));
     }
 
-    @Override
-    public final Object invoke() {
-        Object obj;
-        String[] names;
-        String str;
-        byte b = this.a;
-        icc iccVar = icc.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((ws4) obj3).invoke(((hb9) obj2).a);
-                return iccVar;
-            case 1:
-                ((ws4) obj3).invoke(((hb9) obj2).a);
-                return iccVar;
-            default:
-                hba hbaVar = (hba) obj3;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                nid.a((my5) obj2, hbaVar);
-                int f = hbaVar.f();
-                for (int i = 0; i < f; i++) {
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : hbaVar.h(i)) {
-                        if (obj4 instanceof vy5) {
-                            arrayList.add(obj4);
+    public final void a(MotionEvent motionEvent) {
+        float x;
+        float y;
+        float x2;
+        float y2;
+        float x3;
+        float y3;
+        j43 j43Var;
+        int i;
+        this.a.onTouchEvent(motionEvent);
+        int action = motionEvent.getAction() & 255;
+        boolean z = true;
+        if (action != 0) {
+            if (action != 1 && action != 3) {
+                if (action == 6) {
+                    int action2 = (motionEvent.getAction() & 65280) >> 8;
+                    if (motionEvent.getPointerId(action2) == this.i) {
+                        if (action2 == 0) {
+                            i = 1;
+                        } else {
+                            i = 0;
                         }
-                    }
-                    if (arrayList.size() == 1) {
-                        obj = arrayList.get(0);
-                    } else {
-                        obj = null;
-                    }
-                    vy5 vy5Var = (vy5) obj;
-                    if (vy5Var != null && (names = vy5Var.names()) != null) {
-                        for (String str2 : names) {
-                            if (pt5.a(hbaVar.e(), jba.c)) {
-                                str = "enum value";
-                            } else {
-                                str = "property";
-                            }
-                            if (!linkedHashMap.containsKey(str2)) {
-                                linkedHashMap.put(str2, Integer.valueOf(i));
-                            } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + hbaVar.g(i) + " is already one of the names for " + str + ' ' + hbaVar.g(((Number) um6.a(linkedHashMap, str2)).intValue()) + " in " + hbaVar);
-                            }
-                        }
-                        continue;
+                        this.i = motionEvent.getPointerId(i);
+                        this.c = motionEvent.getX(i);
+                        this.d = motionEvent.getY(i);
                     }
                 }
-                if (linkedHashMap.isEmpty()) {
-                    return d44.a;
+            } else {
+                if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (j43Var = this.b.N) != null) {
+                    j43Var.L0();
                 }
-                return linkedHashMap;
+                this.i = -1;
+            }
+        } else {
+            this.i = motionEvent.getPointerId(0);
+            this.k = SystemClock.elapsedRealtime();
+        }
+        int i2 = this.i;
+        if (i2 == -1) {
+            i2 = 0;
+        }
+        this.j = motionEvent.findPointerIndex(i2);
+        int action3 = motionEvent.getAction();
+        if (action3 != 0) {
+            if (action3 != 1) {
+                if (action3 != 2) {
+                    if (action3 == 3) {
+                        VelocityTracker velocityTracker = this.g;
+                        if (velocityTracker != null) {
+                            velocityTracker.recycle();
+                            this.g = null;
+                        }
+                        this.l = false;
+                        this.h = false;
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (this.h) {
+                    if (this.g != null) {
+                        try {
+                            x3 = motionEvent.getX(this.j);
+                        } catch (Exception unused) {
+                            x3 = motionEvent.getX();
+                        }
+                        this.c = x3;
+                        try {
+                            y3 = motionEvent.getY(this.j);
+                        } catch (Exception unused2) {
+                            y3 = motionEvent.getY();
+                        }
+                        this.d = y3;
+                        this.g.addMovement(motionEvent);
+                        this.g.computeCurrentVelocity(1000);
+                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
+                            this.b.getClass();
+                        }
+                    }
+                    this.h = false;
+                }
+                VelocityTracker velocityTracker2 = this.g;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.recycle();
+                    this.g = null;
+                }
+                this.l = false;
+                return;
+            }
+        }
+        if (!this.l) {
+            VelocityTracker obtain = VelocityTracker.obtain();
+            this.g = obtain;
+            if (obtain != null) {
+                obtain.addMovement(motionEvent);
+            }
+            try {
+                x2 = motionEvent.getX(this.j);
+            } catch (Exception unused3) {
+                x2 = motionEvent.getX();
+            }
+            this.c = x2;
+            try {
+                y2 = motionEvent.getY(this.j);
+            } catch (Exception unused4) {
+                y2 = motionEvent.getY();
+            }
+            this.d = y2;
+            this.h = false;
+            this.l = true;
+            return;
+        }
+        try {
+            x = motionEvent.getX(this.j);
+        } catch (Exception unused5) {
+            x = motionEvent.getX();
+        }
+        try {
+            y = motionEvent.getY(this.j);
+        } catch (Exception unused6) {
+            y = motionEvent.getY();
+        }
+        float f = x - this.c;
+        float f2 = y - this.d;
+        boolean z2 = this.h;
+        if (!z2) {
+            if (((float) Math.sqrt((f2 * f2) + (f * f))) < this.e) {
+                z = false;
+            }
+            this.h = z;
+            z2 = z;
+        }
+        if (z2) {
+            k43 k43Var = this.b;
+            if (!k43Var.G) {
+                k43Var.M.g(f, f2);
+                k43Var.r(false);
+            }
+            this.c = x;
+            this.d = y;
+            VelocityTracker velocityTracker3 = this.g;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
         }
     }
 }

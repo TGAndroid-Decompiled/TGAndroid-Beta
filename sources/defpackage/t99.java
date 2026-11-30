@@ -1,10 +1,18 @@
 package defpackage;
-public abstract class t99 extends aa9 {
-    public boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        if (i != 0 && i != 2) {
-            return false;
-        }
-        return true;
+public abstract class t99 {
+    public abstract void a();
+
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
+    }
+
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class xkb {
+public final class xkb extends p53 {
+    public boolean g;
+    public vkb h;
 }

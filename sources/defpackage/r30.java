@@ -1,154 +1,48 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
-public final class r30 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
+import j$.util.Objects;
+public final class r30 {
+    public final ip4 a;
+    public final kp5 b;
+    public final qub c;
+    public final z07 d;
 
-    public r30(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public r30(hba hbaVar) {
+        this.a = (ip4) hbaVar.a;
+        this.b = (kp5) hbaVar.b;
+        this.c = (qub) hbaVar.c;
+        this.d = (z07) hbaVar.d;
     }
 
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e40 e40Var;
-        String str;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cs9 cs9Var = (cs9) obj;
-                cs9Var.getClass();
-                p54 p54Var = zkd.c;
-                if (i == 0) {
-                    e40Var = e40.a;
-                } else {
-                    e40Var = e40.b;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof r30) {
+                r30 r30Var = (r30) obj;
+                if (this.a.equals(r30Var.a) && Objects.equals(this.b, r30Var.b) && this.c.equals(r30Var.c) && Objects.equals(this.d, r30Var.d)) {
+                    return true;
                 }
-                p54Var.b(e40Var);
-                ((s30) cs9Var.c).g(2);
-                return;
-            case 1:
-                bl3 bl3Var = (bl3) obj;
-                if (i == 0) {
-                    nh7 messagesStorage = bl3Var.getMessagesStorage();
-                    messagesStorage.a.c(new ff7(messagesStorage, 1, (byte) 2));
-                    return;
-                } else if (i != 1 || bl3Var.f0 == null) {
-                    return;
-                } else {
-                    while (true) {
-                        al3[] al3VarArr = bl3Var.f0;
-                        if (i2 < al3VarArr.length) {
-                            al3 al3Var = al3VarArr[i2];
-                            if (al3Var.s == 0 && al3Var.getVisibility() == 0) {
-                                xg3 n3 = bl3.n3(bl3Var.f0[i2]);
-                                xk3 xk3Var = bl3Var.f0[i2].a;
-                                int i3 = xk3.C3;
-                                xk3Var.E1(true, n3);
-                            }
-                            i2++;
-                        } else {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                qj6 qj6Var = (qj6) obj;
-                if (i == 0) {
-                    f21.a = !f21.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", f21.a).commit();
-                    d41 b0 = d41.b0(qj6Var.h0);
-                    if (f21.a) {
-                        str = "Logs enabled.";
-                    } else {
-                        str = "Logs disabled.";
-                    }
-                    b0.Q(2131623982, 36, str).j();
-                    if (f21.a) {
-                        um8.q(a.s, new StringBuilder("app start time = "));
-                        try {
-                            fd4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            return;
-                        } catch (Exception e) {
-                            fd4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                ProfileActivity.p3(qj6Var.h0.getParentActivity(), false);
-                return;
-            case 3:
-                j38 j38Var = (j38) obj;
-                if (i == 0) {
-                    j38Var.x = "male";
-                    j38Var.Z[4].setText(nd6.M0(2131747203, null));
-                    return;
-                } else if (i == 1) {
-                    j38Var.x = "female";
-                    j38Var.Z[4].setText(nd6.M0(2131747264, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                return;
-            default:
-                hn2 hn2Var = (hn2) obj;
-                vyc vycVar = (vyc) hn2Var.e;
-                Activity activity = (Activity) hn2Var.c;
-                try {
-                    if (i == 0) {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File q0 = hm.q0(null, false);
-                            if (q0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", q0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(q0));
-                                }
-                                hn2Var.b = q0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            return;
-                        } catch (Exception e2) {
-                            fd4.g(e2, true);
-                            return;
-                        }
-                    } else if (i == 1) {
-                        hn2Var.C();
-                        return;
-                    } else if (i == 2) {
-                        vycVar.a();
-                        return;
-                    } else if (i == 3) {
-                        vycVar.b(null, null, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                } catch (Exception e3) {
-                    fd4.g(e3, true);
-                    return;
-                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 961;
+        int i = 0;
+        kp5 kp5Var = this.b;
+        if (kp5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = kp5Var.hashCode();
+        }
+        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
+        z07 z07Var = this.d;
+        if (z07Var != null) {
+            i = z07Var.hashCode();
+        }
+        return hashCode3 + i;
     }
 }

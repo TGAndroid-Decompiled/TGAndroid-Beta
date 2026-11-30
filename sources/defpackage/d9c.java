@@ -1,322 +1,204 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.SpannableStringBuilder;
+import android.util.Pair;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class d9c extends t99 {
-    public final Context c;
-    public boolean r;
-    public boolean s;
-    public int x;
-    public final e9c y;
-    public final SparseArray d = new SparseArray();
-    public final ArrayList e = new ArrayList();
-    public final SparseArray f = new SparseArray();
-    public final HashMap h = new HashMap();
-    public final ArrayList n = new ArrayList();
-    public int w = 5;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
+public final class d9c {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final h9c f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final d9c j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public d9c(e9c e9cVar, Context context) {
-        this.y = e9cVar;
-        this.c = context;
+    public d9c(String str, String str2, long j, long j2, h9c h9cVar, String[] strArr, String str3, String str4, d9c d9cVar) {
+        boolean z;
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = h9cVar;
+        this.g = strArr;
+        if (str2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = d9cVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
     }
 
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.f == 5) {
+    public static d9c a(String str) {
+        return new d9c(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
+    }
+
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            u43 u43Var = new u43();
+            u43Var.a = new SpannableStringBuilder();
+            u43Var.b = null;
+            treeMap.put(str, u43Var);
+        }
+        CharSequence charSequence = ((u43) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
+    }
+
+    public final d9c b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (d9c) arrayList.get(i);
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    public final void d(TreeSet treeSet, boolean z) {
+        boolean z2;
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
+            }
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
+            }
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                d9c d9cVar = (d9c) this.m.get(i);
+                if (!z && !equals) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                d9cVar.d(treeSet, z2);
+            }
+        }
+    }
+
+    public final boolean f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
+        long j3 = this.e;
+        if (i != 0 || j3 != -9223372036854775807L) {
+            if (j2 > j || j3 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L || j >= j3) {
+                    if (j2 <= j && j < j3) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
             return true;
         }
-        return false;
+        return true;
     }
 
-    public final void E(int r19, android.view.View r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9c.E(int, android.view.View, boolean):void");
-    }
-
-    public final void F(org.telegram.tgnet.TLRPC.StickerSetCovered r9, android.widget.FrameLayout r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9c.F(org.telegram.tgnet.TLRPC$StickerSetCovered, android.widget.FrameLayout):void");
-    }
-
-    public final void G() {
-        int i;
-        int i2;
-        e9c e9cVar = this.y;
-        int measuredWidth = e9cVar.getMeasuredWidth();
-        int i3 = 0;
-        if (measuredWidth != 0) {
-            int max = Math.max(5, measuredWidth / hm.L(72.0f));
-            this.w = max;
-            u8c u8cVar = e9cVar.r;
-            if (u8cVar.J != max) {
-                u8cVar.x1(max);
-                e9cVar.K = false;
-            }
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
         }
-        if (e9cVar.K) {
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
             return;
         }
-        SparseArray sparseArray = this.d;
-        sparseArray.clear();
-        SparseArray sparseArray2 = this.f;
-        sparseArray2.clear();
-        HashMap hashMap = this.h;
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
+        }
+    }
+
+    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9c.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        String str2;
+        boolean z2;
+        HashMap hashMap = this.k;
         hashMap.clear();
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        this.x = 0;
-        iu6 d0 = iu6.d0(e9cVar.a);
-        ArrayList arrayList2 = new ArrayList(d0.t0[0]);
-        int size = arrayList2.size();
-        arrayList2.addAll(this.n);
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            int i6 = 1;
-            if (i4 >= arrayList2.size()) {
-                break;
-            }
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i4);
-            if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
-                if (i4 == size) {
-                    int i7 = this.x;
-                    this.x = i7 + 1;
-                    sparseArray.put(i7, -1);
-                }
-                arrayList.add(stickerSetCovered);
-                sparseArray2.put(this.x, stickerSetCovered);
-                hashMap.put(stickerSetCovered, Integer.valueOf(this.x));
-                int i8 = this.x;
-                this.x = i8 + 1;
-                int i9 = i5 + 1;
-                sparseArray.put(i8, Integer.valueOf(i5));
-                if (!stickerSetCovered.covers.isEmpty()) {
-                    i6 = (int) Math.ceil(stickerSetCovered.covers.size() / this.w);
-                    for (int i10 = i3; i10 < stickerSetCovered.covers.size(); i10++) {
-                        sparseArray.put(this.x + i10, stickerSetCovered.covers.get(i10));
-                    }
-                } else {
-                    sparseArray.put(this.x, stickerSetCovered.cover);
-                }
-                int i11 = 0;
-                while (true) {
-                    i = this.w * i6;
-                    i2 = this.x;
-                    if (i11 >= i) {
-                        break;
-                    }
-                    sparseArray2.put(i2 + i11, stickerSetCovered);
-                    i11++;
-                }
-                this.x = i + i2;
-                i5 = i9;
-            }
-            i4++;
-            i3 = 0;
-        }
-        if (this.x != 0) {
-            e9cVar.K = true;
-            e9cVar.L = d0.Z();
-        }
-        f();
-    }
-
-    @Override
-    public final int b() {
-        return this.x + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == this.x) {
-            return 3;
-        }
-        Object obj = this.d.get(i);
-        if (obj != null) {
-            if (obj instanceof TLRPC.Document) {
-                return 0;
-            }
-            if (obj.equals(-1)) {
-                return 4;
-            }
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        int i2 = xa9Var.f;
-        View view = xa9Var.a;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return;
-                        }
-                    } else {
-                        ((h75) view).setText(nd6.M0(2131747459, null));
-                        return;
-                    }
-                }
-                E(i, view, false);
-                return;
-            }
-            ((y34) view).setHeight(hm.L(82.0f));
-            return;
-        }
-        ((t5b) view).d((TLRPC.Document) this.d.get(i), null, this.f.get(i), null, false, false);
-    }
-
-    @Override
-    public final void w(xa9 xa9Var, int i, List list) {
-        if (list.contains(0)) {
-            int i2 = xa9Var.f;
-            if (i2 != 2 && i2 != 5) {
-                return;
-            }
-            E(i, xa9Var.a, true);
-            return;
-        }
-        t(xa9Var, i);
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        ga4 ga4Var;
-        e9c e9cVar = this.y;
-        wqb wqbVar = e9cVar.Q;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                ga4Var = null;
-                            } else {
-                                ga4 ga4Var2 = new ga4(context, wqbVar);
-                                ga4Var2.setAddOnClickListener(new View.OnClickListener(this) {
-                                    public final d9c b;
-
-                                    {
-                                        this.b = this;
-                                    }
-
-                                    @Override
-                                    public final void onClick(View view) {
-                                        byte b = r2;
-                                        d9c d9cVar = this.b;
-                                        switch (b) {
-                                            case 0:
-                                                ka4 ka4Var = (ka4) view.getParent();
-                                                TLRPC.StickerSetCovered stickerSet = ka4Var.getStickerSet();
-                                                e9c e9cVar2 = d9cVar.y;
-                                                LongSparseArray longSparseArray = e9cVar2.d;
-                                                LongSparseArray longSparseArray2 = e9cVar2.e;
-                                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
-                                                    if (ka4Var.r) {
-                                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
-                                                        e9cVar2.b.h(stickerSet);
-                                                        return;
-                                                    }
-                                                    d9cVar.F(stickerSet, ka4Var);
-                                                    return;
-                                                }
-                                                return;
-                                            default:
-                                                ga4 ga4Var3 = (ga4) view.getParent();
-                                                TLRPC.StickerSetCovered stickerSet2 = ga4Var3.getStickerSet();
-                                                e9c e9cVar3 = d9cVar.y;
-                                                LongSparseArray longSparseArray3 = e9cVar3.d;
-                                                LongSparseArray longSparseArray4 = e9cVar3.e;
-                                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
-                                                    if (ga4Var3.w) {
-                                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
-                                                        e9cVar3.b.h(stickerSet2);
-                                                        return;
-                                                    }
-                                                    d9cVar.F(stickerSet2, ga4Var3);
-                                                    return;
-                                                }
-                                                return;
-                                        }
-                                    }
-                                });
-                                ga4Var2.getImageView().setLayerNum(3);
-                                ga4Var = ga4Var2;
-                            }
-                        } else {
-                            ga4Var = new h75(context, wqbVar);
-                        }
-                    } else {
-                        ga4Var = new View(context);
-                    }
-                } else {
-                    ka4 ka4Var = new ka4(17, e9cVar.Q, this.c, true, true);
-                    ka4Var.setAddOnClickListener(new View.OnClickListener(this) {
-                        public final d9c b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onClick(View view) {
-                            byte b = r2;
-                            d9c d9cVar = this.b;
-                            switch (b) {
-                                case 0:
-                                    ka4 ka4Var2 = (ka4) view.getParent();
-                                    TLRPC.StickerSetCovered stickerSet = ka4Var2.getStickerSet();
-                                    e9c e9cVar2 = d9cVar.y;
-                                    LongSparseArray longSparseArray = e9cVar2.d;
-                                    LongSparseArray longSparseArray2 = e9cVar2.e;
-                                    if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
-                                        if (ka4Var2.r) {
-                                            longSparseArray2.put(stickerSet.set.id, stickerSet);
-                                            e9cVar2.b.h(stickerSet);
-                                            return;
-                                        }
-                                        d9cVar.F(stickerSet, ka4Var2);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    ga4 ga4Var3 = (ga4) view.getParent();
-                                    TLRPC.StickerSetCovered stickerSet2 = ga4Var3.getStickerSet();
-                                    e9c e9cVar3 = d9cVar.y;
-                                    LongSparseArray longSparseArray3 = e9cVar3.d;
-                                    LongSparseArray longSparseArray4 = e9cVar3.e;
-                                    if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
-                                        if (ga4Var3.w) {
-                                            longSparseArray4.put(stickerSet2.set.id, stickerSet2);
-                                            e9cVar3.b.h(stickerSet2);
-                                            return;
-                                        }
-                                        d9cVar.F(stickerSet2, ga4Var3);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    ga4Var = ka4Var;
-                }
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str3 = this.a;
+        if (!"metadata".equals(str3)) {
+            String str4 = this.h;
+            if ("".equals(str4)) {
+                str2 = str;
             } else {
-                ga4Var = new y34(context);
+                str2 = str4;
             }
-        } else {
-            k34 k34Var = new k34(context, false, wqbVar, (byte) 3);
-            k34Var.getImageView().m0(3);
-            ga4Var = k34Var;
+            if (this.c && z) {
+                SpannableStringBuilder e = e(str2, treeMap);
+                String str5 = this.b;
+                str5.getClass();
+                e.append((CharSequence) str5);
+            } else if ("br".equals(str3) && z) {
+                e(str2, treeMap).append('\n');
+            } else if (f(j)) {
+                for (Map.Entry entry : treeMap.entrySet()) {
+                    CharSequence charSequence = ((u43) entry.getValue()).a;
+                    charSequence.getClass();
+                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
+                }
+                boolean equals = "p".equals(str3);
+                for (int i = 0; i < c(); i++) {
+                    d9c b = b(i);
+                    if (!z && !equals) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    b.i(j, z2, str2, treeMap);
+                }
+                if (equals) {
+                    SpannableStringBuilder e2 = e(str2, treeMap);
+                    int length = e2.length() - 1;
+                    while (true) {
+                        if (length < 0) {
+                            break;
+                        } else if (e2.charAt(length) == ' ') {
+                            length--;
+                        } else if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
+                        }
+                    }
+                }
+                for (Map.Entry entry2 : treeMap.entrySet()) {
+                    CharSequence charSequence2 = ((u43) entry2.getValue()).a;
+                    charSequence2.getClass();
+                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                }
+            }
         }
-        return new xa9(ga4Var);
     }
 }

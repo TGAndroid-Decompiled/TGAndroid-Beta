@@ -1,55 +1,101 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class pc2 implements Runnable {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
+public final class pc2 implements gfc {
+    public final byte a = 0;
     public final int b;
     public final long c;
-    public final Object d;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public pc2(Object obj, int i, long j, byte b) {
-        this.a = b;
-        this.d = obj;
+    public pc2(gv5 gv5Var, int i, long j, long j2, cv1 cv1Var, kqb kqbVar) {
+        this.e = gv5Var;
         this.b = i;
         this.c = j;
-    }
-
-    private final void a() {
-        int i;
-        k5 k5Var = (k5) this.d;
-        jaa B = jaa.B(k5Var.a);
-        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            v9a v9aVar = (v9a) arrayList.get(0);
-            s67 s67Var = (s67) b10.g(1, v9aVar.x);
-            v9aVar.G = s67Var.e1();
-            s67Var.k.params.put("final", "1");
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(s67Var.k);
-            if (!v9aVar.I && !v9aVar.J) {
-                nh7 a0 = nh7.a0(k5Var.a);
-                long j = v9aVar.a;
-                if (this.b != 0) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                a0.i1(-2, 0, i, j, 0L, tL_messages_messages, false);
-            }
-            B.s0(v9aVar, true);
-        }
+        this.d = j2;
+        this.f = cv1Var;
+        this.g = kqbVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pc2.run():void");
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                cv1 cv1Var = (cv1) obj3;
+                kqb kqbVar = (kqb) obj2;
+                Integer num = (Integer) obj;
+                ((gv5) obj4).v();
+                int intValue = num.intValue();
+                long j = this.c;
+                long j2 = this.d;
+                if (intValue == 0) {
+                    if (ce7.s1(i).p2(j, j2, null)) {
+                        dr7.n(i).G(j, j2, false);
+                    }
+                    if (e31.a(cv1Var)) {
+                        e31.z(cv1Var, 4, num.intValue(), kqbVar).j();
+                        return;
+                    }
+                    return;
+                }
+                dr7.n(i).H(j, num.intValue(), j2);
+                if (e31.a(cv1Var)) {
+                    e31.z(cv1Var, 5, num.intValue(), kqbVar).j();
+                    return;
+                }
+                return;
+            default:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
+                String str = (String) obj3;
+                jua juaVar = (jua) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    ev7.v(tL_starGiftUnique, sc6.a0(null, null, 2131749573, str));
+                    return;
+                }
+                juaVar.run();
+                wza.v(i, false).O(tL_starGiftUnique.slug);
+                long j3 = this.c;
+                if (j3 != 0) {
+                    wza.v(i, false).M(j3);
+                    ev7.v(tL_starGiftUnique, sc6.a0(null, null, 2131749616, str, fg3.r(i, j3)));
+                    return;
+                }
+                wza.v(i, false).M(this.d);
+                c C = c.C(i);
+                String str2 = tL_starGiftUnique.gift_address;
+                x25 x25Var = C.B;
+                gl.r(x25Var);
+                C.y = str2;
+                C.z = null;
+                C.A = 0;
+                C.A().d();
+                C.G().g();
+                C.J();
+                int i2 = C.A;
+                long[] jArr = c.U;
+                if (i2 < 7) {
+                    C.A = i2 + 1;
+                    gl.e3(x25Var, jArr[i2]);
+                }
+                ev7.v(tL_starGiftUnique, sc6.a0(null, null, 2131749617, str));
+                return;
+        }
     }
 
-    public pc2(Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
+    public pc2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, jua juaVar, int i, long j, long j2) {
+        this.e = tL_starGiftUnique;
+        this.f = str;
+        this.g = juaVar;
         this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

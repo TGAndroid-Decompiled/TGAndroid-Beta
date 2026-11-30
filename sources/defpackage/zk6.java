@@ -1,50 +1,99 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class zk6 {
-    public static final eg5 a;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class zk6 extends nle {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final hl6 l;
 
-    static {
-        Object obj;
-        int i = ckb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
+    public zk6(hl6 hl6Var) {
+        this.l = hl6Var;
+    }
+
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
-        try {
-            Iterator it = Arrays.asList(new Object()).iterator();
-            it.getClass();
-            Iterator it2 = dba.a(new qu2(new eba(it, (byte) 1))).iterator();
-            if (!it2.hasNext()) {
-                obj = null;
+    }
+
+    @Override
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
+        int i5 = this.b;
+        hl6 hl6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = hl6Var.E) && i2 < hl6Var.F) || (i2 >= hl6Var.I && i2 < hl6Var.J))) {
+            if (i2 >= i4 && i2 < hl6Var.F) {
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) hl6Var.j0.get(i2 - i4);
             } else {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((dl) next).getClass();
-                    do {
-                        ((dl) it2.next()).getClass();
-                    } while (it2.hasNext());
-                    obj = next;
-                } else {
-                    obj = next;
-                }
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) hl6Var.k0.get(i2 - hl6Var.I);
             }
-            if (((dl) obj) != null) {
-                Looper mainLooper = Looper.getMainLooper();
-                if (mainLooper != null) {
-                    a = new eg5(fg5.a(mainLooper), false);
-                    return;
-                } else {
-                    okb.g("The main looper is not available");
-                    return;
-                }
+            int i6 = this.b;
+            if (i >= i6 && i < this.c) {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
+            } else {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
             }
-            okb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
         }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = hl6Var.V) && i2 < hl6Var.W) {
+            if (i - i7 == i2 - i3) {
+                return true;
+            }
+            return false;
+        }
+        int i8 = this.h.get(i, -1);
+        int i9 = this.i.get(i2, -1);
+        if (i8 >= 0 && i8 == i9) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        hl6 hl6Var = this.l;
+        f(1, hl6Var.r, sparseIntArray);
+        f(2, hl6Var.s, sparseIntArray);
+        f(3, hl6Var.w, sparseIntArray);
+        f(4, hl6Var.x, sparseIntArray);
+        f(5, hl6Var.y, sparseIntArray);
+        f(6, hl6Var.M, sparseIntArray);
+        f(7, hl6Var.O, sparseIntArray);
+        f(8, hl6Var.P, sparseIntArray);
+        f(9, hl6Var.R, sparseIntArray);
+        f(10, hl6Var.S, sparseIntArray);
+        f(11, hl6Var.T, sparseIntArray);
+        f(12, hl6Var.Q, sparseIntArray);
+        f(13, hl6Var.G, sparseIntArray);
     }
 }

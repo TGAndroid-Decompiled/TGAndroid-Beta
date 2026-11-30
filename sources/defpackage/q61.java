@@ -1,54 +1,38 @@
 package defpackage;
+public final class q61 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final st c;
+    public final long[] d;
+    public final r61 e;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-public final class q61 {
-    public static final String c;
-    public static final Set d;
-    public static final q61 e;
-    public static final q61 f;
-    public final String a;
-    public final String b;
-
-    static {
-        String a = o2f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = o2f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = o2f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new s44("proto"), new s44("json"))));
-        e = new q61(a, null);
-        f = new q61(a2, a3);
+    public q61(boolean[] zArr, st stVar, long[] jArr, r61 r61Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = stVar;
+        this.d = jArr;
+        this.e = r61Var;
     }
 
-    public q61(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public static q61 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        String str2 = null;
-        if (str.startsWith("1$")) {
-            String[] split = str.substring(2).split("\\Q\\\\E", 2);
-            if (split.length == 2) {
-                String str3 = split[0];
-                if (!str3.isEmpty()) {
-                    String str4 = split[1];
-                    if (!str4.isEmpty()) {
-                        str2 = str4;
-                    }
-                    return new q61(str3, str2);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                gl.d3(new q61(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
+            default:
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
+                r61 r61Var = this.e;
+                if (i > 0) {
+                    gl.e3(new fv0(r61Var, (byte) 13), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    return;
+                } else {
+                    r61Var.dismiss();
+                    return;
                 }
-                no5.i("Missing endpoint in CCTDestination extras");
-                return null;
-            }
-            no5.i("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
         }
-        no5.i("Version marker missing from extras");
-        return null;
     }
 }

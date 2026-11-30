@@ -1,3 +1,3 @@
 package defpackage;
-public interface e59 {
+public final class e59 extends t73 {
 }

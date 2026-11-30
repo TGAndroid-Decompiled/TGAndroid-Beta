@@ -1,22 +1,43 @@
 package defpackage;
+public final class ub9 extends aq5 {
+    public final transient sp5 d;
+    public final transient vb9 e;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class ub9 {
-    public final vb9 a;
-
-    public ub9(vb9 vb9Var) {
-        this.a = vb9Var;
+    public ub9(sp5 sp5Var, vb9 vb9Var) {
+        this.d = sp5Var;
+        this.e = vb9Var;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        vb9 vb9Var = this.a;
-        vb9Var.g = string;
-        vb9Var.h = bundle.getString("transferableTitle");
+    @Override
+    public final op5 h() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final mcc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.d.size();
     }
 }

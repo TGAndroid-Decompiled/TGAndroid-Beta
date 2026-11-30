@@ -1,17 +1,14 @@
 package defpackage;
-public final class waa implements qn4 {
-    public final gr8 a;
+public final class waa extends u2 {
+    public final int n;
+    public final tca r;
 
-    public waa(gr8 gr8Var) {
-        this.a = gr8Var;
+    public waa(int i, tca tcaVar) {
+        this.n = i;
+        this.r = tcaVar;
     }
 
-    @Override
-    public final Object c(Object obj, fy2 fy2Var) {
-        Object a = this.a.e.a(fy2Var, obj);
-        if (a == bz2.a) {
-            return a;
-        }
-        return icc.a;
+    public final void o() {
+        super.l(this.r);
     }
 }

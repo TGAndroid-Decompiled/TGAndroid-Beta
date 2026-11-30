@@ -1,29 +1,63 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class y7d {
-    public static final int a = 0;
-
-    static {
-        y7d.class.getClassLoader();
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class y7d extends a15 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = h8d.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof j8d) {
+            return (j8d) queryLocalInterface;
+        }
+        return new f8d(iBinder);
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override
+    public final j94[] f() {
+        return hld.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final void j(vj5 vj5Var, Set set) {
+        if (set != null) {
+            super.j(vj5Var, set);
         }
-        throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

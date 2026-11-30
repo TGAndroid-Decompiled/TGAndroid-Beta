@@ -1,15 +1,17 @@
 package defpackage;
-public final class uqd {
+public final class uqd implements us7 {
+    public static final uqd a = new Object();
+
     static {
-        int i = bnd.a;
-        Class cls = umd.a;
-        if (cls != null) {
-            try {
-                bnd bndVar = (bnd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        int i2 = bnd.a;
+        throw new ClassCastException();
     }
 }

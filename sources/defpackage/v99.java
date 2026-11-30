@@ -1,6 +1,9 @@
 package defpackage;
-public interface v99 {
-    float getX();
 
-    float getY();
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class v99 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
+    }
 }

@@ -1,114 +1,177 @@
 package defpackage;
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.os.Build;
-import android.view.View;
-import java.util.Iterator;
-public final class fv8 {
-    public static final float[] m = new ColorMatrix().getArray();
-    public static final float[] n;
-    public static final dmf o;
-    public final c05 a;
-    public final b05 b;
-    public final lm0 c;
-    public final lm0 d;
-    public final lm0 e;
-    public final i15 f;
-    public final jb9 g;
-    public final jb9 h;
-    public int i;
-    public boolean j;
-    public float k;
-    public float l;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.RadialProgress2;
+public final class fv8 extends de0 implements gpa {
+    public final int H;
+    public RadialProgress2 I;
+    public ValueAnimator J;
+    public float K;
+    public long L;
+    public boolean M;
+    public final int N;
+    public final Paint O;
+    public Runnable P;
+    public final kv8 Q;
 
-    static {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        hm.i(colorMatrix, 0.65f);
-        hm.l2(colorMatrix, 0.5f);
-        n = colorMatrix.getArray();
-        o = new dmf((byte) 23);
+    public fv8(kv8 kv8Var, Context context, int i, Paint paint) {
+        super(context);
+        this.Q = kv8Var;
+        this.H = gl.M(64.0f);
+        this.L = -1L;
+        this.N = i;
+        this.O = paint;
+        setLayerNum(kv8Var.m1);
     }
 
-    public fv8(o05 o05Var, fh0 fh0Var) {
-        b05 b05Var;
-        jb9 jb9Var = new jb9(0, false);
-        this.g = jb9Var;
-        jb9 jb9Var2 = new jb9(0, false);
-        this.h = jb9Var2;
-        if (Build.VERSION.SDK_INT >= 31) {
-            fh0Var.l = true;
-            c05 c05Var = fh0Var.g;
-            this.a = c05Var;
-            if (c05Var != null) {
-                b05Var = c05Var.d(4);
-            } else {
-                b05Var = null;
-            }
-            this.b = b05Var;
-        } else {
-            this.a = null;
-            this.b = null;
-        }
-        ev8 ev8Var = new ev8(this, null);
-        ev8 ev8Var2 = new ev8(this, new dv8(fh0Var.c));
-        lm0 lm0Var = new lm0(ev8Var, ev8Var, ev8Var);
-        lm0Var.j = o05Var;
-        lm0Var.g = jb9Var;
-        lm0Var.f = jb9Var2;
-        this.c = lm0Var;
-        lm0 lm0Var2 = new lm0(ev8Var2, ev8Var2, ev8Var2);
-        lm0Var2.j = o05Var;
-        lm0Var2.g = jb9Var;
-        lm0Var2.f = jb9Var2;
-        this.d = lm0Var2;
-        lm0Var2.k = true;
-        i15 i15Var = new i15(ev8Var2, new dv8(fh0Var.f));
-        this.f = i15Var;
-        lm0 lm0Var3 = new lm0(i15Var, i15Var, i15Var);
-        lm0Var3.j = o05Var;
-        lm0Var3.g = jb9Var;
-        lm0Var3.f = jb9Var2;
-        this.e = lm0Var3;
-        lm0Var3.k = true;
+    @Override
+    public final void d(Runnable runnable) {
+        this.P = runnable;
     }
 
-    public final void a() {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            ((jm0) it.next()).updateColors();
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        kv8 kv8Var = this.Q;
+        if (kv8Var.h1) {
+            kv8Var.invalidate();
         }
-        Iterator it2 = this.g.iterator();
-        while (it2.hasNext()) {
-            ((View) it2.next()).invalidate();
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
-    public final void b(float f) {
-        c05 c05Var;
-        ColorMatrixColorFilter colorMatrixColorFilter;
-        if (this.k != f) {
-            this.k = f;
-            if (Build.VERSION.SDK_INT >= 31 && (c05Var = this.a) != null) {
-                if (f > 0.0f) {
-                    float[] fArr = m;
-                    int length = fArr.length;
-                    float[] fArr2 = new float[length];
-                    for (int i = 0; i < length; i++) {
-                        fArr2[i] = hm.R1(fArr[i], n[i], f);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        dn6 dn6Var;
+        long j;
+        kv8 kv8Var = this.Q;
+        float[] fArr = kv8Var.P0;
+        ArrayList arrayList = kv8Var.c1;
+        RectF rectF = kv8Var.O0;
+        fg8 fg8Var = kv8Var.i1;
+        if (fg8Var == null || !fg8Var.n) {
+            if (this.I != null) {
+                int k = kv8Var.E0.k(this.N);
+                if (kv8Var.j1) {
+                    k--;
+                }
+                Drawable t = getImageReceiver().t();
+                long j2 = 0;
+                if (k >= arrayList.size() || arrayList.get(k) == null ? !(t == null || (this.M && (!(t instanceof km) || ((km) t).d[4] <= 0))) : ((Float) arrayList.get(k)).floatValue() >= 1.0f) {
+                    if (this.J == null) {
+                        RadialProgress2 radialProgress2 = this.I;
+                        if (radialProgress2.c) {
+                            dn6Var = radialProgress2.j;
+                        } else {
+                            dn6Var = radialProgress2.i;
+                        }
+                        if (dn6Var.w < 1.0f) {
+                            radialProgress2.o(true, 1.0f);
+                            j2 = 100;
+                        }
+                        this.K = this.I.E;
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        this.J = ofFloat;
+                        ofFloat.setStartDelay(j2);
+                        this.J.setDuration(this.K * 250.0f);
+                        this.J.setInterpolator(t43.f);
+                        this.J.addUpdateListener(new i08(this, (byte) 19));
+                        this.J.addListener(new cn(this, k, (byte) 8));
+                        this.J.start();
                     }
-                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
                 } else {
-                    colorMatrixColorFilter = null;
-                }
-                if (c05Var.k != colorMatrixColorFilter) {
-                    c05Var.k = colorMatrixColorFilter;
-                    for (int i2 = 0; i2 < c05Var.b; i2++) {
-                        ((a05) c05Var.a.get(i2)).c(colorMatrixColorFilter);
+                    if (this.L < 0) {
+                        this.L = System.currentTimeMillis();
+                    } else {
+                        long currentTimeMillis = System.currentTimeMillis() - this.L;
+                        if (this.M) {
+                            j = 250;
+                        } else {
+                            j = 750;
+                        }
+                        if (currentTimeMillis <= 250 + j && currentTimeMillis > j) {
+                            this.I.E = t43.f.getInterpolation(((float) (currentTimeMillis - j)) / 250.0f);
+                        }
                     }
+                    if (kv8Var.h1) {
+                        invalidate();
+                    } else {
+                        postInvalidateOnAnimation();
+                    }
+                    invalidate();
+                }
+                int i = kv8Var.n1;
+                Paint paint = this.O;
+                if (i == 0 && kv8Var.o1 == 0) {
+                    canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                } else if (i == kv8Var.o1) {
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    float f = kv8Var.n1;
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                } else {
+                    kv8Var.N0.reset();
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    for (int i2 = 0; i2 < 4; i2++) {
+                        fArr[i2] = kv8Var.n1;
+                        fArr[i2 + 4] = kv8Var.o1;
+                    }
+                    kv8Var.N0.addRoundRect(rectF, fArr, Path.Direction.CW);
+                    canvas.drawPath(kv8Var.N0, paint);
                 }
             }
-            a();
+            super.onDraw(canvas);
+            RadialProgress2 radialProgress22 = this.I;
+            if (radialProgress22 != null && radialProgress22.E > 0.0f) {
+                radialProgress22.draw(canvas);
+            }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int i5;
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.I != null) {
+            if (this.Q.A0.getOccupyStatusBar()) {
+                i5 = gl.m;
+            } else {
+                i5 = 0;
+            }
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i5;
+            int N = gl.N(80.0f);
+            RadialProgress2 radialProgress2 = this.I;
+            int i6 = this.H;
+            int i7 = (i2 - currentActionBarHeight) - N;
+            radialProgress2.p((i - i6) / 2, km8.g(i7, i6, 2, currentActionBarHeight), (i + i6) / 2, ((i7 + i6) / 2) + currentActionBarHeight);
+        }
+    }
+
+    @Override
+    public final void invalidate(Rect rect) {
+        super.invalidate(rect);
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

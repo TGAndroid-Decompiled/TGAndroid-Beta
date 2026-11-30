@@ -1,28 +1,25 @@
 package defpackage;
-public final class mdb implements Runnable {
-    public final byte a;
-    public final seb b;
 
-    public mdb(seb sebVar, byte b) {
+import android.animation.ValueAnimator;
+public final class mdb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final jeb b;
+
+    public mdb(jeb jebVar, byte b) {
         this.a = b;
-        this.b = sebVar;
+        this.b = jebVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        seb sebVar = this.b;
+        jeb jebVar = this.b;
         switch (b) {
             case 0:
-                sebVar.j0(false);
-                sebVar.f2 = null;
-                return;
-            case 1:
-                sebVar.j0(false);
-                sebVar.f2 = null;
+                jebVar.d1.m();
                 return;
             default:
-                sebVar.T();
+                jebVar.n0();
                 return;
         }
     }

@@ -1,38 +1,28 @@
 package defpackage;
+public final class cq3 extends qk1 {
+    public float[] l;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class cq3 {
-    public static ArrayList j;
-    public static cq3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final sw m = new sw((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public p1 i;
-
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = f21.a;
-            fd4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) te4.l(1, arrayList);
-            } else {
-                j = new ArrayList(100);
+    @Override
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((pk1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
             }
-            hm.c3(m);
         }
-        j.add(runnable);
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((pk1) this.d.get(i2)).e;
+            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
+            float[] fArr = this.l;
+            if (i3 == 0) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = (float) (j / j3);
+            }
+        }
     }
 }

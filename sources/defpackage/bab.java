@@ -1,15 +1,10 @@
 package defpackage;
-public final class bab implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public bab(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.ArrayList;
+public interface bab {
+    void d(ArrayList arrayList);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bab.run():void");
-    }
+    void e(long j, long j2, boolean z);
+
+    void m();
 }

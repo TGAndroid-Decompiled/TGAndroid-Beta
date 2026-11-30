@@ -1,54 +1,83 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class rnd extends cld {
-    public final transient hfd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import java.util.ListIterator;
+public final class rnd extends mcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final lpd d;
 
-    public rnd(hfd hfdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = hfdVar;
-        this.n = objArr;
-        this.r = true;
+    public rnd(lpd lpdVar, int i) {
+        super((byte) 10);
+        int size = lpdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = lpdVar;
+            return;
+        }
+        bv3.g(a8f.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        pkd pkdVar = this.f;
-        if (pkdVar == null) {
-            pkdVar = new mnd(this);
-            this.f = pkdVar;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        return pkdVar.h(objArr);
+        return false;
     }
 
     @Override
-    public final Iterator iterator() {
-        pkd pkdVar = this.f;
-        if (pkdVar == null) {
-            pkdVar = new mnd(this);
-            this.f = pkdVar;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
         }
-        return pkdVar.listIterator(0);
+        kr5.n();
+        return null;
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

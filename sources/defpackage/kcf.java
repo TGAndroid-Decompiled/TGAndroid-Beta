@@ -1,13 +1,26 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class kcf {
-    public static boolean a(Unsafe unsafe, ujf ujfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(ujfVar, j, obj, obj2)) {
-            if (unsafe.getObject(ujfVar, j) != obj && unsafe.getObject(ujfVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class kcf extends c4 implements sg9 {
+    public static final Parcelable.Creator<kcf> CREATOR = new q7f((byte) 12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
+
+    @Override
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.p(parcel, 2, this.b);
+        a1f.m(parcel, 3, this.c);
+        a1f.s(parcel, r);
     }
 }

@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class vg3 extends ReplacementSpan {
-    public final int a;
+import j$.util.Objects;
+public final class vg3 extends ja {
+    public final long c;
 
-    public vg3(int i) {
-        this.a = i;
+    public vg3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
+        if ((obj instanceof vg3) && this.c == ((vg3) obj).c) {
+            return true;
         }
-        return this.a;
+        return false;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

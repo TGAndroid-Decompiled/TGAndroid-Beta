@@ -1,124 +1,119 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class o2c extends t99 {
-    public final q2c c;
+public final class o2c extends ka {
+    public final q2c d;
 
     public o2c(q2c q2cVar) {
-        this.c = q2cVar;
+        this.d = q2cVar;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
+    public final boolean D(na9 na9Var) {
+        int i = na9Var.f;
+        if (i == 1 || i == 2 || i == 4) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     @Override
     public final int b() {
-        q2c q2cVar = this.c;
-        if (q2cVar.o0) {
-            return 0;
-        }
-        return q2cVar.n0;
+        return this.d.d.size();
     }
 
     @Override
     public final int d(int i) {
-        q2c q2cVar = this.c;
-        if (i != q2cVar.k0 && i != q2cVar.h0) {
-            if (i >= q2cVar.i0 && i < q2cVar.j0) {
-                return 2;
-            }
-            if (i >= q2cVar.l0 && i < q2cVar.m0) {
-                return 3;
-            }
-            return 0;
-        }
-        return 1;
+        return ((p2c) this.d.d.get(i)).a;
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
-        boolean z;
-        int i2;
-        boolean z2;
-        View view = xa9Var.a;
-        q2c q2cVar = this.c;
-        u2c u2cVar = q2cVar.w0;
-        if (d(i) == 1) {
-            h75 h75Var = (h75) view;
-            if (i == q2cVar.h0) {
-                h75Var.setText(nd6.M0(2131743619, null));
+    public final void t(na9 na9Var, int i) {
+        long j;
+        String M0;
+        q2c q2cVar = this.d;
+        ArrayList arrayList = q2cVar.d;
+        if (((p2c) arrayList.get(i)).a == 2) {
+            o0c o0cVar = (o0c) na9Var.a;
+            long j2 = q2cVar.c;
+            TLRPC.TL_forumTopic tL_forumTopic = ((p2c) arrayList.get(i)).c;
+            de0 de0Var = o0cVar.b;
+            boolean z = false;
+            pp4.q(de0Var, tL_forumTopic, false, false, null);
+            if (de0Var != null && de0Var.getImageReceiver() != null && (de0Var.getImageReceiver().t() instanceof op4)) {
+                ((op4) de0Var.getImageReceiver().t()).a(pqb.w0(null, pqb.c9, false));
             }
-            if (i == q2cVar.k0) {
-                h75Var.setText(nd6.M0(2131745452, null));
-            }
-        }
-        if (d(i) == 2) {
-            b1c b1cVar = (b1c) view;
-            b1cVar.setTopic((TLRPC.TL_forumTopic) q2cVar.f0.get(i - q2cVar.i0));
-            if (i != q2cVar.j0 - 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            b1cVar.d = z2;
-        }
-        if (d(i) == 3) {
-            s67 s67Var = (s67) q2cVar.g0.get(i - q2cVar.l0);
-            r2c r2cVar = (r2c) view;
-            if (i != q2cVar.m0 - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r2cVar.b5 = z;
-            i2 = ((e) u2cVar).currentAccount;
-            long b2 = s67.b2(i2, s67Var.k, true, false);
-            if (b2 == 0) {
-                b2 = 1;
-            }
-            TLRPC.TL_forumTopic f = u2cVar.s.f(u2cVar.a, b2);
-            if (f == null) {
-                fd4.b("cant find topic " + b2);
-                return;
-            }
-            r2cVar.h0(f, s67.B0(s67Var.k), s67Var, false, false);
-            r2cVar.setTopicIcon(f);
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        u2c u2cVar = this.c.w0;
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    ?? r2cVar = new r2c(u2cVar, viewGroup.getContext(), true);
-                    z = ((e) u2cVar).inPreviewMode;
-                    r2cVar.l0 = z;
-                    frameLayout = r2cVar;
+            o0cVar.c.setText(tL_forumTopic.title);
+            TextView textView = o0cVar.d;
+            ce7 s1 = ce7.s1(pdc.t0);
+            if (s1.getMessagesController().p2(j2, tL_forumTopic.id, null)) {
+                int i2 = s1.X3.getInt("notifyuntil_" + dr7.p(j2, j, false), 0);
+                if (i2 >= s1.getConnectionsManager().getCurrentTime()) {
+                    M0 = sc6.a0("NotificationsMutedForHint", null, 2131747619, sc6.c0(i2));
                 } else {
-                    qj4.k("unsupported view type");
-                    return null;
+                    M0 = sc6.M0(2131747620, null);
                 }
             } else {
-                frameLayout = new b1c(viewGroup.getContext());
+                M0 = sc6.M0(2131747575, null);
+            }
+            textView.setText(M0);
+            if (i == arrayList.size() - 1 || ((p2c) arrayList.get(i + 1)).a == 2) {
+                z = true;
+            }
+            o0cVar.a = z;
+        }
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        hnb hnbVar;
+        View view = null;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        hnb hnbVar2 = new hnb(viewGroup.getContext());
+                        hnbVar2.k(sc6.M0(2131747634, null), false);
+                        hnbVar2.g(-1, pqb.p7);
+                        nrb.h(pqb.d6, null, hnbVar2);
+                        hnbVar = hnbVar2;
+                    }
+                    return uv6.h(view, view, -1, -2);
+                }
+                hnbVar = new efa(viewGroup.getContext(), (ck9) null);
+            } else {
+                Context context = viewGroup.getContext();
+                ?? frameLayout = new FrameLayout(context);
+                de0 de0Var = new de0(context);
+                frameLayout.b = de0Var;
+                frameLayout.addView(de0Var, que.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+                TextView textView = new TextView(context);
+                frameLayout.c = textView;
+                me4.w(textView, pqb.G6, null, 1, 16.0f);
+                textView.setMaxLines(1);
+                frameLayout.addView(textView, que.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+                TextView textView2 = new TextView(context);
+                frameLayout.d = textView2;
+                nrb.X(textView2, pqb.y6, null);
+                textView2.setTextSize(1, 14.0f);
+                frameLayout.addView(textView2, que.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+                nrb.h(pqb.d6, null, frameLayout);
+                hnbVar = frameLayout;
             }
         } else {
-            frameLayout = new h75(viewGroup.getContext(), null);
+            hnb hnbVar3 = new hnb(viewGroup.getContext());
+            hnbVar3.o(2131232107, sc6.M0(2131747642, null), true);
+            hnbVar3.g(pqb.v6, pqb.u6);
+            nrb.h(pqb.d6, null, hnbVar3);
+            hnbVar = hnbVar3;
         }
-        frameLayout.setLayoutParams(new ja9(-1, -2));
-        return new xa9(frameLayout);
+        view = hnbVar;
+        return uv6.h(view, view, -1, -2);
     }
 }

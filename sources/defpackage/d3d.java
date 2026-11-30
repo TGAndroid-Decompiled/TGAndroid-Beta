@@ -1,11 +1,24 @@
 package defpackage;
+public final class d3d implements j65 {
+    public final e3d a;
+    public final n3d b;
+    public final long c;
+    public final byte[] d;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface d3d {
-    Bitmap canvasBitmap(int i);
+    public d3d(e3d e3dVar, n3d n3dVar, long j, byte[] bArr) {
+        this.a = e3dVar;
+        this.b = n3dVar;
+        this.c = j;
+        this.d = bArr;
+    }
 
-    Paint font(int i);
+    @Override
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
 
-    Bitmap image(int i);
+    @Override
+    public final void b() {
+        this.b.b(3, null, this.c);
+    }
 }

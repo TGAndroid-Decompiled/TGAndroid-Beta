@@ -1,106 +1,184 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.LinkedHashMap;
-import java.util.concurrent.Executor;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class v33 extends x33 {
-    public final Context e;
-    public o33 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final w23 i;
+import android.content.SharedPreferences;
+import android.view.ScaleGestureDetector;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public final class v33 implements ScaleGestureDetector.OnScaleGestureListener {
+    public final byte a;
+    public final Object b;
 
-    public v33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new w23(this, new Handler(Looper.getMainLooper()), (byte) 1);
+    public v33(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final defpackage.tw4 d(defpackage.tna r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v33.d(tna):tw4");
-    }
-
-    public final o33 e() {
-        o33 o33Var = this.f;
-        if (o33Var != null) {
-            return o33Var;
-        }
-        pt5.e("callback");
-        throw null;
-    }
-
-    public final Executor f() {
-        Executor executor = this.g;
-        if (executor != null) {
-            return executor;
-        }
-        pt5.e("executor");
-        throw null;
-    }
-
-    public final void g(sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var) {
-        boolean z;
-        sw4Var.getClass();
-        o33Var.getClass();
-        executor.getClass();
-        this.h = cancellationSignal;
-        this.f = o33Var;
-        this.g = executor;
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (k43.a(cancellationSignal)) {
-            return;
-        }
-        Context context = this.e;
-        context.getClass();
-        hi0 hi0Var = new hi0(false);
-        ei0 ei0Var = new ei0(false, null, null, true, null, null, false);
-        gi0 gi0Var = new gi0(false, null, null);
-        fi0 fi0Var = new fi0(null, false);
-        PackageManager packageManager = context.getPackageManager();
-        packageManager.getClass();
-        long j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
-        gi0 gi0Var2 = gi0Var;
-        fi0 fi0Var2 = fi0Var;
-        boolean z2 = false;
-        for (q33 q33Var : sw4Var.a) {
-            if ((q33Var instanceof xw4) && !z2) {
-                if (j >= 231815000) {
-                    LinkedHashMap linkedHashMap = j09.a;
-                    fi0Var2 = new fi0(((xw4) q33Var).e, true);
-                } else {
-                    LinkedHashMap linkedHashMap2 = j09.a;
-                    JSONObject jSONObject = new JSONObject(((xw4) q33Var).e);
-                    String optString = jSONObject.optString("rpId", "");
-                    optString.getClass();
-                    if (optString.length() != 0) {
-                        gi0Var2 = new gi0(true, h0f.a(jSONObject), optString);
-                    } else {
-                        throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
-                    }
-                }
-                z2 = true;
-            }
-        }
-        if (j > 241217000) {
-            z = sw4Var.b;
+    public final void b() {
+        float f;
+        um4 um4Var = (um4) this.b;
+        WindowManager.LayoutParams layoutParams = um4Var.f;
+        int i = (int) (um4Var.i() * um4Var.C);
+        layoutParams.width = i;
+        um4Var.A = i;
+        lg8 lg8Var = um4Var.b;
+        int U = lg8Var.U();
+        int q0 = lg8Var.q0();
+        if (U > 0 && q0 > 0) {
+            f = q0 / U;
         } else {
-            z = false;
+            f = 0.5625f;
         }
-        rbd a = yse.a(context);
-        new ei0(false, null, null, true, null, null, false);
-        ii0 ii0Var = new ii0(hi0Var, ei0Var, a.l, false, 0, gi0Var2, fi0Var2, z);
-        xmb b = ymb.b();
-        b.c = new da4[]{new da4("auth_api_credentials_begin_sign_in", 8L)};
-        b.a = new ha9(a, ii0Var);
-        b.b = false;
-        b.d = (char) 1553;
-        a.e(0, b.a()).addOnSuccessListener(new uh2(new t33(cancellationSignal, this, (byte) 0), (byte) 10)).addOnFailureListener(new t82(this, cancellationSignal, (byte) 13));
+        int j = (int) (((int) (um4.j(f) * f)) * um4Var.C);
+        layoutParams.height = j;
+        um4Var.B = j;
+        um4Var.v();
+        um4Var.a.b.d();
+    }
+
+    @Override
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        int i;
+        float f;
+        int i2;
+        float n;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                float scaleFactor = scaleGestureDetector.getScaleFactor();
+                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
+                    return false;
+                }
+                k43 k43Var = ((w33) obj).b;
+                float focusX = scaleGestureDetector.getFocusX();
+                float focusY = scaleGestureDetector.getFocusY();
+                CropAreaView cropAreaView = k43Var.a;
+                ImageView imageView = k43Var.b;
+                if (k43Var.G) {
+                    return true;
+                }
+                float f2 = k43Var.M.e;
+                if (f2 * scaleFactor > 30.0f) {
+                    scaleFactor = 30.0f / f2;
+                }
+                if (!k43Var.r) {
+                    i = gl.m;
+                } else {
+                    i = 0;
+                }
+                k43Var.M.f(scaleFactor, k43Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), k43Var.M.a() * (me4.x((imageView.getHeight() - k43Var.E) - i, k43Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
+                k43Var.r(false);
+                return true;
+            default:
+                um4 um4Var = (um4) obj;
+                um4Var.C = bwe.a(scaleGestureDetector.getScaleFactor() * um4Var.C, 0.75f, um4Var.D);
+                um4Var.A = (int) (um4Var.i() * um4Var.C);
+                lg8 lg8Var = um4Var.b;
+                int U = lg8Var.U();
+                int q0 = lg8Var.q0();
+                if (U > 0 && q0 > 0) {
+                    f = q0 / U;
+                } else {
+                    f = 0.5625f;
+                }
+                um4Var.B = (int) (((int) (um4.j(f) * f)) * um4Var.C);
+                gl.d3(new lm4(this, (byte) 1));
+                if (scaleGestureDetector.getFocusX() >= gl.q.x / 2.0f) {
+                    n = (i2 - um4Var.A) - um4.n();
+                } else {
+                    n = um4.n();
+                }
+                hsa hsaVar = um4Var.G;
+                if (!hsaVar.f) {
+                    hsaVar.b = um4Var.E;
+                    hsaVar.c = true;
+                    hsaVar.m.i = n;
+                } else {
+                    hsaVar.m.i = n;
+                }
+                hsaVar.h();
+                float focusY2 = scaleGestureDetector.getFocusY();
+                float f3 = um4Var.B;
+                float e = um4.e(focusY2 - (f3 / 2.0f), f3);
+                hsa hsaVar2 = um4Var.H;
+                if (!hsaVar2.f) {
+                    hsaVar2.b = um4Var.F;
+                    hsaVar2.c = true;
+                    hsaVar2.m.i = e;
+                } else {
+                    hsaVar2.m.i = e;
+                }
+                hsaVar2.h();
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        float f;
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                um4 um4Var = (um4) this.b;
+                WindowManager.LayoutParams layoutParams = um4Var.f;
+                lg8 lg8Var = um4Var.b;
+                if (um4Var.u) {
+                    um4Var.u = false;
+                    um4Var.R = false;
+                    lg8Var.T();
+                    gl.r(um4Var.T);
+                }
+                um4Var.v = true;
+                layoutParams.width = (int) (um4Var.i() * um4Var.D);
+                int U = lg8Var.U();
+                int q0 = lg8Var.q0();
+                if (U > 0 && q0 > 0) {
+                    f = q0 / U;
+                } else {
+                    f = 0.5625f;
+                }
+                layoutParams.height = (int) (((int) (um4.j(f) * f)) * um4Var.D);
+                um4Var.v();
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                um4 um4Var = (um4) this.b;
+                hk4 Q = hk4.Q(um4Var.d);
+                ((SharedPreferences) Q.b).edit().putFloat("scale_factor", um4Var.C).apply();
+                if (!um4Var.G.f && !um4Var.H.f) {
+                    b();
+                    return;
+                }
+                ArrayList arrayList = new ArrayList();
+                pm4 pm4Var = new pm4(this, arrayList);
+                hsa hsaVar = um4Var.G;
+                if (!hsaVar.f) {
+                    arrayList.add(hsaVar);
+                } else {
+                    hsaVar.a(pm4Var);
+                }
+                hsa hsaVar2 = um4Var.H;
+                if (!hsaVar2.f) {
+                    arrayList.add(hsaVar2);
+                    return;
+                } else {
+                    hsaVar2.a(pm4Var);
+                    return;
+                }
+        }
+    }
+
+    private final void a(ScaleGestureDetector scaleGestureDetector) {
     }
 }

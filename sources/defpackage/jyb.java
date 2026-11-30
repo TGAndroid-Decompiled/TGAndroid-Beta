@@ -1,31 +1,48 @@
 package defpackage;
-public enum jyb extends szb {
+public enum jyb extends izb {
     public jyb() {
-        super("Rcdata", 2);
+        super("CommentEnd", 48);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char i = il1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        cxbVar.h(il1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        cxbVar.g(new uwb());
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char d = kk1Var.d();
+        hyb hybVar = izb.k0;
+        if (d != 0) {
+            if (d != '!') {
+                if (d != '-') {
+                    dxb dxbVar = izb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.m(this);
+                            StringBuilder sb = iwbVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            swbVar.c = hybVar;
+                            return;
+                        }
+                        swbVar.l(this);
+                        swbVar.i();
+                        swbVar.c = dxbVar;
                         return;
                     }
+                    swbVar.i();
+                    swbVar.c = dxbVar;
+                    return;
                 }
-                cxbVar.a(szb.s);
+                swbVar.m(this);
+                iwbVar.e.append('-');
                 return;
             }
-            cxbVar.a(szb.d);
+            swbVar.m(this);
+            swbVar.c = izb.n0;
             return;
         }
-        cxbVar.m(this);
-        il1Var.a();
-        cxbVar.f((char) 65533);
+        swbVar.m(this);
+        StringBuilder sb2 = iwbVar.e;
+        sb2.append("--");
+        sb2.append((char) 65533);
+        swbVar.c = hybVar;
     }
 }

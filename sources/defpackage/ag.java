@@ -1,43 +1,206 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.ui.ActionBar.e;
-public final class ag implements fe {
+import android.util.Log;
+import android.view.WindowManager;
+import android.window.OnBackInvokedDispatcher;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.io.IOException;
+import java.util.Calendar;
+import java.util.ConcurrentModificationException;
+public final class ag implements yr7, ed, as7, zd3, kv4, OnSuccessListener {
     public final byte a;
-    public final String b;
-    public final e c;
 
-    public ag(byte b, String str, e eVar) {
-        this.a = b;
-        this.b = str;
-        this.c = eVar;
+    public ag(sj sjVar) {
+        this.a = (byte) 19;
+    }
+
+    public static OnBackInvokedDispatcher a(Object obj) {
+        return (OnBackInvokedDispatcher) obj;
+    }
+
+    public static void b() {
+        throw new ConcurrentModificationException();
+    }
+
+    public static void d(WindowManager.LayoutParams layoutParams, int i) {
+        layoutParams.layoutInDisplayCutoutMode = i;
+    }
+
+    public static void e(Object obj, String str) {
+        throw new IOException(str + obj);
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
-        switch (b) {
+    public final String c(int i) {
+        int i2;
+        switch (this.a) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", rw2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
+                return sc6.M0(2131747627, null);
+            case 1:
+                if (i == 0) {
+                    return sc6.M0(2131748277, null);
                 }
+                Calendar calendar = Calendar.getInstance();
+                int i3 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) == i3) {
+                    return sc6.D0().z0().format(timeInMillis) + ", " + sc6.D0().v0().format(timeInMillis);
+                }
+                return sc6.D0().x0().format(timeInMillis);
+            case 2:
+                return String.format("%02d", Integer.valueOf(i));
+            case 3:
+                return String.format("%02d", Integer.valueOf(i));
+            case 4:
+                if (i == 0) {
+                    return sc6.M0(2131748277, null);
+                }
+                Calendar calendar2 = Calendar.getInstance();
+                int i4 = calendar2.get(1);
+                calendar2.add(6, i);
+                long timeInMillis2 = calendar2.getTimeInMillis();
+                if (calendar2.get(1) == i4) {
+                    if (i < 7) {
+                        return sc6.D0().z0().format(timeInMillis2) + ", " + sc6.D0().v0().format(timeInMillis2);
+                    }
+                    return sc6.D0().v0().format(timeInMillis2);
+                }
+                return sc6.D0().x0().format(timeInMillis2);
+            case 5:
+                return String.format("%02d", Integer.valueOf(i));
+            case 6:
+                return String.format("%02d", Integer.valueOf(i));
+            case 7:
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
-                    return;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
+                return String.format("%02d", Integer.valueOf(i));
+            case 8:
+                if (i == 0) {
+                    return sc6.M0(2131745081, null);
                 }
+                if (i >= 1 && i < 16) {
+                    return sc6.c0(i);
+                }
+                if (i == 16) {
+                    return sc6.c0(30);
+                }
+                if (i == 17) {
+                    return sc6.c0(60);
+                }
+                if (i == 18) {
+                    return sc6.c0(3600);
+                }
+                if (i == 19) {
+                    return sc6.c0(86400);
+                }
+                if (i == 20) {
+                    return sc6.c0(604800);
+                }
+                return "";
+            case 9:
+                boolean z = sc6.c0;
+                int i5 = 12;
+                if (z) {
+                    i2 = 24;
+                } else {
+                    i2 = 12;
+                }
+                int i6 = i % i2;
+                if (i % 12 != 0 || z) {
+                    i5 = i6;
+                }
+                String format = String.format("%02d", Integer.valueOf(i5));
+                if (i >= 24) {
+                    return sc6.a0(null, null, 2131752720, format);
+                }
+                return format;
+            case 10:
+                return String.format("%02d", Integer.valueOf(i));
+            case 11:
+                return String.valueOf(i);
+            case 12:
+                switch (i) {
+                    case 0:
+                        return sc6.M0(2131748832, null);
+                    case 1:
+                        return sc6.M0(2131750786, null);
+                    case 2:
+                        return sc6.M0(2131748429, null);
+                    case 3:
+                        return sc6.M0(2131754158, null);
+                    case 4:
+                        return sc6.M0(2131748408, null);
+                    case 5:
+                        return sc6.M0(2131748810, null);
+                    case 6:
+                        return sc6.M0(2131748812, null);
+                    case 7:
+                        return sc6.M0(2131753880, null);
+                    case 8:
+                        return sc6.M0(2131745285, null);
+                    case 9:
+                        return sc6.M0(2131747549, null);
+                    case 10:
+                        return sc6.M0(2131747554, null);
+                    default:
+                        return sc6.M0(2131751562, null);
+                }
+            case 13:
+                return String.format("%02d", Integer.valueOf(i));
+            case 14:
+                return String.valueOf(i);
+            case 15:
+                return String.format("%02d", Integer.valueOf(i));
         }
+    }
+
+    @Override
+    public final void g(bz8 bz8Var) {
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
+        }
+        bz8Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final Object j(Object obj) {
+        Integer num = (Integer) obj;
+        switch (this.a) {
+            case 22:
+                return "%s";
+            default:
+                return "%" + (num.intValue() + 1) + "$s";
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        Void r1 = (Void) obj;
+        boolean z = g11.a;
+        yc4.b("sms listener registered");
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        switch (this.a) {
+            case 7:
+                hdVar.dismiss();
+                return;
+            case 17:
+                hdVar.dismiss();
+                return;
+            default:
+                hdVar.dismiss();
+                return;
+        }
+    }
+
+    public ag(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void i(cs7 cs7Var, int i) {
     }
 }

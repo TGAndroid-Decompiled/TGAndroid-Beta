@@ -1,28 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class u22 extends FragmentContextView {
-    public final FrameLayout X0;
-    public final y22 Y0;
+import android.view.View;
+public final class u22 extends b66 {
+    public final v22 r;
 
-    public u22(y22 y22Var, Context context, e eVar, FrameLayout frameLayout, wqb wqbVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, wqbVar);
-        this.Y0 = y22Var;
-        this.X0 = frameLayout2;
+    public u22(v22 v22Var, Context context) {
+        super(context);
+        this.r = v22Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        el3 el3Var = this.Y0.y;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        el3Var.j(this.X0, z, true);
+    public final int k(int i, View view) {
+        return ck9.f(8.0f, ((g32) this.r.V).s.getPaddingTop() - gl.m, super.k(i, view));
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

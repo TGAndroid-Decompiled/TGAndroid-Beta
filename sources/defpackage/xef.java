@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xef {
+public final class xef extends s6d {
 }

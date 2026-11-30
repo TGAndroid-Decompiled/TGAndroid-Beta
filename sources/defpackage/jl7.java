@@ -1,10 +1,10 @@
 package defpackage;
+public final class jl7 {
+    public final int a;
+    public final int b;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-public final class jl7 implements mib, Serializable {
-    @Override
-    public final Object get() {
-        return new ArrayList(2);
+    public jl7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface us4 extends lt4 {
-    Object invoke();
+public interface us4 extends gt4 {
 }

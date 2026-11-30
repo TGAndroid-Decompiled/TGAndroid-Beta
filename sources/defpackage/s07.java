@@ -1,3 +1,4 @@
 package defpackage;
-public final class s07 extends t07 {
+public interface s07 {
+    void a(by6 by6Var, int i);
 }

@@ -1,16 +1,26 @@
 package defpackage;
-public class gd3 {
-    public final xa9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public gd3(xa9 xa9Var, int i, int i2, int i3, int i4) {
-        this.a = xa9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.lang.reflect.InvocationTargetException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class gd3 extends s2f {
+    public final Object a = new Object();
+    public final ExecutorService b = Executors.newFixedThreadPool(4, new fd3());
+    public volatile Handler c;
+
+    public static Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return fo.c(looper);
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
+            return new Handler(looper);
+        } catch (InvocationTargetException unused2) {
+            return new Handler(looper);
+        }
     }
 }

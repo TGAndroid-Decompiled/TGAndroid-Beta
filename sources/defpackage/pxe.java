@@ -1,21 +1,11 @@
 package defpackage;
-
-import java.io.Serializable;
-public enum pxe {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(sqe.class, sqe.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    pxe(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class pxe {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                m6d.h(ck9.k(i2, "at index "));
+                return;
+            }
+        }
     }
 }

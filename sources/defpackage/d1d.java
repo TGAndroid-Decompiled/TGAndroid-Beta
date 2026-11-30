@@ -1,33 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class d1d extends TLObject {
-    public final ArrayList a = new ArrayList();
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class d1d extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final e1d e;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            e1d e1dVar = new e1d();
-            e1dVar.readParams(inputSerializedData, z);
-            if (!TextUtils.isEmpty(e1dVar.b)) {
-                this.a.add(e1dVar);
-            } else {
-                return;
-            }
-        }
+    public d1d(e1d e1dVar, String str) {
+        this.e = e1dVar;
+        this.a = str;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((e1d) arrayList.get(i)).serializeToStream(outputSerializedData);
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d1d.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        e1d e1dVar = this.e;
+        if (str != null) {
+            if (g11.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                ck9.s(strArr[0], sb);
+            }
+            e1dVar.x = true;
+            e1dVar.y = strArr[0];
+            String str2 = strArr[1];
+            e1dVar.E = str2;
+            if (str2.equals("hls")) {
+                e1dVar.I = true;
+            }
+            if (e1dVar.s) {
+                e1dVar.i();
+            }
+            e1dVar.j(false, true);
+            e1dVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            e1dVar.h();
         }
     }
 }

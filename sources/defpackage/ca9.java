@@ -1,18 +1,11 @@
 package defpackage;
-public abstract class ca9 {
-    public abstract void a();
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface ca9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public abstract void d(int i, int i2);
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
-    }
+    void c(boolean z);
 }

@@ -1,17 +1,31 @@
 package defpackage;
-public final class nye implements et7 {
-    public static final nye a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class nye {
+    public static final xye a = new Object();
+    public static final lze b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public abstract void a(bve bveVar, bve bveVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) x7f.l(obj, j);
+        if (list instanceof sye) {
+            unmodifiableList = ((sye) list).zze();
+        } else if (!xye.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof m3f) && (list instanceof ywe)) {
+                ywe yweVar = (ywe) list;
+                if (yweVar.zza()) {
+                    yweVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        throw new ClassCastException();
+        x7f.d(j, obj, unmodifiableList);
     }
 }

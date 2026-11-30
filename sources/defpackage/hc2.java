@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.text.Spanned;
-import java.util.Comparator;
-public final class hc2 implements Comparator {
-    public final byte a;
-    public final Spanned b;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.GradientDrawable;
+import android.text.StaticLayout;
+public final class hc2 {
+    public final ec2 a;
+    public GradientDrawable b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public int j;
+    public float k;
+    public int l;
+    public int m;
+    public int n;
+    public int o = 45;
+    public LinearGradient p;
+    public pi7 q;
+    public int r;
+    public zb6 s;
+    private Path t;
+    public Paint u;
+    public boolean v;
+    public w41 w;
+    public hf0 x;
 
-    public hc2(Spanned spanned, byte b) {
-        this.a = b;
-        this.b = spanned;
+    public hc2(ec2 ec2Var) {
+        this.a = ec2Var;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
-        byte b = this.a;
-        Spanned spanned = this.b;
-        switch (b) {
-            case 0:
-                spanStart = spanned.getSpanStart((ql2) obj2);
-                spanStart2 = spanned.getSpanStart((ql2) obj);
-                break;
-            case 1:
-                spanStart = spanned.getSpanStart((hpb) obj2);
-                spanStart2 = spanned.getSpanStart((hpb) obj);
-                break;
-            default:
-                spanStart = spanned.getSpanStart((ym9) obj2);
-                spanStart2 = spanned.getSpanStart((ym9) obj);
-                break;
-        }
-        return spanStart - spanStart2;
+    public final void a(android.graphics.Canvas r60, float r61) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc2.a(android.graphics.Canvas, float):void");
     }
 }

@@ -1,24 +1,64 @@
 package defpackage;
 
-import android.net.Uri;
-public final class cj5 {
-    public final Uri a;
-    public final np4 b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class cj5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    public cj5(Uri uri, np4 np4Var, String str, String str2, String str3, String str4, String str5, String str6) {
-        this.a = uri;
-        this.b = np4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(cj5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine != null) {
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } else {
+                    bufferedReader.close();
+                    hashMap.put("NewLine", "\n");
+                    a = hashMap;
+                    b = Pattern.compile("^&#[Xx]?");
+                    return;
+                }
+            }
+        } catch (IOException e) {
+            bv3.f("Failed reading data for HTML named character references", e);
+        }
+    }
+
+    public static String a(String str) {
+        int i;
+        Matcher matcher = b.matcher(str);
+        if (matcher.find()) {
+            if (matcher.end() == 2) {
+                i = 10;
+            } else {
+                i = 16;
+            }
+            try {
+                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
+                if (parseInt == 0) {
+                    return "�";
+                }
+                return new String(Character.toChars(parseInt));
+            } catch (IllegalArgumentException unused) {
+                return "�";
+            }
+        }
+        String str2 = (String) a.get(ks2.n(1, 1, str));
+        if (str2 != null) {
+            return str2;
+        }
+        return str;
     }
 }

@@ -1,40 +1,111 @@
 package defpackage;
-public final class ab0 {
-    public final String a;
-    public final String b;
 
-    public ab0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            w3d.j("Null version");
-            throw null;
-        }
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class ab0 extends nx0 {
+    public final byte l1 = 1;
+    public e m1;
+
+    public ab0(ob0 ob0Var, Activity activity) {
+        super(activity, true);
+        this.m1 = ob0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ab0) {
-                ab0 ab0Var = (ab0) obj;
-                if (this.a.equals(ab0Var.a) && this.b.equals(ab0Var.b)) {
-                    return true;
-                }
+    @Override
+    public final boolean D() {
+        switch (this.l1) {
+            case 1:
                 return false;
-            }
-            return false;
+            default:
+                return super.D();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    @Override
+    public final boolean E() {
+        switch (this.l1) {
+            case 1:
+                return false;
+            default:
+                return super.E();
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return b10.k(sb, this.b, "}");
+    public final void E0() {
+        boolean z;
+        Activity parentActivity = ((dk3) this.m1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    @Override
+    public final void H() {
+        switch (this.l1) {
+            case 0:
+                super.H();
+                ob0 ob0Var = (ob0) this.m1;
+                gl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
+                ob0Var.T = null;
+                return;
+            default:
+                super.H();
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.l1) {
+            case 0:
+                super.dismiss();
+                ob0 ob0Var = (ob0) this.m1;
+                ob0Var.K.C1(ob0Var.Z);
+                ob0Var.f = true;
+                ob0Var.fragmentView.invalidate();
+                ob0Var.e.animate().setListener(new h0(this, (byte) 15)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    public ab0(Context context, boolean z) {
+        super(context, z);
     }
 }

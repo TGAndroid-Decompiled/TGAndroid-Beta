@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class tnd {
-    public static final jnd a = new Object();
-    public static final jnd b;
+public final class tnd implements us7 {
+    public static final tnd a = new Object();
 
     static {
-        jnd jndVar = null;
-        try {
-            jndVar = (jnd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        b = jndVar;
+        throw new ClassCastException();
     }
 }

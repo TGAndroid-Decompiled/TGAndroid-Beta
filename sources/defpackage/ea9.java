@@ -1,9 +1,9 @@
 package defpackage;
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public class ea9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
-    }
+import java.util.ArrayList;
+public final class ea9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

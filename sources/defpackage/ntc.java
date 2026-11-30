@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ntc extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final dc d;
-    public final ytc e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class ntc extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {gl.M(24.0f), gl.M(24.0f), gl.M(24.0f), gl.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public ntc(ytc ytcVar, Context context) {
-        super(context);
-        this.e = ytcVar;
-        this.d = new dc(this, (byte) 10);
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.X0();
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

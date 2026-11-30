@@ -1,17 +1,22 @@
 package defpackage;
-public final class wqd implements et7 {
-    public static final wqd a = new Object();
+public final class wqd {
+    public static final wqd c;
+    public static final wqd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
+        if (ord.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new wqd(false, null);
+        c = new wqd(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public wqd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

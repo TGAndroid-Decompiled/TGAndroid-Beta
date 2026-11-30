@@ -1,20 +1,16 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uje extends c4 {
-    public static final Parcelable.Creator<uje> CREATOR = new q6e((byte) 18);
-    public final int a;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class uje implements IInterface {
+    public final IBinder a;
 
-    public uje(int i) {
-        this.a = i;
+    public uje(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.s(parcel, r);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

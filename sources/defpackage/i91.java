@@ -1,45 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.util.SparseArray;
-public final class i91 extends AnimatorListenerAdapter {
-    public final l91 a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final int e;
-    public final boolean f;
-    public final j91 h;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class i91 extends sac {
+    public static final int b = 0;
 
-    public i91(j91 j91Var, l91 l91Var, float f, float f2, float f3, int i, boolean z) {
-        this.h = j91Var;
-        this.a = l91Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = i;
-        this.f = z;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        float f = this.b;
-        l91 l91Var = this.a;
-        l91Var.a = f;
-        l91Var.b = this.c;
-        l91Var.c = this.d;
-        this.h.invalidate();
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        j91 j91Var = this.h;
-        SparseArray sparseArray = j91Var.w;
-        int i = this.e;
-        sparseArray.remove(i);
-        if (!this.f) {
-            j91Var.x.remove(i);
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        String lowerCase;
+        j91 j91Var = (j91) view;
+        TLRPC.Chat chat = (TLRPC.Chat) tacVar.H;
+        View.OnClickListener onClickListener = tacVar.E;
+        j91Var.c = chat;
+        ay8 ay8Var = j91Var.b;
+        ay8Var.setTag(Long.valueOf(chat.id));
+        if (fd2.T(chat) && !chat.megagroup) {
+            if (!fd2.t0(chat)) {
+                lowerCase = sc6.M0(2131752291, null).toLowerCase();
+            } else {
+                lowerCase = sc6.M0(2131752280, null).toLowerCase();
+            }
+        } else if (chat.has_geo) {
+            lowerCase = sc6.M0(2131748388, null);
+        } else if (!fd2.t0(chat)) {
+            lowerCase = sc6.M0(2131748387, null).toLowerCase();
+        } else {
+            lowerCase = sc6.M0(2131748384, null).toLowerCase();
         }
+        j91Var.a.C(chat, null, null, lowerCase, false, false);
+        ay8Var.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new j91(context);
     }
 }

@@ -1,34 +1,32 @@
 package defpackage;
+public enum er8 {
+    d(2131231159, 2131232513, "MESSAGE"),
+    e(2131231160, 2131232514, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232519, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232513, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232371, "SHARE"),
+    s(2131231156, 2131232510, "CALL"),
+    w(2131231167, 2131232520, "VIDEO"),
+    x(2131231158, 2131232512, "JOIN"),
+    y(2131232694, 2131232341, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232518, "STORY"),
+    I(2131231164, 2131232517, "STOP"),
+    J(2131231161, 2131232515, "SET_PHOTO"),
+    EF16(2131231157, 2131232511, "EDIT_USERNAME"),
+    K(2131231157, 2131232511, "EDIT_INFO"),
+    L(2131231163, 2131232516, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.os.Handler;
-public final class er8 implements f56 {
-    public static final er8 r = new er8();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final h56 f = new h56(this);
-    public final aj8 h = new aj8(this, (byte) 6);
-    public final dr8 n = new dr8(this, (byte) 0);
-
-    public final void a() {
-        int i = this.b + 1;
+    er8(int i, int i2, String str) {
+        this.a = r2;
         this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(v46.ON_RESUME);
-                this.c = false;
-                return;
-            }
-            Handler handler = this.e;
-            handler.getClass();
-            handler.removeCallbacks(this.h);
-        }
-    }
-
-    @Override
-    public final h56 m() {
-        return this.f;
+        this.c = i2;
     }
 }

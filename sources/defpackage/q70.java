@@ -1,19 +1,24 @@
 package defpackage;
-public final class q70 implements et7 {
+
+import android.os.Build;
+public final class q70 implements us7 {
     public static final q70 a = new Object();
-    public static final vb4 b = vb4.c("platform");
-    public static final vb4 c = vb4.c("version");
-    public static final vb4 d = vb4.c("buildVersion");
-    public static final vb4 e = vb4.c("jailbroken");
+    public static final ob4 b = ob4.c("packageName");
+    public static final ob4 c = ob4.c("versionName");
+    public static final ob4 d = ob4.c("appBuildVersion");
+    public static final ob4 e = ob4.c("deviceManufacturer");
+    public static final ob4 f = ob4.c("currentProcessDetails");
+    public static final ob4 g = ob4.c("appProcessDetails");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        e13 e13Var = (e13) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.e(b, ((ma0) e13Var).a);
-        ma0 ma0Var = (ma0) e13Var;
-        ft7Var.a(c, ma0Var.b);
-        ft7Var.a(d, ma0Var.c);
-        ft7Var.d(e, ma0Var.d);
+        xj xjVar = (xj) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, xjVar.a);
+        vs7Var.a(c, xjVar.b);
+        vs7Var.a(d, xjVar.c);
+        vs7Var.a(e, Build.MANUFACTURER);
+        vs7Var.a(f, xjVar.d);
+        vs7Var.a(g, xjVar.e);
     }
 }

@@ -1,71 +1,161 @@
 package defpackage;
 
-import android.util.Base64OutputStream;
-import java.io.ByteArrayOutputStream;
+import android.graphics.SurfaceTexture;
+import android.util.Log;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.Callable;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class oc3 implements Callable {
-    public final byte a;
-    public final pc3 b;
+import org.telegram.ui.LaunchActivity;
+public final class oc3 implements mn6 {
+    public static oc3 h;
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    public oc3(pc3 pc3Var, byte b) {
-        this.a = b;
-        this.b = pc3Var;
+    public oc3() {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new ojb(this);
     }
 
-    private final Object a() {
-        String byteArrayOutputStream;
-        pc3 pc3Var = this.b;
-        synchronized (pc3Var) {
-            nh5 nh5Var = (nh5) pc3Var.a.get();
-            ArrayList b = nh5Var.b();
-            nh5Var.a();
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < b.size(); i++) {
-                wa0 wa0Var = (wa0) b.get(i);
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("agent", wa0Var.a);
-                jSONObject.put("dates", new JSONArray((Collection) wa0Var.b));
-                jSONArray.put(jSONObject);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("heartbeats", jSONArray);
-            jSONObject2.put("version", "2");
-            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
-            try {
-                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
-                gZIPOutputStream.close();
-                base64OutputStream.close();
-                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
-            } catch (Throwable th) {
-                try {
-                    gZIPOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
+    public static oc3 b() {
+        oc3 oc3Var = h;
+        if (oc3Var == null) {
+            oc3 oc3Var2 = new oc3();
+            h = oc3Var2;
+            return oc3Var2;
+        }
+        return oc3Var;
+    }
+
+    public static void e(String str) {
+        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
+    }
+
+    public final og8 a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        for (int i = 0; i < arrayList.size(); i++) {
+            og8 og8Var = (og8) arrayList.get(i);
+            if (og8Var.g()) {
+                return og8Var;
             }
         }
-        return byteArrayOutputStream;
+        return null;
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return a();
-            default:
-                pc3 pc3Var = this.b;
-                synchronized (pc3Var) {
-                    ((nh5) pc3Var.a.get()).i(System.currentTimeMillis(), ((ve3) pc3Var.c.get()).a());
-                }
-                return null;
+    public final void c(qh8 qh8Var) {
+        mn6 mn6Var = (mn6) this.f;
+        if (mn6Var != null) {
+            mn6Var.c(qh8Var);
+            qh8Var = ((mn6) this.f).f();
         }
+        ((if2) this.c).c(qh8Var);
+    }
+
+    public final void d() {
+        ((ojb) this.e).j();
+    }
+
+    @Override
+    public final qh8 f() {
+        mn6 mn6Var = (mn6) this.f;
+        if (mn6Var != null) {
+            return mn6Var.f();
+        }
+        return (qh8) ((if2) this.c).e;
+    }
+
+    @Override
+    public final long g() {
+        if (this.a) {
+            return ((if2) this.c).g();
+        }
+        mn6 mn6Var = (mn6) this.f;
+        mn6Var.getClass();
+        return mn6Var.g();
+    }
+
+    @Override
+    public final boolean h() {
+        if (this.a) {
+            return false;
+        }
+        mn6 mn6Var = (mn6) this.f;
+        mn6Var.getClass();
+        return mn6Var.h();
+    }
+
+    public final void i(vg0 vg0Var) {
+        mn6 mn6Var;
+        mn6 k = vg0Var.k();
+        if (k != null && k != (mn6Var = (mn6) this.f)) {
+            if (mn6Var == null) {
+                this.f = k;
+                this.e = vg0Var;
+                k.c((qh8) ((if2) this.c).e);
+                return;
+            }
+            throw new n64(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
+        }
+    }
+
+    public final void j(og8 og8Var, int i) {
+        e("dismissed, prevState=" + i);
+        ((ArrayList) this.c).remove(og8Var);
+        ojb ojbVar = (ojb) this.e;
+        if (og8Var == ojbVar.e) {
+            ojbVar.e = null;
+        }
+        if (og8Var == ojbVar.f) {
+            pg8 pg8Var = ojbVar.g;
+            View view = ojbVar.h;
+            ojbVar.f = null;
+            ojbVar.g = null;
+            ojbVar.h = null;
+            rjb rjbVar = ojbVar.c;
+            if (rjbVar != null) {
+                rjbVar.a(null, null);
+            }
+            if (pg8Var != null) {
+                SurfaceTexture surfaceTexture = pg8Var.a;
+                pg8Var.a = null;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                }
+            }
+            if (view != null) {
+                og8Var.a.L(view);
+            }
+            LaunchActivity launchActivity = ojbVar.b;
+            if (launchActivity != null && ojbVar.i && gl.G1(launchActivity)) {
+                ojbVar.b.moveTaskToBack(false);
+            }
+            ojbVar.i = false;
+            g36 g36Var = ojbVar.d;
+            if (g36Var != null) {
+                g36Var.b(false);
+            }
+        }
+        d();
+    }
+
+    public final og8 k(lg8 lg8Var) {
+        og8 og8Var = new og8(this, lg8Var);
+        ((ArrayList) this.c).add(og8Var);
+        e("register " + lg8Var);
+        d();
+        return og8Var;
+    }
+
+    public oc3(l74 l74Var, ljb ljbVar) {
+        this.d = l74Var;
+        ?? obj = new Object();
+        obj.d = ljbVar;
+        obj.e = qh8.d;
+        this.c = obj;
+        this.a = true;
     }
 }

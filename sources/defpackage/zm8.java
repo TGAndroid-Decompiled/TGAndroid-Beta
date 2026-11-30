@@ -1,70 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class zm8 extends FrameLayout {
-    public final byte a = 0;
-    public final an8 b;
+public final class zm8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final s76 c;
+    public LinearLayout d;
+    public final sw7 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final an8 n;
 
-    public zm8(Context context, wqb wqbVar) {
+    public zm8(an8 an8Var, Context context, int i) {
         super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, dve.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
+        int i2;
+        v94 v94Var;
+        this.n = an8Var;
+        setOrientation(1);
+        xn8 xn8Var = (xn8) an8Var.n1.get(i);
+        byte b = xn8Var.a;
+        if (b == 0) {
+            ?? lg0Var = new lg0(context, an8Var.J0);
+            lg0Var.b.setOnScrollListener(new tm8(an8Var, (byte) 1));
+            v94Var = lg0Var;
+        } else if (b != 14 && b != 28) {
+            if (b == 5) {
+                v94Var = new io8(context, an8Var.a);
+            } else if (b == 10) {
+                v94Var = new nm8(context, an8Var.J0);
+            } else {
+                v94Var = new pic(context, an8Var.w1, an8Var.a, xn8Var.a, an8Var.J0);
+            }
+        } else {
+            if (b == 28) {
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            v94 v94Var2 = new v94(i2, an8Var.J0, context);
+            v94Var2.b.setOnScrollListener(new tm8(an8Var, (byte) 0));
+            v94Var = v94Var2;
+        }
+        this.f = v94Var;
+        addView(v94Var);
+        this.e = v94Var;
         TextView textView = new TextView(context);
-        asb.Y(textView, asb.g(brb.G6, 100), wqbVar);
-        textView.setTextSize(1, 13.0f);
-        mk9.q(textView, 17, null, 2131743479);
-        linearLayout.addView(textView, dve.t(-1, -2, 0, 16, 17, 17, 16));
-        an8 an8Var = new an8(wqbVar, context, false);
-        this.b = an8Var;
-        String M0 = nd6.M0(2131743480, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new do2(0, context.getDrawable(2131232315)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        an8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(an8Var, dve.t(-1, 48, 0, 16, 0, 16, 16));
+        this.b = textView;
+        textView.setGravity(1);
+        int i3 = pqb.j5;
+        me4.w(textView, i3, an8Var.J0, 1, 20.0f);
+        addView(textView, que.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        s76 s76Var = new s76(context, null);
+        this.c = s76Var;
+        s76Var.setGravity(1);
+        s76Var.setTextSize(1, 15.0f);
+        nrb.X(s76Var, i3, an8Var.J0);
+        if (!an8Var.y1) {
+            s76Var.setLines(2);
+        }
+        addView(s76Var, que.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        ym8 ym8Var;
-        ym8 ym8Var2;
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                an8 an8Var = this.b;
-                if (an8Var.r && (ym8Var2 = an8Var.h) != null) {
-                    charSequence = ym8Var2.getText();
-                } else {
-                    charSequence = null;
-                }
-                if (charSequence == null && (ym8Var = an8Var.f) != null) {
-                    charSequence = ym8Var.getText();
-                }
-                if (charSequence != null) {
-                    accessibilityNodeInfo.setText(charSequence);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(charSequence);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.f) {
+            if (view instanceof lg0) {
+                setTranslationY(0.0f);
+                return super.drawChild(canvas, view, j);
+            }
+            setTranslationY(this.n.F1);
+            canvas.save();
+            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
+        return super.drawChild(canvas, view, j);
     }
 
-    public zm8(an8 an8Var, Context context) {
-        super(context);
-        this.b = an8Var;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof lg0;
+        an8 an8Var = this.n;
+        if (z) {
+            ((lg0) viewGroup).setTopOffset(an8Var.F1);
+        }
+        viewGroup.getLayoutParams().height = an8Var.t1;
+        s76 s76Var = this.c;
+        s76Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - gl.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = gl.M(16.0f);
+            textView.setVisibility(8);
+            s76Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

@@ -1,113 +1,79 @@
 package defpackage;
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
 import android.graphics.Shader;
-public final class a05 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+import android.os.SystemClock;
+import java.lang.reflect.Array;
+public abstract class a05 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public a05(int i) {
-        vl1.p();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        vl1.p();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(y00.m());
-        vl1.p();
-        this.g = new RenderNode("glass-frosted-" + i);
-        vl1.p();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(c05.v));
-        vl1.p();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
     }
 
-    public final RenderNode a(int i) {
-        int F = um8.F(i);
-        if (F != 0) {
-            if (F != 1) {
-                if (F != 2) {
-                    if (F == 3) {
-                        return this.i;
-                    }
-                    no5.i("Unknown source index: ".concat(te4.B(i)));
-                    return null;
-                }
-                return this.g;
-            }
-            return this.f;
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
+            return;
         }
-        return this.e;
-    }
-
-    public final void b(int i, int i2, int i3) {
-        float max;
-        float f = 0.0f;
-        if (this.o != i) {
-            this.o = i;
-            float N = hm.N(7.0f);
-            if (N <= 0.0f) {
-                max = 0.0f;
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = qn3.e(en2.f(f11, -14717953, -7447553));
             } else {
-                max = Math.max(0.0f, ((((N * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+                f10 = en2.f(f11, e, f);
             }
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float N2 = hm.N(36.0f);
-            if (N2 > 0.0f) {
-                f = Math.max(0.0f, ((((N2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
-            }
-            this.t = f;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f2 = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
+        if (z) {
+            f9 = 0.26f;
+        } else {
+            f9 = 0.2f;
         }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = c05.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
-        }
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

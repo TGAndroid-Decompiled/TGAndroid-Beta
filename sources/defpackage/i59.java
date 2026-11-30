@@ -1,48 +1,33 @@
 package defpackage;
+public final class i59 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.media.Rating;
-public abstract class i59 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
+    public i59(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i59.run():void");
     }
 
-    public static float c(Rating rating) {
-        return rating.getStarRating();
+    public i59(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
-    }
-
-    public static boolean e(Rating rating) {
-        return rating.isRated();
-    }
-
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
-    }
-
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    public i59(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

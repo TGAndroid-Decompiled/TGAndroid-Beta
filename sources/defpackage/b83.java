@@ -1,36 +1,36 @@
 package defpackage;
-public final class b83 {
-    public final a83 a;
-    public final a83 b;
-    public final double c;
 
-    public b83(a83 a83Var, a83 a83Var2, double d) {
-        this.a = a83Var;
-        this.b = a83Var2;
-        this.c = d;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class b83 extends oib implements rs4 {
+    public Object a;
+    public Serializable b;
+    public Object c;
+    public Object d;
+    public Iterator e;
+    public int f;
+    public byte h;
+    public final x83 n;
+    public final hba r;
+
+    public b83(x83 x83Var, hba hbaVar, ix2 ix2Var) {
+        super(1, ix2Var);
+        this.n = x83Var;
+        this.r = hbaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof b83) {
-                b83 b83Var = (b83) obj;
-                if (this.a != b83Var.a || this.b != b83Var.b || Double.compare(this.c, b83Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final ix2 create(ix2 ix2Var) {
+        return new b83(this.n, this.r, ix2Var);
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override
+    public final Object invoke(Object obj) {
+        return ((b83) create((ix2) obj)).invokeSuspend(xbc.a);
     }
 
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

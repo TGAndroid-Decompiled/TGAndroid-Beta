@@ -1,69 +1,24 @@
 package defpackage;
+public final class hu1 implements rd7 {
+    public final fq1 a;
+    public final cv1 b;
+    public final mu1 c;
 
-import android.view.View;
-public final class hu1 extends so {
-    public final byte b;
-    public final gu1 c;
-
-    public hu1(gu1 gu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = gu1Var;
-                super("progress", (byte) 0);
-                return;
-            case 2:
-                this.c = gu1Var;
-                super("alpha", (byte) 0);
-                return;
-            default:
-                this.c = gu1Var;
-                return;
-        }
+    public hu1(mu1 mu1Var, fq1 fq1Var, cv1 cv1Var) {
+        this.c = mu1Var;
+        this.a = fq1Var;
+        this.b = cv1Var;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        gu1 gu1Var = this.c;
-        switch (b) {
-            case 0:
-                ((o67) obj).e = f;
-                View view = gu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((o67) obj).g = f;
-                View view2 = gu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                ((o67) obj).f = f;
-                View view3 = gu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((o67) obj).e);
-            case 1:
-                return Float.valueOf(((o67) obj).g);
-            default:
-                return Float.valueOf(((o67) obj).f);
-        }
+    public final void l(boolean z) {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }

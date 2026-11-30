@@ -1,92 +1,62 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 public final class gr7 implements Runnable {
     public final byte a;
-    public final nr7 b;
-    public final int c;
+    public final NotificationsCustomSettingsActivity b;
+    public final View c;
+    public final int d;
 
-    public gr7(nr7 nr7Var, int i, byte b) {
+    public gr7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
         this.a = b;
-        this.b = nr7Var;
-        this.c = i;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = view;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        nr7 nr7Var = this.b;
+        int i = this.d;
+        View view = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
         switch (b) {
             case 0:
-                nr7Var.getClass();
-                op7.e().k(287, Integer.valueOf(nr7Var.currentAccount));
-                nr7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 1:
-                op7.e().k(287, Integer.valueOf(nr7Var.currentAccount));
-                nr7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 2:
-                op7.e().k(287, Integer.valueOf(nr7Var.currentAccount));
-                nr7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 3:
-                op7.e().k(287, Integer.valueOf(nr7Var.currentAccount));
-                nr7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 4:
-                if (nr7Var.J == 0) {
-                    nr7Var.w.clear();
-                    op7.e().k(258, new Object[0]);
-                }
-                op7.e().k(287, Integer.valueOf(nr7Var.currentAccount));
-                nr7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 5:
-                zj6 zj6Var = nr7Var.c;
-                ArrayList arrayList = nr7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    s67 s67Var = (s67) arrayList.get(i2);
-                    if (s67Var.J && Math.abs(s67Var.e1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) zj6Var.f(s67.B0(s67Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(s67Var.e1());
-                            if (sparseArray.size() <= 0) {
-                                zj6Var.l(s67.B0(s67Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(s67Var.e1()));
-                        nr7Var.getMessagesStorage().F(arrayList2, s67.B0(s67Var.k));
-                        i2--;
-                        z = true;
+                ArrayList arrayList = notificationsCustomSettingsActivity.J;
+                if (view instanceof nnb) {
+                    if (i >= 0 && i < arrayList.size()) {
+                        ((lr7) arrayList.get(i)).h = notificationsCustomSettingsActivity.e0();
                     }
-                    i2++;
-                }
-                if (z) {
-                    nr7Var.Z(false);
+                    ((nnb) view).b(notificationsCustomSettingsActivity.e0(), sc6.M0(2131748735, "LedColor"), true);
                     return;
                 }
+                notificationsCustomSettingsActivity.o0(true);
                 return;
-            case 6:
-                nr7Var.getClass();
-                zj6 zj6Var2 = new zj6();
-                zj6Var2.k(0L, yve.a(Integer.valueOf(i)));
-                nr7Var.M(zj6Var2, false);
-                return;
-            case 7:
-                if (f21.a) {
-                    fd4.b("set last online from other device = " + i);
+            case 1:
+                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
+                if (view instanceof gpb) {
+                    if (i >= 0 && i < arrayList2.size()) {
+                        ((lr7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.f0();
+                    }
+                    gpb gpbVar = (gpb) view;
+                    gpbVar.c(sc6.M0(2131746817, "PopupNotification"), notificationsCustomSettingsActivity.f0(), true, gpbVar.h);
+                    return;
                 }
-                nr7Var.M = i;
+                notificationsCustomSettingsActivity.o0(true);
                 return;
             default:
-                nr7Var.h(i);
+                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
+                if (view instanceof gpb) {
+                    if (i >= 0 && i < arrayList3.size()) {
+                        ((lr7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.g0();
+                    }
+                    gpb gpbVar2 = (gpb) view;
+                    gpbVar2.c(sc6.M0(2131747625, "NotificationsImportance"), notificationsCustomSettingsActivity.g0(), true, gpbVar2.h);
+                    return;
+                }
+                notificationsCustomSettingsActivity.o0(true);
                 return;
         }
     }

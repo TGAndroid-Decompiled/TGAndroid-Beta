@@ -1,53 +1,79 @@
 package defpackage;
+public final class di2 implements jv9 {
+    public final ei2 a;
+    public final hv9 b;
+    public final int c;
+    public boolean d;
+    public final ei2 e;
 
-import sun.misc.Unsafe;
-public final class di2 extends ex5 {
-    public final xb1 e;
+    public di2(ei2 ei2Var, ei2 ei2Var2, hv9 hv9Var, int i) {
+        this.e = ei2Var;
+        this.a = ei2Var2;
+        this.b = hv9Var;
+        this.c = i;
+    }
 
-    public di2(xb1 xb1Var) {
-        this.e = xb1Var;
+    @Override
+    public final int a() {
+        return 0;
+    }
+
+    public final void b() {
+        if (!this.d) {
+            ei2 ei2Var = this.e;
+            kp kpVar = ei2Var.h;
+            int[] iArr = ei2Var.b;
+            int i = this.c;
+            kpVar.i(iArr[i], ei2Var.c[i], 0, null, ei2Var.K);
+            this.d = true;
+        }
+    }
+
+    @Override
+    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
+        ei2 ei2Var = this.e;
+        if (!ei2Var.y()) {
+            pg0 pg0Var = ei2Var.M;
+            hv9 hv9Var = this.b;
+            if (pg0Var != null && pg0Var.e(this.c + 1) <= hv9Var.v()) {
+                return -3;
+            }
+            b();
+            return hv9Var.F(vn4Var, ba3Var, i, ei2Var.S);
+        }
+        return -3;
     }
 
     @Override
     public final boolean k() {
-        return true;
+        ei2 ei2Var = this.e;
+        if (!ei2Var.y() && this.b.A(ei2Var.S)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        ox5 j = j();
-        xb1 xb1Var = this.e;
-        Throwable p = xb1Var.p(j);
-        if (xb1Var.w()) {
-            fq3 fq3Var = (fq3) xb1Var.d;
-            long j2 = fq3.n;
-            loop0: while (true) {
-                Object objectVolatile = fy.a.getObjectVolatile(fq3Var, j2);
-                ky5 ky5Var = tac.b;
-                if (pt5.a(objectVolatile, ky5Var)) {
-                    do {
-                        unsafe = fy.a;
-                        if (unsafe.compareAndSwapObject(fq3Var, fq3.n, ky5Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(fq3Var, j2) == ky5Var);
-                } else if (objectVolatile instanceof Throwable) {
-                    return;
-                } else {
-                    do {
-                        unsafe2 = fy.a;
-                        if (unsafe2.compareAndSwapObject(fq3Var, fq3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(fq3Var, j2) == objectVolatile);
-                }
-            }
+    public final int o(long j) {
+        ei2 ei2Var = this.e;
+        if (ei2Var.y()) {
+            return 0;
         }
-        xb1Var.m(p);
-        if (!xb1Var.w()) {
-            xb1Var.n();
+        boolean z = ei2Var.S;
+        hv9 hv9Var = this.b;
+        int x = hv9Var.x(j, z);
+        pg0 pg0Var = ei2Var.M;
+        if (pg0Var != null) {
+            x = Math.min(x, pg0Var.e(this.c + 1) - hv9Var.v());
         }
+        hv9Var.L(x);
+        if (x > 0) {
+            b();
+        }
+        return x;
+    }
+
+    @Override
+    public final void g() {
     }
 }

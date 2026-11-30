@@ -1,12 +1,4 @@
 package defpackage;
-public final class q88 extends a97 {
-    @Override
-    public final wqb getResourceProvider() {
-        return new f73();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
-    }
+public interface q88 {
+    Object J(sg9 sg9Var);
 }

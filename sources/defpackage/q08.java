@@ -1,45 +1,22 @@
 package defpackage;
 
-import java.io.IOException;
-public class q08 extends IOException {
-    public final boolean a;
-    public final byte b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class q08 extends FrameLayout {
+    public final m49 a;
 
-    public q08(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static q08 a(String str, Exception exc) {
-        return new q08(str, exc, true, 1);
-    }
-
-    public static q08 b(String str, Exception exc) {
-        return new q08(str, exc, true, 4);
-    }
-
-    public static q08 c(String str) {
-        return new q08(str, null, true, 8);
-    }
-
-    public static q08 d(String str) {
-        return new q08(str, null, false, 1);
-    }
-
-    @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return mk9.l(sb, this.b, "}");
+    public q08(Context context) {
+        super(context);
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setOnClickListener(new ls7(this, (byte) 5));
+        int M = gl.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView((View) imageView, layoutParams);
+        setPadding(0, gl.M(32.0f), 0, 0);
+        setLayoutParams(new z99(-1, -2));
     }
 }

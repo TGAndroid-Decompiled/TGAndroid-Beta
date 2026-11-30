@@ -1,68 +1,50 @@
 package defpackage;
 
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class boc implements Runnable {
+public final class boc implements RequestDelegate {
     public final byte a;
-    public final Object b;
+    public final VoIPService b;
 
-    public boc(Object obj, byte b) {
+    public boc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = obj;
-    }
-
-    private final void a() {
-        o3d o3dVar;
-        TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData;
-        q3d q3dVar = (q3d) this.b;
-        int i = q3dVar.a;
-        long j = q3dVar.c;
-        Iterator it = r3d.a.values().iterator();
-        while (true) {
-            if (it.hasNext()) {
-                o3dVar = (o3d) it.next();
-                if (o3dVar.b == i && !o3dVar.k && o3dVar.z != 0) {
-                    if (j != 0) {
-                        if (o3dVar.o && o3dVar.n == j) {
-                            break;
-                        }
-                    } else if (o3dVar.l == q3dVar.b && o3dVar.d > 0) {
-                        break;
-                    }
-                }
-            } else {
-                o3dVar = null;
-                break;
-            }
-        }
-        if (o3dVar == null) {
-            r3d.F();
-            return;
-        }
-        int i2 = o3dVar.b;
-        if (j != 0) {
-            TL_bots.getProfileWidgetPublicData getprofilewidgetpublicdata = new TL_bots.getProfileWidgetPublicData();
-            getprofilewidgetpublicdata.bot = ye7.t1(i2).p1(j);
-            getprofilewidgetpublicdata.hash = q3dVar.d;
-            tL_messages_getWidgetPublicData = getprofilewidgetpublicdata;
-        } else {
-            TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData2 = new TLRPC.TL_messages_getWidgetPublicData();
-            tL_messages_getWidgetPublicData2.peer = ye7.t1(i2).k1(o3dVar.c);
-            tL_messages_getWidgetPublicData2.msg_id = o3dVar.d;
-            tL_messages_getWidgetPublicData2.hash = q3dVar.d;
-            tL_messages_getWidgetPublicData = tL_messages_getWidgetPublicData2;
-        }
-        q3dVar.f = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWidgetPublicData, new qs9(q3dVar, (byte) 28));
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.boc.b():void");
+        this.b = voIPService;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.boc.run():void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                return;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                return;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                return;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                return;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                return;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                return;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                return;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                return;
+        }
     }
 }

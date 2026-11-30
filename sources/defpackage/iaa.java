@@ -1,36 +1,25 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class iaa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public qhc k;
-    public pq6 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public lq6 y;
-    public long z;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class iaa extends LinearLayout {
+    public final int a;
+    public final int b;
+
+    public iaa(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override
+    public final int getSuggestedMinimumWidth() {
+        return gl.M(260.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    }
 }

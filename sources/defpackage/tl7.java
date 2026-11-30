@@ -1,19 +1,34 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class tl7 extends k33 {
-    public tl7(k33 k33Var) {
-        super((byte) 0);
-        k33Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) k33Var.a);
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class tl7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
+
+    public tl7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw uv6.l(it);
     }
 
     @Override
-    public final Object b(j33 j33Var) {
-        return ((LinkedHashMap) this.a).get(j33Var);
-    }
-
-    public tl7() {
-        this(i33.b);
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

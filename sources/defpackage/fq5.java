@@ -1,28 +1,18 @@
 package defpackage;
+public final class fq5 implements gq5 {
+    public final lo7 a;
 
-import java.io.Serializable;
-public final class fq5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
-
-    public fq5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+    public fq5(lo7 lo7Var) {
+        this.a = lo7Var;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final lo7 b() {
+        return this.a;
     }
 
     @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean isActive() {
+        return false;
     }
 }

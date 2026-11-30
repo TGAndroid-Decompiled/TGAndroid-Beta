@@ -1,42 +1,38 @@
 package defpackage;
 
-import android.util.Pair;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-public final class j5a implements rfc {
-    public final byte a;
-    public final l5a b;
-    public final boolean c;
+import java.util.HashSet;
+public final class j5a implements View.OnKeyListener {
+    public boolean a;
+    public final HashSet b;
+    public final Runnable c;
+    public final m5a d;
 
-    public j5a(l5a l5aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = l5aVar;
-        this.c = z;
+    public j5a(m5a m5aVar, HashSet hashSet, Runnable runnable) {
+        this.d = m5aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj;
-                ArrayList arrayList = l5aVar.b2;
-                if (z) {
-                    l5aVar.c2.addAll(list);
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m5a m5aVar = this.d;
+        ArrayList arrayList = m5aVar.e;
+        if (i == 67) {
+            boolean z = true;
+            if (keyEvent.getAction() == 0) {
+                if (m5aVar.b.length() != 0) {
+                    z = false;
                 }
-                if (l5aVar.m2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    l5aVar.j1(true, true);
-                    l5aVar.f1(true);
-                    return;
-                }
-                return;
-            default:
-                l5aVar.a1(z, (Pair) obj);
-                return;
+                this.a = z;
+                return false;
+            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                m5aVar.a((xd5) b00.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
+        return false;
     }
 }

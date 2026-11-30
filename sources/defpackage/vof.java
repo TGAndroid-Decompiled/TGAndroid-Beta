@@ -1,124 +1,94 @@
 package defpackage;
+public abstract class vof {
+    public static final bjd a;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class vof extends yda {
-    public final e3 b;
-
-    public vof(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
-    }
-
-    @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        try {
-            return ((rq2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+    static {
+        if (tof.e && tof.d) {
+            int i = alf.a;
         }
+        a = new bjd((byte) 4);
     }
 
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        lfd lfdVar = (lfd) this.b.e;
-        Object key = entry.getKey();
-        rq2 rq2Var = lfdVar.c;
-        rq2Var.getClass();
-        try {
-            obj2 = rq2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            lfdVar.d -= size;
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return v8f.a(this, collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            boolean z = false;
-            for (Object obj : collection) {
-                z |= remove(obj);
-            }
-            return z;
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        int i;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size < 3) {
-                if (size >= 0) {
-                    i = size + 1;
+    public static int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
+                        i3 = i7 << 16;
+                        i5 ^= i6 << 8;
+                    } else {
+                        return -1;
+                    }
                 } else {
-                    no5.i(mk9.k(size, "expectedSize cannot be negative but was: "));
-                    return false;
+                    kr5.f();
+                    return 0;
                 }
-            } else if (size < 1073741824) {
-                i = (int) Math.ceil(size / 0.75d);
             } else {
-                i = Integer.MAX_VALUE;
-            }
-            HashSet hashSet = new HashSet(i);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
+                int i8 = bArr[i];
+                if (i5 <= -12 && i8 <= -65) {
+                    i3 = i8 << 8;
+                } else {
+                    return -1;
                 }
             }
-            lfd lfdVar = (lfd) this.b.e;
-            fdd fddVar = lfdVar.a;
-            if (fddVar == null) {
-                fddVar = new fdd(lfdVar, lfdVar.c);
-                lfdVar.a = fddVar;
-            }
-            return fddVar.retainAll(hashSet);
+            return i5 ^ i3;
+        } else if (i5 <= -12) {
+            return i5;
+        } else {
+            return -1;
         }
     }
 
-    @Override
-    public final int size() {
-        return ((rq2) this.b.d).size();
+    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vof.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new uof(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        m6d.g(i2 + 4294967296L);
+        return 0;
     }
 }

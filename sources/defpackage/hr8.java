@@ -1,90 +1,153 @@
 package defpackage;
 
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class hr8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final ged g;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ProfileActivity;
+public final class hr8 implements gl4, ed, it7, fr8, b99, b94, wxa, jd5, jg7 {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public hr8(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        ged gedVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
+    public hr8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void A(boolean z) {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.J1 = (byte) 0;
+        ep7 notificationCenter = profileActivity.getNotificationCenter();
+        int i = ep7.s;
+        notificationCenter.n(profileActivity, i);
+        profileActivity.getNotificationCenter().k(i, new Object[0]);
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(ep7.K2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
+    }
+
+    @Override
+    public final i5d S(View view, i5d i5dVar) {
+        RectF rectF = ProfileActivity.Z6;
+        int i = i5dVar.a.f(519).d;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.P6 = i;
+        FrameLayout frameLayout = profileActivity.y5;
+        if (frameLayout != null) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
+            int i2 = profileActivity.P6 + profileActivity.O6;
+            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                marginLayoutParams.bottomMargin = i2;
+                profileActivity.y5.setLayoutParams(marginLayoutParams);
             }
         }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
+        if (profileActivity.O != null) {
+            profileActivity.y1();
+            pia piaVar = profileActivity.O.b0;
+            if (piaVar != null) {
+                piaVar.setButtonOffset(profileActivity.P6 + profileActivity.O6);
             }
         }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
+        return i5d.b;
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        lu8 lu8Var = profileActivity.e;
+        if (lu8Var.x || lu8Var.w.isEmpty()) {
+            return false;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
+        String M0 = sc6.M0(2131752013, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = sc6.M0(2131752018, null);
+        alertDialog$Builder.j(sc6.M0(2131752056, null), new hr8(profileActivity, (byte) 1));
+        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+        profileActivity.showDialog(hdVar);
+        TextView textView = (TextView) hdVar.c(-1);
+        if (textView != null) {
+            nrb.X(textView, pqb.q7, null);
+        }
+        return true;
+    }
+
+    @Override
+    public final void f(int i, ArrayList arrayList) {
+        TLRPC.ChatParticipants chatParticipants;
+        RectF rectF = ProfileActivity.Z6;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        ProfileActivity profileActivity = this.b;
+        TLRPC.ChatFull chatFull = profileActivity.v2;
+        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
+            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
+                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
             }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
         }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
+        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new gw(arrayList2, (byte) 13), new gw(profileActivity, (byte) 14), new a88(profileActivity, arrayList2, hashSet, (byte) 13));
+    }
+
+    @Override
+    public final boolean run() {
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.b;
+        if (profileActivity.E2 == null && !profileActivity.p2()) {
+            return false;
         }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            Object obj = new Object();
-            optJSONObject7.getString("type");
-            gedVar = obj;
-        }
-        this.g = gedVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new ir8(optJSONObject8));
+        return true;
+    }
+
+    @Override
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        RectF rectF = ProfileActivity.Z6;
+        this.b.I3();
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                lu8 lu8Var = profileActivity.e;
+                lu8Var.w.clear();
+                ce7.e1().edit().remove("settingsSearchRecent2").commit();
+                lu8Var.f();
+                return;
+            case 2:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.getClass();
+                kha.k = null;
+                kha.l = null;
+                kha.x();
+                profileActivity.getConnectionsManager().switchBackend(true);
+                return;
+            default:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.getMessagesController().u(profileActivity.e1);
+                if (e31.a(profileActivity)) {
+                    e31.d(profileActivity, true).j();
+                    return;
                 }
-            }
+                return;
         }
+    }
+
+    @Override
+    public final void d(TLRPC.User user) {
+    }
+
+    @Override
+    public final void v0(float f, int i) {
     }
 }

@@ -1,54 +1,123 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class uy0 {
-    public final yy0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+import android.os.SystemClock;
+public final class uy0 implements gt7 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    public uy0(yy0 yy0Var) {
-        this.a = yy0Var;
+    public uy0(long j, int i) {
+        boolean z;
+        if (((mj) this.c) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.p(z);
+        this.a = j;
+        this.b = j + i;
     }
 
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        int i2;
-        yy0 yy0Var = this.a;
-        if (z2) {
-            i2 = 0;
+    @Override
+    public final k1a C() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
         } else {
-            i2 = (int) yy0Var.H;
+            z = false;
         }
-        int i3 = (int) (i2 * f);
-        int L = hm.L(10.0f) * Math.min(1, i3 / hm.L(60.0f));
-        if (i3 <= 0) {
-            return;
+        yye.p(z);
+        return new qc0((cl4) this.c, this.a, (byte) 1);
+    }
+
+    public final bb4 a(int i, long j) {
+        boolean z;
+        String str;
+        boolean z2;
+        if (j != 0 && j == this.a) {
+            z = true;
+        } else {
+            z = false;
         }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = L;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (yy0Var.getY() + yy0Var.getHeight()) - i3;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
+        for (int i2 : (int[]) this.d) {
+            if (i2 == i) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            z |= z2;
+        }
+        bb4 bb4Var = (bb4) this.c;
         if (z) {
-            paint.setShadowLayer(hm.L(2.0f), 0.0f, hm.L(1.0f), 268435456);
-            canvas.drawPath(this.d, paint);
+            str = "opened";
+        } else {
+            str = "neighbour";
         }
-        canvas.clipPath(this.d);
+        return new bb4(bb4Var.a, bb4Var.b, str);
+    }
+
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((m40) ((sa3) this.d).r).getClass();
+            synchronized (k40.s) {
+                if (k40.u > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j != -9223372036854775807L && elapsedRealtime >= j) {
+            Exception exc2 = (Exception) this.c;
+            if (exc2 != exc) {
+                exc2.addSuppressed(exc);
+            }
+            Exception exc3 = (Exception) this.c;
+            this.c = null;
+            this.a = -9223372036854775807L;
+            this.b = -9223372036854775807L;
+            throw exc3;
+        }
+        this.b = elapsedRealtime + 50;
+    }
+
+    @Override
+    public final long p(lb3 lb3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    @Override
+    public final void p0(long j) {
+        long[] jArr = (long[]) ((th2) this.d).b;
+        this.b = jArr[xec.f(jArr, j, true)];
+    }
+
+    public uy0(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public uy0(sa3 sa3Var) {
+        this.d = sa3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

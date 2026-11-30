@@ -1,92 +1,63 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ul2 implements ActionMode.Callback {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ul2 extends FrameLayout {
+    public final hn a;
+    public final View b;
+    public final kqb c;
 
-    public ul2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-    }
-
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        il2 il2Var;
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
+    public ul2(Context context, kqb kqbVar) {
+        super(context);
         int i;
-        switch (this.a) {
-            case 0:
-                vl2 vl2Var = (vl2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    if (vl2Var.getParent() instanceof il2) {
-                        il2Var = (il2) vl2Var.getParent();
-                    } else {
-                        il2Var = null;
-                    }
-                    if (il2Var != null && (clipboardManager = (ClipboardManager) vl2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            il2Var.c(charSequence, true);
-                        }
-                    }
-                    vl2Var.m();
-                }
-                return true;
-            default:
-                return false;
+        this.c = kqbVar;
+        hn hnVar = new hn(context, false, false, false);
+        this.a = hnVar;
+        int i2 = pqb.G6;
+        nrb.U(hnVar, i2, kqbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        if (sc6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        hnVar.setGravity(i);
+        hnVar.setImportantForAccessibility(2);
+        hnVar.setOnWidthUpdatedListener(new ee2(this, (byte) 7));
+        addView(hnVar, que.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
+        nrb.x(this, mutate, i2, kqbVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, que.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    }
+
+    public final void a() {
+        float c = this.a.getDrawable().c() + gl.M(1.0f);
+        boolean z = sc6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
         }
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, 16908322, 0, 17039371);
-                return true;
-            default:
-                return true;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(46.0f), 1073741824));
+        a();
     }
 
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                if (((vi9) this.b).length() != 0) {
-                    return false;
-                }
-                for (int size = menu.size() - 1; size >= 0; size--) {
-                    int itemId = menu.getItem(size).getItemId();
-                    if (itemId != 16908322 && itemId != 16908337) {
-                        menu.removeItem(itemId);
-                    }
-                }
-                return true;
-        }
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
+    public void setColor(int i) {
+        kqb kqbVar = this.c;
+        int v0 = pqb.v0(i, kqbVar);
+        nrb.U(this.a, i, kqbVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
     }
 }

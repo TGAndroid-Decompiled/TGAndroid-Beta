@@ -1,33 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class l6a extends View {
-    public final byte a;
-    public final n6a b;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
+public final class l6a extends s5a {
+    public final cfb O;
+    public final r6a P;
 
-    public l6a(n6a n6aVar, Context context, byte b) {
+    public l6a(r6a r6aVar, cfb cfbVar, Context context) {
         super(context);
-        this.a = b;
-        this.b = n6aVar;
+        this.P = r6aVar;
+        this.O = cfbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new q5a(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, en2.o(-16777216, 160)});
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        n6a n6aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(n6aVar.d.e), 1073741824));
-                return;
-            default:
-                r6a r6aVar = n6aVar.d;
-                int i3 = r6aVar.y.J;
-                if (i3 >= r6aVar.r.getPaddingTop() && !r6aVar.S) {
-                    i3 = 0;
+    public final void b(int i) {
+        yeb yebVar;
+        r6a r6aVar = this.P;
+        m6a m6aVar = r6aVar.F;
+        if (!r6aVar.x) {
+            if (m6aVar.getCurrentItem() != i) {
+                try {
+                    m6aVar.x(i, false);
+                } catch (Throwable th) {
+                    yc4.g(th, true);
+                    m6aVar.getAdapter().g();
+                    m6aVar.x(i, false);
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-                return;
+            }
+            cfb cfbVar = this.O;
+            if (cfbVar.O0 != null && (yebVar = cfbVar.u0) != null) {
+                if (i < 10) {
+                    yebVar.f(false);
+                } else if (i >= this.F.size() - 10) {
+                    cfbVar.u0.f(true);
+                }
+            }
         }
     }
 }

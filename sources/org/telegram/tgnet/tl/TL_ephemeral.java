@@ -158,7 +158,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c17((byte) 18), z);
+                this.entities = Vector.deserialize(inputSerializedData, new l07((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -291,7 +291,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c17((byte) 18), z);
+                this.entities = Vector.deserialize(inputSerializedData, new l07((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -384,7 +384,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c17((byte) 18), z);
+                this.entities = Vector.deserialize(inputSerializedData, new l07((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -481,7 +481,7 @@ public class TL_ephemeral {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.messages = Vector.deserialize(inputSerializedData, new c17((byte) 19), z);
+            this.messages = Vector.deserialize(inputSerializedData, new l07((byte) 14), z);
         }
 
         @Override

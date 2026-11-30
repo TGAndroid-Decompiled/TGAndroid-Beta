@@ -1,60 +1,26 @@
 package defpackage;
+public final class k07 implements t07 {
+    public final byte a;
+    public final t07 b;
 
-import j$.util.Objects;
-public final class k07 implements ty6 {
-    public final o07 a;
-
-    public k07(o07 o07Var) {
-        this.a = o07Var;
+    public k07(t07 t07Var, byte b) {
+        this.a = b;
+        this.b = t07Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object m(cz6 cz6Var, by6 by6Var, int i) {
+        byte b = this.a;
+        t07 t07Var = this.b;
+        switch (b) {
+            case 0:
+                if (cz6Var == null) {
+                    w07.e(null, by6Var, i, t07Var, new vg(by6Var, i, (byte) 14));
+                    throw null;
+                }
+                throw new ClassCastException();
+            default:
+                return w07.e(cz6Var, by6Var, i, t07Var, new af(cz6Var, by6Var, i, (byte) 9));
         }
-        if (obj != null && obj.getClass() == k07.class) {
-            return Objects.equals(this.a, ((k07) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void b(int i) {
-    }
-
-    @Override
-    public final void a(int i, aca acaVar) {
-    }
-
-    @Override
-    public final void d(int i, r46 r46Var) {
-    }
-
-    @Override
-    public final void f(int i, ki8 ki8Var) {
-    }
-
-    @Override
-    public final void g(int i, zca zcaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void h(int i, vi8 vi8Var, ki8 ki8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void i(int i, wca wcaVar, boolean z, boolean z2, int i2) {
     }
 }

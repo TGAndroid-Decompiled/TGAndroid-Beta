@@ -1,17 +1,36 @@
 package defpackage;
-public final class cnd implements et7 {
-    public static final cnd a = new Object();
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.io.Serializable;
+import java.util.Comparator;
+public final class cnd extends ysd implements Serializable {
+    public final Comparator a;
+
+    public cnd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof cnd) {
+            return this.a.equals(((cnd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

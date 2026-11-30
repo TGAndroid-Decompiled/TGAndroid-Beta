@@ -1,14 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-public final class r71 extends o71 {
-    public final z71 d;
+public final class r71 extends vla {
+    public final s71 H0;
 
-    public r71(z71 z71Var, Context context) {
-        super(context);
-        this.d = z71Var;
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = hm.L(5.0f);
-        this.a.setOnClickListener(new k1(this, (byte) 28));
+    public r71(s71 s71Var, Context context, ce4 ce4Var, int i) {
+        super(context, ce4Var, i);
+        this.H0 = s71Var;
+    }
+
+    @Override
+    public final void h() {
+        this.H0.w.G.g(null, (d71) getTag(), true);
     }
 }

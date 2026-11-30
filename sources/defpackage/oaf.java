@@ -7,12 +7,12 @@ public abstract class oaf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                no5.i(mk9.k(i2, "negative size: "));
+                kr5.i(ck9.k(i2, "negative size: "));
                 return;
             }
-            a = saf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            a = taf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         } else {
-            a = saf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            a = taf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
         throw new IndexOutOfBoundsException(a);
     }
@@ -24,7 +24,7 @@ public abstract class oaf {
         }
         if (i >= 0 && i <= i3) {
             if (i2 >= 0 && i2 <= i3) {
-                c = saf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+                c = taf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
                 c = c(i2, i3, "end index");
             }
@@ -36,12 +36,12 @@ public abstract class oaf {
 
     public static String c(int i, int i2, String str) {
         if (i < 0) {
-            return saf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+            return taf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
-            return saf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+            return taf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        no5.i(mk9.k(i2, "negative size: "));
+        kr5.i(ck9.k(i2, "negative size: "));
         return null;
     }
 }

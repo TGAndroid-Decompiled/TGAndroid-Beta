@@ -1,82 +1,104 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class hqc extends FrameLayout {
-    public final mmc a;
-    public gqc b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class hqc implements gfc {
+    public final byte a;
+    public final mqc b;
+    public final String[] c;
 
-    public hqc(Activity activity, mmc mmcVar) {
-        super(activity);
-        this.a = mmcVar;
-        setWillNotDraw(true);
-        gqc gqcVar = new gqc(activity, mmcVar);
-        this.b = gqcVar;
-        addView(gqcVar, dve.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, dve.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, dve.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
+    public hqc(mqc mqcVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = mqcVar;
+        this.c = strArr;
     }
 
-    public final void a(int i) {
-        this.b.a = new q49(2131623946, i, i, true, null);
-        this.b.b = new q49(2131623946, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        gqc gqcVar = new gqc(getContext(), this.a);
-        if (i == 2131623963) {
-            q49 q49Var = new q49(i, i2, i2, true, null);
-            gqcVar.c = q49Var;
-            q49Var.M(gqcVar);
-        } else {
-            gqcVar.a = new q49(i, i2, i2, true, null);
-            q49 q49Var2 = new q49(i, i2, i2, true, null);
-            gqcVar.b = q49Var2;
-            q49Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    @Override
+    public final void a(Object obj) {
+        mo3 mo3Var;
+        boolean z;
+        mo3 mo3Var2;
+        pqc pqcVar;
+        byte b = this.a;
+        boolean z2 = true;
+        String[] strArr = this.c;
+        mqc mqcVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                if (num.intValue() == 0) {
+                    DictationAsr.c0(true);
+                    return;
+                }
+                String str = strArr[num.intValue() - 1];
+                xm3 N = DictationAsr.N(str);
+                if (N == null || DictationAsr.z(N)) {
+                    z2 = false;
+                }
+                DictationAsr.b0(str);
+                DictationAsr.t(N);
+                if (z2 && mqcVar.c == 2 && mqcVar.Y == null && mqcVar.g0 == null) {
+                    mqcVar.N.clear();
+                    mqcVar.q();
+                }
+                String L = ln3.L(str);
+                mqcVar.n0 = L;
+                eqc eqcVar = mqcVar.L;
+                if (eqcVar != null) {
+                    eqcVar.setLanguage(L);
+                }
+                if (mqcVar.c == 2 && (mo3Var = mqcVar.f) != null) {
+                    mo3Var.j(str);
+                }
+                mqcVar.v();
+                return;
+            default:
+                mqcVar.getClass();
+                if (num.intValue() == 0) {
+                    DictationAsr.c0(true);
+                    return;
+                }
+                String str2 = strArr[num.intValue() - 1];
+                xm3 N2 = DictationAsr.N(str2);
+                if (N2 != null && !DictationAsr.z(N2)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                DictationAsr.b0(str2);
+                DictationAsr.t(N2);
+                if (z && mqcVar.c == 2 && (pqcVar = mqcVar.h) != null) {
+                    mqcVar.n = "";
+                    if (pqcVar.Q1) {
+                        pqcVar.y1 = null;
+                    }
+                    pqcVar.l0 = "";
+                    pqcVar.z1 = -1;
+                    pqcVar.m0 = null;
+                    pqcVar.p0.clear();
+                    pqcVar.V0 = true;
+                    pqcVar.E0 = 0.0f;
+                    pqcVar.D0 = 0.0f;
+                    pqcVar.F0 = 0.0f;
+                    pqcVar.G0 = 0.0f;
+                    pqcVar.I0 = -1.0f;
+                    pqcVar.H0 = -1.0f;
+                    pqcVar.K0 = -1.0f;
+                    pqcVar.M0 = false;
+                    pqcVar.T0 = 0L;
+                    pqcVar.U0 = 0.0f;
+                    pqcVar.B0 = true;
+                    pqcVar.a1 = true;
+                    pqcVar.invalidate();
+                }
+                pqc pqcVar2 = mqcVar.h;
+                if (pqcVar2 != null) {
+                    pqcVar2.setLanguage(ln3.L(str2));
+                }
+                if (mqcVar.c == 2 && (mo3Var2 = mqcVar.f) != null) {
+                    mo3Var2.j(str2);
+                }
+                mqcVar.v();
+                return;
         }
-        gqcVar.a(i3, z, false);
-        gqcVar.setAlpha(0.0f);
-        gqcVar.setOnBtnClickedListener(this.b.y);
-        addView(gqcVar, dve.a(53.5f, 53.5f, 1));
-        gqc gqcVar2 = this.b;
-        this.b = gqcVar;
-        gqcVar.animate().alpha(1.0f).setDuration(250L).start();
-        gqcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new gg8((Object) this, (Object) gqcVar2, (byte) 24)).start();
-    }
-
-    public final void c(int i) {
-        this.b.a = new q49(2131624200, i, i, true, null);
-        this.b.b = new q49(2131624200, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void d(int r17, boolean r18, boolean r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hqc.d(int, boolean, boolean):void");
-    }
-
-    public void setOnBtnClickedListener(fqc fqcVar) {
-        this.b.setOnBtnClickedListener(fqcVar);
     }
 }

@@ -1,54 +1,12 @@
 package defpackage;
+public abstract class old {
+    public static final j94 a;
+    public static final j94[] b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class old extends BasePendingResult {
-    public e29 o;
-    public final boolean p;
-    public final nc9 q;
-
-    public old(nc9 nc9Var, boolean z) {
-        super(null);
-        this.q = nc9Var;
-        this.p = z;
-    }
-
-    @Override
-    public final ch9 d(Status status) {
-        return new xkd(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final hhd o() {
-        e29 e29Var = this.o;
-        if (e29Var == null) {
-            e29 e29Var2 = new e29(this, (byte) 27);
-            this.o = e29Var2;
-            return e29Var2;
-        }
-        return e29Var;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((mc9) it2.next()).f();
-                }
-            } else {
-                throw ow6.l(it);
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (ogd unused) {
-            a(new xkd(new Status(2100, null, null, null), (byte) 1));
-        }
+    static {
+        j94 j94Var = new j94("auth_api_credentials_begin_sign_in", 9L);
+        j94 j94Var2 = new j94("auth_api_credentials_sign_out", 2L);
+        a = j94Var2;
+        b = new j94[]{j94Var, j94Var2, new j94("auth_api_credentials_authorize", 1L), new j94("auth_api_credentials_revoke_access", 1L), new j94("auth_api_credentials_save_password", 4L), new j94("auth_api_credentials_get_sign_in_intent", 6L), new j94("auth_api_credentials_save_account_linking_token", 3L), new j94("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

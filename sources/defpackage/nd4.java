@@ -1,22 +1,33 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public final class nd4 extends gy2 {
-    public Object a;
-    public FileInputStream b;
-    public Object c;
-    public final od4 d;
-    public int e;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class nd4 implements Runnable {
+    public final byte a;
+    public final td4 b;
+    public final TL_ephemeral.TL_sendMessage c;
+    public final Object[] d;
 
-    public nd4(od4 od4Var, gy2 gy2Var) {
-        super(gy2Var);
-        this.d = od4Var;
+    public nd4(td4 td4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = td4Var;
+        this.c = tL_sendMessage;
+        this.d = objArr;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return od4.a(this.d, this);
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        td4 td4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], booleanValue);
+                return;
+            default:
+                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
+        }
     }
 }

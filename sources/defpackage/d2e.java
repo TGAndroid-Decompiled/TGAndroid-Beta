@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class d2e {
-    public static final rj2 a(hba hbaVar) {
-        hbaVar.getClass();
-        if (hbaVar instanceof iba) {
-            return a(((iba) hbaVar).a);
+public final class d2e implements us7 {
+    public static final d2e a = new Object();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

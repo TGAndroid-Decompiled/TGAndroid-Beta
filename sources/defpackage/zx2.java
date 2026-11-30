@@ -1,15 +1,19 @@
 package defpackage;
-public final class zx2 implements Runnable {
-    public final boolean a;
-    public final by2 b;
 
-    public zx2(by2 by2Var, boolean z) {
-        this.b = by2Var;
-        this.a = z;
-    }
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class zx2 {
+    public static final Collection a;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx2.run():void");
+    static {
+        try {
+            Iterator it = Arrays.asList(new dk()).iterator();
+            it.getClass();
+            a = xaa.a(new ut2(new yaa(it, (byte) 1)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
     }
 }

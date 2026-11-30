@@ -1,15 +1,22 @@
 package defpackage;
-public final class nk7 implements rfc {
-    public final byte a;
-    public final Object b;
 
-    public nk7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.os.FileObserver;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class nk7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public nk7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
     @Override
-    public final void a(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk7.a(java.lang.Object):void");
+    public final void onEvent(int i, String str) {
+        for (rs4 rs4Var : this.a) {
+            rs4Var.invoke(str);
+        }
     }
 }

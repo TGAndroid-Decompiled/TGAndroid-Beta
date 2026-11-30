@@ -1,86 +1,100 @@
 package defpackage;
+public final class l1a {
+    public static final l1a c;
+    public static final l1a d;
+    public static final l1a e;
+    public static final l1a f;
+    public final long a;
+    public final long b;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public abstract class l1a extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final xd b = new xd(this, (byte) 17);
-
-    public boolean a() {
-        return true;
+    static {
+        l1a l1aVar = new l1a(0L, 0L);
+        c = l1aVar;
+        d = new l1a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new l1a(Long.MAX_VALUE, 0L);
+        new l1a(0L, Long.MAX_VALUE);
+        f = l1aVar;
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        boolean z = false;
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        if (i == 8192) {
+    public l1a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
             z = true;
+        } else {
+            z = false;
         }
-        c(z);
-        if (view != null) {
-            WeakHashMap weakHashMap = lkc.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new op9(this, view, (byte) 20);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
-                }
-                view.postDelayed(runnable, 400L);
+        yye.f(z);
+        yye.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = xec.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = xec.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
             }
+        } else if (!z4) {
+            return j4;
         }
-        return true;
+        return j3;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return g(view, i, bundle);
+        if (obj != null && l1a.class == obj.getClass()) {
+            l1a l1aVar = (l1a) obj;
+            if (this.a == l1aVar.a && this.b == l1aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

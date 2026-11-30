@@ -1,56 +1,62 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import java.util.ArrayList;
-public final class cj3 implements qe5, l99 {
-    public final bl3 a;
+import android.widget.ScrollView;
+public final class cj3 extends ScrollView {
+    public final byte a;
 
-    public cj3(bl3 bl3Var) {
-        this.a = bl3Var;
+    public cj3(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void a(re5 re5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(mh7.a(-j, 0L));
-        bl3 bl3Var = this.a;
-        vk3 vk3Var = bl3Var.E2;
-        if (bl3Var.D2) {
-            bl3Var.removeSelfFromStack();
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(gl.q.y * 0.35f, gl.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                return;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(320.0f)), Integer.MIN_VALUE));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(360.0f)), Integer.MIN_VALUE));
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 4:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 5:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
         }
-        vk3Var.q(bl3Var, arrayList, null, true, bl3Var.L2, bl3Var.M2, bl3Var.N2, null);
     }
 
     @Override
-    public final void g() {
-        Point point = hm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 4:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
         }
     }
 
     @Override
-    public final boolean mo22h(float f, float f2, int i, View view) {
-        boolean z = view instanceof rx8;
-        bl3 bl3Var = this.a;
-        if (z) {
-            rx8 rx8Var = (rx8) view;
-            if (rx8Var.p0) {
-                bl3Var.i5(rx8Var.getDialogId(), view);
-                return true;
-            }
-        }
-        hk3 hk3Var = bl3Var.D0;
-        az9 az9Var = hk3Var.b0;
-        return bl3Var.D4(view, i, f, hk3Var.e0);
-    }
-
-    @Override
-    public final void i(float f) {
-        Point point = hm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 4:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = gl.M(20.0f) + rect.top;
+                rect.bottom = gl.M(50.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
         }
     }
 }

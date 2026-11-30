@@ -1,50 +1,154 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class oac extends d6 {
-    public final rac a;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
+import android.graphics.fonts.FontStyle;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.io.IOException;
+import java.util.List;
+public final class oac extends o4f {
+    public static Font f(FontFamily fontFamily, int i) {
+        int i2;
+        int i3;
+        if ((i & 1) != 0) {
+            i2 = 700;
+        } else {
+            i2 = 400;
+        }
+        if ((i & 2) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
+        }
+        FontStyle fontStyle = new FontStyle(i2, i3);
+        Font font = fontFamily.getFont(0);
+        int h = h(fontStyle, font.getStyle());
+        for (int i4 = 1; i4 < fontFamily.getSize(); i4++) {
+            Font font2 = fontFamily.getFont(i4);
+            int h2 = h(fontStyle, font2.getStyle());
+            if (h2 < h) {
+                font = font2;
+                h = h2;
+            }
+        }
+        return font;
+    }
 
-    public oac(rac racVar) {
-        this.a = racVar;
+    public static FontFamily g(ep4[] ep4VarArr, ContentResolver contentResolver) {
+        ParcelFileDescriptor openFileDescriptor;
+        FontFamily.Builder builder = null;
+        for (ep4 ep4Var : ep4VarArr) {
+            try {
+                openFileDescriptor = contentResolver.openFileDescriptor(ep4Var.a, "r", null);
+            } catch (IOException e) {
+                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            }
+            if (openFileDescriptor == null) {
+                if (openFileDescriptor == null) {
+                }
+            } else {
+                Font build = new Font.Builder(openFileDescriptor).setWeight(ep4Var.c).setSlant(ep4Var.d ? 1 : 0).setTtcIndex(ep4Var.b).build();
+                if (builder == null) {
+                    builder = new FontFamily.Builder(build);
+                } else {
+                    builder.addFont(build);
+                }
+            }
+            openFileDescriptor.close();
+        }
+        if (builder == null) {
+            return null;
+        }
+        return builder.build();
+    }
+
+    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
+        int i;
+        int abs = Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100;
+        if (fontStyle.getSlant() == fontStyle2.getSlant()) {
+            i = 0;
+        } else {
+            i = 2;
+        }
+        return abs + i;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        qm5 qm5Var;
-        rac racVar = this.a;
-        if (i == -1) {
-            if (racVar.H >= 0) {
-                qm5Var = ((e) racVar).parentLayout;
-                if (qm5Var.getFragmentStack().size() == 1) {
-                    racVar.N0();
-                    return;
+    public final Typeface a(Context context, ap4 ap4Var, Resources resources, int i) {
+        bp4[] bp4VarArr;
+        try {
+            FontFamily.Builder builder = null;
+            for (bp4 bp4Var : ap4Var.a) {
+                try {
+                    Font build = new Font.Builder(resources, bp4Var.f).setWeight(bp4Var.b).setSlant(bp4Var.c ? 1 : 0).setTtcIndex(bp4Var.e).setFontVariationSettings(bp4Var.d).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
+                    } else {
+                        builder.addFont(build);
+                    }
+                } catch (IOException unused) {
                 }
             }
-            racVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(racVar.getParentActivity());
-            TL_account.Password password = racVar.V;
-            if (password != null && password.has_password) {
-                M0 = nd6.M0(2131752535, null);
-            } else {
-                M0 = nd6.M0(2131752527, null);
+            if (builder == null) {
+                return null;
             }
-            String M02 = nd6.M0(2131752534, null);
-            String M03 = nd6.M0(2131754946, null);
-            ie ieVar = alertDialog$Builder.a;
-            ieVar.U = M0;
-            ieVar.S = M02;
-            alertDialog$Builder.j(M03, new lrb(this, (byte) 6));
-            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-            racVar.showDialog(ieVar);
-            TextView textView = (TextView) ieVar.c(-1);
-            if (textView != null) {
-                asb.X(textView, brb.q7, null);
+            FontFamily build2 = builder.build();
+            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface b(Context context, ep4[] ep4VarArr, int i) {
+        try {
+            FontFamily g = g(ep4VarArr, context.getContentResolver());
+            if (g == null) {
+                return null;
             }
+            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface c(Context context, List list, int i) {
+        ContentResolver contentResolver = context.getContentResolver();
+        try {
+            FontFamily g = g((ep4[]) list.get(0), contentResolver);
+            if (g == null) {
+                return null;
+            }
+            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
+            for (int i2 = 1; i2 < list.size(); i2++) {
+                FontFamily g2 = g((ep4[]) list.get(i2), contentResolver);
+                if (g2 != null) {
+                    customFallbackBuilder.addCustomFallback(g2);
+                }
+            }
+            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        try {
+            Font build = new Font.Builder(resources, i).build();
+            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 }

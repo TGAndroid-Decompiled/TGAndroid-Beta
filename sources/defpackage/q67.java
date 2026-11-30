@@ -1,71 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class q67 {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final float d;
-    public final ArrayList e = new ArrayList();
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
+import android.view.View;
+public final class q67 implements z89 {
+    public final t67 a;
 
-    public q67(defpackage.s67 r37, java.lang.CharSequence r38, android.text.TextPaint r39, int r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q67.<init>(s67, java.lang.CharSequence, android.text.TextPaint, int):void");
+    public q67(t67 t67Var) {
+        this.a = t67Var;
     }
 
-    public final void a(q67 q67Var) {
-        if (q67Var != null) {
-            ArrayList arrayList = q67Var.e;
-            int i = 0;
-            while (true) {
-                ArrayList arrayList2 = this.e;
-                if (i < Math.min(arrayList2.size(), arrayList.size())) {
-                    ((p67) arrayList2.get(i)).H = ((p67) arrayList.get(i)).H;
-                    i++;
+    @Override
+    public final void e(int i, View view) {
+        t67 t67Var = this.a;
+        if (t67Var.a == 1 && t67Var.r.f.size() > 1) {
+            int e1 = ((y57) t67Var.r.f.get(i)).e1();
+            boolean z = t67Var.r.g.get(e1, false);
+            boolean z2 = !z;
+            if (t67Var.r.g.size() != 1 || !z) {
+                a67 a67Var = t67Var.r;
+                if (z) {
+                    a67Var.g.delete(e1);
                 } else {
-                    return;
+                    a67Var.g.put(e1, z2);
                 }
-            }
-        }
-    }
-
-    public final int b() {
-        int i;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                int i4 = ((p67) arrayList.get(i2)).f;
-                p67 p67Var = (p67) arrayList.get(i2);
-                if (p67Var.K && p67Var.f()) {
-                    i = p67Var.G;
-                } else {
-                    i = p67Var.w;
+                if (view instanceof ec2) {
+                    ((ec2) view).o3(z2, z2, true);
                 }
-                i3 += i + i4 + ((p67) arrayList.get(i2)).h;
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int c(id2 id2Var) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                i2 += ((p67) arrayList.get(i)).j(id2Var) + ((p67) arrayList.get(i)).f + ((p67) arrayList.get(i)).h;
-                i++;
-            } else {
-                return i2;
+                t67Var.l(true);
             }
         }
     }

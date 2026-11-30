@@ -1,32 +1,42 @@
 package defpackage;
-public final class ig8 implements Runnable {
-    public final byte a;
-    public final kg8 b;
 
-    public ig8(kg8 kg8Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ig8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jg8 b;
+
+    public ig8(jg8 jg8Var, byte b) {
         this.a = b;
-        this.b = kg8Var;
+        this.b = jg8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        kg8 kg8Var = this.b;
+        jg8 jg8Var = this.b;
         switch (b) {
             case 0:
-                kg8Var.d.a(false);
-                return;
-            default:
-                Runnable runnable = kg8Var.I;
-                kg8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = kg8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
+                jg8Var.h = false;
+                jg8Var.a = jg8Var.c;
+                jg8Var.invalidate();
+                int i = jg8Var.K;
+                if (i >= 0) {
+                    jg8Var.b(i);
+                    jg8Var.K = -1;
                     return;
                 }
+                return;
+            default:
+                jg8Var.n = false;
+                jg8Var.h = false;
+                jg8Var.invalidate();
+                int i2 = jg8Var.K;
+                if (i2 >= 0) {
+                    jg8Var.b(i2);
+                    jg8Var.K = -1;
+                }
+                jg8Var.a();
                 return;
         }
     }

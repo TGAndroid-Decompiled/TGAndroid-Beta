@@ -1,146 +1,305 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class ao0 extends xlc {
-    private final Path W;
-    public final Paint a0;
-    public boolean b0;
-    public boolean c0;
-    public final boolean d0;
-    public final l5a e0;
-    public final wqb f0;
-    public final ap0 g0;
-    public final do0 h0;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class ao0 extends oy0 implements ap7 {
+    public final ArrayList S1;
+    public final List T1;
+    public final List U1;
+    public final List V1;
+    public final TLRPC.Chat W1;
+    public final ArrayList X1;
+    public final ArrayList Y1;
+    public final ArrayList Z1;
+    public final ArrayList a2;
+    public km0 b2;
+    public int c2;
+    public int d2;
+    public int e2;
+    public boolean f2;
+    public int g2;
+    public long h2;
+    public int i2;
+    public int j2;
+    public long k2;
+    public final n8 l2;
+    public uy6 m2;
+    public int n2;
+    public zm0 o2;
+    public final TL_stories.PrepaidGiveaway p2;
+    public String q2;
+    public boolean r2;
+    public boolean s2;
+    public final rn0 t2;
 
-    public ao0(do0 do0Var, Context context, l5a l5aVar, wqb wqbVar, ap0 ap0Var) {
-        super(context, null);
-        this.h0 = do0Var;
-        this.e0 = l5aVar;
-        this.f0 = wqbVar;
-        this.g0 = ap0Var;
-        this.W = new Path();
-        this.a0 = new Paint(1);
-        this.d0 = hm.O1();
+    public ao0(e eVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        super(eVar, false);
+        List asList;
+        List asList2;
+        this.S1 = new ArrayList();
+        if (on0.j()) {
+            asList = Arrays.asList(1, 3, 5, 7, 10, 25, 50);
+        } else {
+            asList = Arrays.asList(1, 3, 5, 7, 10, 25, 50, 100);
+        }
+        this.T1 = asList;
+        if (on0.j()) {
+            asList2 = Arrays.asList(1, 3, 5, 7, 10, 25, 50);
+        } else {
+            asList2 = Arrays.asList(1, 3, 5, 7, 10, 25, 50, 100);
+        }
+        this.U1 = asList2;
+        this.V1 = Arrays.asList(750, 10000, 50000);
+        this.X1 = new ArrayList();
+        this.Y1 = new ArrayList();
+        this.Z1 = new ArrayList();
+        this.a2 = new ArrayList();
+        int i = pn0.w;
+        this.c2 = 2;
+        this.d2 = 0;
+        int i2 = h08.w;
+        this.e2 = 0;
+        this.g2 = 12;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(new Date().getTime() + 259200000);
+        calendar.set(14, 0);
+        calendar.set(13, 0);
+        int i3 = calendar.get(12);
+        while (i3 % 5 != 0) {
+            i3++;
+        }
+        calendar.set(12, i3);
+        this.h2 = calendar.getTimeInMillis();
+        this.i2 = 2;
+        this.j2 = 2;
+        this.q2 = "";
+        this.s2 = true;
+        this.t2 = new rn0(this, (byte) 0);
+        this.p2 = prepaidGiveaway;
+        this.u1 = 0.15f;
+        this.v0 = false;
+        this.w0 = false;
+        this.T0 = false;
+        this.u0 = 0;
+        X0();
+        ((ViewGroup.MarginLayoutParams) this.o1.getLayoutParams()).leftMargin = 0;
+        ((ViewGroup.MarginLayoutParams) this.o1.getLayoutParams()).rightMargin = 0;
+        if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+            int i4 = pn0.w;
+            this.c2 = 3;
+        }
+        ic3 ic3Var = new ic3();
+        ic3Var.n(350L);
+        ic3Var.o(t43.h);
+        ic3Var.C = false;
+        ic3Var.m = false;
+        this.n1.setItemAnimator(ic3Var);
+        l99 l99Var = this.n1;
+        int i5 = this.u0;
+        l99Var.setPadding(i5, 0, i5, gl.M(68.0f));
+        this.n1.setOnScrollListener(new Object());
+        this.n1.setOnItemClickListener(new l0(this, eVar, (byte) 1));
+        TLRPC.Chat M0 = ce7.s1(this.a).M0(Long.valueOf(-j));
+        this.W1 = M0;
+        km0 km0Var = this.b2;
+        ArrayList arrayList = this.S1;
+        l99 l99Var2 = this.n1;
+        sn0 sn0Var = new sn0(this);
+        sn0 sn0Var2 = new sn0(this);
+        sn0 sn0Var3 = new sn0(this);
+        km0Var.e = arrayList;
+        km0Var.w = M0;
+        km0Var.f = l99Var2;
+        km0Var.h = sn0Var;
+        km0Var.n = sn0Var2;
+        km0Var.s = sn0Var3;
+        g1(false, false);
+        n8 n8Var = new n8(getContext(), this.J0);
+        this.l2 = n8Var;
+        n8Var.setOnClickListener(new yn0(this, prepaidGiveaway, j, eVar));
+        f1(false);
+        this.b.addView(n8Var, que.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        on0.l(this.a, M0, new tn0(this, (byte) 5));
+        ep7.f(this.a).b(this, ep7.z3);
     }
 
     @Override
-    public final boolean c(MotionEvent motionEvent) {
-        if (this.h0.l1.getCurrentPosition() == 1) {
+    public final k99 H0(l99 l99Var) {
+        km0 km0Var = new km0(this.J0);
+        this.b2 = km0Var;
+        return km0Var;
+    }
+
+    @Override
+    public final CharSequence K0() {
+        int i = this.d2;
+        int i2 = pn0.w;
+        if (i == 1) {
+            return sc6.M0(2131749461, null);
+        }
+        return sc6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
+    }
+
+    @Override
+    public final void N0(Canvas canvas, int i) {
+        this.n2 = i;
+    }
+
+    public final ArrayList Z0(long j) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        TL_stars.TL_starsGiveawayOption c1 = c1(j);
+        if (c1 != null) {
+            for (int i = 0; i < c1.winners.size(); i++) {
+                TL_stars.TL_starsGiveawayWinnersOption tL_starsGiveawayWinnersOption = c1.winners.get(i);
+                if (!arrayList.contains(Integer.valueOf(tL_starsGiveawayWinnersOption.users))) {
+                    arrayList.add(Integer.valueOf(tL_starsGiveawayWinnersOption.users));
+                    arrayList2.add(Long.valueOf(tL_starsGiveawayWinnersOption.per_user_stars));
+                }
+            }
+        }
+        return arrayList2;
+    }
+
+    public final int a1() {
+        int i = this.c2;
+        int i2 = pn0.w;
+        if (i == 2) {
+            return ((Integer) this.T1.get(this.i2)).intValue();
+        }
+        List d1 = d1();
+        int i3 = this.j2;
+        if (i3 < 0 || i3 >= d1.size()) {
+            this.j2 = 0;
+        }
+        if (this.j2 >= d1.size()) {
+            return 0;
+        }
+        return ((Integer) d1.get(this.j2)).intValue();
+    }
+
+    public final int b1() {
+        int a1;
+        int h;
+        int i = this.c2;
+        int i2 = pn0.w;
+        if (i == 2) {
+            a1 = ((Integer) this.T1.get(this.i2)).intValue();
+            h = on0.h();
+        } else {
+            TL_stars.TL_starsGiveawayOption c1 = c1(this.k2);
+            if (c1 != null) {
+                return c1.yearly_boosts;
+            }
+            a1 = a1();
+            h = on0.h();
+        }
+        return h * a1;
+    }
+
+    public final TL_stars.TL_starsGiveawayOption c1(long j) {
+        ArrayList s = wza.v(this.a, false).s();
+        if (s != null) {
+            for (int i = 0; i < s.size(); i++) {
+                TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption = (TL_stars.TL_starsGiveawayOption) s.get(i);
+                if (tL_starsGiveawayOption != null && tL_starsGiveawayOption.stars == j) {
+                    return tL_starsGiveawayOption;
+                }
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final List d1() {
+        int i = this.c2;
+        int i2 = pn0.w;
+        if (i == 2) {
+            return this.T1;
+        }
+        ArrayList arrayList = new ArrayList();
+        TL_stars.TL_starsGiveawayOption c1 = c1(this.k2);
+        if (c1 != null) {
+            for (int i3 = 0; i3 < c1.winners.size(); i3++) {
+                TL_stars.TL_starsGiveawayWinnersOption tL_starsGiveawayWinnersOption = c1.winners.get(i3);
+                if (!arrayList.contains(Integer.valueOf(tL_starsGiveawayWinnersOption.users))) {
+                    arrayList.add(Integer.valueOf(tL_starsGiveawayWinnersOption.users));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        l99 l99Var;
+        if (i == ep7.z3 && (l99Var = this.n1) != null && l99Var.H) {
+            g1(true, true);
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        zm0 zm0Var = this.o2;
+        if (zm0Var != null) {
+            zm0Var.run();
+        }
+        ep7.f(this.a).n(this, ep7.z3);
+    }
+
+    public final boolean e1() {
+        if (this.p2 != null) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        float f;
-        do0 do0Var = this.h0;
-        ao0 ao0Var = do0Var.l1;
-        int v0 = brb.v0(brb.h5, this.f0);
-        Paint paint = this.a0;
-        paint.setColor(v0);
-        if (this.b0) {
-            int i3 = -hm.L(16.0f);
-            ap0 ap0Var = this.g0;
-            int i4 = ap0Var.n2;
-            if (ap0Var.o1.getVisibility() == 0) {
-                i = hm.L(16.0f) + hm.m;
-            } else {
-                i = 0;
+    public final void f1(boolean z) {
+        boolean z2;
+        boolean e1 = e1();
+        n8 n8Var = this.l2;
+        if (e1) {
+            TL_stories.PrepaidGiveaway prepaidGiveaway = this.p2;
+            if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+                n8Var.a(prepaidGiveaway.quantity, z);
+                return;
             }
-            int L = hm.L(10.0f) + Math.max(i3, i4 - i);
-            l5a l5aVar = this.e0;
-            int i5 = l5aVar.o2;
-            if (l5aVar.h2.c == 1.0f) {
-                i2 = hm.m;
-            } else {
-                i2 = 0;
-            }
-            int max = Math.max(0, i5 - i2);
-            float abs = Math.abs(L - max);
-            if (ao0Var.getCurrentPosition() == 0) {
-                float positionAnimated = ao0Var.getPositionAnimated() * abs;
-                if (L < max) {
-                    f = L + positionAnimated;
-                } else {
-                    f = L - positionAnimated;
-                }
-            } else {
-                float positionAnimated2 = (1.0f - ao0Var.getPositionAnimated()) * abs;
-                if (max < L) {
-                    f = max + positionAnimated2;
-                } else {
-                    f = max - positionAnimated2;
-                }
-            }
-            int i6 = (int) f;
-            float L2 = hm.L(14.0f);
-            RectF rectF = hm.P;
-            rectF.set(0.0f, i6, getWidth(), hm.L(8.0f) + getHeight());
-            canvas.drawRoundRect(rectF, L2, L2, paint);
-            canvas.save();
-            this.W.rewind();
-            this.W.addRoundRect(rectF, L2, L2, Path.Direction.CW);
-            canvas.clipPath(this.W);
-            super.dispatchDraw(canvas);
-            canvas.restore();
+            n8Var.a(on0.h() * prepaidGiveaway.quantity, z);
             return;
         }
-        if (this.d0 || do0Var.n1) {
-            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        int i = this.d2;
+        int i2 = pn0.w;
+        if (i == 0) {
+            n8Var.a(b1(), z);
+            return;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final float getAvailableTranslationX() {
-        if (!this.d0 && !this.h0.n1) {
-            return super.getAvailableTranslationX();
-        }
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = this.c0;
-        boolean z3 = this.h0.d;
-        if (z2 != z3) {
-            this.c0 = z3;
-            if (z3) {
-                this.e0.f1(true);
-            }
-        }
-    }
-
-    @Override
-    public final void v() {
-        this.b0 = false;
-        this.h0.l1.invalidate();
-    }
-
-    @Override
-    public final void x(boolean z) {
-        do0 do0Var = this.h0;
-        ao0 ao0Var = do0Var.l1;
-        float positionAnimated = ao0Var.getPositionAnimated();
-        if (positionAnimated > 0.0f && positionAnimated < 1.0f) {
-            if (!this.b0) {
-                this.b0 = true;
-                if (do0Var.d) {
-                    hm.t1(do0Var.m1.b);
-                }
-            }
+        ArrayList arrayList = this.Y1;
+        int h = on0.h() * arrayList.size();
+        if (arrayList.size() > 0) {
+            z2 = true;
         } else {
-            this.b0 = false;
+            z2 = false;
         }
-        ao0Var.invalidate();
+        n8Var.e = true;
+        d51 d51Var = n8Var.a;
+        d51Var.k();
+        d51Var.setShowZero(true);
+        d51Var.setEnabled(z2);
+        d51Var.c(h, z);
+        d51Var.i(sc6.M0(2131749461, null), z, true);
+        nrb.h(pqb.h5, n8Var.c, n8Var.b);
+    }
+
+    public final void g1(boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao0.g1(boolean, boolean):void");
     }
 }

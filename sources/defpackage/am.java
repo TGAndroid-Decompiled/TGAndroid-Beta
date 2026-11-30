@@ -1,29 +1,36 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class am extends ClickableSpan {
-    public final int a;
-    public final Runnable b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class am extends AnimatorListenerAdapter {
+    public final byte a;
+    public final gm b;
 
-    public am(int i, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
+    public am(gm gmVar, byte b) {
+        this.a = b;
+        this.b = gmVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gm gmVar = this.b;
+        switch (b) {
+            case 0:
+                gm.e(gmVar);
+                gm.f();
+                return;
+            case 1:
+                gm.e(gmVar);
+                if (gm.a(gmVar) != null) {
+                    gm.a(gmVar).run();
+                    gm.d(gmVar);
+                    return;
+                }
+                return;
+            default:
+                gm.b(gmVar);
+                return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
     }
 }

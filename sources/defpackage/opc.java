@@ -1,19 +1,26 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class opc {
-    public static final int[] a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class opc extends Drawable {
+    public final int a = -15130842;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

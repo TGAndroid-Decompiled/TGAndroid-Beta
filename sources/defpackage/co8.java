@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class co8 extends ro8 {
-    public final do8 O;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class co8 extends View implements hqb {
+    public TextPaint a;
+    public int b;
 
-    public co8(do8 do8Var, Context context) {
-        super(context);
-        this.O = do8Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        en8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(1.5f), en8.d().e());
+        float descent = textPaint.descent();
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        eo8 eo8Var = this.O.d;
-        TextView textView = this.r;
-        if (textView.getVisibility() == 0) {
-            RectF rectF = hm.P;
-            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
-            eo8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, eo8Var.n.P);
-            canvas.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), eo8Var.n.o0.f);
+    public final void updateColors() {
+        try {
+            this.a.setColor(pqb.w0(null, pqb.a7, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

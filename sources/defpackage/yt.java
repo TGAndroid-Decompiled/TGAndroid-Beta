@@ -1,11 +1,7 @@
 package defpackage;
 
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.a;
 import org.telegram.ui.o;
-public final class yt implements Runnable {
+public final class yt extends z2f {
     public final byte a;
     public final o b;
 
@@ -15,84 +11,37 @@ public final class yt implements Runnable {
     }
 
     @Override
-    public final void run() {
-        float f;
+    public final void a(boolean z) {
         byte b = this.a;
         o oVar = this.b;
         switch (b) {
             case 0:
-                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
-                if (currentProgress > 0.0f) {
-                    if (currentProgress < 0.25f) {
-                        f = 0.01f;
-                    } else {
-                        f = 0.02f;
-                    }
-                    l66 l66Var = oVar.i0.e0;
-                    l66Var.a(true, l66Var.getCurrentProgress() + f);
-                    hm.d3(oVar.k0, 100L);
+                if (z) {
+                    oVar.i0.h(false);
                     return;
                 }
-                return;
-            case 1:
-                hm.c3(new yt(oVar, (byte) 10));
-                return;
-            case 2:
-                oVar.L.a(true);
-                return;
-            case 3:
-                oVar.L.a(true);
-                return;
-            case 4:
-                hm.c3(new yt(oVar, (byte) 10));
-                return;
-            case 5:
-                oVar.a0();
-                return;
-            case 6:
-                a aVar = oVar.h0;
-                if (aVar != null) {
-                    aVar.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    oVar.K();
-                    return;
-                }
-                return;
-            case 7:
-                oVar.f0();
-                return;
-            case 8:
-                e S = LaunchActivity.S();
-                if (S != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    S.showAsSheet(new q0d(new vt(oVar, (byte) 3)), obj);
-                    return;
-                }
-                return;
-            case 9:
-                a aVar2 = oVar.h0;
-                if (aVar2 != null && oVar.g0 != null) {
-                    aVar2.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    hm.t1(oVar.M.getCurrentFocus());
-                    return;
-                }
-                return;
-            case 10:
-                oVar.d0();
                 return;
             default:
-                try {
-                    if (oVar.g0.getParent() != null) {
-                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
+                nx0 nx0Var = oVar.J;
+                if (nx0Var != null) {
+                    nx0Var.E0 = z;
                     return;
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                if (gl.D3()) {
+                    new e31(this.b.h0, null).i(sc6.M0(2131743839, null)).j();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

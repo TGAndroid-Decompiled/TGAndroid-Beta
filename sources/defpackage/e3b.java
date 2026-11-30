@@ -1,121 +1,79 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class e3b implements pn4, xt4, qn4 {
-    public static final long e = fy.a.objectFieldOffset(e3b.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public f3b[] a;
-    public int b;
-    public int c;
-    public int d;
+import java.util.ArrayList;
+public final class e3b implements Runnable {
+    public final byte a;
+    public final k4b b;
+    public final ArrayList c;
 
-    public e3b(Object obj) {
-        this._state$volatile = obj;
+    public e3b(k4b k4bVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = k4bVar;
+        this.c = arrayList;
     }
 
     @Override
-    public final pn4 D(int i, x11 x11Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && x11Var == x11.b) || ((i == 0 || i == -3) && x11Var == x11.a)) {
-            return this;
-        }
-        return new jj1(this, z34.a, i, x11Var, (byte) 1);
-    }
-
-    public final void a(f3b f3bVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            f3bVar.getClass();
-            f3bVar.a.set(null);
-        }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = djd.c;
-        }
-        d(null, obj);
-    }
-
-    @Override
-    public final Object c(Object obj, fy2 fy2Var) {
-        b(obj);
-        return icc.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        f3b[] f3bVarArr;
-        ky5 ky5Var;
-        synchronized (this) {
-            Unsafe unsafe = fy.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !pt5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (pt5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                f3b[] f3bVarArr2 = this.a;
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        k4b k4bVar = this.b;
+        switch (b) {
+            case 0:
+                l8b l8bVar = k4bVar.D0;
+                l8bVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
                 while (true) {
-                    if (f3bVarArr2 != null) {
-                        for (f3b f3bVar : f3bVarArr2) {
-                            if (f3bVar != null) {
-                                AtomicReference atomicReference = f3bVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (ky5Var = gld.b)) {
-                                        ky5 ky5Var2 = gld.a;
-                                        if (obj3 == ky5Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, ky5Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, ky5Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((xb1) obj3).resumeWith(icc.a);
-                                            break;
-                                        }
-                                    }
-                                }
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!l8bVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!l8bVar.q(0, arrayList, z)) {
+                    k4bVar.k0();
+                    k4bVar.p0();
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList2 = k4bVar.w0;
+                ArrayList arrayList3 = k4bVar.v0;
+                k4bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        y57 y57Var = (y57) arrayList.get(i3);
+                        int i4 = k4bVar.t0.get(y57Var.e1(), -1);
+                        if (i4 >= 0 && ((h4b) arrayList3.get(i4)).b() == y57Var.e1()) {
+                            ((h4b) arrayList3.get(i4)).b = y57Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            h4b h4bVar = (h4b) arrayList3.get(i);
+                            if (h4bVar.b == null) {
+                                k4bVar.s0 = h4bVar.b();
+                            } else {
+                                arrayList2.add(h4bVar);
+                                i++;
                             }
                         }
                     }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        f3bVarArr = this.a;
-                    }
-                    f3bVarArr2 = f3bVarArr;
-                    i3 = i;
+                    k4bVar.p0();
+                    k4bVar.T.setItemAnimator(null);
+                    k4bVar.C0.e();
+                    return;
                 }
-            } else {
-                this.d = i2 + 2;
-                return true;
-            }
+                return;
         }
-    }
-
-    @Override
-    public final java.lang.Object j(defpackage.qn4 r14, defpackage.fy2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e3b.j(qn4, fy2):java.lang.Object");
     }
 }

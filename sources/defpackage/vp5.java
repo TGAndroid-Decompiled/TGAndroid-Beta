@@ -1,119 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class vp5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final grc f;
-    public final grc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+import j$.util.Objects;
+public final class vp5 extends mcc {
+    public int b;
+    public Object c;
+    public final mcc d;
 
-    public vp5(int i, int i2, int i3, int i4) {
-        ?? gl0Var = new gl0(i4 - 1);
-        this.f = gl0Var;
-        ?? gl0Var2 = new gl0(i4);
-        this.g = gl0Var2;
-        gl0Var.a = i;
-        gl0Var.b = i2;
-        gl0Var2.a = i - i3;
-        gl0Var2.b = i2 - i3;
-        gl0Var.b();
-        gl0Var2.b();
-        gl0Var.d.setColor(-1);
-        gl0Var.d.setAlpha(20);
-        gl0Var2.d.setColor(-1);
-        gl0Var2.d.setAlpha(36);
+    public vp5(mcc mccVar) {
+        super((byte) 0);
+        this.d = mccVar;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        grc grcVar = this.f;
-        Paint paint = grcVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = r53.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            grcVar.g(this.a, this.i);
-            grcVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            grc grcVar2 = this.g;
-            grcVar2.g(f4, f5);
-            grcVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    @Override
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
         }
-        if (!this.h || this.k != 0) {
-            int i = this.k;
-            if (i != 0) {
-                this.k = i - 1;
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
+        return true;
     }
 
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
+    @Override
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            qs7 qs7Var = (qs7) this.d.next();
+            this.c = qs7Var.a;
+            i = qs7Var.a();
+            this.b = i;
         }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
-        }
-        if (!z) {
-            float f7 = this.d;
-            if (f7 != 0.0f) {
-                float f8 = f7 - 0.045714285f;
-                this.d = f8;
-                if (f8 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
-        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

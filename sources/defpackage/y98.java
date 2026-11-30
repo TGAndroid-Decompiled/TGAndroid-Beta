@@ -1,75 +1,31 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
 public final class y98 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public Switch d;
-    public boolean e;
+    public final byte a;
+    public RectF b;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        Switch r0 = this.d;
-        if (r0 != null) {
-            r0.invalidate();
-        }
+    public y98(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        if (this.e) {
-            if (nd6.a0) {
-                L = 0.0f;
-            } else {
-                L = hm.L(70.0f);
-            }
-            float f = L;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (nd6.a0) {
-                i = hm.L(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.j0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int L = hm.L(13.0f) + this.a.getMeasuredHeight();
-        TextView textView = this.b;
-        textView.layout(textView.getLeft(), L, textView.getRight(), textView.getMeasuredHeight() + L);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.a;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        TextView textView2 = this.b;
-        measureChildWithMargins(textView2, i, 0, i2, 0);
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        Switch r7 = this.d;
-        if (r7 != null) {
-            measureChildWithMargins(r7, i, 0, i2, 0);
-        }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ow6.e(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), hm.L(64.0f)) + (this.e ? 1 : 0));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.d;
-        if (r1 != null) {
-            r1.c(z, true);
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), pqb.i2);
+                return;
+            default:
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), pqb.i2);
+                return;
         }
     }
 }

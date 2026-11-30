@@ -1,8 +1,10 @@
 package defpackage;
-public abstract class jpd {
-    public static final int a = 0;
+public final class jpd extends r6d {
+    public final vef b;
 
-    static {
-        jpd.class.getClassLoader();
+    public jpd(vef vefVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = vefVar;
     }
 }

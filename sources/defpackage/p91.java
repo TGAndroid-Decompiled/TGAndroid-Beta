@@ -1,69 +1,47 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class p91 implements RequestDelegate {
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class p91 implements VideoSink {
     public final byte a;
-    public final ka1 b;
-    public final ie c;
-    public final HashSet d;
-    public final TLRPC.TL_inputGroupCallInviteMessage e;
-    public final boolean f;
+    public final ViewGroup b;
 
-    public p91(ka1 ka1Var, ie ieVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
+    public p91(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = ka1Var;
-        this.c = ieVar;
-        this.d = hashSet;
-        this.e = tL_inputGroupCallInviteMessage;
-        this.f = z;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
         switch (this.a) {
             case 0:
-                final ka1 ka1Var = this.b;
-                ka1Var.getClass();
-                final ie ieVar = this.c;
-                final HashSet hashSet = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
-                final boolean z = this.f;
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        switch (r8) {
-                            case 0:
-                                ka1Var.i0(ieVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                return;
-                            default:
-                                ka1Var.h0(ieVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                return;
-                        }
-                    }
-                });
+                if (SystemClock.elapsedRealtime() - ((q91) this.b).r > 1000) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ((q91) this.b).r = SystemClock.elapsedRealtime();
+                ((q91) this.b).s = videoFrame.getRotatedWidth();
+                ((q91) this.b).w = videoFrame.getRotatedHeight();
+                ((q91) this.b).b.d.onFrame(videoFrame);
+                if (z && !((q91) this.b).x) {
+                    ((q91) this.b).x = true;
+                    gl.d3(((q91) this.b).y);
+                    return;
+                }
                 return;
             default:
-                final ka1 ka1Var2 = this.b;
-                final ie ieVar2 = this.c;
-                final HashSet hashSet2 = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
-                final boolean z2 = this.f;
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        switch (r8) {
-                            case 0:
-                                ka1Var2.i0(ieVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                return;
-                            default:
-                                ka1Var2.h0(ieVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                return;
-                        }
-                    }
-                });
+                ((zb5) this.b).s = SystemClock.elapsedRealtime();
+                ((zb5) this.b).w = videoFrame.getRotatedWidth();
+                ((zb5) this.b).x = videoFrame.getRotatedHeight();
+                apc apcVar = ((zb5) this.b).c;
+                if (apcVar != null) {
+                    apcVar.d.onFrame(videoFrame);
+                    return;
+                }
                 return;
         }
     }

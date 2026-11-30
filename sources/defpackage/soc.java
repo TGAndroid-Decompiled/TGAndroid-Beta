@@ -1,39 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-public final class soc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final String f;
+public final class soc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
 
-    public soc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+    public soc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
-                return;
-        }
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    }
+
+    @Override
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

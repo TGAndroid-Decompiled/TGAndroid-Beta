@@ -1,93 +1,271 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
 import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ProfileActivity;
-public final class sr8 implements Runnable {
+public final class sr8 implements RequestDelegate {
     public final byte a;
     public final ProfileActivity b;
-    public final TLRPC.User c;
 
-    public sr8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+    public sr8(ProfileActivity profileActivity, byte b) {
         this.a = b;
         this.b = profileActivity;
-        this.c = user;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ProfileActivity profileActivity = this.b;
+        switch (b) {
             case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.e7;
-                profileActivity.presentFragment(zv1.ha(user.id));
+                RectF rectF = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF2 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
             case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.e7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
+                RectF rectF2 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
                     }
-                    aoc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
+                });
                 return;
             case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.e7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+                RectF rectF3 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
                     }
-                    aoc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
+                });
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF42 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    e31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    mqb.x(null, 2131743526, e31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.Z6;
+                if (tLObject != null) {
+                    gl.d3(new wp8(profileActivity, tLObject, (byte) 11));
                     return;
                 }
                 return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.e7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
             default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.e7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (hm.C3()) {
-                        d41.b0(profileActivity5).i(nd6.M0(2131746990, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
+                RectF rectF6 = ProfileActivity.Z6;
+                if (tLObject instanceof TL_account.TL_password) {
+                    profileActivity.I2 = (TL_account.TL_password) tLObject;
                     return;
                 }
+                return;
         }
     }
 }

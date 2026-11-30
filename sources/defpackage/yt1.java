@@ -1,17 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-public final class yt1 extends ei5 {
-    public final zv1 X0;
+import org.telegram.tgnet.TLRPC;
+public final class yt1 implements Runnable {
+    public final byte a;
+    public final mu1 b;
+    public final TLRPC.Chat c;
 
-    public yt1(zv1 zv1Var, Activity activity) {
-        super(activity, 3);
-        this.X0 = zv1Var;
+    public yt1(mu1 mu1Var, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = mu1Var;
+        this.c = chat;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        setTranslationY(((-getTop()) - hm.L(120.0f)) + this.X0.R1);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.c;
+        mu1 mu1Var = this.b;
+        switch (b) {
+            case 0:
+                e31.b0(mu1Var.a).Q(2131623990, 36, sc6.a0(null, null, 2131742459, chat.title)).k(true);
+                return;
+            case 1:
+                mu1Var.n(chat);
+                return;
+            case 2:
+                mu1Var.a(chat);
+                return;
+            default:
+                mu1Var.a.Aa(chat);
+                return;
+        }
     }
 }

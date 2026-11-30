@@ -1,303 +1,256 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
+import android.app.SearchableInfo;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.database.Cursor;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class whb implements vx2 {
-    public final aib a;
+import android.widget.ImageView;
+import androidx.appcompat.widget.SearchView;
+import java.util.List;
+import java.util.WeakHashMap;
+public final class whb extends e53 implements View.OnClickListener {
+    public static final int O = 0;
+    public final WeakHashMap E;
+    public final int F;
+    public byte G;
+    public ColorStateList H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public final int n;
+    public final int r;
+    public final LayoutInflater s;
+    public final SearchView w;
+    public final SearchableInfo x;
+    public final Context y;
 
-    public whb(aib aibVar) {
-        this.a = aibVar;
+    public whb(Context context, SearchView searchView, SearchableInfo searchableInfo, WeakHashMap weakHashMap) {
+        int suggestionRowLayout = searchView.getSuggestionRowLayout();
+        this.b = true;
+        this.c = null;
+        this.a = false;
+        this.d = -1;
+        this.e = new c53(this);
+        this.f = new d53(this, (byte) 0);
+        this.r = suggestionRowLayout;
+        this.n = suggestionRowLayout;
+        this.s = (LayoutInflater) context.getSystemService("layout_inflater");
+        this.G = (byte) 1;
+        this.I = -1;
+        this.J = -1;
+        this.K = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.w = searchView;
+        this.x = searchableInfo;
+        this.F = searchView.getSuggestionCommitIconResId();
+        this.y = context;
+        this.E = weakHashMap;
     }
 
-    @Override
-    public final void A(TLRPC.Document document) {
-        aib aibVar = this.a;
-        yhb yhbVar = aibVar.c;
-        if (yhbVar != null) {
-            e parentFragment = yhbVar.getParentFragment();
-            if (parentFragment instanceof zv1) {
-                ((zv1) parentFragment).yb(document);
-                aibVar.c.setFieldText("");
-            }
-        }
-    }
-
-    @Override
-    public final boolean B() {
-        return false;
-    }
-
-    @Override
-    public final boolean D(TLRPC.Document document) {
-        if (this.a.E) {
-            return false;
-        }
-        return aec.h(aec.t0).p();
-    }
-
-    @Override
-    public final String F(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final void H(TLRPC.Document document) {
-        yhb yhbVar;
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(s67.U(document));
-        valueOf.setSpan(new hn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (hm.g(valueOf) && (yhbVar = this.a.c) != null) {
-            d41.b0(yhbVar.getParentFragment()).i(nd6.M0(2131751117, null)).j();
-        }
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final bw5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        boolean z;
-        if (this.a.F || !aec.h(aec.t0).p() || (f = aec.h(aec.t0).f()) == null) {
+    public static String g(Cursor cursor, int i) {
+        if (i == -1) {
             return null;
         }
-        Long i = nec.i(f);
-        if (document != null && (i == null || i.longValue() != document.id)) {
-            z = true;
-        } else {
-            z = false;
+        try {
+            return cursor.getString(i);
+        } catch (Exception e) {
+            Log.e("SuggestionsAdapter", "unexpected error retrieving valid column from cursor, did the remote process die?", e);
+            return null;
         }
-        return Boolean.valueOf(z);
     }
 
     @Override
-    public final boolean U() {
-        return true;
+    public final void a(android.view.View r21, android.database.Cursor r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.whb.a(android.view.View, android.database.Cursor):void");
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        yhb yhbVar = this.a.c;
-        if (yhbVar != null) {
-            e parentFragment = yhbVar.getParentFragment();
-            if (parentFragment instanceof zv1) {
-                return ((zv1) parentFragment).X7();
+    public final void b(Cursor cursor) {
+        try {
+            super.b(cursor);
+            if (cursor != null) {
+                this.I = cursor.getColumnIndex("suggest_text_1");
+                this.J = cursor.getColumnIndex("suggest_text_2");
+                this.K = cursor.getColumnIndex("suggest_text_2_url");
+                this.L = cursor.getColumnIndex("suggest_icon_1");
+                this.M = cursor.getColumnIndex("suggest_icon_2");
+                this.N = cursor.getColumnIndex("suggest_flags");
             }
-            return false;
+        } catch (Exception e) {
+            Log.e("SuggestionsAdapter", "error changing cursor and caching columns", e);
         }
-        return false;
     }
 
     @Override
-    public final TLRPC.TL_messageMediaPoll d() {
+    public final String c(Cursor cursor) {
+        String g;
+        String g2;
+        if (cursor != null) {
+            String g3 = g(cursor, cursor.getColumnIndex("suggest_intent_query"));
+            if (g3 != null) {
+                return g3;
+            }
+            SearchableInfo searchableInfo = this.x;
+            if (searchableInfo.shouldRewriteQueryFromData() && (g2 = g(cursor, cursor.getColumnIndex("suggest_intent_data"))) != null) {
+                return g2;
+            }
+            if (searchableInfo.shouldRewriteQueryFromText() && (g = g(cursor, cursor.getColumnIndex("suggest_text_1"))) != null) {
+                return g;
+            }
+            return null;
+        }
         return null;
     }
 
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        yhb yhbVar = this.a.c;
-        if (yhbVar != null) {
-            e parentFragment = yhbVar.getParentFragment();
-            if (parentFragment instanceof zv1) {
-                zv1 zv1Var = (zv1) parentFragment;
-                if (zv1Var.N4()) {
-                    if (!aec.h(aec.t0).p()) {
-                        if (zv1Var.i() != null && nec.D(zv1Var.i())) {
-                            return true;
+    public final Drawable d(Uri uri) {
+        int parseInt;
+        String authority = uri.getAuthority();
+        if (!TextUtils.isEmpty(authority)) {
+            try {
+                Resources resourcesForApplication = this.y.getPackageManager().getResourcesForApplication(authority);
+                List<String> pathSegments = uri.getPathSegments();
+                if (pathSegments != null) {
+                    int size = pathSegments.size();
+                    if (size == 1) {
+                        try {
+                            parseInt = Integer.parseInt(pathSegments.get(0));
+                        } catch (NumberFormatException unused) {
+                            p0b.b(uri, "Single path segment is not a resource ID: ");
+                            return null;
                         }
-                        return false;
+                    } else if (size == 2) {
+                        parseInt = resourcesForApplication.getIdentifier(pathSegments.get(1), pathSegments.get(0), authority);
+                    } else {
+                        p0b.b(uri, "More than two path segments: ");
+                        return null;
                     }
-                    return true;
+                    if (parseInt != 0) {
+                        return resourcesForApplication.getDrawable(parseInt);
+                    }
+                    p0b.b(uri, "No resource found for: ");
+                    return null;
                 }
-                return false;
+                p0b.b(uri, "No path: ");
+                return null;
+            } catch (PackageManager.NameNotFoundException unused2) {
+                p0b.b(uri, "No package found for authority: ");
+                return null;
             }
-            return false;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final void t(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        Object obj;
-        e parentFragment;
-        aib aibVar = this.a;
-        wqb wqbVar = aibVar.b;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = aec.h(aec.t0).f();
-        if (f == null) {
-            obj = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            obj = f.emoji_status;
-        }
-        ye7.t1(aibVar.a).w5(emojiStatus, null);
-        wbb wbbVar = new wbb(this, obj, (byte) 4);
-        yhb yhbVar = aibVar.c;
-        if (yhbVar == null) {
-            parentFragment = null;
-        } else {
-            parentFragment = yhbVar.getParentFragment();
-        }
-        if (parentFragment != null) {
-            if (document == null) {
-                n31 n31Var = new n31(aibVar.getContext(), wqbVar);
-                n31Var.b.setText(nd6.M0(2131745982, null));
-                n31Var.a.setImageResource(2131232368);
-                t31 t31Var = new t31(wqbVar, aibVar.getContext(), true);
-                t31Var.b = wbbVar;
-                n31Var.setButton(t31Var);
-                v31.g(parentFragment, n31Var, 1500).j();
-                return;
-            }
-            d41.b0(parentFragment).r(document, nd6.M0(2131745241, null), nd6.M0(2131743508, null), wbbVar).j();
-        }
-    }
-
-    @Override
-    public final boolean v() {
-        return true;
-    }
-
-    @Override
-    public final s67 y() {
+        p0b.b(uri, "No authority: ");
         return null;
     }
 
+    public final android.graphics.drawable.Drawable e(java.lang.String r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.whb.e(java.lang.String):android.graphics.drawable.Drawable");
+    }
+
+    public final Cursor f(SearchableInfo searchableInfo, String str) {
+        String suggestAuthority;
+        String[] strArr = null;
+        if (searchableInfo == null || (suggestAuthority = searchableInfo.getSuggestAuthority()) == null) {
+            return null;
+        }
+        Uri.Builder fragment = new Uri.Builder().scheme("content").authority(suggestAuthority).query("").fragment("");
+        String suggestPath = searchableInfo.getSuggestPath();
+        if (suggestPath != null) {
+            fragment.appendEncodedPath(suggestPath);
+        }
+        fragment.appendPath("search_suggest_query");
+        String suggestSelection = searchableInfo.getSuggestSelection();
+        if (suggestSelection != null) {
+            strArr = new String[]{str};
+        } else {
+            fragment.appendPath(str);
+        }
+        String[] strArr2 = strArr;
+        fragment.appendQueryParameter("limit", String.valueOf(50));
+        return this.y.getContentResolver().query(fragment.build(), null, suggestSelection, strArr2, null);
+    }
+
     @Override
-    public final boolean z() {
+    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
+        try {
+            return super.getDropDownView(i, view, viewGroup);
+        } catch (RuntimeException e) {
+            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
+            View inflate = this.s.inflate(this.r, viewGroup, false);
+            if (inflate != null) {
+                ((vhb) inflate.getTag()).a.setText(e.toString());
+            }
+            return inflate;
+        }
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        try {
+            return super.getView(i, view, viewGroup);
+        } catch (RuntimeException e) {
+            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
+            View inflate = this.s.inflate(this.n, viewGroup, false);
+            inflate.setTag(new vhb(inflate));
+            ((ImageView) inflate.findViewById(2131296422)).setImageResource(this.F);
+            ((vhb) inflate.getTag()).a.setText(e.toString());
+            return inflate;
+        }
+    }
+
+    @Override
+    public final boolean hasStableIds() {
         return false;
     }
 
     @Override
-    public final void N() {
+    public final void notifyDataSetChanged() {
+        Bundle bundle;
+        super.notifyDataSetChanged();
+        Cursor cursor = this.c;
+        if (cursor != null) {
+            bundle = cursor.getExtras();
+        } else {
+            bundle = null;
+        }
+        if (bundle != null) {
+            bundle.getBoolean("in_progress");
+        }
     }
 
     @Override
-    public final void P() {
+    public final void notifyDataSetInvalidated() {
+        Bundle bundle;
+        super.notifyDataSetInvalidated();
+        Cursor cursor = this.c;
+        if (cursor != null) {
+            bundle = cursor.getExtras();
+        } else {
+            bundle = null;
+        }
+        if (bundle != null) {
+            bundle.getBoolean("in_progress");
+        }
     }
 
     @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(caa caaVar) {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void x(String str) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
-    }
-
-    @Override
-    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void onClick(View view) {
+        Object tag = view.getTag();
+        if (tag instanceof CharSequence) {
+            this.w.o((CharSequence) tag);
+        }
     }
 }

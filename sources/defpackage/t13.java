@@ -1,72 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class t13 implements DialogInterface.OnDismissListener {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final boolean[] c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+public final class t13 implements Runnable {
+    public final byte a;
+    public final q23 b;
 
-    public t13(boolean[] zArr, er6 er6Var, boolean[] zArr2, rfc rfcVar, int[] iArr, int i) {
-        this.b = zArr;
-        this.e = er6Var;
-        this.c = zArr2;
-        this.f = rfcVar;
-        this.h = iArr;
-        this.d = i;
+    public t13(q23 q23Var, byte b) {
+        this.a = b;
+        this.b = q23Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        int i = this.d;
-        Object obj3 = this.e;
-        boolean[] zArr = this.c;
-        boolean[] zArr2 = this.b;
+        q23 q23Var = this.b;
         switch (b) {
             case 0:
-                rfc rfcVar = (rfc) obj2;
-                int[] iArr = (int[]) obj;
-                zArr2[0] = true;
-                ((er6) obj3).run();
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    rfcVar.a(null);
-                }
-                if (iArr[0] >= 0) {
-                    ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                    iArr[0] = -1;
-                    return;
-                }
+                q23Var.B(new e13((CharSequence) null, (byte) 2));
+                return;
+            case 1:
+                q23Var.B(new e13((CharSequence) null, (byte) 2));
+                return;
+            case 2:
+                CredentialProviderPlayServicesImpl.$r8$lambda$33t67ADGbdHQ3I8DmDG2pssxk8c(q23Var);
+                return;
+            case 3:
+                CredentialProviderPlayServicesImpl.m0$r8$lambda$AHEPAGD45gIS5fVQxoF8ULIdY(q23Var);
+                return;
+            case 4:
+                CredentialProviderPlayServicesImpl.m1$r8$lambda$CzTvhVIglA1BRk85Mc5RmIPn9A(q23Var);
+                return;
+            case 5:
+                CredentialProviderPlayServicesImpl.$r8$lambda$5b_NZniORttBMkbFQZx_nT7Z9tM(q23Var);
+                return;
+            case 6:
+                CredentialProviderPlayServicesImpl.m2$r8$lambda$VaWGKHMq8i7ItapkClFK107fk(q23Var);
+                return;
+            case 7:
+                CredentialProviderPlayServicesImpl.$r8$lambda$DfT1zIu2fR0eiSNwtnuBSJy7kq8(q23Var);
+                return;
+            case 8:
+                CredentialProviderPlayServicesImpl.$r8$lambda$4jXvrTRoERmCISXRfwXYkLdVeEA(q23Var);
+                return;
+            case 9:
+                q23Var.B(new uv4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 return;
             default:
-                Context context = (Context) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                yu0 yu0Var = (yu0) obj;
-                if (!zArr2[0] && !zArr[0]) {
-                    zArr[0] = true;
-                    hfa.e(context, i, user.id);
-                    yu0Var.a(Boolean.TRUE, "cancelled");
-                    return;
-                }
+                q23Var.B(new uv4("No provider data returned.", (byte) 2));
                 return;
         }
-    }
-
-    public t13(boolean[] zArr, boolean[] zArr2, Context context, int i, TLRPC.User user, yu0 yu0Var) {
-        this.b = zArr;
-        this.c = zArr2;
-        this.e = context;
-        this.d = i;
-        this.f = user;
-        this.h = yu0Var;
     }
 }

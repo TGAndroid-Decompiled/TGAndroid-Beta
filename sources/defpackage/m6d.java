@@ -1,96 +1,99 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
 import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class m6d implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public k6d e;
-    public boolean f;
-
-    public m6d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new qs7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class m6d implements Continuation {
+    public static void a() {
+        throw new UnsupportedOperationException();
     }
 
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
+    public static void b(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static void c(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void d(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void e(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void f(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void g(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static void h(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void i(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void j() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void k(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static void l(String str) {
+        throw new IOException(str);
+    }
+
+    public static void m(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        vd4 vd4Var = vd4.e;
+        boolean isSuccessful = task.isSuccessful();
+        mh0 mh0Var = v7d.b;
+        if (isSuccessful) {
+            mh0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(vd4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            k6d k6dVar = this.e;
-            if (k6dVar != null && k6dVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((l6d) this.d.poll());
+        Log.e(mh0Var.b, mh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && ufb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            mh0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new cj4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof zn) {
+                i = ((zn) exception).getStatus().a;
             } else {
-                c();
-                return;
+                i = 55501;
             }
+            forException = Tasks.forException(new cj4(i, "Failed to fetch the Verification Support Info"));
         }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        l6d l6dVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        l6dVar = new l6d(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        l6dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new lrb(scheduledThreadPoolExecutor.schedule(new boc(l6dVar, (byte) 29), 20L, TimeUnit.SECONDS), (byte) 29));
-        this.d.add(l6dVar);
-        a();
-        return l6dVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m6d.c():void");
-    }
-
-    @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (!(iBinder instanceof k6d)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((l6d) arrayDeque.poll()).b.trySetResult(null);
-            }
-            return;
-        }
-        this.e = (k6d) iBinder;
-        a();
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
+        forException.getClass();
+        return forException;
     }
 }

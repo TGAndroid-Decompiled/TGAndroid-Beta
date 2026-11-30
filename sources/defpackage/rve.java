@@ -1,24 +1,25 @@
 package defpackage;
 
-import java.util.List;
+import java.util.Map;
 public abstract class rve {
-    public static void a(ihb ihbVar, int i, tu2 tu2Var) {
-        long i2 = ihbVar.i(i);
-        List m = ihbVar.m(i2);
-        if (!m.isEmpty()) {
-            if (i != ihbVar.q() - 1) {
-                long i3 = ihbVar.i(i + 1) - ihbVar.i(i);
-                if (i3 > 0) {
-                    tu2Var.accept(new w53(i2, i3, m));
-                    return;
-                }
-                return;
-            }
-            okb.c();
+    public static int a(int i) {
+        if (i < 3) {
+            xyd.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
         }
     }
 
-    public static void b(defpackage.ihb r12, defpackage.rhb r13, defpackage.tu2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rve.b(ihb, rhb, tu2):void");
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
+        }
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

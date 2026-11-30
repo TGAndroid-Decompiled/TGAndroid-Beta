@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class qre {
-    public static boolean a(defpackage.kc3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qre.a(kc3, boolean):boolean");
+public final class qre implements us7 {
+    public static final qre a = new Object();
+
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

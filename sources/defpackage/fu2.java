@@ -1,47 +1,63 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 public final class fu2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+    public final byte a = 0;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public fu2(int i, int i2, byte b) {
-        this.a = b;
+    public fu2(lu2 lu2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = lu2Var;
+        this.d = fileLocation;
+        this.f = inputFile;
+        this.h = tLObject;
+        this.e = fileLocation2;
         this.b = i;
-        this.c = i2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                op7.f(i2).k(157, Integer.valueOf(i));
+                ((lu2) obj5).e0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ot6 ot6Var = (ot6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ot6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public fu2(ot6 ot6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = ot6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

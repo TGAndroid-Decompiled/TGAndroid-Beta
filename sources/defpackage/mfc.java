@@ -1,4 +1,4 @@
 package defpackage;
-public interface mfc {
-    void a(Object obj, Object obj2, Object obj3);
+public final class mfc {
+    public static final mfc a = new Object();
 }

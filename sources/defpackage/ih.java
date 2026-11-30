@@ -1,63 +1,61 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.app.Activity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.DatePicker;
-public final class ih implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final View b;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class ih implements View.OnClickListener {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final FrameLayout d;
+    public final Object e;
 
-    public ih(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public ih(int i, d51 d51Var, nx0 nx0Var, long j) {
+        this.b = i;
+        this.d = d51Var;
+        this.e = nx0Var;
+        this.c = j;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onClick(View view) {
         byte b = this.a;
-        View view = this.b;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                nj njVar = (nj) view;
-                njVar.requestFocus();
-                hm.E3(njVar);
-                return;
-            case 1:
-                pz pzVar = (pz) view;
-                pzVar.requestFocus();
-                hm.E3(pzVar);
-                return;
-            case 2:
-                k51 k51Var = (k51) view;
-                k51Var.requestFocus();
-                hm.E3(k51Var);
-                return;
-            case 3:
-                g52 g52Var = (g52) view;
-                g52Var.requestFocus();
-                hm.E3(g52Var);
-                return;
-            case 4:
-                DatePicker datePicker = (DatePicker) view;
-                int childCount = datePicker.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = datePicker.getChildAt(i);
-                    ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
-                    layoutParams.width = -1;
-                    childAt.setLayoutParams(layoutParams);
-                }
-                return;
-            case 5:
-                ew8 ew8Var = (ew8) view;
-                ew8Var.requestFocus();
-                hm.E3(ew8Var);
+                TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+                createconferencecall.random_id = Utilities.b.nextInt();
+                int i = this.b;
+                ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new fg(i, (d51) frameLayout, (nx0) obj, this.c));
                 return;
             default:
-                g52 g52Var2 = (g52) view;
-                g52Var2.requestFocus();
-                hm.E3(g52Var2);
+                kj1 kj1Var = (kj1) frameLayout;
+                Activity activity = (Activity) obj;
+                if (view.isEnabled()) {
+                    d51 d51Var = kj1Var.J0;
+                    if (!d51Var.R) {
+                        d51Var.setLoading(true);
+                        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
+                        int i2 = this.b;
+                        tL_payments_getStarsRevenueAdsAccountUrl.peer = ce7.s1(i2).j1(this.c);
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new pl(kj1Var, activity, (byte) 12));
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public ih(kj1 kj1Var, int i, long j, Activity activity) {
+        this.d = kj1Var;
+        this.b = i;
+        this.c = j;
+        this.e = activity;
     }
 }

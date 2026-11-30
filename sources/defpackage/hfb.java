@@ -1,8 +1,39 @@
 package defpackage;
-public interface hfb {
-    void D(long j, int i, g88 g88Var);
 
-    void j(boolean z);
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hfb extends mo5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    boolean l(long j, int i, int i2, int i3, ifb ifbVar);
+    public hfb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new efb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new gfb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
+            }
+        }
+    }
+
+    @Override
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((dfb) arrayList.get(i)).c(imageReceiver.e);
+                ((dfb) arrayList.get(i)).b(true);
+            }
+        }
+    }
 }

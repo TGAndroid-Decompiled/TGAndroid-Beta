@@ -1,15 +1,15 @@
 package defpackage;
-public final class dhe implements et7 {
+public final class dhe implements us7 {
     public static final dhe a = new Object();
 
     static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
+            vs7 vs7Var = (vs7) obj2;
             throw null;
         }
         throw new ClassCastException();

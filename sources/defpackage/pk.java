@@ -1,22 +1,30 @@
 package defpackage;
-public final class pk {
-    public static final pk a;
-    public static final pk b;
-    public static final pk[] c;
 
-    static {
-        ?? r0 = new Enum("STARS", 0);
-        a = r0;
-        ?? r1 = new Enum("TON", 1);
-        b = r1;
-        c = new pk[]{r0, r1};
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class pk implements PixelCopy.OnPixelCopyFinishedListener {
+    public final byte a;
+    public final Object b;
+
+    public pk(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static pk valueOf(String str) {
-        return (pk) Enum.valueOf(pk.class, str);
-    }
-
-    public static pk[] values() {
-        return (pk[]) c.clone();
+    @Override
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                return;
+            case 1:
+                ((CountDownLatch) obj).countDown();
+                return;
+            default:
+                ((Runnable) obj).run();
+                return;
+        }
     }
 }

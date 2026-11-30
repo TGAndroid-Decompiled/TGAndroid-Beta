@@ -1,56 +1,73 @@
 package defpackage;
 
-import org.telegram.utils.twidget.z;
-public final class ug4 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class ug4 extends ic3 {
+    public final ch4 F;
 
-    public ug4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+    public ug4(ch4 ch4Var) {
+        this.F = ch4Var;
     }
 
     @Override
-    public final void run() {
-        y3d y3dVar;
-        d4d d4dVar;
-        switch (this.a) {
-            case 0:
-                vg4 vg4Var = (vg4) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                boolean z3 = this.d;
-                if (z) {
-                    yg4 yg4Var = vg4Var.K;
-                    yg4Var.a = true;
-                    yg4Var.b = true;
+    public final void C(na9 na9Var, hc3 hc3Var) {
+        super.C(na9Var, hc3Var);
+        View view = na9Var.a;
+        if (view instanceof ah4) {
+            ah4 ah4Var = (ah4) view;
+            if (ah4Var.x) {
+                ValueAnimator valueAnimator = ah4Var.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    ah4Var.a.removeAllUpdateListeners();
+                    ah4Var.a.cancel();
                 }
-                if (z2) {
-                    vg4Var.y = true;
-                }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (z3 || Math.abs(vg4Var.b0 - currentTimeMillis) > 30) {
-                    vg4Var.b0 = currentTimeMillis;
-                    vg4Var.e0.run();
-                    return;
-                }
-                return;
-            default:
-                z zVar = (z) this.e;
-                boolean z4 = this.b;
-                boolean z5 = this.c;
-                boolean z6 = this.d;
-                if (!zVar.A && (y3dVar = zVar.R) != null && (d4dVar = y3dVar.g) != null && d4dVar.w && !d4dVar.x) {
-                    d4dVar.l(z4, z5, z6);
-                    return;
-                }
-                return;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new tg4(ah4Var, (byte) 0));
+                ofFloat.addListener(new ln2(ah4Var, (byte) 21));
+                ah4Var.a = ofFloat;
+                ofFloat.setDuration(this.e);
+                ofFloat.start();
+            }
+        }
+    }
+
+    @Override
+    public final void f(na9 na9Var) {
+        super.f(na9Var);
+        View view = na9Var.a;
+        view.setTranslationX(0.0f);
+        if (view instanceof ah4) {
+            ((ah4) view).a();
+        }
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
+            ofFloat.addUpdateListener(new dz1(this, (byte) 29));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+        }
+        super.m();
+    }
+
+    @Override
+    public final boolean r(defpackage.na9 r23, defpackage.u29 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug4.r(na9, u29, int, int, int, int):boolean");
+    }
+
+    @Override
+    public final void x(na9 na9Var) {
+        na9Var.a.setTranslationX(0.0f);
+        View view = na9Var.a;
+        if (view instanceof ah4) {
+            ((ah4) view).a();
         }
     }
 }

@@ -1,32 +1,60 @@
 package defpackage;
+public final class x70 {
+    public final int a;
+    public final long b;
 
-import android.view.View;
-public final class x70 implements View.OnClickListener {
-    public final byte a;
-    public final rl8 b;
-
-    public x70(rl8 rl8Var, byte b) {
-        this.a = b;
-        this.b = rl8Var;
+    public x70(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        m6d.h("Null status");
+        throw null;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        rl8 rl8Var = this.b;
-        switch (b) {
-            case 0:
-                rl8Var.b(true);
-                return;
-            case 1:
-                rl8Var.b(true);
-                return;
-            case 2:
-                rl8Var.b(true);
-                return;
-            default:
-                rl8Var.b(true);
-                return;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof x70) {
+                x70 x70Var = (x70) obj;
+                if (km8.c(this.a, x70Var.a) && this.b == x70Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((km8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return uv6.p(sb, this.b, "}");
     }
 }

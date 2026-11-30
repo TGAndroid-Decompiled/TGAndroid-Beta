@@ -1,3 +1,3 @@
 package defpackage;
-public final class i7d extends RuntimeException {
+public interface i7d extends j7d {
 }

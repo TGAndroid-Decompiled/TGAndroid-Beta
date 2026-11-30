@@ -1,477 +1,80 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class rc0 extends Drawable {
-    public static final int[][] L = {new int[]{-636796, -1090751, -612560, -35006}, new int[]{-693938, -690388, -11246, -22717}, new int[]{-8160001, -5217281, -36183, -1938945}, new int[]{-16133536, -10560448, -4070106, -8331477}, new int[]{-10569989, -14692629, -12191817, -14683687}, new int[]{-11694593, -13910017, -14622003, -15801871}, new int[]{-439392, -304000, -19910, -98718}};
-    public boolean A;
-    public boolean B;
-    public int C;
-    public int D;
-    public int E;
-    public int F;
-    public boolean G;
-    public int H;
-    public int I;
-    public int J;
-    public Drawable K;
-    public final TextPaint a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public g35 f;
-    public boolean g;
-    public StaticLayout h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-    public boolean m;
-    public byte n;
-    public float o;
-    public float p;
-    public final StringBuilder q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public LinearGradient v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public final wqb z;
+import android.opengl.GLES20;
+public class rc0 {
+    public int a;
+    public int b;
+    public int c;
 
-    public rc0(wqb wqbVar) {
-        this.p = 1.0f;
-        this.q = new StringBuilder(5);
-        this.r = -1;
-        this.w = true;
-        this.x = false;
-        this.y = 255;
-        this.z = wqbVar;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setTypeface(hm.o());
-        textPaint.setTextSize(hm.L(18.0f));
-    }
-
-    public static void a(String str, String str2, String str3, StringBuilder sb) {
-        sb.setLength(0);
-        if (str3 != null) {
-            sb.append(str3);
+    public rc0(String str, String str2) {
+        int l = rq9.l(35633, str);
+        this.b = l;
+        int l2 = rq9.l(35632, str2);
+        this.c = l2;
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, l);
+        GLES20.glAttachShader(glCreateProgram, l2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            this.a = glCreateProgram;
+            int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
+            GLES20.glUseProgram(glCreateProgram);
+            GLES20.glUniform1i(glGetUniformLocation, 0);
             return;
         }
-        if (str != null && str.length() > 0) {
-            sb.append(t(str));
-        }
-        if (str2 != null && str2.length() > 0) {
-            int lastIndexOf = str2.lastIndexOf(32);
-            if (lastIndexOf >= 0) {
-                str2 = str2.substring(lastIndexOf + 1);
-            }
-            sb.append("\u200c");
-            sb.append(t(str2));
-        } else if (str != null && str.length() > 0) {
-            for (int length = str.length() - 1; length >= 0; length--) {
-                if (str.charAt(length) == ' ' && length != str.length() - 1 && str.charAt(length + 1) != ' ') {
-                    int length2 = sb.length();
-                    sb.append("\u200c");
-                    sb.append(t(str.substring(length2)));
-                    return;
-                }
-            }
-        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        wtb.i(b00.i("Unable to link program: ", glGetProgramInfoLog));
+        throw null;
     }
 
-    public static int c(long j) {
-        return brb.w0(null, brb.p8[d(j)], false);
-    }
-
-    public static int d(long j) {
-        return (int) Math.abs(j % brb.p8.length);
-    }
-
-    public static int e(int i) {
-        float[] N0 = brb.N0(5);
-        Color.colorToHSV(i, N0);
-        int i2 = (int) N0[0];
-        if (i2 >= 345 || i2 < 29) {
-            return 0;
-        }
-        if (i2 < 67) {
-            return 1;
-        }
-        if (i2 < 140) {
-            return 3;
-        }
-        if (i2 < 199) {
-            return 4;
-        }
-        if (i2 < 234) {
-            return 5;
-        }
-        if (i2 < 301) {
-            return 2;
-        }
-        return 6;
-    }
-
-    public static String t(String str) {
-        ArrayList j = uw3.j(str, null);
-        if (!j.isEmpty() && ((sw3) j.get(0)).a == 0) {
-            return str.substring(0, ((sw3) j.get(0)).b);
-        }
-        return str.substring(0, str.offsetByCodePoints(0, Math.min(str.codePointCount(0, str.length()), 1)));
-    }
-
-    public final int b() {
-        boolean z = this.g;
-        int i = this.d;
-        if (z) {
-            int i2 = 0;
-            zqb i3 = brb.I.i(false);
-            arb arbVar = brb.I;
-            if (i3 != null) {
-                i2 = i3.c;
-            }
-            return brb.B(arbVar, i2, i);
-        }
-        return i;
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rc0.draw(android.graphics.Canvas):void");
-    }
-
-    public final void f(int i) {
-        boolean z;
-        this.n = i;
-        boolean z2 = false;
-        this.x = false;
-        this.c = false;
-        this.b = false;
-        if (i == 13) {
-            int w0 = brb.w0(null, brb.P9, false);
-            this.e = w0;
-            this.d = w0;
-        } else {
-            wqb wqbVar = this.z;
-            if (i == 2) {
-                int v0 = brb.v0(brb.N7, wqbVar);
-                this.e = v0;
-                this.d = v0;
-            } else if (i != 27 && i != 12 && i != 1 && i != 14) {
-                if (i == 20) {
-                    this.x = true;
-                    this.b = true;
-                    this.d = brb.v0(brb.Yk, wqbVar);
-                    this.e = brb.v0(brb.Zk, wqbVar);
-                } else if (i == 3) {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(5L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(5L)], wqbVar);
-                } else if (i == 25) {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(2L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(2L)], wqbVar);
-                } else if (i == 26) {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(1L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(1L)], wqbVar);
-                } else if (i == 4) {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(5L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(5L)], wqbVar);
-                } else if (i == 5) {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(4L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(4L)], wqbVar);
-                } else if (i != 6 && i != 23) {
-                    if (i != 7 && i != 24) {
-                        if (i == 8) {
-                            this.b = true;
-                            this.d = brb.v0(brb.p8[d(0L)], wqbVar);
-                            this.e = brb.v0(brb.q8[d(0L)], wqbVar);
-                        } else if (i == 9) {
-                            this.b = true;
-                            this.d = brb.v0(brb.p8[d(6L)], wqbVar);
-                            this.e = brb.v0(brb.q8[d(6L)], wqbVar);
-                        } else if (i == 10) {
-                            this.b = true;
-                            this.d = brb.v0(brb.p8[d(5L)], wqbVar);
-                            this.e = brb.v0(brb.q8[d(5L)], wqbVar);
-                        } else if (i == 17) {
-                            this.b = true;
-                            this.d = brb.v0(brb.p8[d(5L)], wqbVar);
-                            this.e = brb.v0(brb.q8[d(5L)], wqbVar);
-                        } else if (i == 21) {
-                            this.c = true;
-                            g35 g35Var = this.f;
-                            if (g35Var == null) {
-                                g35Var = new g35();
-                                this.f = g35Var;
-                            }
-                            g35Var.d(-8160001, -5217281, -36183, -1938945);
-                        } else if (i == 22) {
-                            this.c = true;
-                            g35 g35Var2 = this.f;
-                            if (g35Var2 == null) {
-                                g35Var2 = new g35();
-                                this.f = g35Var2;
-                            }
-                            g35Var2.d(-11694593, -13910017, -14622003, -15801871);
-                        } else {
-                            this.b = true;
-                            this.d = brb.v0(brb.p8[d(4L)], wqbVar);
-                            this.e = brb.v0(brb.q8[d(4L)], wqbVar);
-                        }
-                    } else {
-                        this.b = true;
-                        this.d = brb.v0(brb.p8[d(1L)], wqbVar);
-                        this.e = brb.v0(brb.q8[d(1L)], wqbVar);
+    public static rc0 a(int i, byte[] bArr) {
+        ?? obj = new Object();
+        obj.a = bArr;
+        obj.b = Math.min(i, bArr.length);
+        if (obj.b() == -1590787827) {
+            obj.c();
+            obj.b();
+            int b = obj.b();
+            if (!obj.d && b > 0) {
+                int b2 = obj.b();
+                obj.c();
+                int b3 = obj.b();
+                obj.b();
+                if (!obj.d && b2 >= 0) {
+                    long j = obj.c + b2;
+                    if (j <= i) {
+                        int i2 = (int) j;
+                        return new rc0(b3, i2, i - i2);
                     }
-                } else {
-                    this.b = true;
-                    this.d = brb.v0(brb.p8[d(3L)], wqbVar);
-                    this.e = brb.v0(brb.q8[d(3L)], wqbVar);
+                    return null;
                 }
-            } else {
-                this.b = true;
-                this.d = brb.v0(brb.K7, wqbVar);
-                this.e = brb.v0(brb.L7, wqbVar);
+                return null;
             }
+            return null;
         }
-        byte b = this.n;
-        if (b != 2 && b != 1 && b != 20 && b != 21 && b != 27 && b != 12 && b != 14) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.g = z;
-        if (b == 13 || b == 2 || b == 27 || b == 12 || b == 1 || b == 14 || b == 20) {
-            z2 = true;
-        }
-        this.G = z2;
-        this.H = this.d;
-        this.I = this.e;
-        this.J = asb.b;
+        return null;
     }
 
-    public final void g(int i) {
-        this.b = false;
-        this.c = false;
-        this.e = i;
-        this.d = i;
-        this.g = false;
+    public final void b() {
+        GLES20.glDeleteProgram(this.a);
+        GLES20.glDeleteShader(this.b);
+        GLES20.glDeleteShader(this.c);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(int i, int i2) {
-        this.b = true;
-        this.c = false;
-        this.d = i;
-        this.e = i2;
-        this.g = false;
-    }
-
-    public final void i(long j, String str, String str2) {
-        j(j, str, str2, null);
-    }
-
-    public final void j(long j, String str, String str2, Integer num) {
-        boolean z = true;
-        this.A = true;
-        this.b = true;
-        this.c = false;
-        if (num != null) {
-            r(num.intValue());
-        } else {
-            int i = brb.p8[d(j)];
-            wqb wqbVar = this.z;
-            this.d = brb.v0(i, wqbVar);
-            this.e = brb.v0(brb.q8[d(j)], wqbVar);
-            this.C = d(j);
-            this.D = this.d;
-            this.E = this.e;
-            this.B = true;
-            this.F = asb.b;
-        }
-        if (j != 5) {
-            z = false;
-        }
-        this.g = z;
-        this.n = (byte) 0;
-        this.m = false;
-        if (str == null || str.length() == 0) {
-            str = str2;
-            str2 = null;
-        }
-        a(str, str2, null, this.q);
-    }
-
-    public final void k(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            q((TLRPC.User) tLObject);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            p((TLRPC.Chat) tLObject);
-        } else if (tLObject instanceof TLRPC.ChatInvite) {
-            m((TLRPC.ChatInvite) tLObject);
-        }
-    }
-
-    public final void l(TLRPC.Chat chat) {
-        p(chat);
-    }
-
-    public final void m(TLRPC.ChatInvite chatInvite) {
-        Integer num;
-        String str = chatInvite.title;
-        TLRPC.Chat chat = chatInvite.chat;
-        if (chat != null && chat.color != null) {
-            num = Integer.valueOf(de2.F(chat));
-        } else {
-            num = null;
-        }
-        j(0L, str, null, num);
-    }
-
-    public final void n(TLRPC.User user) {
-        q(user);
-    }
-
-    public final void o(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            q((TLRPC.User) tLObject);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            p((TLRPC.Chat) tLObject);
-        } else if (tLObject instanceof TLRPC.ChatInvite) {
-            m((TLRPC.ChatInvite) tLObject);
-        }
-    }
-
-    public final void p(TLRPC.Chat chat) {
-        Integer num;
-        if (chat != null) {
-            long j = chat.id;
-            String str = chat.title;
-            if (chat.color != null) {
-                num = Integer.valueOf(de2.F(chat));
-            } else {
-                num = null;
-            }
-            j(j, str, null, num);
-        }
-    }
-
-    public final void q(TLRPC.User user) {
-        Integer num;
-        if (user != null) {
-            long j = user.id;
-            String str = user.first_name;
-            String str2 = user.last_name;
-            if (user.color != null) {
-                num = Integer.valueOf(nec.f(user));
-            } else {
-                num = null;
-            }
-            j(j, str, str2, num);
-            this.m = nec.z(user);
-        }
-    }
-
-    public final void r(int i) {
-        g35 g35Var = this.f;
-        if (g35Var != null) {
-            this.b = false;
-            this.c = true;
-        } else {
-            this.b = true;
-            this.c = false;
-        }
-        int[][] iArr = L;
-        wqb wqbVar = this.z;
-        if (i >= 14) {
-            ye7 t1 = ye7.t1(aec.t0);
-            pe7 pe7Var = t1.F3;
-            if (pe7Var != null && pe7Var.d(i) != null) {
-                int f = t1.F3.d(i).f();
-                if (this.f != null) {
-                    int[] iArr2 = iArr[e(f)];
-                    this.f.d(iArr2[0], iArr2[1], iArr2[2], iArr2[3]);
-                    return;
-                }
-                this.d = brb.v0(brb.p8[e(f)], wqbVar);
-                this.e = brb.v0(brb.q8[e(f)], wqbVar);
-            } else if (this.f != null) {
-                int[] iArr3 = iArr[d(i)];
-                this.f.d(iArr3[0], iArr3[1], iArr3[2], iArr3[3]);
-            } else {
-                long j = i;
-                this.d = brb.v0(brb.p8[d(j)], wqbVar);
-                this.e = brb.v0(brb.q8[d(j)], wqbVar);
-            }
-        } else if (g35Var != null) {
-            int[] iArr4 = iArr[d(i)];
-            this.f.d(iArr4[0], iArr4[1], iArr4[2], iArr4[3]);
-        } else {
-            long j2 = i;
-            this.d = brb.v0(brb.p8[d(j2)], wqbVar);
-            this.e = brb.v0(brb.q8[d(j2)], wqbVar);
-        }
-    }
-
-    public final void s(int i) {
-        this.a.setTextSize(i);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.y = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public rc0(int i, TLRPC.User user) {
-        this((wqb) null);
-        this.l = false;
-        if (user != null) {
-            j(user.id, user.first_name, user.last_name, null);
-            this.m = nec.z(user);
-        }
-    }
-
-    public rc0(TLRPC.Chat chat) {
-        this((wqb) null);
-        this.l = false;
-        p(chat);
+    public rc0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
     public rc0() {
-        this((wqb) null);
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
     }
 }

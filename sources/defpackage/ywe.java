@@ -1,17 +1,11 @@
 package defpackage;
-public final class ywe implements et7 {
-    public static final ywe a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface ywe extends List, RandomAccess {
+    ywe zza(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    boolean zza();
+
+    void zzb();
 }

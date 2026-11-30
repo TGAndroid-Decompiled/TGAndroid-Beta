@@ -1,9 +1,13 @@
 package defpackage;
+public final class dk extends d2 implements tx2 {
+    private volatile Object _preHandler;
 
-import android.widget.TextView;
-public final class dk extends n86 {
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public dk() {
+        super(og5.b);
+        this._preHandler = this;
+    }
+
+    public final void c(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dk.c(java.lang.Throwable):void");
     }
 }

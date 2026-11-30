@@ -1,17 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class km5 extends ActionBarLayout {
-    public final zg0 z1;
+import android.os.IInterface;
+public interface km5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public km5(Activity activity, zg0 zg0Var) {
-        super(activity, false);
-        this.z1 = zg0Var;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override
-    public final my0 getBottomSheet() {
-        return ((my0[]) this.z1.b)[0];
-    }
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

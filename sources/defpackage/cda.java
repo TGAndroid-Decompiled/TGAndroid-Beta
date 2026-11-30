@@ -1,27 +1,29 @@
 package defpackage;
-public final class cda {
-    public final String a;
 
-    public cda(String str) {
-        str.getClass();
-        this.a = str;
+import org.telegram.ui.SessionsActivity;
+public final class cda implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
+
+    public cda(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.n0(z);
+                return;
+            default:
+                sessionsActivity.n0(z);
+                return;
         }
-        if ((obj instanceof cda) && pt5.a(this.a, ((cda) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

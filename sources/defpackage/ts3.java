@@ -1,7 +1,10 @@
 package defpackage;
-
-import android.os.Handler;
 public final class ts3 {
-    public Handler a;
-    public vs3 b;
+    public final int a;
+    public final int b;
+
+    public ts3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

@@ -1,31 +1,16 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.graphics.drawable.Drawable;
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
 import org.telegram.ui.PhotoViewer;
-public final class pc8 implements kfc {
-    public final byte a;
-    public final PhotoViewer b;
-
-    public pc8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-    }
-
+public final class pc8 implements ValueAnimator.AnimatorUpdateListener {
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
-                return;
-            default:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.w(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
-                return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        a21 a21Var;
+        Drawable[] drawableArr = PhotoViewer.d9;
+        w21 w21Var = w21.x;
+        if (w21Var != null && (a21Var = w21Var.e) != null) {
+            a21Var.updatePosition();
         }
     }
 }

@@ -1,15 +1,14 @@
 package defpackage;
+public final class jub {
+    public long a;
+    public final long b;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class jub {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+    public jub(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

@@ -1,22 +1,10 @@
 package defpackage;
 public final class ird {
-    public static final ird c;
-    public static final ird d;
-    public final boolean a;
-    public final RuntimeException b;
+    public static final ird c = new Object();
+    public volatile Thread a;
+    public volatile ird b;
 
-    static {
-        if (asd.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new ird(false, null);
-        c = new ird(true, null);
-    }
-
-    public ird(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    public ird() {
+        ord.h.d(this, Thread.currentThread());
     }
 }

@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class vba implements View.OnClickListener {
-    public final b02 a;
-    public final TLRPC.TL_authorization b;
-    public final yba c;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class vba {
+    public static final vba b = new vba(new HashSet());
+    public static final String c;
+    public final aq5 a;
 
-    public vba(yba ybaVar, b02 b02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = ybaVar;
-        this.a = b02Var;
-        this.b = tL_authorization;
+    static {
+        String str = xec.a;
+        c = "0";
     }
 
-    @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.encrypted_requests_disabled = !r3.h;
-        this.c.F0();
+    public vba(HashSet hashSet) {
+        this.a = aq5.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vba)) {
+            return false;
+        }
+        return this.a.equals(((vba) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

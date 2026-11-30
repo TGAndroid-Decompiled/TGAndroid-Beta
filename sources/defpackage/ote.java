@@ -1,17 +1,14 @@
 package defpackage;
-public final class ote implements et7 {
-    public static final ote a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class ote {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.qy5 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ote.a(qy5, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

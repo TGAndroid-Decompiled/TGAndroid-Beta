@@ -1,17 +1,9 @@
 package defpackage;
-public final class hse implements et7 {
-    public static final hse a = new Object();
 
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+public abstract class hse {
+    public static ebd a(Context context) {
+        vye.h(context);
+        return new ebd(context, new Object());
     }
 }

@@ -1,168 +1,114 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fa1 extends dbc {
-    public static final int b = 0;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class fa1 implements Runnable {
+    public final byte a;
+    public final na1 b;
 
-    static {
-        dbc.h(new dbc());
+    public fa1(na1 na1Var, byte b) {
+        this.a = b;
+        this.b = na1Var;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        int i;
-        String str;
-        byte b2;
-        boolean z2;
-        SpannableString spannableString;
-        int i2;
-        boolean z3;
-        ?? r12;
-        int i3;
-        ha1 ha1Var = (ha1) ebcVar.H;
-        ga1 ga1Var = (ga1) view;
-        View.OnClickListener onClickListener = ebcVar.E;
-        int i4 = ga1Var.a;
-        jd0 jd0Var = ga1Var.b;
-        rx8 rx8Var = ga1Var.d;
-        ImageView imageView = ga1Var.c;
-        boolean z4 = ha1Var.e;
-        ArrayList arrayList = ha1Var.c;
-        ArrayList arrayList2 = ha1Var.b;
-        if (z4) {
-            i = 2131231920;
-        } else {
-            i = 2131231776;
-        }
-        imageView.setImageResource(i);
-        TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        if (nd6.a0) {
-            str = "\u202b";
-        } else {
-            str = "";
-        }
-        if (arrayList.size() == 1) {
-            StringBuilder l = b10.l(str, "  ");
-            b2 = 1;
-            l.append(nd6.t(message.date));
-            spannableString = new SpannableString(l.toString());
-            z2 = false;
-        } else {
-            b2 = 1;
-            z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), nd6.t(message.date)));
-        }
-        byte b3 = ha1Var.d;
-        Object obj = null;
-        if (b3 != 0) {
-            if (b3 != b2) {
-                if (b3 != 2) {
-                    if (b3 == 3) {
-                        Drawable mutate = ga1Var.getContext().getResources().getDrawable(2131231940).mutate();
-                        boolean z5 = z2;
-                        mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                        mutate.setColorFilter(new PorterDuffColorFilter(brb.w0(null, brb.r7, z5), PorterDuff.Mode.MULTIPLY));
-                        spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
+    public final void run() {
+        byte b = this.a;
+        float f = 0.0f;
+        na1 na1Var = this.b;
+        switch (b) {
+            case 0:
+                CameraView cameraView = na1Var.d;
+                if (cameraView != null && cameraView.getCameraSession() != null) {
+                    CameraController.getInstance().stopPreview(na1Var.d.getCameraSession());
+                }
+                gl.d3(new fa1(na1Var, (byte) 5));
+                return;
+            case 1:
+                float f2 = na1Var.a0;
+                if (na1Var.P) {
+                    f = 1.0f;
+                }
+                na1Var.b0 = f;
+                if (f2 != f) {
+                    ValueAnimator valueAnimator = na1Var.Z;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
-                } else {
-                    Drawable mutate2 = ga1Var.getContext().getResources().getDrawable(2131231938).mutate();
-                    mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                    mutate2.setColorFilter(new PorterDuffColorFilter(brb.w0(null, brb.r7, false), PorterDuff.Mode.MULTIPLY));
-                    spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(na1Var.a0, na1Var.b0);
+                    na1Var.Z = ofFloat;
+                    ofFloat.addUpdateListener(new ga1(na1Var, (byte) 0));
+                    na1Var.Z.setDuration(Math.abs(na1Var.a0 - na1Var.b0) * 300.0f);
+                    na1Var.Z.setInterpolator(t43.f);
+                    na1Var.Z.start();
+                    hsa hsaVar = na1Var.c0;
+                    if (hsaVar != null) {
+                        hsaVar.d();
+                    }
+                    boolean z = na1Var.P;
+                    float f3 = na1Var.d0;
+                    if (!z) {
+                        f3 = 1.0f - f3;
+                    }
+                    hsa hsaVar2 = new hsa(new tl4(f3 * 500.0f));
+                    na1Var.c0 = hsaVar2;
+                    hsaVar2.b(new ha1(na1Var, (byte) 0));
+                    na1Var.c0.m = new isa(500.0f);
+                    na1Var.c0.m.a(1.0f);
+                    na1Var.c0.m.b(500.0f);
+                    na1Var.c0.h();
+                    return;
                 }
-            } else {
-                if (ga1Var.h == null) {
-                    Drawable mutate3 = ga1Var.getContext().getResources().getDrawable(2131231938).mutate();
-                    i3 = 0;
-                    mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                    asb.x(rx8Var, mutate3, brb.A6, null, PorterDuff.Mode.MULTIPLY);
-                    ga1Var.h = mutate3;
-                } else {
-                    i3 = 0;
+                return;
+            case 2:
+                if (!na1Var.isFinishing()) {
+                    na1Var.T = null;
+                    na1Var.P = false;
+                    na1Var.f0.run();
+                    if (!na1Var.P) {
+                        gl.e3(new fa1(na1Var, (byte) 1), 500L);
+                        return;
+                    }
+                    return;
                 }
-                spannableString.setSpan(new ImageSpan(ga1Var.h, i3), str.length(), str.length() + 1, 33);
-            }
-            obj = null;
-        } else {
-            if (ga1Var.f == null) {
-                Drawable mutate4 = ga1Var.getContext().getResources().getDrawable(2131231940).mutate();
-                i2 = 0;
-                mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
-                obj = null;
-                asb.x(rx8Var, mutate4, brb.A6, null, PorterDuff.Mode.MULTIPLY);
-                ga1Var.f = mutate4;
-            } else {
-                i2 = 0;
-                obj = null;
-            }
-            spannableString.setSpan(new ImageSpan(ga1Var.f, i2), str.length(), str.length() + 1, 33);
-        }
-        if (ha1Var.a != 0) {
-            StringBuilder sb = new StringBuilder();
-            for (int i5 = 0; i5 < Math.min(3, arrayList2.size()); i5++) {
-                if (i5 > 0) {
-                    sb.append(", ");
+                return;
+            case 3:
+                CameraView cameraView2 = na1Var.d;
+                if (cameraView2 != null) {
+                    na1Var.f0(cameraView2.getTextureView().getBitmap());
+                    return;
                 }
-                sb.append(fh3.t((TLObject) arrayList2.get(i5)));
-            }
-            if (arrayList2.size() > 3) {
-                sb.append(" ");
-                r12 = 0;
-                sb.append(nd6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
-            } else {
-                r12 = 0;
-            }
-            ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(aec.h(i4).f());
-            rx8Var.setAllowEmojiStatus(r12);
-            rx8 rx8Var2 = ga1Var.d;
-            if (!arrayList2.isEmpty()) {
-                obj = arrayList2.get(r12);
-            }
-            rx8Var2.z(obj, null, sb.toString(), spannableString, false, false);
-            jd0Var.setVisibility(r12);
-            rx8Var.r.f();
-            rx8Var.f = true;
-            int min = Math.min(3, arrayList3.size());
-            for (int i6 = 0; i6 < min; i6++) {
-                jd0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
-            }
-            z3 = false;
-            jd0Var.a(false);
-        } else {
-            SpannableString spannableString2 = spannableString;
-            z3 = false;
-            rx8Var.setAllowEmojiStatus(true);
-            rx8 rx8Var3 = ga1Var.d;
-            if (!arrayList2.isEmpty()) {
-                obj = arrayList2.get(0);
-            }
-            rx8Var3.z(obj, null, null, spannableString2, false, false);
-            jd0Var.setVisibility(8);
-            rx8Var.f = false;
+                return;
+            case 4:
+                na1Var.finishFragment();
+                return;
+            case 5:
+                ma1 ma1Var = na1Var.O;
+                if (ma1Var != null) {
+                    ma1Var.q(na1Var.T);
+                }
+                na1Var.finishFragment();
+                return;
+            case 6:
+                na1Var.b0();
+                return;
+            case 7:
+                na1Var.W = new jj3((byte) 29);
+                Context context = a.b;
+                ?? obj = new Object();
+                obj.a = 256;
+                na1Var.X = new af0(new zid(context, (nze) obj));
+                return;
+            default:
+                if (na1Var.h.getTag() != null) {
+                    na1Var.h.setTag(null);
+                    na1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(t43.f).start();
+                    return;
+                }
+                return;
         }
-        imageView.setTag(ha1Var);
-        imageView.setOnClickListener(onClickListener);
-        boolean z6 = ebcVar.e;
-        vh2 vh2Var = ga1Var.e;
-        if (vh2Var == null) {
-            return;
-        }
-        vh2Var.a(z6, z3);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new ga1(context, i);
     }
 }

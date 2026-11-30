@@ -1,12 +1,54 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class fb6 extends CharacterStyle {
-    public final float a = 0.75f;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+public final class fb6 implements Runnable {
+    public final byte a;
+    public final Surface b;
+    public final SurfaceTexture c;
+
+    public fb6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    return;
+                }
+                return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 3:
+                gl.d3(new fb6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+        }
     }
 }

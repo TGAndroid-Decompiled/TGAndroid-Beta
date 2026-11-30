@@ -1,40 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class ue implements DialogInterface.OnDismissListener {
+public final class ue implements Runnable {
     public final byte a;
-    public final Runnable b;
+    public final gfc b;
+    public final long c;
 
-    public ue(Runnable runnable, byte b) {
+    public ue(gfc gfcVar, long j, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = gfcVar;
+        this.c = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        long j = this.c;
+        gfc gfcVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                runnable.run();
+                gfcVar.a(Long.valueOf(j));
                 return;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+                gfcVar.a(Long.valueOf(j));
                 return;
         }
     }

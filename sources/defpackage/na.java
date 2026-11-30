@@ -1,284 +1,82 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class na extends wh0 {
-    public final tb3 h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final short l;
-    public final short m;
-    public final float n;
-    public final float o;
-    public final kq5 p;
-    public final vjb q;
-    public float r;
-    public int s;
-    public int t;
-    public long u;
-    public do6 v;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class na extends FrameLayout {
+    public final qoa a;
+    public final ImageView b;
 
-    public na(u4c u4cVar, int[] iArr, tb3 tb3Var, long j, long j2, long j3, kq5 kq5Var) {
-        super(0, u4cVar, iArr);
-        if (j3 < j) {
-            rid.f("AdaptiveTrackSelection", "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
-            j3 = j;
-        }
-        this.h = tb3Var;
-        this.i = j * 1000;
-        this.j = j2 * 1000;
-        this.k = j3 * 1000;
-        this.l = (short) 1279;
-        this.m = (short) 719;
-        this.n = 0.7f;
-        this.o = 0.75f;
-        this.p = kq5.q(kq5Var);
-        this.q = vjb.a;
-        this.r = 1.0f;
-        this.t = 0;
-        this.u = -9223372036854775807L;
-    }
-
-    public static void v(ArrayList arrayList, long[] jArr) {
-        long j = 0;
-        for (long j2 : jArr) {
-            j += j2;
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            hq5 hq5Var = (hq5) arrayList.get(i);
-            if (hq5Var != null) {
-                hq5Var.c(new ma(j, jArr[i]));
-            }
-        }
-    }
-
-    public static long y(List list) {
-        if (!list.isEmpty()) {
-            do6 do6Var = (do6) nte.b(list);
-            long j = do6Var.h;
-            if (j != -9223372036854775807L) {
-                long j2 = do6Var.n;
-                if (j2 != -9223372036854775807L) {
-                    return j2 - j;
-                }
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, eo6[] eo6VarArr) {
-        long y;
-        int e;
-        this.q.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        int i = this.s;
-        if (i < eo6VarArr.length && eo6VarArr[i].next()) {
-            eo6 eo6Var = eo6VarArr[this.s];
-            y = eo6Var.c() - eo6Var.a();
-        } else {
-            int length = eo6VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    eo6 eo6Var2 = eo6VarArr[i2];
-                    if (eo6Var2.next()) {
-                        y = eo6Var2.c() - eo6Var2.a();
-                        break;
-                    }
-                    i2++;
-                } else {
-                    y = y(list);
-                    break;
-                }
-            }
-        }
-        long j4 = y;
-        long x = x(j4);
-        int i3 = this.t;
-        if (i3 == 0) {
-            this.t = 1;
-            this.s = w(elapsedRealtime, 0, x);
-            return;
-        }
-        int i4 = this.s;
-        if (list.isEmpty()) {
-            e = -1;
-        } else {
-            e = e(((do6) nte.b(list)).d);
-        }
-        if (e != -1) {
-            i3 = ((do6) nte.b(list)).e;
-            i4 = e;
-        }
-        int w = w(elapsedRealtime, 1, x);
-        if (w != i4 && !a(i4, elapsedRealtime)) {
-            int i5 = (j3 > (-9223372036854775807L) ? 1 : (j3 == (-9223372036854775807L) ? 0 : -1));
-            long j5 = this.i;
-            if (i5 != 0) {
-                if (j4 != -9223372036854775807L) {
-                    j3 -= j4;
-                }
-                j5 = Math.min(((float) j3) * this.o, j5);
-            }
-            if ((w < i4 && j2 < j5) || (w > i4 && j2 >= this.j)) {
-                w = i4;
-            }
-        }
-        if (w != i4) {
-            i3 = 3;
-        }
-        this.t = i3;
-        this.s = w;
-    }
-
-    @Override
-    public final int d() {
-        return this.s;
-    }
-
-    @Override
-    public final void enable() {
-        this.u = -9223372036854775807L;
-        this.v = null;
-    }
-
-    @Override
-    public final int k(long j, List list) {
-        do6 do6Var;
+    public na(Context context, kqb kqbVar) {
+        super(context);
         int i;
-        int i2;
-        this.q.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((do6) nte.b(list)).equals(this.v))) {
-            return list.size();
-        }
-        this.u = elapsedRealtime;
-        if (list.isEmpty()) {
-            do6Var = null;
+        qoa qoaVar = new qoa(context);
+        this.a = qoaVar;
+        qoaVar.setTextSize(16);
+        if (sc6.a0) {
+            i = 5;
         } else {
-            do6Var = (do6) nte.b(list);
+            i = 3;
         }
-        this.v = do6Var;
-        if (list.isEmpty()) {
-            return 0;
-        }
-        int size = list.size();
-        long H = ifc.H(((do6) list.get(size - 1)).h - j, this.r);
-        long j3 = this.k;
-        if (H >= j3) {
-            np4 np4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
-            for (int i3 = 0; i3 < size; i3++) {
-                do6 do6Var2 = (do6) list.get(i3);
-                np4 np4Var2 = do6Var2.d;
-                if (ifc.H(do6Var2.h - j, this.r) >= j3 && np4Var2.k < np4Var.k && (i = np4Var2.B) != -1 && i <= this.m && (i2 = np4Var2.A) != -1 && i2 <= this.l && i < np4Var.B) {
-                    return i3;
-                }
-            }
-        }
-        return size;
+        qoaVar.setGravity(i);
+        int i2 = pqb.L6;
+        nrb.W(qoaVar, i2, kqbVar);
+        qoaVar.setTag(Integer.valueOf(i2));
+        addView(qoaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        qoaVar.l(sc6.M0(2131753588, null), false);
+        Drawable drawable = getResources().getDrawable(2131232578);
+        Drawable drawable2 = getResources().getDrawable(2131232579);
+        int i3 = pqb.N6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        nrb.x(this, drawable, i3, kqbVar, mode);
+        nrb.x(this, drawable2, pqb.k7, kqbVar, mode);
+        imageView.setImageDrawable(new in2(drawable, drawable2));
+        nrb.h(pqb.h5, kqbVar, this);
     }
 
     @Override
-    public final void l() {
-        this.v = null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int measuredWidth;
+        int i5 = i3 - i;
+        qoa qoaVar = this.a;
+        int textHeight = ((i4 - i2) - qoaVar.getTextHeight()) / 2;
+        boolean z2 = sc6.a0;
+        float f = 23.0f;
+        ImageView imageView = this.b;
+        if (z2) {
+            int measuredWidth2 = getMeasuredWidth() - qoaVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f = 68.0f;
+            }
+            M = measuredWidth2 - gl.M(f);
+        } else {
+            if (imageView.getVisibility() == 0) {
+                f = 68.0f;
+            }
+            M = gl.M(f);
+        }
+        qoaVar.layout(M, textHeight, qoaVar.getMeasuredWidth() + M, qoaVar.getMeasuredHeight() + textHeight);
+        if (!sc6.a0) {
+            measuredWidth = gl.M(24.0f);
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - gl.M(24.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
 
     @Override
-    public final int o() {
-        return this.t;
-    }
-
-    @Override
-    public final void q(float f) {
-        this.r = f;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
-    }
-
-    public final int w(long j, int i, long j2) {
-        np4[] np4VarArr;
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int i4 = this.b;
-            np4VarArr = this.d;
-            if (i3 >= i4) {
-                break;
-            }
-            if (j == Long.MIN_VALUE || !a(i3, j)) {
-                np4 np4Var = np4VarArr[i3];
-                int max = Math.max(np4Var.A, np4Var.B);
-                if (!hashMap.containsKey(Integer.valueOf(max))) {
-                    hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
-                    arrayList.add(Integer.valueOf(i3));
-                } else {
-                    Integer num = (Integer) hashMap.get(Integer.valueOf(max));
-                    np4 np4Var2 = np4VarArr[num.intValue()];
-                    boolean z = np4Var2.o;
-                    if ((!z || np4Var.o) && ((!z && np4Var.o) || np4Var.k < np4Var2.k)) {
-                        hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
-                        arrayList.remove(num);
-                        arrayList.add(Integer.valueOf(i3));
-                    }
-                }
-            }
-            i3++;
-        }
-        if (i == 0) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                int intValue = ((Integer) obj).intValue();
-                if (np4VarArr[intValue].o) {
-                    return intValue;
-                }
-            }
-        }
-        int size2 = arrayList.size();
-        int i6 = 0;
-        while (i6 < size2) {
-            Object obj2 = arrayList.get(i6);
-            i6++;
-            i2 = ((Integer) obj2).intValue();
-            np4 np4Var3 = np4VarArr[i2];
-            int i7 = np4Var3.k;
-            if (!np4Var3.o) {
-                if (i7 <= j2) {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        return i2;
-    }
-
-    public final long x(long j) {
-        long j2;
-        long b = (((float) this.h.b()) * this.n) / this.r;
-        kq5 kq5Var = this.p;
-        if (kq5Var.isEmpty()) {
-            return b;
-        }
-        int i = 1;
-        while (i < kq5Var.size() - 1 && ((ma) kq5Var.get(i)).a < b) {
-            i++;
-        }
-        ma maVar = (ma) kq5Var.get(i - 1);
-        ma maVar2 = (ma) kq5Var.get(i);
-        long j3 = maVar.a;
-        return maVar.b + ((((float) (b - j3)) / ((float) (maVar2.a - j3))) * ((float) (maVar2.b - j2)));
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a.measure(km8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+        setMeasuredDimension(size, gl.M(50.0f));
     }
 }

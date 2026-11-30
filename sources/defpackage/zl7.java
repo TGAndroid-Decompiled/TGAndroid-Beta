@@ -1,97 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class zl7 extends Drawable {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final mn d;
-    public boolean e;
+import android.os.Build;
+public abstract class zl7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public zl7(Context context) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new mn(new c97(this, (byte) 7), 200L, r53.g, 0);
-        this.a = b10.e(context, 2131231174);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(hm.N(1.566f));
-        paint.setColor(-1);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Join join = Paint.Join.ROUND;
-        paint.setStrokeJoin(join);
-        paint2.setStyle(style);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStrokeWidth(hm.N(4.5f));
-        paint2.setColor(-65536);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeJoin(join);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-        Drawable drawable = this.a;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.d.d(this.e);
-        if (d > 0.0f) {
-            float N = hm.N(0.783f);
-            float centerX = (bounds.centerX() - hm.L(9.0f)) + N;
-            float centerY = (bounds.centerY() - hm.L(9.0f)) + N;
-            float L = (hm.L(9.0f) + bounds.centerX()) - N;
-            float L2 = (hm.L(9.0f) + bounds.centerY()) - N;
-            if (this.e) {
-                centerX = hm.R1(L, centerX, d);
-                centerY = hm.R1(L2, centerY, d);
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
             } else {
-                L = hm.R1(centerX, L, d);
-                L2 = hm.R1(centerY, L2, d);
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (g11.a) {
+                            yc4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
             }
-            float f = L2;
-            float f2 = centerX;
-            float f3 = centerY;
-            float f4 = L;
-            canvas.drawLine(f2, f3, f4, f, this.c);
-            Paint paint = this.b;
-            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
-            canvas.drawLine(f2, f3, f4, f, paint);
+            str2 = str;
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        canvas.restore();
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return hm.L(24.0f);
+    public static void b(int i, b08 b08Var) {
+        b08Var.K(7);
+        byte[] bArr = b08Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return hm.L(24.0f);
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl7.c(android.content.Context):void");
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public static defpackage.j4 e(defpackage.be1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl7.e(be1):j4");
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static void f(be1 be1Var, i4 i4Var) {
+        int f = be1Var.f(5);
+        be1Var.n(2);
+        if (be1Var.e()) {
+            be1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            be1Var.m();
+        }
+        if (be1Var.e()) {
+            int f2 = be1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (be1Var.e()) {
+                h(be1Var);
+            }
+        }
+    }
+
+    public static void g(be1 be1Var, i4 i4Var) {
+        be1Var.n(2);
+        boolean e = be1Var.e();
+        int f = be1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            be1Var.n(2);
+            if (be1Var.e()) {
+                be1Var.n(5);
+            }
+            if (e) {
+                be1Var.n(24);
+            } else {
+                if (be1Var.e()) {
+                    if (!be1Var.e()) {
+                        be1Var.n(4);
+                    }
+                    i4Var.c = be1Var.f(6) + 1;
+                }
+                be1Var.n(4);
+            }
+        }
+        if (be1Var.e()) {
+            be1Var.n(3);
+            if (be1Var.e()) {
+                h(be1Var);
+            }
+        }
+    }
+
+    public static void h(be1 be1Var) {
+        int f = be1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            be1Var.n(f << 3);
+            return;
+        }
+        throw e08.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

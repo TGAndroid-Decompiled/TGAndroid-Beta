@@ -1,48 +1,98 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class jfd implements rmd {
-    public transient fdd a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            lfd lfdVar = (lfd) this;
-            e3 e3Var2 = new e3(lfdVar, lfdVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jfd extends s6d implements ufd {
+    public final Bundle Z(String str, String str2, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(9);
+        X.writeString(str);
+        X.writeString(str2);
+        int i = rgd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 12);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public final Set b() {
-        fdd fddVar = this.a;
-        if (fddVar == null) {
-            lfd lfdVar = (lfd) this;
-            fdd fddVar2 = new fdd(lfdVar, lfdVar.c);
-            this.a = fddVar2;
-            return fddVar2;
-        }
-        return fddVar;
+    public final Bundle a0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        Parcel Y = Y(X, 3);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rmd)) {
-            return false;
-        }
-        return a().equals(((jfd) ((rmd) obj)).a());
+    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        int i2 = rgd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 8);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public final int hashCode() {
-        return ((rq2) ((e3) a()).d).hashCode();
+    public final Bundle c0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        Parcel Y = Y(X, 4);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle;
     }
 
-    public final String toString() {
-        return ((rq2) ((e3) a()).d).toString();
+    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        int i2 = rgd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 11);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle2;
+    }
+
+    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        int i2 = rgd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        X.writeInt(1);
+        bundle2.writeToParcel(X, 0);
+        Parcel Y = Y(X, 901);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle3 = (Bundle) rgd.a(Y);
+        Y.recycle();
+        return bundle3;
     }
 }

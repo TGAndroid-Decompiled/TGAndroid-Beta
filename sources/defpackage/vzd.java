@@ -1,17 +1,32 @@
 package defpackage;
-public final class vzd implements et7 {
-    public static final vzd a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+import java.util.Arrays;
+public final class vzd {
+    public final adf a;
+    public final Boolean b;
+    public final bkf c;
+
+    public vzd(ewd ewdVar) {
+        this.a = (adf) ewdVar.b;
+        this.b = (Boolean) ewdVar.c;
+        this.c = (bkf) ewdVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof vzd)) {
+            return false;
+        }
+        vzd vzdVar = (vzd) obj;
+        if (txe.a(this.a, vzdVar.a) && txe.a(this.b, vzdVar.b) && txe.a(null, null) && txe.a(this.c, vzdVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

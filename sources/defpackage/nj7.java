@@ -1,68 +1,80 @@
 package defpackage;
+public final class nj7 implements jv3 {
+    public String e;
+    public o4c f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final b08 a = new b08(2, new byte[15]);
+    public final be1 b = new be1();
+    public final b08 c = new b08();
+    public final rz0 p = new rz0();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-public final class nj7 {
-    public final Paint a;
-    public final oj7 b;
-    public final oj7 c;
-    public final oj7 d;
-    public final mj7 e;
-    public final mj7 f;
-    public final float[] g;
-    public byte h;
-    public float i;
-
-    public nj7() {
-        Paint paint = new Paint();
-        this.a = paint;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new oj7(tileMode);
-        this.c = new oj7(tileMode);
-        this.d = new oj7(Shader.TileMode.REPEAT);
-        this.e = new mj7(2131624357);
-        this.f = new mj7(2131624356);
-        this.g = new float[4];
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+    @Override
+    public final void b(defpackage.b08 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj7.b(b08):void");
     }
 
-    public final Paint a(Bitmap bitmap, Bitmap bitmap2, Bitmap bitmap3, int i, int i2) {
-        oj7 oj7Var = this.b;
-        boolean b = oj7Var.b(bitmap);
-        oj7 oj7Var2 = this.d;
-        boolean b2 = b | oj7Var2.b(bitmap2);
-        Paint paint = this.a;
-        if (i2 >= 0) {
-            oj7 oj7Var3 = this.c;
-            if ((b2 | oj7Var3.b(bitmap3)) || this.h != 1) {
-                this.h = (byte) 1;
-                mj7 mj7Var = this.e;
-                mj7Var.a.setInputBuffer("shaderPattern", oj7Var2.d);
-                mj7Var.a.setInputBuffer("shaderGradient", oj7Var.d);
-                mj7Var.a.setInputBuffer("shaderGradientSoftLight", oj7Var3.d);
-                mj7Var.a.setFloatUniform("transformGradient", mj7Var.b);
-                mj7Var.a.setFloatUniform("transformPattern", mj7Var.c);
-                paint.setShader(mj7Var.a);
-                return paint;
-            }
-        } else {
-            float a = owe.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
-            if (b2 || this.i != a || this.h != 2) {
-                this.h = (byte) 2;
-                this.i = a;
-                mj7 mj7Var2 = this.f;
-                mj7Var2.a.setInputBuffer("shaderPattern", oj7Var2.d);
-                mj7Var2.a.setInputBuffer("shaderGradient", oj7Var.d);
-                mj7Var2.a.setFloatUniform("intensity", a);
-                mj7Var2.a.setFloatUniform("transformGradient", mj7Var2.b);
-                mj7Var2.a.setFloatUniform("transformPattern", mj7Var2.c);
-                paint.setShader(mj7Var2.a);
-                return paint;
+    @Override
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
             }
         }
-        return paint;
+    }
+
+    @Override
+    public final void h(p84 p84Var, b9c b9cVar) {
+        b9cVar.a();
+        b9cVar.b();
+        this.e = b9cVar.e;
+        b9cVar.b();
+        this.f = p84Var.e0(b9cVar.d, 1);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

@@ -4,258 +4,250 @@ import android.content.Context;
 import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class mla extends c99 {
+public class mla extends t89 {
     public final Context c;
-    public final byte d;
-    public boolean e;
-    public final zla f;
+    public boolean d;
+    public ce4 e;
+    public final sla f;
 
-    public mla(zla zlaVar, Context context, int i) {
-        this.f = zlaVar;
+    public mla(sla slaVar, Context context) {
+        this.f = slaVar;
         this.c = context;
-        this.d = i;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return true;
+    public boolean D(na9 na9Var) {
+        return false;
     }
 
     @Override
-    public final String F(int i) {
-        ArrayList arrayList = this.f.w1[this.d].e;
+    public final boolean E(l99 l99Var) {
+        int i;
+        sla slaVar = this.f;
+        if (!slaVar.q0()) {
+            if (this != slaVar.K && slaVar.x1(this) == -1) {
+                i = slaVar.t1;
+            } else {
+                i = slaVar.p1[0];
+            }
+            int ceil = (int) Math.ceil(e() / i);
+            if (l99Var.getChildCount() != 0 && l99Var.getChildAt(0).getMeasuredHeight() * ceil > l99Var.getMeasuredHeight()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String F(int i) {
+        ArrayList arrayList = this.f.w1[0].e;
         if (!arrayList.isEmpty()) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (i <= ((zka) arrayList.get(i2)).b) {
-                    return ((zka) arrayList.get(i2)).a;
+                if (i <= ((ska) arrayList.get(i2)).b) {
+                    return ((ska) arrayList.get(i2)).a;
                 }
             }
-            return ((zka) b10.g(1, arrayList)).a;
+            return ((ska) b00.g(1, arrayList)).a;
         }
         return "";
     }
 
     @Override
-    public final void G(u99 u99Var, float f, int[] iArr) {
-        int measuredHeight = u99Var.getChildAt(0).getMeasuredHeight();
-        float e = f * ((e() * measuredHeight) - (u99Var.getMeasuredHeight() - u99Var.getPaddingTop()));
-        iArr[0] = (int) (e / measuredHeight);
-        iArr[1] = ((int) e) % measuredHeight;
+    public final void G(l99 l99Var, float f, int[] iArr) {
+        int i;
+        int measuredHeight = l99Var.getChildAt(0).getMeasuredHeight();
+        sla slaVar = this.f;
+        if (slaVar.y1(this) == -1 && this != slaVar.L) {
+            int x1 = slaVar.x1(this);
+            int[] iArr2 = slaVar.p1;
+            if (x1 != -1) {
+                i = iArr2[1];
+            } else {
+                i = iArr2[0];
+            }
+        } else {
+            i = slaVar.t1;
+        }
+        int ceil = (int) (Math.ceil(e() / i) * measuredHeight);
+        int measuredHeight2 = l99Var.getMeasuredHeight() - l99Var.getPaddingTop();
+        if (measuredHeight == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
+            return;
+        }
+        float f2 = f * (ceil - measuredHeight2);
+        iArr[0] = ((int) (f2 / measuredHeight)) * i;
+        iArr[1] = ((int) f2) % measuredHeight;
     }
 
     @Override
-    public final void J(u99 u99Var) {
-        if (this.e) {
-            this.e = false;
+    public final float H(l99 l99Var) {
+        int i;
+        sla slaVar = this.f;
+        if (this != slaVar.L && slaVar.y1(this) == -1) {
+            int x1 = slaVar.x1(this);
+            int[] iArr = slaVar.p1;
+            if (x1 != -1) {
+                i = iArr[1];
+            } else {
+                i = iArr[0];
+            }
+        } else {
+            i = slaVar.t1;
+        }
+        int ceil = (int) Math.ceil(e() / i);
+        if (l99Var.getChildCount() != 0) {
+            int measuredHeight = l99Var.getChildAt(0).getMeasuredHeight();
+            View childAt = l99Var.getChildAt(0);
+            int S = RecyclerView.S(childAt);
+            if (S < 0) {
+                return 0.0f;
+            }
+            return (((S / i) * measuredHeight) - (childAt.getTop() - l99Var.getPaddingTop())) / ((ceil * measuredHeight) - (l99Var.getMeasuredHeight() - l99Var.getPaddingTop()));
+        }
+        return 0.0f;
+    }
+
+    @Override
+    public void I() {
+        this.f.n1(0, true);
+    }
+
+    @Override
+    public final void J(l99 l99Var) {
+        if (this.d) {
+            this.d = false;
             int i = 0;
-            for (int i2 = 0; i2 < u99Var.getChildCount() && (i = zla.Q(u99Var.getChildAt(i2))) == 0; i2++) {
+            for (int i2 = 0; i2 < l99Var.getChildCount(); i2++) {
+                View childAt = l99Var.getChildAt(i2);
+                if (childAt instanceof vla) {
+                    i = ((vla) childAt).getMessageId();
+                }
+                if (i != 0) {
+                    break;
+                }
             }
             if (i == 0) {
-                this.f.L(this.d, u99Var, true);
+                this.f.L(0, l99Var, true);
             }
         }
     }
 
     @Override
     public final void K() {
-        this.e = true;
-        uka P = this.f.P(this.d);
+        this.d = true;
+        nka P = this.f.P(0);
         if (P != null) {
-            zla.m1(P, null, false);
+            sla.m1(P, null, false);
         }
     }
 
+    public int L(int i) {
+        return this.f.w1[0].m + i;
+    }
+
     @Override
-    public final int b() {
-        int i;
+    public int b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mla.b():int");
+    }
+
+    @Override
+    public int d(int i) {
+        hla[] hlaVarArr = this.f.w1;
+        if (!this.d && hlaVarArr[0].c().size() == 0) {
+            hla hlaVar = hlaVarArr[0];
+            if (!hlaVar.g && hlaVar.l) {
+                return 2;
+            }
+        }
+        hlaVarArr[0].getClass();
+        hlaVarArr[0].c().size();
+        hlaVarArr[0].getClass();
+        return 0;
+    }
+
+    @Override
+    public int e() {
+        return this.f.w1[0].e();
+    }
+
+    @Override
+    public void t(na9 na9Var, int i) {
         int i2;
-        ola[] olaVarArr = this.f.w1;
-        byte b = this.d;
-        ola olaVar = olaVarArr[b];
-        if (olaVar.o) {
-            return olaVar.e();
-        }
-        if (olaVar.a.size() == 0 && !olaVarArr[b].g) {
-            return 1;
-        }
-        if (olaVarArr[b].a.size() == 0) {
-            ola olaVar2 = olaVarArr[b];
-            boolean[] zArr = olaVar2.i;
-            if ((!zArr[0] || !zArr[1]) && olaVar2.l) {
-                return 0;
-            }
-        }
-        if (olaVarArr[b].e() == 0) {
-            int size = olaVarArr[b].c().size() + olaVarArr[b].d();
-            if (size != 0) {
-                ola olaVar3 = olaVarArr[b];
-                boolean[] zArr2 = olaVar3.i;
-                if (!zArr2[0] || !zArr2[1]) {
-                    boolean z = olaVar3.r;
-                    if (z) {
-                        i = olaVar3.u;
-                    } else {
-                        i = olaVar3.n;
-                    }
-                    if (i != 0) {
-                        if (z) {
-                            i2 = olaVar3.u;
-                        } else {
-                            i2 = olaVar3.n;
-                        }
-                        return i2 + size;
-                    }
-                    return size + 1;
-                }
-                return size;
-            }
-            return size;
-        }
-        return Math.max(olaVarArr[b].e(), olaVarArr[b].c().size() + olaVarArr[b].d());
-    }
-
-    @Override
-    public final int d(int i) {
-        ola[] olaVarArr = this.f.w1;
-        byte b = this.d;
-        if (olaVarArr[b].c.size() == 0 && !olaVarArr[b].g) {
-            return 9;
-        }
-        ola olaVar = olaVarArr[b];
-        int i2 = olaVar.m;
-        if (i >= i2 && i < olaVar.a.size() + i2) {
-            if (b != 2 && b != 4) {
-                return 7;
-            }
-            return 10;
-        }
-        return 8;
-    }
-
-    @Override
-    public final int e() {
-        return this.f.w1[this.d].e();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
         boolean z;
         char c;
-        boolean z2;
-        char c2;
-        zla zlaVar = this.f;
-        long j = zlaVar.m1;
-        SparseArray[] sparseArrayArr = zlaVar.c1;
-        ola olaVar = zlaVar.w1[this.d];
-        ArrayList arrayList = olaVar.a;
-        int i2 = xa9Var.f;
-        View view = xa9Var.a;
-        boolean z3 = false;
-        if (i2 != 7) {
-            if (i2 == 10 && (view instanceof pha)) {
-                pha phaVar = (pha) view;
-                s67 s67Var = (s67) arrayList.get(i - olaVar.m);
-                if (i != arrayList.size() - 1) {
-                    z2 = true;
+        sla slaVar = this.f;
+        int[] iArr = slaVar.p1;
+        hla[] hlaVarArr = slaVar.w1;
+        if (na9Var.f == 0) {
+            ArrayList c2 = hlaVarArr[0].c();
+            int d = i - hlaVarArr[0].d();
+            View view = na9Var.a;
+            if (view instanceof vla) {
+                vla vlaVar = (vla) view;
+                int messageId = vlaVar.getMessageId();
+                boolean z2 = true;
+                if (this == slaVar.K) {
+                    i2 = iArr[0];
+                } else if (slaVar.x1(this) != -1) {
+                    i2 = iArr[1];
                 } else {
-                    z2 = false;
+                    i2 = slaVar.t1;
                 }
-                phaVar.f(s67Var, z2);
-                if (zlaVar.F1) {
-                    if (s67.B0(s67Var.k) == j) {
-                        c2 = 0;
+                if (d >= 0 && d < c2.size()) {
+                    y57 y57Var = (y57) c2.get(d);
+                    if (y57Var.e1() == messageId) {
+                        z = true;
                     } else {
-                        c2 = 1;
+                        z = false;
                     }
-                    if (sparseArrayArr[c2].indexOfKey(s67Var.e1()) >= 0) {
-                        z3 = true;
+                    if (slaVar.F1) {
+                        SparseArray[] sparseArrayArr = slaVar.c1;
+                        if (y57.B0(y57Var.k) == slaVar.m1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(y57Var.e1()) < 0) {
+                            z2 = false;
+                        }
+                        vlaVar.i(z2, z);
+                    } else {
+                        vlaVar.i(false, z);
                     }
-                    phaVar.e(z3, !zlaVar.e1);
+                    vlaVar.k(i2, y57Var, false);
                     return;
                 }
-                phaVar.e(false, !zlaVar.e1);
+                vlaVar.k(i2, null, false);
+                vlaVar.i(false, false);
             }
-        } else if (!(view instanceof tha)) {
-        } else {
-            tha thaVar = (tha) view;
-            s67 s67Var2 = (s67) arrayList.get(i - olaVar.m);
-            if (i != arrayList.size() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            thaVar.c(s67Var2, z);
-            if (zlaVar.F1) {
-                if (s67.B0(s67Var2.k) == j) {
-                    c = 0;
-                } else {
-                    c = 1;
-                }
-                if (sparseArrayArr[c].indexOfKey(s67Var2.e1()) >= 0) {
-                    z3 = true;
-                }
-                thaVar.b(z3, !zlaVar.e1);
-                return;
-            }
-            thaVar.b(false, !zlaVar.e1);
         }
     }
 
     @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View yh4Var;
-        zla zlaVar = this.f;
-        xl4 xl4Var = zlaVar.E;
-        ArrayList arrayList = zlaVar.J0;
-        wqb wqbVar = zlaVar.I1;
+    public na9 x(ViewGroup viewGroup, int i) {
+        sla slaVar = this.f;
+        kqb kqbVar = slaVar.I1;
         Context context = this.c;
-        if (i != 7) {
-            byte b = this.d;
-            if (i != 8) {
-                if (i != 9) {
-                    if (b == 4 && !arrayList.isEmpty()) {
-                        View view2 = (View) arrayList.get(0);
-                        arrayList.remove(0);
-                        ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
-                        yh4Var = view2;
-                        if (viewGroup2 != null) {
-                            viewGroup2.removeView(view2);
-                            yh4Var = view2;
-                        }
-                    } else {
-                        yh4Var = new yh4(this, context, wqbVar, (byte) 2);
-                    }
-                    pha phaVar = (pha) yh4Var;
-                    phaVar.setGlobalGradientView(xl4Var);
-                    view = yh4Var;
-                    if (b == 4) {
-                        zlaVar.K0.add(phaVar);
-                        view = yh4Var;
-                    }
-                } else {
-                    cj G = zla.G(b, zlaVar.m1, wqbVar, context);
-                    G.setLayoutParams(new ja9(-1, -1));
-                    return new xa9(G);
-                }
-            } else {
-                xl4 xl4Var2 = new xl4(context, wqbVar);
-                if (b == 2) {
-                    xl4Var2.setViewType(4);
-                } else {
-                    xl4Var2.setViewType(3);
-                }
-                xl4Var2.x = false;
-                xl4Var2.setIsSingleCell(true);
-                xl4Var2.setGlobalGradientView(xl4Var);
-                view = xl4Var2;
-            }
-        } else {
-            tha thaVar = new tha(0, wqbVar, context);
-            thaVar.setGlobalGradientView(xl4Var);
-            view = thaVar;
+        if (i != 0 && i != 19) {
+            bi G = sla.G(0, slaVar.m1, kqbVar, context);
+            G.setLayoutParams(new z99(-1, -1));
+            return new na9(G);
         }
-        return ow6.h(view, view, -1, -2);
+        if (this.e == null) {
+            this.e = new ce4(viewGroup.getContext(), kqbVar);
+        }
+        vla vlaVar = new vla(context, this.e, slaVar.y1.getCurrentAccount());
+        if (i == 19) {
+            vlaVar.x0 = true;
+        }
+        vlaVar.setGradientView(slaVar.E);
+        if (slaVar.x1(this) != -1) {
+            vlaVar.e0 = true;
+        }
+        vlaVar.setLayoutParams(new z99(-1, -2));
+        return new na9(vlaVar);
     }
 }

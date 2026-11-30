@@ -1,167 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class j84 extends c4 {
-    public static final Parcelable.Creator<j84> CREATOR = new q6e((byte) 23);
-    public final String a;
-    public final byte[] b;
-    public final byte[][] c;
-    public final byte[][] d;
-    public final byte[][] e;
-    public final byte[][] f;
-    public final int[] h;
-    public final byte[][] n;
+import android.widget.TextView;
+import java.io.File;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.Wallet.c;
+public final class j84 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final Object c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public j84(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
-        this.a = str;
-        this.b = bArr;
-        this.c = bArr2;
-        this.d = bArr3;
-        this.e = bArr4;
-        this.f = bArr5;
-        this.h = iArr;
-        this.n = bArr6;
-    }
-
-    public static List b(int[] iArr) {
-        if (iArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(iArr.length);
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = te4.g(iArr[i], i, 1, arrayList);
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static List c(byte[][] bArr) {
-        if (bArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            arrayList.add(Base64.encodeToString(bArr2, 3));
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static void d(StringBuilder sb, String str, byte[][] bArr) {
-        String str2;
-        sb.append(str);
-        sb.append("=");
-        if (bArr == null) {
-            str2 = "null";
-        } else {
-            sb.append("(");
-            int length = bArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                byte[] bArr2 = bArr[i];
-                if (!z) {
-                    sb.append(", ");
-                }
-                sb.append("'");
-                sb.append(Base64.encodeToString(bArr2, 3));
-                sb.append("'");
-                i++;
-                z = false;
-            }
-            str2 = ")";
-        }
-        sb.append(str2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof j84) {
-            j84 j84Var = (j84) obj;
-            if (sbf.a(this.a, j84Var.a) && Arrays.equals(this.b, j84Var.b) && sbf.a(c(this.c), c(j84Var.c)) && sbf.a(c(this.d), c(j84Var.d)) && sbf.a(c(this.e), c(j84Var.e)) && sbf.a(c(this.f), c(j84Var.f)) && sbf.a(b(this.h), b(j84Var.h)) && sbf.a(c(this.n), c(j84Var.n))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String toString() {
-        String sb;
-        StringBuilder l = b10.l("ExperimentTokens", "(");
-        String str = this.a;
-        if (str == null) {
-            sb = "null";
-        } else {
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
-            sb2.append("'");
-            sb2.append(str);
-            sb2.append("'");
-            sb = sb2.toString();
-        }
-        l.append(sb);
-        l.append(", direct=");
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            l.append("null");
-        } else {
-            l.append("'");
-            l.append(Base64.encodeToString(bArr, 3));
-            l.append("'");
-        }
-        l.append(", ");
-        d(l, "GAIA", this.c);
-        l.append(", ");
-        d(l, "PSEUDO", this.d);
-        l.append(", ");
-        d(l, "ALWAYS", this.e);
-        l.append(", ");
-        d(l, "OTHER", this.f);
-        l.append(", ");
-        l.append("weak");
-        l.append("=");
-        int[] iArr = this.h;
-        if (iArr == null) {
-            l.append("null");
-        } else {
-            l.append("(");
-            int length = iArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                int i2 = iArr[i];
-                if (!z) {
-                    l.append(", ");
-                }
-                l.append(i2);
-                i++;
-                z = false;
-            }
-            l.append(")");
-        }
-        l.append(", ");
-        d(l, "directs", this.n);
-        l.append(")");
-        return l.toString();
+    public j84(int i, File file, String str, hd hdVar, boolean[] zArr, String str2, gfc gfcVar, boolean[] zArr2) {
+        this.d = i;
+        this.e = file;
+        this.b = str;
+        this.f = hdVar;
+        this.h = zArr;
+        this.c = str2;
+        this.n = gfcVar;
+        this.r = zArr2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 2, this.a);
-        m1f.c(parcel, 3, this.b);
-        m1f.d(parcel, 4, this.c);
-        m1f.d(parcel, 5, this.d);
-        m1f.d(parcel, 6, this.e);
-        m1f.d(parcel, 7, this.f);
-        m1f.g(parcel, 8, this.h);
-        m1f.d(parcel, 9, this.n);
-        m1f.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j84.run():void");
+    }
+
+    public j84(z35 z35Var, String str, byte[] bArr, JSONObject jSONObject, String str2, int i, k65 k65Var, c cVar) {
+        this.e = z35Var;
+        this.b = str;
+        this.f = bArr;
+        this.h = jSONObject;
+        this.c = str2;
+        this.d = i;
+        this.n = k65Var;
+        this.r = cVar;
+    }
+
+    public j84(TLObject tLObject, e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, yn8 yn8Var, bnd bndVar, int i, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        this.h = tLObject;
+        this.e = eVar;
+        this.f = tL_inputStorePaymentPremiumSubscription;
+        this.n = yn8Var;
+        this.r = bndVar;
+        this.d = i;
+        this.b = tL_error;
+        this.c = tL_payments_canPurchaseStore;
+    }
+
+    public j84(ExternalActionActivity externalActionActivity, hd hdVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
+        this.e = externalActionActivity;
+        this.f = hdVar;
+        this.h = tLObject;
+        this.d = i;
+        this.n = authorizationform;
+        this.r = getauthorizationform;
+        this.b = str;
+        this.c = str2;
+    }
+
+    public j84(Runnable[] runnableArr, TextView[] textViewArr, int i, kqb kqbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.e = runnableArr;
+        this.f = textViewArr;
+        this.d = i;
+        this.h = kqbVar;
+        this.n = wallettransaction;
+        this.r = strArr;
+        this.b = zArr;
+        this.c = bArr;
     }
 }

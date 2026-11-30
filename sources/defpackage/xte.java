@@ -1,34 +1,29 @@
 package defpackage;
-public final class xte extends dae {
-    private static final xte zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
 
-    static {
-        ?? daeVar = new dae();
-        zzb = daeVar;
-        dae.k(xte.class, daeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new f8e(zzb);
-                }
-                return new dae();
-            }
-            return new vie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
+public abstract class xte {
+    public static k06 a() {
+        String a;
+        j06 j06Var = (j06) rh7.c().a(j06.class);
+        qde qdeVar = j06Var.b;
+        qdeVar.getClass();
+        g5f g5fVar = j06Var.a;
+        k06 k06Var = new k06(qdeVar, g5fVar, (Executor) j06Var.c.a.get());
+        ?? obj = new Object();
+        obj.c = k06Var.f;
+        ewd ewdVar = new ewd((byte) 6);
+        ewdVar.c = k06.e();
+        obj.d = new vve(ewdVar);
+        qx qxVar = new qx((hba) obj, 1);
+        Task task = g5fVar.e;
+        if (task.isSuccessful()) {
+            a = (String) task.getResult();
+        } else {
+            a = x36.c.a(g5fVar.g);
         }
-        return (byte) 1;
+        mqb.c(1, new fd1(g5fVar, qxVar, xoe.ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE, a, (byte) 2));
+        ((qde) k06Var.d.get()).b.incrementAndGet();
+        return k06Var;
     }
 }

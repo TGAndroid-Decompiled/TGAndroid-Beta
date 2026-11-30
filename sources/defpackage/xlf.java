@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xlf {
+public final class xlf extends s6d implements vj5 {
 }

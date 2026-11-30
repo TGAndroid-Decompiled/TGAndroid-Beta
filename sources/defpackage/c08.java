@@ -1,3 +1,5 @@
 package defpackage;
-public final class c08 {
+
+import java.util.ArrayList;
+public final class c08 extends ArrayList {
 }

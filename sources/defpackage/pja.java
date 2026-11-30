@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class pja extends ViewOutlineProvider {
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class pja extends ScrollSlidingTextTabStrip {
+    public final sla q0;
+
+    public pja(sla slaVar, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.q0 = slaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(16.0f));
+    public final int e(int i) {
+        return this.q0.c1(i);
     }
 }

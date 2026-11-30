@@ -1,84 +1,40 @@
 package defpackage;
+public final class kz1 {
+    public static final kz1 d;
+    public static final kz1 e;
+    public static final kz1[] f;
+    public final jz1 a;
+    public final jz1 b;
+    public final int c;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
-public final class kz1 implements Runnable {
-    public final s67 a;
-    public final long b;
-    public final TL_keyboard.KeyboardButtonProto c;
-    public final s67 d;
-    public final TLRPC.User e;
-    public final ChatActivityEnterView f;
-
-    public kz1(ChatActivityEnterView chatActivityEnterView, s67 s67Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, s67 s67Var2, TLRPC.User user) {
-        this.f = chatActivityEnterView;
-        this.a = s67Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = s67Var2;
-        this.e = user;
+    static {
+        jz1 jz1Var = jz1.a;
+        jz1 jz1Var2 = jz1.b;
+        kz1 kz1Var = new kz1("VOICE_TO_VIDEO", 0, jz1Var, jz1Var2, 2131624328);
+        d = kz1Var;
+        jz1 jz1Var3 = jz1.c;
+        jz1 jz1Var4 = jz1.d;
+        kz1 kz1Var2 = new kz1("STICKER_TO_KEYBOARD", 1, jz1Var3, jz1Var4, 2131624226);
+        jz1 jz1Var5 = jz1.e;
+        kz1 kz1Var3 = new kz1("SMILE_TO_KEYBOARD", 2, jz1Var5, jz1Var4, 2131624193);
+        kz1 kz1Var4 = new kz1("VIDEO_TO_VOICE", 3, jz1Var2, jz1Var, 2131624328);
+        e = kz1Var4;
+        kz1 kz1Var5 = new kz1("KEYBOARD_TO_STICKER", 4, jz1Var4, jz1Var3, 2131624076);
+        jz1 jz1Var6 = jz1.f;
+        f = new kz1[]{kz1Var, kz1Var2, kz1Var3, kz1Var4, kz1Var5, new kz1("KEYBOARD_TO_GIF", 5, jz1Var4, jz1Var6, 2131624074), new kz1("KEYBOARD_TO_SMILE", 6, jz1Var4, jz1Var5, 2131624075), new kz1("GIF_TO_KEYBOARD", 7, jz1Var6, jz1Var4, 2131624032), new kz1("GIF_TO_SMILE", 8, jz1Var6, jz1Var5, 2131624033), new kz1("SMILE_TO_GIF", 9, jz1Var5, jz1Var6, 2131624192), new kz1("SMILE_TO_STICKER", 10, jz1Var5, jz1Var3, 2131624194), new kz1("STICKER_TO_SMILE", 11, jz1Var3, jz1Var5, 2131624227)};
     }
 
-    @Override
-    public final void run() {
-        int i;
-        long k7;
-        String F1;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        zv1 zv1Var = chatActivityEnterView.E3;
-        if (chatActivityEnterView.b2.Q() <= hm.L(20.0f) && !chatActivityEnterView.V0()) {
-            if (zv1Var != null) {
-                int i2 = chatActivityEnterView.R;
-                long j = this.a.k.dialog_id;
-                TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-                String text = keyboardButtonProto.getText();
-                String url = keyboardButtonProto.getUrl();
-                boolean c = ekb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                s67 s67Var = this.d;
-                if (s67Var != null) {
-                    i = s67Var.k.id;
-                } else {
-                    i = 0;
-                }
-                if (zv1Var == null) {
-                    k7 = 0;
-                } else {
-                    k7 = zv1Var.k7();
-                }
-                n2d b = n2d.b(i2, j, this.b, text, url, c ? 1 : 0, i, k7, null, false, null, null, 0, false, false);
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
-                    eq0 eq0Var = chatActivityEnterView.m0;
-                    if (eq0Var != null) {
-                        eq0Var.setOpened(false);
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.User user = this.e;
-                if (user == null) {
-                    F1 = null;
-                } else {
-                    F1 = ye7.t1(chatActivityEnterView.R).F1(user.restriction_reason);
-                }
-                if (!TextUtils.isEmpty(F1)) {
-                    ye7.t1(chatActivityEnterView.R);
-                    ye7.g5(F1, zv1Var);
-                    return;
-                }
-                wx0 wx0Var = new wx0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
-                wx0Var.m0 = chatActivityEnterView.D3;
-                wx0Var.x(zv1Var, b);
-                wx0Var.show();
-                return;
-            }
-            return;
-        }
-        chatActivityEnterView.N0(false);
-        hm.t1(chatActivityEnterView);
-        hm.d3(this, 150L);
+    public kz1(String str, int i, jz1 jz1Var, jz1 jz1Var2, int i2) {
+        this.a = jz1Var;
+        this.b = jz1Var2;
+        this.c = i2;
+    }
+
+    public static kz1 valueOf(String str) {
+        return (kz1) Enum.valueOf(kz1.class, str);
+    }
+
+    public static kz1[] values() {
+        return (kz1[]) f.clone();
     }
 }

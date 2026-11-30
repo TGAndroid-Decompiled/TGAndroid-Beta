@@ -1,30 +1,70 @@
 package defpackage;
 
 import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
 public final class pu6 {
-    public static final String b;
-    public final Uri a;
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public op5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public a59 i;
+    public a59 j;
+    public byte[] k;
+    public m31 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    static {
-        String str = ifc.a;
-        b = "0";
+    public pu6() {
+        mp5 mp5Var = op5.b;
+        this.K = rb9.e;
     }
 
-    public pu6(tk3 tk3Var) {
-        this.a = (Uri) tk3Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof pu6) && this.a.equals(((pu6) obj).a)) {
-                return true;
-            }
-            return false;
+    public final void a(int i, byte[] bArr) {
+        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
+            return;
         }
-        return true;
+        this.k = (byte[]) bArr.clone();
+        this.l = null;
+        this.m = Integer.valueOf(i);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public final void b(byte[] bArr, Integer num) {
+        byte[] bArr2;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.k = bArr2;
+        this.l = null;
+        this.m = num;
     }
 }

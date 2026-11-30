@@ -1,7 +1,13 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class lfd extends jfd implements Serializable, rmd {
-    public transient rq2 c;
-    public transient int d;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class lfd {
+    public static final wn a = new Object();
+
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = sd1.a;
+    }
 }

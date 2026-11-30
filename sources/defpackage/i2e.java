@@ -1,17 +1,16 @@
 package defpackage;
-public final class i2e implements et7 {
-    public static final i2e a = new Object();
+public interface i2e {
+    Object a();
 
-    static {
-        yqb.y(yqb.n(ifd.class, new fed(1)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
+
+    void d(jqd jqdVar, jqd jqdVar2);
+
+    int e(jqd jqdVar);
+
+    boolean f(jqd jqdVar, jqd jqdVar2);
+
+    boolean g(Object obj);
 }

@@ -1,266 +1,107 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public class om5 implements wqb {
-    public final byte a;
-    public Object b;
-    public Object c;
+import android.net.Uri;
+import java.util.Map;
+public final class om5 implements q73 {
+    public final q73 a;
+    public final int b;
+    public final fy8 c;
+    public final byte[] d;
+    public int e;
 
-    public om5(wqb wqbVar) {
-        this.a = (byte) 2;
-        this.b = new SparseIntArray();
-        this.c = wqbVar;
-        k();
-    }
-
-    @Override
-    public final boolean a() {
-        switch (this.a) {
-            case 0:
-            default:
-                return brb.I.o();
-            case 1:
-                return true;
+    public om5(q73 q73Var, int i, fy8 fy8Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        yye.f(z);
+        this.a = q73Var;
+        this.b = i;
+        this.c = fy8Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
     @Override
-    public final void b(float f, float f2, int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                brb.q(f, f2, i, i2);
-                return;
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    brb.q(f, f2, i, i2);
-                    return;
-                } else {
-                    wqbVar.b(f, f2, i, i2);
-                    return;
-                }
-        }
+    public final void addTransferListener(m5c m5cVar) {
+        m5cVar.getClass();
+        this.a.addTransferListener(m5cVar);
     }
 
     @Override
-    public final ColorFilter c() {
-        switch (this.a) {
-            case 0:
-                return brb.v3;
-            case 1:
-                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
-                if (porterDuffColorFilter == null) {
-                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-                    this.b = porterDuffColorFilter2;
-                    return porterDuffColorFilter2;
-                }
-                return porterDuffColorFilter;
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.v3;
-                }
-                return wqbVar.c();
-        }
+    public final void close() {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Paint d(String str) {
-        switch (this.a) {
-            case 0:
-                return brb.T0(str);
-            case 1:
-                return ((f73) this.c).d(str);
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.T0(str);
-                }
-                return wqbVar.d(str);
-        }
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
     }
 
     @Override
-    public final boolean e() {
-        byte b = this.a;
-        return rha.D0;
+    public final Uri getUri() {
+        return this.a.getUri();
     }
 
     @Override
-    public final int f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return h(i);
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.w0(null, i, false);
-                }
-                return wqbVar.f(i);
-        }
+    public final long open(w73 w73Var) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean g() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.b1();
-                }
-                return wqbVar.g();
-        }
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return null;
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.P0(str);
-                }
-                return wqbVar.getDrawable(str);
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                return brb.u0(i);
-            case 1:
-                if (i == brb.G8) {
-                    return -14145495;
-                }
-                if (i != brb.E8) {
-                    if (i == brb.h5) {
-                        return -14737633;
-                    }
-                    if (i == brb.j5) {
-                        return -592138;
-                    }
-                    if (i == brb.r5) {
-                        return -8553091;
-                    }
-                    if (i == brb.zf) {
-                        return -16777216;
-                    }
-                    if (i == brb.Cf) {
-                        return -1610612736;
-                    }
-                    if (i == brb.Ff || i == brb.Jf || i == brb.Ef) {
-                        return -9539985;
-                    }
-                    if (i != brb.G6) {
-                        int i2 = brb.Di;
-                        if (i == i2) {
-                            return -11754001;
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        q73 q73Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (q73Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = q73Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
                         }
-                        if (i == brb.i6) {
-                            return 536870911;
-                        }
-                        if (i != brb.wi && i != brb.vi && i != brb.xi) {
-                            if (i == brb.yi) {
-                                return 352321535;
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            b08 b08Var = new b08(i5, bArr3);
+                            fy8 fy8Var = this.c;
+                            if (!fy8Var.y) {
+                                max = fy8Var.s;
+                            } else {
+                                max = Math.max(fy8Var.E.k(true), fy8Var.s);
                             }
-                            if (i != brb.Bf && i != i2) {
-                                if (i == brb.Af) {
-                                    return 780633991;
-                                }
-                                if (i == brb.a7) {
-                                    return -15921907;
-                                }
-                                f73 f73Var = (f73) this.c;
-                                if (f73Var != null) {
-                                    return f73Var.h(i);
-                                }
-                                return brb.w0(null, i, false);
-                            }
-                            return -7895161;
+                            long j = max;
+                            int a = b08Var.a();
+                            o4c o4cVar = fy8Var.x;
+                            o4cVar.getClass();
+                            o4cVar.e(a, b08Var);
+                            o4cVar.a(j, 1, a, 0, null);
+                            fy8Var.y = true;
                         }
                     }
                 }
-                return -1;
-            default:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
-                if (indexOfKey2 >= 0) {
-                    return sparseIntArray2.valueAt(indexOfKey2);
-                }
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.w0(null, i, false);
-                }
-                return wqbVar.h(i);
+                i3 = this.b;
+                this.e = i3;
+            }
+            return -1;
         }
-    }
-
-    @Override
-    public final void i(int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar != null) {
-                    wqbVar.i(i, i2);
-                    return;
-                }
-                return;
+        int read2 = q73Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
         }
-    }
-
-    @Override
-    public final int j(int i) {
-        switch (this.a) {
-            case 0:
-                return ((SparseIntArray) this.b).get(i);
-            case 1:
-                return h(i);
-            default:
-                wqb wqbVar = (wqb) this.c;
-                if (wqbVar == null) {
-                    return brb.w0(null, i, false);
-                }
-                return wqbVar.j(i);
-        }
-    }
-
-    public om5() {
-        this.a = (byte) 0;
-    }
-
-    public om5(f73 f73Var) {
-        this.a = (byte) 1;
-        this.c = f73Var;
-    }
-
-    public void k() {
-    }
-
-    private final void l(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
+        return read2;
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class eid extends d7d implements iid {
-    public static final int b = 0;
+public final class eid {
+    public final hid a;
+
+    public eid(hid hidVar) {
+        this.a = hidVar;
+    }
 }

@@ -1,13 +1,10 @@
 package defpackage;
-public final class tfb implements pd0 {
-    public final String a;
 
-    public tfb(String str) {
-        this.a = str;
-    }
+import java.util.regex.Pattern;
+public abstract class tfb {
+    public static final int a = 0;
 
-    @Override
-    public final int getType() {
-        return 1852994675;
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
     }
 }

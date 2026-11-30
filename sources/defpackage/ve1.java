@@ -1,195 +1,131 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-public final class ve1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
+public final class ve1 extends s76 {
+    public final byte M;
+    public final Object N;
 
-    public ve1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    public ve1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    @Override
+    public final int a() {
+        switch (this.M) {
+            case 4:
+                return ((UndoView) this.N).a;
+            default:
+                return super.a();
         }
     }
 
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ue1 ue1Var = (ue1) arrayList.get(size);
-                int i = ue1Var.c;
-                if (i == length) {
-                    ue1Var.c = i - 1;
-                } else {
-                    return;
+    @Override
+    public final int c() {
+        switch (this.M) {
+            case 3:
+                Integer num = ((xnb) this.N).d;
+                if (num != null) {
+                    return num.intValue();
                 }
-            }
+                return super.c();
+            default:
+                return super.c();
         }
     }
 
-    public final t53 c(int i) {
-        float f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((bh2) obj).f();
+                return;
+            case 3:
+                xnb xnbVar = (xnb) obj;
+                xnbVar.b();
+                super.onDraw(canvas);
+                xnbVar.a();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
-                i5 = 1;
-            } else if (this.g == 2 && i4 > 0) {
-                i5 = 2;
-            } else {
-                i5 = 0;
-            }
-        }
-        if (i5 != 1) {
-            if (i5 != 2) {
-                f = b10.B(i3, 32.0f, 0.8f, 0.1f);
-            } else {
-                f = b10.B(32 - length, 32.0f, 0.8f, 0.1f);
-            }
-        } else {
-            f = 0.5f;
-        }
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new t53(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
     }
 
-    public final SpannableString d() {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = -1;
-        int i7 = 0;
-        int i8 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i7 >= arrayList.size()) {
-                break;
-            }
-            ue1 ue1Var = (ue1) arrayList.get(i7);
-            boolean z2 = ue1Var.b;
-            int i9 = ue1Var.a;
-            if (i9 != 8) {
-                if (i9 == 7) {
-                    z = true;
-                } else {
-                    i6 = we1.B[i9];
-                    z = false;
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        String str;
+        byte b = this.M;
+        Object obj = this.N;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = gl.T2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new fp4(pqb.p7, ((we1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    qac[] qacVarArr = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
+                    while (i < qacVarArr.length) {
+                        charSequence.setSpan(new b31(this, (byte) 1), charSequence.getSpanStart(qacVarArr[i]), charSequence.getSpanEnd(qacVarArr[i]), 33);
+                        charSequence.removeSpan(qacVarArr[i]);
+                        i++;
+                    }
                 }
-            }
-            int i10 = ue1Var.c;
-            i7++;
-            if (i7 < arrayList.size()) {
-                i = ((ue1) arrayList.get(i7)).c;
-            } else {
-                i = length;
-            }
-            if (i10 != i) {
-                if (i3 != -1) {
-                    if (!z2) {
-                        i2 = 33;
-                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
-                        i3 = -1;
+                super.setText(charSequence, bufferType);
+                return;
+            case 1:
+                ii1 ii1Var = (ii1) obj;
+                if (charSequence != 0) {
+                    charSequence = gl.T2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new fp4(pqb.p7, ii1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    qac[] qacVarArr2 = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
+                    EditTextBoldCursor editTextBoldCursor = ii1Var.y;
+                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
+                        str = ii1Var.y.getText().toString();
                     } else {
-                        i2 = 33;
+                        str = "";
                     }
-                } else {
-                    i2 = 33;
-                    if (z2) {
-                        i3 = i10;
+                    while (i < qacVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(qacVarArr2[i]), charSequence.getSpanEnd(qacVarArr2[i]), 33);
+                        charSequence.removeSpan(qacVarArr2[i]);
+                        i++;
                     }
                 }
-                if (i4 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
-                        i4 = -1;
-                    }
-                } else if (z) {
-                    i4 = i10;
-                }
-                if (i6 != i5) {
-                    if (i5 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
-                    }
-                    i5 = i6;
-                    i8 = i10;
-                }
-            }
+                super.setText(charSequence, bufferType);
+                return;
+            case 2:
+                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
         }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
-        }
-        if (i4 != -1 && i4 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
-        }
-        if (i8 != length && i5 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
-            return true;
-        }
-        return false;
+    public ve1(xnb xnbVar, Context context, p76 p76Var, kqb kqbVar) {
+        super(context, p76Var, kqbVar);
+        this.M = (byte) 3;
+        this.N = xnbVar;
+    }
+
+    public ve1(UndoView undoView, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.M = (byte) 4;
+        this.N = undoView;
     }
 }

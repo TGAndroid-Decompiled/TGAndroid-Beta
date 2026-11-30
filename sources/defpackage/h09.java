@@ -1,44 +1,43 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-public final class h09 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h09 implements Parcelable {
+    h09 EF5;
+    public static final h09[] a = {new Enum("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<h09> CREATOR = new zgd((byte) 1);
 
-    public h09(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
+    public static h09 a(String str) {
+        h09[] values;
+        for (h09 h09Var : values()) {
+            h09Var.getClass();
+            if (str.equals("public-key")) {
+                return h09Var;
             }
-            return 512;
         }
-        return 2048;
+        throw new Exception(me4.y("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public h09(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public static h09 valueOf(String str) {
+        return (h09) Enum.valueOf(h09.class, str);
+    }
+
+    public static h09[] values() {
+        return (h09[]) a.clone();
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

@@ -1,50 +1,31 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class gtc implements View.OnAttachStateChangeListener {
-    public final vh5 a;
-    public final TL_wallet.walletTransaction[] b;
-    public final ftc c;
-    public final int d;
-    public final kfc e;
-    public final pn7[] f;
-    public final String[] h;
-    public final boolean[] n;
+public final class gtc extends sac {
+    public static final int b = 0;
 
-    public gtc(vh5 vh5Var, TL_wallet.walletTransaction[] wallettransactionArr, ftc ftcVar, int i, kfc kfcVar, pn7[] pn7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = vh5Var;
-        this.b = wallettransactionArr;
-        this.c = ftcVar;
-        this.d = i;
-        this.e = kfcVar;
-        this.f = pn7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        ftc ftcVar = this.c;
-        if (ftcVar != null) {
-            int i = this.d;
-            op7.f(i).b(ftcVar, op7.d4);
-            op7.f(i).b(ftcVar, op7.e4);
-        }
-        kfc kfcVar = this.e;
-        if (kfcVar != null) {
-            this.f[0].n(new c9c(kfcVar, this.h, this.n, (byte) 21));
-        }
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((htc) view).a(tacVar.k, tacVar.m, tacVar.n);
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        ftc ftcVar = this.c;
-        if (ftcVar != null) {
-            int i = this.d;
-            op7.f(i).n(ftcVar, op7.d4);
-            op7.f(i).n(ftcVar, op7.e4);
-        }
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new htc(context, kqbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
     }
 }

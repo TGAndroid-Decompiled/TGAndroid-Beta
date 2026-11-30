@@ -1,50 +1,32 @@
 package defpackage;
-public final class rdb implements Runnable {
-    public final byte a = 1;
-    public final sdb b;
-    public final Runnable c;
-    public final boolean d;
+public final class rdb implements ml4 {
+    public final jeb a;
 
-    public rdb(sdb sdbVar, Runnable runnable, boolean z) {
-        this.b = sdbVar;
-        this.c = runnable;
-        this.d = z;
+    public rdb(jeb jebVar) {
+        this.a = jebVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        sdb sdbVar = this.b;
-        switch (b) {
-            case 0:
-                sdbVar.g(runnable, z);
-                return;
-            default:
-                runnable.run();
-                seb sebVar = sdbVar.a;
-                ai5 ai5Var = sebVar.U0;
-                if (z) {
-                    i = 2131744282;
-                } else {
-                    i = 2131744283;
-                }
-                ai5Var.a.t(nd6.M0(i, null), false, true);
-                ai5Var.invalidate();
-                sebVar.f(true, true);
-                sebVar.d0(true);
-                sebVar.J0.a(false, true);
-                sebVar.K0.b(true, true);
-                sebVar.i0(true, true);
-                return;
+    public final void setInvert(float f) {
+        boolean z;
+        jeb jebVar = this.a;
+        ieb iebVar = jebVar.n;
+        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        gl.k3(iebVar, z);
+        ieb iebVar2 = jebVar.n;
+        if (i > 0) {
+            z2 = true;
+        }
+        gl.n3(iebVar2, z2);
     }
 
-    public rdb(sdb sdbVar, boolean z, Runnable runnable) {
-        this.b = sdbVar;
-        this.d = z;
-        this.c = runnable;
+    @Override
+    public final void invalidate() {
     }
 }

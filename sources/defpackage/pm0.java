@@ -1,63 +1,46 @@
 package defpackage;
-public final class pm0 implements nm0 {
-    public final byte a;
-    public final wqb b;
 
-    public pm0(wqb wqbVar, byte b) {
+import java.util.Calendar;
+public final class pm0 implements yr7 {
+    public final byte a;
+    public final long b;
+    public final Calendar c;
+    public final int d;
+
+    public pm0(long j, Calendar calendar, int i, byte b) {
         this.a = b;
-        this.b = wqbVar;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
     @Override
-    public final int e(wqb wqbVar, boolean z) {
-        float f;
-        float f2;
-        int i;
-        float f3;
-        int i2;
+    public final String c(int i) {
         byte b = this.a;
-        wqb wqbVar2 = this.b;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                if (!swd.d(aec.t0, wqbVar2)) {
-                    return co2.p(brb.v0(brb.Je, wqbVar), 255);
+                if (i == 0) {
+                    return sc6.M0(2131748277, "MessageScheduleToday");
                 }
-                if (ga6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.76f;
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                if (calendar.get(1) == i2) {
+                    return sc6.D0().v0().format(j2);
                 }
-                return brb.p1(f, brb.v0(brb.Je, wqbVar));
-            case 1:
-                if (!swd.d(aec.t0, wqbVar2)) {
-                    if (z) {
-                        i = brb.s8;
-                    } else {
-                        i = brb.Te;
-                    }
-                    return co2.p(brb.v0(i, wqbVar), 255);
-                }
-                if (ga6.e(262144)) {
-                    f2 = 0.85f;
-                } else {
-                    f2 = 0.76f;
-                }
-                return brb.p1(f2, brb.v0(brb.Te, wqbVar));
+                return sc6.D0().x0().format(j2);
             default:
-                if (!swd.d(aec.t0, wqbVar2)) {
-                    if (z) {
-                        i2 = brb.s8;
-                    } else {
-                        i2 = brb.Te;
-                    }
-                    return co2.p(brb.v0(i2, wqbVar), 255);
+                if (i == 0) {
+                    return sc6.M0(2131748277, null);
                 }
-                if (ga6.e(262144)) {
-                    f3 = 0.85f;
-                } else {
-                    f3 = 0.76f;
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) == i2) {
+                    return sc6.D0().z0().format(j3) + " " + sc6.D0().v0().format(j3);
                 }
-                return brb.p1(f3, brb.v0(brb.Te, wqbVar));
+                return sc6.D0().x0().format(j3);
         }
     }
 }

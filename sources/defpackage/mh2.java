@@ -1,156 +1,211 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
-public final class mh2 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ContextThemeWrapper;
+public final class mh2 extends Drawable {
+    public final kqb a;
+    public final Paint b = new Paint(1);
+    public final Paint c;
+    public final Drawable d;
+    public final RectF e;
+    public final gn f;
+    public final gn g;
+    public final Paint h;
+    private final Path i;
+    public final Drawable j;
+    public int k;
+    public boolean l;
+    public final lm m;
 
-    public mh2(sh2 sh2Var, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
-        this.a = (byte) 0;
-        this.d = sh2Var;
-        this.e = iArr;
-        this.b = arrayList;
-        this.c = z;
-        this.f = user;
+    public mh2(ContextThemeWrapper contextThemeWrapper, int i, kqb kqbVar) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new RectF();
+        gn gnVar = new gn(false, false, false);
+        this.f = gnVar;
+        gn gnVar2 = new gn(false, false, false);
+        this.g = gnVar2;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        Path path = new Path();
+        this.i = path;
+        this.m = new lm(new ee2(this, (byte) 4), 320L, t43.h, 0);
+        in inVar = new in(this, (byte) 2);
+        this.a = kqbVar;
+        this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
+        this.j = contextThemeWrapper.getResources().getDrawable(2131231943).mutate();
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        gnVar.x(gl.o1("fonts/num.otf"));
+        gnVar.u(-16777216);
+        gnVar.w(gl.M(7.0f));
+        gnVar.setCallback(inVar);
+        gnVar.b = 17;
+        Point point = gl.q;
+        gnVar.N = point.x;
+        gnVar2.x(gl.o1("fonts/num.otf"));
+        gnVar2.u(-16777216);
+        gnVar2.w(gl.M(7.0f));
+        gnVar2.setCallback(inVar);
+        gnVar2.b = 17;
+        gnVar2.N = point.x;
+        RectF rectF = gl.P;
+        rectF.set(gl.M(0.66f), gl.M(4.0f), gl.M(13.0f), gl.M(13.33f));
+        path.addRoundRect(rectF, gl.M(2.66f), gl.M(2.66f), Path.Direction.CW);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public final void a(boolean z) {
+        if (this.l == z) {
+            return;
+        }
+        this.l = z;
+        invalidateSelf();
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int indexOf;
-        TL_iv.TL_inputRichMessage tL_inputRichMessage;
-        switch (this.a) {
-            case 0:
-                sh2 sh2Var = (sh2) this.d;
-                sh2Var.getClass();
-                hm.c3(new v8a(sh2Var, tL_error, tLObject, (int[]) this.e, (ArrayList) this.b, this.c, (TLRPC.User) this.f));
-                return;
-            case 1:
-                rw2 rw2Var = (rw2) this.d;
-                ArrayList arrayList = (ArrayList) this.b;
-                ArrayList arrayList2 = (ArrayList) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                if (tL_error == null) {
-                    rw2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    nh7 messagesStorage = rw2Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList.isEmpty()) {
-                        messagesStorage.a.c(new q51(messagesStorage, arrayList, (byte) 18));
-                    }
-                    Utilities.h.c(new fw2(rw2Var, arrayList2, (byte) 1));
-                    for (int i = 0; i < arrayList2.size(); i++) {
-                        TLRPC.User user = (TLRPC.User) arrayList2.get(i);
-                        if (!TextUtils.isEmpty(user.phone)) {
-                            rw2Var.getMessagesStorage().e(user.phone, "");
-                            ow2 ow2Var = (ow2) rw2Var.a0.get(user.phone);
-                            if (ow2Var != null && (indexOf = ow2Var.g.indexOf(user.phone)) != -1) {
-                                ow2Var.h.set(indexOf, 1);
-                            }
-                        }
-                    }
-                    hm.c3(new lh(rw2Var, arrayList2, z, str, (byte) 14));
-                    return;
-                }
-                return;
-            case 2:
-                c37 c37Var = (c37) this.d;
-                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
-                boolean z2 = this.c;
-                TLRPC.User user2 = (TLRPC.User) this.f;
-                TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
-                if (tL_error == null) {
-                    ye7.t1(c37Var.k).Z3((TLRPC.TL_updates) tLObject, false);
-                }
-                hm.c3(new v8a(c37Var, tL_error, tLObject, tL_chatInviteImporter, z2, user2, tL_messages_hideChatJoinRequest));
-                return;
-            case 3:
-                hm.c3(new q9a((jaa) this.d, tLObject, (TLRPC.TL_messages_requestUrlAuth) this.e, (zv1) this.b, (String) this.f, this.c, (byte) 0));
-                return;
-            case 4:
-                jaa jaaVar = (jaa) this.d;
-                boolean z3 = this.c;
-                s67 s67Var = (s67) this.e;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
-                e eVar = (e) this.f;
-                if (tL_error == null) {
-                    if (z3 && s67Var != null) {
-                        s67Var.A2 = true;
-                    }
-                    jaaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    hm.c3(new bu1(jaaVar, s67Var));
-                    return;
-                }
-                if (ae4.r(tL_error.text)) {
-                    String str2 = tL_error.text;
-                    zc7 zc7Var = new zc7(jaaVar, tL_messages_editMessage, s67Var, eVar, z3);
-                    if (s67Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
-                        ArrayList arrayList3 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
-                        arrayList3.addAll(tL_inputRichMessage.photos);
-                        arrayList3.addAll(tL_inputRichMessage.documents);
-                        if (!arrayList3.isEmpty()) {
-                            int c = ae4.c(str2);
-                            jaaVar.getFileRefController().u(new Object[]{arrayList3.get((c < 0 || c >= arrayList3.size()) ? 0 : 0), zc7Var}, s67Var);
-                            return;
-                        }
-                    }
-                }
-                hm.c3(new op9(jaaVar, s67Var, (byte) 26));
-                if (eVar != null) {
-                    hm.c3(new r9a(jaaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                hm.c3(new v8a((rac) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
-                return;
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float d = this.m.d(this.l);
+        gn gnVar = this.f;
+        float c = gnVar.c() + (gnVar.i() * gl.M(5.0f));
+        gn gnVar2 = this.g;
+        float c2 = gnVar2.c() + (gnVar2.i() * gl.M(5.0f));
+        int saveCount = canvas.getSaveCount();
+        Rect bounds = getBounds();
+        int i2 = (c > 0.0f ? 1 : (c == 0.0f ? 0 : -1));
+        if (i2 <= 0 && c2 <= 0.0f && d <= 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
         }
+        Rect rect = gl.Q;
+        rect.set(gl.M(6.0f), gl.M(6.0f), (bounds.width() + gl.M(6.0f)) - gl.M(12.0f), (bounds.height() + gl.M(6.0f)) - gl.M(12.0f));
+        rect.offset(bounds.left, bounds.top);
+        Drawable drawable = this.d;
+        drawable.setBounds(rect);
+        canvas2.save();
+        canvas2.rotate(-0.0f, bounds.centerX(), bounds.centerY());
+        drawable.draw(canvas2);
+        canvas2.restore();
+        Paint paint = this.b;
+        paint.setColor(-1);
+        float width = (bounds.width() * 0.98f) + bounds.left;
+        float height = (bounds.height() * 0.18f) + bounds.top;
+        float height2 = (bounds.height() * 0.78f) + bounds.top;
+        float M = gl.M(10.0f);
+        Paint paint2 = this.c;
+        RectF rectF = this.e;
+        if (i2 > 0) {
+            f = M;
+            float f5 = f / 2.0f;
+            f2 = height;
+            f3 = height2;
+            rectF.set(width - c, f2 - f5, width, f2 + f5);
+            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint2);
+        } else {
+            f = M;
+            f2 = height;
+            f3 = height2;
+        }
+        int i3 = (c2 > 0.0f ? 1 : (c2 == 0.0f ? 0 : -1));
+        if (i3 > 0) {
+            float f6 = f / 2.0f;
+            i = i3;
+            rectF.set(width - c2, f3 - f6, width, f3 + f6);
+            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint2);
+        } else {
+            i = i3;
+        }
+        float f7 = 1.0f - d;
+        if (c * f7 > 0.0f) {
+            paint.setAlpha((int) (gnVar.i() * 255.0f * f7));
+            gnVar.C = (int) (gnVar.i() * 255.0f * f7);
+            float f8 = f / 2.0f;
+            rectF.set(width - c, f2 - f8, width, f2 + f8);
+            rectF.inset(gl.M(1.0f), gl.M(1.0f));
+            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint);
+            rectF.inset(-gl.M(1.0f), -gl.M(1.0f));
+            gnVar.p(rectF);
+            gnVar.draw(canvas2);
+        }
+        if (d > 0.0f) {
+            canvas2.save();
+            int v0 = pqb.v0(pqb.Fi, this.a);
+            int i4 = this.k;
+            Drawable drawable2 = this.j;
+            if (i4 != v0) {
+                this.k = v0;
+                drawable2.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            f4 = 255.0f;
+            drawable2.setBounds((bounds.right - drawable2.getIntrinsicWidth()) - gl.M(3.0f), gl.M(0.66f) + bounds.top, bounds.right - gl.M(3.0f), drawable2.getIntrinsicHeight() + gl.M(0.66f) + bounds.top);
+            drawable2.setAlpha((int) (d * 255.0f));
+            float S1 = gl.S1(0.8f, 1.0f, d);
+            canvas2.scale(S1, S1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
+            if (d > 0.5f) {
+                canvas2.save();
+                canvas2.translate(drawable2.getBounds().left, drawable2.getBounds().top);
+                canvas2.drawPath(this.i, this.h);
+                canvas2.restore();
+            }
+            drawable2.draw(canvas2);
+            canvas2.restore();
+        } else {
+            f4 = 255.0f;
+        }
+        if (i > 0) {
+            paint.setAlpha((int) (gnVar2.i() * f4));
+            gnVar2.C = (int) (gnVar2.i() * f4);
+            float f9 = f / 2.0f;
+            rectF.set(width - c2, f3 - f9, width, f3 + f9);
+            rectF.inset(gl.M(1.0f), gl.M(1.0f));
+            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint);
+            rectF.inset(-gl.M(1.0f), -gl.M(1.0f));
+            gnVar2.p(rectF);
+            gnVar2.draw(canvas2);
+        }
+        canvas2.restoreToCount(saveCount);
     }
 
-    public mh2(rw2 rw2Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = rw2Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(12.0f) + this.d.getIntrinsicHeight();
     }
 
-    public mh2(c37 c37Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
-        this.a = (byte) 2;
-        this.d = c37Var;
-        this.e = tL_chatInviteImporter;
-        this.c = z;
-        this.f = user;
-        this.b = tL_messages_hideChatJoinRequest;
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(12.0f) + this.d.getIntrinsicWidth();
     }
 
-    public mh2(jaa jaaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, zv1 zv1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = jaaVar;
-        this.e = tL_messages_requestUrlAuth;
-        this.b = zv1Var;
-        this.f = str;
-        this.c = z;
+    @Override
+    public final int getOpacity() {
+        return this.d.getOpacity();
     }
 
-    public mh2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
+    @Override
+    public final void setAlpha(int i) {
+        this.d.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.d.setColorFilter(colorFilter);
     }
 }

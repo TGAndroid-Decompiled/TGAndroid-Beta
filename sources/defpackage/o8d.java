@@ -1,22 +1,37 @@
 package defpackage;
 
+import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.List;
-public final class o8d extends c4 {
-    public static final Parcelable.Creator<o8d> CREATOR = new jz6((byte) 26);
-    public final List a;
+import com.google.android.gms.common.api.Status;
+public final class o8d extends c4 implements sg9 {
+    public static final Parcelable.Creator<o8d> CREATOR = new p8d((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    public o8d(List list) {
-        list.getClass();
-        this.a = list;
+    public o8d(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
+    }
+
+    @Override
+    public final Status a() {
+        if (this.b == 0) {
+            return Status.e;
+        }
+        return Status.r;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.h(parcel, 1, this.a);
-        m1f.s(parcel, r);
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        a1f.k(parcel, 3, this.c, i);
+        a1f.s(parcel, r);
     }
 }

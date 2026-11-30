@@ -1,25 +1,30 @@
 package defpackage;
-public final class i05 implements Runnable {
-    public int a;
-    public int b;
-    public final g1a c;
-    public final o05 d;
 
-    public i05(o05 o05Var, g1a g1aVar) {
-        this.d = o05Var;
-        this.c = g1aVar;
+import j$.util.Objects;
+public final class i05 {
+    public final boolean a;
+    public final boolean b;
+
+    public i05(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
-    @Override
-    public final void run() {
-        g1a g1aVar = this.c;
-        int scrollX = g1aVar.getScrollX();
-        int scrollY = g1aVar.getScrollY();
-        o05 o05Var = this.d;
-        o05Var.k = (scrollX - this.a) + o05Var.k;
-        o05Var.l = (scrollY - this.b) + o05Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        o05Var.g++;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof i05)) {
+            return false;
+        }
+        i05 i05Var = (i05) obj;
+        if (this.a == i05Var.a && this.b == i05Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

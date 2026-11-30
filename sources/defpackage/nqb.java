@@ -1,82 +1,141 @@
 package defpackage;
 
+import android.graphics.Color;
 import android.util.SparseIntArray;
-public final class nqb extends s57 {
-    public final byte U;
-    public final Object V;
+import org.telegram.tgnet.TLRPC;
+public final class nqb {
+    public int a;
+    public oqb b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public float p;
+    public boolean q;
+    public TLRPC.TL_theme r;
+    public TLRPC.TL_wallPaper s;
+    public int t;
+    public String u;
+    public String v;
+    public TLRPC.InputFile w;
+    public TLRPC.InputFile x;
+    public jqb y;
+    public boolean z;
+    public int n = 45;
+    public String o = "";
+    public final float[] A = new float[3];
 
-    public nqb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
-    }
-
-    @Override
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
+    public static int a(SparseIntArray sparseIntArray, int... iArr) {
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < iArr.length; i5++) {
+            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
+                try {
+                    int i6 = sparseIntArray.get(iArr[i5]);
+                    i2 += Color.red(i6);
+                    i3 += Color.green(i6);
+                    i4 += Color.blue(i6);
+                    i++;
+                } catch (Exception unused) {
                 }
-                return brb.hm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+            }
+        }
+        if (i == 0) {
+            return 0;
+        }
+        return Color.argb(255, i2 / i, i3 / i, i4 / i);
+    }
+
+    public static int c(SparseIntArray sparseIntArray, int i) {
+        int i2;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey < 0 && (i2 = pqb.im.get(i, -1)) >= 0) {
+            indexOfKey = sparseIntArray.indexOfKey(i2);
+        }
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        return pqb.hm[i];
+    }
+
+    public static void g(SparseIntArray sparseIntArray) {
+        for (int i = pqb.qb; i < pqb.xb; i++) {
+            sparseIntArray.delete(i);
+            sparseIntArray.put(i, pqb.hm[i]);
+        }
+        for (int i2 = pqb.yb; i2 < pqb.Kc; i2++) {
+            sparseIntArray.delete(i2);
+            sparseIntArray.put(i2, pqb.hm[i2]);
+        }
+        for (int i3 = pqb.Lc; i3 < pqb.Tc; i3++) {
+            sparseIntArray.delete(i3);
+            sparseIntArray.put(i3, pqb.hm[i3]);
         }
     }
 
-    @Override
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
+    public final int b(int i, int i2) {
+        float[] fArr = this.A;
+        Color.colorToHSV(i2, fArr);
+        float f = fArr[0];
+        Color.colorToHSV(i, fArr);
+        float f2 = fArr[1];
+        if (f2 <= 0.0f) {
+            fArr[0] = f;
         }
+        fArr[1] = mqb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
+        return Color.HSVToColor(30, fArr);
     }
 
-    @Override
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((stb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    return;
-                }
-                return;
-            default:
-                super.o(i, i2, i3);
-                return;
-        }
+    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nqb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
     }
 
-    @Override
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((stb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                return;
+    public final int e(int i, int i2, boolean z) {
+        int f = en2.f(0.25f, i, i2);
+        float[] fArr = this.A;
+        Color.colorToHSV(f, fArr);
+        float f2 = 0.1f;
+        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
+        float f3 = fArr[2];
+        if (!z) {
+            f2 = 0.0f;
         }
+        fArr[2] = mqb.f(f3, f2, 1.0f, 0.0f);
+        return Color.HSVToColor(51, fArr);
     }
 
-    public nqb(stb stbVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = stbVar;
+    public final int f(int i, float f, boolean z) {
+        if (z) {
+            return 520093695;
+        }
+        float[] fArr = this.A;
+        Color.colorToHSV(i, fArr);
+        if (fArr[1] > 0.0f) {
+            float f2 = fArr[2];
+            if (f2 < 1.0f && f2 > 0.0f) {
+                fArr[0] = bwe.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                fArr[1] = bwe.a(fArr[1] - 0.35f, 0.0f, 1.0f);
+                fArr[2] = bwe.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+                return Color.HSVToColor(90, fArr);
+            }
+        }
+        fArr[0] = f;
+        fArr[1] = 0.2f;
+        fArr[2] = bwe.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+        return Color.HSVToColor(90, fArr);
+    }
+
+    public final int h(int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nqb.h(int, int):int");
     }
 }

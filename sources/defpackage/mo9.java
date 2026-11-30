@@ -1,3 +1,9 @@
 package defpackage;
-public interface mo9 {
+
+import android.view.View;
+public final class mo9 implements View.OnLongClickListener {
+    @Override
+    public final boolean onLongClick(View view) {
+        return true;
+    }
 }

@@ -1,22 +1,31 @@
 package defpackage;
-public final class nx5 extends wt4 implements mt4 {
-    public static final nx5 a = new wt4(3, ox5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class nx5 implements Runnable {
+    public final byte a;
+    public final ox5 b;
+    public final boolean c;
+    public final boolean d;
+
+    public nx5(ox5 ox5Var, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = ox5Var;
+        this.c = z;
+        this.d = z2;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        ox5 ox5Var = (ox5) obj;
-        if (obj2 == null) {
-            int i = ox5.c;
-            do {
-                v = ox5Var.v();
-                if (!(v instanceof cr5)) {
-                    throw null;
-                }
-            } while (ox5Var.K(v) < 0);
-            qte.c(ox5Var, true, new uf6());
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        boolean z2 = this.c;
+        ox5 ox5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new nx5(ox5Var, z2, z, (byte) 1));
+                return;
+            default:
+                ox5Var.setJoinRequest(z2);
+                ox5Var.setJoinToSend(z);
+                return;
         }
-        throw new ClassCastException();
     }
 }

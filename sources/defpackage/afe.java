@@ -1,24 +1,17 @@
 package defpackage;
-public final class afe extends hfd {
-    public static final afe n = new afe(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class afe implements us7 {
+    public static final afe a = new Object();
 
-    public afe(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.afe.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

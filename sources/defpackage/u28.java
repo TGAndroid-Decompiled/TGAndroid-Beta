@@ -1,17 +1,22 @@
 package defpackage;
-public final class u28 extends d6 {
-    public final j38 a;
 
-    public u28(j38 j38Var) {
-        this.a = j38Var;
+import java.util.TimerTask;
+public final class u28 extends TimerTask {
+    public final v28 a;
+
+    public u28(v28 v28Var) {
+        this.a = v28Var;
     }
 
     @Override
-    public final void b(int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u28.b(int):void");
-    }
-
-    public final boolean c(defpackage.c97 r34, defpackage.do4 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u28.c(c97, do4):boolean");
+    public final void run() {
+        v28 v28Var = this.a;
+        if (v28Var.w == null) {
+            return;
+        }
+        double currentTimeMillis = System.currentTimeMillis();
+        v28Var.E = (int) (v28Var.E - (currentTimeMillis - v28Var.G));
+        v28Var.G = currentTimeMillis;
+        gl.d3(new vi7(this, (byte) 26));
     }
 }

@@ -1,11 +1,19 @@
 package defpackage;
-public abstract class amd {
-    public static final da4 a;
-    public static final da4[] b;
+public final class amd extends ved {
+    public final transient Object[] e;
 
-    static {
-        da4 da4Var = new da4("moduleinstall", 7L);
-        a = da4Var;
-        b = new da4[]{da4Var};
+    public amd(Object[] objArr) {
+        super((byte) 1);
+        this.e = objArr;
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.amd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

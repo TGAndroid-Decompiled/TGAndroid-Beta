@@ -1,62 +1,98 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class wg2 implements ah2 {
-    public final hh2 a;
-
-    public wg2(hh2 hh2Var) {
-        this.a = hh2Var;
-    }
+public final class wg2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public ej6 g;
+    public ej6 h;
+    public boolean i;
 
     @Override
-    public final void c(long j, TLObject tLObject) {
-        hh2 hh2Var = this.a;
-        zj6 zj6Var = hh2Var.K;
-        ArrayList arrayList = hh2Var.F;
-        if (zj6Var.f(j) == null) {
-            bh2 A0 = hh2Var.A0();
-            arrayList.add(tLObject);
-            hh2Var.K.k(j, tLObject);
-            Collections.sort(arrayList, new ng2(hh2Var, hh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            hh2Var.D0(A0);
+    public final int getCount() {
+        if (this.i) {
+            return 1;
         }
+        return this.a.size() + 1;
     }
 
     @Override
-    public final void d(long j) {
-        hh2 hh2Var = this.a;
-        zj6 zj6Var = hh2Var.K;
-        ArrayList arrayList = hh2Var.F;
-        if (zj6Var.f(j) == null) {
-            bh2 A0 = hh2Var.A0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final RemoteViews getLoadingView() {
+        return null;
+    }
+
+    @Override
+    public final android.widget.RemoteViews getViewAt(int r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg2.getViewAt(int):android.widget.RemoteViews");
+    }
+
+    @Override
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        ej6 ej6Var = this.h;
+        ej6Var.b();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (pdc.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ej6 ej6Var2 = new ej6();
+                rg7 a0 = rg7.a0(i);
+                int i2 = this.c;
+                ej6 ej6Var3 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                a0.a.c(new zf7(a0, i2, arrayList, 0, ej6Var3, ej6Var2, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    a0.p(e, true);
+                }
+                ce7.s1(i).j4(arrayList2, true);
+                ce7.s1(i).c4(arrayList3, true);
+                ej6Var.b();
+                int m = ej6Var2.m();
+                for (int i3 = 0; i3 < m; i3++) {
+                    ej6Var.k(ej6Var2.j(i3), new y57(k5Var.a, (TLRPC.Message) ej6Var2.n(i3), (ej6) null, (ej6) null, false, true));
+                }
             }
-            tL_channelParticipantBanned.date = hh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = aec.h(hh2Var.getAccountInstance().a).n;
-            hh2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            hh2Var.K.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new ng2(hh2Var, hh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            hh2Var.D0(A0);
         }
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-    }
-
-    @Override
-    public final void b(long j) {
+    public final void onDestroy() {
     }
 }

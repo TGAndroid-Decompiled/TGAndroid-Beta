@@ -1,31 +1,92 @@
 package defpackage;
-public final class ho8 implements Runnable {
-    public final byte a;
-    public final jo8 b;
 
-    public ho8(jo8 jo8Var, byte b) {
-        this.a = b;
-        this.b = jo8Var;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ho8 extends FrameLayout {
+    public float a;
+    public final go8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final um8 w;
+
+    public ho8(um8 um8Var, Context context) {
+        super(context);
+        this.w = um8Var;
+        this.f = true;
+        go8 go8Var = new go8(this, context);
+        this.b = go8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(go8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(go8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(go8Var, que.e(-1, -2, 21));
+    }
+
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        go8 go8Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.h = f;
+            }
+            go8Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
+                }
+                this.n = f2;
+            }
+            go8Var.invalidate();
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jo8 jo8Var = this.b;
-        switch (b) {
-            case 0:
-                bl3 bl3Var = new bl3(te4.j(3, "onlySelect", "dialogsType", true));
-                bl3Var.E2 = new va8(jo8Var, "https://t.me/giftcode/" + jo8Var.M2, (byte) 9);
-                jo8Var.r1.presentFragment(bl3Var);
-                jo8Var.dismiss();
-                return;
-            default:
-                wn8 wn8Var = new wn8(jo8Var.r1, aec.t0, null, null, null, jo8Var.J0);
-                wn8Var.E2 = true;
-                wn8Var.F2 = true;
-                wn8Var.X1 = true;
-                jo8Var.r1.showDialog(wn8Var);
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        go8 go8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = go8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = go8Var.getLayoutParams();
+        int M = i3 - gl.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

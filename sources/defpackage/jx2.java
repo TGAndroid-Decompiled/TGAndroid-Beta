@@ -1,74 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-public final class jx2 implements st7, w69 {
-    public final xx2 a;
+import sun.misc.Unsafe;
+public abstract class jx2 extends qf0 {
+    private final vx2 _context;
+    private transient ix2 intercepted;
 
-    public jx2(xx2 xx2Var) {
-        this.a = xx2Var;
+    public jx2(defpackage.ix2 r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx2.<init>(ix2):void");
     }
 
     @Override
-    public final t5d R(View view, t5d t5dVar) {
-        this.a.q = hm.H0(t5dVar, false);
-        return t5dVar;
+    public vx2 getContext() {
+        vx2 vx2Var = this._context;
+        vx2Var.getClass();
+        return vx2Var;
     }
 
-    @Override
-    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
-        if (l79Var != null) {
-            xx2 xx2Var = this.a;
-            l63 reactionsWindow = xx2Var.P.getReactionsWindow();
-            boolean contains = xx2Var.o.contains(l79Var.f);
-            ArrayList arrayList = xx2Var.o;
-            if (contains) {
-                if (arrayList.size() > 1) {
-                    xx2Var.o.remove(l79Var.f);
-                } else {
-                    return;
-                }
+    public final ix2 intercepted() {
+        ix2 ix2Var;
+        ix2 ix2Var2 = this.intercepted;
+        if (ix2Var2 == null) {
+            yx2 yx2Var = (yx2) getContext().get(zj2.b);
+            if (yx2Var != null) {
+                ix2Var = new ip3(yx2Var, this);
             } else {
-                arrayList.add(l79Var.f);
-                if (xx2Var.o.size() > 7) {
-                    xx2Var.o.remove(0);
-                }
+                ix2Var = this;
             }
-            xx2Var.P.setSelectedEmojis(xx2Var.o);
-            if (reactionsWindow != null) {
-                h63 h63Var = reactionsWindow.m;
-                xx2Var.P.m(null, null, false);
-                if (h63Var != null) {
-                    h63Var.setSelectedReactions(xx2Var.o);
-                    h63Var.setRecentReactions(xx2Var.P.W);
-                }
-                reactionsWindow.d();
+            this.intercepted = ix2Var;
+            return ix2Var;
+        }
+        return ix2Var2;
+    }
+
+    @Override
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        xa1 xa1Var;
+        ix2 ix2Var = this.intercepted;
+        if (ix2Var != null && ix2Var != this) {
+            tx2 tx2Var = getContext().get(zj2.b);
+            tx2Var.getClass();
+            yx2 yx2Var = (yx2) tx2Var;
+            ip3 ip3Var = (ip3) ix2Var;
+            do {
+                unsafe = ex.a;
+                j = ip3.n;
+            } while (unsafe.getObjectVolatile(ip3Var, j) == iac.b);
+            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
+            if (objectVolatile instanceof xa1) {
+                xa1Var = (xa1) objectVolatile;
+            } else {
+                xa1Var = null;
+            }
+            if (xa1Var != null) {
+                xa1Var.n();
             }
         }
+        this.intercepted = gq2.b;
     }
 
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public jx2(ix2 ix2Var, vx2 vx2Var) {
+        super(ix2Var);
+        this._context = vx2Var;
     }
 }

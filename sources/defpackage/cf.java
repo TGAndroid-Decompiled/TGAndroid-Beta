@@ -1,23 +1,31 @@
 package defpackage;
-public final class cf implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final rfc e;
-    public final long f;
 
-    public cf(int i, long j, long j2, rfc rfcVar, long j3, byte b) {
+import android.content.DialogInterface;
+public final class cf implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final hj b;
+
+    public cf(hj hjVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = rfcVar;
-        this.f = j3;
+        this.b = hjVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cf.run():void");
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        hj hjVar = this.b;
+        switch (b) {
+            case 0:
+                hjVar.requestFocus();
+                gl.F3(hjVar);
+                return;
+            case 1:
+                hjVar.requestFocus();
+                gl.F3(hjVar);
+                return;
+            default:
+                gl.d3(new c1(hjVar, (byte) 10));
+                return;
+        }
     }
 }

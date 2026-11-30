@@ -1,16 +1,28 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class gn5 {
-    public static final wq5 a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gn5 extends c4 {
+    public static final Parcelable.Creator<gn5> CREATOR = new d6e((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    static {
-        wq5 s;
-        if (Build.VERSION.SDK_INT < 32) {
-            s = wq5.p(4, 12, 252, 6396, 4);
-        } else {
-            s = wq5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
-        }
-        a = s;
+    public gn5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        a1f.s(parcel, r);
     }
 }

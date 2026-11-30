@@ -1,34 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class h1b extends ClickableSpan {
-    public final my0[] a;
-    public final Context b;
-    public final boolean c;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class h1b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final hw7 d;
+    public final long e;
+    public final boolean f;
+    public final d51 h;
+    public final TextView n;
 
-    public h1b(my0[] my0VarArr, Context context, boolean z) {
-        this.a = my0VarArr;
-        this.b = context;
-        this.c = z;
+    public h1b(EditTextBoldCursor editTextBoldCursor, hw7 hw7Var, long j, boolean z, d51 d51Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = hw7Var;
+        this.e = j;
+        this.f = z;
+        this.h = d51Var;
+        this.n = textView;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744552;
-        } else {
-            i = 2131744549;
-        }
-        m11.u(this.b, nd6.M0(i, null));
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h1b.afterTextChanged(android.text.Editable):void");
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

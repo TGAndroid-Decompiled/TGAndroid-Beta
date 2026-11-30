@@ -1,8 +1,4 @@
 package defpackage;
-public abstract class b6e {
-    public static final ikd a = new Object();
-
-    static {
-        jie jieVar = jie.c;
-    }
+public abstract class b6e extends r6d implements lde {
+    public static final int b = 0;
 }

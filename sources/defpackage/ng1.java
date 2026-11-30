@@ -1,39 +1,30 @@
 package defpackage;
-public final class ng1 extends fc2 {
-    public int W;
-    public vs0 X;
-    public final wg1 Y;
 
-    public ng1(wg1 wg1Var, u99 u99Var, wqb wqbVar) {
-        super(null, u99Var, wqbVar);
-        this.Y = wg1Var;
-        this.W = -1;
+import android.content.Context;
+import android.view.View;
+public final class ng1 extends sac {
+    public static final int b = 0;
+
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void N() {
-        super.N();
-        vs0 vs0Var = this.X;
-        if (vs0Var != null) {
-            hm.r(vs0Var);
-        }
-        vs0 vs0Var2 = new vs0(this, (byte) 26);
-        this.X = vs0Var2;
-        hm.c3(vs0Var2);
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        og1 og1Var = (og1) view;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        og1Var.setText(charSequence);
+        og1Var.r.setText(charSequence2);
     }
 
     @Override
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(wg1.S0, this.W, false);
-        }
-        vs0 vs0Var = this.X;
-        if (vs0Var != null) {
-            hm.r(vs0Var);
-            this.X = null;
-        }
-        if (f21.a) {
-            fd4.b("admin logs chatItemAnimator disable notifications");
-        }
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new og1(context, kqbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

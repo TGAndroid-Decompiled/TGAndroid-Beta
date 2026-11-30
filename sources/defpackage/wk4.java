@@ -1,19 +1,34 @@
 package defpackage;
-public final class wk4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final xk4 l;
 
-    public wk4(xk4 xk4Var) {
-        this.l = xk4Var;
+import android.content.Context;
+import android.view.View;
+public final class wk4 extends View {
+    public final byte a;
+    public final byte b;
+
+    public wk4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                return;
+            default:
+                this.b = i;
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.b), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.b), 1073741824));
+                return;
+        }
     }
 }

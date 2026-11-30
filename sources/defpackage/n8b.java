@@ -1,36 +1,53 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stories;
-public final class n8b extends s8b {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+public final class n8b extends l8b {
+    public final ArrayList C;
 
-    public n8b(int i, String str, String str2) {
+    public n8b(int i, ArrayList arrayList) {
         super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+        this.C = new ArrayList();
+        F(arrayList);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
+                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                y57 y57Var = new y57(i, storyItem);
+                y57Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(y57Var);
+                i3++;
+            }
+            i2++;
+        }
+        if (i3 > 0) {
+            ep7.f(i).k(ep7.A5, this);
+        }
     }
 
     @Override
-    public final s67 f(int i) {
+    public final y57 f(int i) {
         if (i >= 0) {
             ArrayList arrayList = this.i;
             if (i < arrayList.size()) {
-                return (s67) arrayList.get(i);
+                return (y57) arrayList.get(i);
             }
             return null;
         }
@@ -39,12 +56,12 @@ public final class n8b extends s8b {
 
     @Override
     public final int g() {
-        return this.J;
+        return this.i.size();
     }
 
     @Override
     public final ArrayList h() {
-        return this.F;
+        return new ArrayList(this.C);
     }
 
     @Override
@@ -54,7 +71,7 @@ public final class n8b extends s8b {
 
     @Override
     public final boolean k() {
-        return this.G;
+        return false;
     }
 
     @Override
@@ -64,55 +81,12 @@ public final class n8b extends s8b {
 
     @Override
     public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject d2 = ye7.t1(i2).d2(str2);
-            if (d2 == null) {
-                ye7.t1(i2).b2().a(str2, null, new h42(this, z, i, list));
-                return true;
-            }
-            tLObject = d2;
-        }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = ye7.l1(tLObject);
-        }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new qs9(this, (byte) 10));
-        return true;
+        return false;
     }
 
     @Override
     public final boolean r(int i) {
         return false;
-    }
-
-    public n8b(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
     }
 
     @Override

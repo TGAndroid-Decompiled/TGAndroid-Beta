@@ -1,47 +1,31 @@
 package defpackage;
-public abstract class ecf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import android.content.Context;
+public final class ecf implements lbf {
+    public final k36 a;
+    public final vaf b;
+
+    public ecf(Context context, vaf vafVar) {
+        this.b = vafVar;
+        r51 r51Var = r51.e;
+        y7c.b(context);
+        w7c c = y7c.a().c(r51Var);
+        if (r51.d.contains(new w34("json"))) {
+            new k36(new x5f(c, (byte) 4));
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                w3d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                return;
-            }
-            a = wdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = wdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+        this.a = new k36(new x5f(c, (byte) 5));
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = wdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
+    @Override
+    public final void a(qx qxVar) {
+        p90 p90Var;
+        this.b.getClass();
+        x7c x7cVar = (x7c) this.a.get();
+        if (qxVar.b) {
+            p90Var = p90.a(qxVar.k());
         } else {
-            c = c(i, i3, "start index");
+            p90Var = new p90(null, qxVar.k(), uo8.b, null);
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return wdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return wdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        w3d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        x7cVar.a(p90Var, new wtb((byte) 10));
     }
 }

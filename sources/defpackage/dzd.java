@@ -1,17 +1,14 @@
 package defpackage;
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 public abstract class dzd {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
         }
-        if (!z) {
-            return false;
-        }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
-            return true;
-        }
-        return false;
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

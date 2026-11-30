@@ -1,15 +1,15 @@
 package defpackage;
-public final class v98 extends d6 {
-    public final aa8 a;
 
-    public v98(aa8 aa8Var) {
-        this.a = aa8Var;
-    }
+import android.view.View;
+public final class v98 extends View {
+    public int a;
 
     @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(km8.E(2.0f, this.a, 1073741824), km8.E(2.0f, this.a, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

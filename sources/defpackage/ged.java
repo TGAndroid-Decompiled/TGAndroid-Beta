@@ -1,32 +1,58 @@
 package defpackage;
+public final class ged extends qed {
+    public final transient qed r;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class ged implements SuccessContinuation, ope, OnFailureListener {
-    public static final ged a = new Object();
-
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public ged(qed qedVar) {
+        super((byte) 3);
+        this.r = qedVar;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
     @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = ms9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
+    public final Object get(int i) {
+        qed qedVar = this.r;
+        sbf.a(i, qedVar.size());
+        return qedVar.get((qedVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        qed qedVar = this.r;
+        int lastIndexOf = qedVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        return Tasks.forResult(bundle);
+        return (qedVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        qed qedVar = this.r;
+        int indexOf = qedVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (qedVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final qed y() {
+        return this.r;
+    }
+
+    @Override
+    public final qed subList(int i, int i2) {
+        qed qedVar = this.r;
+        sbf.b(i, i2, qedVar.size());
+        return qedVar.subList(qedVar.size() - i2, qedVar.size() - i).y();
     }
 }

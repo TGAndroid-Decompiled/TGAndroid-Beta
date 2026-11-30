@@ -1,15 +1,57 @@
 package defpackage;
 
-import android.webkit.DownloadListener;
-public final class lw0 implements DownloadListener {
-    public final mw0 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
+public final class lw0 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final xw0 d;
 
-    public lw0(mw0 mw0Var) {
-        this.a = mw0Var;
+    public lw0(xw0 xw0Var, boolean z, float f, float f2) {
+        this.d = xw0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        xw0 xw0Var = this.d;
+        pw0 pw0Var = xw0Var.E;
+        uw0 uw0Var = xw0Var.Y;
+        ow0 ow0Var = xw0Var.x;
+        xw0Var.j0 = false;
+        boolean z = this.a;
+        if (!z) {
+            xw0Var.I();
+            xw0Var.L();
+            float f2 = this.b;
+            ow0Var.setForceOffsetY(f2 - gl.M(24.0f));
+            ow0Var.setTopActionBarOffsetY(f2 - gl.M(24.0f));
+            ow0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - xw0Var.i0;
+        } else {
+            ow0Var.setForceOffsetY(-gl.M(24.0f));
+            ow0Var.setTopActionBarOffsetY(-gl.M(24.0f));
+            ow0Var.setSwipeOffsetY(0.0f);
+            f = xw0Var.i0;
+        }
+        xw0Var.h0 = f;
+        uw0Var.setAlpha(1.0f - f);
+        uw0Var.setTranslationY((-a.getCurrentActionBarHeight()) * xw0Var.h0);
+        xw0Var.o0.setAlpha(xw0Var.h0);
+        if (z) {
+            uw0Var.setVisibility(8);
+        }
+        ow0Var.setSwipeOffsetAnimationDisallowed(false);
+        ow0Var.setTranslationX(gl.S1(this.c, 0.0f, xw0Var.i0));
+        xw0Var.n0.setTranslationX(0.0f);
+        xw0Var.f.invalidate();
+        pw0Var.setViewPortHeightOffset(0.0f);
+        pw0Var.l(true, true);
+        xw0Var.H();
     }
 }

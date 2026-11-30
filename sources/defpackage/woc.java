@@ -1,32 +1,26 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-public final class woc implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class woc extends AnimatorListenerAdapter {
     public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+    public final xoc b;
 
-    public woc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+    public woc(xoc xocVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+        this.b = xocVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
+        xoc xocVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                xocVar.b.setVisibility(8);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                xocVar.c.setVisibility(8);
                 return;
         }
     }

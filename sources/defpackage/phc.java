@@ -1,128 +1,62 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class phc extends TLObject {
-    public static final int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public gm2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public ln u;
-    public float v;
-    public SurfaceTexture z;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+public final class phc extends nhc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public static ArrayList a(zab zabVar) {
-        if (zabVar != null && zabVar.T != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < zabVar.T.size(); i++) {
-                zab zabVar2 = (zab) zabVar.T.get(i);
-                ?? tLObject = new TLObject();
-                tLObject.e = 1.0f;
-                tLObject.f = 0L;
-                tLObject.i = true;
-                tLObject.b = zabVar2.K;
-                tLObject.c = zabVar2.Y;
-                tLObject.d = zabVar2.L.getAbsolutePath();
-                tLObject.e = zabVar2.P;
-                tLObject.i = zabVar2.U;
-                tLObject.f = zabVar2.X;
-                tLObject.j = zabVar2.V;
-                tLObject.k = zabVar2.W;
-                tLObject.l = zabVar2.k0;
-                tLObject.m = zabVar2.l0;
-                tLObject.o = zabVar2.h0;
-                tLObject.r = (gm2) zabVar.S.e.get(i);
-                arrayList.add(tLObject);
+    public phc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = xec.q(null);
+    }
+
+    @Override
+    public final void a() {
+        this.b.registerDisplayListener(this, xec.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
+        }
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        long j = -9223372036854775807L;
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            if (expectedPresentationTimeNanos != 0) {
+                j = expectedPresentationTimeNanos;
             }
-            return arrayList;
-        }
-        return null;
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        boolean z3;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z4 = false;
-        if ((readInt32 & 1) != 0) {
-            z2 = true;
+            this.d = j;
         } else {
-            z2 = false;
+            this.d = -9223372036854775807L;
         }
-        this.b = z2;
-        if ((readInt32 & 2) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        if ((readInt32 & 4) != 0) {
-            z4 = true;
-        }
-        this.c = z4;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        boolean z = this.b;
-        int i4 = this.a;
-        if (z) {
-            i = i4 | 1;
-        } else {
-            i = i4 & (-2);
-        }
-        this.a = i;
-        if (this.i) {
-            i2 = i | 2;
-        } else {
-            i2 = i & (-3);
-        }
-        this.a = i2;
-        if (this.c) {
-            i3 = i2 | 4;
-        } else {
-            i3 = i2 & (-5);
-        }
-        this.a = i3;
-        outputSerializedData.writeInt32(i3);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new l1c(this, (byte) 15), 500L);
     }
 }

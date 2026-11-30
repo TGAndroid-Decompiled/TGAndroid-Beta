@@ -1,17 +1,29 @@
 package defpackage;
-public final class u80 implements et7 {
-    public static final u80 a = new Object();
-    public static final vb4 b = vb4.c("eventType");
-    public static final vb4 c = vb4.c("sessionData");
-    public static final vb4 d = vb4.c("applicationInfo");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        nca ncaVar = (nca) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ncaVar.getClass();
-        ft7Var.a(b, n64.SESSION_START);
-        ft7Var.a(c, ncaVar.a);
-        ft7Var.a(d, ncaVar.b);
+import java.util.List;
+public final class u80 {
+    public w80 a;
+    public List b;
+    public List c;
+    public Boolean d;
+    public a03 e;
+    public List f;
+    public int g;
+    public byte h;
+
+    public final v80 a() {
+        w80 w80Var;
+        if (this.h == 1 && (w80Var = this.a) != null) {
+            return new v80(w80Var, this.b, this.c, this.d, this.e, this.f, this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" execution");
+        }
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
     }
 }

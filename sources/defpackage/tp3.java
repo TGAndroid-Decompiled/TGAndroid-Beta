@@ -1,31 +1,67 @@
 package defpackage;
+public final class tp3 extends y1 {
+    public final byte a;
+    public final hk0 b;
 
-import java.util.concurrent.Executor;
-public final class tp3 implements Executor {
-    public static final tp3 a;
-    public static final tp3[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new tp3[]{r0};
-    }
-
-    public static tp3 valueOf(String str) {
-        return (tp3) Enum.valueOf(tp3.class, str);
-    }
-
-    public static tp3[] values() {
-        return (tp3[]) b.clone();
+    public tp3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new dk6();
+                return;
+            default:
+                this.b = new dk6();
+                return;
+        }
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
     }
 
     @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final boolean b(hk0 hk0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(hk0Var);
+        }
+    }
+
+    @Override
+    public final hk0 e() {
+        byte b = this.a;
+        hk0 hk0Var = this.b;
+        switch (b) {
+            case 0:
+                return (sp3) hk0Var;
+            default:
+                return (ypb) hk0Var;
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override
+    public final zk2 h(wp3 wp3Var) {
+        switch (this.a) {
+            case 0:
+                return zk2.a(wp3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

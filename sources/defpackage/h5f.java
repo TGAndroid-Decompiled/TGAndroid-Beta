@@ -1,17 +1,26 @@
 package defpackage;
-public final class h5f implements et7 {
-    public static final h5f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
+import java.io.UnsupportedEncodingException;
+public abstract class h5f {
+    public static byte[] a(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public static int b(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8").length;
+            } catch (UnsupportedEncodingException unused) {
+                throw new RuntimeException();
+            }
         }
-        throw new ClassCastException();
+        return 0;
     }
 }

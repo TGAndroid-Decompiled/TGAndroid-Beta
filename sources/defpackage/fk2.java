@@ -1,47 +1,78 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class fk2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public final class fk2 implements i6d {
+    static {
+        Pattern.compile("[0-9]+");
+    }
 
-    public fk2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int L = hm.L(4.0f);
-        int i = brb.Fi;
-        int w0 = brb.w0(null, i, false);
-        int i2 = brb.Hi;
-        int w02 = brb.w0(null, i2, false);
-        Drawable i0 = brb.i0(L, L, L, L, w0, w02, w02);
-        wrb M = asb.M(i);
-        wrb M2 = asb.M(i2);
-        view.setBackground(i0);
-        asb.j(view, i0, M, M2, null);
-        addView(view, dve.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        te4.w(textView, brb.Ji, null, 1, 14.0f);
-        addView(textView, dve.e(-2, -2, 17));
+    public static int a(int i, CharSequence charSequence) {
+        char charAt;
+        int length = charSequence.length();
+        if (i < length) {
+            char charAt2 = charSequence.charAt(i);
+            if (charAt2 == 241) {
+                return 4;
+            }
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                int i2 = i + 1;
+                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
+                    return 3;
+                }
+                return 2;
+            }
+        }
+        return 1;
+    }
+
+    public static boolean[] b(int i, ArrayList arrayList) {
+        int[] iArr;
+        int i2 = i % 103;
+        if (i2 >= 0) {
+            int[][] iArr2 = a73.a;
+            arrayList.add(iArr2[i2]);
+            arrayList.add(iArr2[106]);
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                for (int i5 : (int[]) obj) {
+                    i3 += i5;
+                }
+            }
+            boolean[] zArr = new boolean[i3];
+            int size2 = arrayList.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size2) {
+                Object obj2 = arrayList.get(i7);
+                i7++;
+                boolean z = true;
+                int i8 = 0;
+                int i9 = i6;
+                for (int i10 : (int[]) obj2) {
+                    int i11 = 0;
+                    while (i11 < i10) {
+                        zArr[i9] = z;
+                        i11++;
+                        i9++;
+                    }
+                    i8 += i10;
+                    z = !z;
+                }
+                i6 += i8;
+            }
+            return zArr;
+        }
+        kr5.i("Unable to compute a valid input checksum");
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(80.0f), 1073741824));
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final defpackage.rj0 o(java.lang.String r28, defpackage.bf0 r29, java.util.EnumMap r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fk2.o(java.lang.String, bf0, java.util.EnumMap):rj0");
     }
 }

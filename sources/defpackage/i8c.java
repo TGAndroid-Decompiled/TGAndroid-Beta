@@ -1,70 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public final class i8c {
-    public static volatile c73 e;
-    public final wk2 a;
-    public final wk2 b;
-    public final zd3 c;
-    public final bb0 d;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class i8c extends my9 {
+    public final t8c f;
 
-    public i8c(wk2 wk2Var, wk2 wk2Var2, zd3 zd3Var, bb0 bb0Var, nba nbaVar) {
-        this.a = wk2Var;
-        this.b = wk2Var2;
-        this.c = zd3Var;
-        this.d = bb0Var;
-        ((Executor) nbaVar.a).execute(new n6d(nbaVar, (byte) 0));
+    public i8c(t8c t8cVar, Context context, kqb kqbVar) {
+        super(context, 14.0f, kqbVar);
+        this.f = t8cVar;
     }
 
-    public static i8c a() {
-        c73 c73Var = e;
-        if (c73Var != null) {
-            return (i8c) c73Var.f.mo4get();
+    @Override
+    public final void a(String str) {
+        p7b p7bVar = this.f.w;
+        o7b o7bVar = p7bVar.T;
+        int i = p7bVar.c;
+        if (p7bVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(p7bVar.O, true);
+            p7bVar.O = 0;
         }
-        okb.g("Not initialized!");
-        return null;
-    }
-
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (i8c.class) {
-                if (e == null) {
-                    ?? obj = new Object();
-                    context.getClass();
-                    obj.a = context;
-                    e = obj.b();
-                }
-            }
+        if (p7bVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(p7bVar.P, true);
+            p7bVar.P = 0;
         }
-    }
-
-    public final g8c c(q61 q61Var) {
-        Set singleton;
-        byte[] bytes;
-        if (um8.A(q61Var)) {
-            singleton = DesugarCollections.unmodifiableSet(q61.d);
+        if (TextUtils.isEmpty(str)) {
+            p7bVar.S = null;
+            p7bVar.G.clear();
+            p7bVar.J.clear();
+            p7bVar.F.clear();
+            p7bVar.e.b(false);
+            p7bVar.f();
         } else {
-            singleton = Collections.singleton(new s44("proto"));
+            p7bVar.S = str.toLowerCase();
         }
-        oz6 a = tb0.a();
-        q61Var.getClass();
-        a.b = "cct";
-        String str = q61Var.a;
-        String str2 = q61Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = te4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new g8c(singleton, a.u(), this);
+        gl.r(o7bVar);
+        gl.e3(o7bVar, 300L);
     }
 }

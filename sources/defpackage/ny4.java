@@ -1,55 +1,33 @@
 package defpackage;
+public final class ny4 implements Runnable {
+    public final byte a;
+    public final py4 b;
+    public final boolean c;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class ny4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
-
-    public ny4(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(hm.n1("fonts/rmono.ttf"));
-        textPaint.setTextSize(hm.L(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(brb.p1(0.08f, i));
+    public ny4(py4 py4Var, boolean z, byte b) {
+        this.a = b;
+        this.b = py4Var;
+        this.c = z;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - hm.L(9.5f), f + measureText + hm.L(8.0f), hm.L(9.5f) + f2);
-        canvas.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int p1 = brb.p1(0.0f, color);
-            float L = f + hm.L(4.0f);
-            textPaint.setShader(new LinearGradient(L, 0.0f, L + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        py4 py4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    py4Var.H.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    py4Var.w.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + hm.L(4.0f), f2 - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), textPaint);
-        textPaint.setShader(null);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return hm.L(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

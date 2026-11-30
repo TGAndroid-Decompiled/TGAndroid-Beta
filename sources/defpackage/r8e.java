@@ -1,118 +1,58 @@
 package defpackage;
+public final class r8e extends bve {
+    private static final r8e zzl;
+    private static volatile r3f zzm;
+    private int zzc;
+    private boolean zze;
+    private int zzf;
+    private long zzg;
+    private long zzh;
+    private long zzi;
+    private boolean zzk;
+    private String zzd = "";
+    private String zzj = "";
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
-public final class r8e extends kh0 {
-    public final byte q = 0;
-    public final byte[] r;
-    public final String s;
-    public final Object t;
-
-    public r8e(x9d x9dVar, byte[] bArr, String str) {
-        super(lv9.a, x9dVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new ehf(this);
+    static {
+        r8e r8eVar = new r8e();
+        zzl = r8eVar;
+        bve.g(r8e.class, r8eVar);
     }
 
     @Override
-    public final void a(ch9 ch9Var) {
-        switch (this.q) {
-            case 0:
-                a(ch9Var);
-                return;
-            default:
-                a(ch9Var);
-                return;
-        }
-    }
-
-    @Override
-    public final ch9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new nae(status, -1);
-            default:
-                return new iff(status, null);
-        }
-    }
-
-    @Override
-    public final void n(w15 w15Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                m7e m7eVar = (m7e) ((jse) w15Var).k();
-                ?? ycdVar = new ycd();
-                ycdVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(m7eVar.c);
-                int i = bpd.a;
-                obtain.writeStrongBinder(ycdVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    m7eVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
-            default:
-                ped pedVar = (ped) w15Var;
-                ehf ehfVar = (ehf) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = pedVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
+    public final Object d(int i) {
+        r3f r3fVar;
+        switch (y9e.a[i - 1]) {
+            case 1:
+                return new r8e();
+            case 2:
+                return new xue(zzl);
+            case 3:
+                return new g4f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", oae.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+            case 4:
+                return zzl;
+            case 5:
+                r3f r3fVar2 = zzm;
+                if (r3fVar2 == null) {
+                    synchronized (r8e.class) {
+                        r3f r3fVar3 = zzm;
+                        r3fVar = r3fVar3;
+                        if (r3fVar3 == null) {
+                            ?? obj = new Object();
+                            zzm = obj;
+                            r3fVar = obj;
                         }
-                    } catch (PackageManager.NameNotFoundException unused) {
                     }
+                    return r3fVar;
                 }
-                hke hkeVar = (hke) pedVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = zod.a;
-                if (ehfVar == null) {
-                    obtain.writeStrongBinder(null);
-                } else {
-                    obtain.writeStrongBinder(ehfVar);
-                }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    hkeVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
+                return r3fVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                m6d.a();
+                break;
         }
-    }
-
-    public r8e(x9d x9dVar, String str, String str2, byte[] bArr) {
-        super(vzc.a, x9dVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
+        return null;
     }
 }

@@ -1,17 +1,61 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class ua4 implements m86 {
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class ua4 implements Continuation, NativeLifecycleLock.NativePointerCallable, pab {
     public final byte a;
-    public final KeyEvent.Callback b;
+    public final String b;
 
-    public ua4(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public ua4(jm2 jm2Var, String str) {
+        this.a = (byte) 2;
+        this.b = str;
     }
 
     @Override
-    public final void a(android.text.style.ClickableSpan r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua4.a(android.text.style.ClickableSpan):void");
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 1:
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                throw new ExecutionException(task.getException());
+            default:
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(jm2.p(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public ua4(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

@@ -1,50 +1,17 @@
 package defpackage;
-public final class zmd extends end {
-    public final transient int c;
-    public final transient int d;
-    public final end e;
+public final class zmd implements us7 {
+    public static final zmd a = new Object();
 
-    public zmd(end endVar, int i, int i2) {
-        this.e = endVar;
-        this.c = i;
-        this.d = i2;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object get(int i) {
-        v7f.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override
-    public final end subList(int i, int i2) {
-        v7f.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

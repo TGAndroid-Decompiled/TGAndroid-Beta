@@ -1,17 +1,4 @@
 package defpackage;
-public final class q0e implements et7 {
-    public static final q0e a = new Object();
-
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class q0e {
+    public static final yn a = new yn("AppDataSearch.LIGHTWEIGHT_API", new rs5((byte) 15), new Object());
 }

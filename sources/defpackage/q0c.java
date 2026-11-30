@@ -1,103 +1,90 @@
 package defpackage;
 
-import android.opengl.Matrix;
-import j$.util.DesugarCollections;
-import java.util.Collections;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class q0c implements iz8 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object h;
+import org.telegram.tgnet.TLRPC;
+public final class q0c extends FrameLayout implements hqb {
+    public final de0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public q0c(Set set, qt qtVar, String str, String str2, una unaVar) {
-        Set unmodifiableSet;
-        if (set == null) {
-            unmodifiableSet = Collections.EMPTY_SET;
-        } else {
-            unmodifiableSet = DesugarCollections.unmodifiableSet(set);
-        }
-        this.a = unmodifiableSet;
-        qt qtVar2 = qtVar == null ? Collections.EMPTY_MAP : qtVar;
-        this.c = qtVar2;
-        this.d = str;
-        this.e = str2;
-        this.f = unaVar == null ? una.a : unaVar;
-        HashSet hashSet = new HashSet(unmodifiableSet);
-        Iterator it = qtVar2.values().iterator();
-        if (!it.hasNext()) {
-            this.b = DesugarCollections.unmodifiableSet(hashSet);
+    public q0c(Context context) {
+        super(context);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        me4.w(textView, pqb.G6, null, 1, 16.0f);
+        if (sc6.a0) {
+            addView(de0Var, que.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, que.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
             return;
         }
-        throw ow6.l(it);
-    }
-
-    public final void a(int i, int i2, float f, float f2, boolean z, float[] fArr) {
-        float f3;
-        float f4;
-        float[] fArr2 = (float[]) this.d;
-        float[] fArr3 = (float[]) this.c;
-        float[] fArr4 = (float[]) this.b;
-        float[] fArr5 = (float[]) this.a;
-        float f5 = (i - i2) / 0.3902439f;
-        if (f5 <= 0.0f || f5 > i) {
-            f5 = i;
-        }
-        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
-        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-        Matrix.setIdentityM(fArr3, 0);
-        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
-        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
-        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
-        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
-        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
-        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
-        if (z) {
-            f3 = 0.0125f;
-            f4 = 1.0f;
-        } else {
-            f3 = -0.0125f;
-            f4 = -1.0f;
-        }
-        float f6 = -f4;
-        b(f3, 0.618561f, f4, i, i2, fArr, 0);
-        b(f3, 0.618561f, f6, i, i2, fArr, 2);
-        b(f3, -0.593561f, f6, i, i2, fArr, 4);
-        b(f3, -0.593561f, f4, i, i2, fArr, 6);
-    }
-
-    public final float b(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
-        float[] fArr2 = (float[]) this.f;
-        fArr2[0] = f;
-        fArr2[1] = f2;
-        fArr2[2] = f3;
-        fArr2[3] = 1.0f;
-        float[] fArr3 = (float[]) this.h;
-        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
-        float f4 = 1.0f / fArr3[3];
-        fArr[i3] = b10.x(fArr3[0], f4, 0.5f, 0.5f) * i;
-        fArr[i3 + 1] = bq1.v(fArr3[1], f4, 0.5f, 0.5f) * i2;
-        return fArr3[2] * f4;
+        addView(de0Var, que.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(textView, que.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
     }
 
     @Override
-    public final Object mo4get() {
-        return new tma((uda) ((iz8) this.a).mo4get(), (sca) ((iz8) this.b).mo4get(), (rca) ((iz8) this.c).mo4get(), (uub) ((iz8) this.d).mo4get(), (w83) ((iz8) this.e).mo4get(), (xq8) ((iz8) this.f).mo4get(), (sy2) ((a54) this.h).b);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int M = gl.M(56.0f);
+            if (sc6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, pqb.j0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, pqb.j0);
+            }
+        }
     }
 
-    public q0c() {
-        this.a = new float[16];
-        this.b = new float[16];
-        this.c = new float[16];
-        this.d = new float[16];
-        this.e = new float[16];
-        this.f = new float[4];
-        this.h = new float[4];
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+    }
+
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(gl.B2(str));
+        } else {
+            textView.setText(gl.v1(gl.B2(str), tL_forumTopic.searchQuery, null));
+        }
+        de0 de0Var = this.a;
+        pp4.q(de0Var, tL_forumTopic, false, false, null);
+        if (de0Var != null && de0Var.getImageReceiver() != null && (de0Var.getImageReceiver().t() instanceof op4)) {
+            ((op4) de0Var.getImageReceiver().t()).a(pqb.w0(null, pqb.c9, false));
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        de0 de0Var = this.a;
+        if (de0Var != null) {
+            try {
+                if (de0Var.getImageReceiver() != null && (de0Var.getImageReceiver().t() instanceof op4)) {
+                    ((op4) de0Var.getImageReceiver().t()).a(pqb.w0(null, pqb.c9, false));
+                    de0Var.invalidate();
+                }
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

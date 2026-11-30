@@ -1,17 +1,9 @@
 package defpackage;
-public final class zvd implements et7 {
-    public static final zvd a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
-    }
+import android.graphics.Canvas;
+public abstract class zvd {
+    public abstract void b(Canvas canvas, j05 j05Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

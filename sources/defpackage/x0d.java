@@ -1,80 +1,92 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class x0d {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public on1 l;
-    public final ArrayList m = new ArrayList();
+import android.graphics.Bitmap;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class x0d implements Runnable {
+    public final byte a;
+    public final e1d b;
 
-    public x0d(int i) {
-        this.a = i;
+    public x0d(e1d e1dVar, byte b) {
+        this.a = b;
+        this.b = e1dVar;
     }
 
-    public final void a() {
-        on1 on1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-            }
-            if (!this.i && (on1Var = this.l) != null) {
-                on1Var.run();
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e1d e1dVar = this.b;
+        switch (b) {
+            case 0:
+                a1d a1dVar = e1dVar.g0;
+                bic bicVar = e1dVar.a;
+                if (bicVar != null && bicVar.c0()) {
+                    a1dVar.c((int) (bicVar.S() / 1000));
+                    a1dVar.x = (int) (bicVar.N() / 1000);
+                    a1dVar.invalidate();
+                    gl.e3(e1dVar.j0, 1000L);
+                    return;
+                }
+                return;
+            default:
+                a1d a1dVar2 = e1dVar.g0;
+                ImageView imageView = e1dVar.e;
+                TextureView textureView = e1dVar.d;
+                e1dVar.a0 = false;
+                Bitmap bitmap = e1dVar.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    e1dVar.h = null;
+                }
+                e1dVar.T = true;
+                if (imageView != null) {
+                    try {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                        Bitmap a = nc1.a(width, height);
+                        e1dVar.h = a;
+                        textureView.getBitmap(a);
+                    } catch (Throwable th) {
+                        Bitmap bitmap2 = e1dVar.h;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                            e1dVar.h = null;
+                        }
+                        yc4.g(th, true);
+                    }
+                    if (e1dVar.h != null) {
+                        imageView.setVisibility(0);
+                        imageView.setImageBitmap(e1dVar.h);
+                    } else {
+                        imageView.setImageDrawable(null);
+                    }
+                }
+                e1dVar.V = true;
+                e1dVar.n();
+                e1dVar.o();
+                e1dVar.k();
+                e1dVar.m();
+                ViewGroup viewGroup = (ViewGroup) a1dVar2.getParent();
+                if (viewGroup != null) {
+                    viewGroup.removeView(a1dVar2);
+                }
+                b1d b1dVar = e1dVar.w;
+                a1d a1dVar3 = e1dVar.g0;
+                boolean z = e1dVar.V;
+                int i = e1dVar.h0;
+                int i2 = e1dVar.i0;
+                e1dVar.c.getVideoRotation();
+                TextureView f = b1dVar.f(a1dVar3, z, i, i2, e1dVar.J);
+                e1dVar.n = f;
+                f.setVisibility(4);
+                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
+                if (viewGroup2 != null) {
+                    viewGroup2.removeView(textureView);
+                }
+                a1dVar2.d(false, false);
+                return;
         }
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!rha.t0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(mw0 mw0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            z0d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = mw0Var.getUrl();
-        this.e = mw0Var.getProgress();
-        this.f = mw0Var.b;
-        on1 on1Var = this.l;
-        if (on1Var != null) {
-            on1Var.run();
-        }
-        this.l = z0d.e(mw0Var, new w0d(this, (byte) 1));
     }
 }

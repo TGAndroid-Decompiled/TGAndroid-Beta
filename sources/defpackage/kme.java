@@ -1,12 +1,20 @@
 package defpackage;
+
+import android.os.Build;
+import android.widget.EdgeEffect;
 public abstract class kme {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof y23) {
-            return new y23(i1Var, str);
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return pt3.b(edgeEffect);
         }
-        if (exc instanceof ww4) {
-            return new ww4(i1Var, str);
+        return 0.0f;
+    }
+
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return pt3.c(edgeEffect, f, f2);
         }
-        throw new Exception();
+        ot3.a(edgeEffect, f, f2);
+        return f;
     }
 }

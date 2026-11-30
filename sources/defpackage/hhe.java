@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class hhe {
-    public static final void a(sy2 sy2Var, Throwable th) {
-        try {
-            el elVar = (el) sy2Var.get(jh5.b);
-            if (elVar != null) {
-                elVar.c(th);
-            } else {
-                che.a(sy2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                une.a(runtimeException, th);
-                th = runtimeException;
-            }
-            che.a(sy2Var, th);
+public final class hhe implements us7 {
+    public static final hhe a = new Object();
+
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

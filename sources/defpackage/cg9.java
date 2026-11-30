@@ -1,51 +1,36 @@
 package defpackage;
-public final class cg9 implements Runnable {
-    public final byte a;
-    public final fg9 b;
-
-    public cg9(fg9 fg9Var, byte b) {
-        this.a = b;
-        this.b = fg9Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fg9 fg9Var = this.b;
-        switch (b) {
-            case 0:
-                yf9 yf9Var = fg9Var.c;
-                if (!yf9Var.k.isEmpty()) {
-                    yf9Var.k.clear();
-                    yf9Var.p();
-                    return;
+public final class cg9 extends b4 {
+    public final boolean m(a96 a96Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (a96Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(a96Var))) {
+                    b4.e(this);
+                    return true;
                 }
-                return;
-            case 1:
-                yf9 yf9Var2 = fg9Var.c;
-                if (!yf9Var2.l.isEmpty()) {
-                    yf9Var2.l.clear();
-                    yf9Var2.p();
-                    return;
+                return false;
+            }
+            y3 y3Var = new y3(this, a96Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    a96Var.b(y3Var, yo3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
                 }
-                return;
-            case 2:
-                yf9 yf9Var3 = fg9Var.c;
-                if (!yf9Var3.m.isEmpty()) {
-                    yf9Var3.m.clear();
-                    yf9Var3.p();
-                    return;
-                }
-                return;
-            case 3:
-                fg9Var.c.t(xf9.a);
-                return;
-            case 4:
-                fg9Var.c.t(xf9.b);
-                return;
-            default:
-                fg9Var.c.t(xf9.c);
-                return;
+            }
+            obj = this.a;
         }
+        if (obj instanceof u3) {
+            a96Var.cancel(((u3) obj).a);
+        }
+        return false;
     }
 }

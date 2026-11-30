@@ -1,7 +1,10 @@
 package defpackage;
-public final class f7b extends if8 {
-    @Override
-    public final boolean y() {
-        return false;
-    }
+
+import org.telegram.tgnet.TLRPC;
+public interface f7b {
+    boolean b();
+
+    boolean c();
+
+    void e(TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, boolean z2, int i, int i2);
 }

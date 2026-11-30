@@ -1,45 +1,32 @@
 package defpackage;
+public final class js3 implements Runnable {
+    public final byte a;
+    public final ks3 b;
 
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-public abstract class js3 {
-    public static final int[] a = {16842912};
-    public static final int[] b = new int[0];
-
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            int[] state = drawable.getState();
-            if (state != null && state.length != 0) {
-                drawable.setState(b);
-            } else {
-                drawable.setState(a);
-            }
-            drawable.setState(state);
-        }
+    public js3(ks3 ks3Var, byte b) {
+        this.a = b;
+        this.b = ks3Var;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i != 3) {
-            if (i != 5) {
-                if (i != 9) {
-                    switch (i) {
-                        case 14:
-                            return PorterDuff.Mode.MULTIPLY;
-                        case 15:
-                            return PorterDuff.Mode.SCREEN;
-                        case 16:
-                            return PorterDuff.Mode.ADD;
-                        default:
-                            return mode;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ks3 ks3Var = this.b;
+        switch (b) {
+            case 0:
+                if (ks3Var.L > 0) {
+                    ks3Var.dualToggleShape();
+                    try {
+                        ks3Var.performHapticFeedback(0, 1);
+                        return;
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
-                return PorterDuff.Mode.SRC_ATOP;
-            }
-            return PorterDuff.Mode.SRC_IN;
+                return;
+            default:
+                ks3Var.focusToPoint((int) ks3Var.J, (int) ks3Var.K);
+                return;
         }
-        return PorterDuff.Mode.SRC_OVER;
     }
 }

@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-public final class cpc implements Runnable {
+import android.animation.ValueAnimator;
+public final class cpc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final VoIPService b;
-    public final AudioManager c;
+    public final dpc b;
 
-    public cpc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public cpc(dpc dpcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = dpcVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        dpc dpcVar = this.b;
         switch (b) {
             case 0:
-                VoIPService.P(voIPService, audioManager);
+                dpcVar.getClass();
+                dpcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dpcVar.a(dpcVar.S, dpcVar.T);
                 return;
             default:
-                VoIPService.Z(voIPService, audioManager);
+                dpcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dpcVar.invalidate();
                 return;
         }
     }

@@ -37,9 +37,9 @@ public final class c7 extends ImageView {
         switch (this.a) {
             case 2:
                 super.invalidate();
-                y85 y85Var = (y85) this.b;
-                y85Var.g0.invalidate();
-                y85Var.invalidate();
+                d85 d85Var = (d85) this.b;
+                d85Var.g0.invalidate();
+                d85Var.invalidate();
                 return;
             default:
                 super.invalidate();
@@ -82,7 +82,7 @@ public final class c7 extends ImageView {
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 boolean z = true;
                 accessibilityNodeInfo.setCheckable(true);
-                if (((rac) this.b).n.getTransformationMethod() != null) {
+                if (((gac) this.b).n.getTransformationMethod() != null) {
                     z = false;
                 }
                 accessibilityNodeInfo.setChecked(z);
@@ -131,16 +131,16 @@ public final class c7 extends ImageView {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((ei5) obj).setTranslationY(f);
+                        ((jh5) obj).setTranslationY(f);
                     }
                 }
-                wd8 wd8Var = photoViewer.h1;
-                if (wd8Var != null) {
-                    wd8Var.setTranslationY(f);
+                md8 md8Var = photoViewer.h1;
+                if (md8Var != null) {
+                    md8Var.setTranslationY(f);
                 }
-                sb6 sb6Var = photoViewer.g1;
-                if (sb6Var != null) {
-                    sb6Var.setTranslationY(f);
+                wa6 wa6Var = photoViewer.g1;
+                if (wa6Var != null) {
+                    wa6Var.setTranslationY(f);
                     return;
                 }
                 return;

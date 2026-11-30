@@ -1,52 +1,33 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
-public final class n16 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.DialogInterface;
+import org.telegram.ui.LaunchActivity;
+public final class n16 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public n16(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public n16(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public static n16 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (n16.class) {
-                        if (!e) {
-                            JLatexMathAndroid.init(a.b);
-                            e = true;
-                        }
-                    }
-                }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        i = build.icon().getIconDepth();
-                    }
-                    return new n16(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th) {
-                fd4.g(th, true);
-            }
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                launchActivity.w1 = false;
+                return;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                gl.e3(new u06(launchActivity, (byte) 10), 30000L);
+                return;
+            default:
+                String str3 = LaunchActivity.C1;
+                gl.e3(new u06(launchActivity, (byte) 0), 30000L);
+                return;
         }
-        return null;
     }
 }

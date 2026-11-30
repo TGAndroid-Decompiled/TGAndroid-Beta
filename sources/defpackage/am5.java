@@ -1,5 +1,11 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface am5 extends IInterface {
+import android.os.IBinder;
+public final class am5 implements bm5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

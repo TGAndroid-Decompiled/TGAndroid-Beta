@@ -1,25 +1,69 @@
 package defpackage;
 
-import android.location.Location;
-public final class o52 implements uu2 {
-    public final byte a;
-    public final t52 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
+public final class o52 extends l99 {
+    public final byte f3;
+    public final ChatAttachAlertPhotoLayout g3;
 
-    public o52(t52 t52Var, byte b) {
-        this.a = b;
-        this.b = t52Var;
+    public o52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.f3 = b;
+        this.g3 = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        t52 t52Var = this.b;
-        switch (b) {
-            case 0:
-                t52Var.S((p25) obj);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.b.Y3[0] - gl.M(80.0f)) {
+                    return false;
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.f3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                PhotoViewer.q0().r();
                 return;
             default:
-                t52Var.a0((Location) obj);
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.b.Y3[0] - gl.M(80.0f)) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.f3) {
+            case 0:
+                if (!this.g3.K0) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
                 return;
         }
     }

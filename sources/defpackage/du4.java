@@ -1,51 +1,37 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class du4 implements ValueAnimator.AnimatorUpdateListener {
+public final class du4 implements Runnable {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
+    public final eu4 b;
 
-    public du4(Object obj, float f, float f2, float f3, byte b) {
+    public du4(eu4 eu4Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+        this.b = eu4Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
+        eu4 eu4Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                au4 au4Var = ((ku4) obj).b;
-                au4Var.d = f3 * floatValue;
-                au4Var.e = f2 * floatValue;
-                au4Var.i = floatValue * f;
-                return;
-            case 1:
-                gd5 gd5Var = (gd5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gd5Var.z0 = te4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                gd5Var.s0 = f2 * floatValue2;
-                gd5Var.t0 = f * floatValue2;
-                gd5Var.invalidate();
+                if (eu4Var.d.K == eu4Var) {
+                    eu4Var.d.a0 = false;
+                    eu4Var.d.b0 = null;
+                    eu4Var.d.h();
+                    return;
+                }
                 return;
             default:
-                pnc pncVar = (pnc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pncVar.f1 = te4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                pncVar.Y0 = f2 * floatValue3;
-                pncVar.Z0 = f * floatValue3;
-                pncVar.s.invalidate();
+                if (eu4Var.d.K == eu4Var && !eu4Var.b) {
+                    eu4Var.d.a0 = true;
+                    Runnable runnable = eu4Var.d.b0;
+                    eu4Var.d.b0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

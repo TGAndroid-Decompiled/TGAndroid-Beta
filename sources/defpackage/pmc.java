@@ -1,222 +1,138 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase14;
-import org.webrtc.c;
-public final class pmc implements EglBase14 {
-    public EGLContext a;
-    public EGLConfig b;
-    public EGLDisplay c;
-    public EGLSurface d;
-    public EGLSurface e;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
+public final class pmc implements Runnable {
+    public final byte a;
+    public final enc b;
 
-    public final void a() {
-        if (this.c != EGL14.EGL_NO_DISPLAY && this.a != EGL14.EGL_NO_CONTEXT && this.b != null) {
-            return;
-        }
-        qj4.k("This object has been released");
+    public pmc(enc encVar, byte b) {
+        this.a = b;
+        this.b = encVar;
     }
 
-    public final void b(Object obj, boolean z) {
-        EGLSurface eGLSurface;
-        if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            okb.g("Input must be either a Surface or SurfaceTexture");
-            return;
-        }
-        a();
-        if (z) {
-            eGLSurface = this.e;
-        } else {
-            eGLSurface = this.d;
-        }
-        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
-            EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.c, this.b, obj, new int[]{12344}, 0);
-            if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
-                if (z) {
-                    this.e = eglCreateWindowSurface;
-                    return;
-                } else {
-                    this.d = eglCreateWindowSurface;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        enc encVar = this.b;
+        switch (b) {
+            case 0:
+                encVar.u0.b();
+                return;
+            case 1:
+                encVar.u0.b();
+                return;
+            case 2:
+                encVar.u0.b();
+                return;
+            case 3:
+                mmc mmcVar = encVar.a0;
+                mmcVar.d0 = false;
+                mmcVar.invalidate();
+                return;
+            case 4:
+                encVar.u0.b();
+                return;
+            case 5:
+                encVar.q0 = encVar.p0;
+                encVar.y();
+                return;
+            case 6:
+                encVar.s();
+                return;
+            case 7:
+                int[] iArr = new int[2];
+                encVar.f0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                encVar.e.getLocationOnScreen(iArr);
+                encVar.e.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                encVar.e.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                encVar.h.getLocationOnScreen(iArr);
+                encVar.h.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                encVar.h.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                encVar.f.getLocationOnScreen(iArr);
+                encVar.f.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                encVar.f.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                encVar.n.getLocationOnScreen(iArr);
+                encVar.n.setTranslationX((((encVar.f0.getWidth() + i) - iArr[0]) - gl.M(49.0f)) - gl.M(60.0f));
+                encVar.n.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                encVar.n.setAlpha(1.0f);
+                encVar.e.setAlpha(1.0f);
+                encVar.h.setAlpha(1.0f);
+                encVar.f.setAlpha(1.0f);
+                encVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                encVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                encVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                encVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                return;
+            case 8:
+                encVar.u0.b();
+                return;
+            case 9:
+                int i3 = kha.b1;
+                if (i3 < 2) {
+                    kha.b1 = i3 + 1;
+                    SharedPreferences.Editor edit = ce7.e1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", kha.b1);
+                    edit.apply();
+                    encVar.O0.setTranslationY(encVar.O.getY() + gl.M(36.0f));
+                    encVar.O0.w();
                     return;
                 }
-            }
-            xjc.e(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
-            return;
-        }
-        qj4.k("Already has an EGLSurface");
-    }
-
-    public final void c(EGLSurface eGLSurface) {
-        a();
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                if (!EGL14.eglMakeCurrent(this.c, eGLSurface, eGLSurface, this.a)) {
-                    throw new RuntimeException("eglMakeCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
+                return;
+            case 10:
+                encVar.u0.b();
+                return;
+            case 11:
+                encVar.u0.setAlpha(1.0f);
+                encVar.u0.invalidate();
+                ValueAnimator a = encVar.a(true);
+                encVar.I.setAlpha(0.0f);
+                encVar.J.setAlpha(0.0f);
+                encVar.O.setAlpha(0.0f);
+                encVar.Y.setAlpha(0.0f);
+                encVar.j0.setAlpha(0.0f);
+                encVar.h0.setAlpha(0.0f);
+                encVar.i0.setAlpha(0.0f);
+                encVar.L.setAlpha(0.0f);
+                encVar.M0.setAlpha(0.0f);
+                encVar.Z.c0 = true;
+                gl.e3(new fmc(encVar, a, (byte) 3), 32L);
+                return;
+            case 12:
+                encVar.R0 = false;
+                qpc qpcVar = encVar.N0;
+                if (qpcVar == null || !qpcVar.W) {
+                    z = false;
                 }
-            }
-            return;
-        }
-        qj4.k("No EGLSurface - can't make current");
-    }
-
-    @Override
-    public final void createDummyPbufferSurface() {
-        createPbufferSurface(1, 1);
-    }
-
-    @Override
-    public final void createPbufferSurface(int i, int i2) {
-        a();
-        if (this.d == EGL14.EGL_NO_SURFACE) {
-            EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.c, this.b, new int[]{12375, i, 12374, i2, 12344}, 0);
-            this.d = eglCreatePbufferSurface;
-            if (eglCreatePbufferSurface != EGL14.EGL_NO_SURFACE) {
+                if (encVar.z0 && encVar.x0 && !encVar.C0 && !z) {
+                    encVar.K0 = System.currentTimeMillis();
+                    encVar.r(false);
+                    encVar.q0 = encVar.p0;
+                    encVar.y();
+                    return;
+                }
                 return;
-            }
-            StringBuilder p = ht2.p("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
-            p.append(Integer.toHexString(EGL14.eglGetError()));
-            throw new RuntimeException(p.toString());
-        }
-        qj4.k("Already has an EGLSurface");
-    }
-
-    @Override
-    public final void createSurface(Surface surface) {
-        b(surface, false);
-    }
-
-    public final void d(boolean z) {
-        if (z) {
-            EGLSurface eGLSurface = this.e;
-            if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.c, eGLSurface);
-                this.e = EGL14.EGL_NO_SURFACE;
+            case 13:
+                if (encVar.p0 == 3) {
+                    encVar.E.b(true, false);
+                    ppc ppcVar = encVar.w;
+                    if (!ppcVar.S) {
+                        ppcVar.S = true;
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                if (!encVar.G0 && !encVar.E0) {
+                    encVar.g();
+                    return;
+                }
+                return;
         }
-        EGLSurface eGLSurface2 = this.d;
-        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-            EGL14.eglDestroySurface(this.c, eGLSurface2);
-            this.d = EGL14.EGL_NO_SURFACE;
-        }
-    }
-
-    @Override
-    public final void detachCurrent() {
-        synchronized (EglBase.lock) {
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-            if (!EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT)) {
-                throw new RuntimeException("eglDetachCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
-            }
-        }
-    }
-
-    public final void e(boolean z) {
-        EGLSurface eGLSurface;
-        a();
-        if (z) {
-            eGLSurface = this.e;
-        } else {
-            eGLSurface = this.d;
-        }
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                EGL14.eglSwapBuffers(this.c, eGLSurface);
-            }
-            return;
-        }
-        qj4.k("No EGLSurface - can't swap buffers");
-    }
-
-    @Override
-    public final EglBase.Context getEglBaseContext() {
-        return new omc(this.a);
-    }
-
-    @Override
-    public final boolean hasSurface() {
-        if (this.d != EGL14.EGL_NO_SURFACE) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void makeCurrent() {
-        c(this.d);
-    }
-
-    @Override
-    public final void release() {
-        a();
-        d(false);
-        d(true);
-        detachCurrent();
-        synchronized (EglBase.lock) {
-            EGL14.eglDestroyContext(this.c, this.a);
-        }
-        EGL14.eglReleaseThread();
-        EGL14.eglTerminate(this.c);
-        this.a = EGL14.EGL_NO_CONTEXT;
-        this.c = EGL14.EGL_NO_DISPLAY;
-        this.b = null;
-    }
-
-    @Override
-    public final void releaseSurface() {
-        d(false);
-    }
-
-    @Override
-    public final void setDetachSurfaceOnRelease(boolean z) {
-        int i = c.a;
-    }
-
-    @Override
-    public final int surfaceHeight() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12374, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override
-    public final int surfaceWidth() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12375, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override
-    public final void swapBuffers(long j) {
-        a();
-        EGLSurface eGLSurface = this.d;
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                EGLExt.eglPresentationTimeANDROID(this.c, eGLSurface, j);
-                EGL14.eglSwapBuffers(this.c, eGLSurface);
-            }
-            return;
-        }
-        qj4.k("No EGLSurface - can't swap buffers");
-    }
-
-    @Override
-    public final void createSurface(SurfaceTexture surfaceTexture) {
-        b(surfaceTexture, false);
-    }
-
-    @Override
-    public final void swapBuffers() {
-        e(false);
     }
 }

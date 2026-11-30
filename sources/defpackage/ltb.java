@@ -1,7 +1,24 @@
 package defpackage;
-public final class ltb extends s67 {
+
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class ltb implements View.OnTouchListener {
+    public final byte a;
+
     @Override
-    public final boolean j5() {
-        return false;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+            default:
+                int i = UndoView.j0;
+                break;
+        }
+        return true;
     }
 }

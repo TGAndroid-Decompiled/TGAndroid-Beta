@@ -1,40 +1,41 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dd5 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.View;
+public final class dd5 implements View.OnClickListener {
     public final byte a;
-    public final gd5 b;
+    public final pd5 b;
 
-    public dd5(gd5 gd5Var, byte b) {
+    public dd5(pd5 pd5Var, byte b) {
         this.a = b;
-        this.b = gd5Var;
+        this.b = pd5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
+    public final void onClick(View view) {
         byte b = this.a;
-        gd5 gd5Var = this.b;
+        pd5 pd5Var = this.b;
         switch (b) {
             case 0:
-                gd5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gd5Var.invalidate();
+                pd5Var.Y = null;
+                pd5Var.a0.b();
+                pd5Var.h.b();
+                pd5Var.k0();
+                pd5Var.u0();
+                pd5Var.w0();
+                return;
+            case 1:
+                pd5Var.f.r.clearFocus();
+                pd5Var.f.r.requestFocus();
+                gl.F3(pd5Var.f.r);
+                return;
+            case 2:
+                pd5Var.q0();
+                return;
+            case 3:
+                pd5Var.p0(pd5Var.m0());
                 return;
             default:
-                gd5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gd5Var.c = floatValue;
-                db5 db5Var = gd5Var.k0;
-                db5Var.u3.setAlpha(1.0f - floatValue);
-                w95 w95Var = db5Var.H1;
-                if (w95Var.getTag() != null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                w95Var.setAlpha((1.0f - db5Var.T3.c) * f);
-                db5Var.z1(db5Var.s2);
-                gd5Var.j();
+                pd5Var.p0(pd5Var.m0());
                 return;
         }
     }

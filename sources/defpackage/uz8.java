@@ -1,93 +1,90 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class uz8 implements RequestTimeDelegate {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class uz8 implements TextWatcher {
     public final byte a;
-    public final qha b;
+    public final vz8 b;
 
-    public uz8(qha qhaVar, byte b) {
+    public uz8(vz8 vz8Var, byte b) {
         this.a = b;
-        this.b = qhaVar;
+        this.b = vz8Var;
     }
 
     @Override
-    public final void run(final long j) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        final qha qhaVar = this.b;
+        vz8 vz8Var = this.b;
         switch (b) {
             case 0:
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        qha qhaVar2 = qhaVar;
-                        switch (b2) {
-                            case 0:
-                                qhaVar2.e = SystemClock.elapsedRealtime();
-                                qhaVar2.c = false;
-                                if (j2 == -1) {
-                                    qhaVar2.d = false;
-                                    qhaVar2.b = 0L;
-                                } else {
-                                    qhaVar2.b = j2;
-                                    qhaVar2.d = true;
-                                }
-                                op7.e().k(282, qhaVar2);
-                                return;
-                            default:
-                                qhaVar2.e = SystemClock.elapsedRealtime();
-                                qhaVar2.c = false;
-                                if (j2 == -1) {
-                                    qhaVar2.d = false;
-                                    qhaVar2.b = 0L;
-                                } else {
-                                    qhaVar2.b = j2;
-                                    qhaVar2.d = true;
-                                }
-                                op7.e().k(282, qhaVar2);
-                                return;
+                vz8Var.X(true);
+                return;
+            case 1:
+                if (!vz8Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = vz8Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
                         }
+                        i = i2;
                     }
-                });
+                    vz8Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    vz8Var.L = false;
+                    vz8Var.X(true);
+                    return;
+                }
                 return;
             default:
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        qha qhaVar2 = qhaVar;
-                        switch (b2) {
-                            case 0:
-                                qhaVar2.e = SystemClock.elapsedRealtime();
-                                qhaVar2.c = false;
-                                if (j2 == -1) {
-                                    qhaVar2.d = false;
-                                    qhaVar2.b = 0L;
-                                } else {
-                                    qhaVar2.b = j2;
-                                    qhaVar2.d = true;
-                                }
-                                op7.e().k(282, qhaVar2);
-                                return;
-                            default:
-                                qhaVar2.e = SystemClock.elapsedRealtime();
-                                qhaVar2.c = false;
-                                if (j2 == -1) {
-                                    qhaVar2.d = false;
-                                    qhaVar2.b = 0L;
-                                } else {
-                                    qhaVar2.b = j2;
-                                    qhaVar2.d = true;
-                                }
-                                op7.e().k(282, qhaVar2);
-                                return;
-                        }
-                    }
-                });
+                vz8Var.X(true);
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

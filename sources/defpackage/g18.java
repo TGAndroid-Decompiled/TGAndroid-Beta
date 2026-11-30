@@ -1,46 +1,85 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g18 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final h18 b;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.LaunchActivity;
+public final class g18 extends Dialog {
+    public final FrameLayout a;
+    public final f18 b;
 
-    public g18(h18 h18Var, byte b) {
-        this.a = b;
-        this.b = h18Var;
+    public g18(LaunchActivity launchActivity) {
+        super(launchActivity, 2131755352);
+        gl.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        gw7 gw7Var = new gw7((byte) 11);
+        WeakHashMap weakHashMap = zjc.a;
+        rjc.i(frameLayout, gw7Var);
+        f18 f18Var = new f18(this, launchActivity);
+        this.b = f18Var;
+        frameLayout.addView(f18Var, que.e(-1, -1, 119));
+    }
+
+    public static void a(g18 g18Var) {
+        super.dismiss();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        h18 h18Var = this.b;
-        switch (b) {
-            case 0:
-                o18 o18Var = h18Var.d;
-                if (!o18Var.Q) {
-                    o18Var.b0 = 1.0f;
-                    o18Var.h(1.0f);
-                    return;
-                }
-                return;
-            default:
-                o18 o18Var2 = h18Var.d;
-                if (!o18Var2.Q) {
-                    hi5 hi5Var = h18Var.c;
-                    if (hi5Var != null) {
-                        hi5Var.run();
-                    }
-                    if (rha.q == 1 && o18Var2.y.getVisibility() != 0 && (editTextBoldCursor = o18Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        hm.E3(o18Var2.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
         }
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+                launchActivity.moveTaskToBack(true);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = g11.a;
+        attributes.flags = i | 8192;
+        gl.g2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        gl.j3(this, false);
     }
 }

@@ -1,39 +1,92 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import j$.util.Objects;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-public abstract class nd1 {
-    public static final byte[] a = {-1, -40, -1, -32, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, -1, -37, 0, 67, 0, 40, 28, 30, 35, 30, 25, 40, 35, 33, 35, 45, 43, 40, 48, 60, 100, 65, 60, 55, 55, 60, 123, 88, 93, 73, 100, -111, Byte.MIN_VALUE, -103, -106, -113, Byte.MIN_VALUE, -116, -118, -96, -76, -26, -61, -96, -86, -38, -83, -118, -116, -56, -1, -53, -38, -18, -11, -1, -1, -1, -101, -63, -1, -1, -1, -6, -1, -26, -3, -1, -8, -1, -37, 0, 67, 1, 43, 45, 45, 60, 53, 60, 118, 65, 65, 118, -8, -91, -116, -91, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -1, -64, 0, 17, 8, 0, 30, 0, 40, 3, 1, 34, 0, 2, 17, 1, 3, 17, 1, -1, -60, 0, 31, 0, 0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, -1, -60, 0, -75, 16, 0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 125, 1, 2, 3, 0, 4, 17, 5, 18, 33, 49, 65, 6, 19, 81, 97, 7, 34, 113, 20, 50, -127, -111, -95, 8, 35, 66, -79, -63, 21, 82, -47, -16, 36, 51, 98, 114, -126, 9, 10, 22, 23, 24, 25, 26, 37, 38, 39, 40, 41, 42, 52, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71, 72, 73, 74, 83, 84, 85, 86, 87, 88, 89, 90, 99, 100, 101, 102, 103, 104, 105, 106, 115, 116, 117, 118, 119, 120, 121, 122, -125, -124, -123, -122, -121, -120, -119, -118, -110, -109, -108, -107, -106, -105, -104, -103, -102, -94, -93, -92, -91, -90, -89, -88, -87, -86, -78, -77, -76, -75, -74, -73, -72, -71, -70, -62, -61, -60, -59, -58, -57, -56, -55, -54, -46, -45, -44, -43, -42, -41, -40, -39, -38, -31, -30, -29, -28, -27, -26, -25, -24, -23, -22, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -1, -60, 0, 31, 1, 0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, -1, -60, 0, -75, 17, 0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 119, 0, 1, 2, 3, 17, 4, 5, 33, 49, 6, 18, 65, 81, 7, 97, 113, 19, 34, 50, -127, 8, 20, 66, -111, -95, -79, -63, 9, 35, 51, 82, -16, 21, 98, 114, -47, 10, 22, 36, 52, -31, 37, -15, 23, 24, 25, 26, 38, 39, 40, 41, 42, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71, 72, 73, 74, 83, 84, 85, 86, 87, 88, 89, 90, 99, 100, 101, 102, 103, 104, 105, 106, 115, 116, 117, 118, 119, 120, 121, 122, -126, -125, -124, -123, -122, -121, -120, -119, -118, -110, -109, -108, -107, -106, -105, -104, -103, -102, -94, -93, -92, -91, -90, -89, -88, -87, -86, -78, -77, -76, -75, -74, -73, -72, -71, -70, -62, -61, -60, -59, -58, -57, -56, -55, -54, -46, -45, -44, -43, -42, -41, -40, -39, -38, -30, -29, -28, -27, -26, -25, -24, -23, -22, -14, -13, -12, -11, -10, -9, -8, -7, -6, -1, -38, 0, 12, 3, 1, 0, 2, 17, 3, 17, 0, 63, 0};
-    public static final byte[] b = {-1, -39};
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+public final class nd1 extends c4 {
+    public static final Parcelable.Creator<nd1> CREATOR;
+    public static final pue H = new pue(false);
+    public static final c4f I = new c4f(0);
+    public static final ld1 J;
+    public final boolean E;
+    public final pue F;
+    public c4f G;
+    public final String a;
+    public final ArrayList b;
+    public final boolean c;
+    public final h36 d;
+    public final boolean e;
+    public final ld1 f;
+    public final boolean h;
+    public final double n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final ArrayList x;
+    public final boolean y;
 
-    public static Bitmap a(int i, int i2) {
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        createBitmap.eraseColor(0);
-        return createBitmap;
+    static {
+        new kq7(kq7.Z, kq7.a0, 10000L, null, lxe.a("smallIconDrawableResId"), lxe.a("stopLiveStreamDrawableResId"), lxe.a("pauseDrawableResId"), lxe.a("playDrawableResId"), lxe.a("skipNextDrawableResId"), lxe.a("skipPrevDrawableResId"), lxe.a("forwardDrawableResId"), lxe.a("forward10DrawableResId"), lxe.a("forward30DrawableResId"), lxe.a("rewindDrawableResId"), lxe.a("rewind10DrawableResId"), lxe.a("rewind30DrawableResId"), lxe.a("disconnectDrawableResId"), lxe.a("notificationImageSizeDimenResId"), lxe.a("castingToDeviceStringResId"), lxe.a("stopLiveStreamStringResId"), lxe.a("pauseStringResId"), lxe.a("playStringResId"), lxe.a("skipNextStringResId"), lxe.a("skipPrevStringResId"), lxe.a("forwardStringResId"), lxe.a("forward10StringResId"), lxe.a("forward30StringResId"), lxe.a("rewindStringResId"), lxe.a("rewind10StringResId"), lxe.a("rewind30StringResId"), lxe.a("disconnectStringResId"), null, false, false);
+        J = new ld1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
+        CREATOR = new q7f((byte) 7);
     }
 
-    public static int b() {
-        ClassLoader classLoader = nd1.class.getClassLoader();
-        Objects.requireNonNull(classLoader);
-        InputStream resourceAsStream = classLoader.getResourceAsStream("car-app-api.level");
-        if (resourceAsStream != null) {
-            try {
-                String readLine = new BufferedReader(new InputStreamReader(resourceAsStream)).readLine();
-                int parseInt = Integer.parseInt(readLine);
-                if (parseInt >= 1 && parseInt <= 7) {
-                    return parseInt;
-                }
-                throw new IllegalStateException("Unrecognized Car API level: " + readLine);
-            } catch (IOException unused) {
-                okb.g("Unable to read Car API level file");
-                return 0;
-            }
+    public nd1(String str, ArrayList arrayList, boolean z, h36 h36Var, boolean z2, ld1 ld1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, pue pueVar, c4f c4fVar) {
+        this.a = true == TextUtils.isEmpty(str) ? "" : str;
+        int size = arrayList == null ? 0 : arrayList.size();
+        ArrayList arrayList3 = new ArrayList(size);
+        this.b = arrayList3;
+        if (size > 0) {
+            arrayList3.addAll(arrayList);
         }
-        okb.g("Car API level file car-app-api.level not found");
-        return 0;
+        this.c = z;
+        this.d = h36Var == null ? new h36() : h36Var;
+        this.e = z2;
+        this.f = ld1Var;
+        this.h = z3;
+        this.n = d;
+        this.r = z4;
+        this.s = z5;
+        this.w = z6;
+        this.x = arrayList2;
+        this.y = z7;
+        this.E = z8;
+        this.F = pueVar;
+        this.G = c4fVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 2, this.a);
+        a1f.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        a1f.k(parcel, 5, this.d, i);
+        a1f.q(parcel, 6, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        a1f.k(parcel, 7, this.f, i);
+        a1f.q(parcel, 8, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        a1f.q(parcel, 9, 8);
+        parcel.writeDouble(this.n);
+        a1f.q(parcel, 10, 4);
+        parcel.writeInt(this.r ? 1 : 0);
+        a1f.q(parcel, 11, 4);
+        parcel.writeInt(this.s ? 1 : 0);
+        a1f.q(parcel, 12, 4);
+        parcel.writeInt(this.w ? 1 : 0);
+        a1f.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
+        a1f.q(parcel, 14, 4);
+        parcel.writeInt(this.y ? 1 : 0);
+        a1f.q(parcel, 15, 4);
+        parcel.writeInt(0);
+        a1f.q(parcel, 16, 4);
+        parcel.writeInt(this.E ? 1 : 0);
+        a1f.k(parcel, 17, this.F, i);
+        a1f.k(parcel, 18, this.G, i);
+        a1f.s(parcel, r);
     }
 }

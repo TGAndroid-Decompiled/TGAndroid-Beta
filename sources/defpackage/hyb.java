@@ -1,45 +1,29 @@
 package defpackage;
-public enum hyb extends szb {
+public enum hyb extends izb {
     public hyb() {
-        super("AttributeValue_doubleQuoted", 37);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        String g = il1Var.g(szb.G0);
-        int length = g.length();
-        xwb xwbVar = cxbVar.i;
-        if (length > 0) {
-            xwbVar.w(g);
-        } else {
-            xwbVar.j = true;
-        }
-        char d = il1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        cxbVar.i.v(d);
-                        return;
-                    }
-                    cxbVar.l(this);
-                    cxbVar.c = szb.a;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char i = kk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    iwbVar.e.append(kk1Var.g('-', 0));
                     return;
                 }
-                int[] c = cxbVar.c('\"', true);
-                xwb xwbVar2 = cxbVar.i;
-                if (c != null) {
-                    xwbVar2.x(c);
-                    return;
-                } else {
-                    xwbVar2.v('&');
-                    return;
-                }
+                swbVar.l(this);
+                swbVar.i();
+                swbVar.c = izb.a;
+                return;
             }
-            cxbVar.c = szb.e0;
+            swbVar.a(izb.l0);
             return;
         }
-        cxbVar.m(this);
-        cxbVar.i.v((char) 65533);
+        swbVar.m(this);
+        kk1Var.a();
+        iwbVar.e.append((char) 65533);
     }
 }

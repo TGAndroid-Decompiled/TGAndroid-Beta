@@ -1,38 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class p43 extends i53 {
-    public final byte Q;
-    public final FrameLayout R;
+import android.media.MediaCodec;
+import android.os.Build;
+public final class p43 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final o43 j;
 
-    public p43(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    @Override
-    public final int getCurrentHeight() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return s43.a((s43) frameLayout);
-            default:
-                return x43.a((x43) frameLayout);
+    public p43() {
+        o43 o43Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            o43Var = new o43(cryptoInfo);
+        } else {
+            o43Var = null;
         }
-    }
-
-    @Override
-    public final int getCurrentWidth() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return s43.b((s43) frameLayout);
-            default:
-                return x43.b((x43) frameLayout);
-        }
+        this.j = o43Var;
     }
 }

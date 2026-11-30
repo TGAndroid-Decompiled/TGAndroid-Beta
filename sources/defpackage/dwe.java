@@ -1,28 +1,17 @@
 package defpackage;
-public abstract class dwe {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        kze.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+public final class dwe implements us7 {
+    public static final dwe a = new Object();
+
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class qe implements View.OnClickListener {
+import org.telegram.ui.ActionBar.e;
+public final class qe implements Runnable {
     public final byte a;
-    public final ai2 b;
+    public final hj b;
+    public final hd c;
+    public final e d;
 
-    public qe(ai2 ai2Var, byte b) {
+    public qe(hj hjVar, hd hdVar, e eVar, byte b) {
         this.a = b;
-        this.b = ai2Var;
+        this.b = hjVar;
+        this.c = hdVar;
+        this.d = eVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        ai2 ai2Var = this.b;
+        e eVar = this.d;
+        hd hdVar = this.c;
+        hj hjVar = this.b;
         switch (b) {
             case 0:
-                ai2Var.c(!ai2Var.b(), true);
-                return;
-            case 1:
-                ai2Var.c(!ai2Var.b(), true);
-                return;
-            case 2:
-                ai2Var.c(!ai2Var.b(), true);
-                return;
-            case 3:
-                ai2Var.c(!ai2Var.b(), true);
-                return;
-            case 4:
-                ai2Var.c(!ai2Var.b(), true);
+                gl.d3(new qe(hjVar, hdVar, eVar, (byte) 1));
                 return;
             default:
-                ai2Var.c(!ai2Var.b(), true);
+                ij.b0(hjVar, hdVar, eVar);
                 return;
         }
     }

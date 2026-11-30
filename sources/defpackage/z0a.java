@@ -1,29 +1,21 @@
 package defpackage;
 
-import android.view.View;
-public final class z0a implements View.OnClickListener {
-    public final byte a;
-    public final d1a b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class z0a extends TLObject {
+    public final a1a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public z0a(d1a d1aVar, byte b) {
-        this.a = b;
-        this.b = d1aVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        d1a d1aVar = this.b;
-        switch (b) {
-            case 0:
-                if (d1aVar.Z == null) {
-                    d1aVar.dismiss();
-                    return;
-                }
-                return;
-            default:
-                d1aVar.dismiss();
-                return;
-        }
+    public z0a(a1a a1aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = a1aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

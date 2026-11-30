@@ -1,27 +1,25 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class ymb {
-    public final da4[] a;
-    public final boolean b;
-    public final char c;
+import java.util.Arrays;
+public final class ymb implements vn {
+    public static final ymb b = new ymb(null);
+    public final String a;
 
-    public ymb(da4[] da4VarArr, boolean z, int i) {
-        this.a = da4VarArr;
-        boolean z2 = false;
-        if (da4VarArr != null && z) {
-            z2 = true;
+    public ymb(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.b = z2;
-        this.c = i;
+        if (!(obj instanceof ymb)) {
+            return false;
+        }
+        return txe.a(this.a, ((ymb) obj).a);
     }
 
-    public static xmb b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
-
-    public abstract void c(w15 w15Var, TaskCompletionSource taskCompletionSource);
 }

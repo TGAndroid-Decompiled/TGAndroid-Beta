@@ -1,13 +1,14 @@
 package defpackage;
+public final class ha3 {
+    public final long a;
+    public final long b;
+    public long c;
+    public int d;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ha3 extends FrameLayout {
-    public TextView a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public ha3(int i, long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = i;
     }
 }

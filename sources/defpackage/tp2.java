@@ -1,42 +1,70 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class tp2 implements Runnable {
-    public final byte a;
-    public final dq2 b;
+import j$.util.Objects;
+import java.util.Map;
+public final class tp2 extends n3 {
+    public final Object b;
+    public int c;
+    public final up2 d;
 
-    public tp2(dq2 dq2Var, byte b) {
-        this.a = b;
-        this.b = dq2Var;
+    public tp2(up2 up2Var, int i) {
+        super((byte) 0, false);
+        this.d = up2Var;
+        Object obj = up2.w;
+        this.b = up2Var.g(i);
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        up2 up2Var = this.d;
+        if (i != -1 && i < up2Var.size() && sxe.a(obj, up2Var.g(this.c))) {
+            return;
+        }
+        Object obj2 = up2.w;
+        this.c = up2Var.f(obj);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dq2 dq2Var = this.b;
-        switch (b) {
-            case 0:
-                dq2Var.u1.d.f3.g1(1, dq2Var.O1.b);
-                dq2Var.l1.a(false, true);
-                dq2Var.r0 = true;
-                tr4 tr4Var = dq2Var.x1;
-                hm.t1(tr4Var.r);
-                tr4Var.r.clearFocus();
-                return;
-            case 1:
-                dq2Var.w1.d.f3.g1(1, dq2Var.O1.b);
-                dq2Var.m1.a(false, true);
-                dq2Var.r0 = true;
-                tr4 tr4Var2 = dq2Var.y1;
-                hm.t1(tr4Var2.r);
-                tr4Var2.r.clearFocus();
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", dq2Var.o1);
-                dq2Var.t1.presentFragment(new dp2(bundle));
-                dq2Var.dismiss();
-                return;
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        up2 up2Var = this.d;
+        Map d = up2Var.d();
+        if (d != null) {
+            return d.get(this.b);
         }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return up2Var.l(i);
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        up2 up2Var = this.d;
+        Map d = up2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            up2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = up2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = up2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

@@ -1,78 +1,83 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class oa5 implements tp5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public ep5 d;
-    public final long e;
-    public final db5 f;
+import android.widget.FrameLayout;
+public abstract class oa5 extends FrameLayout {
+    public int a;
+    public qc5 b;
+    public hb5 c;
+    public ed2 d;
+    public boolean e;
+    public final boolean f;
 
-    public oa5(db5 db5Var, long j) {
-        this.f = db5Var;
-        this.e = j;
+    public oa5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override
-    public final void H(float f) {
-        this.f.l1.O(this.d, f);
-        a(f);
-    }
-
-    @Override
-    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        hm.c3(new yi1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        la5 la5Var = this.f.J1;
-        if (la5Var != null) {
-            for (int i = 0; i < la5Var.getChildCount(); i++) {
-                View childAt = la5Var.getChildAt(i);
-                if (childAt instanceof td5) {
-                    td5 td5Var = (td5) childAt;
-                    if (td5Var.c()) {
-                        pd5 pd5Var = td5Var.y;
-                        pd5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            hm.T3(pd5Var, true, 1.0f, true, true);
-                        } else {
-                            hm.T3(pd5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
-            }
+    public float getItemHeight() {
+        int measuredHeight;
+        qc5 qc5Var = this.b;
+        if (qc5Var != null) {
+            measuredHeight = qc5Var.F();
+        } else {
+            measuredHeight = getMeasuredHeight();
         }
+        return measuredHeight;
+    }
+
+    public ed2 getParticipant() {
+        return this.d;
+    }
+
+    public hb5 getRenderer() {
+        return this.c;
     }
 
     @Override
-    public final boolean f() {
-        return true;
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
     }
 
     @Override
-    public final pf8 getCloseIntoObject() {
-        return null;
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
     }
 
     @Override
-    public final String getInitialSearchString() {
-        return null;
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3;
+        float f2;
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
+            return;
+        }
+        if (ha5.u5) {
+            f = 3.0f;
+        } else {
+            f = 2.0f;
+        }
+        int M = gl.q.x - (gl.M(14.0f) << 1);
+        if (ha5.u5) {
+            i3 = -gl.M(90.0f);
+        } else {
+            i3 = 0;
+        }
+        float f3 = M + i3;
+        if (ha5.v5) {
+            f2 = f3 / 2.0f;
+        } else {
+            f2 = f3 / f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + gl.M(4.0f)), 1073741824));
     }
 
-    @Override
-    public final boolean w() {
-        return false;
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void O(boolean z, boolean z2) {
+    public void setRenderer(hb5 hb5Var) {
+        this.c = hb5Var;
     }
 }

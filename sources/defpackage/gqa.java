@@ -1,40 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gqa implements Runnable {
-    public final byte a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final s67 d;
-    public final bd2 e;
-    public final TLRPC.TL_messages_stickerSet f;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class gqa extends b66 {
+    public final ktc r;
 
-    public gqa(TLRPC.Document document, int i, s67 s67Var, bd2 bd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = s67Var;
-        this.e = bd2Var;
-        this.f = tL_messages_stickerSet;
+    public gqa(ktc ktcVar, Context context) {
+        super(context);
+        this.r = ktcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        bd2 bd2Var = this.e;
-        s67 s67Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
-                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                return;
-            default:
-                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
-                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                return;
+    public final void g(View view, ia9 ia9Var) {
+        va vaVar = this.r.a;
+        if (vaVar != null) {
+            y99 layoutManager = vaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, y99.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                ia9Var.b(i, i2, m, this.j);
+            }
         }
+    }
+
+    @Override
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

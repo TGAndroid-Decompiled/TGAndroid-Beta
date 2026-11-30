@@ -1,86 +1,109 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m28 implements TextWatcher {
-    public final byte a = 0;
-    public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final kp7 e;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class m28 implements RequestDelegate {
+    public final byte a;
+    public final p28 b;
 
-    public m28(p7b p7bVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = p7bVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public m28(p28 p28Var, byte b) {
+        this.a = b;
+        this.b = p28Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                j38 j38Var = (j38) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == j38Var.u1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                j38Var.P0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = j38Var.Z[intValue];
-                if (intValue == 6) {
-                    j38Var.R0(true);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+        final p28 p28Var = this.b;
+        switch (b) {
             case 0:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                p28 p28Var2 = p28Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) p28Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m28(p28Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.c(new oe7(p28Var2, p28Var2.b, p28Var2.d, (byte) 24));
+                                return;
+                            default:
+                                p28 p28Var3 = p28Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                z28 z28Var = p28Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) z28Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m28(p28Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (z28Var.E == null) {
+                                    z28Var.E = new TL_account.authorizationForm();
+                                }
+                                p28Var3.a();
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                gl.d3(new n28(p28Var, tLObject, tL_error));
+                return;
+            case 2:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                p28 p28Var2 = p28Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) p28Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m28(p28Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.c(new oe7(p28Var2, p28Var2.b, p28Var2.d, (byte) 24));
+                                return;
+                            default:
+                                p28 p28Var3 = p28Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                z28 z28Var = p28Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) z28Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m28(p28Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (z28Var.E == null) {
+                                    z28Var.E = new TL_account.authorizationForm();
+                                }
+                                p28Var3.a();
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                gl.d3(new n28(p28Var, tL_error, tLObject, (byte) 1));
                 return;
             default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((p7b) this.e).F0((TextView) this.d, this.b.getText().toString(), false);
-                    return;
-                }
+                gl.d3(new n28(p28Var, tL_error, tLObject, (byte) 2));
                 return;
         }
-    }
-
-    public m28(j38 j38Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = j38Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

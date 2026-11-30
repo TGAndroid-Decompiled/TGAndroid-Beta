@@ -1,56 +1,54 @@
 package defpackage;
-public final class f9e extends nve {
-    private static final f9e zzl;
-    private static volatile d4f zzm;
+public final class f9e extends bve {
+    private static final f9e zzj;
+    private static volatile r3f zzk;
     private int zzc;
-    private boolean zze;
-    private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
+    private long zze;
+    private l8e zzf;
+    private y8e zzh;
+    private n8e zzi;
     private String zzd = "";
-    private String zzj = "";
+    private String zzg = "";
 
     static {
         f9e f9eVar = new f9e();
-        zzl = f9eVar;
-        nve.g(f9e.class, f9eVar);
+        zzj = f9eVar;
+        bve.g(f9e.class, f9eVar);
     }
 
     @Override
     public final Object d(int i) {
-        d4f d4fVar;
-        switch (mae.a[i - 1]) {
+        r3f r3fVar;
+        switch (y9e.a[i - 1]) {
             case 1:
                 return new f9e();
             case 2:
-                return new jve(zzl);
+                return new xue(zzj);
             case 3:
-                return new s4f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", cbe.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+                return new g4f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzl;
+                return zzj;
             case 5:
-                d4f d4fVar2 = zzm;
-                if (d4fVar2 == null) {
+                r3f r3fVar2 = zzk;
+                if (r3fVar2 == null) {
                     synchronized (f9e.class) {
-                        d4f d4fVar3 = zzm;
-                        d4fVar = d4fVar3;
-                        if (d4fVar3 == null) {
+                        r3f r3fVar3 = zzk;
+                        r3fVar = r3fVar3;
+                        if (r3fVar3 == null) {
                             ?? obj = new Object();
-                            zzm = obj;
-                            d4fVar = obj;
+                            zzk = obj;
+                            r3fVar = obj;
                         }
                     }
-                    return d4fVar;
+                    return r3fVar;
                 }
-                return d4fVar2;
+                return r3fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                w3d.b();
+                m6d.a();
                 break;
         }
         return null;

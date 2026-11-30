@@ -1,29 +1,27 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class o76 extends EditText {
+public final class o76 implements Runnable {
     public final byte a;
+    public final p76 b;
+    public final t76 c;
 
-    public o76(Context context, byte b) {
-        super(context);
+    public o76(p76 p76Var, t76 t76Var, byte b) {
         this.a = b;
+        this.b = p76Var;
+        this.c = t76Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        t76 t76Var = this.c;
+        p76 p76Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                p76Var.l(t76Var, false);
+                return;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                p76Var.l(t76Var, false);
+                return;
         }
     }
 }

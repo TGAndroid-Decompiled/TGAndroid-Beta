@@ -1,70 +1,28 @@
 package defpackage;
+public final class lsa {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class lsa extends GestureDetector.SimpleOnGestureListener {
-    public final View a;
-    public final ArrayList b;
-    public final msa c;
-    public final nl0 d;
-
-    public lsa(nl0 nl0Var, View view, ArrayList arrayList, msa msaVar) {
-        this.d = nl0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = msaVar;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        View view = this.a;
-        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        nl0 nl0Var = this.d;
-        int i = x - nl0Var.b;
-        int i2 = paddingTop - nl0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((isa) obj).getBounds().contains(i, i2)) {
-                nl0Var.a = true;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        nl0 nl0Var = this.d;
-        if (nl0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            nl0Var.a = false;
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = x - nl0Var.b;
-            int i2 = paddingTop - nl0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                isa isaVar = (isa) obj;
-                if (isaVar.getBounds().contains(i, i2)) {
-                    this.c.h(isaVar, i, i2);
-                    return true;
-                }
-            }
-        }
-        return false;
+    public lsa(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
+        this.i = i9;
+        this.j = i10;
+        this.k = i11;
     }
 }

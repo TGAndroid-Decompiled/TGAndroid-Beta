@@ -1,22 +1,16 @@
 package defpackage;
-public final class lm5 {
-    public static final lm5 a;
-    public static final lm5 b;
-    public static final lm5[] c;
+
+import android.os.Build;
+public abstract class lm5 {
+    public static final aq5 a;
 
     static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new lm5[]{r0, r1};
-    }
-
-    public static lm5 valueOf(String str) {
-        return (lm5) Enum.valueOf(lm5.class, str);
-    }
-
-    public static lm5[] values() {
-        return (lm5[]) c.clone();
+        aq5 s;
+        if (Build.VERSION.SDK_INT < 32) {
+            s = aq5.p(4, 12, 252, 6396, 4);
+        } else {
+            s = aq5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+        }
+        a = s;
     }
 }

@@ -1,9 +1,11 @@
 package defpackage;
+public final class nr5 {
+    public static final pmf c = new pmf((byte) 20);
+    public final String a;
+    public final String b;
 
-import android.content.Context;
-import java.util.List;
-public interface nr5 {
-    List a();
-
-    Object b(Context context);
+    public nr5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

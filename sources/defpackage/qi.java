@@ -1,23 +1,68 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class qi extends FrameLayout {
-    public final ai2[] a;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
+public final class qi extends LinearLayout {
+    public final byte a;
+    public boolean b;
+    public final cs7 c;
 
-    public qi(Activity activity, ai2[] ai2VarArr) {
-        super(activity);
-        this.a = ai2VarArr;
+    public qi(Context context, cs7 cs7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = cs7Var;
+        this.b = false;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ai2[] ai2VarArr = this.a;
-        if (ai2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + measuredHeight);
+        byte b = this.a;
+        int i3 = 5;
+        cs7 cs7Var = this.c;
+        switch (b) {
+            case 0:
+                pi piVar = (pi) cs7Var;
+                this.b = true;
+                Point point = gl.q;
+                if (point.x > point.y) {
+                    i3 = 3;
+                }
+                piVar.setItemCount(i3);
+                piVar.getLayoutParams().height = gl.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            default:
+                vi viVar = (vi) cs7Var;
+                this.b = true;
+                Point point2 = gl.q;
+                if (point2.x > point2.y) {
+                    i3 = 3;
+                }
+                viVar.setItemCount(i3);
+                viVar.getLayoutParams().height = gl.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
         }
     }
 }

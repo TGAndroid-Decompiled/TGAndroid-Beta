@@ -1,27 +1,21 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class k1d extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l1d b;
-
-    public k1d(l1d l1dVar, byte b) {
-        this.a = b;
-        this.b = l1dVar;
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class k1d implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l1d l1dVar = this.b;
-        switch (b) {
-            case 0:
-                l1dVar.E = null;
-                return;
-            default:
-                l1dVar.E = null;
-                return;
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
         }
+        return i + 1;
+    }
+
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

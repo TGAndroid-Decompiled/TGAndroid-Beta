@@ -1,19 +1,19 @@
 package defpackage;
-public final class vff extends umf {
+public final class vff extends imf {
     private static final vff zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private eff zzg;
+    private long zzf;
+    private int zzg;
 
     static {
-        ?? umfVar = new umf();
-        zzb = umfVar;
-        umf.e(vff.class, umfVar);
+        ?? imfVar = new imf();
+        zzb = imfVar;
+        imf.e(vff.class, imfVar);
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
+    public final Object h(int i, imf imfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +24,11 @@ public final class vff extends umf {
                         }
                         return zzb;
                     }
-                    return new tmf(zzb);
+                    return new hmf(zzb);
                 }
-                return new umf();
+                return new imf();
             }
-            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new fof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", zh7.s, "zzf", "zzg", rlf.h});
         }
         return (byte) 1;
     }

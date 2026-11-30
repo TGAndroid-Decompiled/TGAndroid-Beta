@@ -1,4 +1,6 @@
 package defpackage;
-public interface lc4 {
-    void a();
+public final class lc4 implements ec4 {
+    @Override
+    public final void a() {
+    }
 }

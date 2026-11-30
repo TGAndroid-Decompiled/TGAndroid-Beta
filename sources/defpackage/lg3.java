@@ -1,53 +1,187 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
-public final class lg3 extends y7b {
-    public final si2 J;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class lg3 extends FrameLayout {
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
+    public int f;
 
-    public lg3(Context context, long j, si2 si2Var) {
-        super(context);
-        this.J = si2Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        io ioVar = new io(false, true, true);
-        this.r = ioVar;
-        io ioVar2 = new io(false, true, false);
-        this.s = ioVar2;
-        ioVar.setCallback(this);
-        ioVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        rc0 rc0Var = new rc0((wqb) null);
-        rc0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.p0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = nd6.M0(2131752596, null);
-            rc0Var.f(14);
-            imageReceiver.U(null, rc0Var, null);
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        float f5 = 0.5f;
+        if (z2) {
+            ViewPropertyAnimator animate = textView2.animate();
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            animate.alpha(f3).start();
+            ViewPropertyAnimator animate2 = textView.animate();
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            animate2.alpha(f4).start();
+            ViewPropertyAnimator animate3 = radioButton.animate();
+            if (z) {
+                f5 = 1.0f;
+            }
+            animate3.alpha(f5).start();
             return;
         }
-        String G = fh3.G(imageReceiver, rc0Var, ye7.t1(aec.t0).c2(j));
-        this.w = G;
-        this.w = uw3.m(G, null, false, null, 0);
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        textView.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        radioButton.setAlpha(f5);
+    }
+
+    public final void b() {
+        int i;
+        float f;
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
+        int i2;
+        float f2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = sc6.a0;
+        float f3 = 61.0f;
+        int i3 = 3;
+        if (visibility == 0) {
+            if (z) {
+                i2 = 5;
+            } else {
+                i2 = 3;
+            }
+            int i4 = i2 | 48;
+            if (z) {
+                f2 = this.f;
+            } else {
+                f2 = 61.0f;
+            }
+            if (!z) {
+                f3 = this.f;
+            }
+            d = que.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
+        } else {
+            if (z) {
+                i = 5;
+            } else {
+                i = 3;
+            }
+            int i5 = i | 48;
+            if (z) {
+                f = 61.0f;
+            } else {
+                f = this.f;
+            }
+            if (z) {
+                f3 = this.f;
+            }
+            d = que.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
+        }
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = sc6.a0;
+        if (visibility2 == 0) {
+            if (z2) {
+                i3 = 5;
+            }
+            d2 = que.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            if (!z2) {
+                i3 = 5;
+            }
+            d2 = que.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        }
+        radioButton.setLayoutParams(d2);
     }
 
     @Override
-    public final void b() {
-        si2 si2Var = this.J;
-        z71 z71Var = (z71) si2Var.c;
-        z71Var.a0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((t71) si2Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.e) {
+            float f2 = 0.0f;
+            if (sc6.a0) {
+                f = 0.0f;
+            } else {
+                f = this.f;
+            }
+            float M = gl.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                f2 = this.f;
+            }
+            canvas.drawLine(M, height, measuredWidth - gl.M(f2), getHeight() - 1, pqb.j0);
         }
-        z71Var.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i4 = this.f + 61;
+        TextView textView = this.c;
+        if (textView.getVisibility() == 0) {
+            i3 = 12;
+        } else {
+            i3 = 0;
+        }
+        int M = measuredWidth - gl.M(i4 + i3);
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), 1073741824));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            M = km8.B(12.0f, textView.getMeasuredWidth(), M);
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = gl.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = gl.M(f);
+            b();
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

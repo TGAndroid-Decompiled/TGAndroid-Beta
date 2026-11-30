@@ -1,82 +1,104 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class d2d extends BufferedOutputStream {
-    public final void a(c2d c2dVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (c2dVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (c2dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (c2dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (c2dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (c2dVar.e & 15));
-        byte[] bArr2 = c2dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = c2dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
-                }
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class d2d {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public TLRPC.BotApp j;
+    public boolean k;
+    public String l;
+    public TLRPC.User m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
+
+    public static d2d b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = j;
+        obj.c = j2;
+        obj.e = str;
+        obj.f = str2;
+        obj.g = i2;
+        obj.h = i3;
+        obj.i = j3;
+        obj.j = botApp;
+        obj.k = z;
+        obj.l = str3;
+        obj.m = user;
+        obj.n = i4;
+        obj.o = z2;
+        obj.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return obj;
+            } catch (Exception e) {
+                yc4.g(e, true);
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        li7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = c2dVar.g;
-        if (bArr5 == null) {
-            return;
+        return obj;
+    }
+
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
+    }
+
+    public final boolean equals(Object obj) {
+        long j;
+        long j2;
+        long j3;
+        if (obj instanceof d2d) {
+            d2d d2dVar = (d2d) obj;
+            if (this.a == d2dVar.a && this.b == d2dVar.b && this.c == d2dVar.c && TextUtils.equals(this.f, d2dVar.f) && this.g == d2dVar.g && this.h == d2dVar.h) {
+                TLRPC.BotApp botApp = this.j;
+                long j4 = 0;
+                if (botApp == null) {
+                    j = 0;
+                } else {
+                    j = botApp.id;
+                }
+                TLRPC.BotApp botApp2 = d2dVar.j;
+                if (botApp2 == null) {
+                    j2 = 0;
+                } else {
+                    j2 = botApp2.id;
+                }
+                if (j == j2 && this.k == d2dVar.k && TextUtils.equals(this.l, d2dVar.l)) {
+                    TLRPC.User user = this.m;
+                    if (user == null) {
+                        j3 = 0;
+                    } else {
+                        j3 = user.id;
+                    }
+                    TLRPC.User user2 = d2dVar.m;
+                    if (user2 != null) {
+                        j4 = user2.id;
+                    }
+                    if (j3 == j4 && this.n == d2dVar.n) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
-        }
-        write(bArr6);
+        return false;
     }
 }

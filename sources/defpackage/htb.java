@@ -1,169 +1,92 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public final class htb extends d6 {
-    public final stb a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class htb extends ec2 {
+    public final GestureDetector Md;
+    public final kl Nd;
+    public final kl Od;
+    public final int Pd;
+    public final itb Qd;
 
-    public htb(stb stbVar) {
-        this.a = stbVar;
+    public htb(itb itbVar, Context context, int i, kqb kqbVar, Context context2, int i2) {
+        super(context, i, false, null, kqbVar);
+        this.Qd = itbVar;
+        this.Pd = i2;
+        this.Md = new GestureDetector(context2, new im3(this, (byte) 2));
+        t43 t43Var = t43.g;
+        this.Nd = new kl(this, 180L, t43Var, 0);
+        this.Od = new kl(this, 180L, t43Var, 0);
     }
 
     @Override
-    public final void b(int i) {
-        File file;
-        String str;
-        String b;
-        int i2;
-        String str2;
-        stb stbVar = this.a;
-        if (i == -1) {
-            if (stbVar.R0(true)) {
-                stbVar.P0(false);
-            }
-        } else if (i >= 1 && i <= 3) {
-            stbVar.d1(i, true);
-        } else if (i == 4) {
-            if (stbVar.x) {
-                brb.t1(false);
-            }
-            zqb zqbVar = stbVar.w;
-            TLRPC.TL_wallPaper tL_wallPaper = stbVar.Y0;
-            if (tL_wallPaper != null) {
-                str2 = tL_wallPaper.slug;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int v0;
+        int v02;
+        sd7 sd7Var;
+        y57 messageObject = getMessageObject();
+        kl klVar = this.Od;
+        kl klVar2 = this.Nd;
+        rb0 rb0Var = this.B7;
+        if (messageObject != null && getMessageObject().e1 >= 0) {
+            int i2 = getMessageObject().e1;
+            if (i2 >= 14) {
+                td7 td7Var = ce7.s1(pdc.t0).F3;
+                if (td7Var != null) {
+                    sd7Var = td7Var.d(i2);
+                } else {
+                    sd7Var = null;
+                }
+                if (sd7Var != null) {
+                    int f = sd7Var.f();
+                    v0 = pqb.v0(pqb.p8[rb0.e(f)], this.dc);
+                    v02 = pqb.v0(pqb.q8[rb0.e(f)], this.dc);
+                } else {
+                    long j = i2;
+                    v0 = pqb.v0(pqb.p8[rb0.d(j)], this.dc);
+                    v02 = pqb.v0(pqb.q8[rb0.d(j)], this.dc);
+                }
             } else {
-                str2 = "";
+                long j2 = i2;
+                v0 = pqb.v0(pqb.p8[rb0.d(j2)], this.dc);
+                v02 = pqb.v0(pqb.q8[rb0.d(j2)], this.dc);
             }
-            zqbVar.o = str2;
-            zqbVar.p = stbVar.n1;
-            zqbVar.q = stbVar.G1;
-            if (((int) zqbVar.j) == 0) {
-                zqbVar.j = 4294967296L;
-            }
-            if (((int) zqbVar.k) == 0) {
-                zqbVar.k = 4294967296L;
-            }
-            if (((int) zqbVar.l) == 0) {
-                zqbVar.l = 4294967296L;
-            }
-            if (((int) zqbVar.m) == 0) {
-                zqbVar.m = 4294967296L;
-            }
-            stbVar.b1();
-            op7.e().n(stbVar, op7.h4);
-            brb.x1(stbVar.g0, true, false, false, true, false);
-            brb.o();
-            op7.e().k(op7.w4, stbVar.g0, Boolean.valueOf(stbVar.h0), null, -1);
-            stbVar.finishFragment();
-        } else if (i == 5) {
-            if (stbVar.getParentActivity() != null) {
-                StringBuilder sb = new StringBuilder();
-                if (stbVar.H1) {
-                    sb.append("blur");
-                }
-                if (stbVar.G1) {
-                    if (sb.length() > 0) {
-                        sb.append("+");
-                    }
-                    sb.append("motion");
-                }
-                Object obj = stbVar.D1;
-                if (obj instanceof TLRPC.TL_wallPaper) {
-                    StringBuilder sb2 = new StringBuilder("https://");
-                    i2 = ((e) stbVar).currentAccount;
-                    sb2.append(ye7.t1(i2).N2);
-                    sb2.append("/bg/");
-                    sb2.append(((TLRPC.TL_wallPaper) obj).slug);
-                    b = sb2.toString();
-                    if (sb.length() > 0) {
-                        StringBuilder l = b10.l(b, "?mode=");
-                        l.append(sb.toString());
-                        b = l.toString();
-                    }
-                } else if (obj instanceof ezc) {
-                    TLRPC.TL_wallPaper tL_wallPaper2 = stbVar.Y0;
-                    if (tL_wallPaper2 != null) {
-                        str = tL_wallPaper2.slug;
-                    } else {
-                        str = "c";
-                    }
-                    ezc ezcVar = new ezc(str, stbVar.b1, stbVar.d1, stbVar.e1, stbVar.f1, stbVar.j1, stbVar.n1, stbVar.G1);
-                    ezcVar.g = tL_wallPaper2;
-                    b = ezcVar.b();
+            rb0Var.h(klVar2.a(v0, false), klVar.a(v02, false));
+        } else {
+            klVar2.a(rb0Var.b(), false);
+            boolean z = rb0Var.g;
+            int i3 = rb0Var.e;
+            if (z) {
+                nqb i4 = pqb.I.i(false);
+                oqb oqbVar = pqb.I;
+                if (i4 != null) {
+                    i = i4.c;
                 } else {
-                    boolean z = f21.a;
-                    return;
+                    i = 0;
                 }
-                stbVar.showDialog(new ftb(this, stbVar.getParentActivity(), b, b));
+                i3 = pqb.B(oqbVar, i, i3);
             }
-        } else if (i == 6) {
-            if (rha.R <= 3) {
-                rha.R = 10;
-                SharedPreferences.Editor edit = ye7.f1().edit();
-                int i3 = rha.R + 1;
-                rha.R = i3;
-                edit.putInt("dayNightWallpaperSwitchHint", i3);
-                edit.apply();
-            }
-            boolean a = stbVar.r1.a();
-            ktb ktbVar = stbVar.r1;
-            if (ktbVar != null) {
-                if (!ktbVar.s()) {
-                    stbVar.l1();
-                    return;
-                }
-                stbVar.r1.w(true);
-                q49 q49Var = stbVar.P1;
-                q49Var.h = true;
-                if (a) {
-                    q49Var.K(0);
-                } else {
-                    q49Var.K(36);
-                }
-                stbVar.P1.start();
-                if (stbVar.O1) {
-                    ktb ktbVar2 = stbVar.r1;
-                    float f = 0.0f;
-                    if (ktbVar2 != null && ktbVar2.a()) {
-                        stbVar.T1.setVisibility(0);
-                        stbVar.T1.a(stbVar.p1);
-                    } else {
-                        stbVar.T1.a(0.0f);
-                    }
-                    ValueAnimator valueAnimator = stbVar.R1;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        stbVar.R1.cancel();
-                    }
-                    float f2 = stbVar.q1;
-                    if (stbVar.r1.a()) {
-                        f = 1.0f;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                    stbVar.R1 = ofFloat;
-                    ofFloat.addUpdateListener(new pia(this, (byte) 25));
-                    stbVar.R1.addListener(new ocb(this, (byte) 3));
-                    stbVar.R1.setDuration(250L);
-                    stbVar.R1.setInterpolator(r53.f);
-                    stbVar.R1.start();
-                }
-            }
-        } else if (i == 7) {
-            Object obj2 = stbVar.D1;
-            if ((obj2 instanceof fzc) && (file = ((fzc) obj2).e) != null) {
-                lq6 lq6Var = new lq6(0, file.getAbsolutePath(), 0, false, 0, 0);
-                lq6Var.b = false;
-                lq6Var.c = null;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(lq6Var);
-                PhotoViewer.r0().T1(stbVar.getParentActivity(), null, null);
-                PhotoViewer.r0().o1(arrayList, 0, 3, false, new gtb(this, lq6Var), null);
-            }
+            klVar.a(i3, false);
         }
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - gl.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.Pd == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.Qd.a()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.Md.onTouchEvent(motionEvent);
+        return true;
     }
 }

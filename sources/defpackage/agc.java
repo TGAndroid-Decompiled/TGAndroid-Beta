@@ -1,3 +1,3 @@
 package defpackage;
-public interface agc extends q44 {
+public final class agc extends egc {
 }

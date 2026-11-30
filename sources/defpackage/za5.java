@@ -1,92 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
-public final class za5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+import android.view.View;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+public final class za5 extends ic3 {
+    public final bb5 F;
 
-    public za5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(1.5f));
+    public za5(bb5 bb5Var) {
+        this.F = bb5Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, hm.L(10.0f), this.a);
-        if (this.f) {
-            i = -1147527;
-        } else {
-            i = -1;
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override
+    public final void w(na9 na9Var) {
+        e79 e79Var;
+        ab5 ab5Var;
+        bb5 bb5Var = this.F;
+        ya5 ya5Var = bb5Var.T0;
+        int b = na9Var.b();
+        List list = ya5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) ya5Var.c.get(b);
         }
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, hm.L(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
+        if (groupCallMessage != null && (e79Var = groupCallMessage.visibleReaction) != null) {
+            View view = na9Var.a;
+            if ((view instanceof ta5) && (ab5Var = bb5Var.Y0) != null) {
+                ha5 ha5Var = ((k85) ab5Var).a;
+                a79 a79Var = new a79(ha5Var.getContext(), null, ha5Var.D1, (ta5) view, null, 0.0f, 0.0f, e79Var, ha5Var.a, 1, false);
+                a79.B = a79Var;
+                x69 x69Var = a79Var.i;
+                x69Var.setTag(2131296593, 1);
+                ha5Var.c.addView(x69Var);
+                a79Var.s = true;
+                a79Var.y = System.currentTimeMillis();
             }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (((float) j) / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
-                }
-            } else if (z) {
-                float f2 = this.d - (((float) j) / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
-                }
-            }
-            this.g.invalidate();
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hm.L(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hm.L(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

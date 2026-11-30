@@ -1,31 +1,14 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.drawable.AdaptiveIconDrawable;
-import android.os.Build;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class mo2 {
-    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
+import org.telegram.tgnet.TLRPC;
+public final class mo2 {
+    public final long a;
+    public final TLRPC.User b;
+    public final boolean c;
 
-    public static defpackage.nz6 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.mv6 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mo2.a(com.google.firebase.messaging.FirebaseMessagingService, mv6):nz6");
-    }
-
-    public static boolean b(Resources resources, int i) {
-        if (Build.VERSION.SDK_INT != 26) {
-            return true;
-        }
-        try {
-            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
-                return true;
-            }
-            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
-            return false;
-        } catch (Resources.NotFoundException unused) {
-            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
-            return false;
-        }
+    public mo2(long j, TLRPC.User user, boolean z) {
+        this.a = j;
+        this.b = user;
+        this.c = z;
     }
 }

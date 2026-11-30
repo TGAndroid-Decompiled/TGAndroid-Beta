@@ -1,43 +1,33 @@
 package defpackage;
+public final class i8b implements Runnable {
+    public final byte a;
+    public final l8b b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class i8b implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-
-    public i8b(z8b z8bVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = z8bVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    public i8b(l8b l8bVar, byte b) {
+        this.a = b;
+        this.b = l8bVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        l8b l8bVar = this.b;
         switch (b) {
             case 0:
-                hm.c3(new j07((z8b) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                l8bVar.u = false;
+                l8bVar.w = true;
+                ep7.f(l8bVar.c).k(330, l8bVar, Boolean.FALSE);
+                return;
+            case 1:
+                l8bVar.z = false;
+                return;
+            case 2:
+                l8bVar.k.clear();
+                l8bVar.d(true);
                 return;
             default:
-                hm.c3(new qc7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                ep7.f(l8bVar.c).k(330, l8bVar);
                 return;
         }
-    }
-
-    public i8b(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
     }
 }

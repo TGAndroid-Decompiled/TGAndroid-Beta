@@ -1,22 +1,40 @@
 package defpackage;
-public final class fja extends m75 {
-    public final zla Q;
 
-    public fja(zla zlaVar) {
-        super(3);
-        this.Q = zlaVar;
+import android.graphics.Point;
+import org.telegram.ui.ActionBar.e;
+public final class fja implements c99 {
+    public final uia a;
+    public final sla b;
+
+    public fja(sla slaVar, uia uiaVar) {
+        this.b = slaVar;
+        this.a = uiaVar;
     }
 
     @Override
-    public final int n0(int i, vi2 vi2Var, ua9 ua9Var) {
-        if (this.Q.r1) {
-            i = 0;
+    public final boolean mo8d(float r17, float r18, int r19, android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fja.mo8d(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void f() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = gl.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
+            }
         }
-        return super.n0(i, vi2Var, ua9Var);
     }
 
     @Override
-    public final boolean x0() {
-        return false;
+    public final void h(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = gl.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
+            }
+        }
     }
 }

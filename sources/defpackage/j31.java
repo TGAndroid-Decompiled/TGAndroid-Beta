@@ -1,9 +1,11 @@
 package defpackage;
-public final class j31 implements zt3 {
-    @Override
-    public final void a(qsa qsaVar, float f, float f2) {
-        if (f <= 0.0f) {
-            qsaVar.d();
-        }
+
+import android.os.Binder;
+public final class j31 extends Binder {
+    public static final int b = 0;
+    public final m31 a;
+
+    public j31(m31 m31Var) {
+        this.a = m31Var;
     }
 }

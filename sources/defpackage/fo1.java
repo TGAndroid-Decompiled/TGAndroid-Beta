@@ -1,40 +1,37 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class fo1 implements rfc {
+import android.text.style.URLSpan;
+import android.view.View;
+public final class fo1 implements hfc {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Long d;
-    public final Object e;
+    public final Object b;
+    public final Object c;
 
-    public fo1(Object obj, long j, long j2, Long l, byte b) {
+    public fo1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
+    public final Object a(Object obj) {
         byte b = this.a;
-        Object obj2 = this.e;
+        ec2 ec2Var = null;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((zv1) obj2).T9(this.b, this.c, this.d, (Boolean) obj);
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((or1) obj2).b).currentAccount;
-                boolean z = false;
-                e0b v = e0b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
+                cv1 cv1Var = (cv1) obj3;
+                View view = (View) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                y57 y57Var = cv1Var.v5;
+                if (view instanceof ec2) {
+                    ec2Var = (ec2) view;
                 }
-                v.h0(this.b, this.c, z, true);
-                return;
+                cv1Var.l6(uRLSpan, false, y57Var, ec2Var);
+                return Boolean.TRUE;
+            default:
+                return ej8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
     }
 }

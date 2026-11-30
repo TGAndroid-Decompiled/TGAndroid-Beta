@@ -1,11 +1,10 @@
 package defpackage;
-public final class g86 extends yk6 {
-    public String g;
-    public String h;
-    public String i;
+public final class g86 {
+    public final f86 a;
+    public final int b;
 
-    @Override
-    public final void a(ntd ntdVar) {
-        ntdVar.v(this);
+    public g86(f86 f86Var, int i) {
+        this.a = f86Var;
+        this.b = i;
     }
 }

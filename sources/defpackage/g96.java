@@ -1,16 +1,25 @@
 package defpackage;
-public abstract class g96 {
-    public static final f96 a;
-    public static final f96 b;
+public final class g96 {
+    public final Object a;
+    public o31 b = new o31();
+    public boolean c;
+    public boolean d;
 
-    static {
-        dz8 dz8Var = dz8.c;
-        f96 f96Var = null;
-        try {
-            f96Var = (f96) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public g96(Object obj) {
+        this.a = obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a = f96Var;
-        b = new Object();
+        if (obj != null && g96.class == obj.getClass()) {
+            return this.a.equals(((g96) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

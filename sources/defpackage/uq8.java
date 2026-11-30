@@ -1,6 +1,11 @@
 package defpackage;
-public final class uq8 {
-    public final dz5 serializer() {
-        return tq8.a;
+
+import android.app.Activity;
+import android.app.Application;
+public abstract class uq8 {
+    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
+        activity.getClass();
+        activityLifecycleCallbacks.getClass();
+        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
     }
 }

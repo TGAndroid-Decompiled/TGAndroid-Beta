@@ -89,7 +89,7 @@ public class Camera1Session implements CameraSession {
         if (Thread.currentThread() == this.cameraThreadHandler.getLooper().getThread()) {
             return;
         }
-        okb.g("Wrong thread");
+        wtb.i("Wrong thread");
     }
 
     public static void create(CameraSession.CreateSessionCallback createSessionCallback, CameraSession.Events events, boolean z, Context context, SurfaceTextureHelper surfaceTextureHelper, String str, int i, int i2, int i3) {
@@ -155,7 +155,7 @@ public class Camera1Session implements CameraSession {
     }
 
     public int getFrameOrientation() {
-        int b = b10.b(this.applicationContext);
+        int b = b00.b(this.applicationContext);
         Camera.CameraInfo cameraInfo = this.info;
         if (cameraInfo.facing == 0) {
             b = 360 - b;
@@ -178,7 +178,7 @@ public class Camera1Session implements CameraSession {
         if (this.info.facing != 1) {
             z = false;
         }
-        VideoFrame videoFrame2 = new VideoFrame(b10.a(textureBufferImpl, z, 0), getFrameOrientation(), videoFrame.getTimestampNs());
+        VideoFrame videoFrame2 = new VideoFrame(b00.a(textureBufferImpl, z, 0), getFrameOrientation(), videoFrame.getTimestampNs());
         this.events.onFrameCaptured(this, videoFrame2);
         videoFrame2.release();
     }
@@ -206,7 +206,7 @@ public class Camera1Session implements CameraSession {
                 if (i == 100) {
                     k = "Camera server died!";
                 } else {
-                    k = mk9.k(i, "Camera error: ");
+                    k = ck9.k(i, "Camera error: ");
                 }
                 Logging.e("Camera1Session", k);
                 Camera1Session.this.stopInternal();

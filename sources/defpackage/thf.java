@@ -1,18 +1,17 @@
 package defpackage;
-public final class thf extends umf {
+public final class thf extends imf {
     private static final thf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private paf zze;
 
     static {
-        ?? umfVar = new umf();
-        zzb = umfVar;
-        umf.e(thf.class, umfVar);
+        ?? imfVar = new imf();
+        zzb = imfVar;
+        imf.e(thf.class, imfVar);
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
+    public final Object h(int i, imf imfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,12 +22,11 @@ public final class thf extends umf {
                         }
                         return zzb;
                     }
-                    return new tmf(zzb);
+                    return new hmf(zzb);
                 }
-                return new umf();
+                return new imf();
             }
-            jh5 jh5Var = jh5.w;
-            return new rof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", jh5Var, "zzf", jh5Var});
+            return new fof(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
         }
         return (byte) 1;
     }

@@ -1,71 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class kf4 implements TextWatcher {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class kf4 implements gfc {
     public final byte a;
-    public boolean b;
-    public final EditTextBoldCursor c;
+    public final kg4 b;
 
-    public kf4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public kf4(kg4 kg4Var, byte b) {
         this.a = b;
-        this.c = editTextBoldCursor;
+        this.b = kg4Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void a(Object obj) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
+        kg4 kg4Var = this.b;
         switch (b) {
             case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    hm.z3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                Boolean bool = (Boolean) obj;
+                kg4Var.finishFragment();
                 return;
+            case 1:
+            case 3:
+                kg4Var.q0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    hm.z3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                kg4Var.p0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

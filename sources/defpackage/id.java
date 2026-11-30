@@ -1,250 +1,291 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
-public final class id extends Drawable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.util.WeakHashMap;
+public class id extends dp implements DialogInterface {
+    public final sc f;
 
-    public id(int i, wqb wqbVar, Context context, boolean z) {
-        String str;
-        this.a = (byte) 3;
-        if (z) {
-            str = "BoostLevelPlus";
+    public id(ContextThemeWrapper contextThemeWrapper, int i) {
+        super(contextThemeWrapper, e(contextThemeWrapper, i));
+        this.f = new sc(getContext(), this, getWindow());
+    }
+
+    public static int e(Context context, int i) {
+        if (((i >>> 24) & 255) >= 1) {
+            return i;
+        }
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(2130968615, typedValue, true);
+        return typedValue.resourceId;
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
+        boolean z4;
+        ListAdapter listAdapter;
+        int i2;
+        int i3;
+        View view;
+        View findViewById;
+        super.onCreate(bundle);
+        sc scVar = this.f;
+        scVar.b.setContentView(scVar.u);
+        Context context = scVar.a;
+        Window window = scVar.c;
+        View findViewById2 = window.findViewById(2131296592);
+        View findViewById3 = findViewById2.findViewById(2131296724);
+        View findViewById4 = findViewById2.findViewById(2131296404);
+        View findViewById5 = findViewById2.findViewById(2131296355);
+        ViewGroup viewGroup = (ViewGroup) findViewById2.findViewById(2131296408);
+        View view2 = scVar.f;
+        if (view2 == null) {
+            view2 = null;
+        }
+        int i4 = 0;
+        if (view2 != null) {
+            z = true;
         } else {
-            str = "BoostLevel";
+            z = false;
         }
-        this.c = new qnb(nd6.G(i, str, new Object[0]), 12.0f, hm.o());
-        Drawable e = b10.e(context, 2131231981);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new mn8(brb.Ck, brb.Dk, -1, -1, wqbVar);
-    }
-
-    public final void a() {
-        ((mn) this.d).e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    public final void c(int i) {
-        Rect rect = (Rect) this.c;
-        if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
-            return;
+        if (!z || !sc.a(view2)) {
+            window.setFlags(131072, 131072);
         }
-        rect.set(0, 0, 0, i);
-        onBoundsChange(getBounds());
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                Drawable drawable = (Drawable) obj2;
-                drawable.setBounds(getBounds());
-                drawable.draw(canvas);
-                float e = ((mn) obj3).e(false, 1.0f);
-                float width = (bounds.width() * 0.352f) + bounds.left;
-                float height = (bounds.height() * 0.248f) + bounds.top;
-                float width2 = bounds.width() * 0.105f * ((float) (1.0d - Math.sin(hm.s(e, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                float width3 = (bounds.width() * 0.215f) + bounds.left;
-                float height2 = (bounds.height() * 0.43f) + bounds.top;
-                float width4 = bounds.width() * 0.09f * ((float) (1.0d - Math.sin(hm.s(e, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                Drawable drawable2 = (Drawable) obj;
-                drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
-                drawable2.draw(canvas);
-                drawable2.setBounds((int) (width3 - width4), (int) (height2 - width4), (int) (width3 + width4), (int) (height2 + width4));
-                drawable2.draw(canvas);
-                return;
-            case 1:
-                Paint paint = (Paint) obj2;
-                Rect rect = (Rect) obj3;
-                if (!rect.isEmpty() && paint.getAlpha() != 0 && !hm.m0) {
-                    canvas.drawRect(rect, paint);
-                    return;
+        if (z) {
+            FrameLayout frameLayout = (FrameLayout) window.findViewById(2131296407);
+            frameLayout.addView(view2, new ViewGroup.LayoutParams(-1, -1));
+            if (scVar.g) {
+                frameLayout.setPadding(0, 0, 0, 0);
+            }
+            if (scVar.e != null) {
+                ((LinearLayout.LayoutParams) ((u56) viewGroup.getLayoutParams())).weight = 0.0f;
+            }
+        } else {
+            viewGroup.setVisibility(8);
+        }
+        View findViewById6 = viewGroup.findViewById(2131296724);
+        View findViewById7 = viewGroup.findViewById(2131296404);
+        View findViewById8 = viewGroup.findViewById(2131296355);
+        ViewGroup b = sc.b(findViewById6, findViewById3);
+        ViewGroup b2 = sc.b(findViewById7, findViewById4);
+        ViewGroup b3 = sc.b(findViewById8, findViewById5);
+        NestedScrollView nestedScrollView = (NestedScrollView) window.findViewById(2131296633);
+        scVar.m = nestedScrollView;
+        nestedScrollView.setFocusable(false);
+        scVar.m.setNestedScrollingEnabled(false);
+        TextView textView = (TextView) b2.findViewById(16908299);
+        scVar.q = textView;
+        if (textView != null) {
+            textView.setVisibility(8);
+            scVar.m.removeView(scVar.q);
+            if (scVar.e != null) {
+                ViewGroup viewGroup2 = (ViewGroup) scVar.m.getParent();
+                int indexOfChild = viewGroup2.indexOfChild(scVar.m);
+                viewGroup2.removeViewAt(indexOfChild);
+                viewGroup2.addView(scVar.e, indexOfChild, new ViewGroup.LayoutParams(-1, -1));
+            } else {
+                b2.setVisibility(8);
+            }
+        }
+        Button button = (Button) b3.findViewById(16908313);
+        scVar.h = button;
+        g6 g6Var = scVar.A;
+        button.setOnClickListener(g6Var);
+        scVar.h.setVisibility(8);
+        Button button2 = (Button) b3.findViewById(16908314);
+        scVar.i = button2;
+        button2.setOnClickListener(g6Var);
+        boolean isEmpty = TextUtils.isEmpty(scVar.j);
+        Button button3 = scVar.i;
+        if (isEmpty) {
+            button3.setVisibility(8);
+            z2 = false;
+        } else {
+            button3.setText(scVar.j);
+            scVar.i.setVisibility(0);
+            z2 = true;
+        }
+        Button button4 = (Button) b3.findViewById(16908315);
+        scVar.l = button4;
+        button4.setOnClickListener(g6Var);
+        scVar.l.setVisibility(8);
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(2130968613, typedValue, true);
+        if (typedValue.data != 0) {
+            if (z2) {
+                Button button5 = scVar.h;
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) button5.getLayoutParams();
+                layoutParams.gravity = 1;
+                layoutParams.weight = 0.5f;
+                button5.setLayoutParams(layoutParams);
+            } else if (z2) {
+                Button button6 = scVar.i;
+                LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) button6.getLayoutParams();
+                layoutParams2.gravity = 1;
+                layoutParams2.weight = 0.5f;
+                button6.setLayoutParams(layoutParams2);
+            }
+        }
+        if (!z2) {
+            b3.setVisibility(8);
+        }
+        if (scVar.r != null) {
+            b.addView(scVar.r, 0, new ViewGroup.LayoutParams(-1, -2));
+            window.findViewById(2131296718).setVisibility(8);
+        } else {
+            scVar.o = (ImageView) window.findViewById(16908294);
+            if (!TextUtils.isEmpty(scVar.d) && scVar.y) {
+                TextView textView2 = (TextView) window.findViewById(2131296334);
+                scVar.p = textView2;
+                textView2.setText(scVar.d);
+                Drawable drawable = scVar.n;
+                if (drawable != null) {
+                    scVar.o.setImageDrawable(drawable);
+                } else {
+                    scVar.p.setPadding(scVar.o.getPaddingLeft(), scVar.o.getPaddingTop(), scVar.o.getPaddingRight(), scVar.o.getPaddingBottom());
+                    scVar.o.setVisibility(8);
                 }
-                return;
-            case 2:
-                Paint paint2 = (Paint) obj3;
-                bd2 bd2Var = (bd2) obj2;
-                int v = brb.v(brb.v0(brb.ra, bd2Var.dc), brb.p1(0.5f, brb.v0(brb.y6, bd2Var.dc)));
-                int[] iArr = (int[]) obj;
-                if (v != iArr[0]) {
-                    int alpha = paint2.getAlpha();
-                    iArr[0] = v;
-                    paint2.setColor(v);
-                    paint2.setAlpha(alpha);
+            } else {
+                window.findViewById(2131296718).setVisibility(8);
+                scVar.o.setVisibility(8);
+                b.setVisibility(8);
+            }
+        }
+        if (viewGroup.getVisibility() != 8) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (b != null && b.getVisibility() != 8) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if (b3.getVisibility() != 8) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (!z4 && (findViewById = b2.findViewById(2131296706)) != null) {
+            findViewById.setVisibility(0);
+        }
+        if (i != 0) {
+            NestedScrollView nestedScrollView2 = scVar.m;
+            if (nestedScrollView2 != null) {
+                nestedScrollView2.setClipToPadding(true);
+            }
+            if (scVar.e != null) {
+                view = b.findViewById(2131296717);
+            } else {
+                view = null;
+            }
+            if (view != null) {
+                view.setVisibility(0);
+            }
+        } else {
+            View findViewById9 = b2.findViewById(2131296707);
+            if (findViewById9 != null) {
+                findViewById9.setVisibility(0);
+            }
+        }
+        AlertController$RecycleListView alertController$RecycleListView = scVar.e;
+        if (alertController$RecycleListView != null) {
+            alertController$RecycleListView.getClass();
+            if (!z4 || i == 0) {
+                int paddingLeft = alertController$RecycleListView.getPaddingLeft();
+                if (i != 0) {
+                    i2 = alertController$RecycleListView.getPaddingTop();
+                } else {
+                    i2 = alertController$RecycleListView.a;
                 }
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
-                return;
-            default:
-                int i = getBounds().left;
-                int centerY = getBounds().centerY();
-                RectF rectF = hm.P;
-                float f = centerY;
-                rectF.set(i, f - (hm.L(18.33f) / 2.0f), getIntrinsicWidth() + i, (hm.L(18.33f) / 2.0f) + f);
-                mn8 mn8Var = (mn8) obj3;
-                mn8Var.e(rectF);
-                canvas.drawRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), mn8Var.f);
-                Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(hm.L(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + hm.L(3.33f) + i), (int) ow6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
-                drawable3.draw(canvas);
-                ((qnb) obj).c(hm.L(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
-                return;
+                int paddingRight = alertController$RecycleListView.getPaddingRight();
+                if (z4) {
+                    i3 = alertController$RecycleListView.getPaddingBottom();
+                } else {
+                    i3 = alertController$RecycleListView.b;
+                }
+                alertController$RecycleListView.setPadding(paddingLeft, i2, paddingRight, i3);
+            }
+        }
+        if (!z3) {
+            View view3 = scVar.e;
+            if (view3 == null) {
+                view3 = scVar.m;
+            }
+            if (view3 != null) {
+                if (z4) {
+                    i4 = 2;
+                }
+                View findViewById10 = window.findViewById(2131296632);
+                View findViewById11 = window.findViewById(2131296631);
+                WeakHashMap weakHashMap = zjc.a;
+                sjc.b(view3, i | i4, 3);
+                if (findViewById10 != null) {
+                    b2.removeView(findViewById10);
+                }
+                if (findViewById11 != null) {
+                    b2.removeView(findViewById11);
+                }
+            }
+        }
+        AlertController$RecycleListView alertController$RecycleListView2 = scVar.e;
+        if (alertController$RecycleListView2 != null && (listAdapter = scVar.s) != null) {
+            alertController$RecycleListView2.setAdapter(listAdapter);
+            int i5 = scVar.t;
+            if (i5 > -1) {
+                alertController$RecycleListView2.setItemChecked(i5, true);
+                alertController$RecycleListView2.setSelection(i5);
+            }
         }
     }
 
     @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 1:
-                return ((Paint) this.b).getAlpha();
-            default:
-                return super.getAlpha();
+    public boolean onKeyDown(int i, KeyEvent keyEvent) {
+        NestedScrollView nestedScrollView = this.f.m;
+        if (nestedScrollView != null && nestedScrollView.h(keyEvent)) {
+            return true;
         }
+        return super.onKeyDown(i, keyEvent);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicHeight();
-            case 3:
-                return hm.L(18.33f);
-            default:
-                return super.getIntrinsicHeight();
+    public boolean onKeyUp(int i, KeyEvent keyEvent) {
+        NestedScrollView nestedScrollView = this.f.m;
+        if (nestedScrollView != null && nestedScrollView.h(keyEvent)) {
+            return true;
         }
+        return super.onKeyUp(i, keyEvent);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicWidth();
-            case 3:
-                float intrinsicWidth = ((Drawable) this.b).getIntrinsicWidth() * 0.875f;
-                return (int) (((qnb) this.c).j() + intrinsicWidth + hm.L(9.66f));
-            default:
-                return super.getIntrinsicWidth();
+    public final void setTitle(CharSequence charSequence) {
+        super.setTitle(charSequence);
+        sc scVar = this.f;
+        scVar.d = charSequence;
+        TextView textView = scVar.p;
+        if (textView != null) {
+            textView.setText(charSequence);
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 2:
-            default:
-                return -2;
-            case 1:
-                return 0;
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                super.onBoundsChange(rect);
-                Rect rect2 = (Rect) this.d;
-                rect2.set(rect);
-                int i = rect2.left;
-                Rect rect3 = (Rect) this.c;
-                rect2.left = Math.max(0, rect3.left) + i;
-                rect2.top = Math.max(0, rect3.top) + rect2.top;
-                rect2.right -= Math.max(0, rect3.right);
-                rect2.bottom -= Math.max(0, rect3.bottom);
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setAlpha(i);
-                ((Drawable) obj2).setAlpha(i);
-                return;
-            case 1:
-                ((Paint) obj).setAlpha(i);
-                invalidateSelf();
-                return;
-            case 2:
-                ((Paint) this.d).setAlpha(brb.p1(i / 255.0f, ((int[]) obj2)[0]));
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setColorFilter(colorFilter);
-                ((Drawable) this.c).setColorFilter(colorFilter);
-                return;
-            case 1:
-                ((Paint) obj).setColorFilter(colorFilter);
-                return;
-            case 2:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    public id() {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Rect();
-        this.d = new Rect();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        paint.setColor(-16777216);
-    }
-
-    public id(bd2 bd2Var, int[] iArr, Paint paint) {
-        this.a = (byte) 2;
-        this.b = bd2Var;
-        this.c = iArr;
-        this.d = paint;
-    }
-
-    public id(Context context) {
-        this.a = (byte) 0;
-        this.d = new mn(new hd(this, (byte) 0), 1200L, r53.h, 0);
-        this.b = b10.e(context, 2131231497);
-        this.c = b10.e(context, 2131231498);
     }
 }

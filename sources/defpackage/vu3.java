@@ -1,57 +1,55 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class vu3 implements TextWatcher {
-    public final int a;
-    public final gv3 b;
-    public final boolean c;
-    public final xu3 d;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class vu3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public vu3(xu3 xu3Var, int i, gv3 gv3Var, boolean z) {
-        this.d = xu3Var;
-        this.a = i;
-        this.b = gv3Var;
-        this.c = z;
+    public vu3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        xu3 xu3Var = this.d;
-        boolean z = xu3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                xu3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                gv3 gv3Var = this.b;
-                gv3Var.setText(subSequence);
-                gv3Var.setSelection(gv3Var.length());
-                xu3Var.a = false;
-            }
-            xu3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                av3 av3Var = (av3) ((uy6) obj).c;
+                if (i == 0) {
+                    av3Var.e.remove(i2 - av3Var.n);
+                    av3Var.c0();
+                    zu3 zu3Var = av3Var.f;
+                    if (zu3Var != null) {
+                        zu3Var.a();
+                        return;
+                    }
+                    return;
                 }
-                editable.delete(indexOf, indexOf + 1);
-            }
+                return;
+            case 1:
+                ((NotificationsSettingsActivity) obj).B0(i2, i);
+                return;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = ce7.e1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                f0 f0Var = themeActivity.a;
+                if (f0Var != null) {
+                    f0Var.g(i2);
+                    return;
+                }
+                return;
         }
-        io ioVar = xu3Var.y;
-        if (ioVar != null && i > 0) {
-            ioVar.a();
-            xu3Var.c();
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

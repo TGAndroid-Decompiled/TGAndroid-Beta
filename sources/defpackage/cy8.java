@@ -1,28 +1,31 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class cy8 implements ValueAnimator.AnimatorUpdateListener {
+public final class cy8 implements Runnable {
     public final byte a;
-    public final hy8 b;
+    public final iy8 b;
 
-    public cy8(hy8 hy8Var, byte b) {
+    public cy8(iy8 iy8Var, byte b) {
         this.a = b;
-        this.b = hy8Var;
+        this.b = iy8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        hy8 hy8Var = this.b;
+        iy8 iy8Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hy8Var.R = floatValue;
-                hy8Var.r.setUseGyroscope(floatValue);
+                iy8Var.e0 = true;
+                return;
+            case 1:
+                iy8Var.v();
                 return;
             default:
-                hy8Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hy8Var.e();
+                if (!iy8Var.k0) {
+                    av6 av6Var = iy8Var.J;
+                    av6Var.getClass();
+                    av6Var.f(iy8Var);
+                    return;
+                }
                 return;
         }
     }

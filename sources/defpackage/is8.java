@@ -1,51 +1,20 @@
 package defpackage;
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
-public final class is8 implements Consumer {
-    public final byte a;
-    public final Object b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class is8 extends xga {
+    public final js8 U2;
 
-    public is8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public is8(js8 js8Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.U2 = js8Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.e7;
-                HashSet hashSet = profileActivity.s5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.e4(true);
-                return;
-            default:
-                hm.c3(new e5b((o8b) obj2, (List) obj, (byte) 7));
-                return;
+    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-    }
-
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+        gl.e3(new wp8(this, ej6Var, i, (byte) 13), 250L);
     }
 }

@@ -1,13 +1,23 @@
 package defpackage;
 
-import java.nio.ShortBuffer;
-public interface i40 {
-    public static final iaf i = new iaf((byte) 18);
-    public static final dee j = new Object();
-    public static final jh5 k = new jh5((byte) 23);
-    public static final yk2 l = new yk2((byte) 27);
+import android.media.AudioTrack;
+import android.media.AudioTrack$StreamEventCallback;
+public final class i40 extends AudioTrack$StreamEventCallback {
+    public final j40 a;
 
-    void i0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
+    public i40(j40 j40Var) {
+        this.a = j40Var;
+    }
 
-    int s1(int i2, int i3, int i4);
+    public final void onDataRequest(AudioTrack audioTrack, int i) {
+        this.a.c.i.e(-1, new wz((byte) 4));
+    }
+
+    public final void onPresentationEnded(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new wz((byte) 5));
+    }
+
+    public final void onTearDown(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new wz((byte) 4));
+    }
 }

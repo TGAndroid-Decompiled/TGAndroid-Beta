@@ -1,20 +1,101 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class fib {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+public final class fib extends ActionMode {
+    public final Context a;
+    public final f9 b;
 
-    public fib(View view) {
-        this.a = (TextView) view.findViewById(16908308);
-        this.b = (TextView) view.findViewById(16908309);
-        this.c = (ImageView) view.findViewById(16908295);
-        this.d = (ImageView) view.findViewById(16908296);
-        this.e = (ImageView) view.findViewById(2131296422);
+    public fib(Context context, f9 f9Var) {
+        this.a = context;
+        this.b = f9Var;
+    }
+
+    @Override
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return new h47(this.a, this.b.d());
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.n(charSequence);
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.b.p(charSequence);
+    }
+
+    @Override
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.q(z);
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+        this.b.m(i);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.b.o(i);
     }
 }

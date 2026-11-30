@@ -1,36 +1,21 @@
 package defpackage;
+public abstract class sd3 {
+    public final int a;
+    public final k4c b;
+    public final int c;
+    public final ip4 d;
 
-import java.math.BigInteger;
-public final class sd3 implements s1a {
-    public final td3 a;
-
-    public sd3(td3 td3Var) {
-        this.a = td3Var;
+    public sd3(int i, k4c k4cVar, int i2) {
+        this.a = i;
+        this.b = k4cVar;
+        this.c = i2;
+        this.d = k4cVar.d[i2];
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
+    public abstract int a();
 
-    @Override
-    public final boolean d() {
+    public boolean b(sd3 sd3Var) {
+        md3 md3Var = (md3) sd3Var;
         return false;
-    }
-
-    @Override
-    public final r1a e(long j) {
-        td3 td3Var = this.a;
-        long j2 = td3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((td3Var.d.i * j) / 1000000);
-        long j3 = td3Var.c;
-        u1a u1aVar = new u1a(j, ifc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(td3Var.f)).longValue() + j2) - 30000, td3Var.b, j3 - 1));
-        return new r1a(u1aVar, u1aVar);
-    }
-
-    @Override
-    public final long h() {
-        td3 td3Var = this.a;
-        return (td3Var.f * 1000000) / td3Var.d.i;
     }
 }

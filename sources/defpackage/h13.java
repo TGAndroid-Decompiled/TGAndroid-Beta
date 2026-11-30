@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-public abstract class h13 {
-    public static final Charset a = Charset.forName("UTF-8");
+public final class h13 extends f13 {
+    public h13(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
+    }
 }

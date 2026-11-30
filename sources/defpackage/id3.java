@@ -1,37 +1,20 @@
 package defpackage;
-public abstract class id3 {
-    public static final int[] a;
+public final class id3 extends yo {
+    public final byte c;
 
-    static {
-        int[] iArr = new int[v46.values().length];
-        try {
-            iArr[v46.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
         }
-        try {
-            iArr[v46.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[v46.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[v46.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[v46.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[v46.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[v46.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+    }
+
+    @Override
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

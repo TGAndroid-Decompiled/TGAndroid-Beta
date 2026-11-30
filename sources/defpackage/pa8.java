@@ -1,85 +1,99 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class pa8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public up5 c;
-    public oa8 d;
-    public boolean e;
-    public boolean f;
+import android.graphics.PointF;
+public final class pa8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.H(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.I(-1, false);
-        this.actionBar.setBackButtonImage(2131231244);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(nd6.M0(2131751631, null));
-        this.actionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 20));
-        this.actionBar.u().h(1, 2131231246, hm.L(56.0f), nd6.M0(2131751287, null));
-        oa8 oa8Var = new oa8(this, context);
-        this.d = oa8Var;
-        this.fragmentView = oa8Var;
-        oa8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
+    public pa8(r84 r84Var, Bitmap bitmap, cpa cpaVar, boolean z) {
+        float degrees;
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (d06 d06Var : r84Var.b) {
+            PointF pointF5 = d06Var.a;
+            int i = d06Var.b;
+            if (i != 4) {
+                if (i != 5) {
+                    if (i != 10) {
+                        if (i == 11) {
+                            pointF4 = b(pointF5, bitmap, cpaVar, z);
+                        }
+                    } else {
+                        pointF2 = b(pointF5, bitmap, cpaVar, z);
+                    }
+                } else {
+                    pointF3 = b(pointF5, bitmap, cpaVar, z);
                 }
-            } else if (!bq1.t(string)) {
-                return false;
-            }
-            if (hm.O1()) {
-                max = hm.L(520.0f);
             } else {
-                Point point = hm.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap G = dp5.G(string, uri, f, f, true);
-            this.a = G;
-            if (G == null) {
-                return false;
+                pointF = b(pointF5, bitmap, cpaVar, z);
             }
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            float f2 = pointF7.x;
+            double radians = (float) Math.toRadians(degrees - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 != null && pointF4 != null) {
+            if (pointF3.x < pointF4.x) {
+                PointF pointF8 = pointF4;
+                pointF4 = pointF3;
+                pointF3 = pointF8;
+            }
+            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+            this.f = pointF9;
+            float f3 = this.e * 0.7f;
+            float f4 = pointF9.x;
+            double radians2 = (float) Math.toRadians(this.b + 90.0f);
+            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
+        }
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
+    public static PointF b(PointF pointF, Bitmap bitmap, cpa cpaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
         }
-        this.b = null;
+        return new PointF((cpaVar.a * pointF.x) / width, (cpaVar.b * pointF.y) / height);
+    }
+
+    public final PointF a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return null;
+                    }
+                    return this.g;
+                }
+                return this.f;
+            }
+            return this.d;
+        }
+        return this.c;
     }
 }

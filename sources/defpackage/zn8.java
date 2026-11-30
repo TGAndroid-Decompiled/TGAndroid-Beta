@@ -1,34 +1,31 @@
 package defpackage;
+public final class zn8 implements Runnable {
+    public final byte a;
+    public final bo8 b;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class zn8 extends g4a {
-    public final yb7 f2;
-    public final w3a[] g2;
-    public final PremiumPreviewFragment h2;
-
-    public zn8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, wqb wqbVar, int i2, yb7 yb7Var, w3a[] w3aVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, wqbVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = yb7Var;
-        this.g2 = w3aVarArr;
+    public zn8(bo8 bo8Var, byte b) {
+        this.a = b;
+        this.b = bo8Var;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        w3a w3aVar = this.g2[0];
-        if (w3aVar != null) {
-            this.h2.v0 = null;
-            w3aVar.dismiss();
+    public final void run() {
+        byte b = this.a;
+        bo8 bo8Var = this.b;
+        switch (b) {
+            case 0:
+                dk3 dk3Var = new dk3(me4.j(3, "onlySelect", "dialogsType", true));
+                dk3Var.E2 = new ka8(bo8Var, "https://t.me/giftcode/" + bo8Var.M2, (byte) 9);
+                bo8Var.r1.presentFragment(dk3Var);
+                bo8Var.dismiss();
+                return;
+            default:
+                on8 on8Var = new on8(bo8Var.r1, pdc.t0, null, null, null, bo8Var.J0);
+                on8Var.E2 = true;
+                on8Var.F2 = true;
+                on8Var.X1 = true;
+                bo8Var.r1.showDialog(on8Var);
+                return;
         }
     }
 }

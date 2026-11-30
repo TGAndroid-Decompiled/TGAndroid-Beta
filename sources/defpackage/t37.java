@@ -1,33 +1,93 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class t37 extends yp {
-    public final z37 c;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+public abstract class t37 implements ana, d47, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    public t37(z37 z37Var) {
-        this.c = z37Var;
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
+            }
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
+            }
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
+            }
+        }
+        return i2;
     }
 
     @Override
-    public final int i(int i) {
-        z37 z37Var = this.c;
-        p37 p37Var = z37Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = p37Var.J(i2);
-            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-                return 100;
-            }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (p37Var.I() != null || p37Var.V != null) {
-                i = i2;
-            }
-            s37 s37Var = z37Var.d;
-            s37Var.z1();
-            return s37Var.R.get(i);
+    public final boolean e(n37 n37Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean i(n37 n37Var) {
+        return false;
+    }
+
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        g37 g37Var;
+        int i2;
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        if (listAdapter instanceof HeaderViewListAdapter) {
+            g37Var = (g37) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
+        } else {
+            g37Var = (g37) listAdapter;
         }
-        return 100;
+        j37 j37Var = g37Var.a;
+        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
+        if (!(this instanceof hd1)) {
+            i2 = 0;
+        } else {
+            i2 = 4;
+        }
+        j37Var.q(menuItem, this, i2);
+    }
+
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(j37 j37Var) {
+    }
+
+    @Override
+    public final void k(Context context, j37 j37Var) {
     }
 }

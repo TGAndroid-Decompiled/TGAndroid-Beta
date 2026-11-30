@@ -1,71 +1,69 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.view.View;
-import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fp1 implements View.OnClickListener {
-    public final byte a;
-    public final zv1 b;
-    public final int c;
-    public final ArrayList d;
-    public final String e;
-    public final String f;
-    public final Serializable h;
-    public final TLRPC.InputPeer n;
-    public final int[] r;
-    public final boolean s;
-    public final ep1 w;
-    public final Object x;
+public final class fp1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final de0 c;
+    public final bv1 d;
+    public final qoa e;
+    public final boolean f;
+    public final qu1 h;
+    public final cv1 n;
 
-    public fp1(zv1 zv1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, ep1 ep1Var) {
-        this.a = (byte) 2;
-        this.b = zv1Var;
-        this.c = i;
-        this.d = arrayList;
-        this.h = strArr;
-        this.e = str;
-        this.f = str2;
-        this.n = inputPeer;
-        this.r = iArr;
-        this.x = charSequence;
-        this.s = z;
-        this.w = ep1Var;
+    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, qoa qoaVar, boolean z3, qu1 qu1Var) {
+        this.n = cv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = de0Var;
+        this.d = bv1Var;
+        this.e = qoaVar;
+        this.f = z3;
+        this.h = qu1Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.x;
-        Serializable serializable = this.h;
-        switch (b) {
-            case 0:
-                this.b.v8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
-                return;
-            case 1:
-                this.b.w8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
-                return;
-            default:
-                boolean z = this.s;
-                ep1 ep1Var = this.w;
-                this.b.x8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, ep1Var);
-                return;
-        }
+    public final void onAnimationCancel(Animator animator) {
+        cv1 cv1Var = this.n;
+        cv1Var.W2[1] = null;
+        cv1Var.Q2[1].setTranslationY(0.0f);
     }
 
-    public fp1(zv1 zv1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, ep1 ep1Var, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = str;
-        this.f = str2;
-        this.h = str3;
-        this.n = inputPeer;
-        this.r = iArr;
-        this.x = obj;
-        this.s = z;
-        this.w = ep1Var;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        Object[] objArr = this.n.W2;
+        if (animator.equals(objArr[1])) {
+            de0 de0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && de0Var == null) {
+                objArr[1] = null;
+                return;
+            }
+            objArr[1] = new AnimatorSet();
+            objArr[1].setInterpolator(t43.h);
+            objArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
+            }
+            if (de0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(de0Var, View.TRANSLATION_Y, 0.0f));
+            }
+            objArr[1].addListener(new lb1(this, (byte) 5));
+            objArr[1].playTogether(arrayList);
+            objArr[1].start();
+        }
     }
 }

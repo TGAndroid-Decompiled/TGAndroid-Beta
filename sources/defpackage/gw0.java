@@ -1,38 +1,15 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import android.webkit.JsResult;
-public final class gw0 implements DialogInterface.OnDismissListener {
+public final class gw0 implements Runnable {
     public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+    public final int b;
 
-    public gw0(boolean[] zArr, JsResult jsResult, byte b) {
+    public gw0(int i, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+        this.b = i;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gw0.run():void");
     }
 }

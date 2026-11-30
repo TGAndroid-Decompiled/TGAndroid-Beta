@@ -170,7 +170,7 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                     parameters = null;
                 }
                 updateCameraInfo();
@@ -244,7 +244,7 @@ public class CameraSession {
                 }
             }
         } catch (Throwable th) {
-            fd4.g(th, true);
+            yc4.g(th, true);
         }
     }
 
@@ -271,7 +271,7 @@ public class CameraSession {
         } else if (hasProfile2) {
             mediaRecorder.setProfile(CamcorderProfile.get(this.cameraInfo.cameraId, 0));
         } else {
-            okb.g("cannot find valid CamcorderProfile");
+            wtb.i("cannot find valid CamcorderProfile");
             return;
         }
         this.isVideo = true;
@@ -289,18 +289,18 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                     parameters = null;
                 }
                 updateCameraInfo();
                 updateRotation();
                 if (parameters != null) {
-                    if (z && f21.a) {
-                        fd4.b("set preview size = " + this.previewSize.getWidth() + " " + this.previewSize.getHeight());
+                    if (z && g11.a) {
+                        yc4.b("set preview size = " + this.previewSize.getWidth() + " " + this.previewSize.getHeight());
                     }
                     parameters.setPreviewSize(this.previewSize.getWidth(), this.previewSize.getHeight());
-                    if (z && f21.a) {
-                        fd4.b("set picture size = " + this.pictureSize.getWidth() + " " + this.pictureSize.getHeight());
+                    if (z && g11.a) {
+                        yc4.b("set picture size = " + this.pictureSize.getWidth() + " " + this.pictureSize.getHeight());
                     }
                     parameters.setPictureSize(this.pictureSize.getWidth(), this.pictureSize.getHeight());
                     parameters.setPictureFormat(this.pictureFormat);
@@ -359,7 +359,7 @@ public class CameraSession {
             }
             return true;
         } catch (Throwable th) {
-            fd4.g(th, true);
+            yc4.g(th, true);
             return false;
         }
     }
@@ -383,7 +383,7 @@ public class CameraSession {
                 try {
                     parameters = camera.getParameters();
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                     parameters = null;
                 }
                 if (parameters != null) {
@@ -400,12 +400,12 @@ public class CameraSession {
                         camera.setParameters(parameters);
                         camera.autoFocus(this.autoFocusCallback);
                     } catch (Exception e2) {
-                        fd4.g(e2, true);
+                        yc4.g(e2, true);
                     }
                 }
             }
         } catch (Exception e3) {
-            fd4.g(e3, true);
+            yc4.g(e3, true);
         }
     }
 
@@ -525,7 +525,7 @@ public class CameraSession {
                 }
             }
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
         }
     }
 
@@ -559,7 +559,7 @@ public class CameraSession {
             updateCameraInfo();
             return getDisplayOrientation(this.info, true);
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
             return 0;
         }
     }

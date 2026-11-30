@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class p09 implements Parcelable {
-    p09 EF5;
-    public static final p09[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<p09> CREATOR = new lhd((byte) 1);
+import org.telegram.messenger.PushListenerController;
+public final class p09 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public static p09 a(String str) {
-        p09[] values;
-        for (p09 p09Var : values()) {
-            p09Var.getClass();
-            if (str.equals("public-key")) {
-                return p09Var;
-            }
+    public p09(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.c(j, str2, str);
+                return;
+            default:
+                PushListenerController.h(j, str2, str);
+                return;
         }
-        throw new Exception(te4.y("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static p09 valueOf(String str) {
-        return (p09) Enum.valueOf(p09.class, str);
-    }
-
-    public static p09[] values() {
-        return (p09[]) a.clone();
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
     }
 }

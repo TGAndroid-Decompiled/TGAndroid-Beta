@@ -1,11 +1,15 @@
 package defpackage;
-public final class nlb {
-    public final tlb a;
-    public final vlb b;
-    public boolean c = true;
 
-    public nlb(tlb tlbVar, vlb vlbVar) {
-        this.a = tlbVar;
-        this.b = vlbVar;
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface nlb {
+    glb c(TL_iv.pageTableCell pagetablecell, int i);
+
+    void g(glb glbVar, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
 }

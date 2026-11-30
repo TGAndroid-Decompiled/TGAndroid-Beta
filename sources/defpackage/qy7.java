@@ -1,27 +1,79 @@
 package defpackage;
-public final class qy7 implements Runnable {
-    public final byte a;
-    public final mz7 b;
-    public final hs9 c;
 
-    public qy7(mz7 mz7Var, hs9 hs9Var, byte b) {
-        this.a = b;
-        this.b = mz7Var;
-        this.c = hs9Var;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qy7 extends cv1 {
+    public final zec Kd;
+    public final az7 Ld;
+
+    public qy7(az7 az7Var, zec zecVar) {
+        super(null);
+        this.Ld = az7Var;
+        this.Kd = zecVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hs9 hs9Var = this.c;
-        mz7 mz7Var = this.b;
-        switch (b) {
-            case 0:
-                mz7Var.C0(hs9Var, true);
-                return;
-            default:
-                mz7Var.B0(hs9Var);
-                return;
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 != -1 && j2 != -2) {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
+            } else {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
+                }
+                Utilities.e.c(new an7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 18));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
+            }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+        } else {
+            return;
         }
+        this.Kd.a(messageMedia, tL_mediaAreaGeoPoint2);
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return gl.X(this.Ld.getContext());
+    }
+
+    @Override
+    public final kqb getResourceProvider() {
+        return this.Ld.q1;
+    }
+
+    @Override
+    public final TLRPC.User h() {
+        return pdc.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

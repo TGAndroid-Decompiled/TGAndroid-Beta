@@ -1,81 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class qs1 extends FrameLayout {
-    public final byte a;
-    public final zv1 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class qs1 extends de0 {
+    public final zra H;
+    private Path I;
+    public final float[] J;
 
-    public qs1(zv1 zv1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zv1Var;
+    public qs1(Activity activity) {
+        super(activity);
+        this.H = new zra();
+        this.I = new Path();
+        this.J = new float[8];
     }
 
     @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 1:
-                zv1 zv1Var = this.b;
-                if (view == zv1Var.j3) {
-                    ImageView imageView = zv1Var.h3;
-                    if (imageView != null && imageView.getVisibility() != 8) {
-                        i5 = 66;
-                    } else {
-                        i5 = 18;
-                    }
-                    ImageView imageView2 = zv1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hm.L(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                hof hofVar = this.b.Ad;
-                boolean z2 = false;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (getMeasuredWidth() > 0) {
-                    z2 = true;
-                }
-                hofVar.s(2, z, z2);
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.X0;
+            float f = iArr[0];
+            float[] fArr = this.J;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.I.rewind();
+            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.I);
+            int o = en2.o(-1, 82);
+            zra zraVar = this.H;
+            zraVar.i(o);
+            zraVar.setBounds(0, 0, getWidth(), getHeight());
+            zraVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 }

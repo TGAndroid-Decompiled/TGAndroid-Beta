@@ -1,17 +1,30 @@
 package defpackage;
-public final class mve implements et7 {
-    public static final mve a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
+import android.os.Build;
+import android.util.Log;
+public abstract class mve {
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
         }
-        throw new ClassCastException();
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT < 26) {
+            String concat = "TRuntime.".concat(str);
+            if (concat.length() > 23) {
+                return concat.substring(0, 23);
+            }
+            return concat;
+        }
+        return "TRuntime.".concat(str);
     }
 }

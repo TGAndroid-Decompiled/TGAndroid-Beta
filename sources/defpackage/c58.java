@@ -1,71 +1,36 @@
 package defpackage;
+public final class c58 implements gfc {
+    public final byte a;
+    public final g68 b;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
-public final class c58 extends WebView {
-    public final byte a = 1;
-    public final Object b;
-
-    public c58(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
+    public c58(g68 g68Var, byte b) {
+        this.a = b;
+        this.b = g68Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                hm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                hm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        g68 g68Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, i2);
+                Integer num = (Integer) obj;
+                kr1 kr1Var = g68Var.J;
+                if (kr1Var != null) {
+                    kr1Var.F(num.intValue());
+                    return;
+                }
                 return;
             default:
-                super.onMeasure(i, i2);
+                g68Var.r = false;
+                g68Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    g68Var.z0();
+                    g68Var.finishFragment();
+                    g68Var.H0();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public c58(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
     }
 }

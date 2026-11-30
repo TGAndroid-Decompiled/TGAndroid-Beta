@@ -1,51 +1,50 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ctd extends ktd implements Serializable {
-    public static final ctd b = new ctd((byte) 0);
-    public static final ctd c = new ctd((byte) 1);
-    public final byte a;
+import j$.util.Objects;
+public final class ctd extends lpd {
+    public static final ctd w = new ctd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public ctd(byte b2) {
-        this.a = b2;
+    public ctd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final ktd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
+    public final Object get(int i) {
+        a8f.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

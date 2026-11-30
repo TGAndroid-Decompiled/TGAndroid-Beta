@@ -1,33 +1,29 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
-public final class j26 implements rfc {
+public final class j26 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final j7a b;
+    public final LaunchActivity b;
 
-    public j26(j7a j7aVar, byte b) {
+    public j26(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = j7aVar;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        j7a j7aVar = this.b;
-        String str = (String) obj;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                if (j7aVar != null && "paid".equals(str)) {
-                    j7aVar.run();
-                    return;
-                }
+                String str = LaunchActivity.C1;
+                launchActivity.v0.invalidate();
                 return;
             default:
-                if (j7aVar != null && "paid".equals(str)) {
-                    j7aVar.run();
-                    return;
-                }
+                String str2 = LaunchActivity.C1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
         }
     }

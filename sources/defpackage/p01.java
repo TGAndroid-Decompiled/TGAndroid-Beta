@@ -1,4 +1,17 @@
 package defpackage;
-public interface p01 {
-    void b(o01 o01Var);
+public final class p01 extends w01 {
+    @Override
+    public final int b() {
+        return -30208;
+    }
+
+    @Override
+    public final float c() {
+        return 0.25f;
+    }
+
+    @Override
+    public final float i() {
+        return 0.25f;
+    }
 }

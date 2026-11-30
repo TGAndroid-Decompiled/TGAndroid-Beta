@@ -1,50 +1,12 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-public final class mi implements TextView.OnEditorActionListener {
-    public final byte a;
-
-    public mi(byte b) {
-        this.a = b;
-    }
-
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public final class mi extends hj {
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                hm.t1(textView);
-                return false;
-            case 1:
-                if (i != 6) {
-                    return false;
-                }
-                hm.t1(textView);
-                return true;
-            case 2:
-                if (i == 6) {
-                    textView.clearFocus();
-                    hm.t1(textView);
-                }
-                return false;
-            case 3:
-                if (i == 6) {
-                    textView.clearFocus();
-                    hm.t1(textView);
-                }
-                return false;
-            case 4:
-                if (i != 6) {
-                    return false;
-                }
-                hm.t1(textView);
-                return true;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                hm.t1(textView);
-                return true;
-        }
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        editorInfo.imeOptions &= -1073741825;
+        return onCreateInputConnection;
     }
 }

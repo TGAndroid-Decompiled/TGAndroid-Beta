@@ -1,129 +1,109 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class ca6 {
-    public final Thread a;
-    public final xjb b;
-    public final aa6 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ca6 implements a99, afc {
+    public final a78 a;
 
-    public ca6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, vjb vjbVar, aa6 aa6Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = aa6Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper != null && vjbVar != null && aa6Var != null) {
-            this.b = vjbVar.a(looper, new xp3(this, (byte) 1));
+    public ca6(a78 a78Var) {
+        this.a = a78Var;
+    }
+
+    @Override
+    public final boolean C(View view) {
+        return false;
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, View view) {
+        long j;
+        int i2;
+        int i3;
+        int i4;
+        a78 a78Var = this.a;
+        fu fuVar = a78Var.c;
+        ArrayList arrayList = a78Var.r;
+        ra6 ra6Var = ((pa6) view).f;
+        int i5 = a78Var.O;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            j = 0;
+            if (i7 >= ra6Var.f.size()) {
+                break;
+            }
+            qa6 qa6Var = (qa6) ra6Var.f.get(i7);
+            long j2 = qa6Var.g;
+            if (j2 > 0 && currentTime - qa6Var.d <= ch5.b(i5, (int) j2, 0)) {
+                hashSet.add(Integer.valueOf(qa6Var.a));
+            }
+            i7++;
+        }
+        ab6 ab6Var = a78Var.Q;
+        if (ab6Var != null) {
+            j = ab6Var.m();
+        }
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 < arrayList.size()) {
+                qa6 qa6Var2 = (qa6) arrayList.get(i8);
+                if (qa6Var2.b || !qa6Var2.e || qa6Var2.g >= j) {
+                    if (!hashSet.contains(Integer.valueOf(qa6Var2.a)) || (a78Var.x == ra6Var.b && (i4 = a78Var.y) != 0 && qa6Var2.a >= i4)) {
+                        i9++;
+                    }
+                }
+                i8++;
+            } else {
+                i3 = -1;
+                break;
+            }
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                qa6 qa6Var3 = (qa6) arrayList.get(i6);
+                if (qa6Var3.b || !qa6Var3.e || qa6Var3.g >= j) {
+                    if (hashSet.contains(Integer.valueOf(qa6Var3.a))) {
+                        i2 = qa6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
         } else {
-            this.b = null;
+            i2 = i3;
         }
-        this.i = z;
+        if (i2 < 0) {
+            return;
+        }
+        a78Var.x = ra6Var.b;
+        a78Var.y = i2;
+        a78Var.E = true;
+        w99 itemAnimator = fuVar.getItemAnimator();
+        fuVar.setItemAnimator(null);
+        a78Var.d.h1(i9, fuVar.getHeight() / 2, true);
+        a78Var.e.g(i9);
+        fuVar.setItemAnimator(itemAnimator);
     }
 
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new ba6(obj));
-        }
+    @Override
+    public final Object h(Integer num, Object obj) {
+        Long l = (Long) num;
+        return this.a.f((Long) obj);
     }
 
-    public final void b() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            kze.p(z);
-        }
-        ArrayDeque arrayDeque = this.f;
-        if (!arrayDeque.isEmpty()) {
-            if (this.c != null) {
-                xjb xjbVar = this.b;
-                xjbVar.getClass();
-                Handler handler = xjbVar.a;
-                if (!handler.hasMessages(1)) {
-                    wjb a = xjbVar.a(1);
-                    Message message = a.a;
-                    message.getClass();
-                    handler.sendMessageAtFrontOfQueue(message);
-                    a.a();
-                }
-            }
-            ArrayDeque arrayDeque2 = this.e;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque2.addAll(arrayDeque);
-            arrayDeque.clear();
-            if (isEmpty) {
-                while (!arrayDeque2.isEmpty()) {
-                    ((Runnable) arrayDeque2.peekFirst()).run();
-                    arrayDeque2.removeFirst();
-                }
-            }
-        }
-    }
-
-    public final void c(int i, z96 z96Var) {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            kze.p(z);
-        }
-        this.f.add(new d85(new CopyOnWriteArraySet(this.d), i, z96Var, (byte) 5));
-    }
-
-    public final void d() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            kze.p(z);
-        }
-        synchronized (this.g) {
-            this.h = true;
-        }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            ba6 ba6Var = (ba6) it.next();
-            aa6 aa6Var = this.c;
-            ba6Var.d = true;
-            if (aa6Var != null && ba6Var.c) {
-                ba6Var.c = false;
-                aa6Var.e(ba6Var.a, ba6Var.b.g());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, z96 z96Var) {
-        c(i, z96Var);
-        b();
-    }
-
-    public ca6(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+    @Override
+    public final void u(View view, float f, float f2) {
     }
 }

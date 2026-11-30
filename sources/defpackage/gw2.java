@@ -1,23 +1,13 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class gw2 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Serializable e;
+import android.net.Uri;
+import android.os.Bundle;
+public interface gw2 {
+    kw2 build();
 
-    public gw2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = serializable;
-    }
+    void c(Uri uri);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gw2.run():void");
-    }
+    void d(int i);
+
+    void setExtras(Bundle bundle);
 }

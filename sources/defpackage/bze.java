@@ -1,11 +1,9 @@
 package defpackage;
-
-import android.os.Build;
 public abstract class bze {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        return false;
+        m6d.h(str);
     }
 }

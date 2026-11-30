@@ -1,71 +1,48 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class g82 extends t99 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public String e;
-    public final i82 f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class g82 extends f9b {
+    public final byte S = 0;
+    public final View T;
 
-    public g82(i82 i82Var, Context context) {
-        this.f = i82Var;
-        this.c = context;
+    public g82(mdc mdcVar) {
+        super(null, false);
+        this.T = mdcVar;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.f == 0) {
-            return true;
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                h82 h82Var = (h82) view;
+                h82Var.I.getOrCreateStoryViewer().H(h82Var.getContext(), j, new td1(this, (byte) 21));
+                return;
+            case 1:
+                ((m59) view).b(j);
+                return;
+            default:
+                mdc mdcVar = (mdc) view;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.getOrCreateStoryViewer().getClass();
+                    Q.getOrCreateStoryViewer().H(mdcVar.getContext(), j, a9b.a((l99) mdcVar.getParent()));
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final int b() {
-        return this.d.size() + 2;
+    public g82(m59 m59Var, kqb kqbVar) {
+        super(kqbVar, false);
+        this.T = m59Var;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == b() - 1) {
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        super.f();
-        this.f.P();
-    }
-
-    @Override
-    public final void t(defpackage.xa9 r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g82.t(xa9, int):void");
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View l39Var;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                l39Var = new View(context);
-                l39Var.setTag(-33024);
-            } else {
-                l39Var = new View(context);
-                l39Var.setLayoutParams(new ja9(-1, hm.L(56.0f)));
-                l39Var.setTag(-33024);
-            }
-        } else {
-            l39Var = new l39(this.f.a, context, false);
-        }
-        return new xa9(l39Var);
+    public g82(h82 h82Var) {
+        super(null, true);
+        this.T = h82Var;
     }
 }

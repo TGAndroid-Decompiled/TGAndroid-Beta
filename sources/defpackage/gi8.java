@@ -1,12 +1,10 @@
 package defpackage;
 public final class gi8 {
-    public final fi8 a = new Object();
+    public final long a;
+    public final long b;
 
-    public final void a() {
-        try {
-            ((gi8) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(fi8.class).newInstance(this.a)).a();
-        } catch (Exception e) {
-            ou9.i(e);
-        }
+    public gi8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

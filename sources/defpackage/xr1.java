@@ -1,39 +1,33 @@
 package defpackage;
+
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 public final class xr1 implements Runnable {
     public final byte a;
-    public final yr1 b;
+    public final cv1 b;
 
-    public xr1(yr1 yr1Var, byte b) {
+    public xr1(cv1 cv1Var, byte b) {
         this.a = b;
-        this.b = yr1Var;
+        this.b = cv1Var;
     }
 
     @Override
     public final void run() {
+        zz1 zz1Var;
+        FrameLayout frameLayout;
         byte b = this.a;
-        yr1 yr1Var = this.b;
+        cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                yr1Var.W = null;
-                zv1 zv1Var = yr1Var.X;
-                if (zv1Var.fa != -1) {
-                    zv1Var.getNotificationCenter().j(zv1Var.fa);
-                    zv1Var.fa = -1;
-                }
-                if (f21.a) {
-                    fd4.b("chatItemAnimator enable notifications");
+                AnimatorSet animatorSet = cv1Var.ta;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    cv1Var.ta.start();
                     return;
                 }
                 return;
             default:
-                yr1Var.W = null;
-                zv1 zv1Var2 = yr1Var.X;
-                if (zv1Var2.fa != -1) {
-                    zv1Var2.getNotificationCenter().j(zv1Var2.fa);
-                    zv1Var2.fa = -1;
-                }
-                if (f21.a) {
-                    fd4.b("chatItemAnimator enable notifications");
+                if (cv1Var.d3 == this && (zz1Var = cv1Var.b1) != null && (frameLayout = cv1Var.c3) != null) {
+                    zz1Var.j(frameLayout, false, true);
                     return;
                 }
                 return;

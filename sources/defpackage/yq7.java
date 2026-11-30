@@ -1,17 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
-public final class yq7 extends Switch {
-    public final zq7 b0;
-
-    public yq7(zq7 zq7Var, Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.b0 = zq7Var;
-    }
-
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PostProcessor;
+public final class yq7 implements PostProcessor {
     @Override
-    public final int a(int i) {
-        return this.b0.a(i);
+    public final int onPostProcess(Canvas canvas) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
+        int width = canvas.getWidth();
+        float f = width / 2;
+        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setColor(0);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        canvas.drawPath(path, paint);
+        return -3;
     }
 }

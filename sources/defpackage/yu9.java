@@ -1,28 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
-public final class yu9 extends c4 {
-    public static final Parcelable.Creator<yu9> CREATOR = new rpe((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class yu9 implements Runnable {
+    public final byte a;
+    public final Runnable b;
+
+    public yu9(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 2, this.a);
-        m1f.k(parcel, 3, this.b, i);
-        m1f.k(parcel, 4, this.c, i);
-        long j = this.d;
-        m1f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        m1f.c(parcel, 6, this.e);
-        m1f.s(parcel, r);
-        this.c = null;
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    mve.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) th7.b.get();
+                vye.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                th7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
     }
 }

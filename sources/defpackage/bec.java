@@ -1,38 +1,73 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class bec implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class bec {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public bec(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public bec(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                wa waVar = userInfoActivity.y;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    return;
+    public final i59 a(String str, String str2, gfc gfcVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            aec aecVar = (aec) lruCache.get(str);
+            if (aecVar != null) {
+                long j = aecVar.a;
+                if (System.currentTimeMillis() - aecVar.b < 3600000) {
+                    gfcVar.a(Long.valueOf(j));
+                    yc4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
+                lruCache.remove(str);
+            }
+        }
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(gfcVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(gfcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = gl.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new i59(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new tua(this, str, (byte) 21)), (byte) 29);
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
+            String str2 = user.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = user2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new aec(user2.id));
+            }
         }
     }
 }

@@ -1,155 +1,268 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.service.media.MediaBrowserService;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicBrowserService;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 public final class enb {
-    public static volatile enb p;
-    public final Context a;
-    public final oz6 b;
-    public int c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public Paint m;
-    public RectF n;
-    public final ArrayList g = new ArrayList();
-    public final zj6 h = new zj6();
-    public final zj6 i = new zj6();
-    public final zj6 j = new zj6();
-    public final zj6 k = new zj6();
-    public final zj6 l = new zj6();
-    public final ArrayList o = new ArrayList();
+    public final TextPaint a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public int f;
+    public Layout.Alignment g;
+    public float h;
+    public boolean i;
+    public View j;
+    public cm k;
+    public byte l;
+    public PorterDuffColorFilter m;
+    public int n;
+    public boolean o;
+    public float p;
+    public LinearGradient q;
+    public Matrix r;
+    public Paint s;
+    public int t;
 
-    public enb(Context context) {
-        this.a = context;
-        int i = aec.t0;
-        this.c = i;
-        this.d = hm.a1(ye7.t1(i).X3, "auto_lastSelectedDialog", 0L);
-        oz6 oz6Var = new oz6(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
-        this.b = oz6Var;
-        bz6 bz6Var = (bz6) oz6Var.b;
-        bz6Var.a.setFlags(3);
-        oz6Var.l0(new dnb(this), null);
-        bz6Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-        bz6Var.a.setExtras(bundle);
-        oz6Var.j0(true);
-        ArrayList arrayList = new ArrayList();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        s67 s67Var = MediaController.z().v0;
-        if (s67Var != null) {
-            r3 = MediaController.z().G() ? 2477828L : 2477830L;
-            if (s67Var.I3()) {
-                r3 |= 48;
-            }
-        }
-        oz6Var.p0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
-        f();
-        oz6Var.s0(rha.J0 ? 1 : 0);
-        op7.e().a(new tw2(this, (byte) 4), op7.f4);
+    public enb(CharSequence charSequence, float f, Typeface typeface) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(gl.M(f));
+        textPaint.setTypeface(typeface);
+        p(charSequence);
     }
 
-    public static enb a(MusicBrowserService musicBrowserService) {
-        if (p == null) {
-            synchronized (enb.class) {
-                if (p == null) {
-                    p = new enb(musicBrowserService.getApplicationContext());
-                }
-            }
+    public final void a() {
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        if (this.g != alignment) {
+            this.g = alignment;
+            p(this.b.getText());
         }
-        return p;
     }
 
-    public static boolean b() {
-        int i;
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (rha.r.length() > 0) {
-            if (!rha.w) {
-                if ((rha.x != 0 && (i = rha.A) != 0 && i + rha.x <= elapsedRealtime) || elapsedRealtime + 5 < rha.A) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
+    public final float b() {
+        float f = 0.0f;
+        for (int i = 0; i < this.b.getLineCount(); i++) {
+            f = Math.max(f, this.b.getLineWidth(i));
         }
-        return false;
+        return f;
     }
 
-    public final void c(String str, lh6 lh6Var) {
-        long j;
-        if (!this.e) {
-            this.o.add(new cnb(str, lh6Var));
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            int i = this.c;
-            nh7 a0 = nh7.a0(i);
-            a0.a.c(new p59(this, a0, i, (byte) 23));
+    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
+        float height;
+        if (this.b == null) {
             return;
         }
-        if (str != null && str.startsWith("__CHAT_")) {
-            try {
-                j = Long.parseLong(str.substring(7));
-            } catch (Exception e) {
-                fd4.g(e, true);
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        int alpha = textPaint.getAlpha();
+        if (f3 != 1.0f) {
+            textPaint.setAlpha((int) (alpha * f3));
+        }
+        canvas.save();
+        if (this.f > 1) {
+            height = 0.0f;
+        } else {
+            height = this.b.getHeight() / 2.0f;
+        }
+        canvas.translate(f, f2 - height);
+        d(canvas);
+        canvas.restore();
+        textPaint.setAlpha(alpha);
+    }
+
+    public final void d(Canvas canvas) {
+        StaticLayout staticLayout = this.b;
+        if (staticLayout != null) {
+            float f = this.p;
+            if (f >= 0.0f && this.c > f) {
+                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, staticLayout.getHeight() + this.t, 255, 31);
             }
-            if (j == 0 && this.j.f(j) == null) {
-                e(new kza(this, lh6Var, str, (byte) 18), j);
-                return;
-            }
-            ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
-        }
-        j = 0;
-        if (j == 0) {
-        }
-        ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
-    }
-
-    public final java.util.ArrayList d(java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.enb.d(java.lang.String):java.util.ArrayList");
-    }
-
-    public final void e(Runnable runnable, long j) {
-        zj6 zj6Var = this.l;
-        ArrayList arrayList = (ArrayList) zj6Var.f(j);
-        if (arrayList != null) {
-            arrayList.add(runnable);
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        zj6Var.k(j, arrayList2);
-        int i = this.c;
-        nh7 a0 = nh7.a0(i);
-        a0.a.c(new u97(this, a0, j, i, (byte) 19));
-    }
-
-    public final void f() {
-        int i = rha.O0;
-        int i2 = 2;
-        if (i != 1) {
-            if (i != 2) {
-                i2 = 0;
+            canvas.save();
+            canvas.translate(-this.d, 0.0f);
+            boolean z = this.o;
+            StaticLayout staticLayout2 = this.b;
+            TextPaint textPaint = this.a;
+            if (z) {
+                canvas.drawText(staticLayout2.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
             } else {
-                i2 = 1;
+                staticLayout2.draw(canvas);
+            }
+            if (this.i) {
+                if (this.m == null || textPaint.getColor() != this.n) {
+                    int color = textPaint.getColor();
+                    this.n = color;
+                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+                }
+                gm.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
+            }
+            canvas.restore();
+            float f2 = this.p;
+            if (f2 >= 0.0f && this.c > f2) {
+                if (this.q == null) {
+                    this.q = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                    this.r = new Matrix();
+                    Paint paint = new Paint(1);
+                    this.s = paint;
+                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                    this.s.setShader(this.q);
+                }
+                canvas.save();
+                this.r.reset();
+                this.r.postTranslate(this.p - gl.M(8.0f), 0.0f);
+                this.q.setLocalMatrix(this.r);
+                canvas.drawRect(this.p - gl.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
+                canvas.restore();
+                canvas.restore();
             }
         }
-        this.b.r0(i2);
+    }
+
+    public final void e(Canvas canvas, float f, float f2) {
+        f(canvas, f, f2, 1.0f);
+    }
+
+    public final void f(Canvas canvas, float f, float f2, float f3) {
+        float height;
+        if (this.b == null) {
+            return;
+        }
+        canvas.save();
+        if (this.f > 1) {
+            height = 0.0f;
+        } else {
+            height = this.b.getHeight() / 2.0f;
+        }
+        canvas.translate(f, f2 - height);
+        TextPaint textPaint = this.a;
+        int alpha = textPaint.getAlpha();
+        textPaint.setAlpha((int) (alpha * f3));
+        d(canvas);
+        textPaint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    public final Paint.FontMetricsInt g() {
+        return this.a.getFontMetricsInt();
+    }
+
+    public final float h() {
+        return this.b.getHeight();
+    }
+
+    public final CharSequence i() {
+        StaticLayout staticLayout = this.b;
+        if (staticLayout != null && staticLayout.getText() != null) {
+            return this.b.getText();
+        }
+        return "";
+    }
+
+    public final float j() {
+        float f = this.p;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        float f2 = this.c;
+        if (i >= 0) {
+            return Math.min(f, f2);
+        }
+        return f2;
+    }
+
+    public final void k(float f) {
+        if (this.h != f) {
+            this.h = f;
+            p(this.b.getText());
+        }
+    }
+
+    public final void l(int i) {
+        this.f = i;
+        p(this.b.getText());
+    }
+
+    public final void m(int i) {
+        this.a.setColor(i);
+    }
+
+    public final void n(int i) {
+        if (this.l != i) {
+            this.l = i;
+            if (this.i) {
+                gm.release(this.j, this.k);
+                this.k = gm.update(this.l, this.j, this.k, this.b);
+            }
+        }
+    }
+
+    public final void o(float f) {
+        this.e = f;
+        p(this.b.getText());
+    }
+
+    public final void p(CharSequence charSequence) {
+        StaticLayout staticLayout;
+        if (this.f > 1) {
+            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
+            this.b = staticLayout;
+        } else {
+            StaticLayout staticLayout2 = new StaticLayout(gl.K2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
+            this.b = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        if (this.g == Layout.Alignment.ALIGN_CENTER) {
+            this.c = staticLayout.getWidth();
+            this.d = 0.0f;
+        } else {
+            this.c = 0.0f;
+            this.d = staticLayout.getWidth();
+            for (int i = 0; i < this.b.getLineCount(); i++) {
+                this.c = Math.max(this.c, this.b.getLineWidth(i));
+                this.d = Math.min(this.d, this.b.getLineLeft(i));
+            }
+        }
+        View view = this.j;
+        if (view != null && view.isAttachedToWindow()) {
+            this.k = gm.update(this.l, this.j, this.k, this.b);
+        }
+    }
+
+    public final void q(View view) {
+        this.i = true;
+        this.j = view;
+        if (view.isAttachedToWindow()) {
+            this.k = gm.update(this.l, view, this.k, this.b);
+        }
+        view.addOnAttachStateChangeListener(new vl0(this, view, (byte) 1));
+    }
+
+    public enb(String str, float f) {
+        this(str, f, null);
+    }
+
+    public enb(CharSequence charSequence, TextPaint textPaint) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        this.a = textPaint;
+        p(charSequence);
     }
 }

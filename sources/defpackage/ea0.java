@@ -1,34 +1,54 @@
 package defpackage;
-public final class ea0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
 
-    public final fa0 a() {
-        if (this.g != 31) {
-            StringBuilder sb = new StringBuilder();
-            if ((this.g & 1) == 0) {
-                sb.append(" batteryVelocity");
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
+public final class ea0 {
+    public final long a;
+
+    public ea0(long j) {
+        this.a = j;
+    }
+
+    public static ea0 a(BufferedReader bufferedReader) {
+        ea0 ea0Var;
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    if (jsonReader.peek() == JsonToken.STRING) {
+                        ea0Var = new ea0(Long.parseLong(jsonReader.nextString()));
+                    } else {
+                        ea0Var = new ea0(jsonReader.nextLong());
+                    }
+                    return ea0Var;
+                }
+                jsonReader.skipValue();
             }
-            if ((this.g & 2) == 0) {
-                sb.append(" proximityOn");
-            }
-            if ((this.g & 4) == 0) {
-                sb.append(" orientation");
-            }
-            if ((this.g & 8) == 0) {
-                sb.append(" ramUsed");
-            }
-            if ((this.g & 16) == 0) {
-                sb.append(" diskUsed");
-            }
-            okb.g(ht2.o("Missing required properties:", sb));
-            return null;
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
         }
-        return new fa0(this.a, this.b, this.c, this.d, this.e, this.f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof ea0) && this.a == ((ea0) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        return uv6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

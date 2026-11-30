@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public dha a;
+    public xga a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        hm.v(this, getResources().getConfiguration());
-        hm.r3(getWindow());
+        gl.v(this, getResources().getConfiguration());
+        gl.s3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                s67 s67Var = new s67(aec.t0, TLdeserialize, false, true);
-                s67Var.k.with_my_score = true;
+                y57 y57Var = new y57(pdc.t0, TLdeserialize, false, true);
+                y57Var.k.with_my_score = true;
                 try {
-                    dha H0 = dha.H0(this, s67Var, null, false, string2);
+                    xga H0 = xga.H0(this, y57Var, null, false, string2);
                     this.a = H0;
                     H0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new pn8(this, (byte) 7));
+                    this.a.setOnDismissListener(new gn8(this, (byte) 7));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            dha dhaVar = this.a;
-            if (dhaVar != null && dhaVar.isShowing()) {
+            xga xgaVar = this.a;
+            if (xgaVar != null && xgaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
         }
     }
 }

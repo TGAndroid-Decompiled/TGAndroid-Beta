@@ -1,83 +1,60 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class rkf extends xcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final inf d;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class rkf extends ijf implements RunnableFuture {
+    public volatile x8c n;
 
-    public rkf(inf infVar, int i) {
-        super((byte) 4);
-        int size = infVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = infVar;
-            return;
+    public rkf(Callable callable) {
+        this.n = new x8c(this, callable);
+    }
+
+    @Override
+    public final String a() {
+        x8c x8cVar = this.n;
+        if (x8cVar != null) {
+            return me4.y("task=[", x8cVar.toString(), "]");
         }
-        et3.g(abf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+        return super.a();
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void d() {
+        x8c x8cVar;
+        Object obj = this.a;
+        if ((obj instanceof ajf) && ((ajf) obj).a && (x8cVar = this.n) != null) {
+            sv svVar = x8c.h;
+            sv svVar2 = x8c.f;
+            Runnable runnable = (Runnable) x8cVar.get();
+            if (runnable instanceof Thread) {
+                wjf wjfVar = new wjf(x8cVar);
+                wjf.a(wjfVar, Thread.currentThread());
+                if (x8cVar.compareAndSet(runnable, wjfVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
+            }
         }
-        return false;
+        this.n = null;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final void run() {
+        x8c x8cVar = this.n;
+        if (x8cVar != null) {
+            x8cVar.run();
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        no5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        no5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        this.n = null;
     }
 }

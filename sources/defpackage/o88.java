@@ -1,28 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class o88 implements View.OnClickListener {
-    public final byte a;
-    public final r88 b;
-    public final f73 c;
-    public final lfb d;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class o88 extends c4 {
+    public static final Parcelable.Creator<o88> CREATOR = new qy6((byte) 8);
+    public final PendingIntent a;
 
-    public o88(r88 r88Var, lfb lfbVar, f73 f73Var) {
-        this.a = (byte) 2;
-        this.b = r88Var;
-        this.d = lfbVar;
-        this.c = f73Var;
+    public o88(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o88.onClick(android.view.View):void");
-    }
-
-    public o88(r88 r88Var, f73 f73Var, lfb lfbVar, byte b) {
-        this.a = b;
-        this.b = r88Var;
-        this.c = f73Var;
-        this.d = lfbVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

@@ -1,23 +1,17 @@
 package defpackage;
+public final class x3e implements us7 {
+    public static final x3e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class x3e extends c4 {
-    public static final Parcelable.Creator<x3e> CREATOR = new rxd((byte) 25);
-    public final int a;
-    public final String b;
-
-    public x3e(int i, String str) {
-        this.a = i;
-        this.b = str;
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.l(parcel, 3, this.b);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

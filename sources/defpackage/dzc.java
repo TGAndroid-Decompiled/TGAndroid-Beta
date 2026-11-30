@@ -1,30 +1,16 @@
 package defpackage;
+public final class dzc {
+    public final int a;
+    public final long b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
-public final class dzc extends View {
-    public int a;
-    public final WallpapersListActivity b;
-
-    public dzc(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    public dzc(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(hm.L(25.0f), hm.L(31.0f), hm.L(18.0f), wallpapersListActivity.s);
-        if (this.a == brb.w0(null, brb.d6, false)) {
-            canvas.drawCircle(hm.L(25.0f), hm.L(31.0f), hm.L(18.0f), wallpapersListActivity.w);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hm.L(50.0f), hm.L(62.0f));
+    public static dzc a(lb3 lb3Var, b08 b08Var) {
+        lb3Var.d(b08Var.a, 0, 8, false);
+        b08Var.N(0);
+        return new dzc(b08Var.m(), b08Var.r());
     }
 }

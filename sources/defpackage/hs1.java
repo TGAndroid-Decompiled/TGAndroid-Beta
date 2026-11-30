@@ -1,48 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.FragmentContextView;
-public final class hs1 extends FragmentContextView {
-    public final byte X0;
-    public final zv1 Y0;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class hs1 implements LayoutTransition.TransitionListener {
+    public gs1 a;
+    public int b;
+    public final r6 c;
+    public final cv1 d;
 
-    public hs1(zv1 zv1Var, Context context, zv1 zv1Var2, wqb wqbVar, byte b) {
-        super(context, zv1Var2, null, true, wqbVar);
-        this.X0 = b;
-        switch (b) {
-            case 1:
-                this.Y0 = zv1Var;
-                super(context, zv1Var2, null, false, wqbVar);
-                return;
-            default:
-                this.Y0 = zv1Var;
-                return;
+    public hs1(cv1 cv1Var, r6 r6Var) {
+        this.d = cv1Var;
+        this.c = r6Var;
+    }
+
+    @Override
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        boolean z = false;
-        zv1 zv1Var = this.Y0;
-        switch (b) {
-            case 0:
-                v02 v02Var = zv1Var.b1;
-                FrameLayout frameLayout = zv1Var.p2;
-                if (i == 0) {
-                    z = true;
-                }
-                v02Var.j(frameLayout, z, true);
-                return;
-            default:
-                v02 v02Var2 = zv1Var.b1;
-                FrameLayout frameLayout2 = zv1Var.n2;
-                if (i == 0) {
-                    z = true;
-                }
-                v02Var2.j(frameLayout2, z, true);
-                return;
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new gs1(this, (byte) 0);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
         }
+        this.b++;
     }
 }

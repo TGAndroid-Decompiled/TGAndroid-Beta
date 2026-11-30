@@ -1,26 +1,12 @@
 package defpackage;
 
-import org.webrtc.RenderSynchronizer;
-public final class ad9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
-
-    public ad9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
-    }
+import java.util.ArrayList;
+public final class ad9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
-                return;
-            default:
-                RenderSynchronizer.c(renderSynchronizer);
-                return;
-        }
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((ad9) obj).b);
     }
 }

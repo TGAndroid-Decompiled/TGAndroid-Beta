@@ -1,109 +1,126 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-public class y51 extends n86 {
-    private final Path M;
-    public final RectF N;
-    public z51 O;
-    public z51 P;
+public final class y51 {
+    public float A;
+    public float B;
+    public float C;
+    public float D;
+    public final a61 E;
+    public final Paint a;
+    public Bitmap b;
+    public float c;
+    public float d;
+    public final lm e;
+    public final lm f;
+    public float g;
+    public final lm h;
+    public float i;
+    public final lm j;
+    public final gn k;
+    public float l;
+    public final lm m;
+    public boolean n;
+    public final lm o;
+    Path p;
+    public final Paint q;
+    public final RectF r;
+    public final Paint s;
+    public final Paint t;
+    public final RectF u;
+    public RadialGradient v;
+    public Matrix w;
+    public float x;
+    public float y;
+    public float z;
 
-    public y51(Context context) {
-        super(context, null);
-        this.M = new Path();
-        this.N = new RectF();
+    public y51(a61 a61Var) {
+        this.E = a61Var;
+        Paint paint = new Paint(3);
+        this.a = paint;
+        paint.setColor(-1);
+        t43 t43Var = t43.h;
+        this.e = new lm(650L, a61Var, t43Var);
+        this.f = new lm(650L, a61Var, t43Var);
+        t43 t43Var2 = t43.g;
+        this.h = new lm(a61Var, 0L, 150L, t43Var2);
+        this.i = 1.0f;
+        this.j = new lm(a61Var, 0L, 150L, t43Var2);
+        gn gnVar = new gn(false, true, true);
+        this.k = gnVar;
+        this.m = new lm(a61Var, 0L, 150L, t43Var2);
+        this.o = new lm(a61Var, 0L, 200L, t43Var);
+        gnVar.u(-1);
+        gnVar.n(0.35f, 200L, t43Var);
+        gnVar.x(gl.o());
+        gnVar.w(gl.M(15.0f));
+        gnVar.b = 17;
+        this.p = new Path();
+        Paint paint2 = new Paint(1);
+        this.q = paint2;
+        this.r = new RectF();
+        this.s = new Paint(1);
+        Paint paint3 = new Paint(1);
+        this.t = paint3;
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        this.u = new RectF();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.P != null && getMeasuredWidth() > 0) {
-            SpannableString spannableString = new SpannableString(" btn");
-            spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - hm.L(4.0f), TextUtils.TruncateAt.END));
-            spannableStringBuilder.append((CharSequence) spannableString);
-            setText(spannableStringBuilder);
-            this.P = null;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        z51 z51Var;
-        Runnable runnable;
-        z51 z51Var2;
-        Layout layout;
-        int action = motionEvent.getAction();
-        float x = motionEvent.getX() - getPaddingLeft();
-        int y = ((int) motionEvent.getY()) - getPaddingTop();
-        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
-            int lineForVertical = layout.getLineForVertical(y);
-            Spanned spanned = (Spanned) getText();
-            z51[] z51VarArr = (z51[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), z51.class);
-            for (int i = 0; i < z51VarArr.length; i++) {
-                z51Var = z51VarArr[i];
-                layout.getSelectionPath(spanned.getSpanStart(z51Var), spanned.getSpanEnd(z51Var), this.M);
-                Path path = this.M;
-                RectF rectF = this.N;
-                path.computeBounds(rectF, true);
-                if (rectF.contains(x, y)) {
-                    break;
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
+        double d;
+        if (f10 > 0.0f && l96.e(360928)) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = a61.c0;
+            if (j < 0) {
+                a61.c0 = currentTimeMillis;
+                j = currentTimeMillis;
+            }
+            float f11 = ((float) (currentTimeMillis - j)) / 10000.0f;
+            Bitmap bitmap = this.b;
+            if (bitmap != null) {
+                int width = bitmap.getWidth();
+                float f12 = width;
+                float O = gl.O(15.0f) / f12;
+                float f13 = 7.0f;
+                int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
+                int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
+                while (floor <= ceil) {
+                    float f14 = floor * f13;
+                    float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
+                    float f15 = 1.4142135f * f12;
+                    float f16 = f11;
+                    double S1 = gl.S1(f7 - f15, f8 + f15, sin);
+                    float d2 = (float) km8.d(a61.f(f14), S1, f);
+                    float sin2 = (float) ((Math.sin(a61.f(f14)) * S1) + f2);
+                    float z = mqb.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    int i = width;
+                    float f17 = O;
+                    Paint paint = this.a;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(awe.a(d2, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * z)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * mqb.z((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                    canvas.save();
+                    canvas.translate(d2, sin2);
+                    canvas.scale(sin3, sin3);
+                    float f18 = -(i >> 1);
+                    canvas.drawBitmap(this.b, f18, f18, paint);
+                    canvas.restore();
+                    floor++;
+                    O = f17;
+                    width = i;
+                    f11 = f16;
+                    f13 = 7.0f;
                 }
             }
         }
-        z51Var = null;
-        if (action == 0) {
-            this.O = z51Var;
-            if (z51Var != null) {
-                v51 v51Var = z51Var.e;
-                if (v51Var == null) {
-                    v51Var = new v51(this);
-                    z51Var.e = v51Var;
-                }
-                v51Var.c(true);
-                return true;
-            }
-        } else if (action != 1 && action != 3) {
-            if (action == 2 && (z51Var2 = this.O) != null && z51Var2 != z51Var) {
-                v51 v51Var2 = z51Var2.e;
-                if (v51Var2 == null) {
-                    v51Var2 = new v51(this);
-                    z51Var2.e = v51Var2;
-                }
-                v51Var2.c(false);
-                this.O = null;
-            }
-        } else {
-            z51 z51Var3 = this.O;
-            if (z51Var3 != null) {
-                v51 v51Var3 = z51Var3.e;
-                if (v51Var3 == null) {
-                    v51Var3 = new v51(this);
-                    z51Var3.e = v51Var3;
-                }
-                v51Var3.c(false);
-                if (action == 1 && (runnable = this.O.d) != null) {
-                    runnable.run();
-                }
-            }
-            this.O = null;
-        }
-        if (this.O == null && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    public y51(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.M = new Path();
-        this.N = new RectF();
     }
 }

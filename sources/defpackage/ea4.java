@@ -1,32 +1,77 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-public final class ea4 extends AnimatorListenerAdapter {
-    public final ga4 a;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class ea4 extends HorizontalScrollView {
+    public final byte a;
 
-    public ea4(ga4 ga4Var) {
-        this.a = ga4Var;
+    public ea4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        ga4 ga4Var = this.a;
-        an8 an8Var = ga4Var.n;
-        TextView textView = ga4Var.h;
-        jy8 jy8Var = ga4Var.f;
-        if (ga4Var.x) {
-            jy8Var.setVisibility(4);
-            textView.setVisibility(4);
-            an8Var.setVisibility(0);
-            return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
-        if (ga4Var.w) {
-            jy8Var.setVisibility(4);
-        } else {
-            textView.setVisibility(4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                if (mode == Integer.MIN_VALUE) {
+                    measuredWidth = Math.min(measuredWidth, size);
+                }
+                setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                return;
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                int measuredWidth2 = getMeasuredWidth();
+                if (mode2 == Integer.MIN_VALUE) {
+                    measuredWidth2 = Math.min(measuredWidth2, size2);
+                }
+                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        an8Var.setVisibility(8);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

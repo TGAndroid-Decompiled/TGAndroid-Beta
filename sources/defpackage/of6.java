@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class of6 extends c4 implements ch9 {
-    public static final Parcelable.Creator<of6> CREATOR = new vcd((byte) 3);
-    public final Status a;
-    public final pf6 b;
+import android.animation.ValueAnimator;
+public final class of6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final vi6 b;
 
-    public of6(Status status, pf6 pf6Var) {
-        this.a = status;
-        this.b = pf6Var;
+    public of6(vi6 vi6Var, byte b) {
+        this.a = b;
+        this.b = vi6Var;
     }
 
     @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 1, this.a, i);
-        m1f.k(parcel, 2, this.b, i);
-        m1f.s(parcel, r);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vi6 vi6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vi6Var.c.setAlpha(floatValue);
+                vi6Var.c.setTranslationY((1.0f - floatValue) * gl.M(230.0f));
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vi6Var.c.setAlpha(floatValue2);
+                vi6Var.c.setTranslationY((1.0f - floatValue2) * gl.M(230.0f));
+                return;
+            default:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                vi6Var.W.setScaleX(f);
+                vi6Var.W.setScaleY(f);
+                vi6Var.W.setAlpha(floatValue3);
+                return;
+        }
     }
 }

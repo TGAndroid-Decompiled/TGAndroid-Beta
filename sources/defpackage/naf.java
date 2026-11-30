@@ -1,3 +1,3 @@
 package defpackage;
-public final class naf extends tmf {
+public final class naf extends s6d {
 }

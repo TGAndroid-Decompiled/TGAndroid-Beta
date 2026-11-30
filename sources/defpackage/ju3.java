@@ -1,174 +1,195 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.logging.Logger;
-public final class ju3 extends tg0 {
-    public static final Logger p = Logger.getLogger(ju3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public class ju3 extends FrameLayout implements hqb {
+    public boolean E;
+    public final kqb a;
+    public int b;
+    public boolean c;
+    public final iu3 d;
+    public final int e;
+    public boolean f;
     public int h;
-    public int i;
-    public String j;
-    public int k;
-    public int l;
-    public wa3 m;
-    public su9 n;
-    public ArrayList o;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final kl w;
+    public int x;
+    public final gn y;
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        int i;
-        int i2;
-        this.d = jte.f(byteBuffer);
-        int a = jte.a(byteBuffer.get());
-        int i3 = a >>> 7;
-        this.e = i3;
-        this.f = (a >>> 6) & 1;
-        this.g = (a >>> 5) & 1;
-        this.h = a & 31;
-        if (i3 == 1) {
-            this.k = jte.f(byteBuffer);
-        }
-        if (this.f == 1) {
-            int a2 = jte.a(byteBuffer.get());
-            this.i = a2;
-            byte[] bArr = new byte[a2];
-            byteBuffer.get(bArr);
-            try {
-                this.j = new String(bArr, "UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        if (this.g == 1) {
-            this.l = jte.f(byteBuffer);
-        }
-        int i4 = this.c + 4;
-        int i5 = 0;
-        if (this.e == 1) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i6 = i4 + i;
-        if (this.f == 1) {
-            i2 = this.i + 1;
-        } else {
-            i2 = 0;
-        }
-        int i7 = i6 + i2;
-        if (this.g == 1) {
-            i5 = 2;
-        }
-        int i8 = i7 + i5;
-        int position = byteBuffer.position();
-        int a3 = a();
-        int i9 = i8 + 2;
-        Logger logger = p;
-        if (a3 > i9) {
-            tg0 a4 = dt7.a(-1, byteBuffer);
-            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
-            int a5 = a4.a();
-            byteBuffer.position(position + a5);
-            i8 += a5;
-            if (a4 instanceof wa3) {
-                this.m = (wa3) a4;
-            }
-        }
-        int position2 = byteBuffer.position();
-        if (a() > i8 + 2) {
-            tg0 a6 = dt7.a(-1, byteBuffer);
-            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
-            int a7 = a6.a();
-            byteBuffer.position(position2 + a7);
-            i8 += a7;
-            if (a6 instanceof su9) {
-                this.n = (su9) a6;
-            }
-        } else {
-            logger.warning("SLConfigDescriptor is missing!");
-        }
-        while (a() - i8 > 2) {
-            int position3 = byteBuffer.position();
-            tg0 a8 = dt7.a(-1, byteBuffer);
-            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
-            int a9 = a8.a();
-            byteBuffer.position(position3 + a9);
-            i8 += a9;
-            this.o.add(a8);
-        }
-    }
-
-    public final int c() {
-        int i;
-        if (this.e > 0) {
-            i = 7;
-        } else {
-            i = 5;
-        }
-        if (this.f > 0) {
-            i += this.i + 1;
-        }
-        if (this.g > 0) {
-            i += 2;
-        }
-        y40 y40Var = this.m.j;
-        int i2 = 0;
-        if (y40Var != null) {
-            if (y40Var.e == 2) {
-                i2 = 4;
-            } else {
-                xjc.f("can't serialize that yet");
-                return 0;
-            }
-        }
-        this.n.getClass();
-        return i2 + 15 + i + 3;
-    }
-
-    public final boolean equals(java.lang.Object r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ju3.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        int i;
+    public ju3(Context context, String str, boolean z, boolean z2, int i, kqb kqbVar) {
+        super(context);
         int i2;
         int i3;
-        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
-        String str = this.j;
-        int i5 = 0;
-        if (str != null) {
-            i = str.hashCode();
+        this.h = -1;
+        this.w = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.y = gnVar;
+        gnVar.n(0.2f, 160L, t43.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.b = 5;
+        this.e = i;
+        iu3 iu3Var = new iu3(this, context, kqbVar, i, kqbVar, z2);
+        this.d = iu3Var;
+        gnVar.setCallback(iu3Var);
+        iu3Var.setTextSize(1, 17.0f);
+        nrb.D(iu3Var, pqb.H6, kqbVar);
+        int i4 = pqb.G6;
+        nrb.X(iu3Var, i4, kqbVar);
+        iu3Var.setBackground(null);
+        if (z) {
+            iu3Var.setMaxLines(5);
+            iu3Var.setSingleLine(false);
         } else {
-            i = 0;
+            iu3Var.setMaxLines(1);
+            iu3Var.setSingleLine(true);
         }
-        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
-        wa3 wa3Var = this.m;
-        if (wa3Var != null) {
-            i2 = wa3Var.hashCode();
+        int M = gl.M(21.0f);
+        int M2 = gl.M(15.0f);
+        if (i > 0) {
+            i2 = 42;
         } else {
             i2 = 0;
         }
-        int i7 = (i6 + i2) * 31;
-        su9 su9Var = this.n;
-        if (su9Var != null) {
-            i3 = su9Var.d;
+        iu3Var.setPadding(M, M2, gl.M(i2 + 21), gl.M(15.0f));
+        iu3Var.setGravity((sc6.a0 ? 5 : 3) | 48);
+        if (z) {
+            i3 = 131072;
         } else {
             i3 = 0;
         }
-        int i8 = (i7 + i3) * 31;
-        ArrayList arrayList = this.o;
-        if (arrayList != null) {
-            i5 = arrayList.hashCode();
-        }
-        return i8 + i5;
+        iu3Var.setInputType(i3 | 573441);
+        iu3Var.setRawInputType((z ? 131072 : 0) | 573441);
+        iu3Var.setHint(str);
+        this.a = kqbVar;
+        int v0 = pqb.v0(i4, kqbVar);
+        this.b = v0;
+        iu3Var.setCursorColor(v0);
+        iu3Var.setCursorSize(gl.M(19.0f));
+        iu3Var.setCursorWidth(1.5f);
+        iu3Var.addTextChangedListener(new fi(this, i, z));
+        iu3Var.setOnFocusChangeListener(new xt3(this, (byte) 1));
+        addView(iu3Var, que.e(-1, -1, 48));
+        c();
     }
 
-    public final String toString() {
-        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
+    public final void c() {
+        int i;
+        String valueOf;
+        if (this.d == null) {
+            return;
+        }
+        this.x = this.e - getText().length();
+        if ((TextUtils.isEmpty(getText()) && !this.f) || ((this.n && (!this.s || this.r)) || ((i = this.h) != -1 && this.x > i))) {
+            valueOf = "";
+        } else {
+            valueOf = String.valueOf(this.x);
+        }
+        this.y.t(valueOf, true, true);
+    }
+
+    public CharSequence getText() {
+        return this.d.getText();
+    }
+
+    public TLRPC.TL_textWithEntities getTextWithEntities() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {getText()};
+        tL_textWithEntities.entities = ot6.d0(pdc.t0).Y(charSequenceArr, true, true);
+        tL_textWithEntities.text = charSequenceArr[0].toString();
+        return tL_textWithEntities;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.E) {
+            if (sc6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(22.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                i = gl.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
+        }
+    }
+
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.n = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.f = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.h = i;
+        c();
+    }
+
+    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.c = true;
+        CharSequence h0 = y57.h0(tL_textWithEntities, false);
+        iu3 iu3Var = this.d;
+        iu3Var.setText(h0);
+        iu3Var.setSelection(iu3Var.getText().length());
+        this.c = false;
+    }
+
+    @Override
+    public final void updateColors() {
+        iu3 iu3Var = this.d;
+        if (iu3Var != null) {
+            try {
+                int v0 = pqb.v0(pqb.G6, this.a);
+                if (v0 != this.b) {
+                    this.b = v0;
+                    iu3Var.setCursorColor(v0);
+                }
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+    }
+
+    public void a(boolean z) {
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c = true;
+        iu3 iu3Var = this.d;
+        iu3Var.setText(charSequence);
+        iu3Var.setSelection(iu3Var.getText().length());
+        this.c = false;
     }
 }

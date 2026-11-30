@@ -1,32 +1,16 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class glc extends x1 {
-    public static final Parcelable.Creator<glc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
+import android.content.Context;
+public final class glc extends b66 {
+    public final xf2 r;
 
-    public glc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? glc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return mk9.l(sb, this.c, "}");
+    public glc(xf2 xf2Var, Context context) {
+        super(context);
+        this.r = xf2Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
+    public final void g(android.view.View r6, defpackage.ia9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.glc.g(android.view.View, ia9):void");
     }
 }

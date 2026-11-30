@@ -1,96 +1,53 @@
 package defpackage;
 
-import android.text.TextUtils;
+import java.util.ArrayList;
 public final class qt3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    public final byte a;
+    public final Object b;
 
-    public qt3(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    public qt3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static qt3 a(String str) {
-        char c;
-        kze.f(str.startsWith("Format:"));
-        String[] split = TextUtils.split(str.substring(7), ",");
-        int i = -1;
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = wud.c(split[i6].trim());
-            c2.getClass();
-            switch (c2.hashCode()) {
-                case 100571:
-                    if (c2.equals("end")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3556653:
-                    if (c2.equals("text")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 102749521:
-                    if (c2.equals("layer")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109757538:
-                    if (c2.equals("start")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109780401:
-                    if (c2.equals("style")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    i3 = i6;
-                    break;
-                case 1:
-                    i5 = i6;
-                    break;
-                case 2:
-                    i = i6;
-                    break;
-                case 3:
-                    i2 = i6;
-                    break;
-                case 4:
-                    i4 = i6;
-                    break;
-            }
+    public final void a(int i, boolean z) {
+        va vaVar;
+        byte b = this.a;
+        int i2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((st3) obj).b;
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    ((qt3) obj2).a(i, z);
+                }
+                return;
+            case 1:
+                sz4 sz4Var = (sz4) obj;
+                sz4Var.h++;
+                int i4 = sz4Var.j;
+                if (!z) {
+                    i2 = -1;
+                }
+                sz4Var.j = i4 + i2;
+                return;
+            case 2:
+                ((Runnable) obj).run();
+                return;
+            default:
+                otc otcVar = (otc) obj;
+                pxa pxaVar = otcVar.w;
+                if ((i == 1 || i == 3) && (vaVar = otcVar.a) != null) {
+                    otcVar.s = z;
+                    vaVar.removeCallbacks(pxaVar);
+                    pxaVar.run();
+                    return;
+                }
+                return;
         }
-        if (i2 != -1 && i3 != -1 && i5 != -1) {
-            return new qt3(i, i2, i3, i4, i5, split.length);
-        }
-        return null;
     }
 }

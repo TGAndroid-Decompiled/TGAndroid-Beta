@@ -1,8 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-public final class wm3 {
-    public TLObject a;
-    public int b;
-    public CharSequence c;
+public interface wm3 {
+    void a(String str, int[] iArr, boolean z);
 }

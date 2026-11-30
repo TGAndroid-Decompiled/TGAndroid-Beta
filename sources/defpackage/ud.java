@@ -1,69 +1,53 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.app.Activity;
+import android.content.Context;
 public final class ud implements Runnable {
     public final byte a;
-    public final ie b;
+    public final hd b;
+    public final Context c;
 
-    public ud(ie ieVar, byte b) {
-        this.a = b;
-        this.b = ieVar;
+    public ud(hd hdVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = hdVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ie ieVar = this.b;
+        hd hdVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                ieVar.dismiss();
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u(context, sc6.M0(2131752868, null));
                 return;
             case 1:
-                if (!ieVar.isShowing()) {
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u(context, sc6.M0(2131752868, null));
+                return;
+            default:
+                if (!((Activity) context).isFinishing()) {
                     try {
-                        ieVar.show();
+                        hdVar.dismiss();
                         return;
-                    } catch (Exception unused) {
+                    } catch (Exception e) {
+                        yc4.g(e, true);
                         return;
                     }
                 }
                 return;
-            case 2:
-                try {
-                    ieVar.dismiss();
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 3:
-                ieVar.dismiss();
-                return;
-            case 4:
-                ieVar.dismiss();
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    ieVar.dismiss();
-                    return;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
-                }
-            default:
-                ieVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    v31 Q = d41.b0(S).Q(2131624012, 36, nd6.M0(2131748274, null));
-                    Q.u = true;
-                    Q.j();
-                    return;
-                }
-                return;
         }
+    }
+
+    public ud(hd hdVar, Context context, byte b) {
+        this.a = b;
+        this.b = hdVar;
+        this.c = context;
     }
 }

@@ -1,78 +1,99 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class vt implements rfc {
-    public final byte a;
-    public final o b;
+import android.view.View;
+public final class vt extends m01 {
+    public final byte d = 1;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public vt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public vt(mu1 mu1Var, y57 y57Var, ec2 ec2Var) {
+        this.g = mu1Var;
+        this.e = y57Var;
+        this.f = ec2Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
+    public final void b() {
+        switch (this.d) {
             case 0:
-                b6 b6Var = oVar.r0;
-                float f = -((Integer) obj).intValue();
-                oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * hm.L(51.0f)) + f);
+                wj5 wj5Var = (wj5) this.e;
+                wj5Var.c.m(wj5Var.w, true);
+                View view = wj5Var.s;
+                if (view != null) {
+                    view.invalidate();
+                }
+                c(false);
                 return;
+            default:
+                super.b();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        switch (this.d) {
             case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    oVar.i0.c0.setText(str);
-                    wc wcVar = oVar.i0.c0;
-                    wcVar.setSelection(wcVar.getText().length());
-                    hm.E3(oVar.i0.c0);
+                if (!z) {
+                    gl.e3(new bp1(((mu1) this.g).a, (byte) 7), 250L);
                     return;
                 }
                 return;
-            case 2:
-                String str2 = (String) obj;
-                if (oVar.M != null && str2 != null) {
-                    oVar.i0.k(false);
-                    if (m11.g(Uri.parse(str2), false, null)) {
-                        sx sxVar = oVar.L;
-                        if (sxVar != null) {
-                            sxVar.a(true);
-                        }
-                        m11.m(oVar.M, str2, false, false, null);
-                        return;
-                    } else if (!m11.n(oVar.M, str2, false)) {
-                        m mVar = oVar.v0[0];
-                        if (mVar != null && mVar.getWebView() != null) {
-                            oVar.v0[0].getWebView().loadUrl(str2);
-                            return;
-                        } else {
-                            m11.p(str2);
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                return;
             default:
-                n11 n11Var = (n11) obj;
-                if (oVar.M != null && n11Var != null) {
-                    oVar.i0.k(false);
-                    m mVar2 = oVar.v0[0];
-                    if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.v0[0].getWebView().d(n11Var.c, n11Var.d);
-                        return;
-                    } else {
-                        m11.p(n11Var.c);
-                        return;
-                    }
-                }
+                super.c(z);
                 return;
         }
+    }
+
+    @Override
+    public final void d() {
+        View view;
+        byte b = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                t76 t76Var = (t76) obj3;
+                wj5 wj5Var = (wj5) obj2;
+                wj5Var.getClass();
+                p76 p76Var = wj5Var.c;
+                bw bwVar = (bw) obj;
+                if (bwVar != null) {
+                    view = bwVar.b;
+                } else {
+                    view = null;
+                }
+                wj5Var.s = view;
+                eob eobVar = (eob) t76Var.i;
+                p76Var.m(wj5Var.w, true);
+                if (bwVar != null) {
+                    wj5Var.w = p76.j(bwVar.d, t76Var.i, 0.0f);
+                    int w0 = pqb.w0(null, pqb.Ce, false);
+                    wj5Var.w.g(pqb.p1(0.8f, w0), pqb.p1(1.3f, w0), pqb.p1(1.0f, w0), pqb.p1(4.0f, w0));
+                    wj5Var.w.x.setStrokeWidth(gl.O(1.25f));
+                    p76Var.b(wj5Var.w, bwVar);
+                }
+                View view2 = wj5Var.s;
+                if (view2 != null) {
+                    view2.invalidate();
+                }
+                super.d();
+                return;
+            default:
+                cv1 cv1Var = ((mu1) obj3).a;
+                cv1Var.mc = ((y57) obj2).e1();
+                cv1Var.nc = 0;
+                cv1Var.oc = null;
+                ((ec2) obj).invalidate();
+                return;
+        }
+    }
+
+    public vt(wj5 wj5Var, bw bwVar, t76 t76Var) {
+        this.e = wj5Var;
+        this.f = bwVar;
+        this.g = t76Var;
     }
 }

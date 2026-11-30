@@ -1,36 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class q14 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final t34 c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class q14 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public q14(t34 t34Var, boolean z, byte b) {
-        this.a = b;
-        this.c = t34Var;
-        this.b = z;
+    public q14(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
+        }
+        this.e = document;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        t34 t34Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    t34Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    t34Var.E.setVisibility(4);
-                    return;
-                }
-                return;
-        }
+    public q14(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

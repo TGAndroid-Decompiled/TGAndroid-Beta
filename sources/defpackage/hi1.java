@@ -1,60 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hi1 implements ValueAnimator.AnimatorUpdateListener {
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class hi1 implements TextWatcher {
     public final byte a;
-    public boolean b = false;
-    public final kp7 c;
 
-    public hi1(kp7 kp7Var, byte b) {
-        this.a = b;
-        this.c = kp7Var;
+    public hi1(gac gacVar) {
+        this.a = (byte) 2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        kp7 kp7Var = this.c;
-        switch (b) {
-            case 0:
-                wi1 wi1Var = (wi1) kp7Var;
-                wi1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wi1Var.n0.invalidate();
-                if (!this.b && wi1Var.o0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 1:
-                p68 p68Var = (p68) kp7Var;
-                p68Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p68Var.Y.invalidate();
-                if (!this.b && p68Var.Z > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 2:
-                seb sebVar = (seb) kp7Var;
-                sebVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ceb cebVar = sebVar.E2;
-                if (cebVar != null) {
-                    cebVar.invalidate();
-                }
-                if (!this.b && sebVar.F2 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            default:
-                stb stbVar = (stb) kp7Var;
-                stbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                stbVar.j2.invalidate();
-                if (!this.b && stbVar.k2 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public hi1(byte b) {
+        this.a = b;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(Editable editable) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

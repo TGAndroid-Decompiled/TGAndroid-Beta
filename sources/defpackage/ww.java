@@ -1,35 +1,12 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ww extends VideoPlayerHolderBase {
-    public final xw a;
-
-    public ww(xw xwVar) {
-        this.a = xwVar;
-    }
-
-    @Override
-    public final boolean needRepeat() {
-        return true;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        super.onRenderedFirstFrame();
-        if (!this.firstFrameRendered) {
-            this.firstFrameRendered = true;
-            xw xwVar = this.a;
-            xwVar.n.setAlpha(1.0f);
-            TL_iv.pageBlockVideo pageblockvideo = xwVar.M;
-            if (pageblockvideo != null) {
-                rk5 rk5Var = xwVar.a;
-                zj6 zj6Var = rk5Var.E;
-                long j = pageblockvideo.video_id;
-                yw a = yw.a(rk5Var.x, xwVar);
-                xwVar.c(a);
-                zj6Var.k(j, a);
-            }
-        }
-    }
+public final class ww extends TL_iv.PageBlock {
+    public TL_iv.pageBlockList a;
+    public final ArrayList b = new ArrayList();
+    public int c;
+    public int d;
+    public int e;
+    public int f;
 }

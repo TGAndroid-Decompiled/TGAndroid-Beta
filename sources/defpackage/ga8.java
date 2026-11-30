@@ -1,15 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class ga8 extends View {
-    public int a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ga8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ia8 b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(um8.E(2.0f, this.a, 1073741824), um8.E(2.0f, this.a, 1073741824));
+    public ga8(ia8 ia8Var, byte b) {
+        this.a = b;
+        this.b = ia8Var;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ia8 ia8Var = this.b;
+        switch (b) {
+            case 0:
+                ia8Var.s = null;
+                return;
+            default:
+                ia8Var.w = null;
+                return;
+        }
     }
 }

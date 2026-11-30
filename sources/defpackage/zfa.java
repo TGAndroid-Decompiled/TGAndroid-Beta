@@ -1,36 +1,34 @@
 package defpackage;
-public final class zfa implements Runnable {
-    public final byte a;
-    public final dha b;
+public final class zfa extends yo {
+    public final byte c;
+    public final xga d;
 
-    public zfa(dha dhaVar, byte b) {
-        this.a = b;
-        this.b = dhaVar;
+    public zfa(xga xgaVar, byte b) {
+        this.c = b;
+        this.d = xgaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dha dhaVar = this.b;
+    public final int i(int i) {
+        byte b = this.c;
+        xga xgaVar = this.d;
         switch (b) {
             case 0:
-                dhaVar.v2 = true;
-                tr4 tr4Var = dhaVar.t2;
-                tr4Var.r.setText("");
-                hm.E3(tr4Var.r);
-                return;
-            default:
-                qi6 qi6Var = new qi6((byte) 24);
-                if (dhaVar.d) {
-                    tr4 tr4Var2 = dhaVar.t2;
-                    if (tr4Var2 != null) {
-                        hm.t1(tr4Var2.r);
-                    }
-                    hm.d3(qi6Var, 300L);
-                    return;
+                if (i != 0) {
+                    return 1;
                 }
-                qi6Var.run();
-                return;
+                return xgaVar.C1.J;
+            case 1:
+                uga ugaVar = xgaVar.H1;
+                if (i != ugaVar.x && i != ugaVar.y && i != ugaVar.E && i != ugaVar.G && ugaVar.d(i) != 0) {
+                    return 1;
+                }
+                return 4;
+            default:
+                if (i != 0) {
+                    return 1;
+                }
+                return xgaVar.D1.J;
         }
     }
 }

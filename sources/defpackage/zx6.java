@@ -1,168 +1,73 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
-public abstract class zx6 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+import android.os.Bundle;
+import java.util.HashSet;
+public final class zx6 {
+    public static final vba f;
+    public static final vba g;
+    public static final bi8 h;
+    public static final bi8 i;
+    public final vba a;
+    public final bi8 b;
+    public final op5 c;
+    public final op5 d;
+    public final Bundle e;
 
-    public zx6(Context context, tk3 tk3Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context != null) {
-            this.a = context;
-            if (tk3Var == null) {
-                this.d = new tk3(new ComponentName(context, getClass()), (byte) 20);
-                return;
-            } else {
-                this.d = tk3Var;
-                return;
+    static {
+        int i2;
+        HashSet hashSet = new HashSet();
+        rb9 rb9Var = uba.d;
+        int i3 = 0;
+        while (true) {
+            int i4 = rb9Var.d;
+            i2 = rb9Var.d;
+            if (i3 >= i4) {
+                break;
             }
+            hashSet.add(new uba(((Integer) rb9Var.get(i3)).intValue()));
+            i3++;
         }
-        no5.i("context must not be null");
-        throw null;
+        rb9 rb9Var2 = uba.e;
+        for (int i5 = 0; i5 < rb9Var2.d; i5++) {
+            hashSet.add(new uba(((Integer) rb9Var2.get(i5)).intValue()));
+        }
+        f = new vba(hashSet);
+        HashSet hashSet2 = new HashSet();
+        for (int i6 = 0; i6 < i2; i6++) {
+            hashSet2.add(new uba(((Integer) rb9Var.get(i6)).intValue()));
+        }
+        g = new vba(hashSet2);
+        r29 r29Var = new r29();
+        rb9 rb9Var3 = uba.f;
+        r29Var.g(rb9Var3);
+        r29Var.g(uba.g);
+        r29Var.g(uba.d);
+        r29Var.g(uba.e);
+        new vba((HashSet) r29Var.b);
+        HashSet hashSet3 = new HashSet();
+        for (int i7 = 0; i7 < rb9Var3.d; i7++) {
+            hashSet3.add(new uba(((Integer) rb9Var3.get(i7)).intValue()));
+        }
+        for (int i8 = 0; i8 < i2; i8++) {
+            hashSet3.add(new uba(((Integer) rb9Var.get(i8)).intValue()));
+        }
+        new vba(hashSet3);
+        ai8 ai8Var = new ai8();
+        hl4 hl4Var = ai8.b;
+        o31 o31Var = ai8Var.a;
+        o31Var.c(hl4Var);
+        o31Var.c(ai8.c);
+        h = ai8Var.b();
+        ai8 ai8Var2 = new ai8();
+        ai8Var2.a.c(hl4Var);
+        i = ai8Var2.b();
     }
 
-    public xx6 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        no5.i("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract yx6 d(String str);
-
-    public yx6 e(String str, String str2) {
-        if (str != null) {
-            if (str2 != null) {
-                return d(str);
-            }
-            no5.i("routeGroupId cannot be null");
-            return null;
-        }
-        no5.i("routeId cannot be null");
-        return null;
-    }
-
-    public abstract void f(ex6 ex6Var);
-
-    public final void g(ip4 ip4Var) {
-        iy6.b();
-        if (((ip4) this.n) != ip4Var) {
-            this.n = ip4Var;
-            if (!this.c) {
-                this.c = true;
-                ((d1) this.e).sendEmptyMessage(1);
-            }
-        }
-    }
-
-    public final void h(ex6 ex6Var) {
-        iy6.b();
-        if (!Objects.equals((ex6) this.h, ex6Var)) {
-            this.h = ex6Var;
-            if (!this.b) {
-                this.b = true;
-                ((d1) this.e).sendEmptyMessage(2);
-            }
-        }
-    }
-
-    public abstract Object i(eu3 eu3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        if (m() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
-            }
-        }
-    }
-
-    public final Object m() {
-        eu3 eu3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                eu3Var = eu3.c(this.a, eu3.c, (String) this.f);
-            } catch (bu3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    eu3Var = eu3.c(this.a, eu3.b, concat);
-                } catch (bu3 e) {
-                    gue.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", (String) this.h);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    eu3Var = null;
-                }
-            }
-            if (eu3Var != null) {
-                try {
-                    this.n = i(eu3Var, this.a);
-                } catch (RemoteException | bu3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (!z) {
-                if (obj2 == null) {
-                    Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                    this.c = true;
-                }
-            } else if (obj2 != null) {
-                Log.w((String) this.e, "Native handle is now available.");
-            }
-            return this.n;
-        }
-    }
-
-    public zx6(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+    public zx6(vba vbaVar, bi8 bi8Var, op5 op5Var, op5 op5Var2, Bundle bundle) {
+        this.a = vbaVar;
+        this.b = bi8Var;
+        this.c = op5Var;
+        this.d = op5Var2;
+        this.e = bundle;
     }
 }

@@ -1,87 +1,353 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public final class wa2 extends t99 {
-    public final xa2 c;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class wa2 extends FrameLayout {
+    public final byte a;
+    public Object b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public wa2(xa2 xa2Var) {
-        this.c = xa2Var;
-    }
-
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.f == 1) {
-            return true;
+    public wa2(cx5 cx5Var, Context context, boolean z) {
+        super(context);
+        float f;
+        int M;
+        this.a = (byte) 2;
+        this.e = cx5Var;
+        this.b = new TextView[2];
+        this.c = !z;
+        setBackground(null);
+        View view = new View(context);
+        this.d = view;
+        if (!z) {
+            view.setBackground(gqb.f(pqb.Fi, 4.0f));
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.i3.O.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 16.0f;
         }
-        if (i <= this.c.i3.O.size()) {
-            return 1;
+        addView(view, que.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
+        for (int i = 0; i < 2; i++) {
+            ((TextView[]) this.b)[i] = new TextView(context);
+            ((TextView[]) this.b)[i].setFocusable(false);
+            ((TextView[]) this.b)[i].setLines(1);
+            ((TextView[]) this.b)[i].setSingleLine(true);
+            ((TextView[]) this.b)[i].setGravity(1);
+            ((TextView[]) this.b)[i].setEllipsize(TextUtils.TruncateAt.END);
+            ((TextView[]) this.b)[i].setGravity(17);
+            boolean z2 = this.c;
+            TextView[] textViewArr = (TextView[]) this.b;
+            if (z2) {
+                nrb.X(textViewArr[i], pqb.Ji, null);
+                ((TextView[]) this.b)[i].setTypeface(gl.o());
+            } else {
+                nrb.X(textViewArr[i], pqb.Fi, null);
+            }
+            ((TextView[]) this.b)[i].setImportantForAccessibility(2);
+            ((TextView[]) this.b)[i].setTextSize(1, 14.0f);
+            TextView textView = ((TextView[]) this.b)[i];
+            if (this.c) {
+                M = 0;
+            } else {
+                M = gl.M(13.0f);
+            }
+            textView.setPadding(0, 0, 0, M);
+            addView(((TextView[]) this.b)[i], que.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            if (i == 1) {
+                ((TextView[]) this.b)[i].setAlpha(0.0f);
+            }
         }
-        return 2;
+    }
+
+    public final void a(String str, boolean z) {
+        TextView[] textViewArr = (TextView[]) this.b;
+        if (!z) {
+            textViewArr[0].setText(str);
+            return;
+        }
+        textViewArr[1].setText(str);
+        ((cx5) this.e).A1 = true;
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.setDuration(180L);
+        animatorSet.setInterpolator(t43.g);
+        Property property = View.ALPHA;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textViewArr[0], property, 1.0f, 0.0f);
+        TextView textView = textViewArr[0];
+        float[] fArr = {0.0f, -gl.M(10.0f)};
+        Property property2 = View.TRANSLATION_Y;
+        animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(textView, property2, fArr), ObjectAnimator.ofFloat(textViewArr[1], property, 0.0f, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], property2, gl.M(10.0f), 0.0f));
+        animatorSet.addListener(new yd5(this, (byte) 6));
+        animatorSet.start();
+    }
+
+    public final void b() {
+        int i;
+        boolean z = this.c;
+        TextView textView = (TextView) this.b;
+        ((TextView) this.e).setVisibility(8);
+        if (z) {
+            i = -1;
+        } else {
+            i = -15095832;
+        }
+        textView.setTextColor(i);
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
-        xa2 xa2Var = this.c;
-        ya2 ya2Var = xa2Var.i3;
-        int i2 = xa9Var.f;
-        View view = xa9Var.a;
-        if (i2 != 0) {
-            boolean z = true;
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    ((job) view).setText(nd6.M0(2131743266, null));
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 4:
+                utc utcVar = (utc) this.e;
+                qtc qtcVar = utcVar.b;
+                if (qtcVar != null) {
+                    qtcVar.e(canvas, (float[]) utcVar.h.b);
+                }
+                if (this.c) {
+                    int save = canvas.save();
+                    canvas.concat((Matrix) this.d);
+                    super.dispatchDraw(canvas);
+                    canvas.restoreToCount(save);
                     return;
                 }
                 return;
-            }
-            TLRPC.TL_username tL_username = (TLRPC.TL_username) ya2Var.O.get(i - 1);
-            rf1 rf1Var = (rf1) view;
-            if (rf1Var.I) {
-                ya2Var.P = null;
-            }
-            if (i >= ya2Var.O.size()) {
-                z = false;
-            }
-            rf1Var.a(tL_username, z, false, 0L);
-            if (tL_username != null && tL_username.editable) {
-                ya2Var.P = rf1Var;
+            default:
+                super.dispatchDraw(canvas);
                 return;
-            }
-            return;
         }
-        fh5 fh5Var = (fh5) view;
-        asb.h(brb.d6, xa2Var.o2, fh5Var);
-        fh5Var.setText(nd6.M0(2131743267, null));
     }
 
     @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        xa2 xa2Var = this.c;
-        wqb wqbVar = xa2Var.o2;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    public final void onDraw(android.graphics.Canvas r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wa2.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        switch (this.a) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(RadioButton.class.getName());
+                accessibilityNodeInfo.setChecked(((va2) this.d).f);
+                accessibilityNodeInfo.setCheckable(true);
+                if (this.c) {
+                    i = 2131752180;
+                } else {
+                    i = 2131752181;
                 }
-                return new xa9(new job(12, wqbVar, xa2Var.getContext()));
-            }
-            return new xa9(new nf1(this, xa2Var.getContext(), wqbVar));
+                accessibilityNodeInfo.setContentDescription(sc6.M0(i, null));
+                return;
+            case 1:
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                accessibilityNodeInfo.setClickable(true);
+                return;
         }
-        return new xa9(new fh5(xa2Var.getContext(), wqbVar));
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                xh4 xh4Var = (xh4) this.e;
+                if (motionEvent.getAction() == 0 && xh4Var.r1 != 0 && motionEvent.getY() < xh4Var.r1) {
+                    xh4Var.dismiss();
+                    return true;
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                ((xh4) this.e).G0();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        switch (this.a) {
+            case 1:
+                int size = View.MeasureSpec.getSize(i2);
+                xh4 xh4Var = (xh4) this.e;
+                fu fuVar = xh4Var.m1;
+                boolean z = true;
+                xh4Var.s1 = true;
+                int i4 = xh4Var.u0;
+                setPadding(i4, gl.m, i4, 0);
+                xh4Var.s1 = false;
+                int M = gl.M(48.0f);
+                int M2 = gl.M(48.0f);
+                int i5 = xh4Var.t0;
+                int b = (xh4Var.n1.b() * M2) + M + i5 + gl.m;
+                int i6 = size / 5;
+                if (b < i6 * 3.2d) {
+                    i3 = 0;
+                } else {
+                    i3 = i6 << 1;
+                }
+                if (i3 != 0 && b < size) {
+                    i3 -= size - b;
+                }
+                if (i3 != 0) {
+                    i5 = i3;
+                }
+                if (fuVar.getPaddingTop() != i5) {
+                    xh4Var.s1 = true;
+                    fuVar.setPadding(gl.M(10.0f), i5, gl.M(10.0f), 0);
+                    xh4Var.s1 = false;
+                }
+                if (b < size) {
+                    z = false;
+                }
+                this.c = z;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(b, size), 1073741824));
+                return;
+            case 2:
+                if (this.c) {
+                    f = 80.0f;
+                } else {
+                    f = 50.0f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 4:
+                super.onSizeChanged(i, i2, i3, i4);
+                utc utcVar = (utc) this.e;
+                utcVar.j0 = -1;
+                utcVar.b(utcVar.d0, utcVar.g0);
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (!((xh4) this.e).J && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.a) {
+            case 1:
+                if (!((xh4) this.e).s1) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
+                return;
+        }
+    }
+
+    public wa2(xh4 xh4Var, Activity activity) {
+        super(activity);
+        this.a = (byte) 1;
+        this.e = xh4Var;
+        this.b = new RectF();
+    }
+
+    public wa2(Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 3:
+                super(context);
+                this.c = true;
+                setBackgroundColor(-15066598);
+                TextView textView = new TextView(context);
+                this.d = textView;
+                textView.setTextSize(1, 14.0f);
+                textView.setTextColor(-1);
+                textView.setGravity(17);
+                textView.setBackground(pqb.f0(-12763843, 0, -1));
+                textView.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
+                textView.setText(sc6.M0(2131752562, null).toUpperCase());
+                textView.setTypeface(gl.o());
+                addView(textView, que.e(-2, -1, 51));
+                TextView textView2 = new TextView(context);
+                this.b = textView2;
+                textView2.setTextSize(1, 14.0f);
+                textView2.setTextColor(-1);
+                textView2.setGravity(17);
+                textView2.setBackgroundDrawable(pqb.f0(-12763843, 0, -1));
+                textView2.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
+                textView2.setText(sc6.M0(2131745360, null).toUpperCase());
+                textView2.setTypeface(gl.o());
+                addView(textView2, que.e(-2, -1, 53));
+                TextView textView3 = new TextView(context);
+                this.e = textView3;
+                textView3.setTypeface(gl.o());
+                textView3.setTextSize(1, 13.0f);
+                textView3.setTextColor(-1);
+                textView3.setGravity(17);
+                textView3.setBackgroundResource(2131232552);
+                textView3.setMinWidth(gl.M(23.0f));
+                textView3.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
+                addView(textView3, que.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                return;
+            default:
+                return;
+        }
+    }
+
+    public wa2(utc utcVar, Context context) {
+        super(context);
+        this.a = (byte) 4;
+        this.e = utcVar;
+        this.d = new Matrix();
+        this.b = new float[8];
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 }

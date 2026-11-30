@@ -1,36 +1,8 @@
 package defpackage;
+public final class o15 {
+    public final ok5 a;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class o15 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
-
-    public o15(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(hm.L(8.0f), hm.L(8.0f), hm.L(8.0f), hm.L(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, dve.c(-1.0f, -1));
-    }
-
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int L = hm.L(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -L;
-        rect2.inset(i, i);
+    public o15(ok5 ok5Var) {
+        this.a = ok5Var;
     }
 }

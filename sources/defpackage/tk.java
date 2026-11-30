@@ -1,32 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class tk {
-    public volatile Object a;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.messenger.a;
+public final class tk extends ClickableSpan {
+    public final byte a;
     public final Object b;
-    public volatile Object c;
+    public final Object c;
+    public final Object d;
 
-    public tk(fw7 fw7Var) {
-        i7f i7fVar = new i7f((byte) 18);
-        jh5 jh5Var = new jh5((byte) 28);
-        this.c = i7fVar;
-        this.b = new ArrayList();
-        this.a = jh5Var;
-        fw7Var.a(new bh(this));
+    public tk(hd[] hdVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = hdVarArr;
+        this.d = context;
+        this.c = str;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            xod.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
+    @Override
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                xh0 xh0Var = (xh0) this.b;
+                if (xh0Var != null) {
+                    xh0Var.run();
+                }
+                n01.u(a.b, (String) this.c);
+                return;
+            case 1:
+                ((wj5) this.b).a((dx) this.c, (eob) this.d);
+                return;
+            default:
+                hd hdVar = ((hd[]) this.b)[0];
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                return;
         }
     }
 
-    public tk(Object obj) {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(pqb.v0(pqb.Xc, (kqb) this.d));
+                textPaint.setUnderlineText(false);
+                return;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+        }
+    }
+
+    public tk(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
         this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

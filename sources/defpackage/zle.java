@@ -1,43 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.math.RoundingMode;
 public abstract class zle {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.F()) {
-            ArrayList arrayList = new ArrayList();
-            HashMap hashMap = po3.a;
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            po3.b(linkedHashMap, context);
-            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
+    public static boolean a(double d) {
+        if (eme.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(eme.a(d)) <= Math.getExponent(d)) {
+                return true;
             }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.N((String) obj2) != null) {
-                    return true;
-                }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean b(double d) {
+        if (d > 0.0d && eme.b(d)) {
+            long a = eme.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
             }
         }
         return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && eme.b(d)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (eq3.a[roundingMode.ordinal()]) {
+                case 1:
+                    zve.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    kr5.f();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
+        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

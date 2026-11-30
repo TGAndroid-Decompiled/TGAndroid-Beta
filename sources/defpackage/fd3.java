@@ -1,22 +1,38 @@
 package defpackage;
-public final class fd3 {
-    public xa9 a;
-    public xa9 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public fd3(xa9 xa9Var, xa9 xa9Var2, int i, int i2, int i3, int i4) {
-        this.a = xa9Var;
-        this.b = xa9Var2;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class fd3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
+
+    public fd3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
-    public final String toString() {
-        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new a64(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new yu9(runnable, (byte) 4));
+        }
+    }
+
+    public fd3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

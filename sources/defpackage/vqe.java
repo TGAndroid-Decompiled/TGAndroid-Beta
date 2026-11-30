@@ -1,17 +1,16 @@
 package defpackage;
-public final class vqe implements et7 {
-    public static final vqe a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+public abstract class vqe {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static int b(Object obj) {
+        int hashCode;
         if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        throw new ClassCastException();
+        return a(hashCode);
     }
 }

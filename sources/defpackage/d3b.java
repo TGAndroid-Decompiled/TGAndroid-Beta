@@ -1,24 +1,28 @@
 package defpackage;
-public final class d3b extends gy2 {
-    public e3b a;
-    public qn4 b;
-    public f3b c;
-    public ax5 d;
-    public Object e;
-    public Object f;
-    public final e3b h;
-    public int n;
 
-    public d3b(e3b e3bVar, fy2 fy2Var) {
-        super(fy2Var);
-        this.h = e3bVar;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class d3b implements RequestDelegate {
+    public final byte a;
+    public final k4b b;
+
+    public d3b(k4b k4bVar, byte b) {
+        this.a = b;
+        this.b = k4bVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        this.h.j(null, this);
-        return bz2.a;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        k4b k4bVar = this.b;
+        switch (b) {
+            case 0:
+                k4bVar.g0(tLObject);
+                return;
+            default:
+                k4bVar.h0(tLObject);
+                return;
+        }
     }
 }

@@ -1,21 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class k8b implements RequestDelegate {
-    public final long a;
-    public final rfc b;
-    public final z8b c;
+import java.util.List;
+public final class k8b implements hfc {
+    public final l8b a;
+    public final boolean b;
+    public final int c;
+    public final List d;
 
-    public k8b(z8b z8bVar, long j, rfc rfcVar) {
-        this.c = z8bVar;
-        this.a = j;
-        this.b = rfcVar;
+    public k8b(l8b l8bVar, boolean z, int i, List list) {
+        this.a = l8bVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hm.c3(new o39(this, tLObject, this.a, this.b, (byte) 12));
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

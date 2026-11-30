@@ -9,33 +9,21 @@ public final class c1 implements Runnable {
     }
 
     private final void a() {
-        int i;
-        int i2;
-        e1 e1Var = (e1) this.b;
-        while (true) {
-            synchronized (e1Var.a) {
-                while (!e1Var.e) {
-                    try {
-                        e1Var.a.wait();
-                    } catch (InterruptedException unused) {
-                    }
-                }
-                i = e1Var.f;
-                i2 = e1Var.g + 1;
-                e1Var.g = i2;
+        ux uxVar = (ux) this.b;
+        synchronized (uxVar.a) {
+            if (uxVar.m) {
+                return;
             }
-            e1Var.b.obtainMessage(1, i2, i).sendToTarget();
-            try {
-                Thread.sleep(5000L);
-                if (e1Var.e && e1Var.f == i && e1Var.h != i2 && !e1Var.i) {
-                    e1Var.i = true;
-                    try {
-                        e1Var.d.run();
-                    } catch (Throwable th) {
-                        fd4.g(th, true);
-                    }
-                }
-            } catch (InterruptedException unused2) {
+            long j = uxVar.l - 1;
+            uxVar.l = j;
+            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            if (i > 0) {
+                return;
+            }
+            if (i < 0) {
+                uxVar.c(new IllegalStateException());
+            } else {
+                uxVar.a();
             }
         }
     }

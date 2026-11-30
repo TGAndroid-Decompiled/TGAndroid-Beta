@@ -1,11 +1,96 @@
 package defpackage;
-public final class c66 extends d66 {
-    public final int g;
-    public final boolean h;
 
-    public c66(int i, boolean z) {
-        super(-1, -1, -1, null, null);
-        this.g = i;
-        this.h = z;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public class c66 extends ja9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
+
+    public c66(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
+    }
+
+    @Override
+    public final PointF a(int i) {
+        y99 y99Var = this.c;
+        if (y99Var instanceof a66) {
+            return ((a66) y99Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override
+    public final void d(int i, int i2, ia9 ia9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                ja9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                ia9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            ia9Var.d = this.a;
+            h();
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    @Override
+    public final void g(android.view.View r8, defpackage.ia9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c66.g(android.view.View, ia9):void");
+    }
+
+    @Override
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    public c66(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

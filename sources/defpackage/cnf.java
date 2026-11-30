@@ -1,7 +1,5 @@
 package defpackage;
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface cnf extends List, RandomAccess {
-    cnf zzg(int i);
+import android.os.IInterface;
+public interface cnf extends IInterface {
 }

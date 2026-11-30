@@ -1,28 +1,10 @@
 package defpackage;
-public abstract class c99 extends t99 {
-    public boolean E(u99 u99Var) {
-        return true;
-    }
 
-    public String F(int i) {
-        return null;
-    }
+import android.view.View;
+public interface c99 {
+    boolean mo8d(float f, float f2, int i, View view);
 
-    public void G(u99 u99Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
+    void f();
 
-    public float H(u99 u99Var) {
-        return u99Var.computeVerticalScrollOffset() / ((e() * u99Var.getChildAt(0).getMeasuredHeight()) - u99Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(u99 u99Var) {
-    }
+    void h(float f);
 }

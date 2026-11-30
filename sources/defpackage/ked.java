@@ -1,37 +1,46 @@
 package defpackage;
+public final class ked extends qed {
+    public final transient int r;
+    public final transient int s;
+    public final qed w;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class ked extends w15 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof jdd) {
-            return (jdd) queryLocalInterface;
-        }
-        return new jdd(iBinder);
+    public ked(qed qedVar, int i, int i2) {
+        super((byte) 3);
+        this.w = qedVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final Object get(int i) {
+        sbf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    public final Object[] r() {
+        return this.w.r();
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final qed subList(int i, int i2) {
+        sbf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

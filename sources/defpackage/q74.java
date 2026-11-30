@@ -1,102 +1,75 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-import android.view.TextureView;
-import java.util.ArrayList;
-public final class q74 implements xic, o40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
-    public final v74 a;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class q74 {
+    public boolean a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public int d;
+    public int e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
 
-    public q74(v74 v74Var) {
-        this.a = v74Var;
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        v74 v74Var = this.a;
-        vf2 vf2Var = v74Var.s0;
-        if (vf2Var != null) {
-            vf2Var.execute(new ar1(this, surfaceTexture, i, i2, (byte) 5));
-            return;
-        }
-        Surface surface = new Surface(surfaceTexture);
-        v74Var.q1(surface);
-        v74Var.U = surface;
-        v74Var.f1(i, i2);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        v74 v74Var = this.a;
-        ArrayList arrayList = v74Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((mic) ((eic) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
-                return false;
+    public final void a(ec2 ec2Var) {
+        TLRPC.Message message;
+        String str;
+        int parentWidth;
+        String str2;
+        SpannableStringBuilder e = i9b.e(new Object[0], 2131750831, false);
+        y57 messageObject = ec2Var.getMessageObject();
+        if (messageObject != null && (message = messageObject.k) != null) {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
+                TLRPC.User X1 = ce7.s1(ec2Var.a6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                if (X1 == null) {
+                    str = "DELETED";
+                } else {
+                    str = X1.first_name;
+                }
+                if (gl.P1()) {
+                    parentWidth = gl.Q0();
+                } else {
+                    parentWidth = ec2Var.getParentWidth();
+                }
+                int i = (int) (parentWidth * 0.4f);
+                int ceil = (int) Math.ceil(pqb.X2.measureText(sc6.M0(2131750461, null).concat(" ")));
+                if (str == null) {
+                    str = "";
+                }
+                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), pqb.Y2, i - ceil, TextUtils.TruncateAt.END);
+                String M0 = sc6.M0(2131750457, null);
+                int indexOf = M0.indexOf("%1$s");
+                String format = String.format(M0, str3);
+                if (indexOf >= 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
+                    spannableStringBuilder.setSpan(new qac(gl.o()), indexOf, str3.length() + indexOf, 33);
+                    str2 = spannableStringBuilder;
+                } else {
+                    str2 = format;
+                }
+                TextPaint textPaint = pqb.Z2;
+                int M = gl.M(10.0f);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(str2, textPaint, gl.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.e = 0;
+                this.h = gl.M(4.0f);
+                this.i = gl.M(12.0f);
+                this.e = (int) ks2.i(this.h, 2.0f, gl.M(4.0f) + this.c.getHeight() + gl.M(2.0f) + this.b.getHeight() + gl.M(4.0f), this.e);
+                this.d = ec2Var.getExtraTextX() + gl.M(20.0f) + gl.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
+                return;
             }
         }
-        vf2 vf2Var = v74Var.s0;
-        if (vf2Var != null) {
-            vf2Var.execute(new zw3(this, surfaceTexture));
-            return true;
-        }
-        v74Var.q1(null);
-        v74Var.f1(0, 0);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        v74 v74Var = this.a;
-        vf2 vf2Var = v74Var.s0;
-        if (vf2Var != null) {
-            vf2Var.execute(new bu(this, surfaceTexture, i, i2));
-        } else {
-            v74Var.f1(i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        v74 v74Var = this.a;
-        vf2 vf2Var = v74Var.s0;
-        if (vf2Var != null) {
-            vf2Var.execute(new lx3(this, surfaceTexture, (byte) 11));
-            return;
-        }
-        ArrayList arrayList = v74Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mic) ((eic) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
-        }
-    }
-
-    @Override
-    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        this.a.f1(i2, i3);
-    }
-
-    @Override
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        v74 v74Var = this.a;
-        if (v74Var.W) {
-            v74Var.q1(surfaceHolder.getSurface());
-        }
-    }
-
-    @Override
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        v74 v74Var = this.a;
-        if (v74Var.W) {
-            v74Var.q1(null);
-        }
-        v74Var.f1(0, 0);
+        this.h = gl.M(4.0f);
+        this.i = gl.M(12.0f);
+        this.e = 0;
+        this.d = 0;
     }
 }

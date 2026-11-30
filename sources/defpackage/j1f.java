@@ -1,223 +1,32 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import android.opengl.EGL14;
-import android.opengl.EGLExt;
-import android.opengl.GLES20;
-import android.os.SystemClock;
-import java.io.IOException;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.util.Base64;
+import android.util.Log;
 public abstract class j1f {
-    public static int a(MediaExtractor mediaExtractor) {
-        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
-            String string = mediaExtractor.getTrackFormat(i).getString("mime");
-            if (string != null && string.startsWith("video/")) {
-                return i;
+    public static boolean a(sx9 sx9Var, String str) {
+        try {
+            Signature[] signatureArr = sx9Var.getPackageManager().getPackageInfo(str, 64).signatures;
+            if (signatureArr != null && signatureArr.length == 1) {
+                String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
+                boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
+                boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
+                Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
+                if (!equals && !equals2) {
+                    return false;
+                }
+                return true;
             }
+            Log.d("SAVerificationClientU", "Wrong number of signatures returned");
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            String valueOf = String.valueOf(e);
+            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
+            sb.append("Unexpected NameNotFoundException: ");
+            sb.append(valueOf);
+            Log.d("SAVerificationClientU", sb.toString());
+            return false;
         }
-        return -1;
-    }
-
-    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, fs9 fs9Var, long j, long j2, gs9 gs9Var) {
-        long j3;
-        boolean z;
-        long j4;
-        long j5;
-        boolean z2;
-        boolean z3;
-        long j6;
-        boolean z4;
-        boolean z5;
-        int i;
-        int dequeueOutputBuffer;
-        boolean z6;
-        int dequeueInputBuffer;
-        int i2;
-        int readSampleData;
-        MediaCodec mediaCodec3 = mediaCodec;
-        MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        int i3 = 0;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z7 = false;
-        int i4 = 0;
-        boolean z8 = false;
-        boolean z9 = false;
-        int i5 = 0;
-        while (!z7) {
-            if (!z8 && (dequeueInputBuffer = mediaCodec3.dequeueInputBuffer(10000L)) >= 0) {
-                long sampleTime = mediaExtractor.getSampleTime();
-                if ((mediaExtractor.getSampleFlags() & 1) != 0) {
-                    i2 = 1;
-                } else {
-                    i2 = i3;
-                }
-                if (sampleTime >= 0 && (sampleTime < j2 || i2 == 0)) {
-                    ByteBuffer inputBuffer = mediaCodec3.getInputBuffer(dequeueInputBuffer);
-                    if (inputBuffer == null) {
-                        readSampleData = -1;
-                    } else {
-                        readSampleData = mediaExtractor.readSampleData(inputBuffer, i3);
-                    }
-                    if (readSampleData < 0) {
-                        j3 = elapsedRealtime;
-                        z = z7;
-                        j5 = 0;
-                        j4 = 10000;
-                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                        mediaCodec3 = mediaCodec;
-                    } else {
-                        j3 = elapsedRealtime;
-                        z = z7;
-                        j5 = 0;
-                        j4 = 10000;
-                        mediaCodec3 = mediaCodec;
-                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, sampleTime, 0);
-                        mediaExtractor.advance();
-                        z2 = true;
-                    }
-                } else {
-                    j3 = elapsedRealtime;
-                    z = z7;
-                    j5 = 0;
-                    j4 = 10000;
-                    mediaCodec3 = mediaCodec;
-                    mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                }
-                z8 = true;
-                z2 = true;
-            } else {
-                j3 = elapsedRealtime;
-                z = z7;
-                j4 = 10000;
-                j5 = 0;
-                z2 = false;
-            }
-            if (!z9 && (dequeueOutputBuffer = mediaCodec3.dequeueOutputBuffer(bufferInfo, j4)) >= 0) {
-                long j7 = bufferInfo.presentationTimeUs;
-                if (bufferInfo.size > 0 && j7 >= j && j7 < j2) {
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z6);
-                if (z6) {
-                    synchronized (fs9Var.b) {
-                        long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
-                        while (!fs9Var.m) {
-                            long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
-                            if (elapsedRealtime3 > j5) {
-                                try {
-                                    fs9Var.b.wait(elapsedRealtime3);
-                                    j5 = 0;
-                                } catch (InterruptedException e) {
-                                    Thread.currentThread().interrupt();
-                                    throw new IOException("Video re-encoding was interrupted", e);
-                                }
-                            } else {
-                                throw new IOException("Decoded frame did not arrive");
-                            }
-                        }
-                        fs9Var.m = false;
-                    }
-                    fs9Var.k.updateTexImage();
-                    fs9Var.k.getTransformMatrix(fs9Var.c);
-                    short s = fs9Var.a;
-                    GLES20.glViewport(0, 0, s, s);
-                    GLES20.glUseProgram(fs9Var.i);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, fs9Var.j);
-                    int glGetAttribLocation = GLES20.glGetAttribLocation(fs9Var.i, "aPosition");
-                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(fs9Var.i, "aTextureCoord");
-                    FloatBuffer floatBuffer = fs9Var.d;
-                    floatBuffer.position(0);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) fs9Var.d);
-                    GLES20.glEnableVertexAttribArray(glGetAttribLocation);
-                    floatBuffer.position(2);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) fs9Var.d);
-                    GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
-                    z3 = true;
-                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(fs9Var.i, "uTextureMatrix"), 1, false, fs9Var.c, 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    EGLExt.eglPresentationTimeANDROID(fs9Var.f, fs9Var.h, j7 * 1000);
-                    if (!EGL14.eglSwapBuffers(fs9Var.f, fs9Var.h)) {
-                        no5.o(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
-                        return 0;
-                    }
-                } else {
-                    z3 = true;
-                }
-                if ((bufferInfo.flags & 4) != 0) {
-                    mediaCodec2.signalEndOfInputStream();
-                    z9 = z3;
-                }
-                z2 = z3;
-            } else {
-                z3 = true;
-            }
-            if (z9) {
-                j6 = 10000;
-            } else {
-                j6 = 0;
-            }
-            int dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, j6);
-            int i6 = i5;
-            z7 = z;
-            while (dequeueOutputBuffer2 != -1) {
-                if (dequeueOutputBuffer2 == -2) {
-                    MediaFormat outputFormat = mediaCodec2.getOutputFormat();
-                    i6 = lq9.f(outputFormat);
-                    gs9Var.j(outputFormat);
-                } else if (dequeueOutputBuffer2 >= 0) {
-                    ByteBuffer outputBuffer = mediaCodec2.getOutputBuffer(dequeueOutputBuffer2);
-                    int i7 = bufferInfo2.flags;
-                    if ((i7 & 2) != 0) {
-                        z4 = z3;
-                    } else {
-                        z4 = false;
-                    }
-                    if (outputBuffer != null && (i = bufferInfo2.size) > 0 && !z4) {
-                        if (i6 > 0 && (i7 & 1) != 0 && i > i6) {
-                            bufferInfo2.offset += i6;
-                            bufferInfo2.size = i - i6;
-                        }
-                        gs9Var.a(outputBuffer, bufferInfo2);
-                        i4++;
-                    }
-                    if ((bufferInfo2.flags & 4) != 0) {
-                        z5 = z3;
-                    } else {
-                        z5 = false;
-                    }
-                    mediaCodec2.releaseOutputBuffer(dequeueOutputBuffer2, false);
-                    z7 = z5;
-                    if (z5) {
-                        break;
-                    }
-                }
-                dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, 0L);
-                z2 = z3;
-            }
-            long elapsedRealtime4 = SystemClock.elapsedRealtime();
-            if (z2) {
-                elapsedRealtime = elapsedRealtime4;
-            } else if (elapsedRealtime4 - j3 <= 5000) {
-                elapsedRealtime = j3;
-            } else {
-                et3.d("Video re-encoding stalled");
-                return 0;
-            }
-            i5 = i6;
-            i3 = 0;
-        }
-        return i4;
-    }
-
-    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.gs9 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j1f.c(java.io.File, long, long, long, int, int, int, gs9):void");
     }
 }

@@ -1,194 +1,92 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import j$.util.Objects;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Map;
-public final class pe3 extends d5c {
-    public static final pe3 F0 = new pe3(new oe3());
-    public static final String G0;
-    public static final String H0;
-    public static final String I0;
-    public static final String J0;
-    public static final String K0;
-    public static final String L0;
-    public static final String M0;
-    public static final String N0;
-    public static final String O0;
-    public static final String P0;
-    public static final String Q0;
-    public static final String R0;
-    public static final String S0;
-    public static final String T0;
-    public static final String U0;
-    public static final String V0;
-    public static final String W0;
-    public static final String X0;
-    public static final String Y0;
-    public final boolean A0;
-    public final boolean B0;
-    public final boolean C0;
-    public final SparseArray D0;
-    public final SparseBooleanArray E0;
-    public final boolean w0;
-    public final boolean x0;
-    public final boolean y0;
-    public final boolean z0;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class pe3 implements Runnable {
+    public final byte a;
+    public final ve3 b;
 
-    static {
-        String str = ifc.a;
-        G0 = "rs";
-        H0 = "rt";
-        I0 = "ru";
-        J0 = "rv";
-        K0 = "rw";
-        L0 = "rx";
-        M0 = "ry";
-        N0 = "rz";
-        O0 = "s0";
-        P0 = "s1";
-        Q0 = "s2";
-        R0 = "s3";
-        S0 = "s4";
-        T0 = "s5";
-        U0 = "s6";
-        V0 = "s7";
-        W0 = "s8";
-        X0 = "s9";
-        Y0 = "sa";
-    }
-
-    public pe3(oe3 oe3Var) {
-        super(oe3Var);
-        this.w0 = oe3Var.J;
-        this.x0 = oe3Var.K;
-        this.y0 = oe3Var.L;
-        this.z0 = oe3Var.M;
-        this.A0 = oe3Var.N;
-        this.B0 = oe3Var.O;
-        this.C0 = oe3Var.P;
-        this.D0 = oe3Var.Q;
-        this.E0 = oe3Var.R;
+    public pe3(ve3 ve3Var, byte b) {
+        this.a = b;
+        this.b = ve3Var;
     }
 
     @Override
-    public final c5c a() {
-        return new oe3(this);
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle c = super.c();
-        c.putBoolean(G0, this.w0);
-        c.putBoolean(H0, false);
-        c.putBoolean(I0, this.x0);
-        c.putBoolean(U0, false);
-        c.putBoolean(J0, this.y0);
-        c.putBoolean(K0, false);
-        c.putBoolean(L0, false);
-        c.putBoolean(M0, false);
-        c.putBoolean(V0, false);
-        c.putBoolean(Y0, this.z0);
-        c.putBoolean(W0, this.A0);
-        c.putBoolean(N0, this.B0);
-        c.putBoolean(O0, false);
-        c.putBoolean(P0, this.C0);
-        c.putBoolean(X0, false);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SparseArray sparseArray = new SparseArray();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray2 = this.D0;
-            if (i < sparseArray2.size()) {
-                int keyAt = sparseArray2.keyAt(i);
-                for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
-                    if (entry.getValue() == null) {
-                        arrayList2.add((v4c) entry.getKey());
-                        arrayList.add(Integer.valueOf(keyAt));
+    public final void run() {
+        Context context;
+        boolean z;
+        CharSequence charSequence;
+        byte b = this.a;
+        ve3 ve3Var = this.b;
+        boolean z2 = false;
+        switch (b) {
+            case 0:
+                ve3Var.e1(false);
+                return;
+            default:
+                Context context2 = ve3Var.getContext();
+                kqb kqbVar = ve3Var.J0;
+                int i = ve3Var.a;
+                long j = ve3Var.l2;
+                ArrayList<Long> arrayList = ve3Var.m2.joined_chat_ids;
+                qe3 qe3Var = new qe3(ve3Var, (byte) 5);
+                Pattern pattern = ij.a;
+                LinearLayout j2 = ck9.j(context2, 1);
+                hd[] hdVarArr = new hd[1];
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, context2);
+                String M0 = sc6.M0(2131751916, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(sc6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", fg3.r(i, j)));
+                alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                alertDialog$Builder.n(j2);
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Long l = arrayList.get(i2);
+                    i2++;
+                    Long l2 = l;
+                    hd hdVar2 = hdVar;
+                    long longValue = l2.longValue();
+                    TLRPC.Chat M02 = ce7.s1(i).M0(l2);
+                    TLRPC.ChatFull N0 = ce7.s1(i).N0(longValue);
+                    if (M02 == null) {
+                        hdVar = hdVar2;
                     } else {
-                        xjc.d();
-                        return null;
-                    }
-                }
-                c.putIntArray(Q0, ite.e(arrayList));
-                c.putParcelableArrayList(R0, e41.c(arrayList2, new p41((byte) 5)));
-                SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
-                if (sparseArray.size() <= 0) {
-                    c.putSparseParcelableArray(S0, sparseArray3);
-                    i++;
-                } else {
-                    sparseArray.keyAt(0);
-                    ht2.u(sparseArray.valueAt(0));
-                    throw null;
-                }
-            } else {
-                SparseBooleanArray sparseBooleanArray = this.E0;
-                int[] iArr = new int[sparseBooleanArray.size()];
-                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                    iArr[i2] = sparseBooleanArray.keyAt(i2);
-                }
-                c.putIntArray(T0, iArr);
-                return c;
-            }
-        }
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pe3.class == obj.getClass()) {
-                pe3 pe3Var = (pe3) obj;
-                if (super.equals(pe3Var) && this.w0 == pe3Var.w0 && this.x0 == pe3Var.x0 && this.y0 == pe3Var.y0 && this.z0 == pe3Var.z0 && this.A0 == pe3Var.A0 && this.B0 == pe3Var.B0 && this.C0 == pe3Var.C0) {
-                    SparseBooleanArray sparseBooleanArray = pe3Var.E0;
-                    SparseBooleanArray sparseBooleanArray2 = this.E0;
-                    int size = sparseBooleanArray2.size();
-                    if (sparseBooleanArray.size() == size) {
-                        int i = 0;
-                        while (true) {
-                            if (i < size) {
-                                if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
-                                    break;
-                                }
-                                i++;
-                            } else {
-                                SparseArray sparseArray = pe3Var.D0;
-                                SparseArray sparseArray2 = this.D0;
-                                int size2 = sparseArray2.size();
-                                if (sparseArray.size() == size2) {
-                                    for (int i2 = 0; i2 < size2; i2++) {
-                                        int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
-                                        if (indexOfKey >= 0) {
-                                            Map map = (Map) sparseArray2.valueAt(i2);
-                                            Map map2 = (Map) sparseArray.valueAt(indexOfKey);
-                                            if (map2.size() == map.size()) {
-                                                for (Map.Entry entry : map.entrySet()) {
-                                                    v4c v4cVar = (v4c) entry.getKey();
-                                                    if (map2.containsKey(v4cVar)) {
-                                                        if (!Objects.equals(entry.getValue(), map2.get(v4cVar))) {
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    return true;
-                                }
-                            }
+                        c81 c81Var = new c81(kqbVar, context2, z2);
+                        int i3 = size;
+                        ((TextView) c81Var.c).setText(fg3.l(M02));
+                        TextView textView = (TextView) c81Var.d;
+                        if (N0 != null) {
+                            context = context2;
+                            z = false;
+                            charSequence = sc6.G(N0.participants_count, "Members", new Object[0]);
+                        } else {
+                            context = context2;
+                            z = false;
+                            charSequence = null;
                         }
+                        textView.setText(charSequence);
+                        ((de0) c81Var.b).g(M02, new rb0(M02));
+                        c81Var.setBackground(pqb.L0(z));
+                        c81Var.setOnClickListener(new cg(hdVarArr, qe3Var, longValue, (byte) 1));
+                        j2.addView(c81Var, que.o(-1, -2));
+                        hdVar = hdVar2;
+                        z2 = z;
+                        context2 = context;
+                        size = i3;
                     }
                 }
-            }
-            return false;
+                hd hdVar3 = hdVar;
+                hdVarArr[z2 ? 1 : 0] = hdVar3;
+                hdVar3.show();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }
 }

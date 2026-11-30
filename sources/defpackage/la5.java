@@ -1,83 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.LaunchActivity;
-public final class la5 extends u99 {
-    public final LongSparseIntArray f3;
-    public final db5 g3;
+public final class la5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    public la5(db5 db5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.g3 = db5Var;
-        this.f3 = new LongSparseIntArray();
+    public la5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.la5.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.g3.M4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ta5 ta5Var = this.g3.Q1;
-        HashSet hashSet = ta5Var.I;
-        db5 db5Var = ta5Var.L;
-        HashSet hashSet2 = ta5Var.H;
-        if (ta5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(ta5Var.q);
-            hashSet.clear();
-            hashSet.addAll(ta5Var.p);
-            ta5Var.J = 0.0f;
-            ta5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                ma5 ma5Var = (ma5) view;
+                ma5Var.M = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                ma5Var.N = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ma5Var.G.setColorFilter(new PorterDuffColorFilter(ma5Var.M, PorterDuff.Mode.MULTIPLY));
+                ma5Var.F.setColor(ma5Var.M);
+                ma5Var.r.setColor(ma5Var.N);
+                ma5Var.K.d(en2.o(ma5Var.N, 38));
+                ma5Var.invalidate();
                 return;
-            }
-            la5 la5Var = db5Var.J1;
-            int childCount = la5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = la5Var.getChildAt(i6);
-                xa9 H = la5Var.H(childAt);
-                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
-                    ta5Var.J = Math.max(ta5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    ta5Var.K = Math.min(ta5Var.K, Math.max(0.0f, childAt.getY()));
+            case 1:
+                hb5 hb5Var = (hb5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hb5Var.B0 = en2.f(floatValue, i4, i3);
+                int f = en2.f(floatValue, i2, i);
+                hb5Var.D0 = f;
+                hb5Var.T.setColor(f);
+                if (hb5Var.S > 0.0f) {
+                    hb5Var.invalidate();
+                    return;
                 }
-            }
-            ta5Var.F = 0.0f;
-            la5Var.invalidate();
+                return;
+            default:
+                p2b p2bVar = (p2b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p2bVar.r = en2.f(floatValue2, i4, i3);
+                p2bVar.s = en2.f(floatValue2, i2, i);
+                p2bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{p2bVar.r, p2bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                p2bVar.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof kb5) {
-                    kb5 kb5Var = (kb5) childAt;
-                    if (childAt.isAttachedToWindow() && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    this.g3.F0(kb5Var, z);
-                }
-            }
-        }
-        super.setVisibility(i);
     }
 }

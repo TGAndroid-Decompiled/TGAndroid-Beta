@@ -1,12 +1,7 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class kd9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((kd9) obj).b);
-    }
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class kd9 extends nx0 {
+    public jd9 l1;
+    public EditTextBoldCursor m1;
 }

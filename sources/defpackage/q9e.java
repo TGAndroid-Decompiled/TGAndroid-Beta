@@ -1,18 +1,17 @@
 package defpackage;
-public enum q9e implements bwe {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
+public final class q9e implements us7 {
+    public static final q9e a = new Object();
 
-    q9e(int i) {
-        this.a = i;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + q9e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

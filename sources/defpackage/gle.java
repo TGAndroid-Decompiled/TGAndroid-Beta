@@ -1,17 +1,6 @@
 package defpackage;
-public final class gle implements et7 {
-    public static final gle a = new Object();
-
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class gle {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gle.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

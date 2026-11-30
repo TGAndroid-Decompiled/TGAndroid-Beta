@@ -1,5 +1,3 @@
 package defpackage;
-public abstract class xmd {
-    public static final int[] a = new int[0];
-    public static final byte[] b = new byte[0];
+public final class xmd {
 }

@@ -1,29 +1,27 @@
 package defpackage;
+public final class kb6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-import android.content.Context;
-import android.view.View;
-public final class kb6 extends dbc {
-    public static final int b = 0;
-
-    static {
-        dbc.h(new dbc());
+    public kb6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
     }
 
-    @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ((lb6) view).set((nb6) ebcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new lb6(context);
-    }
-
-    @Override
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        if (ebcVar.H == ebcVar2.H) {
-            return true;
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
-        return false;
+        return true;
     }
 }

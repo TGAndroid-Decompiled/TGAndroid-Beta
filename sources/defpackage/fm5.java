@@ -1,11 +1,21 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class fm5 implements hm5 {
-    public IBinder a;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class fm5 extends r6d {
+    public fm5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+    }
+
+    public abstract void T(Status status);
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            s9d.d(parcel);
+            T((Status) s9d.a(parcel, Status.CREATOR));
+            return true;
+        }
+        return false;
     }
 }

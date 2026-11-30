@@ -1,11 +1,17 @@
 package defpackage;
-public final class nqe {
-    public static final s9 a;
+public final class nqe implements us7 {
+    public static final nqe a = new Object();
 
     static {
-        int i = mqd.r;
-        Object[] objArr = utd.F;
-        new zud("FIDO");
-        a = new s9(Boolean.FALSE);
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

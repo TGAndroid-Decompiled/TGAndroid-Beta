@@ -1,50 +1,45 @@
 package defpackage;
-public final class sqd implements pyd {
-    public static final sqd b = new sqd((byte) 0);
-    public final byte a;
 
-    public sqd(byte b2) {
-        this.a = b2;
-    }
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class sqd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return vqd.class.isAssignableFrom(cls);
-            default:
-                return false;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if ((0 - 0) + length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw jsd.a();
+            }
+            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+        } catch (jsd e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
-    @Override
-    public final f2e zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!vqd.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (f2e) vqd.d(cls.asSubclass(vqd.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public static jqd a(Object obj, Object obj2) {
+        jqd jqdVar = (jqd) ((wgd) obj);
+        hqd hqdVar = (hqd) jqdVar.a(5);
+        hqdVar.a(jqdVar);
+        wgd wgdVar = (wgd) obj2;
+        if (hqdVar.a.getClass().isInstance(wgdVar)) {
+            hqdVar.a((jqd) wgdVar);
+            return hqdVar.c();
         }
+        kr5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

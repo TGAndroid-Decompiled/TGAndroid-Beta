@@ -1,29 +1,47 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class w8d extends s8d {
-    public final TaskCompletionSource h;
-    public final s8d n;
-    public final h7d r;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class w8d implements h15, i15 {
+    public final x8d a;
 
-    public w8d(h7d h7dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, s8d s8dVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = s8dVar;
-        this.r = h7dVar;
+    public w8d(x8d x8dVar) {
+        this.a = x8dVar;
     }
 
     @Override
-    public final void b() {
-        synchronized (this.r.f) {
-            h7d h7dVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            h7dVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new ufb(h7dVar, taskCompletionSource, false, (byte) 8));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
+    public final void onConnected(Bundle bundle) {
+        x8d x8dVar = this.a;
+        vye.h(x8dVar.I);
+        jna jnaVar = x8dVar.w;
+        vye.h(jnaVar);
+        jnaVar.B(new v8d(x8dVar));
+    }
+
+    @Override
+    public final void onConnectionFailed(ft2 ft2Var) {
+        boolean z;
+        x8d x8dVar = this.a;
+        ReentrantLock reentrantLock = x8dVar.b;
+        reentrantLock.lock();
+        try {
+            if (x8dVar.x && !ft2Var.b()) {
+                z = true;
+            } else {
+                z = false;
             }
-            h7d.b(this.r, this.n);
+            if (z) {
+                x8dVar.f();
+                x8dVar.b();
+            } else {
+                x8dVar.g(ft2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

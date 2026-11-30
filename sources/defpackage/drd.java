@@ -1,8 +1,17 @@
 package defpackage;
-public interface drd {
-    public static final int D = 0;
+public final class drd implements us7 {
+    public static final drd a = new Object();
 
     static {
-        qqd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", dse.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", dse.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", dse.ALTERNATIVE_BILLING_ACTION}, null);
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

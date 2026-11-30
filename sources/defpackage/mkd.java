@@ -1,46 +1,14 @@
 package defpackage;
-public final class mkd extends pkd {
-    public final transient int h;
-    public final transient int n;
-    public final pkd r;
-
-    public mkd(pkd pkdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = pkdVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        mcf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final pkd subList(int i, int i2) {
-        mcf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
-    }
+public abstract class mkd {
+    public static final im0 a = new im0("experimental_settings_allowed");
+    public static final im0 b = new im0("audio_recorder_v2_enabled");
+    public static final t44 c = new t44("audio_recorder_noise_suppression", e30.a);
+    public static final t44 d = new t44("round_video_output_resolution", rr9.P480);
+    public static final t44 e = new t44("round_video_camera_resolution", nr9.a);
+    public static final t44 f = new t44("round_video_frame_rate", or9.FPS_30);
+    public static final ks5 g = new Object();
+    public static final im0 h = new im0("round_video_composition");
+    public static final t44 i = new t44("round_video_last_camera", mr9.a);
+    public static final t44 j = new t44("header_done_button_style", xna.a);
+    public static final t44 k = new t44("header_done_button_shape", wna.b);
 }

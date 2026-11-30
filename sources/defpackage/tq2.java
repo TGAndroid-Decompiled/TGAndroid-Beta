@@ -1,12 +1,133 @@
 package defpackage;
-public final class tq2 extends vq2 {
-    public static vq2 f(int i) {
-        if (i < 0) {
-            return vq2.b;
+
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
+public final class tq2 implements h46 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
+    public final byte a;
+    public yq2 b;
+
+    public tq2(yq2 yq2Var, byte b) {
+        this.a = b;
+        this.b = yq2Var;
+    }
+
+    @Override
+    public final void b(k46 k46Var, a46 a46Var) {
+        View view = null;
+        switch (this.a) {
+            case 0:
+                if (a46Var == a46.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    if (window != null) {
+                        view = window.peekDecorView();
+                    }
+                    if (view != null) {
+                        view.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (a46Var == a46.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    wq2 wq2Var = this.b.r;
+                    yq2 yq2Var = wq2Var.d;
+                    yq2Var.getWindow().getDecorView().removeCallbacks(wq2Var);
+                    yq2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(wq2Var);
+                    return;
+                }
+                return;
+            case 2:
+                yq2 yq2Var2 = this.b;
+                if (yq2Var2.f == null) {
+                    vq2 vq2Var = (vq2) yq2Var2.getLastNonConfigurationInstance();
+                    if (vq2Var != null) {
+                        yq2Var2.f = vq2Var.a;
+                    }
+                    if (yq2Var2.f == null) {
+                        yq2Var2.f = new ikc();
+                    }
+                }
+                yq2Var2.d.b(this);
+                return;
+            case 3:
+                if (a46Var == a46.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
+                    qt7 qt7Var = this.b.n;
+                    OnBackInvokedDispatcher a = uq2.a((yq2) k46Var);
+                    qt7Var.getClass();
+                    a.getClass();
+                    qt7Var.e = a;
+                    qt7Var.b(qt7Var.g);
+                    return;
+                }
+                return;
+            default:
+                if (a46Var == a46.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
+                        }
+                    }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view2 = (View) e.get(inputMethodManager);
+                                            if (view2 != null) {
+                                                if (!view2.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        if (i > 0) {
-            return vq2.c;
-        }
-        return vq2.a;
+    }
+
+    public tq2() {
+        this.a = (byte) 4;
     }
 }

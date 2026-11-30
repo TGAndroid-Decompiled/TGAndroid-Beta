@@ -1,50 +1,32 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class f92 implements z70 {
-    public final m8[] a;
-    public final i92 b;
+public final class f92 implements RequestDelegate {
+    public final byte a;
+    public final m92 b;
 
-    public f92(i92 i92Var, m8[] m8VarArr) {
-        this.b = i92Var;
-        this.a = m8VarArr;
+    public f92(m92 m92Var, byte b) {
+        this.a = b;
+        this.b = m92Var;
     }
 
     @Override
-    public final void D(int i, int i2) {
-        int i3;
-        zv1 zv1Var = this.b.H;
-        if (zv1Var != null) {
-            zv1Var.getMessagesController().W4(i, zv1Var.a());
-            TLRPC.ChatFull chatFull = zv1Var.r8;
-            TLRPC.UserFull userFull = zv1Var.s8;
-            if (userFull != null || chatFull != null) {
-                zv1Var.i6();
-                UndoView undoView = zv1Var.N3;
-                if (undoView != null) {
-                    long a = zv1Var.a();
-                    TLRPC.User i4 = zv1Var.i();
-                    if (userFull != null) {
-                        i3 = userFull.ttl_period;
-                    } else {
-                        i3 = chatFull.ttl_period;
-                    }
-                    undoView.k(a, i2, i4, Integer.valueOf(i3), null, null);
-                }
-            }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        m92 m92Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new qn1(m92Var, tL_error, tLObject));
+                return;
+            case 1:
+                gl.d3(new h92(m92Var, (byte) 1));
+                return;
+            default:
+                m92Var.getClass();
+                gl.d3(new h92(m92Var, (byte) 4));
+                return;
         }
-    }
-
-    @Override
-    public final void dismiss() {
-        m8 m8Var = this.a[0];
-        if (m8Var != null) {
-            m8Var.dismiss();
-        }
-    }
-
-    @Override
-    public final void G() {
     }
 }

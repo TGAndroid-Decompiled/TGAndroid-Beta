@@ -1,62 +1,114 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
-public final class gba implements Executor {
-    public static final Logger f = Logger.getLogger(gba.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final zt4 e = new zt4(this);
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import j$.util.Objects;
+import java.lang.ref.WeakReference;
+public final class gba implements ServiceConnection {
+    public final byte a;
+    public Object b;
 
-    public gba(Executor executor) {
-        hze.h(executor);
-        this.a = executor;
+    public gba(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        hze.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i != 4 && i != 3) {
-                long j = this.d;
-                boolean z = true;
-                iv9 iv9Var = new iv9(runnable, (byte) 1);
-                this.b.add(iv9Var);
-                this.c = 2;
-                try {
-                    this.a.execute(this.e);
-                    if (this.c == 2) {
-                        synchronized (this.b) {
-                            if (this.d == j && this.c == 2) {
-                                this.c = 3;
-                            }
-                        }
-                        return;
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        uy6 uy6Var;
+        ak5 ak5Var = null;
+        phd phdVar = null;
+        switch (this.a) {
+            case 0:
+                int i = zj5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
+                    if (queryLocalInterface != null && (queryLocalInterface instanceof ak5)) {
+                        ak5Var = (ak5) queryLocalInterface;
+                    } else {
+                        ?? obj = new Object();
+                        obj.a = iBinder;
+                        ak5Var = obj;
                     }
-                    return;
-                } catch (Error | RuntimeException e) {
-                    synchronized (this.b) {
-                        int i2 = this.c;
-                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(iv9Var)) {
-                            z = false;
-                        }
-                        if (!(e instanceof RejectedExecutionException) || z) {
-                            throw e;
+                }
+                uy6 uy6Var2 = new uy6(ak5Var, componentName, false, (byte) 17);
+                if (((l01) ((WeakReference) this.b).get()) != null) {
+                    n01.b = uy6Var2;
+                    if (ce7.s1(pdc.t0).U2() && (uy6Var = n01.b) != null) {
+                        try {
+                            ((yj5) ((ak5) uy6Var.b)).b();
+                            return;
+                        } catch (RemoteException unused) {
+                            return;
+                        } catch (Exception e) {
+                            yc4.g(e, true);
+                            return;
                         }
                     }
                     return;
                 }
-            }
-            this.b.add(runnable);
+                return;
+            case 1:
+                v6d v6dVar = (v6d) this.b;
+                v6dVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
+                v6dVar.a().post(new t6d(this, iBinder));
+                return;
+            default:
+                lod.g("BillingClientTesting", "Billing Override Service connected.");
+                zpd zpdVar = (zpd) this.b;
+                int i2 = bhd.b;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
+                    if (queryLocalInterface2 instanceof phd) {
+                        phdVar = (phd) queryLocalInterface2;
+                    } else {
+                        phdVar = new s6d(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
+                    }
+                }
+                zpdVar.E = phdVar;
+                zpdVar.D = (byte) 2;
+                int i3 = mqd.a;
+                tpe c = mqd.c(26, rre.BROADCAST_ACTION_UNSPECIFIED);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                qkc qkcVar = zpdVar.h;
+                qkcVar.getClass();
+                try {
+                    qkcVar.r(c, (zse) qkcVar.b);
+                    return;
+                } catch (Throwable th) {
+                    lod.i("BillingLogger", "Unable to log.", th);
+                    return;
+                }
         }
     }
 
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        switch (this.a) {
+            case 0:
+                if (((l01) ((WeakReference) this.b).get()) != null) {
+                    n01.b = null;
+                    return;
+                }
+                return;
+            case 1:
+                v6d v6dVar = (v6d) this.b;
+                v6dVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
+                v6dVar.a().post(new u6d(this, (byte) 0));
+                return;
+            default:
+                lod.h("BillingClientTesting", "Billing Override Service disconnected.");
+                zpd zpdVar = (zpd) this.b;
+                zpdVar.E = null;
+                zpdVar.D = (byte) 0;
+                return;
+        }
+    }
+
+    public gba() {
+        this.a = (byte) 0;
     }
 }

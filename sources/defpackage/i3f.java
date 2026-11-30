@@ -1,57 +1,23 @@
 package defpackage;
+
+import java.util.Date;
+import org.json.JSONObject;
 public abstract class i3f {
-    public static String a(n61 n61Var) {
-        StringBuilder sb = new StringBuilder(n61Var.size());
-        for (int i = 0; i < n61Var.size(); i++) {
-            byte h = n61Var.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+    public static uq9 a(String str) {
+        String str2;
+        JSONObject jSONObject = new JSONObject(str);
+        String a = g2f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        if ("card".equals(g2f.a(jSONObject.getString("type")))) {
+            str2 = "card";
+        } else {
+            str2 = null;
         }
-        return sb.toString();
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        bd1 bd1Var = new bd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, g2f.a(jSONObject2.optString("name")), g2f.a(jSONObject2.optString("address_line1")), g2f.a(jSONObject2.optString("address_line2")), g2f.a(jSONObject2.optString("address_city")), g2f.a(jSONObject2.optString("address_state")), g2f.a(jSONObject2.optString("address_zip")), g2f.a(jSONObject2.optString("address_country")), j2f.a(g2f.a(jSONObject2.optString("brand"))), g2f.a(jSONObject2.optString("last4")), g2f.a(jSONObject2.optString("fingerprint")), j2f.b(g2f.a(jSONObject2.optString("funding"))), g2f.a(jSONObject2.optString("country")), g2f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new uq9(a, valueOf, bd1Var, str2);
     }
 }

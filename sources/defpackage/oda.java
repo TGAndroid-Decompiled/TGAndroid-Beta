@@ -1,31 +1,34 @@
 package defpackage;
-public final class oda implements Runnable {
-    public final byte a;
-    public final pda b;
+public final class oda {
+    public final nea a;
+    public final nea b;
 
-    public oda(pda pdaVar, byte b) {
-        this.a = b;
-        this.b = pdaVar;
+    public oda(nea neaVar, nea neaVar2) {
+        neaVar.getClass();
+        neaVar2.getClass();
+        this.a = neaVar;
+        this.b = neaVar2;
     }
 
-    @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        pda pdaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = pdaVar.b.text;
-                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = nd6.M0(2131754704, null);
-                } else {
-                    str = nd6.M0(2131751038, null) + "\n" + pdaVar.b.text;
-                }
-                jk.r0(pdaVar.c, nd6.M0(2131753855, null), str, null);
-                return;
-            default:
-                jk.r0(pdaVar.c, nd6.M0(2131753855, null), nd6.M0(2131751038, null), null);
-                return;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
         }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    public final java.lang.Object b(defpackage.jx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oda.b(jx2):java.lang.Object");
     }
 }

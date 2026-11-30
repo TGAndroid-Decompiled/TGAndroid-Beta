@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class yh9 implements mpb {
+public final class yh9 implements apb {
     public final Layout a;
     public final int b;
     public final int c;
@@ -38,12 +38,13 @@ public final class yh9 implements mpb {
 
     @Override
     public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        ml0 Y0 = this.d.c.Y0();
-        if (Y0 != null && (pageBlock = Y0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return ep9.r(richText, null, true);
+        mk0 mk0Var = this.d.f;
+        if (mk0Var != null) {
+            TL_iv.PageBlock pageBlock = mk0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return uo9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
+            }
+            return "";
         }
         return "";
     }

@@ -1,43 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class taa extends LinearLayout {
-    public final qoa a;
-    public final TextView b;
-    public final TextView c;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class taa implements Iterator, ix2 {
+    public byte a;
+    public Object b;
+    public ix2 c;
 
-    public taa(Context context, wqb wqbVar) {
-        super(context);
-        setLayoutParams(new ja9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int L = hm.L(14.0f);
-        int i = L / 2;
-        setPadding(L, i, L, i);
-        qoa qoaVar = new qoa(context);
-        this.a = qoaVar;
-        addView(qoaVar, dve.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, dve.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = brb.E8;
-        asb.X(textView, i2, wqbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        asb.Y(textView2, asb.g(i2, 102), wqbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b != 4) {
+            if (b != 5) {
+                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+            }
+            return new IllegalStateException("Iterator has failed.");
+        }
+        return new NoSuchElementException();
+    }
+
+    public final void c(Object obj, pg9 pg9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = pg9Var;
+    }
+
+    @Override
+    public final vx2 getContext() {
+        return d34.a;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            ix2 ix2Var = this.c;
+            ix2Var.getClass();
+            this.c = null;
+            ix2Var.resumeWith(xbc.a);
+        }
+        if (b != 1) {
+            if (b == 2 || b == 3) {
+                return true;
+            }
+            if (b == 4) {
+                return false;
+            }
+            throw a();
+        }
+        throw null;
+    }
+
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b != 0 && b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    this.a = (byte) 0;
+                    Object obj = this.b;
+                    this.b = null;
+                    return obj;
+                }
+                throw a();
+            }
+            this.a = (byte) 1;
+            throw null;
+        } else if (hasNext()) {
+            return next();
+        } else {
+            kr5.n();
+            return null;
+        }
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        k0f.b(obj);
+        this.a = (byte) 4;
     }
 }

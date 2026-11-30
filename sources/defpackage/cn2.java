@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class cn2 extends bn2 {
+
+import android.graphics.LinearGradient;
+public final class cn2 extends LinearGradient {
 }

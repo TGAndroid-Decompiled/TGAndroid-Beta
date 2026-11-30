@@ -1,8 +1,17 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class oq7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class oq7 extends Switch {
+    public final pq7 b0;
+
+    public oq7(pq7 pq7Var, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.b0 = pq7Var;
+    }
+
+    @Override
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

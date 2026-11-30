@@ -1,17 +1,16 @@
 package defpackage;
-public final class y0e implements et7 {
-    public static final y0e a = new Object();
+public final class y0e extends n23 {
+    public final rh7 b;
 
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)));
+    public y0e(rh7 rh7Var) {
+        super((byte) 4);
+        this.b = rh7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        fmf b = nmf.b();
+        rh7 rh7Var = this.b;
+        return new jue(rh7Var, (ugb) obj, b, new qkc(rh7Var.b(), (byte) 21));
     }
 }

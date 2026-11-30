@@ -1,116 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
-public final class lk2 extends jo {
-    public final Rect s;
-    public Drawable w;
-    public boolean x;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class lk2 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public lk2(Context context) {
-        super(context, false, false, false);
-        this.s = new Rect();
-    }
-
-    public Rect getClickBounds() {
-        return this.s;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            Rect bounds = getDrawable().getBounds();
-            Rect rect = this.s;
-            rect.set(bounds);
-            int ceil = (int) Math.ceil(getDrawable().c());
-            if (getDrawable().b == 3) {
-                rect.right = rect.left + ceil;
-            } else if (getDrawable().b == 5) {
-                rect.left = rect.right - ceil;
-            } else if (getDrawable().b == 17) {
-                int i = (rect.left + rect.right) / 2;
-                int i2 = ceil / 2;
-                rect.left = i - i2;
-                rect.right = i + i2;
-            }
-            rect.left -= getPaddingLeft();
-            rect.top -= getPaddingTop();
-            rect.right = getPaddingRight() + rect.right;
-            rect.bottom = getPaddingBottom() + rect.bottom;
-            this.w.setBounds(rect);
-            this.w.draw(canvas);
-        }
-        super.onDraw(canvas);
+    public lk2(uk2 uk2Var, long j, rk2 rk2Var, int i, int i2, boolean z, rn4 rn4Var) {
+        this.f = uk2Var;
+        this.d = j;
+        this.h = rk2Var;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
+        this.n = rn4Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (motionEvent.getAction() == 0 && contains) {
-            this.x = true;
-            Drawable drawable = this.w;
-            if (drawable != null) {
-                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.w.setState(new int[]{16842919, 16842910});
-            }
-            invalidate();
-            return contains;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (this.x && contains) {
-                callOnClick();
-            }
-            this.x = false;
-            Drawable drawable2 = this.w;
-            if (drawable2 != null) {
-                drawable2.setState(StateSet.NOTHING);
-                return contains;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x = false;
-            Drawable drawable3 = this.w;
-            if (drawable3 != null) {
-                drawable3.setState(StateSet.NOTHING);
-            }
-        }
-        return contains;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk2.run():void");
     }
 
-    @Override
-    public void setBackground(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
+    public lk2(ot6 ot6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = ot6Var;
+        this.b = z;
+        this.h = arrayList;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.n = runnable;
     }
 
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.w && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public lk2(dr7 dr7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = dr7Var;
+        this.h = longSparseIntArray;
+        this.n = arrayList;
+        this.d = j;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
     }
 }

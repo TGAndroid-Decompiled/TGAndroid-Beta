@@ -1,17 +1,14 @@
 package defpackage;
-public final class uge implements et7 {
-    public static final uge a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+public abstract class uge {
+    public static final gx2 a(vx2 vx2Var) {
+        if (vx2Var.get(og5.c) == null) {
+            vx2Var = vx2Var.plus(new hw5());
+        }
+        return new gx2(vx2Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(ft4 ft4Var, ix2 ix2Var) {
+        sw9 sw9Var = new sw9(ix2Var, ix2Var.getContext());
+        return x4f.a(sw9Var, sw9Var, ft4Var);
     }
 }

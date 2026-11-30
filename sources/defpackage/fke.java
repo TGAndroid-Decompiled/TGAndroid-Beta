@@ -1,10 +1,28 @@
 package defpackage;
+public enum fke implements pve {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
 
-import java.util.logging.Logger;
-public abstract class fke {
-    public static final int a = 0;
+    fke(int i) {
+        this.a = i;
+    }
 
-    static {
-        Logger.getLogger(fke.class.getName());
+    @Override
+    public final String toString() {
+        return "<" + fke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

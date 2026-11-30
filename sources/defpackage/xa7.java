@@ -1,33 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class xa7 implements Runnable {
+import android.content.DialogInterface;
+public final class xa7 implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final ye7 b;
-    public final TLRPC.TL_error c;
-    public final long d;
+    public final ce7 b;
+    public final int c;
 
-    public xa7(ye7 ye7Var, TLRPC.TL_error tL_error, long j, byte b) {
+    public xa7(ce7 ce7Var, int i, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = tL_error;
-        this.d = j;
+        this.b = ce7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        ye7 ye7Var = this.b;
+        int i = this.c;
+        ce7 ce7Var = this.b;
         switch (b) {
             case 0:
-                ye7Var.D(j, tL_error.text);
-                op7.f(ye7Var.currentAccount).k(337, Long.valueOf(j));
+                ce7Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ye7Var.D(j, tL_error.text);
-                ye7Var.l1.remove(Long.valueOf(j));
+                ce7Var.getConnectionsManager().cancelRequest(i, true);
                 return;
         }
     }

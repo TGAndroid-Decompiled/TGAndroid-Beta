@@ -1,52 +1,58 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class hja extends ga9 {
-    public final bja a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class hja extends pl4 {
+    public final uia V;
+    public final sla W;
 
-    public hja(bja bjaVar) {
-        this.a = bjaVar;
+    public hja(sla slaVar, Context context, uia uiaVar) {
+        super(context, null);
+        this.W = slaVar;
+        this.V = uiaVar;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
-        boolean z;
-        boolean z2;
-        if (view instanceof dma) {
-            dma dmaVar = (dma) view;
-            bja bjaVar = this.a;
-            bjaVar.n.getClass();
-            int S = RecyclerView.S(dmaVar);
-            int i = bjaVar.r.J;
-            boolean z3 = true;
-            if (S < i) {
-                z = true;
-            } else {
-                z = false;
-            }
-            dmaVar.b0 = z;
-            int i2 = S % i;
-            if (i2 == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            dmaVar.W = z2;
-            if (i2 != i - 1) {
-                z3 = false;
-            }
-            dmaVar.a0 = z3;
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    public final int getColumnsCount() {
+        return this.W.p1[sla.j0(this.V.F) ? 1 : 0];
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.F;
+        if (i == 0 || i == 5) {
+            return 2;
         }
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.L0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (sla.j0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        sla slaVar = this.W;
+        Paint paint = slaVar.W0;
+        paint.setColor(slaVar.c0(pqb.d6));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

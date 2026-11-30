@@ -1,3 +1,4 @@
 package defpackage;
-public final class pfd extends e7d {
+public abstract class pfd extends r6d implements vfd {
+    public static final int b = 0;
 }

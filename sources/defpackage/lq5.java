@@ -1,75 +1,59 @@
 package defpackage;
+public final class lq5 implements p1a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final kq5 d;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class lq5 extends jh0 implements Serializable {
-    public final transient gc9 e;
-    public final transient int f;
-
-    public lq5(gc9 gc9Var, int i) {
-        this.e = gc9Var;
-        this.f = i;
+    public lq5(long j, long j2, long j3) {
+        this.d = new kq5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = zwe.a(j3 - j2, j);
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
-        }
+    public final long a() {
+        return this.b;
+    }
+
+    @Override
+    public final long b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override
+    public final boolean d() {
         return false;
     }
 
     @Override
-    public final Collection e() {
-        return new qq5(this);
+    public final j1a e(long j) {
+        return this.d.e(j);
     }
 
     @Override
-    public final Collection g() {
-        return (eq5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new pq5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        kq5 kq5Var = (kq5) this.e.get(obj);
-        if (kq5Var == null) {
-            iq5 iq5Var = kq5.b;
-            return bc9.e;
+    public final long f(long j) {
+        kq5 kq5Var = this.d;
+        dd ddVar = kq5Var.b;
+        if (ddVar.b == 0) {
+            return -9223372036854775807L;
         }
-        return kq5Var;
+        return ddVar.h0(xec.c(kq5Var.a, j));
     }
 
     @Override
-    public final Set j() {
-        gc9 gc9Var = this.e;
-        wq5 wq5Var = gc9Var.b;
-        if (wq5Var == null) {
-            ec9 d = gc9Var.d();
-            gc9Var.b = d;
-            return d;
-        }
-        return wq5Var;
+    public final int g() {
+        return this.c;
     }
 
     @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public oq5 a() {
-        return this.e;
+    public final long h() {
+        return this.d.c;
     }
 }

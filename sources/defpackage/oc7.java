@@ -1,38 +1,45 @@
 package defpackage;
+
+import android.app.Activity;
 public final class oc7 implements Runnable {
     public final byte a;
-    public final ye7 b;
-    public final long c;
-    public final Runnable d;
+    public final Activity b;
+    public final hd c;
 
-    public oc7(ye7 ye7Var, long j, Runnable runnable, byte b) {
+    public oc7(Activity activity, hd hdVar, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = j;
-        this.d = runnable;
+        this.b = activity;
+        this.c = hdVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        ye7 ye7Var = this.b;
+        hd hdVar = this.c;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                ye7Var.f3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                if (!activity.isFinishing()) {
+                    try {
+                        hdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        return;
+                    }
                 }
                 return;
             default:
-                ye7Var.f3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
+                try {
+                    if (!activity.isFinishing()) {
+                        hdVar.dismiss();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
                     return;
                 }
-                return;
         }
     }
 }

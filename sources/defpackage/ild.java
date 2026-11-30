@@ -1,84 +1,48 @@
 package defpackage;
+public final class ild extends qhd {
+    public static final ild r = new ild(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public final class ild {
-    public final oid a;
-    public boolean b;
-    public long c;
-    public long d;
-
-    public ild(oid oidVar) {
-        if (oidVar != null) {
-            this.a = oidVar;
-        } else {
-            w3d.j("ticker");
-            throw null;
-        }
+    public ild(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final void a() {
-        if (!this.b) {
-            this.b = true;
-            this.d = this.a.a();
-            return;
-        }
-        okb.g("This stopwatch is already running.");
+    @Override
+    public final Object get(int i) {
+        caf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public final String toString() {
-        long j;
-        TimeUnit timeUnit;
-        String str;
-        if (this.b) {
-            j = (this.a.a() - this.d) + this.c;
-        } else {
-            j = this.c;
-        }
-        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        if (i > 0) {
-            timeUnit = TimeUnit.DAYS;
-        } else if (j / 3600000000000L > 0) {
-            timeUnit = TimeUnit.HOURS;
-        } else if (j / 60000000000L > 0) {
-            timeUnit = TimeUnit.MINUTES;
-        } else if (j / 1000000000 > 0) {
-            timeUnit = TimeUnit.SECONDS;
-        } else if (j / 1000000 > 0) {
-            timeUnit = TimeUnit.MILLISECONDS;
-        } else if (j / 1000 > 0) {
-            timeUnit = TimeUnit.MICROSECONDS;
-        } else {
-            timeUnit = timeUnit2;
-        }
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
-        switch (dld.a[timeUnit.ordinal()]) {
-            case 1:
-                str = "ns";
-                break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
-            default:
-                no5.f();
-                return null;
-        }
-        return te4.y(format, " ", str);
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

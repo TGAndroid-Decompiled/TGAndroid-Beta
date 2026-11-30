@@ -1,39 +1,18 @@
 package defpackage;
-public final class xy4 implements Runnable {
-    public final byte a;
-    public final rz4 b;
-    public final rfc c;
 
-    public xy4(rz4 rz4Var, rfc rfcVar, byte b) {
-        this.a = b;
-        this.b = rz4Var;
-        this.c = rfcVar;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class xy4 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rfc rfcVar = this.c;
-        rz4 rz4Var = this.b;
-        switch (b) {
-            case 0:
-                if (rfcVar != null) {
-                    rfcVar.a(Boolean.FALSE);
-                }
-                rz4Var.dismiss();
-                return;
-            case 1:
-                if (rfcVar != null) {
-                    rfcVar.a(Boolean.FALSE);
-                }
-                rz4Var.dismiss();
-                return;
-            default:
-                if (rfcVar != null) {
-                    rfcVar.a(Boolean.FALSE);
-                }
-                rz4Var.dismiss();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

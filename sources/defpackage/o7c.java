@@ -1,68 +1,119 @@
 package defpackage;
 
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class o7c implements kfc {
-    public final byte a;
-    public final b8c b;
-    public final ofc c;
-    public final boolean d;
-    public final int e;
-    public final String f;
-    public final long g;
+import org.telegram.tgnet.Vector;
+public final class o7c extends TLObject {
+    public TLRPC.TL_textWithEntities a;
+    public ArrayList b = new ArrayList();
+    public TLRPC.TL_textWithEntities c;
 
-    public o7c(b8c b8cVar, ofc ofcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = b8cVar;
-        this.c = ofcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    public static o7c a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        o7c o7cVar = new o7c();
+        o7cVar.a = poll.question;
+        for (int i = 0; i < poll.answers.size(); i++) {
+            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
+            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
+            tL_pollAnswer.text = pollAnswer.text;
+            tL_pollAnswer.option = pollAnswer.option;
+            o7cVar.b.add(tL_pollAnswer);
+        }
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
+            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            o7cVar.c = tL_textWithEntities;
+            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
+            tL_textWithEntities.text = pollResults2.solution;
+            tL_textWithEntities.entities = pollResults2.solution_entities;
+        }
+        return o7cVar;
+    }
+
+    public static boolean b(y57 y57Var, o7c o7cVar) {
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
+        TLRPC.Poll poll;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        TLRPC.MessageMedia m1 = y57.m1(y57Var);
+        if (!(m1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1).poll) == null) {
+            return true;
+        }
+        if (poll.question != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (o7cVar.a != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2) {
+            return false;
+        }
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        if (pollResults != null && pollResults.solution != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (o7cVar.c != null) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (z3 == z4 && poll.answers.size() == o7cVar.b.size()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 2131743569;
-        long j = this.g;
-        String str = this.f;
-        int i2 = this.e;
-        boolean z = this.d;
-        ofc ofcVar = this.c;
-        b8c b8cVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    ofcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
-                    return;
-                }
-                b8cVar.K(j, false);
-                op7 e = op7.e();
-                if (bool.booleanValue()) {
-                    i = 2131743570;
-                }
-                e.k(296, 1, nd6.M0(i, null));
-                return;
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    ofcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
-                    return;
-                }
-                b8cVar.K(j, false);
-                op7 e2 = op7.e();
-                if (bool2.booleanValue()) {
-                    i = 2131743570;
-                }
-                e2.k(296, 1, nd6.M0(i, null));
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        if ((readInt32 & 1) != 0) {
+            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((readInt32 & 2) != 0) {
+            this.b = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
+        }
+        if ((readInt32 & 4) != 0) {
+            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        outputSerializedData.writeInt32(613759672);
+        if (this.a != null) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            i |= 2;
+        }
+        if (this.c != null) {
+            i |= 4;
+        }
+        outputSerializedData.writeInt32(i);
+        if ((i & 1) != 0) {
+            this.a.serializeToStream(outputSerializedData);
+        }
+        if ((i & 2) != 0) {
+            Vector.serialize(outputSerializedData, this.b);
+        }
+        if ((i & 4) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
     }
 }

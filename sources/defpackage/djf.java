@@ -1,73 +1,53 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class djf {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final byte e;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class djf extends ubf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public djf(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
+    public djf(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
-        }
+    @Override
+    public final cjf a(ijf ijfVar) {
+        return (cjf) this.d.getAndSet(ijfVar, cjf.d);
     }
 
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String djfVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(djfVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(djfVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        this.b.setResult(bundle);
+    @Override
+    public final gjf b(ijf ijfVar) {
+        return (gjf) this.c.getAndSet(ijfVar, gjf.c);
     }
 
-    public final void c(v40 v40Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String djfVar = toString();
-            String obj = v40Var.toString();
-            StringBuilder sb = new StringBuilder(djfVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(djfVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        this.b.setException(v40Var);
+    @Override
+    public final void c(gjf gjfVar, gjf gjfVar2) {
+        this.b.lazySet(gjfVar, gjfVar2);
     }
 
-    public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
+    @Override
+    public final void d(gjf gjfVar, Thread thread) {
+        this.a.lazySet(gjfVar, thread);
+    }
+
+    @Override
+    public final boolean e(ijf ijfVar, cjf cjfVar, cjf cjfVar2) {
+        return wbf.a(this.d, ijfVar, cjfVar, cjfVar2);
+    }
+
+    @Override
+    public final boolean f(ijf ijfVar, Object obj, Object obj2) {
+        return wbf.a(this.e, ijfVar, obj, obj2);
+    }
+
+    @Override
+    public final boolean g(ijf ijfVar, gjf gjfVar, gjf gjfVar2) {
+        return wbf.a(this.c, ijfVar, gjfVar, gjfVar2);
     }
 }

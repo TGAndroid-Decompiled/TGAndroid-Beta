@@ -1,23 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class ek extends FrameLayout {
-    public final ai2[] a;
-
-    public ek(Context context, ai2[] ai2VarArr) {
-        super(context);
-        this.a = ai2VarArr;
-    }
+import android.util.Log;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class ek extends lf6 {
+    public final byte a;
+    public Object b;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ai2[] ai2VarArr = this.a;
-        if (ai2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + measuredHeight);
+    public final void b(String str) {
+        switch (this.a) {
+            case 0:
+                Log.d("isoparser", ((String) this.b) + ":" + str);
+                return;
+            default:
+                ((Logger) this.b).log(Level.FINE, str);
+                return;
         }
     }
 }

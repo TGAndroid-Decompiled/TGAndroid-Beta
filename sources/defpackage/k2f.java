@@ -1,17 +1,18 @@
 package defpackage;
-public final class k2f implements et7 {
-    public static final k2f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import java.util.concurrent.Executor;
+public abstract class k2f {
+    public static yud a(ugb ugbVar) {
+        uod uodVar = (uod) rh7.c().a(uod.class);
+        fmf b = nmf.b();
+        ?? wh7Var = new wh7((jue) uodVar.a.c(ugbVar), (Executor) uodVar.b.a.get());
+        ?? obj = new Object();
+        obj.c = jcf.TYPE_THIN;
+        z9b z9bVar = new z9b((byte) 21, false);
+        z9bVar.c = ugbVar.a();
+        z9bVar.b = adf.NO_ERROR;
+        obj.d = new lif(z9bVar);
+        mqb.c(1, new fd1(b, new qx((f0c) obj, 1), ddf.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 4));
+        return wh7Var;
     }
 }

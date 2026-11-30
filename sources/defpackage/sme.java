@@ -1,17 +1,10 @@
 package defpackage;
-public final class sme implements et7 {
-    public static final sme a = new Object();
 
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)), 5)));
-    }
+import android.text.InputFilter;
+public abstract class sme {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

@@ -1,13 +1,15 @@
 package defpackage;
+public final class h58 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public interface h58 {
-    void a(TL_account.Password password);
+    public h58(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    void b();
-
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
-
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h58.run():void");
+    }
 }

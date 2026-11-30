@@ -1,30 +1,29 @@
 package defpackage;
 
-import android.net.Uri;
-public final class zk implements Runnable {
-    public final byte a;
-    public final bl b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class zk extends ClickableSpan {
+    public final int a;
+    public final Runnable b;
 
-    public zk(bl blVar, byte b) {
-        this.a = b;
-        this.b = blVar;
+    public zk(int i, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bl blVar = this.b;
-        switch (b) {
-            case 0:
-                blVar.a.unregisterReceiver(blVar.d);
-                return;
-            case 1:
-                blVar.a();
-                return;
-            default:
-                Uri uri = bl.g;
-                blVar.b();
-                return;
+    public final void onClick(View view) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(this.a);
     }
 }

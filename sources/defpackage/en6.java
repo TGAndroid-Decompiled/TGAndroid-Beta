@@ -1,71 +1,37 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-public final class en6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public bk5 b = new bk5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+import android.app.Activity;
+import android.content.SharedPreferences;
+public final class en6 implements Runnable {
+    public final byte a;
+    public final jn6 b;
 
-    public en6(odf odfVar, yk2 yk2Var) {
+    public en6(jn6 jn6Var, byte b) {
+        this.a = b;
+        this.b = jn6Var;
     }
 
-    public static Map a(wwb wwbVar) {
-        boolean z;
-        fz fzVar = wwbVar.m;
-        int i = fzVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < fzVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jn6 jn6Var = this.b;
+        switch (b) {
+            case 0:
+                jn6Var.Z();
+                return;
+            default:
+                Activity parentActivity = jn6Var.getParentActivity();
+                Activity parentActivity2 = jn6Var.getParentActivity();
+                ep3 ep3Var = kfa.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
                 if (z) {
-                    String str = fzVar.c[i2];
-                    String str2 = fzVar.b[i2];
-                    if (str == null) {
-                        str = "";
-                    }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = fzVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            no5.i("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        no5.i("Object must not be null");
-                        return null;
-                    }
+                    edit.clear();
                 } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
+                    edit.putBoolean("learning", true);
                 }
-            }
-        } else {
-            return Collections.EMPTY_MAP;
+                edit.apply();
+                return;
         }
-    }
-
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.en6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

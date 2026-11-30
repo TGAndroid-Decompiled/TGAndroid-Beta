@@ -1,17 +1,13 @@
 package defpackage;
-public final class mde implements et7 {
-    public static final mde a = new Object();
+public final class mde {
+    public final Throwable a;
 
     static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
+        new mde(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public mde(Throwable th) {
+        boolean z = mcf.d;
+        this.a = th;
     }
 }

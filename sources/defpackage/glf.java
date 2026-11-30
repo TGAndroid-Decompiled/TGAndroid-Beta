@@ -1,28 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import j$.util.Objects;
-public final class glf {
-    public static final xgd b = xgd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
-    public final String a;
-
-    public glf(Context context, fma fmaVar) {
-        context.getPackageName();
-        oo2.a(context);
-        synchronized (dmf.class) {
-            if (dmf.b == null) {
-                dmf.b = new dmf((byte) 0);
+public final class glf extends klf {
+    @Override
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
             }
+            throw new ArrayIndexOutOfBoundsException(me4.n(i, "Index > length: ", ", 47"));
         }
-        this.a = "common";
-        rk6.q();
-        rk6.F(new xi7(this, (byte) 8));
-        rk6.q();
-        Objects.requireNonNull(fmaVar);
-        rk6.F(new i5f(fmaVar, (byte) 3));
-        xgd xgdVar = b;
-        if (xgdVar.containsKey("common")) {
-            eu3.d(context, (String) xgdVar.get("common"), false);
-        }
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return 47;
     }
 }

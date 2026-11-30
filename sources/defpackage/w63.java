@@ -1,106 +1,67 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class w63 extends Binder implements IInterface {
-    public final byte a = 1;
-    public final Object b;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
+public final class w63 extends bn6 {
+    public final int e;
+    public final xnb f;
+    public final lnb[] h;
+    public final AnimatorSet[] n;
+    public final DataAutoDownloadActivity r;
 
-    public w63(i7f i7fVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
-            case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new sw(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new sw(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new sw(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
-                }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                }
-                handler.post(new sw(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
-            default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
-                            return false;
-                        }
-                        wcf wcfVar = (wcf) pod.a(parcel, wcf.CREATOR);
-                        return true;
-                    }
-                    Status status = (Status) pod.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) pod.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
-                }
-                ((hhf) this.b).a((Status) pod.a(parcel, Status.CREATOR));
-                return true;
+    public w63(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, xnb xnbVar, lnb[] lnbVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        int i2;
+        int i3;
+        int i4;
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = xnbVar;
+        this.h = lnbVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        nrb.X(textView, pqb.j5, null);
+        km8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (sc6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-    }
-
-    public w63(hhf hhfVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = hhfVar;
+        textView.setGravity(i2 | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        if (sc6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        addView(textView, que.d(-1, -1.0f, i3 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        nrb.X(textView2, pqb.n5, null);
+        km8.w(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (sc6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        textView2.setGravity(i4 | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, que.d(-2, -1.0f, (sc6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        cz0 cz0Var = new cz0(activity);
+        this.c = cz0Var;
+        cz0Var.setReportChanges(true);
+        cz0Var.setDelegate(new hk4(this, (byte) 15));
+        cz0Var.setImportantForAccessibility(2);
+        addView(cz0Var, que.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(cz0Var.getSeekBarAccessibilityDelegate());
     }
 }

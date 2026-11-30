@@ -1,47 +1,40 @@
 package defpackage;
-public final class uwa {
-    public final byte a;
-    public final byte b;
-    public float c;
 
-    public uwa(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
+public final class uwa extends rwa {
+    public final boolean c;
+    public final ImageReceiver d;
+
+    public uwa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        b2b.d1(imageReceiver, stargiftattributemodel.document, 160);
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
-        } else if (b2 == i) {
-            return 1.0f - this.c;
-        } else {
-            return 0.0f;
+    @Override
+    public final void a() {
+        if (this.c) {
+            this.d.K();
         }
     }
 
-    public final boolean b(int i) {
-        if (this.a != i && this.b != i) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean c(int i) {
-        if (this.b == i) {
+    @Override
+    public final boolean b() {
+        if (this.d.y() != null) {
             return true;
         }
         return false;
     }
 
-    public final boolean d(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
+    public uwa(de0 de0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = de0Var.getImageReceiver();
     }
 }

@@ -1,40 +1,72 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class ia2 extends ClickableSpan {
+import android.content.DialogInterface;
+public final class ia2 implements Runnable {
     public final byte a;
+    public final ua2 b;
+    public final hd[] c;
+    public final int d;
 
-    public ia2(byte b) {
+    public ia2(ua2 ua2Var, hd[] hdVarArr, int i, byte b) {
         this.a = b;
+        this.b = ua2Var;
+        this.c = hdVarArr;
+        this.d = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        hd[] hdVarArr = this.c;
+        final ua2 ua2Var = this.b;
+        switch (b) {
             case 0:
-                m11.u(view.getContext(), "https://t.me/BotFather");
+                hd hdVar = hdVarArr[0];
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            ua2 ua2Var2 = ua2Var;
+                            switch (b2) {
+                                case 0:
+                                    ua2Var2.a0(i2);
+                                    return;
+                                default:
+                                    ua2Var2.Y(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    ua2Var.showDialog(hdVarArr[0]);
+                    return;
+                }
                 return;
             default:
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            ua2 ua2Var2 = ua2Var;
+                            switch (b2) {
+                                case 0:
+                                    ua2Var2.a0(i2);
+                                    return;
+                                default:
+                                    ua2Var2.Y(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    ua2Var.showDialog(hdVarArr[0]);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
-                return;
-        }
-    }
-
-    private final void a(View view) {
     }
 }

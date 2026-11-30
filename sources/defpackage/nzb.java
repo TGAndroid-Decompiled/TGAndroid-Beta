@@ -1,33 +1,31 @@
 package defpackage;
-public enum nzb extends szb {
-    public nzb() {
-        super("CdataSection", 66);
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class nzb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final rzb b;
+
+    public nzb(rzb rzbVar, byte b) {
+        this.a = b;
+        this.b = rzbVar;
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        String c;
-        StringBuilder sb = cxbVar.h;
-        String[] strArr = il1Var.h;
-        char[] cArr = il1Var.a;
-        int p = il1Var.p("]]>");
-        if (p != -1) {
-            c = il1.c(cArr, strArr, il1Var.e, p);
-            il1Var.e += p;
-        } else {
-            il1Var.b();
-            int i = il1Var.e;
-            c = il1.c(cArr, strArr, i, il1Var.c - i);
-            il1Var.e = il1Var.c;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rzb rzbVar = this.b;
+        switch (b) {
+            case 0:
+                rzbVar.w = 0;
+                rzbVar.n.setVisibility(8);
+                return;
+            case 1:
+                rzbVar.w = 0;
+                return;
+            default:
+                rzbVar.G.setVisibility(8);
+                return;
         }
-        sb.append(c);
-        if (!il1Var.k("]]>") && !il1Var.j()) {
-            return;
-        }
-        String sb2 = sb.toString();
-        ?? ew5Var = new ew5(5, (byte) 2);
-        ew5Var.e = sb2;
-        cxbVar.g(ew5Var);
-        cxbVar.c = szb.a;
     }
 }

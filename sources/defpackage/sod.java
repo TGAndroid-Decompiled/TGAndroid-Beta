@@ -1,38 +1,40 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class sod {
-    public static final int a = 0;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class sod implements OnCompleteListener, Runnable {
+    public static final jb9 d = new Handler(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public uud b;
+    public Task c;
 
-    static {
-        sod.class.getClassLoader();
+    public final void a() {
+        if (this.c != null && this.b != null) {
+            e.delete(this.a);
+            d.removeCallbacks(this);
+            uud uudVar = this.b;
+            if (uudVar != null) {
+                Task task = this.c;
+                int i = uud.d;
+                uudVar.a(task);
+            }
+        }
     }
 
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override
+    public final void run() {
+        e.delete(this.a);
     }
 }

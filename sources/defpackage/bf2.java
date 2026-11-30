@@ -1,46 +1,19 @@
 package defpackage;
+public final class bf2 implements zec {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class bf2 extends x69 {
-    public float n1;
-    public long o1;
-
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = hm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = bq1.x((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = ow6.z((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public bf2(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.n1 != 0.0f) {
-            this.n1 = 0.0f;
-        }
+    public final void a(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf2.a(java.lang.Object, java.lang.Object):void");
     }
 }

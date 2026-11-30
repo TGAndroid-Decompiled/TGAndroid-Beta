@@ -1,53 +1,93 @@
 package defpackage;
 
-import java.util.Locale;
-public final class lz8 implements js7, ls7 {
+import android.os.SystemClock;
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class lz8 implements RequestTimeDelegate {
     public final byte a;
-    public final qz8 b;
+    public final jha b;
 
-    public lz8(qz8 qz8Var, byte b) {
+    public lz8(jha jhaVar, byte b) {
         this.a = b;
-        this.b = qz8Var;
+        this.b = jhaVar;
     }
 
     @Override
-    public final String c(int i) {
+    public final void run(final long j) {
         byte b = this.a;
-        qz8 qz8Var = this.b;
+        final jha jhaVar = this.b;
         switch (b) {
             case 0:
-                if (qz8Var.P) {
-                    return nd6.a0("MilesShort", null, 2131748149, Integer.valueOf(i));
-                }
-                return nd6.a0("KMetersShort", null, 2131748783, Integer.valueOf(i));
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        long j2 = j;
+                        jha jhaVar2 = jhaVar;
+                        switch (b2) {
+                            case 0:
+                                jhaVar2.e = SystemClock.elapsedRealtime();
+                                jhaVar2.c = false;
+                                if (j2 == -1) {
+                                    jhaVar2.d = false;
+                                    jhaVar2.b = 0L;
+                                } else {
+                                    jhaVar2.b = j2;
+                                    jhaVar2.d = true;
+                                }
+                                ep7.e().k(282, jhaVar2);
+                                return;
+                            default:
+                                jhaVar2.e = SystemClock.elapsedRealtime();
+                                jhaVar2.c = false;
+                                if (j2 == -1) {
+                                    jhaVar2.d = false;
+                                    jhaVar2.b = 0L;
+                                } else {
+                                    jhaVar2.b = j2;
+                                    jhaVar2.d = true;
+                                }
+                                ep7.e().k(282, jhaVar2);
+                                return;
+                        }
+                    }
+                });
+                return;
             default:
-                if (qz8Var.P) {
-                    if (i == 1) {
-                        return nd6.a0("FootsShort", null, 2131750529, 250);
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        long j2 = j;
+                        jha jhaVar2 = jhaVar;
+                        switch (b2) {
+                            case 0:
+                                jhaVar2.e = SystemClock.elapsedRealtime();
+                                jhaVar2.c = false;
+                                if (j2 == -1) {
+                                    jhaVar2.d = false;
+                                    jhaVar2.b = 0L;
+                                } else {
+                                    jhaVar2.b = j2;
+                                    jhaVar2.d = true;
+                                }
+                                ep7.e().k(282, jhaVar2);
+                                return;
+                            default:
+                                jhaVar2.e = SystemClock.elapsedRealtime();
+                                jhaVar2.c = false;
+                                if (j2 == -1) {
+                                    jhaVar2.d = false;
+                                    jhaVar2.b = 0L;
+                                } else {
+                                    jhaVar2.b = j2;
+                                    jhaVar2.d = true;
+                                }
+                                ep7.e().k(282, jhaVar2);
+                                return;
+                        }
                     }
-                    if (i > 1) {
-                        i--;
-                    }
-                    Locale locale = Locale.US;
-                    return mk9.k(i, ".");
-                } else if (i == 1) {
-                    return nd6.a0("MetersShort", null, 2131748164, 50);
-                } else {
-                    if (i > 1) {
-                        i--;
-                    }
-                    return nd6.a0("MetersShort", null, 2131748164, Integer.valueOf(i * 100));
-                }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void e(ns7 ns7Var, int i) {
-        qz8 qz8Var = this.b;
-        try {
-            qz8Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        qz8Var.c(true);
     }
 }

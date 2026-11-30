@@ -1,30 +1,18 @@
 package defpackage;
+public enum w8e implements pve {
+    LANDMARK_UNKNOWN(0),
+    LANDMARK_NONE(1),
+    LANDMARK_ALL(2),
+    LANDMARK_CONTOUR(3);
+    
+    public final byte a;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class w8e extends w9f {
-    public final ufb a = new ufb((byte) 16);
+    w8e(int i) {
+        this.a = i;
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        ufb ufbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ufbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) ufbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
-        }
-        List<Throwable> list = (List) concurrentHashMap.get(new l8e(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+    public final String toString() {
+        return "<" + w8e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

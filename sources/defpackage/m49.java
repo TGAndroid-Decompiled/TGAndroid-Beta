@@ -1,61 +1,206 @@
 package defpackage;
-public final class m49 extends kk6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
 
-    public m49(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length >= i3) {
-            byte[] bArr = new byte[i3];
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr[i4];
-                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
+import android.widget.ImageView;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.ImageReceiver;
+public class m49 extends ImageView {
+    public HashMap a;
+    public j49 b;
+    public k49 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Integer h;
+    public boolean n;
+
+    public final void a() {
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.stop();
+        }
+        k49 k49Var = this.c;
+        if (k49Var != null) {
+            k49Var.K();
+            this.c = null;
+        }
+        this.b = null;
+        setImageDrawable(null);
+    }
+
+    public final boolean b() {
+        j49 j49Var = this.b;
+        if (j49Var != null && j49Var.l0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d() {
+        j49 j49Var = this.b;
+        if (j49Var != null || this.c != null) {
+            this.f = true;
+            if (this.e) {
+                if (j49Var != null) {
+                    j49Var.start();
+                }
+                k49 k49Var = this.c;
+                if (k49Var != null) {
+                    k49Var.w0(false);
+                }
             }
-            this.c = bArr;
-            this.d = i;
-            this.e = i2;
+        }
+    }
+
+    public final void e(int i, int i2, int i3) {
+        f(i, i2, i3, null);
+    }
+
+    public final void f(int i, int i2, int i3, int[] iArr) {
+        setAnimation(new j49(i, gl.M(i2), gl.M(i3), false, iArr));
+    }
+
+    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m49.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
+    }
+
+    public j49 getAnimatedDrawable() {
+        return this.b;
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.c;
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.a = hashMap;
+        }
+        hashMap.put(str, Integer.valueOf(i));
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.L(i, str);
+        }
+    }
+
+    public final void i() {
+        j49 j49Var = this.b;
+        if (j49Var != null || this.c != null) {
+            this.f = false;
+            if (this.e) {
+                if (j49Var != null) {
+                    j49Var.stop();
+                }
+                k49 k49Var = this.c;
+                if (k49Var != null) {
+                    k49Var.x0();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        k49 k49Var = this.c;
+        if (k49Var != null) {
+            k49Var.I();
+            if (this.f) {
+                this.c.w0(false);
+            }
+        }
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.setCallback(this);
+            if (this.f) {
+                this.b.start();
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.stop();
+        }
+        k49 k49Var = this.c;
+        if (k49Var != null) {
+            k49Var.K();
+        }
+    }
+
+    public void setAnimation(j49 j49Var) {
+        if (this.b == j49Var) {
             return;
         }
-        no5.i("Pixel array length is less than width * height");
-        throw null;
-    }
-
-    @Override
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
+        k49 k49Var = this.c;
+        if (k49Var != null) {
+            k49Var.K();
+            this.c = null;
         }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
+        this.b = j49Var;
+        j49Var.M(this);
+        if (this.d) {
+            this.b.F(1);
         }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
+        HashMap hashMap = this.a;
+        if (hashMap != null) {
+            this.b.a0 = true;
+            for (Map.Entry entry : hashMap.entrySet()) {
+                j49 j49Var2 = this.b;
+                Integer num = (Integer) entry.getValue();
+                num.getClass();
+                j49Var2.s.put((String) entry.getKey(), num);
+                j49Var2.B();
             }
-            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-            return bArr;
+            this.b.j();
         }
-        no5.i(mk9.k(i, "Requested row is outside the image: "));
-        return null;
+        this.b.E(true);
+        setImageDrawable(this.b);
+    }
+
+    public void setAutoRepeat(boolean z) {
+        this.d = z;
+    }
+
+    @Override
+    public void setImageResource(int i) {
+        super.setImageResource(i);
+        this.b = null;
+    }
+
+    public void setLayerNum(Integer num) {
+        this.h = num;
+        k49 k49Var = this.c;
+        if (k49Var != null) {
+            k49Var.m0(num.intValue());
+        }
+    }
+
+    public void setOnAnimationEndListener(Runnable runnable) {
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.u0 = runnable;
+        }
+    }
+
+    public void setOnlyLastFrame(boolean z) {
+        this.n = z;
+    }
+
+    public void setProgress(float f) {
+        j49 j49Var = this.b;
+        if (j49Var != null) {
+            j49Var.O(true, f);
+        }
+    }
+
+    public void c() {
     }
 }

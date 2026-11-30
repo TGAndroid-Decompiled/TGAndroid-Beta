@@ -1,31 +1,43 @@
 package defpackage;
-public abstract class mle {
-    public static final Object a(long j, fy2 fy2Var) {
-        if (j > 0) {
-            xb1 xb1Var = new xb1(1, hte.a(fy2Var));
-            xb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(xb1Var.e).b(j, xb1Var);
-            }
-            Object q = xb1Var.q();
-            if (q == bz2.a) {
-                return q;
-            }
-        }
-        return icc.a;
-    }
 
-    public static final ff3 b(sy2 sy2Var) {
-        ff3 ff3Var;
-        qy2 qy2Var = sy2Var.get(yk2.b);
-        if (qy2Var instanceof ff3) {
-            ff3Var = (ff3) qy2Var;
-        } else {
-            ff3Var = null;
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class mle {
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.F()) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = sn3.a;
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            sn3.b(linkedHashMap, context);
+            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
+            }
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.N((String) obj2) != null) {
+                    return true;
+                }
+            }
         }
-        if (ff3Var == null) {
-            return jc3.a;
-        }
-        return ff3Var;
+        return false;
     }
 }

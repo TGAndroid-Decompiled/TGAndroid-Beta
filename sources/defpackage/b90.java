@@ -1,43 +1,31 @@
 package defpackage;
 public final class b90 {
-    public String a;
+    public long a;
     public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public n90 j;
-    public i90 k;
-    public f90 l;
-    public byte m;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
     public final c90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new c90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new c90(str, this.e, this.c, this.a, this.d);
         }
         StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
         if (this.b == null) {
-            sb.append(" gmpAppId");
+            sb.append(" symbol");
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
         }
-        if (this.d == null) {
-            sb.append(" installationUuid");
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
         }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        okb.g(ht2.o("Missing required properties:", sb));
+        wtb.i(ks2.o("Missing required properties:", sb));
         return null;
     }
 }

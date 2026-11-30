@@ -1,36 +1,35 @@
 package defpackage;
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-public final class bs2 implements kz8 {
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bs2 implements RequestDelegate {
     public final byte a;
+    public final ConferenceCall b;
+    public final long c;
 
-    public bs2(byte b) {
+    public bs2(ConferenceCall conferenceCall, long j, byte b) {
         this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
     @Override
-    public final Object get() {
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
             case 0:
-                return Collections.EMPTY_SET;
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                return;
             case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                f46 f46Var = ExecutorsRegistrar.a;
-                return new kf3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new x63("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                f46 f46Var2 = ExecutorsRegistrar.a;
-                return new kf3(Executors.newCachedThreadPool(new x63("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                f46 f46Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new x63("Firebase Scheduler", 0, null));
-            case 5:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                return;
             default:
-                return null;
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                return;
         }
     }
 }

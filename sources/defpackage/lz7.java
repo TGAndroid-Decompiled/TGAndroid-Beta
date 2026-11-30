@@ -1,46 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class lz7 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float U;
-    public float V;
-    public final v51 W;
-    public boolean a0;
+public final class lz7 extends tu3 {
+    public final byte i2;
 
-    public lz7(mz7 mz7Var, Context context) {
-        super(context, mz7Var.w1);
-        this.W = new v51(this);
-        this.a0 = true;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.W.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.U, this.V);
-        }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
-        }
+    public lz7(Context context, byte b) {
+        super(context);
+        this.i2 = b;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        v51 v51Var = this.W;
-        if (action == 0) {
-            this.U = motionEvent.getX();
-            this.V = motionEvent.getY();
-            v51Var.c(this.a0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            v51Var.c(false);
+        byte b = this.i2;
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i2) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,32 +1,29 @@
 package defpackage;
-public final class v3c implements Runnable {
-    public final byte a;
-    public final m4c b;
 
-    public v3c(m4c m4cVar, byte b) {
+import android.animation.ValueAnimator;
+public final class v3c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final x3c b;
+
+    public v3c(x3c x3cVar, byte b) {
         this.a = b;
-        this.b = m4cVar;
+        this.b = x3cVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        m4c m4cVar = this.b;
+        x3c x3cVar = this.b;
         switch (b) {
             case 0:
-                if (m4cVar.i()) {
-                    m4cVar.j();
-                    return;
-                }
+                sm4 sm4Var = x3cVar.f;
+                sm4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                sm4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                sm4Var.invalidate();
                 return;
             default:
-                c4c c4cVar = m4cVar.K;
-                c4cVar.B1(true);
-                a4c a4cVar = m4cVar.y;
-                a4cVar.B1(true);
-                m4cVar.N.a(true, true);
-                hm.V3(a4cVar);
-                hm.V3(c4cVar);
+                x3cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x3cVar.h();
                 return;
         }
     }

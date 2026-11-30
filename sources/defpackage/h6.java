@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class h6 implements st7, fe, l05 {
+public final class h6 implements it7, ed, pz4 {
     public final byte a;
     public final e b;
 
@@ -12,18 +12,18 @@ public final class h6 implements st7, fe, l05 {
     }
 
     @Override
-    public final t5d R(View view, t5d t5dVar) {
+    public final i5d S(View view, i5d i5dVar) {
         byte b = this.a;
-        return this.b.onInsetsInternal(view, t5dVar);
+        return this.b.onInsetsInternal(view, i5dVar);
     }
 
     @Override
-    public final int i() {
-        return this.b.getThemedColor(brb.a7);
+    public final int h() {
+        return this.b.getThemedColor(pqb.a7);
     }
 
     @Override
-    public final void v(defpackage.ie r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h6.v(ie, int):void");
+    public final void w(defpackage.hd r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h6.w(hd, int):void");
     }
 }

@@ -26,8 +26,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(nq6 nq6Var, String str, String str2, String str3, ArrayList<ohc> arrayList, dq6 dq6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, yab yabVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(nq6Var, str, str2, str3, arrayList, dq6Var, i, i2, i3, i4, i5, f, z, num, num2, yabVar, convertVideoParams);
+    public OutputSurface(tp6 tp6Var, String str, String str2, String str3, ArrayList<dhc> arrayList, jp6 jp6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, qab qabVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(tp6Var, str, str2, str3, arrayList, jp6Var, i, i2, i3, i4, i5, f, z, num, num2, qabVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());
@@ -42,7 +42,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         if (EGL14.eglGetError() == 12288) {
             return;
         }
-        qj4.k(b10.i("EGL error encountered (see log) at: ", str));
+        uj4.l(b00.i("EGL error encountered (see log) at: ", str));
     }
 
     public void awaitNewImage() {
@@ -111,7 +111,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         try {
             return GLES20.glGetString(7939).contains("GL_EXT_YUV_target");
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
             return false;
         }
     }

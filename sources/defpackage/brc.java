@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class brc extends AnimatorListenerAdapter {
-    public final bd2 a;
-    public final n22 b;
-    public final crc c;
+import android.media.VolumeProvider;
+public final class brc extends VolumeProvider {
+    public final xy3 a;
 
-    public brc(crc crcVar, bd2 bd2Var, n22 n22Var) {
-        this.c = crcVar;
-        this.a = bd2Var;
-        this.b = n22Var;
+    public brc(xy3 xy3Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = xy3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        n22 n22Var = this.b;
-        crc crcVar = this.c;
-        ((ArrayList) n22Var.c).remove(crcVar);
-        n22Var.a();
-        ((ViewGroup) n22Var.d).invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = crcVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
-        }
+    public final void onAdjustVolume(int i) {
+        xy3 xy3Var = this.a;
+        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        xy3 xy3Var = this.a;
+        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 0));
     }
 }

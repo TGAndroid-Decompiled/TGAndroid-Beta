@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class cib {
+public interface cib {
+    Object get();
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public interface r7d extends u7d {
+public abstract class r7d extends h7d implements s7d {
+    public static final int i = 0;
 }

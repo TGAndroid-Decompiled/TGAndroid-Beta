@@ -1,115 +1,34 @@
 package defpackage;
+public enum xh7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
-public final class xh7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
-
-    public static String b(oj4 oj4Var) {
-        oj4Var.a();
-        dk4 dk4Var = oj4Var.c;
-        String str = dk4Var.e;
-        if (str != null) {
-            return str;
-        }
-        oj4Var.a();
-        String str2 = dk4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    xh7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
+    public final int a(ogc ogcVar) {
+        char c;
+        byte b = ogcVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
+        } else {
+            c = 2;
         }
-        return this.c;
-    }
-
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
-    }
-
-    public final PackageInfo d(String str) {
-        try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
-    }
-
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
-                } else {
-                    if (!bze.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
-                        this.a = (byte) 2;
-                        b = 2;
-                    } else {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (bze.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                }
-            }
-        }
-        if (b != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
-        }
+        return this.a[c];
     }
 }

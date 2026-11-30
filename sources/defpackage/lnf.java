@@ -1,21 +1,32 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum lnf {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(wlf.class, wlf.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class lnf {
+    public static final hnf a = new Object();
+    public static final jnf b = new Object();
 
-    lnf(Class cls, Serializable serializable) {
-        this.a = cls;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) tof.g(obj, j);
+        if (list instanceof fnf) {
+            unmodifiableList = ((fnf) list).zzd();
+        } else if (!hnf.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof cof) && (list instanceof qmf)) {
+                ykf ykfVar = (ykf) ((qmf) list);
+                boolean z = ykfVar.a;
+                if (z && z) {
+                    ykfVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
+        }
+        tof.i(obj, j, unmodifiableList);
     }
+
+    public abstract void b(long j, Object obj, Object obj2);
 }

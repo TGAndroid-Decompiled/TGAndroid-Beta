@@ -1,51 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class ik4 {
-    public static ek4 a;
+import java.util.concurrent.CountDownLatch;
+public final class ik4 {
+    public final CountDownLatch a;
+    public cz2 b = null;
 
-    public static defpackage.mi0 a(android.content.Context r8, defpackage.xgc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ik4.a(android.content.Context, xgc):mi0");
+    public ik4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ik4) {
+                ik4 ik4Var = (ik4) obj;
+                if (!this.a.equals(ik4Var.a) || !us5.a(this.b, ik4Var.b)) {
+                    return false;
+                }
+                return true;
             }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            fd4.g(e, true);
-            return -1;
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        cz2 cz2Var = this.b;
+        if (cz2Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = cz2Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

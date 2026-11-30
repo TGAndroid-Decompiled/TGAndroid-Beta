@@ -1,25 +1,37 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class mva implements DialogInterface.OnDismissListener {
+import android.view.View;
+public final class mva implements View.OnClickListener {
     public final byte a;
-    public final sxa b;
+    public final kxa b;
 
-    public mva(sxa sxaVar, byte b) {
+    public mva(kxa kxaVar, byte b) {
         this.a = b;
-        this.b = sxaVar;
+        this.b = kxaVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onClick(View view) {
         byte b = this.a;
-        sxa sxaVar = this.b;
+        kxa kxaVar = this.b;
         switch (b) {
             case 0:
-                sxaVar.f2.setLoading(false);
+                kxaVar.e2();
+                return;
+            case 1:
+                kxaVar.onBackPressed();
+                return;
+            case 2:
+                kxaVar.U1(false);
+                return;
+            case 3:
+                kxaVar.g2();
+                return;
+            case 4:
+                kxaVar.onBackPressed();
                 return;
             default:
-                sxaVar.f2.setLoading(false);
+                kxaVar.Y1();
                 return;
         }
     }

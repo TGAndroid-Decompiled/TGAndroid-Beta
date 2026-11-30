@@ -1,30 +1,53 @@
 package defpackage;
 
-import androidx.appcompat.widget.SearchView;
-public final class mz9 implements Runnable {
-    public final byte a;
-    public final SearchView b;
+import android.app.Activity;
+public final class mz9 extends o5b {
+    public final byte L;
+    public final kj3 M;
 
-    public mz9(SearchView searchView, byte b) {
-        this.a = b;
-        this.b = searchView;
+    public mz9(kj3 kj3Var, Activity activity, pl4 pl4Var, byte b) {
+        super(activity, pl4Var, 1, null);
+        this.L = b;
+        this.M = kj3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SearchView searchView = this.b;
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        kj3 kj3Var = this.M;
         switch (b) {
             case 0:
-                searchView.r();
-                return;
-            default:
-                c63 c63Var = searchView.i0;
-                if (c63Var instanceof gib) {
-                    c63Var.b(null);
+                if (kj3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
                     return;
                 }
-                return;
+            case 1:
+                if (kj3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 2:
+                if (kj3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            default:
+                if (kj3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
         }
     }
 }

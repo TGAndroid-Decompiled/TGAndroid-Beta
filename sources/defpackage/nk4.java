@@ -1,36 +1,22 @@
 package defpackage;
 
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.attribute.FileAttribute;
+import java.io.Serializable;
 public final class nk4 {
-    public static w93 a(lba lbaVar, ha9 ha9Var, dy2 dy2Var, us4 us4Var) {
-        c44 c44Var = c44.a;
-        try {
-            System.loadLibrary("datastore_shared_counter");
-            return new w93(new ee4(lbaVar, new t93(dy2Var, (byte) 1), us4Var), an2.a(new ij1(c44Var, null, (byte) 3)), ha9Var, dy2Var);
-        } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new w93(new ee4(lbaVar, ce4.c, us4Var), an2.a(new ij1(c44Var, null, (byte) 3)), ha9Var, dy2Var);
-        }
-    }
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    public static void b(File file) {
-        File parentFile = file.getParentFile();
-        if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && pt5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                bh.f(parentFile, "Failed to delete conflicting file: ");
-            } else if (!parentFile.isDirectory()) {
-                if (Build.VERSION.SDK_INT >= 26) {
-                    try {
-                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
-                    } catch (Exception e) {
-                        throw new IOException("Failed to create directory: " + parentFile, e);
-                    }
-                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
-                    bh.f(parentFile, "Failed to create directory: ");
-                }
+    public final void a(ty5 ty5Var, boolean z) {
+        ib5 ib5Var = (ib5) this.d;
+        if (((ty5) this.c) != ty5Var) {
+            gl.r(ib5Var);
+            this.c = ty5Var;
+            if (z) {
+                ((q5d) this.b).a(ty5Var);
+            }
+            if (ty5Var == ty5.b || ty5Var == ty5.c) {
+                gl.e3(ib5Var, this.a);
             }
         }
     }

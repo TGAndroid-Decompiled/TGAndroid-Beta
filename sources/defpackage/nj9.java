@@ -1,52 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class nj9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final mn b = new mn(new j89(this, (byte) 9), 420, r53.h, 0);
-    public int d = 255;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+public final class nj9 implements Runnable {
+    public final byte a;
+    public final so9 b;
 
-    public nj9(int i) {
-        a(i);
-    }
-
-    public final void a(int i) {
-        this.a.setColor(i);
+    public nj9(so9 so9Var, byte b) {
+        this.a = b;
+        this.b = so9Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.b.d(this.c);
-        if (d <= 0.0f) {
-            return;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.w();
+                return;
+            default:
+                so9 so9Var = this.b;
+                so9Var.H = null;
+                mk0 mk0Var = so9Var.y;
+                if (mk0Var != null) {
+                    TL_iv.PageBlock pageBlock = mk0Var.b;
+                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                        String obj = so9Var.f.getText().toString();
+                        if (!obj.equals(so9Var.I)) {
+                            mk0 mk0Var2 = so9Var.y;
+                            String str = ((TL_iv.pageBlockPreformatted) mk0Var2.b).language;
+                            int i = so9Var.J + 1;
+                            so9Var.J = i;
+                            ip2 ip2Var = new ip2(so9Var, i, mk0Var2, obj, (byte) 6);
+                            bp8 bp8Var = vk2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = bp8.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                vk2.a.d(spannableString.toString(), b, new w72(spannableString, ip2Var, (byte) 8));
+                                return;
+                            } else {
+                                gl.d3(new la2(ip2Var, spannableString, (byte) 20));
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * d));
-        paint.setShadowLayer(hm.L(12.0f) * d, 0.0f, hm.L(3.0f), brb.p1(d, 805306368));
-        Rect bounds = getBounds();
-        float L = hm.L(8.0f) * d;
-        float L2 = hm.L(0.0f) * d;
-        float L3 = hm.L(12.0f) * d;
-        canvas.drawRoundRect(bounds.left + L, bounds.top + L2, bounds.right - L, (hm.L(6.0f) * d) + (bounds.bottom - L2), L3, L3, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

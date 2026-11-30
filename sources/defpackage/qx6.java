@@ -1,10 +1,15 @@
 package defpackage;
-public final class qx6 {
-    public final Object a;
-    public final byte b;
 
-    public qx6(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+import android.os.Build;
+import android.os.Bundle;
+public final class qx6 {
+    public byte a = 1;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public Bundle e;
+
+    public qx6() {
+        this.b = Build.VERSION.SDK_INT >= 30;
     }
 }

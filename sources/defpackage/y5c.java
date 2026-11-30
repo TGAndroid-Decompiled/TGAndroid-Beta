@@ -1,31 +1,18 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class y5c implements Iterator {
-    public final Iterator a;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class y5c extends i6c {
+    public final Runnable T1;
 
-    public y5c(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    public y5c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.T1 = runnable;
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void dismiss() {
+        super.dismiss();
+        this.T1.run();
     }
 }

@@ -1,16 +1,6 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class etb extends n7 {
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-    }
+import org.telegram.tgnet.TLRPC;
+public interface etb {
+    void a(TLRPC.WallPaper wallPaper);
 }

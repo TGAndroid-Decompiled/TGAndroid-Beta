@@ -9,15 +9,15 @@ public class TelegramConnectionService extends ConnectionService {
     @Override
     public void onCreate() {
         super.onCreate();
-        if (f21.a) {
-            fd4.l("ConnectionService created");
+        if (g11.a) {
+            yc4.l("ConnectionService created");
         }
     }
 
     @Override
     public Connection onCreateIncomingConnection(PhoneAccountHandle phoneAccountHandle, ConnectionRequest connectionRequest) {
-        if (f21.a) {
-            fd4.b("onCreateIncomingConnection ");
+        if (g11.a) {
+            yc4.b("onCreateIncomingConnection ");
         }
         Bundle extras = connectionRequest.getExtras();
         if (extras.getInt("call_type") == 1) {
@@ -33,8 +33,8 @@ public class TelegramConnectionService extends ConnectionService {
 
     @Override
     public void onCreateIncomingConnectionFailed(PhoneAccountHandle phoneAccountHandle, ConnectionRequest connectionRequest) {
-        if (f21.a) {
-            fd4.d("onCreateIncomingConnectionFailed ");
+        if (g11.a) {
+            yc4.d("onCreateIncomingConnectionFailed ");
         }
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().callFailedFromConnectionService();
@@ -43,8 +43,8 @@ public class TelegramConnectionService extends ConnectionService {
 
     @Override
     public Connection onCreateOutgoingConnection(PhoneAccountHandle phoneAccountHandle, ConnectionRequest connectionRequest) {
-        if (f21.a) {
-            fd4.b("onCreateOutgoingConnection ");
+        if (g11.a) {
+            yc4.b("onCreateOutgoingConnection ");
         }
         Bundle extras = connectionRequest.getExtras();
         if (extras.getInt("call_type") == 1) {
@@ -60,8 +60,8 @@ public class TelegramConnectionService extends ConnectionService {
 
     @Override
     public void onCreateOutgoingConnectionFailed(PhoneAccountHandle phoneAccountHandle, ConnectionRequest connectionRequest) {
-        if (f21.a) {
-            fd4.d("onCreateOutgoingConnectionFailed ");
+        if (g11.a) {
+            yc4.d("onCreateOutgoingConnectionFailed ");
         }
         if (VoIPService.getSharedInstance() != null) {
             VoIPService.getSharedInstance().callFailedFromConnectionService();
@@ -71,8 +71,8 @@ public class TelegramConnectionService extends ConnectionService {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        if (f21.a) {
-            fd4.l("ConnectionService destroyed");
+        if (g11.a) {
+            yc4.l("ConnectionService destroyed");
         }
     }
 }

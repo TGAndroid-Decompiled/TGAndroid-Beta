@@ -1,129 +1,25 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class lxd extends LinkedHashMap {
-    public static final lxd b;
-    public boolean a = true;
-
-    static {
-        lxd lxdVar = new lxd();
-        b = lxdVar;
-        lxdVar.a = false;
-    }
-
-    public static int c(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = erd.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof hfe)) {
-            return obj.hashCode();
-        } else {
-            w3d.b();
-            return 0;
-        }
-    }
-
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        w3d.b();
-    }
-
-    @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
+public final class lxd {
+    public static ywd a(Object obj, Object obj2) {
+        ywd ywdVar = (ywd) obj;
+        ywd ywdVar2 = (ywd) obj2;
+        if (!ywdVar2.isEmpty()) {
+            if (!ywdVar.a) {
+                if (ywdVar.isEmpty()) {
+                    ywdVar = new ywd();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(ywdVar);
+                    linkedHashMap.a = true;
+                    ywdVar = linkedHashMap;
                 }
-                return false;
             }
-            return true;
+            ywdVar.b();
+            if (!ywdVar2.isEmpty()) {
+                ywdVar.putAll(ywdVar2);
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += c(entry.getKey()) ^ c(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = erd.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = erd.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+        return ywdVar;
     }
 }

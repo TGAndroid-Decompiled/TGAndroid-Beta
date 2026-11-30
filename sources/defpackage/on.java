@@ -1,48 +1,147 @@
 package defpackage;
 
-import android.view.View;
-public final class on implements x86, eg3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Arrays;
+public final class on {
+    public int[] a;
+    public int b;
+    public int c;
+    public int d;
 
-    public on(View view) {
-        this.a = view;
+    public on(int[] iArr) {
+        this.b = pdc.t0;
+        this.c = -1;
+        this.d = -1;
+        this.a = iArr;
     }
 
-    @Override
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    public final void a(int i) {
+        int[] iArr = this.a;
+        int i2 = this.c;
+        iArr[i2] = i;
+        int i3 = (i2 + 1) & this.d;
+        this.c = i3;
+        int i4 = this.b;
+        if (i3 == i4) {
+            int length = iArr.length;
+            int i5 = length - i4;
+            int i6 = length << 1;
+            int[] iArr2 = new int[i6];
+            System.arraycopy(iArr, i4, iArr2, 0, i5);
+            System.arraycopy(this.a, 0, iArr2, i5, this.b);
+            this.a = iArr2;
+            this.b = 0;
+            this.c = length;
+            this.d = i6 - 1;
         }
-        this.c = false;
     }
 
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof on) {
-            return this.a.equals(((on) obj).a);
+    public final void b(int i, int i2) {
+        if (i >= 0) {
+            if (i2 >= 0) {
+                int i3 = this.d;
+                int i4 = i3 << 1;
+                int[] iArr = this.a;
+                if (iArr == null) {
+                    int[] iArr2 = new int[4];
+                    this.a = iArr2;
+                    Arrays.fill(iArr2, -1);
+                } else if (i4 >= iArr.length) {
+                    int[] iArr3 = new int[i3 << 2];
+                    this.a = iArr3;
+                    System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
+                }
+                int[] iArr4 = this.a;
+                iArr4[i4] = i;
+                iArr4[i4 + 1] = i2;
+                this.d++;
+                return;
+            }
+            kr5.i("Pixel distance must be non-negative");
+            return;
         }
-        return false;
+        kr5.i("Layout positions must be non-negative");
     }
 
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    public final void c(RecyclerView recyclerView, boolean z) {
+        boolean z2;
+        int i;
+        this.d = 0;
+        int[] iArr = this.a;
+        int i2 = -1;
+        if (iArr != null) {
+            Arrays.fill(iArr, -1);
+        }
+        y99 y99Var = recyclerView.y;
+        if (recyclerView.x != null && y99Var != null && y99Var.h) {
+            if (z) {
+                if (!recyclerView.d.g()) {
+                    int b = recyclerView.x.b();
+                    a66 a66Var = (a66) y99Var;
+                    z56 z56Var = a66Var.B;
+                    if (z56Var != null && (i = z56Var.a) >= 0) {
+                        z2 = z56Var.c;
+                    } else {
+                        a66Var.e1();
+                        z2 = a66Var.v;
+                        i = a66Var.y;
+                        if (i == -1) {
+                            i = z2 ? b - 1 : 0;
+                        }
+                    }
+                    if (!z2) {
+                        i2 = 1;
+                    }
+                    for (int i3 = 0; i3 < a66Var.E && i >= 0 && i < b; i3++) {
+                        b(i, 0);
+                        i += i2;
+                    }
+                }
+            } else if (!recyclerView.b0()) {
+                int i4 = this.b;
+                int i5 = this.c;
+                ka9 ka9Var = recyclerView.v0;
+                a66 a66Var2 = (a66) y99Var;
+                if (a66Var2.o) {
+                    i4 = i5;
+                }
+                if (a66Var2.r() != 0 && i4 != 0) {
+                    a66Var2.F0();
+                    if (i4 > 0) {
+                        i2 = 1;
+                    }
+                    a66Var2.l1(i2, Math.abs(i4), true, ka9Var);
+                    a66Var2.z0(ka9Var, a66Var2.p, this);
+                }
+            }
+            int i6 = this.d;
+            if (i6 > y99Var.i) {
+                y99Var.i = i6;
+                y99Var.j = z;
+                recyclerView.b.m();
+            }
+        }
     }
 
-    @Override
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
+    public final void d() {
+        int[] iArr = this.a;
+        int i = pdc.t0;
+        if (this.b != i) {
+            ep7.f(i).j(this.c);
+            this.c = -1;
+            this.b = i;
+        }
+        this.c = ep7.f(i).p(iArr, this.c, true);
+        this.d = ep7.e().p(iArr, this.d, true);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void e() {
+        ep7.f(this.b).j(this.c);
+        ep7.e().j(this.d);
+    }
+
+    public on() {
+        this.d = 7;
+        this.a = new int[8];
     }
 }

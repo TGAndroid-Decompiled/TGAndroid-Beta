@@ -1,42 +1,127 @@
 package defpackage;
-public final class rcc extends hd3 {
-    public final scc F;
 
-    public rcc(scc sccVar) {
-        this.F = sccVar;
+import sun.misc.Unsafe;
+public final class rcc extends tcc {
+    public final byte b;
+
+    public rcc(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
     @Override
-    public final void M() {
-        scc sccVar = this.F;
-        if (sccVar.e1()) {
-            sccVar.invalidate();
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (ucc.g) {
+                    return ucc.e(j, obj);
+                }
+                if (((byte) ((ucc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (ucc.g) {
+                    return ucc.e(j, obj);
+                }
+                if (((byte) ((ucc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
         }
-        sccVar.H1();
     }
 
     @Override
-    public final void O() {
-        scc sccVar = this.F;
-        if (sccVar.e1()) {
-            sccVar.invalidate();
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
         }
-        sccVar.H1();
     }
 
     @Override
-    public final void P(xa9 xa9Var) {
-        scc sccVar = this.F;
-        sccVar.invalidate();
-        sccVar.H1();
-    }
-
-    @Override
-    public final void Q() {
-        scc sccVar = this.F;
-        if (sccVar.e1()) {
-            sccVar.invalidate();
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
         }
-        sccVar.H1();
+    }
+
+    @Override
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (ucc.g) {
+                    ucc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ucc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (ucc.g) {
+                    ucc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ucc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (ucc.g) {
+                    ucc.k(j, obj, b);
+                    return;
+                } else {
+                    ucc.l(j, obj, b);
+                    return;
+                }
+            default:
+                if (ucc.g) {
+                    ucc.k(j, obj, b);
+                    return;
+                } else {
+                    ucc.l(j, obj, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

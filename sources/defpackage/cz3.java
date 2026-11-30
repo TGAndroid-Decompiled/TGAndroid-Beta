@@ -1,11 +1,18 @@
 package defpackage;
+public final class cz3 extends fn8 {
+    @Override
+    public final void invalidate() {
+        if (qj5.b(this)) {
+            return;
+        }
+        super.invalidate();
+    }
 
-import java.util.ArrayList;
-public final class cz3 extends oz3 {
-    public final qz3 h;
-
-    public cz3(qz3 qz3Var, int i, ArrayList arrayList) {
-        super(qz3Var, i, arrayList);
-        this.h = qz3Var;
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (qj5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

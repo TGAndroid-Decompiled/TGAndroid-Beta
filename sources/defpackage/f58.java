@@ -1,80 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.p;
-public final class f58 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public qsa c;
-    public final p d;
+import org.telegram.tgnet.tl.TL_stars;
+public final class f58 implements zec {
+    public final byte a;
+    public final TL_stars.TL_starGiftUnique b;
+    public final long c;
+    public final ap7 d;
+    public final Object e;
+    public final Object f;
 
-    public f58(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        float f2;
-        qsa qsaVar = this.c;
-        if (qsaVar != null) {
-            qsaVar.d();
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z2) {
-            float f3 = this.b;
-            if (f3 == f) {
-                return;
-            }
-            qsa qsaVar2 = new qsa(new bm4(f3 * 100.0f));
-            rsa rsaVar = new rsa(f * 100.0f);
-            if (z) {
-                f2 = 500.0f;
-            } else {
-                f2 = 650.0f;
-            }
-            rsaVar.b(f2);
-            rsaVar.a(1.0f);
-            qsaVar2.m = rsaVar;
-            this.c = qsaVar2;
-            qsaVar2.b(new h20(this, (byte) 11));
-            this.c.a(new hx0(this, (byte) 6));
-            this.c.h();
-            return;
-        }
-        this.b = f;
-        TextView textView = this.d.V;
-        if (textView != null) {
-            textView.setAlpha((f * 0.2f) + 0.8f);
-        }
-        invalidate();
+    public f58(ap7 ap7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = ap7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int L;
-        super.onDraw(canvas);
-        int i = brb.O6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(brb.Vi);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        if (nd6.a0) {
-            L = getWidth() - hm.L(28.0f);
-        } else {
-            L = hm.L(28.0f);
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        byte b = this.a;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        ap7 ap7Var = this.d;
+        switch (b) {
+            case 0:
+                ((g68) ap7Var).G0((boolean[]) obj4, this.b, this.c, (c58) obj3, (nwa) obj, (m01) obj2);
+                return;
+            default:
+                kxa kxaVar = (kxa) ap7Var;
+                ex4 ex4Var = (ex4) obj3;
+                String str = (String) obj2;
+                ((m01) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    wva wvaVar = kxaVar.M2;
+                    if (wvaVar != null) {
+                        if (ex4Var != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        wvaVar.a(this.b, this.c, z);
+                    }
+                    if (ex4Var != null) {
+                        gl.d3(new xw4(ex4Var, (byte) 3));
+                        kxaVar.O0 = true;
+                    }
+                    kxaVar.dismiss();
+                    return;
+                }
+                return;
         }
-        canvas.drawCircle(L, -hm.L(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

@@ -1,125 +1,229 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class cw7 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public c97 f;
-    public vn7 h;
-    public scc n;
-    public boolean r;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+public final class cw7 extends es2 {
+    public final byte d;
 
-    public cw7(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
-    }
-
-    public final boolean Z() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() != 1 || ((zv7) arrayList.get(0)).a != 0 || ((zv7) arrayList.get(0)).b != 1439) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean a0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
-        }
-        if (!arrayList.isEmpty() && !Z() && ((zv7) b10.g(1, arrayList)).b >= Math.min(1438, this.d - 2)) {
-            return false;
-        }
-        return true;
+    public cw7(a66 a66Var, byte b) {
+        this.d = b;
+        this.a = Integer.MIN_VALUE;
+        this.c = new Rect();
+        this.b = a66Var;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231244);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 16));
-        FrameLayout frameLayout = new FrameLayout(context);
-        scc sccVar = new scc(this, new iv4(this, (byte) 24), new lh6(this, (byte) 27), null);
-        this.n = sccVar;
-        sccVar.t1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, dve.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override
-    public final u99 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        vn7 vn7Var = this.h;
-        if (vn7Var != null) {
-            vn7Var.run();
-        }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.r) {
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty()) {
-                arrayList.clear();
-                c97 c97Var = this.f;
-                if (c97Var != null) {
-                    c97Var.run();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
+    public final int a(View view) {
+        int x;
         int i;
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i2 = 0; i2 < this.n.getChildCount(); i2++) {
-                    View childAt = this.n.getChildAt(i2);
-                    if ((childAt instanceof xnb) && ((xnb) childAt).b == -1) {
-                        if (this.r) {
-                            i = brb.f6;
-                        } else {
-                            i = brb.e6;
-                        }
-                        asb.h(i, null, childAt);
-                    }
-                }
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
+        switch (this.d) {
+            case 0:
+                x = y99.x(view);
+                i = ((ViewGroup.MarginLayoutParams) ((z99) view.getLayoutParams())).rightMargin;
+                break;
+            default:
+                x = y99.v(view);
+                i = ((ViewGroup.MarginLayoutParams) ((z99) view.getLayoutParams())).bottomMargin;
+                break;
+        }
+        return x + i;
+    }
+
+    @Override
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                Rect rect = ((z99) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) z99Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var).rightMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                Rect rect2 = ((z99) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) z99Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).bottomMargin;
+                break;
+        }
+        return measuredWidth + i;
+    }
+
+    @Override
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                Rect rect = ((z99) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) z99Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var).bottomMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                Rect rect2 = ((z99) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) z99Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).rightMargin;
+                break;
+        }
+        return measuredHeight + i;
+    }
+
+    @Override
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                w = y99.w(view);
+                i = ((ViewGroup.MarginLayoutParams) ((z99) view.getLayoutParams())).leftMargin;
+                break;
+            default:
+                w = y99.y(view);
+                i = ((ViewGroup.MarginLayoutParams) ((z99) view.getLayoutParams())).topMargin;
+                break;
+        }
+        return w - i;
+    }
+
+    @Override
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).m;
+            default:
+                return ((a66) this.b).n;
         }
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                i = a66Var.m;
+                D = a66Var.D();
+                break;
+            default:
+                a66 a66Var2 = (a66) this.b;
+                i = a66Var2.n;
+                D = a66Var2.B();
+                break;
+        }
+        return i - D;
+    }
+
+    @Override
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).D();
+            default:
+                return ((a66) this.b).B();
+        }
+    }
+
+    @Override
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).k;
+            default:
+                return ((a66) this.b).l;
+        }
+    }
+
+    @Override
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).l;
+            default:
+                return ((a66) this.b).k;
+        }
+    }
+
+    @Override
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).C();
+            default:
+                return ((a66) this.b).I();
+        }
+    }
+
+    @Override
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                return (a66Var.m - a66Var.C()) - a66Var.D();
+            default:
+                return ((a66) this.b).J();
+        }
+    }
+
+    @Override
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((a66) this.b).K(view, rect);
+                return rect.right;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((a66) this.b).K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((a66) this.b).K(view, rect);
+                return rect.left;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((a66) this.b).K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((a66) this.b).b;
+                if (recyclerView != null) {
+                    int K = recyclerView.e.K();
+                    while (i2 < K) {
+                        recyclerView.e.J(i2).offsetLeftAndRight(i);
+                        i2++;
+                    }
+                    return;
+                }
+                return;
+            default:
+                RecyclerView recyclerView2 = ((a66) this.b).b;
+                if (recyclerView2 != null) {
+                    int K2 = recyclerView2.e.K();
+                    while (i2 < K2) {
+                        recyclerView2.e.J(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

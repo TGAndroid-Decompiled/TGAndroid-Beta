@@ -1,8 +1,10 @@
 package defpackage;
-public final class cg8 {
-    public final boolean a;
 
-    public cg8(boolean z) {
-        this.a = z;
-    }
+import android.view.TextureView;
+public interface cg8 {
+    TextureView D();
+
+    void J(y57 y57Var);
+
+    void k(y57 y57Var);
 }

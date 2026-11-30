@@ -1,14 +1,36 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
+import android.view.animation.Interpolator;
 public abstract class s4d {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
+
+    public s4d(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
+        }
+        return f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

@@ -1,40 +1,29 @@
 package defpackage;
+public final class pf6 implements ed {
+    public final byte a;
+    public final vi6 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pf6 extends c4 {
-    public static final Parcelable.Creator<pf6> CREATOR = new vcd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-
-    public pf6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public pf6(vi6 vi6Var, byte b) {
+        this.a = b;
+        this.b = vi6Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        m1f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        m1f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        m1f.s(parcel, r);
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        vi6 vi6Var = this.b;
+        switch (b) {
+            case 0:
+                vi6Var.b[vi6Var.a].d();
+                vi6Var.x1(true, true);
+                return;
+            default:
+                vi6Var.m0 = true;
+                if (vi6Var.a != 0) {
+                    vi6Var.I1(0, true, null, true);
+                    return;
+                }
+                return;
+        }
     }
 }

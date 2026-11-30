@@ -1,28 +1,25 @@
 package defpackage;
-
-import android.util.SparseArray;
 public final class tt3 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final SparseArray j;
+    public static final tt3 a;
+    public static final tt3 b;
+    public static final tt3 c;
+    public static final tt3[] d;
 
-    public tt3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = sparseArray;
+    static {
+        ?? r0 = new Enum("NONE", 0);
+        a = r0;
+        ?? r1 = new Enum("VERTICAL", 1);
+        b = r1;
+        ?? r3 = new Enum("FULL", 2);
+        c = r3;
+        d = new tt3[]{r0, r1, r3};
+    }
+
+    public static tt3 valueOf(String str) {
+        return (tt3) Enum.valueOf(tt3.class, str);
+    }
+
+    public static tt3[] values() {
+        return (tt3[]) d.clone();
     }
 }

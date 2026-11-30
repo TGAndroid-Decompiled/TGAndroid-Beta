@@ -1,88 +1,45 @@
 package defpackage;
-public final class fq3 extends hq3 implements cz2, fy2 {
-    public static final long n = fy.a.objectFieldOffset(fq3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile Object _reusableCancellableContinuation$volatile;
-    public final vy2 d;
-    public final gy2 e;
-    public Object f;
-    public final Object h;
-
-    public fq3(vy2 vy2Var, gy2 gy2Var) {
-        super(-1);
-        this.d = vy2Var;
-        this.e = gy2Var;
-        this.f = tac.a;
-        this.h = lld.b(gy2Var.getContext());
-    }
+public final class fq3 implements iy5 {
+    public static final fq3 a = new Object();
+    public static final to8 b = new to8("kotlin.Double", so8.c);
 
     @Override
-    public final cz2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override
-    public final sy2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override
-    public final Object i() {
-        Object obj = this.f;
-        this.f = tac.a;
-        return obj;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Object er2Var;
-        Throwable a = bh9.a(obj);
-        if (a == null) {
-            er2Var = obj;
+    public final void b(c30 c30Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        yj1 yj1Var = (yj1) ((o31) c30Var.b).c;
+        if (c30Var.a) {
+            c30Var.k(String.valueOf(doubleValue));
         } else {
-            er2Var = new er2(a, false);
+            yj1Var.c(String.valueOf(doubleValue));
         }
-        gy2 gy2Var = this.e;
-        sy2 context = gy2Var.getContext();
-        vy2 vy2Var = this.d;
-        if (vy2Var.d(context)) {
-            this.f = er2Var;
-            this.c = 0;
-            vy2Var.c(gy2Var.getContext(), this);
+        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
             return;
         }
-        d64 a2 = fub.a();
-        if (a2.c >= 4294967296L) {
-            this.f = er2Var;
-            this.c = 0;
-            lt ltVar = a2.e;
-            if (ltVar == null) {
-                ltVar = new lt();
-                a2.e = ltVar;
-            }
-            ltVar.addLast(this);
-            return;
-        }
-        a2.g(true);
-        try {
-            sy2 context2 = gy2Var.getContext();
-            Object c = lld.c(context2, this.h);
-            gy2Var.resumeWith(obj);
-            lld.a(context2, c);
-            do {
-            } while (a2.i());
-        } finally {
-            try {
-            } finally {
-            }
-        }
-    }
-
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + ta3.d(this.e) + ']';
+        Double valueOf = Double.valueOf(doubleValue);
+        String yj1Var2 = yj1Var.toString();
+        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) ete.b(-1, yj1Var2)));
     }
 
     @Override
-    public final fy2 d() {
-        return this;
+    public final Object c(vnf vnfVar) {
+        u4c u4cVar = (u4c) vnfVar.d;
+        String k = u4cVar.k();
+        try {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            Double valueOf = Double.valueOf(parseDouble);
+            u4c.m(u4cVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            u4c.m(u4cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
+        }
+    }
+
+    @Override
+    public final bba d() {
+        return b;
     }
 }

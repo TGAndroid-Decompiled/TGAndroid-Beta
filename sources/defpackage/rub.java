@@ -1,21 +1,43 @@
 package defpackage;
+public final class rub implements Runnable {
+    public final byte a;
+    public final avb b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class rub extends c4 {
-    public static final Parcelable.Creator<rub> CREATOR = new rpe((byte) 23);
-    public long a;
-    public long b;
+    public rub(avb avbVar, byte b) {
+        this.a = b;
+        this.b = avbVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        long j = this.a;
-        m1f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        m1f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        avb avbVar = this.b;
+        switch (b) {
+            case 0:
+                yub yubVar = avbVar.N;
+                if (yubVar != null) {
+                    long j = yubVar.a;
+                    if (j > 0) {
+                        avbVar.I = j;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                uub uubVar = avbVar.a;
+                if (uubVar != null) {
+                    uubVar.S1();
+                    return;
+                }
+                return;
+            default:
+                uub uubVar2 = avbVar.a;
+                if (uubVar2 != null) {
+                    uubVar2.V();
+                    return;
+                }
+                return;
+        }
     }
 }

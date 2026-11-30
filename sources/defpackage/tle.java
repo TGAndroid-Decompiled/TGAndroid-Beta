@@ -1,17 +1,12 @@
 package defpackage;
-public final class tle implements et7 {
-    public static final tle a = new Object();
-
-    static {
-        yqb.y(yqb.q(ksd.class, new crd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class tle {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof b23) {
+            return new b23(i1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof bw4) {
+            return new bw4(i1Var, str);
+        }
+        throw new Exception();
     }
 }

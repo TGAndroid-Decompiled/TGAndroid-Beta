@@ -1,164 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class we5 extends e implements kp7 {
-    public ve5 a;
-    public u99 b;
-    public g44 c;
-    public long d;
-    public boolean e;
-    public TLRPC.TL_chatInviteExported f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class we5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public final void Z(boolean z) {
-        this.e = true;
-        TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
-        tL_messages_exportChatInvite.peer = getMessagesController().k1(-this.d);
-        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_exportChatInvite, new t91((byte) 5, this, z)), this.classGuid);
-        ve5 ve5Var = this.a;
-        if (ve5Var != null) {
-            ve5Var.f();
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
+            return;
         }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.B6));
-        hashSet.add(Integer.valueOf(brb.b7));
-        hashSet.add(Integer.valueOf(brb.d7));
-        hashSet.add(Integer.valueOf(brb.i6));
-        hashSet.add(Integer.valueOf(brb.t8));
-        hashSet.add(Integer.valueOf(brb.A8));
-        hashSet.add(Integer.valueOf(brb.v8));
-        hashSet.add(Integer.valueOf(brb.s8));
-        hashSet.add(Integer.valueOf(brb.d6));
+    public final int b() {
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
+        }
+        this.d = true;
+        return 0;
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231244);
-        this.simpleActionBar.setTitle(nd6.M0(2131748871, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new qh2(this, (byte) 26));
-        this.a = new ve5(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        g44 g44Var = new g44(context, null);
-        this.c = g44Var;
-        g44Var.b();
-        u99 u99Var = new u99(context, null);
-        this.b = u99Var;
-        u99Var.t1();
-        this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new v66(1, false));
-        this.b.setEmptyView(this.c);
-        this.b.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.b, dve.e(-1, -1, 51));
-        frameLayout.addView(this.c, dve.e(-1, -1, 51));
-        this.b.setAdapter(this.a);
-        this.b.setOnItemClickListener(new mh4(this, (byte) 4));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        long j = this.d;
-        if (i == op7.T) {
-            int intValue = ((Integer) objArr[1]).intValue();
-            if (((TLRPC.ChatFull) objArr[0]).id == j && intValue == this.classGuid) {
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) getMessagesController().r.f(j);
-                this.f = tL_chatInviteExported;
-                if (tL_chatInviteExported == null) {
-                    Z(false);
-                    return;
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
                 }
-                this.e = false;
-                ve5 ve5Var = this.a;
-                if (ve5Var != null) {
-                    ve5Var.f();
-                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
             }
-        }
-    }
-
-    @Override
-    public final u99 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new csb(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.h6));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        op7.f(this.currentAccount).b(this, op7.T);
-        getMessagesController().f3(this.classGuid, this.d, true);
-        this.e = true;
-        this.h = true;
-        this.n = 2;
-        this.r = 3;
-        this.s = 4;
-        this.x = 6;
-        this.w = 5;
-        return true;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        op7.f(this.currentAccount).n(this, op7.T);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ve5 ve5Var = this.a;
-        if (ve5Var != null) {
-            ve5Var.f();
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            g44 g44Var = this.c;
-            if (g44Var != null) {
-                g44Var.setProgressBarColor(brb.w0(null, brb.h6, false));
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
         }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        this.d = true;
+        return null;
     }
 }

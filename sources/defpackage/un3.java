@@ -1,71 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class un3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile float k;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList l = new ArrayList();
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
+public final class un3 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public un3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
+    public un3(vn3 vn3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = vn3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
-    public final String a(String str) {
-        String[] split;
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.i0(this, str2));
-        }
-        return sb.toString();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.un3.run():void");
     }
 
-    public final String b() {
-        return b10.k(new StringBuilder(), this.a, ".tzf");
+    public un3(rg7 rg7Var, long j, List list, boolean z, int i) {
+        this.e = rg7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
     }
 
-    public final boolean c(String str) {
-        for (String str2 : this.b) {
-            if (str2.equals(str)) {
-                return true;
-            }
-        }
-        return false;
+    public un3(rg7 rg7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = rg7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
     }
 
-    public final String[] d(String str) {
-        String[] strArr;
-        if (this.d != null) {
-            strArr = this.d;
-        } else {
-            strArr = this.c;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (String str2 : strArr) {
-            if (DictationAsr.n(str2).equals(str)) {
-                arrayList.add(str2);
-            }
-        }
-        String h0 = DictationAsr.h0(arrayList);
-        if (h0 != null) {
-            arrayList.remove(h0);
-            arrayList.add(0, h0);
-        }
-        return (String[]) arrayList.toArray(new String[0]);
+    public un3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

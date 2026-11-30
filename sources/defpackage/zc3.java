@@ -1,26 +1,30 @@
 package defpackage;
+public final class zc3 extends x54 {
+    public static final zc3 d;
+    public cy2 c;
 
-import android.animation.ValueAnimator;
-public final class zc3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final hd3 b;
-
-    public zc3(hd3 hd3Var, xa9 xa9Var, byte b) {
-        this.a = b;
-        this.b = hd3Var;
+    static {
+        int i = omb.c;
+        int i2 = omb.d;
+        long j = omb.e;
+        String str = omb.a;
+        ?? yx2Var = new yx2();
+        yx2Var.c = new cy2(i, j, str, i2);
+        d = yx2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hd3 hd3Var = this.b;
-        switch (b) {
-            case 0:
-                hd3Var.Q();
-                return;
-            default:
-                hd3Var.M();
-                return;
-        }
+    public final void c(vx2 vx2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

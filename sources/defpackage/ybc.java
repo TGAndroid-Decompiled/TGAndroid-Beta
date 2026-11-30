@@ -1,80 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class ybc extends TextView {
-    public boolean a;
-    public final mn b;
-    public kj2 c;
-
-    public ybc(Activity activity) {
-        super(activity);
-        this.b = new mn(this, 0L, 350L, r53.h);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ybc extends FrameLayout {
+    public int a;
+    public boolean b;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d > 0.0f) {
-            if (d < 1.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-                float f = 1.0f - (0.2f * d);
-                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-                canvas2.translate(0.0f, hm.L(-12.0f) * d);
-                super.onDraw(canvas2);
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.c == null) {
-                kj2 kj2Var = new kj2(hm.L(16.0f), hm.L(2.0f), getCurrentTextColor());
-                this.c = kj2Var;
-                kj2Var.setCallback(this);
-            }
-            this.c.b(getCurrentTextColor());
-            float f2 = 1.0f - d;
-            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (hm.L(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * hm.L(12.0f))));
-            this.c.setAlpha((int) (d * 255.0f));
-            this.c.draw(canvas2);
-            invalidate();
-            return;
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        boolean z2;
-        if (!z && !this.a) {
-            z2 = false;
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int i3 = this.a;
+        if (getParent() instanceof View) {
+            view = (View) getParent();
         } else {
-            z2 = true;
+            view = null;
         }
-        super.setPressed(z2);
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
+        }
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
+        } else if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
+        } else {
+            int size = View.MeasureSpec.getSize(i2);
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+            measureChildren(makeMeasureSpec, i2);
+            int i4 = 0;
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+            }
+            if (size > 0) {
+                i4 = Math.min(i4, size - i3);
+            }
+            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+        }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public void setMinusHeight(int i) {
+        this.a = i;
+    }
+
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

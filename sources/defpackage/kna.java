@@ -1,82 +1,61 @@
 package defpackage;
 
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.Random;
-public final class kna {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+public final class kna extends c4 {
+    public static final Parcelable.Creator<kna> CREATOR = new p8d((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final a09 r;
 
-    public kna(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
+    public kna(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, a09 a09Var) {
+        vye.h(str);
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = a09Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kna)) {
+            return false;
         }
-    }
-
-    public final kna a() {
-        return new kna(new Random(this.a.nextLong()));
-    }
-
-    public final kna b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
-            }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
+        kna knaVar = (kna) obj;
+        if (!txe.a(this.a, knaVar.a) || !txe.a(this.b, knaVar.b) || !txe.a(this.c, knaVar.c) || !txe.a(this.d, knaVar.d) || !txe.a(this.e, knaVar.e) || !txe.a(this.f, knaVar.f) || !txe.a(this.h, knaVar.h) || !txe.a(this.n, knaVar.n) || !txe.a(this.r, knaVar.r)) {
+            return false;
         }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 < i2 && i6 == iArr2[i5]) {
-                iArr4[i7] = iArr3[i5];
-                i5++;
-            } else {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
-                }
-                i6 = i8;
-            }
-        }
-        return new kna(iArr4, new Random(random.nextLong()));
+        return true;
     }
 
-    public final int c() {
-        return this.b.length;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
     }
 
-    public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 < 0) {
-            return -1;
-        }
-        return this.b[i2];
-    }
-
-    public kna() {
-        this(new Random());
-    }
-
-    public kna(Random random) {
-        this(new int[0], random);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.l(parcel, 2, this.b);
+        a1f.l(parcel, 3, this.c);
+        a1f.l(parcel, 4, this.d);
+        a1f.k(parcel, 5, this.e, i);
+        a1f.l(parcel, 6, this.f);
+        a1f.l(parcel, 7, this.h);
+        a1f.l(parcel, 8, this.n);
+        a1f.k(parcel, 9, this.r, i);
+        a1f.s(parcel, r);
     }
 }

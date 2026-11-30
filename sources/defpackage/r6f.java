@@ -1,28 +1,17 @@
 package defpackage;
+public final class r6f implements us7 {
+    public static final r6f a = new Object();
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class r6f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
-        }
-        return null;
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
     }
 
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

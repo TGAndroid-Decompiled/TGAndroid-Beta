@@ -5,7 +5,7 @@ class WebRtcClassLoader {
         if (classLoader != null) {
             return classLoader;
         }
-        qj4.k("Failed to get WebRTC class loader.");
+        uj4.l("Failed to get WebRTC class loader.");
         return null;
     }
 }

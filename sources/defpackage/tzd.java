@@ -1,47 +1,17 @@
 package defpackage;
-public final class tzd extends nzd {
-    public static final tzd e = new tzd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class tzd implements us7 {
+    public static final tzd a = new Object();
 
-    public tzd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        mqb.y(mqb.n(wed.class, new tdd(1)));
     }
 
     @Override
-    public final Object get(int i) {
-        l9f.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

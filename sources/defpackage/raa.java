@@ -1,33 +1,140 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class raa extends FrameLayout {
-    public final uaa a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class raa extends r4b {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public raa(uaa uaaVar, Context context) {
-        super(context);
-        this.a = uaaVar;
+    public raa(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(gl.M(2.0f));
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uaa uaaVar = this.a;
-        View contentView = uaaVar.getContentView();
-        contentView.getLocationInWindow(r3);
-        int[] iArr = {iArr[0] + uaaVar.E, iArr[1] + uaaVar.F};
-        int[] iArr2 = new int[2];
-        getLocationInWindow(iArr2);
-        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-            motionEvent.offsetLocation(iArr2[0] - iArr[0], (hm.m + iArr2[1]) - iArr[1]);
-            return contentView.dispatchTouchEvent(motionEvent);
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        if (!uaaVar.A && !uaaVar.D) {
-            uaaVar.D = true;
-            uaaVar.l(new qsa[0]);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = pqb.d2;
         }
-        return true;
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(255);
+            }
+            float M = (gl.M(5.0f) * i) + (gl.M(5.0f) * this.d);
+            if (this.a) {
+                f = 3.0f;
+            } else {
+                f = 4.0f;
+            }
+            float M2 = gl.M(f);
+            float M3 = M + gl.M(4.0f);
+            float f4 = 8.0f;
+            if (this.a) {
+                f2 = 7.0f;
+            } else {
+                f2 = 8.0f;
+            }
+            float M4 = gl.M(f2);
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, M2, M3, M4, paint2);
+            if (this.a) {
+                f3 = 11.0f;
+            } else {
+                f3 = 12.0f;
+            }
+            float M5 = gl.M(f3);
+            float M6 = M + gl.M(4.0f);
+            if (this.a) {
+                f4 = 7.0f;
+            }
+            canvas2.drawLine(M, M5, M6, gl.M(f4), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            this.d = (((float) j) / 500.0f) + this.d;
+            while (true) {
+                float f5 = this.d;
+                if (f5 > 1.0f) {
+                    this.d = f5 - 1.0f;
+                } else {
+                    a();
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(14.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

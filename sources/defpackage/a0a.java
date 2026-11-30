@@ -1,31 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-public final class a0a extends an3 {
-    public final bl3 J0;
-    public final Activity K0;
-    public final hk3 L0;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class a0a implements Runnable {
+    public final byte a;
+    public final h0a b;
+    public final long c;
 
-    public a0a(hk3 hk3Var, Activity activity, bl3 bl3Var, int i, int i2, hd3 hd3Var, boolean z, bl3 bl3Var2, Activity activity2) {
-        super(activity, bl3Var, i, i2, hd3Var, z);
-        this.L0 = hk3Var;
-        this.J0 = bl3Var2;
-        this.K0 = activity2;
+    public a0a(h0a h0aVar, long j, byte b) {
+        this.a = b;
+        this.b = h0aVar;
+        this.c = j;
     }
 
     @Override
-    public final void f() {
-        az9 az9Var;
-        int i = this.C0;
-        super.f();
-        hk3 hk3Var = this.L0;
-        if (!hk3Var.L0 && (az9Var = hk3Var.b0) != null) {
-            az9Var.x0(0);
-            hk3Var.L0 = true;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        h0a h0aVar = this.b;
+        switch (b) {
+            case 0:
+                ej6 ej6Var = h0aVar.getMessagesController().R;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) ej6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    h0aVar.getMessagesController().S.l(dialog.id);
+                }
+                h0aVar.getMessagesStorage().a.c(new a0a(h0aVar, j2, (byte) 1));
+                rg7 messagesStorage = h0aVar.getMessagesStorage();
+                messagesStorage.a.c(new qe7(messagesStorage, 1, j2, (byte) 0));
+                h0aVar.getNotificationCenter().k(3, new Object[0]);
+                h0aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
+                return;
+            case 1:
+                gl.d3(new a0a(h0aVar, j, (byte) 2));
+                return;
+            case 2:
+                dr7 notificationsController = h0aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, Integer.MAX_VALUE, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                h0aVar.getNotificationsController().J(longSparseIntArray);
+                return;
+            default:
+                h0aVar.getMessagesController().V(0, j, false);
+                return;
         }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        hk3Var.c0.e(false, false);
     }
 }

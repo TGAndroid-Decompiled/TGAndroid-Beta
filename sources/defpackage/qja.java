@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class qja extends v5b {
-    public final zla L;
+import android.view.View;
+public final class qja implements View.OnLayoutChangeListener {
+    public final sla a;
 
-    public qja(zla zlaVar, Context context, oja ojaVar) {
-        super(context, ojaVar, 1, null);
-        this.L = zlaVar;
+    public qja(sla slaVar) {
+        this.a = slaVar;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.L.K0();
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        r7 r7Var = this.a.q0;
+        if (r7Var == null) {
+            return;
+        }
+        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
     }
 }

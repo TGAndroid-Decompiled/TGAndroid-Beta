@@ -1,12 +1,7 @@
 package defpackage;
-public final class t11 extends v11 {
+public final class t11 extends w21 {
     @Override
-    public final int b() {
-        return -47814;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624131;
+    public final w21 j() {
+        return this;
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public final class xne extends IllegalArgumentException {
-    public xne(int i, int i2) {
-        super(b10.h(i, i2, "Unpaired surrogate at index ", " of "));
+public final class xne implements us7 {
+    public static final xne a = new Object();
+
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

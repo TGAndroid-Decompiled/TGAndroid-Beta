@@ -1,78 +1,43 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
-public final class ye implements js7, f99, z96, tu2 {
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.ui.ActionBar.e;
+public final class ye implements ed {
     public final byte a;
-    public final int b;
+    public final String b;
+    public final e c;
 
-    public ye(int i, byte b) {
+    public ye(byte b, String str, e eVar) {
         this.a = b;
-        this.b = i;
+        this.b = str;
+        this.c = eVar;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void w(hd hdVar, int i) {
         byte b = this.a;
-        int i = this.b;
-        zi8 zi8Var = (zi8) obj;
-        switch (b) {
-            case 6:
-                zi8Var.e0(i);
-                return;
-            case 7:
-                zi8Var.K(i);
-                return;
-            case 8:
-                zi8Var.n0(i);
-                return;
-            default:
-                zi8Var.I0(i);
-                return;
-        }
-    }
-
-    @Override
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
+        e eVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                if (i == i2) {
-                    return "—";
+                try {
+                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
+                    intent.putExtra("sms_body", uv2.r(eVar.getCurrentAccount()).s(1));
+                    eVar.getParentActivity().startActivityForResult(intent, 500);
+                    return;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
                 }
-                return String.format("%02d", Integer.valueOf(i));
             default:
-                if (i == 0) {
-                    return nd6.M0(2131748253, null);
+                try {
+                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
+                    return;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
                 }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year == i2) {
-                    return nd6.D0().z0().format(epochMilli) + ", " + nd6.D0().v0().format(epochMilli);
-                }
-                return nd6.D0().x0().format(epochMilli);
         }
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        mi8 mi8Var = (mi8) obj;
-        switch (b) {
-            case 3:
-                mi8Var.g(i);
-                return;
-            default:
-                mi8Var.d(i);
-                return;
-        }
-    }
-
-    @Override
-    public final int run() {
-        return this.b;
     }
 }

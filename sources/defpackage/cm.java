@@ -1,24 +1,38 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class cm extends CharacterStyle {
-    public final boolean a;
-    public final int b;
-    public final wqb c;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class cm {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
 
-    public cm(boolean z, int i, wqb wqbVar) {
-        this.a = z;
-        this.b = i;
-        this.c = wqbVar;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((bm) arrayList.get(i)).d.spanDrawn = false;
+        }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(hm.o());
+    public final void b(int i) {
+        bm bmVar = (bm) this.a.remove(i);
+        HashMap hashMap = this.b;
+        em emVar = (em) hashMap.get(bmVar.c);
+        if (emVar != null) {
+            ArrayList arrayList = emVar.b;
+            arrayList.remove(bmVar);
+            emVar.a();
+            if (arrayList.isEmpty()) {
+                hashMap.remove(bmVar.c);
+                this.c.remove(emVar);
+            }
+            vl vlVar = bmVar.f;
+            if (vlVar != null) {
+                vlVar.n(bmVar);
+                return;
+            }
+            return;
         }
-        textPaint.setColor(brb.v0(this.b, this.c));
+        uj4.l("!!!");
     }
 }

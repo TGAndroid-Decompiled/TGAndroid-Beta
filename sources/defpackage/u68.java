@@ -1,35 +1,17 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class u68 implements NativeLifecycleLock.NativeRunnable {
+import android.view.View;
+public final class u68 implements View.OnClickListener {
     public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final m88 b;
 
-    public u68(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public u68(m88 m88Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.b = m88Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
-                return;
-            default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
-                return;
-        }
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u68.onClick(android.view.View):void");
     }
 }

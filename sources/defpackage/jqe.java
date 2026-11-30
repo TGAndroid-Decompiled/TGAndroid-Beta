@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class jqe {
-    public final byte a = 1;
+public final class jqe implements us7 {
+    public static final jqe a = new Object();
 
-    public abstract Object d();
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)));
+    }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

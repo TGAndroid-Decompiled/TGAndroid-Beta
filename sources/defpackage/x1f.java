@@ -1,17 +1,15 @@
 package defpackage;
-public final class x1f implements et7 {
-    public static final x1f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class x1f {
+    public static ArrayList a(orb orbVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new prb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, orbVar, i));
         }
-        throw new ClassCastException();
+        return arrayList;
     }
 }

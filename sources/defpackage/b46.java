@@ -1,99 +1,31 @@
 package defpackage;
-
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
 public final class b46 {
-    public final byte a = 1;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+    public static final b46 a;
+    public static final b46 b;
+    public static final b46 c;
+    public static final b46 d;
+    public static final b46 e;
+    public static final b46[] f;
 
-    public b46(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    static {
+        ?? r0 = new Enum("DESTROYED", 0);
+        a = r0;
+        ?? r1 = new Enum("INITIALIZED", 1);
+        b = r1;
+        ?? r3 = new Enum("CREATED", 2);
+        c = r3;
+        ?? r5 = new Enum("STARTED", 3);
+        d = r5;
+        ?? r7 = new Enum("RESUMED", 4);
+        e = r7;
+        f = new b46[]{r0, r1, r3, r5, r7};
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
-        }
+    public static b46 valueOf(String str) {
+        return (b46) Enum.valueOf(b46.class, str);
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i4 = launchActivity.B1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.B1 = i5;
-                        a46 a46Var = launchActivity.v0;
-                        if (a46Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            a46Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    egc egcVar = (egc) obj;
-                    if (z) {
-                        i = egcVar.b + 1;
-                        egcVar.b = i;
-                    } else {
-                        i = egcVar.b - 1;
-                        egcVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (egcVar.a != z2) {
-                        egcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((lrb) egcVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    public b46(egc egcVar) {
-        this.d = egcVar;
+    public static b46[] values() {
+        return (b46[]) f.clone();
     }
 }

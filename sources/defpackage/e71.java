@@ -1,149 +1,215 @@
 package defpackage;
 
-import android.os.StatFs;
-import android.text.TextUtils;
 import android.util.LongSparseArray;
-import java.io.File;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Collections;
-public final class e71 implements Runnable {
-    public final byte a;
-    public final z71 b;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class e71 {
+    public final boolean a;
+    public long k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public ArrayList b = new ArrayList();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final HashSet i = new HashSet();
+    public final HashSet j = new HashSet();
+    public final HashSet l = new HashSet();
 
-    public e71(z71 z71Var, byte b) {
-        this.a = b;
-        this.b = z71Var;
+    public e71(boolean z) {
+        this.a = z;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                z71 z71Var = this.b;
-                z71Var.resumeDelayedFragmentAnimation();
-                z71Var.L = false;
-                z71Var.A0(true);
-                z71Var.y0();
-                return;
-            case 1:
-                z71 z71Var2 = this.b;
-                z71Var2.getFileLoader().d.c();
-                d81 d81Var = new d81(false);
-                LongSparseArray longSparseArray = new LongSparseArray();
-                z71Var2.k0(ad4.j(4), 6, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(0), 0, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(100), 0, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(2), 1, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(101), 1, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(1), 4, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(6), 6, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(3), 2, longSparseArray, d81Var);
-                z71Var2.k0(ad4.j(5), 2, longSparseArray, d81Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                for (int i = 0; i < longSparseArray.size(); i++) {
-                    t71 t71Var = (t71) longSparseArray.valueAt(i);
-                    arrayList.add(t71Var);
-                    if (z71Var2.getMessagesController().c2(((t71) arrayList.get(i)).a) == null) {
-                        long j = t71Var.a;
-                        if (j > 0) {
-                            arrayList2.add(Long.valueOf(j));
-                        } else {
-                            arrayList3.add(Long.valueOf(j));
-                        }
-                    }
-                }
-                Collections.sort(d81Var.d, new ta((byte) 14));
-                Collections.sort(d81Var.e, new ta((byte) 14));
-                Collections.sort(d81Var.f, new ta((byte) 14));
-                Collections.sort(d81Var.g, new ta((byte) 14));
-                Collections.sort(d81Var.h, new ta((byte) 14));
-                z71Var2.getMessagesStorage().a.c(new g71(z71Var2, arrayList2, arrayList3, arrayList, d81Var, (byte) 0));
-                return;
-            default:
-                z71 z71Var3 = this.b;
-                z71Var3.f = z71.n0(ad4.j(4), 5);
-                if (!z71.i0) {
-                    z71Var3.n = z71.n0(ad4.j(4), 4);
-                    if (!z71.i0) {
-                        long n0 = z71.n0(ad4.j(0), 0);
-                        z71Var3.y = n0;
-                        z71Var3.y = z71.n0(ad4.j(100), 0) + n0;
-                        if (!z71.i0) {
-                            long n02 = z71.n0(ad4.j(2), 0);
-                            z71Var3.E = n02;
-                            z71Var3.E = z71.n0(ad4.j(101), 0) + n02;
-                            if (!z71.i0) {
-                                z71Var3.F = z71.n0(hm.O0(), 1);
-                                boolean z = f21.a;
-                                if (!z71.i0) {
-                                    long n03 = z71.n0(ad4.j(3), 1);
-                                    z71Var3.r = n03;
-                                    z71Var3.r = z71.n0(ad4.j(5), 1) + n03;
-                                    if (!z71.i0) {
-                                        long n04 = z71.n0(ad4.j(3), 2);
-                                        z71Var3.x = n04;
-                                        z71Var3.x = z71.n0(ad4.j(5), 2) + n04;
-                                        if (!z71.i0) {
-                                            z71Var3.G = z71.n0(new File(ad4.j(4), "acache"), 0);
-                                            if (!z71.i0) {
-                                                z71Var3.h = z71.n0(ad4.j(4), 3);
-                                                if (!z71.i0) {
-                                                    z71Var3.G += z71Var3.h;
-                                                    z71Var3.s = z71.n0(ad4.j(1), 0);
-                                                    z71Var3.w = z71.n0(ad4.j(6), 0);
-                                                    if (!z71.i0) {
-                                                        long j2 = z71Var3.f + z71Var3.n + z71Var3.E + z71Var3.F + z71Var3.s + z71Var3.y + z71Var3.r + z71Var3.x + z71Var3.w + z71Var3.G;
-                                                        z71.k0 = Long.valueOf(j2);
-                                                        z71Var3.H = j2;
-                                                        z71.j0 = System.currentTimeMillis();
-                                                        ArrayList c1 = hm.c1();
-                                                        File file = (File) c1.get(0);
-                                                        file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(rha.e0)) {
-                                                            int size = c1.size();
-                                                            for (int i2 = 0; i2 < size; i2++) {
-                                                                File file2 = (File) c1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(rha.e0)) {
-                                                                    file = file2;
-                                                                }
-                                                            }
-                                                        }
-                                                        try {
-                                                            StatFs statFs = new StatFs(file.getPath());
-                                                            long blockSizeLong = statFs.getBlockSizeLong();
-                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
-                                                            z71Var3.I = statFs.getBlockCountLong() * blockSizeLong;
-                                                            z71Var3.J = availableBlocksLong * blockSizeLong;
-                                                        } catch (Exception e) {
-                                                            fd4.g(e, true);
-                                                        }
-                                                        hm.c3(new e71(z71Var3, (byte) 0));
-                                                        ld4 ld4Var = z71Var3.getFileLoader().d;
-                                                        ld4Var.d();
-                                                        ld4Var.a.c(new e71(z71Var3, (byte) 1));
-                                                        return;
-                                                    }
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
+    public final void a(int i, boolean z) {
+        if (this.a) {
+            if (!z) {
+                if (i == 0) {
+                    this.m = false;
+                    return;
+                } else if (i == 1) {
+                    this.n = false;
+                    return;
+                } else if (i == 2) {
+                    this.o = false;
+                    return;
+                } else if (i == 3) {
+                    this.p = false;
+                    return;
+                } else if (i == 4) {
+                    this.q = false;
+                    return;
+                } else {
                     return;
                 }
-                return;
+            }
+            ArrayList arrayList = this.d;
+            if (i == 0) {
+                this.m = b(i, arrayList);
+            } else if (i == 1) {
+                this.n = b(i, arrayList);
+            } else if (i == 2) {
+                this.o = b(i, this.e);
+            } else if (i == 3) {
+                this.p = b(i, this.f);
+            } else if (i == 4) {
+                this.q = b(i, this.g);
+            } else if (i == 7) {
+                b(i, this.h);
+            }
         }
+    }
+
+    public final boolean b(int i, ArrayList arrayList) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (((d71) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void c() {
+        if (!this.a) {
+            HashSet hashSet = this.i;
+            hashSet.clear();
+            HashSet hashSet2 = this.j;
+            Iterator it = hashSet2.iterator();
+            while (it.hasNext()) {
+                long j = ((d71) it.next()).b;
+                if (j != 0) {
+                    hashSet.add(Long.valueOf(j));
+                }
+            }
+            HashSet hashSet3 = this.l;
+            hashSet3.clear();
+            Iterator it2 = hashSet.iterator();
+            while (it2.hasNext()) {
+                u61 u61Var = (u61) this.c.get(((Long) it2.next()).longValue());
+                if (u61Var != null) {
+                    SparseArray sparseArray = u61Var.d;
+                    int i = 0;
+                    while (true) {
+                        if (i < sparseArray.size()) {
+                            ArrayList arrayList = ((v61) sparseArray.valueAt(i)).b;
+                            int size = arrayList.size();
+                            int i2 = 0;
+                            while (i2 < size) {
+                                Object obj = arrayList.get(i2);
+                                i2++;
+                                if (!hashSet2.contains((d71) obj)) {
+                                    break;
+                                }
+                            }
+                            i++;
+                        } else {
+                            hashSet3.add(Long.valueOf(u61Var.a));
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public final void d() {
+        this.k = 0L;
+        this.j.clear();
+        this.l.clear();
+    }
+
+    public final ArrayList e(int i) {
+        if (i == 0 || i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.e;
+        }
+        if (i == 3) {
+            return this.f;
+        }
+        if (i == 4) {
+            return this.g;
+        }
+        if (i == 7) {
+            return this.h;
+        }
+        return null;
+    }
+
+    public final long f(int i) {
+        if (i == 0) {
+            return this.r;
+        }
+        if (i == 1) {
+            return this.s;
+        }
+        if (i == 2) {
+            return this.t;
+        }
+        if (i == 3) {
+            return this.u;
+        }
+        if (i == 4) {
+            return this.v;
+        }
+        return -1L;
+    }
+
+    public final void g(d71 d71Var, boolean z) {
+        long j = d71Var.c;
+        if (!z) {
+            j = -j;
+        }
+        byte b = d71Var.d;
+        if (b == 0) {
+            this.r += j;
+        } else if (b == 1) {
+            this.s += j;
+        } else if (b == 2) {
+            this.t += j;
+        } else if (b == 3) {
+            this.u += j;
+        } else if (b == 4) {
+            this.v += j;
+        }
+    }
+
+    public final boolean h() {
+        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
+            if (this.a || this.b.isEmpty()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void i(d71 d71Var) {
+        HashSet hashSet = this.j;
+        if (hashSet.contains(d71Var)) {
+            hashSet.remove(d71Var);
+            g(d71Var, false);
+            this.k -= d71Var.c;
+            a(d71Var.d, false);
+        } else {
+            hashSet.add(d71Var);
+            g(d71Var, true);
+            this.k += d71Var.c;
+            a(d71Var.d, true);
+        }
+        c();
     }
 }

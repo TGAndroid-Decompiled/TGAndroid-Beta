@@ -1,43 +1,41 @@
 package defpackage;
-public final class k08 extends y1 {
-    public final j08 a = new yk6();
-    public final h86 b = new h86();
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k08.a(java.lang.CharSequence):void");
+import org.telegram.ui.PasscodeActivity;
+public final class k08 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
+
+    public k08(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    z66 z66Var = passcodeActivity.V;
+                    if (z66Var != null) {
+                        gl.d3(z66Var);
+                        passcodeActivity.V = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                ep7.e().k(51, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                gl.r(passcodeActivity.U);
+                return;
         }
-    }
-
-    @Override
-    public final hl0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(or5 or5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            or5Var.a(sb.toString(), this.a);
-        }
-    }
-
-    @Override
-    public final xl2 h(tq3 tq3Var) {
-        if (!tq3Var.h) {
-            return xl2.a(tq3Var.b);
-        }
-        return null;
     }
 }

@@ -1,10 +1,18 @@
 package defpackage;
-public final class qdd {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
-    public long c;
 
-    public qdd(d10 d10Var) {
-        this.a = d10Var.a;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class qdd {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
+
+    public qdd(d00 d00Var) {
+        this.e = d00Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

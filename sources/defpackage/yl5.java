@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class yl5 {
+
+import android.os.IInterface;
+public interface yl5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

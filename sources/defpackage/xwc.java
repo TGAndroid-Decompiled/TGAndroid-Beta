@@ -1,62 +1,140 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class xwc implements Runnable {
-    public final byte a;
-    public final jxc b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+public final class xwc {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final ywc h;
 
-    public xwc(jxc jxcVar, byte b) {
-        this.a = b;
-        this.b = jxcVar;
+    public xwc(ywc ywcVar, xwc xwcVar, float f, boolean z) {
+        long uptimeMillis;
+        float f2;
+        float A;
+        float f3;
+        this.h = ywcVar;
+        this.f = z;
+        this.b = f;
+        this.a = xwcVar != null ? xwcVar.a : f;
+        if (xwcVar != null && !z) {
+            uptimeMillis = xwcVar.g;
+        } else {
+            uptimeMillis = SystemClock.uptimeMillis();
+        }
+        this.g = uptimeMillis;
+        float f4 = 0.0f;
+        if (xwcVar != null && z) {
+            f2 = xwcVar.a();
+        } else {
+            f2 = 0.0f;
+        }
+        if (xwcVar != null) {
+            float f5 = xwcVar.c;
+            f4 = me4.A(1.0f, f5, f2, f5);
+        }
+        this.c = f4;
+        if (xwcVar == null) {
+            A = ywcVar.P;
+        } else {
+            float f6 = xwcVar.d;
+            A = me4.A(1.0f, f6, f2, f6);
+        }
+        this.d = A;
+        if (xwcVar == null) {
+            f3 = (-gl.O(44.0f)) * 0.1f;
+        } else {
+            f3 = xwcVar.e * (1.0f - f2);
+        }
+        this.e = f3;
     }
 
-    @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        jxc jxcVar = this.b;
-        switch (b) {
-            case 0:
-                if (jxcVar.J && (editTextBoldCursor = jxcVar.I) != null && editTextBoldCursor.isAttachedToWindow() && jxcVar.I.hasWindowFocus()) {
-                    jxcVar.I.requestFocus();
-                    if (hm.E3(jxcVar.I)) {
-                        jxcVar.J = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                float f = jxcVar.c0;
-                if (f < 1.0f && jxcVar.b0 == null) {
-                    qsa qsaVar = new qsa(new bm4(f));
-                    jxcVar.b0 = qsaVar;
-                    rsa rsaVar = new rsa(1.0f);
-                    rsaVar.a(0.55f);
-                    rsaVar.b(65.0f);
-                    qsaVar.m = rsaVar;
-                    jxcVar.b0.f(0.001f);
-                    jxcVar.b0.b(new h20(jxcVar, (byte) 21));
-                    jxcVar.b0.a(new hx0(jxcVar, (byte) 14));
-                    jxcVar.b0.h();
-                    return;
-                }
-                return;
-            case 2:
-                jxcVar.e0.setLoading(false);
-                return;
-            case 3:
-                jxcVar.e0.setLoading(false);
-                return;
-            case 4:
-                jxcVar.v0();
-                return;
-            case 5:
-                jxcVar.presentFragment(zv1.ha(jxcVar.f.id));
-                return;
-            default:
-                ht2.v(null, 2131742820, d41.b0(jxcVar), 2131623994, 36);
-                return;
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
         }
+        return ywc.T.getInterpolation(Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.g)) / 320.0f));
+    }
+
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float f2;
+        float f3;
+        float a = a();
+        float f4 = 1.0f;
+        boolean z = this.f;
+        if (z) {
+            f2 = 0.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        float f5 = this.c;
+        float A = me4.A(f2, f5, a, f5);
+        if (A <= 0.0f) {
+            return;
+        }
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f6 = i;
+        float f7 = this.e;
+        float f8 = f6 + f7;
+        if (z) {
+            f3 = gl.O(44.0f) * 0.1f;
+        } else {
+            f3 = 0.0f;
+        }
+        canvas.translate(d, me4.A(f3, f7, a, f8));
+        if (z) {
+            f4 = this.h.P;
+        }
+        float f9 = this.d;
+        float A2 = me4.A(f4, f9, a, f9);
+        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * A));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    public final xwc c() {
+        ywc ywcVar = this.h;
+        if (ywcVar.J >= 1.0f) {
+            return new xwc(ywcVar, d());
+        }
+        return new xwc(ywcVar, d(), this);
+    }
+
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (ywc.T.getInterpolation(this.h.J) * (f - f2)) + f2;
+    }
+
+    public xwc(ywc ywcVar, float f) {
+        this.h = ywcVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public xwc(ywc ywcVar, float f, xwc xwcVar) {
+        this.h = ywcVar;
+        this.f = xwcVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = xwcVar.c;
+        this.d = xwcVar.d;
+        this.e = xwcVar.e;
+        this.g = xwcVar.g;
     }
 }

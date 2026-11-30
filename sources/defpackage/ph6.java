@@ -1,0 +1,37 @@
+package defpackage;
+
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ph6 implements RequestDelegate {
+    public final byte a;
+    public final yh6 b;
+    public final Bundle c;
+
+    public ph6(yh6 yh6Var, Bundle bundle, byte b) {
+        this.a = b;
+        this.b = yh6Var;
+        this.c = bundle;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                yh6 yh6Var = this.b;
+                if (tLObject != null) {
+                    gl.d3(new lt5(yh6Var, this.c, tLObject, (byte) 28));
+                    return;
+                } else if (tL_error != null && tL_error.text != null) {
+                    gl.d3(new c76(yh6Var, tL_error, (byte) 19));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                gl.d3(new d75(this.b, tL_error, this.c, tLObject, (byte) 18));
+                return;
+        }
+    }
+}

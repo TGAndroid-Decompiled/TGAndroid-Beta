@@ -1,17 +1,10 @@
 package defpackage;
-public final class sje implements et7 {
-    public static final sje a = new Object();
+
+import java.util.logging.Logger;
+public abstract class sje {
+    public static final int a = 0;
 
     static {
-        yqb.y(yqb.q(ksd.class, new crd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(sje.class.getName());
     }
 }

@@ -1,17 +1,45 @@
 package defpackage;
-public final class kud implements et7 {
-    public static final kud a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+import android.os.Build;
+public abstract class kud {
+    public static int a(ij0 ij0Var, hj0 hj0Var) {
+        byte b = ij0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (hj0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

@@ -1,29 +1,28 @@
 package defpackage;
-public final class lgd extends pq2 {
-    public final byte f;
-    public final rq2 h;
+public final class lgd extends ved {
+    public static final lgd n = new lgd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public lgd(rq2 rq2Var, byte b) {
-        super(rq2Var, (char) 0);
-        this.f = b;
-        this.h = rq2Var;
+    public lgd(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.lgd c(int r19, java.lang.Object[] r20, defpackage.kp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lgd.c(int, java.lang.Object[], kp):lgd");
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        rq2 rq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = rq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new khd(rq2Var, i);
-            default:
-                Object[] objArr2 = rq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lgd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

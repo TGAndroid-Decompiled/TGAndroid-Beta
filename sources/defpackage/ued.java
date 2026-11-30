@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ued extends c4 {
-    public static final Parcelable.Creator<ued> CREATOR = new vcd((byte) 18);
-    public final String a;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
+public final class ued {
+    public final Context a;
+    public final String b;
+    public final hdd c;
+    public final nd1 d;
+    public final ekd e;
 
-    public ued(String str) {
-        hze.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ued)) {
-            return false;
+    public ued(Context context, nd1 nd1Var, ekd ekdVar) {
+        String u;
+        boolean isEmpty = DesugarCollections.unmodifiableList(nd1Var.b).isEmpty();
+        String str = nd1Var.a;
+        if (isEmpty) {
+            u = yxd.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(nd1Var.b);
+            if (str != null) {
+                if (unmodifiableList != null) {
+                    u = z9b.u(new z9b(str, unmodifiableList));
+                } else {
+                    kr5.i("namespaces cannot be null");
+                    throw null;
+                }
+            } else {
+                kr5.i("applicationId cannot be null");
+                throw null;
+            }
         }
-        return this.a.equals(((ued) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.s(parcel, r);
+        this.c = new hdd(this);
+        this.a = context.getApplicationContext();
+        vye.f(u);
+        this.b = u;
+        this.d = nd1Var;
+        this.e = ekdVar;
     }
 }

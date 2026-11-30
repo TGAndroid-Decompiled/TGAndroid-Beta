@@ -1,23 +1,66 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class pk2 {
-    public static final int e = 0;
-    public final xub a;
-    public final List b;
-    public final u15 c;
-    public final String d;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+public class pk2 extends SpannableString {
+    public static final int b = 0;
+    public volatile boolean a;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public pk2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    public pk2(xub xubVar, List list, u15 u15Var, String str) {
-        this.a = xubVar;
-        this.b = list;
-        this.c = u15Var;
-        this.d = str;
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int getSpanEnd(Object obj) {
+        if (!this.a) {
+            return -1;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public int getSpanFlags(Object obj) {
+        if (!this.a) {
+            return 0;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public int getSpanStart(Object obj) {
+        if (!this.a) {
+            return -1;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public Object[] getSpans(int i, int i2, Class cls) {
+        if (!this.a) {
+            return (Object[]) Array.newInstance(cls, 0);
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        if (!this.a) {
+            return i2;
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

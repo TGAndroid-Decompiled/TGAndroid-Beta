@@ -1,10 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class j15 implements f15 {
-    public static final j15 a = new Object();
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class j15 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+    public boolean a(jbd jbdVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

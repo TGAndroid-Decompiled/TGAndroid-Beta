@@ -1,84 +1,91 @@
 package defpackage;
 
-import android.media.AudioTrack;
-import android.os.Handler;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bu6 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class bu6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final sp5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final op5 g;
+    public final byte[] h;
 
-    public bu6(TLObject tLObject, ye7 ye7Var, j5a j5aVar) {
-        this.a = (byte) 22;
-        this.d = tLObject;
-        this.c = ye7Var;
-        this.b = j5aVar;
+    static {
+        String str = xec.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    private final void a() {
-        AudioTrack audioTrack = (AudioTrack) this.c;
-        Handler handler = (Handler) this.b;
-        ca6 ca6Var = (ca6) this.d;
-        try {
-            audioTrack.flush();
-            audioTrack.release();
-            if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new f00(ca6Var, (byte) 5));
-            }
-            synchronized (k50.s) {
-                int i = k50.u - 1;
-                k50.u = i;
-                if (i == 0) {
-                    ScheduledExecutorService scheduledExecutorService = k50.t;
-                    scheduledExecutorService.getClass();
-                    scheduledExecutorService.shutdown();
-                    k50.t = null;
-                }
-            }
-        } catch (Throwable th) {
-            if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new f00(ca6Var, (byte) 5));
-            }
-            synchronized (k50.s) {
-                int i2 = k50.u - 1;
-                k50.u = i2;
-                if (i2 == 0) {
-                    ScheduledExecutorService scheduledExecutorService2 = k50.t;
-                    scheduledExecutorService2.getClass();
-                    scheduledExecutorService2.shutdown();
-                    k50.t = null;
-                }
-                throw th;
-            }
+    public bu6(au6 au6Var) {
+        boolean z;
+        byte[] bArr;
+        if (au6Var.f && au6Var.b == null) {
+            z = false;
+        } else {
+            z = true;
         }
+        yye.p(z);
+        UUID uuid = au6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = au6Var.b;
+        this.c = au6Var.c;
+        this.d = au6Var.d;
+        this.f = au6Var.f;
+        this.e = au6Var.e;
+        this.g = au6Var.g;
+        byte[] bArr2 = au6Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
+        }
+        this.h = bArr;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu6.run():void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bu6)) {
+            return false;
+        }
+        bu6 bu6Var = (bu6) obj;
+        if (this.a.equals(bu6Var.a) && Objects.equals(this.b, bu6Var.b) && Objects.equals(this.c, bu6Var.c) && this.d == bu6Var.d && this.f == bu6Var.f && this.e == bu6Var.e && this.g.equals(bu6Var.g) && Arrays.equals(this.h, bu6Var.h)) {
+            return true;
+        }
+        return false;
     }
 
-    public bu6(Object obj, TLObject tLObject, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.b = obj2;
-    }
-
-    public bu6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public bu6(TLRPC.TL_error tL_error, rfc rfcVar, rfc rfcVar2) {
-        this.a = (byte) 20;
-        this.b = tL_error;
-        this.c = rfcVar;
-        this.d = rfcVar2;
+    public final int hashCode() {
+        int i2;
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

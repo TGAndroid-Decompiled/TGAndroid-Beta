@@ -1,100 +1,39 @@
 package defpackage;
+public final class aq3 implements az8 {
+    public static final Object c = new Object();
+    public volatile az8 a;
+    public volatile Object b;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-public final class aq3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
-
-    public aq3(String str) {
-        setName(str);
-        start();
-    }
-
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
+    public static az8 a(az8 az8Var) {
+        if (az8Var instanceof aq3) {
+            return az8Var;
         }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    if (((zp3) this.c.get(size)).b == runnable) {
-                        this.c.remove(size);
-                    }
-                }
-                return;
-            }
-            this.a.removeCallbacks(runnable);
-        }
-    }
-
-    public final Handler b() {
-        try {
-            this.d.await();
-        } catch (Exception e) {
-            fd4.g(e, false);
-        }
-        return this.a;
-    }
-
-    public final void c(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        d(runnable, 0L);
-    }
-
-    public final boolean d(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            if (j <= 0) {
-                return handler.post(runnable);
-            }
-            return handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                arrayList.add(new zp3(0, max, runnable));
-                return true;
-            }
-            return this.a.postAtTime(runnable, max);
-        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = az8Var;
+        return obj;
     }
 
     @Override
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new Object());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                zp3 zp3Var = (zp3) this.c.get(i);
-                boolean z = zp3Var.a;
-                if (!z) {
-                    handler.postAtTime(zp3Var.b, zp3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(zp3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, zp3Var.c);
+    public final Object mo24get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo24get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
                 }
             }
-            this.c = null;
-            this.a = handler;
+            return obj;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
+        return obj2;
     }
 }

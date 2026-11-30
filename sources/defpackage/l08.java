@@ -1,29 +1,24 @@
 package defpackage;
+public final class l08 implements Runnable {
+    public final byte a;
+    public final xk2 b;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import androidx.versionedparcelable.ParcelImpl;
-public abstract class l08 {
-    public static final lw6 a = new lw6((byte) 5);
-
-    public static defpackage.ho2 a(defpackage.eme r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l08.a(eme, boolean):ho2");
+    public l08(xk2 xk2Var, byte b) {
+        this.a = b;
+        this.b = xk2Var;
     }
 
-    public static chc b(Bundle bundle) {
-        try {
-            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
-            if (bundle2 != null) {
-                bundle2.setClassLoader(l08.class.getClassLoader());
-                Parcelable parcelable = bundle2.getParcelable("a");
-                if (parcelable instanceof ParcelImpl) {
-                    return ((ParcelImpl) parcelable).a;
-                }
-                throw new IllegalArgumentException("Invalid parcel");
-            }
-            return null;
-        } catch (RuntimeException unused) {
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xk2 xk2Var = this.b;
+        switch (b) {
+            case 0:
+                xk2Var.D(1.0f);
+                return;
+            default:
+                xk2Var.D(1.0f);
+                return;
         }
     }
 }

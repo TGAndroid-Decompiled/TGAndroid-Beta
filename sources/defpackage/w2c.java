@@ -1,24 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class w2c implements ox8 {
-    public final TLRPC.TL_forumTopic a;
-    public final x2c b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class w2c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final e3c b;
 
-    public w2c(x2c x2cVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = x2cVar;
-        this.a = tL_forumTopic;
+    public w2c(e3c e3cVar, byte b) {
+        this.a = b;
+        this.b = e3cVar;
     }
 
     @Override
-    public final void j() {
-        a3c a3cVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        a3cVar.Z(tL_forumTopic.id);
-        hm.d3(new wbb(this, tL_forumTopic, (byte) 19), 300L);
-    }
-
-    @Override
-    public final void e(bs7 bs7Var) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e3c e3cVar = this.b;
+        switch (b) {
+            case 0:
+                if (e3cVar.b0 == animator) {
+                    e3cVar.b0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (e3cVar.k0 == animator) {
+                    e3cVar.k0 = null;
+                }
+                e3cVar.b(1.0f);
+                return;
+            default:
+                if (e3cVar.K == animator) {
+                    e3cVar.K = null;
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,28 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class kv5 extends c4 {
-    public static final Parcelable.Creator<kv5> CREATOR = new c8f((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+public final class kv5 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a = true;
+    public final mv5 b;
+
+    public kv5(mv5 mv5Var) {
+        this.b = mv5Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.h(parcel, 2, this.a);
-        m1f.l(parcel, 4, this.b);
-        m1f.l(parcel, 5, this.c);
-        m1f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        m1f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        m1f.l(parcel, 8, this.f);
-        m1f.s(parcel, r);
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+        na9 U;
+        if (this.a) {
+            mv5 mv5Var = this.b;
+            View m = mv5Var.m(motionEvent);
+            jv5 jv5Var = mv5Var.y;
+            if (m != null && (U = mv5Var.I.U(m)) != null) {
+                RecyclerView recyclerView = mv5Var.I;
+                int f = jv5Var.f(recyclerView, U);
+                WeakHashMap weakHashMap = zjc.a;
+                if ((jv5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
+                    int pointerId = motionEvent.getPointerId(0);
+                    int i = mv5Var.x;
+                    if (pointerId == i) {
+                        int findPointerIndex = motionEvent.findPointerIndex(i);
+                        float x = motionEvent.getX(findPointerIndex);
+                        float y = motionEvent.getY(findPointerIndex);
+                        mv5Var.d = x;
+                        mv5Var.e = y;
+                        mv5Var.r = 0.0f;
+                        mv5Var.n = 0.0f;
+                        if (jv5Var.l()) {
+                            mv5Var.q(U, 2);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

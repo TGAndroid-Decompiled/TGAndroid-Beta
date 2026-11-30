@@ -1,8 +1,10 @@
 package defpackage;
-public interface bf3 extends ax5 {
-    Object await(fy2 fy2Var);
 
-    Object getCompleted();
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface bf3 {
+    int objectTypeIndication() default -1;
 
-    Throwable getCompletionExceptionOrNull();
+    int[] tags();
 }

@@ -1,51 +1,72 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-public final class ek3 implements hk, sr4 {
-    public final bl3 a;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+public final class ek3 extends View implements hqb {
+    public final fm0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final ih3 f;
 
-    public ek3(bl3 bl3Var) {
-        this.a = bl3Var;
-    }
-
-    public final void a(vi4 vi4Var) {
-        bl3 bl3Var = this.a;
-        if (!bl3Var.s3) {
-            return;
-        }
-        hk3 hk3Var = bl3Var.D0;
-        if (hk3Var != null) {
-            hk3Var.D0.remove(vi4Var);
-            hk3 hk3Var2 = bl3Var.D0;
-            String obj = bl3Var.k0.getSearchField().getText().toString();
-            View currentView = hk3Var2.getCurrentView();
-            boolean z = true;
-            boolean z2 = !hk3Var2.h0;
-            if (!TextUtils.isEmpty(hk3Var2.N0)) {
-                z = z2;
-            }
-            hk3Var2.N0 = obj;
-            hk3Var2.Q(currentView, hk3Var2.getCurrentPosition(), obj, z);
-        }
-        bl3Var.t5(true, null, null, false, true);
-        bl3Var.Z.a.l(bl3Var.Y.r);
+    public ek3(Context context) {
+        super(context);
+        this.a = new fm0(380L, this, t43.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new ih3(this, (byte) 9);
+        updateColors();
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        bl3 bl3Var = this.a;
-        ArrayList arrayList = bl3Var.K2;
-        bl3Var.M2 = i;
-        bl3Var.N2 = i2;
-        bl3Var.O2 = false;
-        if (bl3Var.E2 != null && !arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList();
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(mh7.a(((Long) bl3Var.K2.get(i3)).longValue(), 0L));
-            }
-            bl3Var.E2.q(bl3Var, arrayList2, bl3Var.D1.getFieldText(), false, z, i, i2, null);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gl.e3(this.f, 3000L);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        gl.r(this.f);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        gl.W1(f, rectF, rectF2, rectF3);
+        float V1 = gl.V1(f, gl.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, V1, V1, this.b);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        int M = ((currentActionBarHeight / 2) + paddingTop) - gl.M(15.0f);
+        int M2 = gl.M(12.0f);
+        this.d.set(gl.M(12.0f), M, gl.M(30.0f) + M2, gl.M(30.0f) + M);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(pqb.w0(null, pqb.Yl, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

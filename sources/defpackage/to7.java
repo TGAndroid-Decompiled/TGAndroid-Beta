@@ -1,6 +1,13 @@
 package defpackage;
-public final class to7 extends qw4 {
-    public to7(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
+
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class to7 extends AsyncQueryHandler {
+    @Override
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
     }
 }

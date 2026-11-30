@@ -1,17 +1,18 @@
 package defpackage;
-public final class prd implements et7 {
-    public static final prd a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class prd extends fm5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public prd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void T(Status status) {
+        u2f.a(status, this.b, this.c);
     }
 }

@@ -1,30 +1,49 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class l45 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final kfc h;
-    public final c n;
+import android.app.AlertDialog;
+import android.hardware.fingerprint.FingerprintManager;
+public final class l45 extends FingerprintManager.AuthenticationCallback {
+    public final m45 a;
 
-    public l45(c cVar, String str, long j, String str2, byte[] bArr, kfc kfcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = kfcVar;
+    public l45(m45 m45Var) {
+        this.a = m45Var;
     }
 
     @Override
-    public final synchronized void run() {
-        if (this.a) {
-            return;
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        if (this.a.f()) {
+            m45 m45Var = this.a;
+            if (!m45Var.f) {
+                if (i == 5) {
+                    m45Var.c("AUTH_CANCELED");
+                } else {
+                    m45Var.a();
+                }
+            }
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new wf2(this, this.h, (byte) 22));
+    }
+
+    @Override
+    public final void onAuthenticationFailed() {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(sc6.M0(2131742759, null));
+        }
+    }
+
+    @Override
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(charSequence);
+        }
+    }
+
+    @Override
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        m45 m45Var = this.a;
+        if (!m45Var.f) {
+            m45Var.c(null);
+        }
     }
 }

@@ -1,19 +1,22 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-public final class gnb {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class gnb extends FrameLayout {
+    public TextView a;
 
-    public gnb(File file) {
-        this.a = file;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
     }
 }

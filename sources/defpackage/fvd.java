@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class fvd {
-    public static final int a;
+public final class fvd implements us7 {
+    public static final fvd a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

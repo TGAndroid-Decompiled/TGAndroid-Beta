@@ -1,36 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class mz5 implements View.OnAttachStateChangeListener {
-    public final boolean a;
-    public final View b;
-    public final nz5 c;
+import android.content.Context;
+public final class mz5 extends ix3 {
+    public final yz5 D1;
 
-    public mz5(nz5 nz5Var, boolean z, View view) {
-        this.c = nz5Var;
-        this.a = z;
-        this.b = view;
+    public mz5(yz5 yz5Var, Context context, zy5 zy5Var) {
+        super(zy5Var, context, false, false);
+        this.D1 = yz5Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        nz5 nz5Var = this.c;
-        if (z) {
-            nz5Var.b = view.getRootView();
+    public final boolean F0(Integer num) {
+        if (num.intValue() == 6) {
+            ic1 ic1Var = this.D1.J1;
+            if (ic1Var != null && ic1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(nz5Var.j);
-        view2.addOnLayoutChangeListener(nz5Var.i);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        nz5 nz5Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(nz5Var.j);
-        view2.removeOnLayoutChangeListener(nz5Var.i);
     }
 }

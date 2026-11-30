@@ -1,20 +1,19 @@
 package defpackage;
-public final class tn4 extends gy2 {
-    public Object a;
-    public int b;
+public final class tn4 extends jx2 {
+    public un4 a;
+    public Object b;
     public final un4 c;
-    public Object d;
-    public qn4 e;
+    public int d;
 
-    public tn4(un4 un4Var, fy2 fy2Var) {
-        super(fy2Var);
+    public tn4(un4 un4Var, ix2 ix2Var) {
+        super(ix2Var);
         this.c = un4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.j(null, this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
     }
 }

@@ -1,13 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yga extends ky9 {
+import android.widget.FrameLayout;
+public final class yga extends rb0 {
+    public final byte M;
+    public final FrameLayout N;
+
+    public yga(FrameLayout frameLayout, kqb kqbVar, byte b) {
+        super(kqbVar);
+        this.M = b;
+        this.N = frameLayout;
+    }
+
     @Override
-    public final boolean d(TLObject tLObject) {
-        if ((tLObject instanceof TLRPC.Chat) && !de2.B((TLRPC.Chat) tLObject)) {
-            return false;
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((aha) frameLayout).a.invalidate();
+                return;
+            default:
+                super.invalidateSelf();
+                ((gha) frameLayout).a.invalidate();
+                return;
         }
-        return true;
     }
 }

@@ -1,28 +1,12 @@
 package defpackage;
+public final class gd1 {
+    public final b47 a;
+    public final j37 b;
+    public final int c;
 
-import android.text.TextPaint;
-public final class gd1 implements juc {
-    public final byte a;
-    public final TextPaint b;
-
-    public gd1(TextPaint textPaint, byte b) {
-        this.a = b;
-        this.b = textPaint;
-    }
-
-    public final float a(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-            case 0:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-            default:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+    public gd1(b47 b47Var, j37 j37Var, int i) {
+        this.a = b47Var;
+        this.b = j37Var;
+        this.c = i;
     }
 }

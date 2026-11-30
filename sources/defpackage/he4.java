@@ -1,37 +1,27 @@
 package defpackage;
+public final class he4 implements Runnable {
+    public final byte a;
+    public final je4 b;
+    public final int[] c;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class he4 implements al2 {
-    public final File a;
-    public final lba b;
-    public final it5 c;
-    public final de4 d;
-    public final AtomicBoolean e;
-    public final cm7 f;
-
-    public he4(File file, lba lbaVar, it5 it5Var, de4 de4Var) {
-        lbaVar.getClass();
-        it5Var.getClass();
-        this.a = file;
-        this.b = lbaVar;
-        this.c = it5Var;
-        this.d = de4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new cm7();
-    }
-
-    public final java.lang.Object a(defpackage.f93 r8, defpackage.gy2 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he4.a(f93, gy2):java.lang.Object");
-    }
-
-    public final java.lang.Object b(defpackage.v93 r10, defpackage.gy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he4.b(v93, gy2):java.lang.Object");
+    public he4(je4 je4Var, int[] iArr, byte b) {
+        this.a = b;
+        this.b = je4Var;
+        this.c = iArr;
     }
 
     @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.c;
+        je4 je4Var = this.b;
+        switch (b) {
+            case 0:
+                je4Var.q.add(Integer.valueOf(iArr[0]));
+                return;
+            default:
+                je4Var.q.remove(Integer.valueOf(iArr[0]));
+                return;
+        }
     }
 }

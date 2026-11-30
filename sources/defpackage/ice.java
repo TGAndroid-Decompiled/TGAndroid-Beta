@@ -1,17 +1,28 @@
 package defpackage;
-public final class ice implements et7 {
-    public static final ice a = new Object();
+public final class ice extends mcc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(3)), 4)), 5)));
+    public ice(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        kr5.n();
+        return null;
     }
 }

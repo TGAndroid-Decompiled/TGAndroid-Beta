@@ -1,26 +1,31 @@
 package defpackage;
+public final class fz6 implements tz6 {
+    public final byte a;
+    public final uz6 b;
+    public final long c;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class fz6 extends bz6 {
-    @Override
-    public final p07 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new t07(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            no5.i("packageName should be nonempty");
-            return null;
-        }
-        w3d.j("package shouldn't be null");
-        return null;
+    public fz6(uz6 uz6Var, long j, byte b) {
+        this.a = b;
+        this.b = uz6Var;
+        this.c = j;
     }
 
     @Override
-    public final void e(p07 p07Var) {
+    public final void a(by6 by6Var) {
+        byte b = this.a;
+        long j = this.c;
+        uz6 uz6Var = this.b;
+        switch (b) {
+            case 0:
+                cz6 cz6Var = uz6Var.j;
+                cz6Var.t();
+                cz6Var.t.W((int) j);
+                return;
+            default:
+                cz6 cz6Var2 = uz6Var.j;
+                cz6Var2.t();
+                cz6Var2.t.g(j);
+                return;
+        }
     }
 }

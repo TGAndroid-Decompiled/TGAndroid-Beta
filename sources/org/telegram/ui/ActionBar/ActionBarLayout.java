@@ -41,7 +41,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.LaunchActivity;
-public class ActionBarLayout extends FrameLayout implements qm5, im4 {
+public class ActionBarLayout extends FrameLayout implements vl5, am4 {
     public static Drawable w1;
     public static Drawable x1;
     public static Paint y1;
@@ -51,9 +51,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public boolean D0;
     public a E;
     public int E0;
-    public yy0 F;
+    public zx0 F;
     public Runnable F0;
-    public uy0 G;
+    public vx0 G;
     public Runnable G0;
     public k6 H;
     public boolean H0;
@@ -72,9 +72,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public final AccelerateDecelerateInterpolator O;
     public int O0;
     public float P;
-    public p16 P0;
+    public u06 P0;
     public boolean Q;
-    public mm5 Q0;
+    public rl5 Q0;
     public boolean R;
     public final Activity R0;
     public int S;
@@ -103,18 +103,18 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public final ArrayList d0;
     public final float[] d1;
     public Runnable e;
-    public final om5 e0;
+    public final tl5 e0;
     public boolean e1;
     public boolean f;
-    public s57 f0;
+    public y47 f0;
     public final int[] f1;
-    public s57 g0;
+    public y47 g0;
     public boolean g1;
     public boolean h;
-    public uv1 h0;
+    public xu1 h0;
     public int h1;
     public final ArrayList i0;
-    public final mn i1;
+    public final lm i1;
     public ArrayList j0;
     public boolean j1;
     public final ArrayList k0;
@@ -130,25 +130,25 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public AnimatorSet o1;
     public int p0;
     public ArrayList p1;
-    public xv1 q0;
+    public av1 q0;
     public final i6 q1;
     public ColorDrawable r;
     public AnimatorSet r0;
     public boolean r1;
     public b s;
-    public final qo s0;
+    public final on s0;
     public int s1;
     public float t0;
-    public t5d t1;
+    public i5d t1;
     public boolean u0;
-    public gs5 u1;
-    public arb v0;
-    public gs5 v1;
+    public lr5 u1;
+    public oqb v0;
+    public lr5 v1;
     public b w;
     public boolean w0;
     public b x;
     public boolean x0;
-    public ls3 y;
+    public nr3 y;
     public int y0;
     public boolean z0;
 
@@ -159,39 +159,39 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         this.O = new AccelerateDecelerateInterpolator();
         this.c0 = new ArrayList();
         this.d0 = new ArrayList();
-        om5 om5Var = new om5();
-        om5Var.b = new SparseIntArray();
-        om5Var.c = new int[]{brb.rb, brb.ub, brb.vb, brb.wb, brb.Rc, brb.tb};
-        this.e0 = om5Var;
+        tl5 tl5Var = new tl5();
+        tl5Var.b = new SparseIntArray();
+        tl5Var.c = new int[]{pqb.rb, pqb.ub, pqb.vb, pqb.wb, pqb.Rc, pqb.tb};
+        this.e0 = tl5Var;
         this.i0 = new ArrayList();
         this.k0 = new ArrayList();
-        this.s0 = new qo((int[]) null);
+        this.s0 = new on(null);
         this.X0 = new Rect();
         this.a1 = -1;
         this.c1 = new Path();
         this.d1 = new float[8];
         this.f1 = new int[2];
-        this.i1 = new mn(280L, this, r53.h);
+        this.i1 = new lm(280L, this, t43.h);
         this.p1 = new ArrayList();
         this.q1 = new i6(this, (byte) 3);
-        gs5 gs5Var = gs5.e;
-        this.u1 = gs5Var;
-        this.v1 = gs5Var;
+        lr5 lr5Var = lr5.e;
+        this.u1 = lr5Var;
+        this.v1 = lr5Var;
         this.R0 = (Activity) context;
         this.S0 = z;
         if (x1 == null) {
-            x1 = getResources().getDrawable(2131231624);
-            w1 = getResources().getDrawable(2131231241).mutate();
+            x1 = getResources().getDrawable(2131231626);
+            w1 = getResources().getDrawable(2131231243).mutate();
             y1 = new Paint();
         }
         m0 m0Var = new m0(this, (byte) 1);
-        WeakHashMap weakHashMap = lkc.a;
-        dkc.i(this, m0Var);
+        WeakHashMap weakHashMap = zjc.a;
+        rjc.i(this, m0Var);
     }
 
     public static void E(ArrayList arrayList, View view) {
-        if (view instanceof im4) {
-            arrayList.addAll(((im4) view).D());
+        if (view instanceof am4) {
+            arrayList.addAll(((am4) view).D());
         }
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
@@ -207,7 +207,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         for (int i = 0; i < childCount; i++) {
             View childAt = viewGroup.getChildAt(i);
             if (childAt.getVisibility() == 0) {
-                Rect rect = hm.Q;
+                Rect rect = gl.Q;
                 childAt.getHitRect(rect);
                 if (!rect.contains((int) f, (int) f2)) {
                     continue;
@@ -224,8 +224,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     public static boolean x(int i, int i2, int i3) {
-        if (i != brb.g5 && i != brb.Rc && i != brb.Ie) {
-            if (i != brb.ub && i != brb.vb && i != brb.wb && i != brb.Ee && i != brb.Fe && i != brb.Ge && i != brb.He) {
+        if (i != pqb.g5 && i != pqb.Rc && i != pqb.Ie) {
+            if (i != pqb.ub && i != pqb.vb && i != pqb.wb && i != pqb.Ee && i != pqb.Fe && i != pqb.Ge && i != pqb.He) {
                 return true;
             }
             if (i2 != 0 && i3 != 0) {
@@ -245,11 +245,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         }
         int height = rootView.getHeight();
         if (rect.top != 0) {
-            i = hm.m;
+            i = gl.m;
         } else {
             i = 0;
         }
-        return Math.max(0, ((height - i) - hm.o1(rootView)) - (rect.bottom - rect.top));
+        return Math.max(0, ((height - i) - gl.p1(rootView)) - (rect.bottom - rect.top));
     }
 
     public final boolean B() {
@@ -265,7 +265,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 try {
                     ((e) this.V0.get(i)).onThemeColorsChanged();
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                 }
             }
         }
@@ -276,8 +276,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         e lastFragment = getLastFragment();
         if (lastFragment != null) {
             ArrayList arrayList = new ArrayList();
-            if (lastFragment instanceof im4) {
-                arrayList.addAll(((im4) lastFragment).D());
+            if (lastFragment instanceof am4) {
+                arrayList.addAll(((am4) lastFragment).D());
             }
             E(arrayList, lastFragment.getFragmentView());
             return arrayList;
@@ -290,7 +290,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         L();
         Runnable runnable = this.d;
         if (runnable != null) {
-            hm.r(runnable);
+            gl.r(runnable);
             this.d = null;
         }
         AnimatorSet animatorSet = this.L;
@@ -302,7 +302,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         }
         l6 l6Var = this.K0;
         if (l6Var != null) {
-            hm.r(l6Var);
+            gl.r(l6Var);
             this.K0 = null;
         }
         setAlpha(1.0f);
@@ -315,25 +315,25 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     public final void G() {
-        eoa eoaVar;
+        vna vnaVar;
         a aVar;
         if (!this.b0 && !this.R && !h() && !this.V0.isEmpty()) {
-            mc5 mc5Var = mc5.f0;
-            if (mc5Var != null && mc5Var.y) {
-                mc5Var.f(false);
+            pb5 pb5Var = pb5.f0;
+            if (pb5Var != null && pb5Var.y) {
+                pb5Var.f(false);
                 return;
             }
             if (!h0() && (aVar = this.E) != null && !aVar.z()) {
                 a aVar2 = this.E;
                 if (aVar2.o0) {
-                    aVar2.p(true);
+                    aVar2.o(true);
                     return;
                 }
             }
-            e eVar = (e) bq1.m(1, this.V0);
-            if (h0() || (eoaVar = eVar.simpleActionBar) == null || !eoaVar.F()) {
+            e eVar = (e) dp1.m(1, this.V0);
+            if (h0() || (vnaVar = eVar.simpleActionBar) == null || !vnaVar.E()) {
                 k6 k6Var = this.H;
-                if ((k6Var == null || k6Var.onBackPressed(true)) && ((e) bq1.m(1, this.V0)).onBackPressed(true) && !this.V0.isEmpty()) {
+                if ((k6Var == null || k6Var.onBackPressed(true)) && ((e) dp1.m(1, this.V0)).onBackPressed(true) && !this.V0.isEmpty()) {
                     j(true, false);
                 }
             }
@@ -371,9 +371,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (runnable != null) {
             runnable.run();
         }
-        ArrayList arrayList = dp5.z().f;
+        ArrayList arrayList = ho5.z().f;
         for (int i = 0; i < arrayList.size(); i++) {
-            ((ln) arrayList.get(i)).z0 = 0;
+            ((km) arrayList.get(i)).z0 = 0;
         }
         f(str);
     }
@@ -400,7 +400,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
 
     public final void M() {
         if (!this.V0.isEmpty()) {
-            ((e) bq1.m(1, this.V0)).onPause();
+            ((e) dp1.m(1, this.V0)).onPause();
         }
         k6 k6Var = this.H;
         if (k6Var != null) {
@@ -410,7 +410,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
 
     public final void N() {
         if (!this.V0.isEmpty()) {
-            ((e) bq1.m(1, this.V0)).onResume();
+            ((e) dp1.m(1, this.V0)).onResume();
         }
         k6 k6Var = this.H;
         if (k6Var != null) {
@@ -427,7 +427,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 f("onSlideAnimationEnd exit");
                 return;
             }
-            e eVar = (e) bq1.m(1, this.V0);
+            e eVar = (e) dp1.m(1, this.V0);
             eVar.prepareFragmentToSlide(true, false);
             eVar.onPause();
             eVar.onFragmentDestroy();
@@ -446,15 +446,15 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 bringChildToFront(view);
             }
             if (this.V0.size() > 0) {
-                e eVar2 = (e) bq1.m(1, this.V0);
+                e eVar2 = (e) dp1.m(1, this.V0);
                 this.E = eVar2.actionBar;
                 eVar2.onResume();
                 eVar2.onBecomeFullyVisible();
                 eVar2.prepareFragmentToSlide(false, false);
             }
         } else if (list.size() >= 2) {
-            ((e) bq1.m(1, this.V0)).prepareFragmentToSlide(true, false);
-            e eVar3 = (e) bq1.m(2, this.V0);
+            ((e) dp1.m(1, this.V0)).prepareFragmentToSlide(true, false);
+            e eVar3 = (e) dp1.m(2, this.V0);
             eVar3.prepareFragmentToSlide(false, false);
             eVar3.onPause();
             View view2 = eVar3.fragmentView;
@@ -491,12 +491,12 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         this.R = true;
         this.w.setVisibility(0);
         this.W = false;
-        e eVar = (e) bq1.m(2, this.V0);
+        e eVar = (e) dp1.m(2, this.V0);
         View view = eVar.fragmentView;
         if (view == null && (view = eVar.performCreateView(this.R0)) != null && eVar.isSupportEdgeToEdge() && eVar.drawEdgeNavigationBar()) {
             h6 h6Var = new h6(eVar, (byte) 0);
-            WeakHashMap weakHashMap = lkc.a;
-            dkc.i(view, h6Var);
+            WeakHashMap weakHashMap = zjc.a;
+            rjc.i(view, h6Var);
             this.w.invalidate();
         }
         ViewGroup viewGroup = (ViewGroup) view.getParent();
@@ -517,7 +517,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         view.setLayoutParams(layoutParams);
         a aVar = eVar.actionBar;
         if (aVar != null && aVar.L) {
-            hm.B2(aVar);
+            gl.C2(aVar);
             if (this.J0) {
                 eVar.actionBar.setOccupyStatusBar(false);
             }
@@ -526,38 +526,38 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         eVar.setTitleOverlayTextIfActionBarAttached(this.N0, this.O0, this.P0);
         eVar.attachSheets(this.w);
         if (!eVar.hasOwnBackground && view.getBackground() == null) {
-            asb.h(brb.d6, null, view);
+            nrb.h(pqb.d6, null, view);
         }
         eVar.onResume();
         if (this.r0 != null) {
             this.j0 = eVar.getThemeDescriptions();
         }
         this.s.setLayerType(2, null);
-        ((e) bq1.m(1, this.V0)).prepareFragmentToSlide(true, true);
+        ((e) dp1.m(1, this.V0)).prepareFragmentToSlide(true, true);
         eVar.prepareFragmentToSlide(false, true);
     }
 
-    public final boolean R(defpackage.nm5 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.ActionBarLayout.R(nm5):boolean");
+    public final boolean R(defpackage.sl5 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.ActionBarLayout.R(sl5):boolean");
     }
 
     public final boolean S(e eVar) {
-        return R(new nm5(eVar));
+        return R(new sl5(eVar));
     }
 
     public final boolean T(e eVar, boolean z) {
-        nm5 nm5Var = new nm5(eVar);
-        nm5Var.b = z;
-        return R(nm5Var);
+        sl5 sl5Var = new sl5(eVar);
+        sl5Var.b = z;
+        return R(sl5Var);
     }
 
     public final boolean U(e eVar, boolean z, boolean z2) {
-        nm5 nm5Var = new nm5(eVar);
-        nm5Var.b = z;
-        nm5Var.c = z2;
-        nm5Var.d = true;
-        nm5Var.e = false;
-        return R(nm5Var);
+        sl5 sl5Var = new sl5(eVar);
+        sl5Var.b = z;
+        sl5Var.c = z2;
+        sl5Var.d = true;
+        sl5Var.e = false;
+        return R(sl5Var);
     }
 
     public final void V(e eVar, boolean z) {
@@ -580,11 +580,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 try {
                     viewGroup2.removeViewInLayout(eVar.fragmentView);
                 } catch (Exception e) {
-                    fd4.g(e, true);
+                    yc4.g(e, true);
                     try {
                         viewGroup2.removeView(eVar.fragmentView);
                     } catch (Exception e2) {
-                        fd4.g(e2, true);
+                        yc4.g(e2, true);
                     }
                 }
             }
@@ -610,9 +610,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 ((e) this.V0.get(i)).clearViews();
                 ((e) this.V0.get(i)).setParentLayout(this);
             }
-            mm5 mm5Var = this.Q0;
-            if (mm5Var != null) {
-                mm5Var.b(this, z);
+            rl5 rl5Var = this.Q0;
+            if (rl5Var != null) {
+                rl5Var.b(this, z);
             }
             if (z2) {
                 e0();
@@ -653,7 +653,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             this.d0.add(iArr);
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                iArr[i] = ((csb) arrayList.get(i)).c();
+                iArr[i] = ((prb) arrayList.get(i)).c();
             }
         }
     }
@@ -667,17 +667,17 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     @Override
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
-        t5d t5dVar = this.t1;
-        if (t5dVar != null) {
-            m(view, t5dVar);
+        i5d i5dVar = this.t1;
+        if (i5dVar != null) {
+            m(view, i5dVar);
         }
     }
 
     public final boolean b(int i, e eVar) {
         ViewGroup viewGroup;
         ViewGroup viewGroup2;
-        mm5 mm5Var = this.Q0;
-        if ((mm5Var != null && !mm5Var.h(eVar, this)) || !eVar.onFragmentCreate() || this.V0.contains(eVar)) {
+        rl5 rl5Var = this.Q0;
+        if ((rl5Var != null && !rl5Var.h(eVar, this)) || !eVar.onFragmentCreate() || this.V0.contains(eVar)) {
             return false;
         }
         eVar.setParentLayout(this);
@@ -689,8 +689,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     view = eVar.performCreateView(activity);
                     if (view != null && eVar.isSupportEdgeToEdge() && eVar.drawEdgeNavigationBar()) {
                         h6 h6Var = new h6(eVar, (byte) 1);
-                        WeakHashMap weakHashMap = lkc.a;
-                        dkc.i(view, h6Var);
+                        WeakHashMap weakHashMap = zjc.a;
+                        rjc.i(view, h6Var);
                         this.s.invalidate();
                     }
                 } else {
@@ -701,10 +701,10 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     }
                 }
                 if (!eVar.hasOwnBackground && view.getBackground() == null) {
-                    asb.h(brb.d6, null, view);
+                    nrb.h(pqb.d6, null, view);
                 }
                 b bVar = this.s;
-                bVar.addView(view, Utilities.j(0, bVar.getChildCount(), 0), dve.c(-1.0f, -1));
+                bVar.addView(view, Utilities.j(0, bVar.getChildCount(), 0), que.c(-1.0f, -1));
                 this.s.setShouldHandleBottomInsets(eVar.getEdgeToEdgeSupportMode());
                 this.s.setDrawNavigationBar(eVar.drawEdgeNavigationBar());
                 a aVar = eVar.actionBar;
@@ -726,7 +726,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             J("addFragmentToStack");
         } else {
             if (!this.V0.isEmpty()) {
-                e eVar2 = (e) bq1.m(1, this.V0);
+                e eVar2 = (e) dp1.m(1, this.V0);
                 eVar2.onPause();
                 a aVar2 = eVar2.actionBar;
                 if (aVar2 != null && aVar2.L && (viewGroup2 = (ViewGroup) aVar2.getParent()) != null) {
@@ -746,8 +746,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     view3 = eVar.performCreateView(activity);
                     if (view3 != null && eVar.isSupportEdgeToEdge() && eVar.drawEdgeNavigationBar()) {
                         h6 h6Var2 = new h6(eVar, (byte) 1);
-                        WeakHashMap weakHashMap2 = lkc.a;
-                        dkc.i(view3, h6Var2);
+                        WeakHashMap weakHashMap2 = zjc.a;
+                        rjc.i(view3, h6Var2);
                         this.s.invalidate();
                     }
                 } else {
@@ -758,9 +758,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     }
                 }
                 if (!eVar.hasOwnBackground && view3.getBackground() == null) {
-                    asb.h(brb.d6, null, view3);
+                    nrb.h(pqb.d6, null, view3);
                 }
-                this.s.addView(view3, dve.c(-1.0f, -1));
+                this.s.addView(view3, que.c(-1.0f, -1));
                 this.s.setShouldHandleBottomInsets(eVar.getEdgeToEdgeSupportMode());
                 this.s.setDrawNavigationBar(eVar.drawEdgeNavigationBar());
                 a aVar3 = eVar.actionBar;
@@ -804,14 +804,14 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             this.c0.add(iArr);
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                csb csbVar = (csb) arrayList.get(i);
-                iArr[i] = csbVar.c();
-                bsb bsbVar = csbVar.g;
-                csbVar.g = null;
-                if (bsbVar != null) {
+                prb prbVar = (prb) arrayList.get(i);
+                iArr[i] = prbVar.c();
+                orb orbVar = prbVar.g;
+                prbVar.g = null;
+                if (orbVar != null) {
                     ArrayList arrayList2 = this.k0;
-                    if (!arrayList2.contains(bsbVar)) {
-                        arrayList2.add(bsbVar);
+                    if (!arrayList2.contains(orbVar)) {
+                        arrayList2.add(orbVar);
                     }
                 }
             }
@@ -820,16 +820,16 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
 
     public final void c0(e eVar, boolean z) {
         boolean z2 = true;
-        if ((this.V0.size() > 0 && bq1.m(1, this.V0) == eVar) || (this.V0.size() > 1 && bq1.m(2, this.V0) == eVar)) {
+        if ((this.V0.size() > 0 && dp1.m(1, this.V0) == eVar) || (this.V0.size() > 1 && dp1.m(2, this.V0) == eVar)) {
             L();
             I();
         }
         f("removeFragmentFromStack " + z);
-        if (this.H0 && this.V0.size() == 1 && hm.O1()) {
+        if (this.H0 && this.V0.size() == 1 && gl.P1()) {
             j(true, false);
             return;
         }
-        if (this.Q0 != null && this.V0.size() == 1 && hm.O1()) {
+        if (this.Q0 != null && this.V0.size() == 1 && gl.P1()) {
             this.Q0.k(this);
         }
         if (!eVar.allowFinishFragmentInsteadOfRemoveFromStack() || z) {
@@ -845,7 +845,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         int i2;
         int i3;
         if (!this.V0.isEmpty()) {
-            eVar = (e) bq1.m(1, this.V0);
+            eVar = (e) dp1.m(1, this.V0);
         } else {
             eVar = null;
         }
@@ -870,7 +870,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 b bVar2 = this.s;
                 int measuredWidth2 = bVar2.getMeasuredWidth();
                 if (this.k1) {
-                    i3 = hm.L(56.0f);
+                    i3 = gl.M(56.0f);
                 } else {
                     i3 = 0;
                 }
@@ -878,7 +878,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 long j = max;
                 animatorSet.playTogether(ofFloat.setDuration(j), ObjectAnimator.ofFloat(this, "innerTranslationX", this.s.getMeasuredWidth()).setDuration(j));
                 if (B()) {
-                    animatorSet.setInterpolator(r53.h);
+                    animatorSet.setInterpolator(t43.h);
                 }
             }
         } else {
@@ -894,7 +894,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 long j2 = max2;
                 animatorSet.playTogether(ofFloat2.setDuration(j2), ObjectAnimator.ofFloat(this, "innerTranslationX", 0.0f).setDuration(j2));
                 if (B()) {
-                    animatorSet.setInterpolator(r53.h);
+                    animatorSet.setInterpolator(t43.h);
                 }
             }
         }
@@ -902,7 +902,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (customSlideTransition2 != null) {
             animatorSet.playTogether(customSlideTransition2);
         }
-        e eVar2 = (e) bq1.m(2, this.V0);
+        e eVar2 = (e) dp1.m(2, this.V0);
         if (eVar2 != null && (customSlideTransition = eVar2.getCustomSlideTransition(false, z, x)) != null) {
             animatorSet.playTogether(customSlideTransition);
         }
@@ -916,9 +916,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (!this.V0.contains(eVar)) {
             return;
         }
-        if (z && bq1.m(1, this.V0) == eVar) {
+        if (z && dp1.m(1, this.V0) == eVar) {
             eVar.finishFragment();
-        } else if (bq1.m(1, this.V0) == eVar && this.V0.size() > 1) {
+        } else if (dp1.m(1, this.V0) == eVar && this.V0.size() > 1) {
             eVar.finishFragment(false);
         } else {
             eVar.onPause();
@@ -941,11 +941,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         this.b1 = true;
         if (this.T0) {
             canvas2.save();
-            float L = hm.L(24.0f);
-            RectF rectF = hm.P;
+            float M = gl.M(24.0f);
+            RectF rectF = gl.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
             this.c1.rewind();
-            this.c1.addRoundRect(rectF, L, L, Path.Direction.CW);
+            this.c1.addRoundRect(rectF, M, M, Path.Direction.CW);
             canvas2.clipPath(this.c1);
         }
         super.dispatchDraw(canvas2);
@@ -957,8 +957,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     @Override
     public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
         if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
-            mm5 mm5Var = this.Q0;
-            if ((mm5Var != null && mm5Var.j()) || super.dispatchKeyEventPreIme(keyEvent)) {
+            rl5 rl5Var = this.Q0;
+            if ((rl5Var != null && rl5Var.j()) || super.dispatchKeyEventPreIme(keyEvent)) {
                 return true;
             }
             return false;
@@ -976,41 +976,41 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.ActionBarLayout.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
     }
 
-    public final void e(pm5 pm5Var, Runnable runnable) {
+    public final void e(ul5 ul5Var, Runnable runnable) {
         int size;
         boolean z;
-        arb arbVar;
+        oqb oqbVar;
         if (!this.a0 && !this.R) {
             AnimatorSet animatorSet = this.r0;
             if (animatorSet != null) {
                 animatorSet.cancel();
                 this.r0 = null;
             }
-            if (pm5Var.e) {
+            if (ul5Var.e) {
                 size = 1;
             } else {
                 size = this.V0.size();
             }
-            er6 er6Var = new er6(this, size, pm5Var, runnable, (byte) 2);
-            if (size >= 1 && pm5Var.f && pm5Var.g) {
-                if (pm5Var.m == null) {
+            kq6 kq6Var = new kq6(this, size, ul5Var, runnable, (byte) 2);
+            if (size >= 1 && ul5Var.f && ul5Var.g) {
+                if (ul5Var.m == null) {
                     f0(null);
                 }
-                int i = pm5Var.b;
-                if (i != -1 && (arbVar = pm5Var.a) != null) {
-                    arbVar.u(i);
-                    brb.x1(pm5Var.a, true, false, true, false, false);
+                int i = ul5Var.b;
+                if (i != -1 && (oqbVar = ul5Var.a) != null) {
+                    oqbVar.u(i);
+                    pqb.x1(ul5Var.a, true, false, true, false, false);
                 }
-                arb arbVar2 = pm5Var.a;
-                boolean z2 = pm5Var.c;
+                oqb oqbVar2 = ul5Var.a;
+                boolean z2 = ul5Var.c;
                 if (runnable == null) {
-                    brb.t(arbVar2, true, z2);
-                    er6Var.run();
+                    pqb.t(oqbVar2, true, z2);
+                    kq6Var.run();
                     return;
                 }
-                c1 c1Var = new c1(er6Var, (byte) 3);
-                int i2 = brb.a;
-                if (arbVar2 == null) {
+                c1 c1Var = new c1(kq6Var, (byte) 3);
+                int i2 = pqb.a;
+                if (oqbVar2 == null) {
                     c1Var.run();
                     return;
                 }
@@ -1022,78 +1022,78 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 } catch (Exception e) {
                     e = e;
                 }
-                if (arbVar2.b == null && arbVar2.d == null) {
+                if (oqbVar2.b == null && oqbVar2.d == null) {
                     if (!z2) {
-                        SharedPreferences.Editor edit = ye7.f1().edit();
+                        SharedPreferences.Editor edit = ce7.e1().edit();
                         edit.remove("theme");
                         edit.apply();
                     }
-                    brb.km.clear();
-                    brb.f0 = 0;
-                    brb.g0 = null;
-                    brb.d0 = null;
-                    brb.e0 = null;
-                    if (!z2 && brb.M == null) {
-                        brb.K = arbVar2;
-                        if (brb.I == brb.J) {
+                    pqb.km.clear();
+                    pqb.f0 = 0;
+                    pqb.g0 = null;
+                    pqb.d0 = null;
+                    pqb.e0 = null;
+                    if (!z2 && pqb.M == null) {
+                        pqb.K = oqbVar2;
+                        if (pqb.I == pqb.J) {
                             z = true;
                         } else {
                             z = false;
                         }
                         if (z) {
-                            brb.T = 2000;
-                            brb.U = SystemClock.elapsedRealtime();
-                            hm.d3(new qi6((byte) 4), 2100L);
+                            pqb.T = 2000;
+                            pqb.U = SystemClock.elapsedRealtime();
+                            gl.e3(new uh6((byte) 4), 2100L);
                         }
                     }
-                    brb.I = arbVar2;
-                    brb.r1(false, false);
-                    if (brb.M == null && !brb.Q) {
-                        ye7.t1(arbVar2.F).J4(arbVar2, arbVar2.i(false), z2, false);
+                    pqb.I = oqbVar2;
+                    pqb.r1(false, false);
+                    if (pqb.M == null && !pqb.Q) {
+                        ce7.s1(oqbVar2.F).I4(oqbVar2, oqbVar2.i(false), z2, false);
                     }
                     c1Var.run();
                     return;
                 }
                 if (!z2) {
-                    SharedPreferences.Editor edit2 = ye7.f1().edit();
-                    edit2.putString("theme", arbVar2.k());
+                    SharedPreferences.Editor edit2 = ce7.e1().edit();
+                    edit2.putString("theme", oqbVar2.k());
                     edit2.apply();
                 }
                 String[] strArr = new String[1];
                 try {
-                    pd7 pd7Var = new pd7(strArr, arbVar2, z2, c1Var, (byte) 17);
-                    int i3 = brb.wm + 1;
-                    brb.wm = i3;
-                    i71 i71Var = new i71(i3, c1Var, pd7Var);
-                    String str = arbVar2.d;
+                    tc7 tc7Var = new tc7(strArr, oqbVar2, z2, c1Var, (byte) 18);
+                    int i3 = pqb.wm + 1;
+                    pqb.wm = i3;
+                    j61 j61Var = new j61(i3, c1Var, tc7Var);
+                    String str = oqbVar2.d;
                     if (str != null) {
-                        Utilities.i.c(new gwa(i71Var, (Object) null, str, (Object) null, (byte) 12));
+                        Utilities.i.c(new uua(j61Var, (Object) null, str, (Object) null, (byte) 13));
                         return;
                     } else {
-                        Utilities.i.c(new gwa(i71Var, new File(arbVar2.b), (Object) null, strArr, (byte) 12));
+                        Utilities.i.c(new uua(j61Var, new File(oqbVar2.b), (Object) null, strArr, (byte) 13));
                         return;
                     }
                 } catch (Exception e2) {
                     e = e2;
-                    arbVar2 = arbVar2;
+                    oqbVar2 = oqbVar2;
                     z2 = z2;
                     c1Var = c1Var;
-                    fd4.g(e, true);
-                    if (brb.M == null) {
-                        ye7.t1(arbVar2.F).J4(arbVar2, arbVar2.i(false), z2, false);
+                    yc4.g(e, true);
+                    if (pqb.M == null) {
+                        ce7.s1(oqbVar2.F).I4(oqbVar2, oqbVar2.i(false), z2, false);
                     }
                     c1Var.run();
                     return;
                 }
             }
-            er6Var.run();
+            kq6Var.run();
             return;
         }
         this.u0 = true;
-        this.v0 = pm5Var.a;
-        this.x0 = pm5Var.c;
-        this.y0 = pm5Var.b;
-        this.w0 = pm5Var.g;
+        this.v0 = ul5Var.a;
+        this.x0 = ul5Var.c;
+        this.y0 = ul5Var.b;
+        this.w0 = ul5Var.g;
         if (runnable != null) {
             runnable.run();
         }
@@ -1133,8 +1133,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                         view2 = eVar2.performCreateView(this.R0);
                         if (view2 != null && eVar2.isSupportEdgeToEdge() && eVar2.drawEdgeNavigationBar()) {
                             h6 h6Var = new h6(eVar2, (byte) 0);
-                            WeakHashMap weakHashMap = lkc.a;
-                            dkc.i(view2, h6Var);
+                            WeakHashMap weakHashMap = zjc.a;
+                            rjc.i(view2, h6Var);
                             this.s.invalidate();
                         }
                     } else {
@@ -1144,7 +1144,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                             viewGroup3.removeView(view2);
                         }
                     }
-                    this.s.addView(view2, dve.c(-1.0f, -1));
+                    this.s.addView(view2, que.c(-1.0f, -1));
                     this.s.setShouldHandleBottomInsets(eVar2.getEdgeToEdgeSupportMode());
                     this.s.setDrawNavigationBar(eVar2.drawEdgeNavigationBar());
                     a aVar2 = eVar2.actionBar;
@@ -1152,7 +1152,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                         if (this.J0) {
                             aVar2.setOccupyStatusBar(false);
                         }
-                        hm.B2(eVar2.actionBar);
+                        gl.C2(eVar2.actionBar);
                         this.s.addView(eVar2.actionBar);
                     }
                     eVar2.setTitleOverlayTextIfActionBarAttached(this.N0, this.O0, this.P0);
@@ -1161,7 +1161,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     eVar2.onBecomeFullyVisible();
                     this.E = eVar2.actionBar;
                     if (!eVar2.hasOwnBackground && view2.getBackground() == null) {
-                        asb.h(brb.d6, null, view2);
+                        nrb.h(pqb.d6, null, view2);
                     }
                 }
             }
@@ -1169,9 +1169,9 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     public final void f(String str) {
-        boolean z = f21.a;
+        boolean z = g11.a;
         ArrayList arrayList = this.p1;
-        StringBuilder l = b10.l(str, " ");
+        StringBuilder l = b00.l(str, " ");
         l.append(this.V0.size());
         arrayList.add(0, l.toString());
         if (this.p1.size() > 20) {
@@ -1182,26 +1182,26 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             this.p1 = arrayList2;
         }
         i6 i6Var = this.q1;
-        hm.r(i6Var);
-        hm.d3(i6Var, 500L);
+        gl.r(i6Var);
+        gl.e3(i6Var, 500L);
     }
 
-    public final void f0(xv1 xv1Var) {
+    public final void f0(av1 av1Var) {
         int w0;
         try {
-            int i = brb.f5;
+            int i = pqb.f5;
             this.l0 = new int[i];
             for (int i2 = 0; i2 < i; i2++) {
                 int[] iArr = this.l0;
-                if (xv1Var != null) {
-                    w0 = xv1Var.h(i2);
+                if (av1Var != null) {
+                    w0 = av1Var.h(i2);
                 } else {
-                    w0 = brb.w0(null, i2, false);
+                    w0 = pqb.w0(null, i2, false);
                 }
                 iArr[i2] = w0;
             }
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
             this.l0 = null;
         }
     }
@@ -1211,13 +1211,13 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             W(this.A0, this.B0);
             this.z0 = false;
         } else if (this.u0) {
-            pm5 pm5Var = new pm5(this.v0, this.y0, this.x0, true);
+            ul5 ul5Var = new ul5(this.v0, this.y0, this.x0, true);
             boolean z = this.w0;
             if (!z) {
-                pm5Var.g = z;
-                pm5Var.f = z;
+                ul5Var.g = z;
+                ul5Var.f = z;
             }
-            e(pm5Var, null);
+            e(ul5Var, null);
             this.v0 = null;
             this.u0 = false;
         }
@@ -1230,7 +1230,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         }
         l6 l6Var = new l6(this, z2, z3, z);
         this.K0 = l6Var;
-        hm.c3(l6Var);
+        gl.d3(l6Var);
     }
 
     @Override
@@ -1241,11 +1241,12 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         return (e) getFragmentStack().get(getFragmentStack().size() - 2);
     }
 
-    public my0 getBottomSheet() {
+    @Override
+    public nx0 getBottomSheet() {
         return null;
     }
 
-    public yy0 getBottomSheetTabs() {
+    public zx0 getBottomSheetTabs() {
         return this.F;
     }
 
@@ -1263,7 +1264,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         return bVar.getAlpha();
     }
 
-    public ls3 getDrawerLayoutContainer() {
+    public nr3 getDrawerLayoutContainer() {
         return this.y;
     }
 
@@ -1281,24 +1282,24 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (this.V0.isEmpty()) {
             return null;
         }
-        return (e) bq1.m(1, this.V0);
+        return (e) dp1.m(1, this.V0);
     }
 
     public e getLastFragmentIncludeMainTabs() {
         e lastFragment = getLastFragment();
-        if (lastFragment instanceof fl6) {
-            return ((fl6) lastFragment).c0();
+        if (lastFragment instanceof kk6) {
+            return ((kk6) lastFragment).a0();
         }
         return lastFragment;
     }
 
     @Override
-    public s57 getMessageDrawableOutMediaStart() {
+    public y47 getMessageDrawableOutMediaStart() {
         return this.g0;
     }
 
     @Override
-    public s57 getMessageDrawableOutStart() {
+    public y47 getMessageDrawableOutStart() {
         return this.f0;
     }
 
@@ -1308,12 +1309,12 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (context instanceof Activity) {
             return (Activity) context;
         }
-        no5.i("NavigationLayout added in non-activity context!");
+        kr5.i("NavigationLayout added in non-activity context!");
         return null;
     }
 
     @Override
-    public List<ee0> getPulledDialogs() {
+    public List<ed0> getPulledDialogs() {
         return this.W0;
     }
 
@@ -1331,7 +1332,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         return null;
     }
 
-    public x34 getSheetFragment() {
+    public b34 getSheetFragment() {
         return v();
     }
 
@@ -1365,11 +1366,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public final boolean h0() {
         e eVar;
         if (!this.V0.isEmpty()) {
-            eVar = (e) bq1.m(1, this.V0);
+            eVar = (e) dp1.m(1, this.V0);
         } else {
             eVar = null;
         }
-        if (eVar != null && eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().y()) {
+        if (eVar != null && eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().z()) {
             return true;
         }
         return false;
@@ -1391,32 +1392,32 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         boolean z5;
         e lastFragment = getLastFragment();
         if (lastFragment == null || !lastFragment.closeLastFragment()) {
-            mm5 mm5Var = this.Q0;
-            if ((mm5Var == null || mm5Var.k(this)) && !h() && !this.V0.isEmpty()) {
+            rl5 rl5Var = this.Q0;
+            if ((rl5Var == null || rl5Var.k(this)) && !h() && !this.V0.isEmpty()) {
                 Activity activity = this.R0;
                 if (activity.getCurrentFocus() != null) {
-                    hm.t1(activity.getCurrentFocus());
+                    gl.u1(activity.getCurrentFocus());
                 }
                 setInnerTranslationX(0.0f);
-                if (!z2 && (this.h || this.b0 || (z && ye7.f1().getBoolean("view_animations", true)))) {
+                if (!z2 && (this.h || this.b0 || (z && ce7.e1().getBoolean("view_animations", true)))) {
                     z3 = true;
                 } else {
                     z3 = false;
                 }
-                e eVar2 = (e) bq1.m(1, this.V0);
+                e eVar2 = (e) dp1.m(1, this.V0);
                 AnimatorSet animatorSet = null;
                 if (this.V0.size() > 1) {
-                    eVar = (e) bq1.m(2, this.V0);
+                    eVar = (e) dp1.m(2, this.V0);
                 } else {
                     eVar = null;
                 }
                 if (eVar != null) {
-                    if (brb.w0(null, brb.s8, false) != -1 && (!eVar.hasForceLightStatusBar() || brb.B0().o())) {
+                    if (pqb.w0(null, pqb.s8, false) != -1 && (!eVar.hasForceLightStatusBar() || pqb.B0().o())) {
                         z4 = false;
                     } else {
                         z4 = true;
                     }
-                    hm.k3(activity, z4);
+                    gl.l3(activity, z4);
                     b bVar = this.s;
                     this.s = this.w;
                     this.w = bVar;
@@ -1424,8 +1425,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     View view = eVar.fragmentView;
                     if (view == null && (view = eVar.performCreateView(activity)) != null && eVar.isSupportEdgeToEdge() && eVar.drawEdgeNavigationBar()) {
                         h6 h6Var = new h6(eVar, (byte) 0);
-                        WeakHashMap weakHashMap = lkc.a;
-                        dkc.i(view, h6Var);
+                        WeakHashMap weakHashMap = zjc.a;
+                        rjc.i(view, h6Var);
                         this.s.invalidate();
                     }
                     if (!this.h) {
@@ -1436,7 +1437,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                             try {
                                 viewGroup.removeView(view);
                             } catch (Exception e) {
-                                fd4.g(e, true);
+                                yc4.g(e, true);
                             }
                         }
                         this.s.addView(view);
@@ -1455,7 +1456,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                             if (this.J0) {
                                 aVar.setOccupyStatusBar(false);
                             }
-                            hm.B2(eVar.actionBar);
+                            gl.C2(eVar.actionBar);
                             this.s.addView(eVar.actionBar);
                         }
                         eVar.setTitleOverlayTextIfActionBarAttached(this.N0, this.O0, this.P0);
@@ -1471,13 +1472,13 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     }
                     this.E = eVar.actionBar;
                     if (!eVar.hasOwnBackground && view.getBackground() == null) {
-                        asb.h(brb.d6, null, view);
+                        nrb.h(pqb.d6, null, view);
                     }
                     if (z3) {
                         this.C0 = System.currentTimeMillis();
                         this.a0 = true;
                         eVar2.setRemovingFromStack(true);
-                        this.F0 = new bu6(this, eVar2, eVar, (byte) 7);
+                        this.F0 = new ht6(this, eVar2, eVar, (byte) 7);
                         if (!this.h && !this.b0) {
                             animatorSet = eVar2.onCustomTransitionAnimation(false, new i6(this, (byte) 4));
                         }
@@ -1491,16 +1492,16 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                                 } else {
                                     p1 p1Var = new p1(this, (byte) 1);
                                     this.d = p1Var;
-                                    hm.d3(p1Var, 200L);
+                                    gl.e3(p1Var, 200L);
                                 }
                             }
                             z5 = true;
                             g0(false, true, z5);
                         } else {
                             this.L = animatorSet;
-                            v31 v31Var = v31.x;
-                            if (v31Var != null && v31Var.m) {
-                                v31Var.b();
+                            w21 w21Var = w21.x;
+                            if (w21Var != null && w21Var.m) {
+                                w21Var.b();
                             }
                         }
                         J("closeLastFragment");
@@ -1513,7 +1514,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 } else if (this.H0 && !z2) {
                     this.C0 = System.currentTimeMillis();
                     this.a0 = true;
-                    this.F0 = new bg2(this, eVar2, (byte) 20);
+                    this.F0 = new ef2(this, eVar2, (byte) 20);
                     ArrayList arrayList = new ArrayList();
                     Property property = View.ALPHA;
                     arrayList.add(ObjectAnimator.ofFloat(this, property, 1.0f, 0.0f));
@@ -1562,11 +1563,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     public final void l() {
         List fragmentStack = getFragmentStack();
         if (!fragmentStack.isEmpty()) {
-            ((e) bq1.m(1, fragmentStack)).dismissCurrentDialog();
+            ((e) dp1.m(1, fragmentStack)).dismissCurrentDialog();
         }
     }
 
-    public final void m(View view, t5d t5dVar) {
+    public final void m(View view, i5d i5dVar) {
         boolean z;
         int i;
         int i2;
@@ -1577,11 +1578,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         int i7;
         View view2;
         int i8;
-        j5d f5dVar;
+        y4d u4dVar;
         boolean z2 = this.T0;
         if (z2) {
             if ((view instanceof b) && ((b) view).y) {
-                int i9 = t5dVar.a.f(8).d;
+                int i9 = i5dVar.a.f(8).d;
                 if (getParent() instanceof View) {
                     view2 = (View) getParent();
                 } else {
@@ -1593,22 +1594,22 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     i8 = 0;
                 }
                 int max = Math.max(0, i9 - i8);
-                t5d t5dVar2 = t5d.b;
+                i5d i5dVar2 = i5d.b;
                 int i10 = Build.VERSION.SDK_INT;
                 if (i10 >= 34) {
-                    f5dVar = new i5d(t5dVar2);
+                    u4dVar = new x4d(i5dVar2);
                 } else if (i10 >= 30) {
-                    f5dVar = new h5d(t5dVar2);
+                    u4dVar = new w4d(i5dVar2);
                 } else if (i10 >= 29) {
-                    f5dVar = new g5d(t5dVar2);
+                    u4dVar = new v4d(i5dVar2);
                 } else {
-                    f5dVar = new f5d(t5dVar2);
+                    u4dVar = new u4d(i5dVar2);
                 }
-                f5dVar.c(8, gs5.b(0, 0, 0, max));
-                lkc.b(view, f5dVar.b());
+                u4dVar.c(8, lr5.b(0, 0, 0, max));
+                zjc.b(view, u4dVar.b());
                 return;
             }
-            lkc.b(view, t5d.b);
+            zjc.b(view, i5d.b);
             return;
         }
         boolean z3 = this.U0;
@@ -1618,65 +1619,65 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         } else {
             z = false;
         }
-        gs5 gs5Var = this.u1;
-        gs5 gs5Var2 = this.v1;
-        if (view instanceof yy0) {
+        lr5 lr5Var = this.u1;
+        lr5 lr5Var2 = this.v1;
+        if (view instanceof zx0) {
             if (z3) {
                 i6 = 0;
             } else {
-                i6 = gs5Var.a;
+                i6 = lr5Var.a;
             }
             if (z) {
                 i7 = 0;
             } else {
-                i7 = gs5Var.c;
+                i7 = lr5Var.c;
             }
-            hm.v3(view, i6, 0, i7, gs5Var.d);
+            gl.w3(view, i6, 0, i7, lr5Var.d);
         } else if (view instanceof b) {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
             b bVar = (b) view;
             int u = u(false);
             if (u > 0) {
-                i = gs5Var.d + u;
+                i = lr5Var.d + u;
             } else {
                 i = 0;
             }
-            su3 su3Var = bVar.x;
-            if (su3Var != su3.c) {
+            tt3 tt3Var = bVar.x;
+            if (tt3Var != tt3.c) {
                 z4 = false;
             }
             if (!z4 && !z3) {
-                i2 = gs5Var2.a;
+                i2 = lr5Var2.a;
             } else {
                 i2 = 0;
             }
             if (!z4 && !z) {
-                i3 = gs5Var2.c;
+                i3 = lr5Var2.c;
             } else {
                 i3 = 0;
             }
             if (z4 && !z3) {
                 i4 = 0;
             } else {
-                i4 = gs5Var2.a;
+                i4 = lr5Var2.a;
             }
             if (z4 && !z) {
                 i5 = 0;
             } else {
-                i5 = gs5Var2.c;
+                i5 = lr5Var2.c;
             }
-            if (su3Var == su3.a) {
-                i = Math.max(i, gs5Var2.d);
-                lkc.b(view, t5d.b);
+            if (tt3Var == tt3.a) {
+                i = Math.max(i, lr5Var2.d);
+                zjc.b(view, i5d.b);
             } else {
-                lkc.b(view, t5dVar.a.m(i4, 0, i5, i));
+                zjc.b(view, i5dVar.a.m(i4, 0, i5, i));
             }
             view.setPadding(i2, 0, i3, i);
         }
     }
 
     public final void n(Canvas canvas, int i, int i2) {
-        if (w1 != null && rha.z1) {
+        if (w1 != null && kha.z1) {
             int i3 = i / 2;
             if (w1.getAlpha() != i3) {
                 w1.setAlpha(i3);
@@ -1705,8 +1706,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 e eVar = (e) this.V0.get(i);
                 eVar.onConfigurationChanged(configuration);
                 Dialog dialog = eVar.visibleDialog;
-                if (dialog instanceof my0) {
-                    ((my0) dialog).a0(configuration);
+                if (dialog instanceof nx0) {
+                    ((nx0) dialog).Z(configuration);
                 }
             }
         }
@@ -1766,7 +1767,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         e eVar;
         boolean z = true;
         if (!this.V0.isEmpty()) {
-            eVar = (e) bq1.m(1, this.V0);
+            eVar = (e) dp1.m(1, this.V0);
         } else {
             eVar = null;
         }
@@ -1776,16 +1777,16 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) + A, 1073741824));
             return;
         }
-        mm5 mm5Var = this.Q0;
-        if (mm5Var != null) {
+        rl5 rl5Var = this.Q0;
+        if (rl5Var != null) {
             int[] iArr = this.f1;
             iArr[0] = i;
             iArr[1] = i2;
-            mm5Var.e(iArr);
+            rl5Var.e(iArr);
             i = iArr[0];
             i2 = iArr[1];
         }
-        if (A() <= hm.L(20.0f)) {
+        if (A() <= gl.M(20.0f)) {
             z = false;
         }
         this.e1 = z;
@@ -1800,7 +1801,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             if (this.V0.size() > 1 && ((k6Var = this.H) == null || k6Var.getLastSheet() == null || !this.H.getLastSheet().s())) {
                 if (motionEvent != null) {
                     if (motionEvent.getAction() == 0) {
-                        if (!((e) bq1.m(1, this.V0)).isSwipeBackEnabled(motionEvent)) {
+                        if (!((e) dp1.m(1, this.V0)).isSwipeBackEnabled(motionEvent)) {
                             this.Q = false;
                             this.R = false;
                             b bVar = this.s;
@@ -1825,8 +1826,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                         int max = Math.max(0, (int) (motionEvent.getX() - this.S));
                         int abs = Math.abs(((int) motionEvent.getY()) - this.T);
                         this.V.addMovement(motionEvent);
-                        if (!this.a0 && !this.h && this.Q && !this.R && max >= hm.Z0(true, 0.4f) && Math.abs(max) / 3 > abs) {
-                            if (((e) bq1.m(1, this.V0)).canBeginSlide() && s(this, motionEvent.getX(), motionEvent.getY()) == null) {
+                        if (!this.a0 && !this.h && this.Q && !this.R && max >= gl.a1(true, 0.4f) && Math.abs(max) / 3 > abs) {
+                            if (((e) dp1.m(1, this.V0)).canBeginSlide() && s(this, motionEvent.getX(), motionEvent.getY()) == null) {
                                 this.S = (int) motionEvent.getX();
                                 Q();
                             } else {
@@ -1836,17 +1837,17 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                             if (!this.W) {
                                 Activity activity = this.R0;
                                 if (activity.getCurrentFocus() != null) {
-                                    hm.t1(activity.getCurrentFocus());
+                                    gl.u1(activity.getCurrentFocus());
                                 }
-                                ((e) bq1.m(1, this.V0)).onBeginSlide();
+                                ((e) dp1.m(1, this.V0)).onBeginSlide();
                                 this.W = true;
                             }
                             boolean B = B();
                             b bVar2 = this.s;
                             if (B) {
                                 float f = max;
-                                bVar2.setTranslationX((f / getWidth()) * hm.L(56.0f) * 5);
-                                setInnerTranslationX((f / getWidth()) * hm.L(56.0f) * 5);
+                                bVar2.setTranslationX((f / getWidth()) * gl.M(56.0f) * 5);
+                                setInnerTranslationX((f / getWidth()) * gl.M(56.0f) * 5);
                             } else {
                                 float f2 = max;
                                 bVar2.setTranslationX(f2);
@@ -1863,7 +1864,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                     }
                     velocityTracker2.addMovement(motionEvent);
                     this.V.computeCurrentVelocity(1000);
-                    e eVar = (e) bq1.m(1, this.V0);
+                    e eVar = (e) dp1.m(1, this.V0);
                     if (!this.h && !this.b0 && !this.R && eVar.isSwipeBackEnabled(motionEvent)) {
                         float xVelocity = this.V.getXVelocity();
                         float yVelocity = this.V.getYVelocity();
@@ -1872,7 +1873,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                             Q();
                             if (!this.W) {
                                 if (((Activity) getContext()).getCurrentFocus() != null) {
-                                    hm.t1(((Activity) getContext()).getCurrentFocus());
+                                    gl.u1(((Activity) getContext()).getCurrentFocus());
                                 }
                                 this.W = true;
                             }
@@ -1882,7 +1883,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                         float x = this.s.getX();
                         float xVelocity2 = this.V.getXVelocity();
                         float yVelocity2 = this.V.getYVelocity();
-                        if (!B() ? x < this.s.getMeasuredWidth() / 3.0f : !(x >= hm.L(56.0f) / 2 && xVelocity2 >= -1000.0f)) {
+                        if (!B() ? x < this.s.getMeasuredWidth() / 3.0f : !(x >= gl.M(56.0f) / 2 && xVelocity2 >= -1000.0f)) {
                             if (xVelocity2 < 3500.0f || Math.abs(xVelocity2) < Math.abs(yVelocity2)) {
                                 z = true;
                             }
@@ -1924,7 +1925,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         boolean z = true;
         this.n = true;
         this.h = false;
-        e eVar = (e) bq1.m(1, this.V0);
+        e eVar = (e) dp1.m(1, this.V0);
         eVar.fragmentView.setOutlineProvider(null);
         eVar.fragmentView.setClipToOutline(false);
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) eVar.fragmentView.getLayoutParams();
@@ -1934,11 +1935,11 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         layoutParams.topMargin = 0;
         layoutParams.height = -1;
         eVar.fragmentView.setLayoutParams(layoutParams);
-        V((e) bq1.m(2, this.V0), false);
+        V((e) dp1.m(2, this.V0), false);
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ObjectAnimator.ofFloat(eVar.fragmentView, View.SCALE_X, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(eVar.fragmentView, View.SCALE_Y, 1.0f, 1.05f, 1.0f));
         animatorSet.setDuration(200L);
-        animatorSet.setInterpolator(new r53(0.42d, 0.0d, 0.58d, 1.0d));
+        animatorSet.setInterpolator(new t43(0.42d, 0.0d, 0.58d, 1.0d));
         animatorSet.addListener(new v5(this, eVar, (byte) 2));
         animatorSet.start();
         try {
@@ -1951,16 +1952,16 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         eVar.setInMenuMode(false);
         try {
             Activity activity = this.R0;
-            if (brb.w0(null, brb.s8, false) != -1 && (!eVar.hasForceLightStatusBar() || brb.B0().o())) {
+            if (pqb.w0(null, pqb.s8, false) != -1 && (!eVar.hasForceLightStatusBar() || pqb.B0().o())) {
                 z = false;
             }
-            hm.k3(activity, z);
+            gl.l3(activity, z);
         } catch (Exception unused2) {
         }
     }
 
     public final boolean q(Menu menu) {
-        if (!this.V0.isEmpty() && ((e) bq1.m(1, this.V0)).extendActionMode(menu)) {
+        if (!this.V0.isEmpty() && ((e) dp1.m(1, this.V0)).extendActionMode(menu)) {
             return true;
         }
         return false;
@@ -1970,7 +1971,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         if (!getFragmentStack().isEmpty()) {
             for (int size = getFragmentStack().size() - 1; size >= 0; size--) {
                 e eVar = (e) getFragmentStack().get(size);
-                if (eVar != null && !eVar.isFinishing() && !eVar.isRemovingFromStack() && rj6.class.isInstance(eVar)) {
+                if (eVar != null && !eVar.isFinishing() && !eVar.isRemovingFromStack() && vi6.class.isInstance(eVar)) {
                     return eVar;
                 }
             }
@@ -1991,13 +1992,13 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     @Override
-    public void setDelegate(mm5 mm5Var) {
-        this.Q0 = mm5Var;
+    public void setDelegate(rl5 rl5Var) {
+        this.Q0 = rl5Var;
     }
 
     @Override
-    public void setDrawerLayoutContainer(ls3 ls3Var) {
-        this.y = ls3Var;
+    public void setDrawerLayoutContainer(nr3 nr3Var) {
+        this.y = nr3Var;
     }
 
     @Override
@@ -2011,37 +2012,37 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     @Override
     public void setFragmentStack(List<e> list) {
         this.V0 = list;
-        yy0 yy0Var = this.F;
-        if (yy0Var != null) {
+        zx0 zx0Var = this.F;
+        if (zx0Var != null) {
             i6 i6Var = new i6(this, (byte) 1);
             i6 i6Var2 = new i6(this, (byte) 2);
-            yy0Var.J.remove(i6Var);
-            yy0Var.K.remove(i6Var2);
-            hm.B2(this.F);
+            zx0Var.J.remove(i6Var);
+            zx0Var.K.remove(i6Var2);
+            gl.C2(this.F);
             this.F = null;
         }
         boolean z = this.S0;
         Activity activity = this.R0;
         if (z) {
-            yy0 yy0Var2 = new yy0(activity, this);
-            this.F = yy0Var2;
-            this.G = new uy0(yy0Var2);
-            yy0 yy0Var3 = this.F;
+            zx0 zx0Var2 = new zx0(activity, this);
+            this.F = zx0Var2;
+            this.G = new vx0(zx0Var2);
+            zx0 zx0Var3 = this.F;
             i6 i6Var3 = new i6(this, (byte) 1);
             i6 i6Var4 = new i6(this, (byte) 2);
-            yy0Var3.J.add(i6Var3);
-            yy0Var3.K.add(i6Var4);
-            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, hm.L(76.0f));
+            zx0Var3.J.add(i6Var3);
+            zx0Var3.K.add(i6Var4);
+            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, gl.M(76.0f));
             layoutParams.gravity = 87;
             addView(this.F, layoutParams);
-            gz0 gz0Var = LaunchActivity.H1.x0;
-            if (gz0Var != null) {
-                gz0Var.setTabsView(this.F);
+            hy0 hy0Var = LaunchActivity.H1.x0;
+            if (hy0Var != null) {
+                hy0Var.setTabsView(this.F);
             }
         }
         b bVar = this.w;
         if (bVar != null) {
-            hm.B2(bVar);
+            gl.C2(bVar);
         }
         b bVar2 = new b(activity, this);
         this.w = bVar2;
@@ -2053,7 +2054,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         this.w.setLayoutParams(layoutParams2);
         b bVar3 = this.s;
         if (bVar3 != null) {
-            hm.B2(bVar3);
+            gl.C2(bVar3);
         }
         b bVar4 = new b(activity, this);
         this.s = bVar4;
@@ -2065,7 +2066,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         this.s.setLayoutParams(layoutParams3);
         b bVar5 = this.x;
         if (bVar5 != null) {
-            hm.B2(bVar5);
+            gl.C2(bVar5);
         }
         b bVar6 = new b(activity, this);
         this.x = bVar6;
@@ -2085,8 +2086,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 view = k6Var2.performCreateView(activity);
             }
             if (view.getParent() != this.x) {
-                hm.B2(view);
-                this.x.addView(view, dve.c(-1.0f, -1));
+                gl.C2(view);
+                this.x.addView(view, que.c(-1.0f, -1));
                 this.x.setShouldHandleBottomInsets(this.H.getEdgeToEdgeSupportMode());
             }
             this.H.onResume();
@@ -2114,16 +2115,16 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         invalidate();
         if (this.V0.size() >= 2 && this.s.getMeasuredWidth() > 0) {
             if (B()) {
-                measuredWidth = Utilities.l(f / (hm.L(56.0f) * 6));
+                measuredWidth = Utilities.l(f / (gl.M(56.0f) * 6));
             } else {
                 measuredWidth = f / this.s.getMeasuredWidth();
             }
-            e eVar = (e) bq1.m(2, this.V0);
+            e eVar = (e) dp1.m(2, this.V0);
             eVar.onSlideProgress(false, measuredWidth);
-            e eVar2 = (e) bq1.m(1, this.V0);
-            float a = owe.a(measuredWidth * 2.0f, 0.0f, 1.0f);
+            e eVar2 = (e) dp1.m(1, this.V0);
+            float a = bwe.a(measuredWidth * 2.0f, 0.0f, 1.0f);
             if (eVar2.isBeginToShow() && (navigationBarColor = eVar2.getNavigationBarColor()) != (navigationBarColor2 = eVar.getNavigationBarColor())) {
-                eVar2.setNavigationBarColor(co2.f(a, navigationBarColor, navigationBarColor2));
+                eVar2.setNavigationBarColor(en2.f(a, navigationBarColor, navigationBarColor2));
             }
         }
     }
@@ -2140,18 +2141,18 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             this.s1 = i;
             invalidate();
         }
-        ls3 ls3Var = this.y;
-        if (ls3Var != null) {
-            ls3Var.setInternalNavigationBarColor(i);
+        nr3 nr3Var = this.y;
+        if (nr3Var != null) {
+            nr3Var.setInternalNavigationBarColor(i);
         }
-        yy0 yy0Var = this.F;
-        if (yy0Var != null) {
+        zx0 zx0Var = this.F;
+        if (zx0Var != null) {
             if (!this.R && !this.U) {
                 z = true;
             } else {
                 z = false;
             }
-            yy0Var.i(i, z);
+            zx0Var.i(i, z);
         }
     }
 
@@ -2161,7 +2162,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     @Override
-    public void setPulledDialogs(List<ee0> list) {
+    public void setPulledDialogs(List<ed0> list) {
         this.W0 = list;
     }
 
@@ -2175,14 +2176,14 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         int alpha;
         this.t0 = f;
         for (int i = 0; i < this.p0; i++) {
-            int f2 = co2.f(f, this.n0[i], this.o0[i]);
-            xv1 xv1Var = this.q0;
+            int f2 = en2.f(f, this.n0[i], this.o0[i]);
+            av1 av1Var = this.q0;
             int[] iArr = this.m0;
-            if (xv1Var != null) {
-                xv1Var.i(iArr[i], f2);
+            if (av1Var != null) {
+                av1Var.i(iArr[i], f2);
             } else {
                 int i2 = iArr[i];
-                SparseIntArray sparseIntArray = brb.mm;
+                SparseIntArray sparseIntArray = pqb.mm;
                 if (sparseIntArray != null) {
                     sparseIntArray.put(i2, f2);
                 }
@@ -2209,18 +2210,18 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 int i5 = size;
                 int i6 = i3;
                 int argb = Color.argb(Math.min(255, (int) (((alpha2 - alpha) * f) + Color.alpha(iArr2[i4]))), Math.min(255, (int) (((red - red2) * f) + red2)), Math.min(255, (int) (((green - green2) * f) + green2)), Math.min(255, (int) (((blue - blue2) * f) + blue2)));
-                csb csbVar = (csb) arrayList2.get(i4);
-                wqb wqbVar = csbVar.n;
-                int i7 = csbVar.e;
-                if (wqbVar != null) {
-                    wqbVar.i(i7, argb);
+                prb prbVar = (prb) arrayList2.get(i4);
+                kqb kqbVar = prbVar.n;
+                int i7 = prbVar.e;
+                if (kqbVar != null) {
+                    kqbVar.i(i7, argb);
                 } else {
-                    SparseIntArray sparseIntArray2 = brb.mm;
+                    SparseIntArray sparseIntArray2 = pqb.mm;
                     if (sparseIntArray2 != null) {
                         sparseIntArray2.put(i7, argb);
                     }
                 }
-                csbVar.e(argb, false, false);
+                prbVar.e(argb, false, false);
                 i4++;
                 i3 = i6;
                 arrayList = arrayList3;
@@ -2231,47 +2232,47 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
         ArrayList arrayList4 = this.k0;
         int size3 = arrayList4.size();
         for (int i8 = 0; i8 < size3; i8++) {
-            bsb bsbVar = (bsb) arrayList4.get(i8);
-            if (bsbVar != null) {
-                bsbVar.b();
-                bsbVar.a(f);
+            orb orbVar = (orb) arrayList4.get(i8);
+            if (orbVar != null) {
+                orbVar.b();
+                orbVar.a(f);
             }
         }
         ArrayList arrayList5 = this.j0;
         if (arrayList5 != null) {
             int size4 = arrayList5.size();
             for (int i9 = 0; i9 < size4; i9++) {
-                csb csbVar2 = (csb) this.j0.get(i9);
-                csbVar2.e(brb.v0(csbVar2.e, csbVar2.n), false, false);
+                prb prbVar2 = (prb) this.j0.get(i9);
+                prbVar2.e(pqb.v0(prbVar2.e, prbVar2.n), false, false);
             }
         }
-        uv1 uv1Var = this.h0;
-        if (uv1Var != null) {
-            xv1 xv1Var2 = uv1Var.a;
-            xv1Var2.G.A0.invalidate();
-            xv1Var2.t.K = f;
-            xv1Var2.u.K = f;
-            xv1Var2.t(f);
+        xu1 xu1Var = this.h0;
+        if (xu1Var != null) {
+            av1 av1Var2 = xu1Var.a;
+            av1Var2.G.A0.invalidate();
+            av1Var2.t.K = f;
+            av1Var2.u.K = f;
+            av1Var2.t(f);
         }
-        mm5 mm5Var = this.Q0;
-        if (mm5Var != null) {
-            mm5Var.a(f);
+        rl5 rl5Var = this.Q0;
+        if (rl5Var != null) {
+            rl5Var.a(f);
         }
-        zrb zrbVar = asb.a;
+        mrb mrbVar = nrb.a;
         long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        if (f < 1.0f && currentAnimationTimeMillis == asb.c && f == asb.d) {
+        if (f < 1.0f && currentAnimationTimeMillis == nrb.c && f == nrb.d) {
             if (getWindowToken() == null) {
-                asb.c0(this, false);
+                nrb.c0(this, false);
             }
         } else {
-            asb.c = currentAnimationTimeMillis;
-            asb.d = f;
+            nrb.c = currentAnimationTimeMillis;
+            nrb.d = f;
             if (f >= 1.0f) {
                 z = true;
             } else {
                 z = false;
             }
-            asb.b0(this, z);
+            nrb.b0(this, z);
         }
         C();
     }
@@ -2293,7 +2294,7 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
             }
             Runnable runnable = this.e;
             if (runnable != null) {
-                hm.r(runnable);
+                gl.r(runnable);
                 this.e = null;
             }
             j(true, false);
@@ -2301,17 +2302,17 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
     }
 
     public final int u(boolean z) {
-        yy0 yy0Var;
-        if (this.S0 && (yy0Var = this.F) != null) {
+        zx0 zx0Var;
+        if (this.S0 && (zx0Var = this.F) != null) {
             if (z) {
-                return (int) yy0Var.H;
+                return (int) zx0Var.H;
             }
-            return yy0Var.I;
+            return zx0Var.I;
         }
         return 0;
     }
 
-    public final x34 v() {
+    public final b34 v() {
         Activity activity = this.R0;
         if (activity == null) {
             return null;
@@ -2326,8 +2327,8 @@ public class ActionBarLayout extends FrameLayout implements qm5, im4 {
                 view = k6Var2.performCreateView(activity);
             }
             if (view.getParent() != this.x) {
-                hm.B2(view);
-                this.x.addView(view, dve.c(-1.0f, -1));
+                gl.C2(view);
+                this.x.addView(view, que.c(-1.0f, -1));
                 this.x.setShouldHandleBottomInsets(this.H.getEdgeToEdgeSupportMode());
                 this.x.setDrawNavigationBar(this.H.drawEdgeNavigationBar());
             }

@@ -1,65 +1,85 @@
 package defpackage;
-public final class p98 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
 
-    public final String a(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(20);
-        boolean z = false;
-        int i = 0;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = 0; i2 < this.e.length(); i2++) {
-            char charAt = this.e.charAt(i2);
-            if (charAt != '#') {
-                if (charAt != '(') {
-                    if (charAt != 'c') {
-                        if (charAt == 'n') {
-                            if (str3 != null) {
-                                sb.append(str3);
-                            }
-                            z2 = true;
-                        }
-                    } else {
-                        if (str2 != null) {
-                            sb.append(str2);
-                        }
-                        z = true;
-                    }
-                } else if (i < str.length()) {
-                    z3 = true;
-                }
-                if (charAt == ' ' && i2 > 0) {
-                    int i3 = i2 - 1;
-                    if (this.e.charAt(i3) == 'n') {
-                        if (str3 == null) {
-                        }
-                    }
-                    if (this.e.charAt(i3) == 'c' && str2 == null) {
-                    }
-                }
-                if (i < str.length() || (z3 && charAt == ')')) {
-                    sb.append(this.e.substring(i2, i2 + 1));
-                    if (charAt == ')') {
-                        z3 = false;
-                    }
-                }
-            } else if (i < str.length()) {
-                int i4 = i + 1;
-                sb.append(str.substring(i, i4));
-                i = i4;
-            } else if (z3) {
-                sb.append(" ");
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class p98 extends nx0 {
+    public static final int I1 = 0;
+    public final int A1;
+    public final int B1;
+    public final int C1;
+    public final boolean D1;
+    public x22 E1;
+    public final ArrayList F1;
+    public final ArrayList G1;
+    public final TLRPC.TL_userContact_old2 H1;
+    public final ui4 l1;
+    public final i98 m1;
+    public final LinearLayout n1;
+    public final j98 o1;
+    public final View p1;
+    public final View q1;
+    public final TextView r1;
+    public final e s1;
+    public boolean t1;
+    public final Paint u1;
+    public int v1;
+    public AnimatorSet w1;
+    public AnimatorSet x1;
+    public final int y1;
+    public final int z1;
+
+    public p98(org.telegram.ui.ActionBar.e r19, defpackage.rv2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.kqb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p98.<init>(org.telegram.ui.ActionBar.e, rv2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, kqb):void");
+    }
+
+    @Override
+    public final boolean D() {
+        return false;
+    }
+
+    public final void E0() {
+        TextView textView = this.r1;
+        if (textView != null) {
+            int v0 = pqb.v0(pqb.Ji, this.J0);
+            if (!textView.isEnabled()) {
+                v0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != v0) {
+                textView.setTextColor(v0);
             }
         }
-        if (str2 != null && !z) {
-            sb.insert(0, str2.concat(" "));
-        } else if (str3 != null && !z2) {
-            sb.insert(0, str3);
+    }
+
+    public final void F0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p98.F0(boolean):void");
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        w21.a((FrameLayout) this.b, new oy((byte) 10));
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        w21.h((FrameLayout) this.b);
+    }
+
+    @Override
+    public final void p0() {
+        super.p0();
+        try {
+            E0();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return sb.toString();
     }
 }

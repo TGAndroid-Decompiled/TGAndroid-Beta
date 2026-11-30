@@ -1,66 +1,73 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
-public class nl2 extends SpannableString {
-    public static final int b = 0;
-    public volatile boolean a;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class nl2 extends FrameLayout {
+    public final hw a;
+    public jl2 b;
+    public gfc c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public nl2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
+    public nl2(Activity activity, nl4 nl4Var) {
+        super(activity);
+        hw hwVar = new hw(this, activity);
+        this.a = hwVar;
+        hwVar.setAdapter(new ll2(this, activity, nl4Var, (byte) 0));
+        hwVar.setLayoutManager(new a66(0, false));
+        hwVar.setClipToPadding(false);
+        hwVar.setVisibility(8);
+        hwVar.setWillNotDraw(false);
+        hwVar.setOnItemClickListener(new u(this, (byte) 14));
+        addView(hwVar, que.c(56.0f, -1));
     }
 
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(Class cls, int i) {
-        return super.getSpans(0, i, cls);
-    }
-
-    @Override
-    public int getSpanEnd(Object obj) {
-        if (!this.a) {
-            return -1;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return super.getSpanEnd(obj);
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        float f = 0.0f;
+        int i = 0;
+        hw hwVar = this.a;
+        if (z2) {
+            hwVar.setVisibility(0);
+            float f2 = this.d;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new dz1(this, (byte) 13));
+            this.f.addListener(new y7((byte) 21, this, z));
+            this.f.setInterpolator(t43.h);
+            this.f.setDuration(340L);
+            this.f.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.d = f;
+        hwVar.invalidate();
+        if (!z) {
+            i = 8;
+        }
+        hwVar.setVisibility(i);
     }
 
-    @Override
-    public int getSpanFlags(Object obj) {
-        if (!this.a) {
-            return 0;
-        }
-        return super.getSpanFlags(obj);
+    public void setOnLayoutClick(gfc gfcVar) {
+        this.c = gfcVar;
     }
 
-    @Override
-    public int getSpanStart(Object obj) {
-        if (!this.a) {
-            return -1;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public Object[] getSpans(int i, int i2, Class cls) {
-        if (!this.a) {
-            return (Object[]) Array.newInstance(cls, 0);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        if (!this.a) {
-            return i2;
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public void setSelected(jl2 jl2Var) {
+        this.b = jl2Var;
+        gl.W3(this.a);
     }
 }

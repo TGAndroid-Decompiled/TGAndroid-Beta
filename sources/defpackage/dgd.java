@@ -1,50 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class dgd extends ted {
-    public static final dgd w = new dgd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import java.util.Iterator;
+public final class dgd extends hfd {
+    public final transient lgd r;
+    public final transient igd s;
 
-    public dgd(int i, Object[] objArr) {
+    public dgd(lgd lgdVar, igd igdVar) {
         super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+        this.r = lgdVar;
+        this.s = igdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        ocf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
     @Override
     public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
+        return this.s.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+        return this.r.h;
     }
 }

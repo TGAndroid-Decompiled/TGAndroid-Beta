@@ -1,4 +1,51 @@
 package defpackage;
-public abstract class qsd {
-    public static final da4[] a = {new da4("name_ulr_private", 1), new da4("name_sleep_segment_request", 1), new da4("get_last_activity_feature_id", 1), new da4("support_context_feature_id", 1), new da4("get_current_location", 2), new da4("get_last_location_with_request", 1), new da4("set_mock_mode_with_callback", 1), new da4("set_mock_location_with_callback", 1), new da4("inject_location_with_callback", 1), new da4("location_updates_with_callback", 1), new da4("use_safe_parcelable_in_intents", 1)};
+
+import java.io.Serializable;
+public final class qsd extends ysd implements Serializable {
+    public static final qsd b = new qsd((byte) 0);
+    public static final qsd c = new qsd((byte) 1);
+    public final byte a;
+
+    public qsd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final ysd a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
+    }
 }

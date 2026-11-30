@@ -1,86 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-public abstract class po3 {
-    public static final HashMap a = new HashMap();
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+public final class po3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
 
-    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
-        if (locale != null) {
-            String language = locale.getLanguage();
-            if (!TextUtils.isEmpty(language) && !"und".equals(language) && !linkedHashMap.containsKey(language)) {
-                String country = locale.getCountry();
-                if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-                    country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
-                }
-                if (country == null) {
-                    country = "";
-                }
-                linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
-            }
-        }
+    public po3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    public static void b(LinkedHashMap linkedHashMap, Context context) {
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
-            if (inputMethodManager != null) {
-                a(linkedHashMap, d(inputMethodManager.getCurrentInputMethodSubtype()));
-                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
-                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
-                        for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
-                            a(linkedHashMap, d(inputMethodSubtype));
-                        }
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        float f3;
+        po3 po3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        paint.setColor(po3Var.b);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
+            }
+            float f5 = f4;
+            float w = uv6.w((float) ((uptimeMillis - po3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            if (w > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = w - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float min = 1.0f - Math.min(1.0f, w * 1.6f);
+                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
+                if (!(charSequence2 instanceof Spanned)) {
+                    f2 = alpha;
+                    f3 = 1.0f;
+                } else {
+                    f2 = alpha;
+                    no3[] no3VarArr = (no3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, no3.class);
+                    int length = no3VarArr.length;
+                    int i8 = 0;
+                    float f8 = 1.0f;
+                    while (i8 < length) {
+                        no3[] no3VarArr2 = no3VarArr;
+                        f8 *= no3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        no3VarArr = no3VarArr2;
                     }
+                    f3 = f8;
                 }
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    public static ArrayList c(Context context, long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return new ArrayList(arrayList);
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        b(linkedHashMap, context);
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static Locale d(InputMethodSubtype inputMethodSubtype) {
-        String str;
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return null;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            str = inputMethodSubtype.getLanguageTag();
-        } else {
-            str = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            String locale = inputMethodSubtype.getLocale();
-            if (locale == null) {
-                str = null;
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
             } else {
-                str = locale.replace('_', '-');
+                f4 = f5;
             }
+            po3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
-        if (TextUtils.isEmpty(str)) {
-            return null;
+        paint.setColor(color);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        return Locale.forLanguageTag(str);
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

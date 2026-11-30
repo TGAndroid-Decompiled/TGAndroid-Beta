@@ -1,24 +1,13 @@
 package defpackage;
+public final class ytb implements kn4 {
+    public final Throwable a;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class ytb implements View.OnTouchListener {
-    public final byte a;
+    public ytb(Throwable th) {
+        this.a = th;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                break;
-            case 4:
-            default:
-                int i = UndoView.j0;
-                break;
-        }
-        return true;
+    public final Object c(Object obj, ix2 ix2Var) {
+        throw this.a;
     }
 }

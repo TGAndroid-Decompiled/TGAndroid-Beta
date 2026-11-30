@@ -1,16 +1,37 @@
 package defpackage;
-public final class fd1 implements kab, kd1 {
+public final class fd1 implements Runnable {
     public final byte a;
-    public final hd1 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public fd1(hd1 hd1Var, byte b) {
-        this.a = b;
-        this.b = hd1Var;
+    public fd1(kp9 kp9Var, gd1 gd1Var, n37 n37Var, j37 j37Var) {
+        this.a = (byte) 0;
+        this.e = kp9Var;
+        this.b = gd1Var;
+        this.c = n37Var;
+        this.d = j37Var;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd1.a():void");
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd1.b():void");
     }
 
     @Override
-    public final long get() {
-        byte b = this.a;
-        return this.b.w();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd1.run():void");
+    }
+
+    public fd1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

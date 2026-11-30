@@ -1,16 +1,28 @@
 package defpackage;
-
-import java.util.AbstractCollection;
 public final class p0f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final fpf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public p0f(d0f d0fVar) {
+        this.a = d0fVar.a;
+        this.b = d0fVar.b;
+        this.c = d0fVar.c;
+        this.d = d0fVar.d;
+        this.e = (fpf) d0fVar.k;
+        this.f = d0fVar.e;
+        this.g = d0fVar.f;
+        this.h = d0fVar.g;
+        this.i = d0fVar.h;
+        this.j = d0fVar.i;
+        this.k = d0fVar.j;
+    }
 }

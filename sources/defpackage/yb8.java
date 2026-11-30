@@ -1,275 +1,274 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class yb8 extends rpa {
-    public int m0;
-    public boolean n0;
-    public boolean o0;
-    public int p0;
-    public int q0;
-    public VelocityTracker r0;
-    public boolean s0;
-    public final ac8 t0;
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.provider.Settings;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.ui.PhotoViewer;
+public final class yb8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public yb8(ac8 ac8Var, Context context) {
-        super(context, null);
-        this.t0 = ac8Var;
-    }
-
-    public final boolean X() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb8.X():boolean");
-    }
-
-    public final boolean Y(MotionEvent motionEvent, boolean z) {
-        int i;
-        a aVar;
-        ac8 ac8Var = this.t0;
-        zb8[] zb8VarArr = ac8Var.n;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = ac8Var.h;
-        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.P;
-        int i2 = scrollSlidingTextTabStrip.n;
-        if (z) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        int i3 = sparseIntArray.get(i2 + i, -1);
-        if (i3 < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.o0 = false;
-        this.n0 = true;
-        this.p0 = (int) motionEvent.getX();
-        aVar = ((e) ac8Var).actionBar;
-        aVar.setEnabled(false);
-        ac8Var.h.setEnabled(false);
-        zb8 zb8Var = zb8VarArr[1];
-        zb8Var.b = i3;
-        zb8Var.setVisibility(0);
-        ac8Var.w = z;
-        ac8Var.o0(true);
-        if (z) {
-            zb8VarArr[1].setTranslationX(zb8VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        zb8VarArr[1].setTranslationX(-zb8VarArr[0].getMeasuredWidth());
-        return true;
+    public yb8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        ac8 ac8Var = this.t0;
-        aVar = ((e) ac8Var).actionBar;
-        int measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) ac8Var).actionBar;
-        float translationY = measuredHeight + ((int) aVar2.getTranslationY());
-        canvas.drawLine(0.0f, translationY, getWidth(), translationY, brb.j0);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        ac8 ac8Var = this.t0;
-        Paint paint = ac8Var.f;
-        paint.setColor(brb.w0(null, brb.a7, false));
-        aVar = ((e) ac8Var).actionBar;
-        aVar2 = ((e) ac8Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!X() && !this.t0.h.I && !onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int r15, int r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb8.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qm5 qm5Var;
-        float f;
-        float f2;
-        a aVar;
+    public final void run() {
         boolean z;
-        float measuredWidth;
-        zb8 zb8Var;
-        zb8 zb8Var2;
-        int measuredWidth2;
-        zb8 zb8Var3;
-        zb8 zb8Var4;
-        boolean z2;
-        boolean z3;
-        int i;
-        ac8 ac8Var = this.t0;
-        zb8[] zb8VarArr = ac8Var.n;
-        qm5Var = ((e) ac8Var).parentLayout;
-        boolean z4 = false;
-        if (((ActionBarLayout) qm5Var).h() || X()) {
-            return false;
+        boolean z2 = true;
+        switch (this.a) {
+            case 0:
+                PhotoViewer photoViewer = this.b;
+                Drawable[] drawableArr = PhotoViewer.d9;
+                photoViewer.N2();
+                return;
+            case 1:
+                PhotoViewer photoViewer2 = this.b;
+                Drawable[] drawableArr2 = PhotoViewer.d9;
+                photoViewer2.o2(0);
+                return;
+            case 2:
+                PhotoViewer photoViewer3 = this.b;
+                Drawable[] drawableArr3 = PhotoViewer.d9;
+                photoViewer3.E1.b(photoViewer3.J2, photoViewer3.K2, photoViewer3.L2, photoViewer3.P2, photoViewer3.R2, photoViewer3.O2, photoViewer3.z1(true), photoViewer3.z1(true), photoViewer3.M2, photoViewer3.N2, 0.0f, 0.0f, photoViewer3.Q2);
+                photoViewer3.o2(0);
+                return;
+            case 3:
+                PhotoViewer photoViewer4 = this.b;
+                Drawable[] drawableArr4 = PhotoViewer.d9;
+                if (photoViewer4.T4.isPopupShown()) {
+                    VideoAds videoAds = photoViewer4.T4;
+                    bic bicVar = photoViewer4.G2;
+                    if (bicVar != null) {
+                        z2 = bicVar.c0();
+                    }
+                    videoAds.videoWasPlaying = z2;
+                    bic bicVar2 = photoViewer4.G2;
+                    if (bicVar2 != null) {
+                        bicVar2.f0();
+                        return;
+                    }
+                    return;
+                }
+                bic bicVar3 = photoViewer4.G2;
+                if (bicVar3 != null && photoViewer4.T4.videoWasPlaying) {
+                    bicVar3.g0();
+                    return;
+                }
+                return;
+            case 4:
+                PhotoViewer photoViewer5 = this.b;
+                Drawable[] drawableArr5 = PhotoViewer.d9;
+                photoViewer5.p5.b.setLoading(false);
+                photoViewer5.o2(0);
+                return;
+            case 5:
+                PhotoViewer photoViewer6 = this.b;
+                Drawable[] drawableArr6 = PhotoViewer.d9;
+                photoViewer6.p5.b.setLoading(false);
+                photoViewer6.o2(0);
+                return;
+            case 6:
+                PhotoViewer photoViewer7 = this.b;
+                Drawable[] drawableArr7 = PhotoViewer.d9;
+                photoViewer7.e();
+                return;
+            case 7:
+                PhotoViewer photoViewer8 = this.b;
+                Drawable[] drawableArr8 = PhotoViewer.d9;
+                photoViewer8.p2(1, false);
+                return;
+            case 8:
+                PhotoViewer photoViewer9 = this.b;
+                Drawable[] drawableArr9 = PhotoViewer.d9;
+                photoViewer9.p2(-1, false);
+                return;
+            case 9:
+                PhotoViewer photoViewer10 = this.b;
+                Drawable[] drawableArr10 = PhotoViewer.d9;
+                photoViewer10.o5.W = false;
+                return;
+            case 10:
+                PhotoViewer photoViewer11 = this.b;
+                Drawable[] drawableArr11 = PhotoViewer.d9;
+                photoViewer11.I0();
+                return;
+            case 11:
+                PhotoViewer photoViewer12 = this.b;
+                Drawable[] drawableArr12 = PhotoViewer.d9;
+                photoViewer12.x4.setBackground(null);
+                return;
+            case 12:
+                PhotoViewer photoViewer13 = this.b;
+                Drawable[] drawableArr13 = PhotoViewer.d9;
+                photoViewer13.h7 = null;
+                photoViewer13.e();
+                photoViewer13.o2(0);
+                return;
+            case 13:
+                PhotoViewer photoViewer14 = this.b;
+                Drawable[] drawableArr14 = PhotoViewer.d9;
+                photoViewer14.o2(0);
+                return;
+            case 14:
+                PhotoViewer photoViewer15 = this.b;
+                Drawable[] drawableArr15 = PhotoViewer.d9;
+                photoViewer15.q(false);
+                return;
+            case 15:
+                PhotoViewer photoViewer16 = this.b;
+                Drawable[] drawableArr16 = PhotoViewer.d9;
+                photoViewer16.p5.b.setLoading(false);
+                photoViewer16.o2(0);
+                return;
+            case 16:
+                PhotoViewer photoViewer17 = this.b;
+                Drawable[] drawableArr17 = PhotoViewer.d9;
+                photoViewer17.p5.b.setLoading(false);
+                photoViewer17.o2(0);
+                return;
+            case 17:
+                PhotoViewer photoViewer18 = this.b;
+                Drawable[] drawableArr18 = PhotoViewer.d9;
+                if (photoViewer18.G3 == 2) {
+                    photoViewer18.q(false);
+                    return;
+                }
+                return;
+            case 18:
+                PhotoViewer photoViewer19 = this.b;
+                Drawable[] drawableArr19 = PhotoViewer.d9;
+                photoViewer19.c();
+                return;
+            case 19:
+                PhotoViewer photoViewer20 = this.b;
+                Drawable[] drawableArr20 = PhotoViewer.d9;
+                photoViewer20.D2();
+                return;
+            case 20:
+                PhotoViewer photoViewer21 = this.b;
+                Drawable[] drawableArr21 = PhotoViewer.d9;
+                photoViewer21.y2(true);
+                return;
+            case 21:
+                PhotoViewer photoViewer22 = this.b;
+                Drawable[] drawableArr22 = PhotoViewer.d9;
+                if (photoViewer22.w0.isEnabled()) {
+                    Activity activity = photoViewer22.E;
+                    Typeface typeface = gl.a;
+                    if (Settings.canDrawOverlays(activity) && oc3.b().a() == null && photoViewer22.P3) {
+                        if (photoViewer22.s4) {
+                            ne8 ne8Var = photoViewer22.g0;
+                            if (ne8Var != null && !ne8Var.c() && photoViewer22.g0.d()) {
+                                photoViewer22.K3 = false;
+                                if (PhotoViewer.k9 != null) {
+                                    PhotoViewer.k9.L();
+                                }
+                                photoViewer22.J3 = true;
+                                PhotoViewer.k9 = PhotoViewer.j9;
+                                PhotoViewer.j9 = null;
+                                photoViewer22.e = false;
+                                ff8 ff8Var = photoViewer22.c5;
+                                if (ff8Var != null) {
+                                    ImageReceiver imageReceiver = ff8Var.a;
+                                    if (!imageReceiver.R0) {
+                                        imageReceiver.v0(true, true);
+                                    }
+                                }
+                                photoViewer22.l6 = 1.0f;
+                                photoViewer22.f0.invalidate();
+                                photoViewer22.O();
+                                return;
+                            }
+                            return;
+                        }
+                        photoViewer22.K3 = false;
+                        photoViewer22.r2();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 22:
+                PhotoViewer photoViewer23 = this.b;
+                Drawable[] drawableArr23 = PhotoViewer.d9;
+                if (photoViewer23.e && photoViewer23.m4 == 0) {
+                    photoViewer23.H2(photoViewer23.K);
+                    return;
+                }
+                return;
+            case 23:
+                PhotoViewer photoViewer24 = this.b;
+                Drawable[] drawableArr24 = PhotoViewer.d9;
+                photoViewer24.H0();
+                return;
+            case 24:
+                PhotoViewer photoViewer25 = this.b;
+                Drawable[] drawableArr25 = PhotoViewer.d9;
+                photoViewer25.L2();
+                return;
+            case 25:
+                PhotoViewer photoViewer26 = this.b;
+                bic bicVar4 = photoViewer26.G2;
+                if (bicVar4 != null && photoViewer26.Z5 <= 1.35f) {
+                    long S = bicVar4.S();
+                    long U = photoViewer26.G2.U();
+                    if (S != -9223372036854775807L && U >= 8000) {
+                        float f = photoViewer26.J7;
+                        int h0 = photoViewer26.h0(photoViewer26.t4);
+                        if (U > 180000) {
+                            int i = h0 / 3;
+                            if (f < (i << 1)) {
+                                if (f < i) {
+                                    z2 = false;
+                                } else {
+                                    return;
+                                }
+                            }
+                            photoViewer26.a4.startRewind(photoViewer26.G2, z2, photoViewer26.u1);
+                            return;
+                        }
+                        if (f > h0 / 3) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        photoViewer26.c4.startRewind(photoViewer26.G2, z, photoViewer26.J7, photoViewer26.u1, photoViewer26.B1);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 26:
+                PhotoViewer photoViewer27 = this.b;
+                Drawable[] drawableArr26 = PhotoViewer.d9;
+                photoViewer27.a9 = false;
+                photoViewer27.I0();
+                return;
+            case 27:
+                PhotoViewer photoViewer28 = this.b;
+                Drawable[] drawableArr27 = PhotoViewer.d9;
+                ia8 ia8Var = photoViewer28.D1;
+                c43 c43Var = ia8Var.c;
+                c43Var.b(0.0f);
+                c43Var.setMirrored(false);
+                c43Var.setRotated(false);
+                ia8Var.b.l(true);
+                return;
+            case 28:
+                PhotoViewer photoViewer29 = this.b;
+                Drawable[] drawableArr28 = PhotoViewer.d9;
+                photoViewer29.F1(true, 0, 0, false, true, false);
+                return;
+            default:
+                PhotoViewer photoViewer30 = this.b;
+                Drawable[] drawableArr29 = PhotoViewer.d9;
+                photoViewer30.F1(true, 0, 0, false, false, false);
+                return;
         }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.r0;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.r0 = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.n0 && !this.o0) {
-            this.m0 = motionEvent.getPointerId(0);
-            this.o0 = true;
-            this.p0 = (int) motionEvent.getX();
-            this.q0 = (int) motionEvent.getY();
-            this.r0.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.m0) {
-            int x = (int) (motionEvent.getX() - this.p0);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.q0);
-            if (this.n0 && (!ac8Var.w ? x < 0 : x > 0)) {
-                if (x < 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!Y(motionEvent, z3)) {
-                    this.o0 = true;
-                    this.n0 = false;
-                    zb8VarArr[0].setTranslationX(0.0f);
-                    zb8 zb8Var5 = zb8VarArr[1];
-                    if (ac8Var.w) {
-                        i = zb8VarArr[0].getMeasuredWidth();
-                    } else {
-                        i = -zb8VarArr[0].getMeasuredWidth();
-                    }
-                    zb8Var5.setTranslationX(i);
-                    ac8Var.h.i(0.0f, zb8VarArr[1].b);
-                }
-            }
-            if (this.o0 && !this.n0) {
-                if (Math.abs(x) >= hm.Z0(true, 0.3f) && Math.abs(x) > abs) {
-                    if (x < 0) {
-                        z4 = true;
-                    }
-                    Y(motionEvent, z4);
-                }
-            } else if (this.n0) {
-                zb8VarArr[0].setTranslationX(x);
-                if (ac8Var.w) {
-                    zb8VarArr[1].setTranslationX(zb8VarArr[0].getMeasuredWidth() + x);
-                } else {
-                    zb8VarArr[1].setTranslationX(x - zb8VarArr[0].getMeasuredWidth());
-                }
-                ac8Var.h.i(Math.abs(x) / zb8VarArr[0].getMeasuredWidth(), zb8VarArr[1].b);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.m0 && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.r0.computeCurrentVelocity(1000, ac8Var.y);
-            if (motionEvent != null && motionEvent.getAction() != 3) {
-                f = this.r0.getXVelocity();
-                f2 = this.r0.getYVelocity();
-                if (!this.n0 && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    if (f < 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    Y(motionEvent, z2);
-                }
-            } else {
-                f = 0.0f;
-                f2 = 0.0f;
-            }
-            if (this.n0) {
-                float x2 = zb8VarArr[0].getX();
-                ac8Var.r = new AnimatorSet();
-                if (Math.abs(x2) < zb8VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ac8Var.x = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z5 = ac8Var.w;
-                    AnimatorSet animatorSet = ac8Var.r;
-                    if (z5) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(zb8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(zb8VarArr[1], property, zb8Var4.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(zb8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(zb8VarArr[1], property, -zb8Var3.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = zb8VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z6 = ac8Var.w;
-                    AnimatorSet animatorSet2 = ac8Var.r;
-                    if (z6) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(zb8VarArr[0], property, -zb8Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(zb8VarArr[1], property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(zb8VarArr[0], property, zb8Var.getMeasuredWidth()), ObjectAnimator.ofFloat(zb8VarArr[1], property, 0.0f));
-                    }
-                }
-                ac8Var.r.setInterpolator(ac8.E);
-                int measuredWidth3 = getMeasuredWidth();
-                float f3 = measuredWidth3 / 2;
-                float I = (hm.I(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
-                float abs2 = Math.abs(f);
-                if (abs2 > 0.0f) {
-                    measuredWidth2 = Math.round(Math.abs(I / abs2) * 1000.0f) << 2;
-                } else {
-                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
-                }
-                ac8Var.r.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
-                ac8Var.r.addListener(new t88(this, (byte) 4));
-                ac8Var.r.start();
-                ac8Var.s = true;
-                this.n0 = false;
-            } else {
-                this.o0 = false;
-                aVar = ((e) ac8Var).actionBar;
-                aVar.setEnabled(true);
-                ac8Var.h.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.r0;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.r0 = null;
-            }
-        }
-        return this.n0;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.s0) {
-            return;
-        }
-        super.requestLayout();
     }
 }

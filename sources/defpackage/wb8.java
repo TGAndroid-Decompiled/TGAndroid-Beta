@@ -1,44 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class wb8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+public final class wb8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public wb8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public wb8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float L = hm.L(4.0f);
-        fArr[7] = L;
-        fArr[6] = L;
-        fArr[5] = L;
-        fArr[4] = L;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.d9;
+                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.d9;
+                CropAreaView cropAreaView = photoViewer.D1.b.a;
+                float S1 = gl.S1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
+                float S12 = gl.S1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
+                float S13 = gl.S1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
+                cropAreaView.o0 = 0.0f;
+                cropAreaView.p0 = S1;
+                cropAreaView.q0 = S12;
+                cropAreaView.r0 = S13;
+                cropAreaView.invalidate();
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.d9;
+                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.d9;
+                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.d9;
+                photoViewer.D2();
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.d9;
+                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 6:
+                Drawable[] drawableArr7 = PhotoViewer.d9;
+                he8 he8Var = photoViewer.M1;
+                if (he8Var != null) {
+                    he8Var.N0.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                Drawable[] drawableArr8 = PhotoViewer.d9;
+                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 8:
+                Drawable[] drawableArr9 = PhotoViewer.d9;
+                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 9:
+                Drawable[] drawableArr10 = PhotoViewer.d9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.Y5 = floatValue;
+                he8 he8Var2 = photoViewer.M1;
+                if (he8Var2 != null && Math.abs(floatValue - he8Var2.H1) > 0.1f) {
+                    he8Var2.H1 = floatValue;
+                    he8Var2.x0(he8Var2.s0, he8Var2.t0, he8Var2.u0, he8Var2.x0, he8Var2.y0);
+                }
+                photoViewer.f0.invalidate();
+                return;
+            case 10:
+                Drawable[] drawableArr11 = PhotoViewer.d9;
+                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.H0();
+                return;
+            case 11:
+                Drawable[] drawableArr12 = PhotoViewer.d9;
+                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 12:
+                Drawable[] drawableArr13 = PhotoViewer.d9;
+                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 13:
+                Drawable[] drawableArr14 = PhotoViewer.d9;
+                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
+                return;
+            default:
+                Drawable[] drawableArr15 = PhotoViewer.d9;
+                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+        }
     }
 }

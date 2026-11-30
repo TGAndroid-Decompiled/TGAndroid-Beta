@@ -1,39 +1,87 @@
 package defpackage;
-public final class jb4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final ib4 j;
 
-    public jb4(long j, int i, long j2, float f, float f2, float f3, float f4, ib4 ib4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = ib4Var;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
+public final class jb4 {
+    public final ua4 a;
+    public db4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
+
+    public jb4(bv3 bv3Var, ua4 ua4Var) {
+        this.a = ua4Var;
     }
 
-    public final String a() {
-        Object valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        if (j != 0) {
-            valueOf = ow6.n(j, "g");
+    public final void a(db4 db4Var, boolean z, boolean z2) {
+        boolean z3;
+        b();
+        this.b = db4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        if (z && z2) {
+            z3 = true;
         } else {
-            valueOf = Integer.valueOf(this.e);
+            z3 = false;
         }
-        sb.append(valueOf);
-        return sb.toString();
+        this.e = z3;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        Integer num;
+        db4 db4Var = this.b;
+        if (db4Var != null) {
+            this.b = null;
+            if (this.e) {
+                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
+            } else {
+                num = null;
+            }
+            String str = this.a.b;
+            if (db4Var == ab4.h) {
+                ab4.h = null;
+            }
+            db4Var.i = num;
+            if (str != null) {
+                ab4.e.postRunnable(new ta4(str, db4Var, (byte) 0));
+            }
+        }
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4;
+        boolean z5 = false;
+        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        db4 db4Var = this.b;
+        if (db4Var != null && (!z || z4)) {
+            this.e = true;
+        }
+        if (db4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z5 = true;
+        }
+        if (db4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if ((!this.d || !this.e) && j >= this.c + 1000) {
+                b();
+            }
+        }
     }
 }

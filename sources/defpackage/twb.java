@@ -1,21 +1,11 @@
 package defpackage;
-public final class twb extends ew5 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
-
+public enum twb extends izb {
     public twb() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+        super("TagName", 9);
     }
 
     @Override
-    public final ew5 s() {
-        ew5.t(this.e);
-        ew5.t(this.f);
-        ew5.t(this.g);
-        return this;
+    public final void c(defpackage.swb r13, defpackage.kk1 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.twb.c(swb, kk1):void");
     }
 }

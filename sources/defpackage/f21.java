@@ -1,101 +1,49 @@
 package defpackage;
 
-import android.os.Build;
-import j$.util.Objects;
-import java.lang.Thread;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public abstract class f21 {
-    public static boolean a = true;
-    public static final boolean b;
-    public static final String c;
-    public static final byte d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static String h;
-    public static final boolean i;
-    public static final boolean j;
-    public static Boolean k;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class f21 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT <= 29) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
-        c = "13.4.0";
-        d = (byte) 4;
-        e = "014b35b6184100b085b0d0572f9b5103";
-        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
-        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
-        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
-        i = true;
-        j = true;
-        if (a.b != null) {
-            a.b.getSharedPreferences("systemConfig", 0);
-            a = true;
-            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
-            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-                @Override
-                public final void uncaughtException(Thread thread, Throwable th) {
-                    fd4.i(th, false);
-                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
-                    if (uncaughtExceptionHandler != null) {
-                        uncaughtExceptionHandler.uncaughtException(thread, th);
-                    }
-                }
-            });
-        }
+    public f21(g21 g21Var, e79 e79Var, boolean z, int i, int i2) {
+        this.e = g21Var;
+        this.f = e79Var;
+        this.d = z;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static boolean a() {
-        boolean z;
-        Boolean bool = k;
-        if (bool == null) {
-            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            k = bool;
-        }
-        return bool.booleanValue();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f21.run():void");
     }
 
-    public static boolean b() {
-        kr8 kr8Var;
-        if (!dj0.n) {
-            a.t();
-            a();
-            a.q();
-            if (dj0.h().j() && (kr8Var = dj0.l) != null) {
-                ArrayList arrayList = kr8Var.h;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    ArrayList arrayList2 = ((jr8) obj).b.a;
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        ir8 ir8Var = (ir8) obj2;
-                        for (String str : ye7.t1(aec.t0).m4.I3.f) {
-                            if (Objects.equals(ir8Var.c, str)) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public f21(cv1 cv1Var, int i, int i2, boolean z, q69 q69Var) {
+        this.e = cv1Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.f = q69Var;
+    }
+
+    public f21(eaa eaaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = eaaVar;
+        this.f = message;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+    }
+
+    public f21(TLObject tLObject, int i, boolean z, int i2, String str) {
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+        this.c = i2;
+        this.f = str;
     }
 }

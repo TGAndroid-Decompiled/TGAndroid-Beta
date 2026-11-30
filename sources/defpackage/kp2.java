@@ -1,91 +1,96 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class kp2 extends dbc {
-    public static final int b = 0;
-
+public final class kp2 extends sac {
     static {
-        dbc.h(new dbc());
+        sac.h(new sac());
+    }
+
+    public static tac i(hd7 hd7Var, tf3 tf3Var) {
+        long j;
+        TLRPC.User user = hd7Var.c;
+        if (user != null) {
+            tac K = tac.K(kp2.class);
+            long j2 = user.id;
+            K.C = j2;
+            K.d = (int) (j2 ^ (j2 >>> 32));
+            K.H = user;
+            K.I = tf3Var;
+            return K;
+        }
+        TLRPC.Chat chat = hd7Var.b;
+        tac K2 = tac.K(kp2.class);
+        if (chat != null) {
+            j = -chat.id;
+        } else {
+            j = 0;
+        }
+        K2.C = j;
+        K2.d = (int) (j ^ (j >>> 32));
+        K2.H = chat;
+        K2.I = tf3Var;
+        return K2;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        int i;
-        String o0;
-        lp2 lp2Var = (lp2) view;
-        jp2 jp2Var = (jp2) ebcVar.H;
-        TLRPC.User user = jp2Var.b;
-        long j = jp2Var.a;
-        boolean z2 = jp2Var.c;
-        boolean z3 = !ebcVar.j;
-        int i2 = lp2.I;
-        TextView textView = lp2Var.d;
-        lp2Var.F = (ip2) ebcVar.I;
-        lp2Var.G = j;
-        lp2Var.H = user.id;
-        int i3 = lp2Var.b;
-        TLRPC.Chat N0 = ye7.t1(i3).N0(Long.valueOf(-j));
-        TLRPC.User Y1 = ye7.t1(i3).Y1(Long.valueOf(j));
-        lp2Var.f.setText(fh3.k(aec.t0, j));
-        TextView textView2 = lp2Var.h;
-        if (Y1 != null) {
-            i = 2131751831;
-        } else if (de2.V(N0)) {
-            i = 2131751830;
-        } else {
-            i = 2131751829;
-        }
-        textView2.setText(hm.M2(nd6.a0(null, null, i, fh3.t(user)), brb.Zl, null, new kd((byte) 10), false));
-        if (Y1 != null) {
-            textView.setVisibility(8);
-        } else if (N0 != null && N0.participants_count > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(lp2Var.s, 0, 1, 33);
-            long j2 = N0.participants_count;
-            if (j2 < 1000000) {
-                o0 = nd6.E(j2, ',');
-            } else {
-                o0 = hm.o0((int) j2, 1000000);
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        xf3 xf3Var = (xf3) view;
+        xf3Var.setDialogCellDelegate((tf3) tacVar.I);
+        Object obj = tacVar.H;
+        boolean z2 = true;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            xf3Var.R0 = fd2.e0(pdc.t0, chat);
+            TLRPC.Dialog S0 = ce7.s1(pdc.t0).S0(-chat.id);
+            if (S0 != null) {
+                z2 = false;
             }
-            spannableStringBuilder.append((CharSequence) o0);
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
-        } else {
-            textView.setVisibility(8);
+            xf3Var.Q0 = z2;
+            if (S0 != null) {
+                xf3Var.setCustomMessageWithoutRebuild(null);
+                xf3Var.f0(S0, 0, 0);
+                return;
+            }
+            xf3Var.setCustomMessageWithoutRebuild(sc6.G(chat.participants_count, "Members", new Object[0]));
+            xf3Var.e0(-chat.id, null, 0, false, false);
+        } else if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            xf3Var.R0 = fd2.f0(pdc.t0, user);
+            TLRPC.Dialog S02 = ce7.s1(pdc.t0).S0(user.id);
+            if (S02 != null) {
+                z2 = false;
+            }
+            xf3Var.Q0 = z2;
+            if (S02 != null) {
+                xf3Var.setCustomMessageWithoutRebuild(null);
+                xf3Var.f0(S02, 0, 0);
+                return;
+            }
+            xf3Var.setCustomMessageWithoutRebuild(sc6.M0(2131753141, null));
+            xf3Var.e0(user.id, null, 0, false, false);
         }
-        TextView textView3 = lp2Var.n;
-        if (z2) {
-            textView3.setVisibility(0);
-        } else {
-            textView3.setVisibility(8);
-        }
-        lp2Var.y = z3;
-        df0 df0Var = lp2Var.c;
-        if (Y1 != null) {
-            df0Var.g(Y1, new rc0(0, Y1));
-        } else {
-            df0Var.g(N0, new rc0(N0));
-        }
-        lp2Var.e.g(user, new rc0(0, user));
     }
 
     @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        lp2 lp2Var = new lp2(i, wqbVar, context);
-        lp2Var.setLayoutParams(new ja9(-1, -2));
-        lp2Var.setClickable(false);
-        return lp2Var;
+    public final boolean c(tac tacVar, tac tacVar2) {
+        if (tacVar.d == tacVar2.d) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        jp2 jp2Var = (jp2) ebcVar.H;
-        jp2 jp2Var2 = (jp2) ebcVar2.H;
-        if (jp2Var.a == jp2Var2.a && fh3.d(jp2Var.b) == fh3.d(jp2Var2.b)) {
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        xf3 xf3Var = new xf3(null, context, false, i, kqbVar);
+        xf3Var.P0 = true;
+        return xf3Var;
+    }
+
+    @Override
+    public final boolean e(tac tacVar, tac tacVar2) {
+        if (tacVar.d == tacVar2.d) {
             return true;
         }
         return false;

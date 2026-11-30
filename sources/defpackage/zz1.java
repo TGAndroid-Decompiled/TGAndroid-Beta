@@ -1,171 +1,161 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.os.SystemClock;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class zz1 extends View {
-    public q49 E;
-    public final float[] F;
-    public boolean G;
-    public long H;
-    public final Paint I;
-    public long J;
-    public final ChatActivityEnterView K;
-    public float a;
-    public boolean b;
-    public boolean c;
-    public final q49 d;
-    public boolean e;
-    public boolean f;
-    public long h;
-    public boolean n;
-    public long r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import org.telegram.ui.Components.FragmentContextView;
+public final class zz1 extends om {
+    public jl0 s;
+    private final Path w;
+    public final RectF x;
+    public FragmentContextView y;
 
-    public zz1(ChatActivityEnterView chatActivityEnterView, Context context) {
+    public zz1(Context context) {
         super(context);
-        this.K = chatActivityEnterView;
-        this.h = -1L;
-        this.F = new float[3];
-        this.H = -1L;
-        this.I = new Paint(1);
-        q49 q49Var = new q49(2131623975, hm.L(28.0f), hm.L(28.0f), false, null);
-        this.d = q49Var;
-        q49Var.p0 = true;
-        f();
-    }
-
-    public static float a(long j) {
-        return (((float) Math.cos((((float) (j % 1300)) / 1300.0f) * 3.141592653589793d * 2.0d)) * 0.5f) + 0.5f;
-    }
-
-    public final void b() {
-        this.c = true;
-        this.J = SystemClock.uptimeMillis();
-        q49 q49Var = this.d;
-        q49Var.O(true, 0.0f);
-        if (this.b) {
-            q49Var.start();
+        this.w = new Path();
+        this.x = new RectF();
+        setOrientation(1);
+        jl0 jl0Var = this.s;
+        if (jl0Var != null) {
+            jl0Var.updateColors();
         }
-    }
-
-    public final void c() {
-        ChatActivityEnterView chatActivityEnterView = this.K;
-        chatActivityEnterView.l4.setColor(chatActivityEnterView.J0(brb.ag));
-        this.a = 1.0f;
-        System.currentTimeMillis();
-        this.H = -1L;
-        this.h = -1L;
-        this.c = false;
-        this.d.stop();
-        this.n = false;
-        this.y = 0.0f;
-        this.x = 0.0f;
-        this.w = 0.0f;
+        pqb.w0(null, pqb.d6, false);
         invalidate();
     }
 
-    public final void d(boolean z) {
-        if (this.G == z) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        FragmentContextView fragmentContextView;
+        int currentStyle;
+        FragmentContextView fragmentContextView2;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a == 0.0f) {
             return;
         }
-        this.G = z;
-        if (z) {
-            g();
+        jl0 jl0Var = this.s;
+        if (jl0Var != null) {
+            jl0Var.draw(canvas2);
         }
+        FragmentContextView fragmentContextView3 = this.y;
+        e86 e86Var = this.c;
+        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
+            int entriesCount = getEntriesCount();
+            boolean z2 = false;
+            for (int i = 0; i < entriesCount; i++) {
+                b86 i2 = e86Var.i(i);
+                float paddingTop = getPaddingTop() + i2.b().top;
+                View view = ((nm) i2.a).a;
+                float c = i2.c();
+                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
+                    eb1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = gl.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int i3 = -M;
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, gl.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                    canvas2.save();
+                    canvas2.translate(0.0f, paddingTop);
+                    capsuleBlobDrawable.draw(canvas2);
+                    canvas2.restore();
+                    z2 = true;
+                }
+            }
+            z = z2;
+        } else {
+            z = false;
+        }
+        canvas2.save();
+        canvas2.clipPath(this.w);
+        int entriesCount2 = getEntriesCount();
+        int i4 = 0;
+        while (i4 < entriesCount2) {
+            b86 i5 = e86Var.i(i4);
+            float paddingTop2 = getPaddingTop() + i5.b().top;
+            View view2 = ((nm) i5.a).a;
+            float min = Math.min(1.0f, i5.c.a) * i5.c();
+            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
+                int alpha = pqb.j0.getAlpha();
+                pqb.j0.setAlpha((int) (alpha * min));
+                float f = 1.0f - min;
+                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, pqb.j0);
+                pqb.j0.setAlpha(alpha);
+            }
+            i4++;
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        jl0 jl0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (jl0Var = this.s) == null || !jl0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void f() {
+        k();
         invalidate();
     }
 
-    public final float e() {
-        float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
-        return yqb.B(i, 2.0f, 3.0f, 12.0f * i * i);
-    }
-
-    public final void f() {
-        int i = brb.ag;
-        int i2 = ChatActivityEnterView.f8;
-        ChatActivityEnterView chatActivityEnterView = this.K;
-        int J0 = chatActivityEnterView.J0(i);
-        int J02 = chatActivityEnterView.J0(brb.Je);
-        int J03 = chatActivityEnterView.J0(brb.Vf);
-        chatActivityEnterView.l4.setColor(J0);
-        q49 q49Var = this.d;
-        q49Var.a0 = true;
-        q49Var.L(J03, "Cup Red");
-        q49Var.L(J03, "Box Red");
-        q49Var.L(J03, "Cup Grey");
-        q49Var.L(J03, "Box Grey");
-        q49Var.L(J03, "Box_Grey 2");
-        q49Var.L(J03, "Line 1");
-        q49Var.L(J03, "Line 2");
-        q49Var.L(J03, "Line 3");
-        q49Var.L(J02, "Line 1 Dup");
-        q49Var.L(J02, "Line 2 Dup");
-        q49Var.L(J02, "Line 3 Dup");
-        q49Var.j();
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(0.0f);
-        q49Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public final q49 g() {
-        if (this.E == null) {
-            q49 q49Var = new q49(2131623977, hm.L(28.0f), hm.L(28.0f), false, null);
-            this.E = q49Var;
-            q49Var.E(true);
-            this.E.p0 = false;
-            int i = brb.Vf;
-            int i2 = ChatActivityEnterView.f8;
-            int J0 = this.K.J0(i);
-            q49 q49Var2 = this.E;
-            q49Var2.a0 = true;
-            q49Var2.L(J0, "Cup Grey");
-            this.E.L(J0, "Box_Grey 2");
-            this.E.L(J0, "Box Grey");
-            this.E.j();
-            this.E.M(this);
-            this.E.O(true, 0.0f);
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(gl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        jl0 jl0Var = this.s;
+        if (jl0Var != null) {
+            jl0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(getPaddingLeft() - gl.M(7.0f), 0, gl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(gl.M(18.0f), f / 2.0f));
         }
-        return this.E;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b = true;
-        boolean z = this.c;
-        q49 q49Var = this.d;
-        if (z) {
-            q49Var.start();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(jl0 jl0Var) {
+        this.s = jl0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.y = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        k();
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.y;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
         }
-        q49Var.M(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b = false;
-        q49 q49Var = this.d;
-        q49Var.stop();
-        q49Var.M(null);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz1.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        return true;
     }
 }

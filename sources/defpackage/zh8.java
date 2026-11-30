@@ -1,58 +1,54 @@
 package defpackage;
 
-import java.util.Locale;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
 public final class zh8 {
-    public static final zh8 d = new zh8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+    public static final hc q = new hc((byte) 2);
+    public final Context a;
+    public final xh8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final yd3 e;
+    public final ljb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final mhc i;
+    public iq j = new iq();
+    public njb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
 
-    static {
-        String str = ifc.a;
-        e = "0";
-        f = "1";
-    }
-
-    public zh8(float f2, float f3) {
-        boolean z;
-        if (f2 > 0.0f) {
-            z = true;
+    public zh8(bn3 bn3Var) {
+        long j;
+        this.a = (Context) bn3Var.d;
+        xh8 xh8Var = (xh8) bn3Var.f;
+        xh8Var.getClass();
+        this.b = xh8Var;
+        this.c = new SparseArray();
+        mp5 mp5Var = op5.b;
+        rb9 rb9Var = rb9.e;
+        this.d = bn3Var.a;
+        ljb ljbVar = (ljb) bn3Var.g;
+        this.f = ljbVar;
+        long j2 = bn3Var.c;
+        if (j2 != -9223372036854775807L) {
+            j = -j2;
         } else {
-            z = false;
+            j = -9223372036854775807L;
         }
-        kze.f(z);
-        kze.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zh8.class == obj.getClass()) {
-            zh8 zh8Var = (zh8) obj;
-            if (this.a == zh8Var.a && this.b == zh8Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
-    }
-
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = ifc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
-    }
-
-    public zh8(float f2) {
-        this(f2, 1.0f);
+        this.h = j;
+        mhc mhcVar = (mhc) bn3Var.h;
+        this.i = mhcVar;
+        this.e = new yd3((lhc) bn3Var.e, mhcVar, ljbVar);
+        this.g = new CopyOnWriteArraySet();
+        new ip4(new hp4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

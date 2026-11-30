@@ -1,5 +1,8 @@
 package defpackage;
+public abstract class bl2 {
+    public static final int a = 0;
 
-import java.util.NoSuchElementException;
-public final class bl2 extends NoSuchElementException {
+    static {
+        bl2.class.getClassLoader();
+    }
 }

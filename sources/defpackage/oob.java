@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class oob extends MetricAffectingSpan {
-    public TextPaint a;
+import android.view.Menu;
+public final class oob implements g06, f06 {
+    public final eu3 a;
+    public final Menu b;
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public oob(eu3 eu3Var, Menu menu) {
+        this.a = eu3Var;
+        this.b = menu;
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public final void a(String str) {
+        eu3 eu3Var = this.a;
+        eu3Var.b = str;
+        eu3Var.b(this.b);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        yc4.d("mlkit: failed to detect language in selection");
+        yc4.g(exc, true);
+        eu3 eu3Var = this.a;
+        eu3Var.b = null;
+        eu3Var.b(this.b);
     }
 }

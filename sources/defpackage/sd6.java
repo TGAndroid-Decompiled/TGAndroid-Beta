@@ -1,43 +1,17 @@
 package defpackage;
 
-import android.os.LocaleList;
-import java.util.Locale;
-public final class sd6 implements rd6 {
-    public final LocaleList a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class sd6 extends m8 {
+    public final yd6 o;
 
-    public sd6(Object obj) {
-        this.a = (LocaleList) obj;
+    public sd6(yd6 yd6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = yd6Var;
     }
 
     @Override
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((rd6) obj).b());
-    }
-
-    @Override
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final void dismiss() {
+        d(true);
+        this.o.P0 = null;
     }
 }

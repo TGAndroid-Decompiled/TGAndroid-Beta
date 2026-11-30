@@ -1,87 +1,216 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-public final class ih5 extends y1 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+public final class ih5 extends Drawable {
     public final byte a;
-    public final hl0 b;
-    public final Serializable c;
+    public final Object b;
 
-    public ih5() {
-        this.a = (byte) 1;
-        this.b = new yk6();
-        this.c = new ArrayList();
+    public ih5(Context context) {
+        this.a = (byte) 3;
+        this.b = r0;
+        Drawable e = b00.e(context, 2131232818);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
+        Drawable[] drawableArr = {e, context.getResources().getDrawable(2131232819).mutate()};
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void d() {
-        int i;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                while (true) {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                        if (i2 == -1) {
-                        }
-                    }
-                }
-                StringBuilder sb = new StringBuilder();
-                for (i = 0; i < size + 1; i++) {
-                    sb.append((CharSequence) arrayList.get(i));
-                    sb.append('\n');
-                }
-                ((fr5) this.b).g = sb.toString();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final hl0 e() {
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        hl0 hl0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                return (hh5) hl0Var;
+                canvas.save();
+                jh5 jh5Var = (jh5) obj;
+                canvas.drawPath(jh5Var.F0, jh5Var.c0);
+                canvas.restore();
+                return;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable2 = actionBarContainer.d;
+                if (drawable2 != null) {
+                    drawable2.draw(canvas);
+                }
+                Drawable drawable3 = actionBarContainer.e;
+                if (drawable3 != null && actionBarContainer.n) {
+                    drawable3.draw(canvas);
+                    return;
+                }
+                return;
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, gl.M(1.0f));
+                xw0 xw0Var = (xw0) obj;
+                xw0Var.N0.setBounds(getBounds());
+                xw0Var.N0.draw(canvas);
+                canvas.restore();
+                return;
+            case 3:
+                Drawable[] drawableArr = (Drawable[]) obj;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                return;
+            case 4:
+                dn8 dn8Var = (dn8) obj;
+                Rect bounds = getBounds();
+                dn8Var.d(bounds.left, 0.0f, bounds.top, bounds.right, 0.0f, bounds.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, dn8Var.f);
+                return;
+            case 5:
+                canvas.save();
+                uv3 uv3Var = (uv3) obj;
+                if (uv3Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, uv3Var.getBounds().centerX(), uv3Var.getBounds().centerY());
+                }
+                uv3Var.draw(canvas);
+                canvas.restore();
+                return;
+            case 6:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((ydb) obj).draw(canvas);
+                canvas.restore();
+                return;
+            case 7:
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                imageReceiver.j0(getBounds());
+                imageReceiver.h(canvas, null);
+                return;
             default:
-                return (fr5) hl0Var;
+                ((enb) obj).c(getBounds().centerX() - (((enb) obj).c / 2.0f), getBounds().centerY(), 1.0f, pqb.w0(null, pqb.G6, false), canvas);
+                return;
         }
     }
 
     @Override
-    public final void g(or5 or5Var) {
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return gl.M(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicHeight();
+            case 6:
+                return ((ydb) this.b).getHeight();
+            case 7:
+                return gl.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return gl.M(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicWidth();
+            case 6:
+                return ((ydb) this.b).getWidth();
+            case 7:
+                return gl.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
         switch (this.a) {
             case 0:
-                or5Var.a((String) this.c, (hh5) this.b);
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+            case 3:
+            case 4:
+                return -2;
+            case 5:
+                return ((uv3) this.b).getOpacity();
+            case 6:
+            case 7:
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    if (actionBarContainer.f != null) {
+                        actionBarContainer.d.getOutline(outline);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable = actionBarContainer.d;
+                if (drawable != null) {
+                    drawable.getOutline(outline);
+                    return;
+                }
+                return;
+            default:
+                super.getOutline(outline);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((xw0) obj).N0.setAlpha(i);
+                return;
+            case 3:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) obj;
+                    if (i2 < drawableArr.length) {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            case 4:
+                return;
+            case 5:
+                ((uv3) obj).setAlpha(i);
+                return;
+            case 6:
+                return;
+            case 7:
+                ((ImageReceiver) obj).setAlpha(i / 255.0f);
                 return;
             default:
                 return;
@@ -89,26 +218,101 @@ public final class ih5 extends y1 {
     }
 
     @Override
-    public final xl2 h(tq3 tq3Var) {
+    public final void setBounds(Rect rect) {
         switch (this.a) {
-            case 0:
-                return null;
+            case 5:
+                ((uv3) this.b).setBounds(rect);
+                return;
             default:
-                if (tq3Var.g >= 4) {
-                    return new xl2(-1, tq3Var.c + 4, false);
-                }
-                if (!tq3Var.h) {
-                    return null;
-                }
-                return xl2.a(tq3Var.e);
+                super.setBounds(rect);
+                return;
         }
     }
 
-    public ih5(int i, String str) {
-        this.a = (byte) 0;
-        ?? yk6Var = new yk6();
-        this.b = yk6Var;
-        yk6Var.g = i;
-        this.c = str;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((xw0) obj).N0.setColorFilter(colorFilter);
+                return;
+            case 3:
+            case 4:
+                return;
+            case 5:
+                ((uv3) obj).setColorFilter(colorFilter);
+                return;
+            case 6:
+                return;
+            case 7:
+                ((ImageReceiver) obj).p1 = colorFilter;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 5:
+                ((uv3) this.b).setBounds(i, i2, i3, i4);
+                return;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    public ih5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public ih5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public ih5(String str) {
+        this.a = (byte) 8;
+        this.b = new enb(str.substring(0, !str.isEmpty()), 14.0f, gl.o());
     }
 }

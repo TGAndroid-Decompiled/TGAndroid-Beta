@@ -1,20 +1,27 @@
 package defpackage;
-public final class iif extends umf {
+public final class iif extends imf {
     private static final iif zzb;
     private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+    private int zze;
+    private int zzf;
+    private qmf zzg;
+    private qmf zzh;
+    private int zzi;
 
     static {
-        ?? umfVar = new umf();
-        zzb = umfVar;
-        umf.e(iif.class, umfVar);
+        iif iifVar = new iif();
+        zzb = iifVar;
+        imf.e(iif.class, iifVar);
+    }
+
+    public iif() {
+        eof eofVar = eof.d;
+        this.zzg = eofVar;
+        this.zzh = eofVar;
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
+    public final Object h(int i, imf imfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +32,11 @@ public final class iif extends umf {
                         }
                         return zzb;
                     }
-                    return new tmf(zzb);
+                    return new hmf(zzb);
                 }
-                return new umf();
+                return new iif();
             }
-            return new rof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+            return new fof(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", zj2.y, "zzf", og5.y, "zzg", vdf.class, "zzh", vdf.class, "zzi", zj2.r});
         }
         return (byte) 1;
     }

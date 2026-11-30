@@ -1,29 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
-public final class je8 extends ejc {
-    public final PhotoViewer i0;
+public final class je8 extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final PhotoViewer d;
 
-    public je8(PhotoViewer photoViewer, Context context, oc8 oc8Var) {
-        super(context, oc8Var);
-        this.i0 = photoViewer;
+    public je8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.i0.R2();
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.R1) {
+                    onAppear.addListener(new la8(this, (byte) 7));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new i08(this, (byte) 3));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.e9;
-            this.i0.R2();
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.R1) {
+                    onDisappear.addListener(new la8(this, (byte) 8));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new i08(this, (byte) 4));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

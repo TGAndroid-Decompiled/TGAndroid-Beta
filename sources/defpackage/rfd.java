@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.util.Log;
-public final class rfd extends ied {
-    public final byte i;
+import j$.util.Objects;
+public final class rfd extends hed {
+    public static final rfd w = new rfd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public rfd(gq9 gq9Var, String str, Object obj, byte b) {
-        super(gq9Var, str, obj);
-        this.i = b;
+    public rfd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (ppf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (ppf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    public final Object get(int i) {
+        ccf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

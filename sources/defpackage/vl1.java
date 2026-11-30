@@ -1,84 +1,39 @@
 package defpackage;
+public final class vl1 implements Runnable {
+    public final byte a = 1;
+    public final cv1 b;
+    public final int c;
+    public final y57 d;
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class vl1 {
-    public static void a(rhb rhbVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            rhbVar.a(view.getUniqueDrawingId());
-        } else {
-            rhbVar.b = true;
+    public vl1(cv1 cv1Var, int i, y57 y57Var) {
+        this.b = cv1Var;
+        this.c = i;
+        this.d = y57Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        y57 y57Var = this.d;
+        int i = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                cv1Var.D4 = null;
+                y57Var.k.replies.read_max_id = i;
+                return;
+            default:
+                e31.b0(cv1Var).c(sc6.M0(2131754481, null)).j();
+                ce7.s1(i).n0(false);
+                cv1Var.Za(y57Var);
+                cv1Var.bb(y57Var);
+                return;
         }
     }
 
-    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
-    }
-
-    public static RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
-    }
-
-    public static RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static void j() {
-    }
-
-    public static RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static void l() {
-    }
-
-    public static RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static void n() {
-    }
-
-    public static RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static void p() {
-    }
-
-    public static RenderNode q() {
-        return new RenderNode("glass-fade-content");
-    }
-
-    public static void r() {
+    public vl1(cv1 cv1Var, y57 y57Var, int i) {
+        this.b = cv1Var;
+        this.d = y57Var;
+        this.c = i;
     }
 }

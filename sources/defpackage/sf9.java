@@ -1,54 +1,51 @@
 package defpackage;
+public final class sf9 implements Runnable {
+    public final byte a;
+    public final vf9 b;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class sf9 extends dbc {
-    public static final int b = 0;
-
-    static {
-        dbc.h(new dbc());
+    public sf9(vf9 vf9Var, byte b) {
+        this.a = b;
+        this.b = vf9Var;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        tf9 tf9Var = (tf9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) ebcVar.H;
-        int i = ebcVar.A;
-        String str = (String) ebcVar.m;
-        boolean z2 = ebcVar.e;
-        t49 t49Var = tf9Var.c;
-        rf9 rf9Var = tf9Var.b0;
-        if (rf9Var == null || tf9Var.a0 != stargiftattributemodel.document.id) {
-            tf9Var.a0 = stargiftattributemodel.document.id;
-            if (rf9Var != null) {
-                rf9Var.o(t49Var);
-            }
-            tf9Var.b0 = new wm(3, tf9Var.W, stargiftattributemodel.document);
+    public final void run() {
+        byte b = this.a;
+        vf9 vf9Var = this.b;
+        switch (b) {
+            case 0:
+                of9 of9Var = vf9Var.c;
+                if (!of9Var.k.isEmpty()) {
+                    of9Var.k.clear();
+                    of9Var.p();
+                    return;
+                }
+                return;
+            case 1:
+                of9 of9Var2 = vf9Var.c;
+                if (!of9Var2.l.isEmpty()) {
+                    of9Var2.l.clear();
+                    of9Var2.p();
+                    return;
+                }
+                return;
+            case 2:
+                of9 of9Var3 = vf9Var.c;
+                if (!of9Var3.m.isEmpty()) {
+                    of9Var3.m.clear();
+                    of9Var3.p();
+                    return;
+                }
+                return;
+            case 3:
+                vf9Var.c.t(nf9.a);
+                return;
+            case 4:
+                vf9Var.c.t(nf9.b);
+                return;
+            default:
+                vf9Var.c.t(nf9.c);
+                return;
         }
-        if (t49Var.isAttachedToWindow()) {
-            tf9Var.b0.b(t49Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = hm.u1(spannableStringBuilder, str, tf9Var.P);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new bbc(hm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        tf9Var.j(spannableStringBuilder, 0, tf9Var.b0);
-        tf9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new tf9(i, wqbVar, context);
     }
 }

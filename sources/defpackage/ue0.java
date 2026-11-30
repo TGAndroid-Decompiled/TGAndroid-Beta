@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-public final class ue0 implements xe0 {
-    public final ye0 a;
-    public final vvd[] b;
-    public final Runnable[] c;
-    public final gt5[] d;
-
-    public ue0(ye0 ye0Var, vvd[] vvdVarArr, Runnable[] runnableArr, gt5[] gt5VarArr) {
-        this.a = ye0Var;
-        this.b = vvdVarArr;
-        this.c = runnableArr;
-        this.d = gt5VarArr;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ue0 extends c4 {
+    public static final Parcelable.Creator<ue0> CREATOR = new fpe((byte) 2);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
 
     @Override
-    public final void dispose() {
-        ye0 ye0Var = this.a;
-        vvd[] vvdVarArr = this.b;
-        Runnable[] runnableArr = this.c;
-        gt5[] gt5VarArr = this.d;
-        vvdVarArr[0] = null;
-        if (ye0Var.e.contains(runnableArr)) {
-            aq3 aq3Var = Utilities.e;
-            aq3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                aq3Var.a(runnable);
-            }
-            ye0Var.e.remove(runnableArr);
-        }
-        for (gt5 gt5Var : gt5VarArr) {
-            Bitmap bitmap = (Bitmap) ye0Var.b.remove(gt5Var);
-            ye0Var.c.remove(gt5Var);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 2, this.a);
+        a1f.l(parcel, 3, this.b);
+        a1f.l(parcel, 4, this.c);
+        a1f.l(parcel, 5, this.d);
+        a1f.l(parcel, 6, this.e);
+        a1f.l(parcel, 7, this.f);
+        a1f.l(parcel, 8, this.h);
+        a1f.s(parcel, r);
     }
 }

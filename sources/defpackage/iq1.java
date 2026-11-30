@@ -1,19 +1,31 @@
 package defpackage;
 
 import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class iq1 extends qz3 {
-    public final jq1 Q1;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class iq1 extends FrameLayout {
+    public final cv1 a;
 
-    public iq1(jq1 jq1Var, e eVar, Activity activity, wqb wqbVar, ArrayList arrayList) {
-        super(eVar, activity, wqbVar, arrayList);
-        this.Q1 = jq1Var;
+    public iq1(cv1 cv1Var, Activity activity) {
+        super(activity);
+        this.a = cv1Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.Q1.p.y6(false, true, 0.0f);
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.L5(true);
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), gl.M(300.0f));
+        if (min == 0) {
+            min = gl.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
     }
 }

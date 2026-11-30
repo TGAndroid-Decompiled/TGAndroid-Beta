@@ -1,108 +1,175 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
 import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class z18 implements TextView.OnEditorActionListener {
+public final class z18 extends FrameLayout {
     public final byte a;
-    public final j38 b;
+    public Object b;
+    public float c;
+    public final KeyEvent.Callback d;
 
-    public z18(j38 j38Var, byte b) {
-        this.a = b;
-        this.b = j38Var;
+    public z18(r09 r09Var, Context context, e41 e41Var) {
+        super(context);
+        this.a = (byte) 3;
+        this.d = r09Var;
+        this.b = e41Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        j38 j38Var = this.b;
+        KeyEvent.Callback callback = this.d;
         switch (b) {
             case 0:
-                if (i == 5) {
-                    j38Var.Z[2].requestFocus();
-                    return true;
-                } else if (i != 6) {
-                    return false;
-                } else {
-                    j38Var.M.callOnClick();
-                    return true;
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
                 }
+                return;
             case 1:
-                if (i != 5) {
-                    return false;
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
                 }
-                int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr = j38Var.Z;
-                if (intValue >= editTextBoldCursorArr.length) {
-                    return true;
-                }
-                boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr2 = j38Var.Z;
-                if (isFocusable) {
-                    editTextBoldCursorArr2[intValue].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hm.t1(textView);
-                return true;
+                return;
             case 2:
-                if (i != 5) {
-                    return false;
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
                 }
-                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr3 = j38Var.b0;
-                if (intValue2 >= editTextBoldCursorArr3.length) {
-                    return true;
-                }
-                boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr4 = j38Var.b0;
-                if (isFocusable2) {
-                    editTextBoldCursorArr4[intValue2].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hm.t1(textView);
-                return true;
-            case 3:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                j38Var.M.callOnClick();
-                return true;
-            case 4:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr5 = j38Var.Z;
-                if (intValue3 >= editTextBoldCursorArr5.length) {
-                    return true;
-                }
-                boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr6 = j38Var.Z;
-                if (isFocusable3) {
-                    editTextBoldCursorArr6[intValue3].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hm.t1(textView);
-                return true;
-            case 5:
-                if (i != 5 && i != 6) {
-                    return false;
-                }
-                j38Var.M.callOnClick();
-                return true;
+                return;
             default:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                j38Var.M.callOnClick();
-                return true;
+                super.onDraw(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        r09 r09Var;
+        byte b = this.a;
+        int i3 = 0;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i) - gl.M(34.0f);
+                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
+                this.b = p;
+                if (p != null) {
+                    int lineCount = p.getLineCount();
+                    if (lineCount > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
+                    }
+                    if (sc6.a0) {
+                        float f = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount - 1) {
+                                        this.c = size - f;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 1:
+                int size2 = View.MeasureSpec.getSize(i) - gl.M(34.0f);
+                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
+                this.b = p2;
+                if (p2 != null) {
+                    int lineCount2 = p2.getLineCount();
+                    if (lineCount2 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
+                    }
+                    if (sc6.a0) {
+                        float f2 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount2) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount2 - 1) {
+                                        this.c = size2 - f2;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                int size3 = View.MeasureSpec.getSize(i) - gl.M(34.0f);
+                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
+                this.b = p3;
+                if (p3 != null) {
+                    int lineCount3 = p3.getLineCount();
+                    if (lineCount3 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
+                    }
+                    if (sc6.a0) {
+                        float f3 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount3) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount3 - 1) {
+                                        this.c = size3 - f3;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                m49 m49Var = ((r09) callback).q1;
+                float measuredHeight = (r09Var.p1 / 768.0f) * ((e41) this.b).getMeasuredHeight();
+                if (this.c != measuredHeight) {
+                    this.c = measuredHeight;
+                    ViewGroup.LayoutParams layoutParams = m49Var.getLayoutParams();
+                    int i4 = (int) measuredHeight;
+                    m49Var.getLayoutParams().width = i4;
+                    layoutParams.height = i4;
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public z18(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
+        super(context);
+        this.a = b;
+        this.d = editTextBoldCursor;
     }
 }

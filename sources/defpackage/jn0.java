@@ -1,150 +1,116 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class jn0 extends ka {
-    public CharSequence c;
-    public TLRPC.InputPeer d;
-    public TLRPC.Chat e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
+import java.io.File;
+import org.telegram.messenger.ShortcutResultReceiver;
+import org.telegram.ui.LaunchActivity;
+public final class jn0 implements Runnable {
+    public final byte a;
+    public final gfc b;
 
-    public static jn0 b(int i, TLRPC.Chat chat, boolean z) {
-        ?? kaVar = new ka(9, false);
-        kaVar.e = chat;
-        kaVar.d = null;
-        kaVar.g = z;
-        kaVar.i = i;
-        return kaVar;
-    }
-
-    public static jn0 c(CharSequence charSequence, boolean z) {
-        ?? kaVar = new ka(7, false);
-        kaVar.c = charSequence;
-        kaVar.g = z;
-        return kaVar;
-    }
-
-    public static jn0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
-        ?? kaVar = new ka(17, z);
-        kaVar.i = i;
-        kaVar.h = j;
-        kaVar.m = tL_starsGiveawayOption;
-        kaVar.g = z2;
-        return kaVar;
-    }
-
-    public static jn0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        boolean z2;
-        if (i2 == i) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        ?? kaVar = new ka(11, z2);
-        kaVar.l = i;
-        kaVar.g = z;
-        kaVar.f = arrayList;
-        return kaVar;
-    }
-
-    public static jn0 f(String str) {
-        ?? kaVar = new ka(6, false);
-        kaVar.c = str;
-        return kaVar;
-    }
-
-    public static boolean g(List list, List list2) {
-        if (list == null) {
-            if (list2 == null) {
-                return true;
-            }
-        } else if (list2 == null || list.size() != list2.size()) {
-            return false;
-        } else {
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return false;
+    public jn0(gfc gfcVar, byte b) {
+        this.a = b;
+        this.b = gfcVar;
     }
 
     @Override
-    public final boolean a(ka kaVar) {
-        jn0 jn0Var;
-        int i;
-        int i2;
-        if (this != kaVar) {
-            if (jn0.class == kaVar.getClass() && (i = (jn0Var = (jn0) kaVar).a) == (i2 = this.a)) {
-                if (i2 == 0) {
-                    if (this.g == jn0Var.g) {
-                        return true;
-                    }
-                    return false;
-                } else if (i == 17) {
-                    if (this.i == jn0Var.i && this.h == jn0Var.h && this.m == jn0Var.m && this.g == jn0Var.g && this.b == jn0Var.b) {
-                        return true;
-                    }
-                    return false;
-                } else if (i2 == 5) {
-                    if (this.i == jn0Var.i && g(this.k, jn0Var.k)) {
-                        return true;
-                    }
-                    return false;
-                } else if (i2 == 13 && this.i == jn0Var.i && TextUtils.equals(this.c, jn0Var.c)) {
-                    return true;
-                } else {
-                    return false;
+    public final void run() {
+        byte b = this.a;
+        gfc gfcVar = this.b;
+        switch (b) {
+            case 0:
+                gfcVar.a(null);
+                return;
+            case 1:
+                gfcVar.a(null);
+                return;
+            case 2:
+                gl.d3(new jn0(gfcVar, (byte) 1));
+                return;
+            case 3:
+                a71.i0 = false;
+                long l0 = a71.l0(tc4.k(4), 5);
+                long l02 = a71.l0(tc4.k(4), 4);
+                long l03 = a71.l0(tc4.k(100), 0) + a71.l0(tc4.k(0), 0);
+                long l04 = a71.l0(tc4.k(101), 0) + a71.l0(tc4.k(2), 0);
+                long l05 = a71.l0(tc4.k(5), 1) + a71.l0(tc4.k(3), 1);
+                long l06 = a71.l0(tc4.k(3), 2);
+                long l07 = a71.l0(tc4.k(4), 3) + a71.l0(new File(tc4.k(4), "acache"), 0);
+                long l08 = a71.l0(tc4.k(1), 0);
+                long l09 = a71.l0(tc4.k(6), 0);
+                long l010 = a71.l0(gl.P0(), 1);
+                boolean z = g11.a;
+                long l011 = l0 + l02 + l04 + l08 + l03 + l05 + a71.l0(tc4.k(5), 2) + l06 + l07 + l09 + l010;
+                a71.k0 = Long.valueOf(l011);
+                a71.j0 = System.currentTimeMillis();
+                if (!a71.i0) {
+                    gl.d3(new ue(gfcVar, l011, (byte) 1));
+                    return;
                 }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && jn0.class == obj.getClass()) {
-                jn0 jn0Var = (jn0) obj;
-                int i = this.a;
-                if (i == jn0Var.a) {
-                    if (i != 0) {
-                        if (i == 17) {
-                            if (this.i == jn0Var.i && this.m == jn0Var.m) {
-                                return true;
-                            }
-                            return false;
-                        } else if (i == 5) {
-                            return g(this.k, jn0Var.k);
-                        } else {
-                            if (i == 13) {
-                                return TextUtils.equals(this.c, jn0Var.c);
-                            }
-                            if (this.e == jn0Var.e && this.f == jn0Var.f && this.d == jn0Var.d && this.m == jn0Var.m && this.g == jn0Var.g && this.i == jn0Var.i && this.j == jn0Var.j && this.h == jn0Var.h && this.l == jn0Var.l && TextUtils.equals(this.c, jn0Var.c)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                    }
-                    return true;
+                return;
+            case 4:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 5:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 6:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 7:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 8:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 9:
+                gfcVar.a(null);
+                return;
+            case 10:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 11:
+                if (gfcVar != null) {
+                    gfcVar.a(null);
+                    return;
+                }
+                return;
+            case 12:
+                gfcVar.a(new b2b());
+                return;
+            case 13:
+                int i = ShortcutResultReceiver.a;
+                gfcVar.a(Boolean.TRUE);
+                return;
+            case 14:
+                gfcVar.a(LaunchActivity.S());
+                return;
+            case 15:
+                gfcVar.a("Wallet engine is closed");
+                return;
+            case 16:
+                gfcVar.a(null);
+                return;
+            default:
+                gfcVar.a(null);
+                return;
         }
-        return true;
     }
 }

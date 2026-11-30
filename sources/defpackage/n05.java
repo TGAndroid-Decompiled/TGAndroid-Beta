@@ -1,20 +1,10 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public final class n05 {
-    public final View a;
-    public final d05 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
+import android.graphics.Canvas;
+public final class n05 implements j05 {
+    public static final n05 a = new Object();
 
-    public n05(View view, d05 d05Var) {
-        this.a = view;
-        this.b = d05Var;
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
     }
 }

@@ -1,55 +1,32 @@
 package defpackage;
+public final class ha2 implements Runnable {
+    public final byte a;
+    public final ua2 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class ha2 extends tnb {
-    public final byte a0 = 0;
-
-    public ha2(lu8 lu8Var, Context context, wqb wqbVar) {
-        super(18, wqbVar, context, false, false);
+    public ha2(ua2 ua2Var, byte b) {
+        this.a = b;
+        this.b = ua2Var;
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.e7;
-                return i;
-            default:
-                return i;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        switch (this.a0) {
+    public final void run() {
+        byte b = this.a;
+        ua2 ua2Var = this.b;
+        switch (b) {
             case 0:
-                if (nd6.a0) {
-                    L = 0.0f;
-                } else {
-                    L = hm.L(20.0f);
+                hd hdVar = ua2Var.r;
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new cs0(ua2Var, (byte) 6));
+                    ua2Var.showDialog(ua2Var.r);
+                    return;
                 }
-                float f = L;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (nd6.a0) {
-                    i = hm.L(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.j0);
+                return;
+            case 1:
+                ua2Var.getMessagesController().e3(0, ua2Var.F, true);
                 return;
             default:
-                super.onDraw(canvas);
+                ua2Var.getMessagesController().e3(0, ua2Var.F, true);
                 return;
         }
-    }
-
-    public ha2(Context context) {
-        super(context);
     }
 }

@@ -1,62 +1,175 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class rza implements rfc {
-    public final e0b a;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class rza {
+    public final e a;
     public final long b;
-    public final int c;
-    public final boolean[] d;
-    public final kfc e;
-    public final Context f;
-    public final wqb g;
-    public final TLRPC.ChatInvite h;
-    public final String i;
+    public final w21 c;
+    public final q21 d;
+    public final u21 e;
+    public final vza f;
+    public int g;
+    public long h;
+    public ra i;
+    public final ArrayList j = new ArrayList();
+    public final HashSet k = new HashSet();
+    public final long l = System.currentTimeMillis();
+    public boolean m = true;
+    public boolean n;
+    public boolean o;
+    public final qza p;
 
-    public rza(e0b e0bVar, long j, int i, boolean[] zArr, kfc kfcVar, Context context, wqb wqbVar, TLRPC.ChatInvite chatInvite, String str) {
-        this.a = e0bVar;
+    public rza(e eVar, long j) {
+        ?? r2 = new Runnable(this) {
+            public final rza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                rza rzaVar = this.b;
+                switch (b) {
+                    case 0:
+                        rzaVar.a();
+                        return;
+                    default:
+                        if (!rzaVar.n && !rzaVar.o && rzaVar.m) {
+                            rzaVar.n = true;
+                            ra raVar = rzaVar.i;
+                            if (raVar != null) {
+                                raVar.a(rzaVar.k);
+                            }
+                            if (rzaVar.e != null) {
+                                rzaVar.c.b();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.p = r2;
+        this.a = eVar;
         this.b = j;
-        this.c = i;
-        this.d = zArr;
-        this.e = kfcVar;
-        this.f = context;
-        this.g = wqbVar;
-        this.h = chatInvite;
-        this.i = str;
+        Context q = wza.q(eVar);
+        q21 q21Var = new q21(q, eVar.getResourceProvider());
+        this.d = q21Var;
+        q21Var.a.f(2131624223, 32, 32, null);
+        ?? p21Var = new p21(q, eVar.getResourceProvider());
+        this.f = p21Var;
+        p21Var.b = 3000L;
+        int i = pqb.xj;
+        kqb resourceProvider = eVar.getResourceProvider();
+        eu9 eu9Var = new eu9((byte) 28);
+        eu9 eu9Var2 = new eu9((byte) 29);
+        int P = nrb.P(i, -1, 0, 0.0f, resourceProvider);
+        eu9Var2.d(P, p21Var);
+        hrb w = nrb.w(101, p21Var);
+        w.c(i, -1, 0, 0.0f, resourceProvider);
+        w.n = eu9Var;
+        w.o = eu9Var2;
+        w.m = false;
+        w.g = P;
+        u21 u21Var = new u21(eVar.getResourceProvider(), q, true, false);
+        this.e = u21Var;
+        u21Var.e(sc6.M0(2131744672, null));
+        u21Var.b = new Runnable(this) {
+            public final rza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                rza rzaVar = this.b;
+                switch (b) {
+                    case 0:
+                        rzaVar.a();
+                        return;
+                    default:
+                        if (!rzaVar.n && !rzaVar.o && rzaVar.m) {
+                            rzaVar.n = true;
+                            ra raVar = rzaVar.i;
+                            if (raVar != null) {
+                                raVar.a(rzaVar.k);
+                            }
+                            if (rzaVar.e != null) {
+                                rzaVar.c.b();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        u21Var.addView((View) p21Var, que.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        u21Var.e.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(30.0f), gl.M(8.0f));
+        q21Var.setButton(u21Var);
+        w21 b = e31.b0(eVar).b(q21Var, -1);
+        this.c = b;
+        b.s = false;
+        b.k(true);
+        b.w = new Runnable(this) {
+            public final rza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b2 = r2;
+                rza rzaVar = this.b;
+                switch (b2) {
+                    case 0:
+                        rzaVar.a();
+                        return;
+                    default:
+                        if (!rzaVar.n && !rzaVar.o && rzaVar.m) {
+                            rzaVar.n = true;
+                            ra raVar = rzaVar.i;
+                            if (raVar != null) {
+                                raVar.a(rzaVar.k);
+                            }
+                            if (rzaVar.e != null) {
+                                rzaVar.c.b();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        gl.r(r2);
+        gl.e3(r2, 3000L);
     }
 
-    @Override
-    public final void a(Object obj) {
-        rfc rfcVar = (rfc) obj;
-        e0b e0bVar = this.a;
-        long j = e0bVar.f.amount;
-        long j2 = this.b;
-        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        boolean[] zArr = this.d;
-        kfc kfcVar = this.e;
-        TLRPC.ChatInvite chatInvite = this.h;
-        String str = this.i;
-        if (i < 0) {
-            boolean j5 = ye7.t1(this.c).j5();
-            Context context = this.f;
-            wqb wqbVar = this.g;
-            if (!j5) {
-                if (rfcVar != null) {
-                    rfcVar.a(Boolean.FALSE);
-                }
-                if (!zArr[0]) {
-                    kfcVar.a("cancelled", 0L);
-                    zArr[0] = true;
-                }
-                e0b.d0(context, wqbVar);
-                return;
+    public final void a() {
+        if (!this.n && !this.o) {
+            this.o = true;
+            ArrayList arrayList = this.j;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((Runnable) obj).run();
             }
-            boolean[] zArr2 = {false};
-            x1b x1bVar = new x1b(context, wqbVar, j2, 1, chatInvite.title, new vc7(e0bVar, zArr2, str, chatInvite, zArr, kfcVar, rfcVar, (byte) 18), 0L);
-            x1bVar.setOnDismissListener(new mv0(e0bVar, rfcVar, zArr2, zArr, kfcVar, (byte) 2));
-            x1bVar.show();
-            return;
+            if (this.e != null) {
+                this.c.b();
+            }
         }
-        e0bVar.Z(str, chatInvite, new iya(rfcVar, zArr, kfcVar));
     }
 }

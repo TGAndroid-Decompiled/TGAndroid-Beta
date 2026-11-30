@@ -1,55 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class oh5 extends h59 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+import java.util.List;
+public final class oh5 extends qg0 {
+    public final List d;
+    public final long e;
 
-    static {
-        String str = ifc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public oh5() {
-        this.b = false;
-        this.c = false;
+    public oh5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
+    public final long a() {
+        b();
+        return this.e + ((ci5) this.d.get((int) this.c)).e;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h59.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof oh5) {
-            oh5 oh5Var = (oh5) obj;
-            if (this.c == oh5Var.c && this.b == oh5Var.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public oh5(boolean z) {
-        this.b = true;
-        this.c = z;
+    public final long g() {
+        b();
+        ci5 ci5Var = (ci5) this.d.get((int) this.c);
+        return this.e + ci5Var.e + ci5Var.c;
     }
 }

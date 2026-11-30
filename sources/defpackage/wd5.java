@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-public final class wd5 extends j66 {
-    public final xd5 S2;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wd5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    public wd5(xd5 xd5Var, xd5 xd5Var2, Activity activity, int i, int i2, wqb wqbVar) {
-        super(i, i2, wqbVar, activity, xd5Var2);
-        this.S2 = xd5Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - gl.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S2.C0 = false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(40.0f), 1073741824));
     }
 
-    @Override
-    public final void w() {
-        this.S2.C0 = false;
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

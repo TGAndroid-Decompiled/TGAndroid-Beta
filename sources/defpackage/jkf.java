@@ -1,17 +1,16 @@
 package defpackage;
-public final class jkf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof jkf)) {
-            return true;
-        }
-        return false;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class jkf implements IInterface {
+    public final IBinder a;
+
+    public jkf(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public final int hashCode() {
-        return -228219804;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

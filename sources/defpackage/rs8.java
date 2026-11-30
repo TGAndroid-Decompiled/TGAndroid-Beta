@@ -1,31 +1,141 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rs8 implements RequestDelegate {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class rs8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ts8 b;
+    public final ProfileActivity b;
 
-    public rs8(ts8 ts8Var, byte b) {
+    public rs8(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.b = ts8Var;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        ts8 ts8Var = this.b;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                ts8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new rs8(ts8Var, (byte) 1));
+            case 1:
+                profileActivity.U5 = null;
+                return;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
                 return;
             default:
-                ts8Var.c.getMessagesController().b3(true);
+                super.onAnimationCancel(animator);
                 return;
         }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        sz4 sz4Var;
+        a aVar;
+        int v0;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                sz4Var = ((e) profileActivity).glassEngine;
+                sz4Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                if (profileActivity.q2) {
+                    v0 = 1090519039;
+                } else if (profileActivity.n6 != null) {
+                    v0 = 553648127;
+                } else {
+                    v0 = pqb.v0(pqb.f8, profileActivity.A0);
+                }
+                aVar.G(v0, false);
+                ns8 ns8Var = profileActivity.f0;
+                ImageReceiver imageReceiver = ns8Var.V;
+                km m = imageReceiver.m();
+                if (m != null) {
+                    m.w(ns8Var);
+                }
+                imageReceiver.f();
+                lo5 lo5Var = ns8Var.a0;
+                if (lo5Var != null) {
+                    lo5Var.a();
+                    ns8Var.a0 = null;
+                }
+                ns8Var.W = 0.0f;
+                ns8Var.invalidate();
+                profileActivity.I0 = false;
+                profileActivity.h4(false);
+                return;
+            case 1:
+                if (profileActivity.U5 != null && !profileActivity.X5) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.V5 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
+                    profileActivity.V5.setDuration(100L);
+                    profileActivity.V5.addListener(new la8(this, (byte) 20));
+                    profileActivity.V5.start();
+                }
+                profileActivity.h4(false);
+                profileActivity.U5 = null;
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.N2(true);
+                return;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
+                    return;
+                }
+                return;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                profileActivity.k2.removeListener(this);
+                profileActivity.d1.setBackgroundColor(-16777216);
+                profileActivity.Y.setVisibility(8);
+                profileActivity.o0.setVisibility(0);
+                profileActivity.o0.setAlpha(1.0f);
+                return;
+            case 5:
+                profileActivity.k2.removeListener(this);
+                profileActivity.o0.setVisibility(8);
+                profileActivity.o0.setAlpha(1.0f);
+                return;
+            default:
+                profileActivity.x0 = null;
+                profileActivity.fragmentView.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.Z6;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.s3(false);
+                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
+                profileActivity.o0.L();
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

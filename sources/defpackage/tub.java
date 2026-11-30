@@ -1,145 +1,103 @@
 package defpackage;
-public final class tub implements vv6, uv6 {
-    public final vv6 a;
-    public final long b;
-    public uv6 c;
 
-    public tub(vv6 vv6Var, long j) {
-        this.a = vv6Var;
-        this.b = j;
-    }
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+public final class tub {
+    public final lm a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final avb l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    @Override
-    public final void a(vv6 vv6Var) {
-        uv6 uv6Var = this.c;
-        uv6Var.getClass();
-        uv6Var.a(this);
-    }
-
-    @Override
-    public final long c(h84[] h84VarArr, boolean[] zArr, tv9[] tv9VarArr, boolean[] zArr2, long j) {
-        tv9[] tv9VarArr2 = new tv9[tv9VarArr.length];
-        int i = 0;
-        while (true) {
-            tv9 tv9Var = null;
-            if (i >= tv9VarArr.length) {
-                break;
-            }
-            sub subVar = (sub) tv9VarArr[i];
-            if (subVar != null) {
-                tv9Var = subVar.a;
-            }
-            tv9VarArr2[i] = tv9Var;
-            i++;
-        }
-        vv6 vv6Var = this.a;
-        long j2 = this.b;
-        long c = vv6Var.c(h84VarArr, zArr, tv9VarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < tv9VarArr.length; i2++) {
-            tv9 tv9Var2 = tv9VarArr2[i2];
-            if (tv9Var2 == null) {
-                tv9VarArr[i2] = null;
-            } else {
-                tv9 tv9Var3 = tv9VarArr[i2];
-                if (tv9Var3 == null || ((sub) tv9Var3).a != tv9Var2) {
-                    tv9VarArr[i2] = new sub(tv9Var2, j2);
+    public tub(avb avbVar, String str, int i) {
+        long j;
+        this.l = avbVar;
+        this.a = new lm(avbVar, 0L, 600L, t43.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
                 }
             }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return c + j2;
-    }
-
-    @Override
-    public final void d() {
-        String str = ifc.a;
-        this.a.d();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override
-    public final long f() {
-        long f = this.a.f();
-        if (f == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+        vub vubVar = avbVar.h;
+        if (vubVar != null) {
+            j = vubVar.e;
+        } else if (!avbVar.s.isEmpty()) {
+            j = avbVar.getBaseDuration();
+        } else if (avbVar.F) {
+            j = avbVar.I;
+        } else {
+            j = this.h * 1000;
         }
-        return f + this.b;
-    }
-
-    @Override
-    public final long h(long j, t1a t1aVar) {
-        long j2 = this.b;
-        return this.a.h(j - j2, t1aVar) + j2;
-    }
-
-    @Override
-    public final void j() {
-        this.a.j();
-    }
-
-    @Override
-    public final long k(long j) {
-        long j2 = this.b;
-        return this.a.k(j - j2) + j2;
-    }
-
-    @Override
-    public final void l(long j) {
-        this.a.l(j - this.b);
-    }
-
-    @Override
-    public final long n() {
-        long n = this.a.n();
-        if (n == -9223372036854775807L) {
-            return -9223372036854775807L;
+        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, avbVar.getMaxScrollDuration()))) * i) / Math.round(gl.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h > 0 && this.g != null) {
+            if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
+                Utilities.h.c(new ibb(this, (byte) 25));
+            } else {
+                this.k = new FfmpegAudioWaveformLoader(str, min, new bbb(this, (byte) 5));
+            }
         }
-        return n + this.b;
     }
 
-    @Override
-    public final void o(uv6 uv6Var, long j) {
-        this.c = uv6Var;
-        this.a.o(this, j - this.b);
-    }
-
-    @Override
-    public final v4c q() {
-        return this.a.q();
-    }
-
-    @Override
-    public final void r(bba bbaVar) {
-        vv6 vv6Var = (vv6) bbaVar;
-        uv6 uv6Var = this.c;
-        uv6Var.getClass();
-        uv6Var.r(this);
-    }
-
-    @Override
-    public final boolean s(wc6 wc6Var) {
-        ?? obj = new Object();
-        long j = wc6Var.a;
-        obj.b = wc6Var.b;
-        obj.c = wc6Var.c;
-        obj.a = j - this.b;
-        return this.a.s(new wc6(obj));
-    }
-
-    @Override
-    public final long t() {
-        long t = this.a.t();
-        if (t == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
         }
-        return t + this.b;
+        Utilities.h.a(new ibb(this, (byte) 25));
+        synchronized (this.i) {
+            this.j = true;
+        }
     }
 
-    @Override
-    public final void u(long j) {
-        this.a.u(j - this.b);
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

@@ -1,85 +1,67 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.KeyEvent;
+import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.LaunchActivity;
-public final class q18 extends Dialog {
-    public final FrameLayout a;
-    public final p18 b;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class q18 implements Runnable {
+    public final byte a;
+    public final z28 b;
 
-    public q18(LaunchActivity launchActivity) {
-        super(launchActivity, 2131755352);
-        hm.S(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        pw7 pw7Var = new pw7((byte) 16);
-        WeakHashMap weakHashMap = lkc.a;
-        dkc.i(frameLayout, pw7Var);
-        p18 p18Var = new p18(this, launchActivity);
-        this.b = p18Var;
-        frameLayout.addView(p18Var, dve.e(-1, -1, 119));
-    }
-
-    public static void a(q18 q18Var) {
-        super.dismiss();
+    public q18(z28 z28Var, byte b) {
+        this.a = b;
+        this.b = z28Var;
     }
 
     @Override
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        int i = 0;
+        z28 z28Var = this.b;
+        switch (b) {
+            case 0:
+                ViewGroup[] viewGroupArr = z28Var.a0;
+                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
+                    z28Var.Z[0].requestFocus();
+                    gl.F3(z28Var.Z[0]);
+                    return;
+                }
+                return;
+            case 1:
+                z28Var.presentFragment(z28Var.i1, true);
+                z28Var.i1 = null;
+                return;
+            case 2:
+                EditTextBoldCursor[] editTextBoldCursorArr = z28Var.b0;
+                if (editTextBoldCursorArr != null) {
+                    z28Var.K1(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
+            case 3:
+                gl.F3(z28Var.Z[2]);
+                return;
+            case 4:
+                z28Var.z1();
+                return;
+            case 5:
+                break;
+            default:
+                z28Var.finishFragment();
+                return;
         }
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-                launchActivity.moveTaskToBack(true);
+        while (i < z28Var.d0.getChildCount()) {
+            View childAt = z28Var.d0.getChildAt(i);
+            if (childAt instanceof y28) {
+                z28Var.d0.removeView(childAt);
+                i--;
             }
-            return true;
+            i++;
         }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = f21.a;
-        attributes.flags = i | 8192;
-        hm.f2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        hm.i3(this, false);
+        z28Var.z1();
+        z28Var.r1.clear();
+        z28Var.q1.clear();
+        z28Var.E.values.clear();
+        z28Var.T1();
     }
 }

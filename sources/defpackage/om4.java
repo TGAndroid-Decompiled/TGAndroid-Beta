@@ -1,62 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.Locale;
-public final class om4 extends FrameLayout {
-    public n1a a;
-    public float b;
-    public float c;
-    public float d;
-    public so e;
-    public String f;
-    public TextPaint h;
-    public int n;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class om4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final um4 b;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public om4(um4 um4Var, byte b) {
+        this.a = b;
+        this.b = um4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(brb.w0(null, brb.G6, false));
-        canvas.drawText(this.f, hm.L(24.0f), hm.L(24.0f), textPaint);
-        textPaint.setColor(brb.w0(null, brb.I6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - hm.L(8.0f)) - textPaint.measureText(format), this.a.getY() + hm.L(23.0f), textPaint);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            n1a n1aVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            n1aVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        um4 um4Var = this.b;
+        switch (b) {
+            case 0:
+                um4Var.a.c(false, true);
+                return;
+            default:
+                um4Var.y = null;
+                return;
         }
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
     }
 }

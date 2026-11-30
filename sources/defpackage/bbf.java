@@ -1,37 +1,26 @@
 package defpackage;
-public final class bbf extends umf {
-    private static final bbf zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
 
-    static {
-        ?? umfVar = new umf();
-        zzb = umfVar;
-        umf.e(bbf.class, umfVar);
+import android.content.Context;
+import java.util.ArrayList;
+public final class bbf implements lbf {
+    public final ArrayList a;
+
+    public bbf(Context context, vaf vafVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        vafVar.getClass();
+        arrayList.add(new ecf(context, vafVar));
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new tmf(zzb);
-                }
-                return new umf();
-            }
-            return new rof(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+    public final void a(qx qxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lbf) obj).a(qxVar);
         }
-        return (byte) 1;
     }
 }

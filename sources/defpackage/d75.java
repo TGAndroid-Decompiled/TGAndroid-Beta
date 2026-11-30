@@ -1,52 +1,65 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class d75 implements e75 {
-    public final boolean[] a;
-    public final n3d b;
+public final class d75 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public d75(boolean[] zArr, n3d n3dVar) {
-        this.a = zArr;
-        this.b = n3dVar;
+    public d75(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    private final void a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        i2a i2aVar = (i2a) this.e;
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        String lowerCase = ((String) this.b).toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
+                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
+                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
+                        String str = arrayList5.get(i2).keyword.get(i3);
+                        if (lowerCase.equals(str)) {
+                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
+                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
+                        String str2 = arrayList6.get(i5).keyword.get(i6);
+                        if (lowerCase.equals(str2)) {
+                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        arrayList3.addAll(arrayList4);
+        i2aVar.a(arrayList3);
     }
 
     @Override
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.a();
-    }
-
-    @Override
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        n3d n3dVar = this.b;
-        n3dVar.b.b(4, null, n3dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        n3d n3dVar = this.b;
-        r3d.x(n3dVar.a, n3dVar.b, n3dVar.c, widgetQueryType, n3dVar.d);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d75.run():void");
     }
 }

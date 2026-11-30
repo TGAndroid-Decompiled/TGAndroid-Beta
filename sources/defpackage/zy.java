@@ -1,10 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public interface zy {
-    void a(t49 t49Var);
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class zy implements View.OnClickListener {
+    public final byte a;
+    public final long b;
+    public final Context c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    void b(ImageReceiver imageReceiver);
+    public zy(Context context, kqb kqbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.d = kqbVar;
+        this.b = j;
+        this.f = starGift;
+        this.e = arrayList;
+    }
 
-    void c(ImageReceiver imageReceiver);
+    @Override
+    public final void onClick(android.view.View r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy.onClick(android.view.View):void");
+    }
+
+    public zy(oy0 oy0Var, long j, Context context, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.f = oy0Var;
+        this.b = j;
+        this.c = context;
+        this.d = obj;
+        this.e = obj2;
+    }
 }

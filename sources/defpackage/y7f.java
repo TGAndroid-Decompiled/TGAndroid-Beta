@@ -1,10 +1,17 @@
 package defpackage;
 public final class y7f {
-    public static final y7f c = new Object();
-    public volatile Thread a;
-    public volatile y7f b;
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof y7f)) {
+            return true;
+        }
+        return false;
+    }
 
-    public y7f() {
-        ycf.f.b(this, Thread.currentThread());
+    public final int hashCode() {
+        return 1269983555;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

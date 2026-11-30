@@ -1,12 +1,17 @@
 package defpackage;
+public final class ese implements us7 {
+    public static final ese a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ese {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface hy2 {
+public final class hy2 extends Error {
 }

@@ -1,87 +1,29 @@
 package defpackage;
+public final class r66 implements Runnable {
+    public final byte a;
+    public final y66 b;
 
-import android.view.View;
-public final class r66 {
-    public bt2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        bt2 bt2Var = this.a;
-        if (z) {
-            j = bt2Var.f();
-        } else {
-            j = bt2Var.j();
-        }
-        this.c = j;
+    public r66(y66 y66Var, byte b) {
+        this.a = b;
+        this.b = y66Var;
     }
 
-    public final void b(int i, View view) {
-        int k;
-        bt2 bt2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == bt2Var.a) {
-            k = 0;
-        } else {
-            k = bt2Var.k() - bt2Var.a;
-        }
-        if (k >= 0) {
-            boolean z = this.d;
-            bt2 bt2Var2 = this.a;
-            if (z) {
-                int a = bt2Var2.a(view);
-                bt2 bt2Var3 = this.a;
-                if (Integer.MIN_VALUE != bt2Var3.a) {
-                    i2 = bt2Var3.k() - bt2Var3.a;
-                }
-                this.c = i2 + a;
-            } else {
-                this.c = bt2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
-        this.b = i;
-        boolean z2 = this.d;
-        bt2 bt2Var4 = this.a;
-        if (z2) {
-            int f = (bt2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
-                }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        y66 y66Var = this.b;
+        switch (b) {
+            case 0:
+                n01.u(y66Var.getParentActivity(), sc6.M0(2131745875, null));
                 return;
-            }
-            return;
+            case 1:
+                y66Var.r.d.requestFocus();
+                gl.F3(y66Var.r.d);
+                return;
+            default:
+                y66Var.r.d.clearFocus();
+                gl.u1(y66Var.r.d);
+                return;
         }
-        int d = bt2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
-        }
-    }
-
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
-    }
-
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

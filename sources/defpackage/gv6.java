@@ -2,51 +2,101 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 public final class gv6 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final hg6 e = new hg6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<gv6> CREATOR = new iod((byte) 1);
+    public static final Parcelable.Creator<gv6> CREATOR = new wnd((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    public gv6(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i != 0) {
+                if (i == 1) {
+                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+                }
+            } else {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
+            }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((qu6) obj).d());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", rcd.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gv6)) {
+        if (this != obj) {
+            if (obj instanceof gv6) {
+                gv6 gv6Var = (gv6) obj;
+                if (this.a == gv6Var.a && TextUtils.equals(this.b, gv6Var.b) && txe.a(this.c, gv6Var.c) && txe.a(this.d, gv6Var.d) && this.e == gv6Var.e) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        gv6 gv6Var = (gv6) obj;
-        if (this.a == gv6Var.a && this.b == gv6Var.b && this.c == gv6Var.c && this.d == gv6Var.d) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m1f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        m1f.s(parcel, r);
+        List unmodifiableList;
+        int r = a1f.r(parcel, 20293);
+        int i2 = this.a;
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        a1f.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        List list = null;
+        if (arrayList == null) {
+            unmodifiableList = null;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+        }
+        a1f.p(parcel, 4, unmodifiableList);
+        ArrayList arrayList2 = this.d;
+        if (arrayList2 != null) {
+            list = DesugarCollections.unmodifiableList(arrayList2);
+        }
+        a1f.p(parcel, 5, list);
+        double d = this.e;
+        a1f.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        a1f.s(parcel, r);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class qjf extends gcf {
+public abstract class qjf {
 }

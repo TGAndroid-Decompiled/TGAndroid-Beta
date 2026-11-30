@@ -1,38 +1,46 @@
 package defpackage;
-
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class sne implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
-    }
-
-    public static sne d(byte... bArr) {
-        bArr.getClass();
-        hoe hoeVar = new hoe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return maf.a(hoeVar);
-        } finally {
-            try {
-                hoeVar.close();
-            } catch (IOException unused) {
+public abstract class sne {
+    public static cb4 a(long j, int i, long j2, float f, float f2, float f3, float f4, bb4 bb4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 > 0.0f && max < min) {
+            float f6 = f2 - f;
+            if (min - max >= Math.min(f6, f5) / 2.0f) {
+                return new cb4(j, i, j2, max - f, min - f, f6, f5, bb4Var);
             }
+            return null;
         }
+        return null;
     }
 
-    public int a() {
-        return 0;
-    }
-
-    public final sne b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (sne) cls.cast(this);
+    public static String b(String str, boolean z) {
+        String str2;
+        if (str != null) {
+            if (str.indexOf(58) <= 0) {
+                str2 = "";
+            } else {
+                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
+            }
+            String lowerCase = str.toLowerCase();
+            if (!str.startsWith("@") && !str2.equals("tg")) {
+                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
+                    return null;
+                }
+                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
+                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
+                        if (!z) {
+                            return "external";
+                        }
+                        return "in_app";
+                    }
+                    return "iv";
+                }
+                return "iv";
+            }
+            return "in_app";
         }
-        throw new Exception(te4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        return null;
     }
 }

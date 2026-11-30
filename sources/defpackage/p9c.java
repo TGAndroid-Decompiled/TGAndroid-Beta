@@ -1,12 +1,11 @@
 package defpackage;
-public final class p9c {
-    public final float a;
-    public final int b;
-    public final int c;
 
-    public p9c(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.RadialProgressView;
+public final class p9c extends RadialProgressView {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = gl.m / 2;
     }
 }

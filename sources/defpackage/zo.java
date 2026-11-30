@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.window.BackEvent;
-public final class zo {
-    public static final zo a = new Object();
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
+public final class zo extends ContentFrameLayout {
+    public final bp r;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    public zo(bp bpVar, hx2 hx2Var) {
+        super(hx2Var);
+        this.r = bpVar;
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                bp bpVar = this.r;
+                bpVar.h(bpVar.o(0), true);
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
-    }
-
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Override
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(vtd.a(getContext(), i));
     }
 }

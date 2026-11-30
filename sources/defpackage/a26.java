@@ -1,50 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 public final class a26 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+    public final byte a;
+    public final cv1 b;
+    public final long c;
+    public final TLRPC.Chat d;
 
-    public a26(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, vu vuVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = vuVar;
-        this.w = eVar;
+    public a26(cv1 cv1Var, long j, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = j;
+        this.d = chat;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a26.run():void");
-    }
-
-    public a26(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+        byte b = this.a;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                e31.b0(cv1Var).I(2131624222, sc6.M0(2131744643, null), gl.T2(sc6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                return;
+            default:
+                e31.b0(cv1Var).I(2131624222, sc6.M0(2131744643, null), gl.T2(sc6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                return;
+        }
     }
 }

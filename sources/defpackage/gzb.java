@@ -1,37 +1,31 @@
 package defpackage;
-public enum gzb extends szb {
+public enum gzb extends izb {
     public gzb() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nxb nxbVar = szb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            cxbVar.m(this);
-                            cxbVar.c = szb.D0;
-                            return;
-                        }
-                        cxbVar.l(this);
-                        cxbVar.j();
-                        cxbVar.c = nxbVar;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char i = kk1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (kk1Var.o()) {
+                        swbVar.d(true);
+                        swbVar.c = izb.r;
                         return;
                     }
-                    cxbVar.j();
-                    cxbVar.c = nxbVar;
+                    swbVar.m(this);
+                    swbVar.f('<');
+                    swbVar.c = izb.a;
                     return;
                 }
-                cxbVar.m(this);
-                cxbVar.c = szb.B0;
+                swbVar.a(izb.g0);
                 return;
             }
-            cxbVar.m(this);
-            cxbVar.c = szb.A0;
+            swbVar.a(izb.n);
+            return;
         }
+        swbVar.a(izb.h0);
     }
 }

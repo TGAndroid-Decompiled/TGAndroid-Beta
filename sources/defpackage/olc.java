@@ -1,30 +1,16 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class olc extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final xlc d;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class olc {
+    public final ViewGroup a;
+    public final nlc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public olc(xlc xlcVar, View view, float f) {
-        this.d = xlcVar;
-        this.b = view;
-        this.c = f;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.G(this.b, this.c);
-        }
+    public olc(ViewGroup viewGroup, nlc nlcVar) {
+        this.a = viewGroup;
+        this.b = nlcVar;
     }
 }

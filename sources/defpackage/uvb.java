@@ -1,11 +1,27 @@
 package defpackage;
-public final class uvb {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
+public final class uvb implements Runnable {
+    public final byte a;
+    public final bwb b;
+
+    public uvb(bwb bwbVar, byte b) {
+        this.a = b;
+        this.b = bwbVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bwb bwbVar = this.b;
+        switch (b) {
+            case 0:
+                bwbVar.b(false);
+                return;
+            case 1:
+                bwbVar.c();
+                return;
+            default:
+                bwbVar.b(false);
+                return;
+        }
+    }
 }

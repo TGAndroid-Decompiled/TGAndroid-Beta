@@ -1,29 +1,36 @@
 package defpackage;
-public enum ryb extends szb {
+public enum ryb extends izb {
     public ryb() {
-        super("Comment", 46);
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        swb swbVar = cxbVar.n;
-        char i = il1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    swbVar.e.append(il1Var.g('-', 0));
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    dxb dxbVar = izb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.m(this);
+                            swbVar.c = izb.D0;
+                            return;
+                        }
+                        swbVar.l(this);
+                        swbVar.j();
+                        swbVar.c = dxbVar;
+                        return;
+                    }
+                    swbVar.m(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
-                cxbVar.l(this);
-                cxbVar.i();
-                cxbVar.c = szb.a;
+                swbVar.c = izb.v0;
                 return;
             }
-            cxbVar.a(szb.l0);
-            return;
+            swbVar.c = izb.u0;
         }
-        cxbVar.m(this);
-        il1Var.a();
-        swbVar.e.append((char) 65533);
     }
 }

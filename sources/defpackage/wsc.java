@@ -1,150 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class wsc extends FrameLayout {
-    public final byte a;
-    public final ytc b;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class wsc implements View.OnAttachStateChangeListener {
+    public final ah5 a;
+    public final TL_wallet.walletTransaction[] b;
+    public final vsc c;
+    public final int d;
+    public final zec e;
+    public final um7[] f;
+    public final String[] h;
+    public final boolean[] n;
 
-    public wsc(ytc ytcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ytcVar;
+    public wsc(ah5 ah5Var, TL_wallet.walletTransaction[] wallettransactionArr, vsc vscVar, int i, zec zecVar, um7[] um7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = ah5Var;
+        this.b = wallettransactionArr;
+        this.c = vscVar;
+        this.d = i;
+        this.e = zecVar;
+        this.f = um7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
     @Override
-    public final void dispatchSetPressed(boolean z) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.dispatchSetPressed(z);
-                return;
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        vsc vscVar = this.c;
+        if (vscVar != null) {
+            int i = this.d;
+            ep7.f(i).b(vscVar, ep7.d4);
+            ep7.f(i).b(vscVar, ep7.e4);
+        }
+        zec zecVar = this.e;
+        if (zecVar != null) {
+            this.f[0].n(new nvb(zecVar, this.h, this.n, (byte) 27));
         }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int i;
-        int i2;
-        int i3;
-        switch (this.a) {
-            case 0:
-                ytc ytcVar = this.b;
-                if (ytcVar.q0) {
-                    wa waVar = ytcVar.a;
-                    if (waVar != null) {
-                        i3 = waVar.getPaddingTop();
-                    } else {
-                        i3 = 0;
-                    }
-                    i = -i3;
-                } else {
-                    i = 0;
-                }
-                canvas.save();
-                int width = getWidth();
-                int height = getHeight();
-                wa waVar2 = ytcVar.a;
-                if (waVar2 != null) {
-                    i2 = waVar2.getPaddingBottom();
-                } else {
-                    i2 = 0;
-                }
-                canvas.clipRect(0, i, width, i2 + height);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final void onViewDetachedFromWindow(View view) {
+        vsc vscVar = this.c;
+        if (vscVar != null) {
+            int i = this.d;
+            ep7.f(i).n(vscVar, ep7.d4);
+            ep7.f(i).n(vscVar, ep7.e4);
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                if (getParent() instanceof ViewGroup) {
-                    ((ViewGroup) getParent()).setClipChildren(false);
-                    return;
-                }
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        switch (this.a) {
-            case 0:
-                ytc ytcVar = this.b;
-                is1 is1Var = ytcVar.s0;
-                wa waVar = ytcVar.a;
-                if (waVar != null) {
-                    i5 = waVar.getPaddingTop();
-                } else {
-                    i5 = 0;
-                }
-                int i7 = -i5;
-                int i8 = i3 - i;
-                int i9 = i4 - i2;
-                wa waVar2 = ytcVar.a;
-                if (waVar2 != null) {
-                    i6 = waVar2.getPaddingBottom();
-                } else {
-                    i6 = 0;
-                }
-                is1Var.layout(0, i7, i8, i6 + i9);
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        ytc ytcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                int i4 = 0;
-                ytcVar.d1(0);
-                ytcVar.d1(1);
-                is1 is1Var = ytcVar.s0;
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                wa waVar = ytcVar.a;
-                if (waVar != null) {
-                    i3 = waVar.getPaddingTop();
-                } else {
-                    i3 = 0;
-                }
-                int i5 = i3 + size2;
-                wa waVar2 = ytcVar.a;
-                if (waVar2 != null) {
-                    i4 = waVar2.getPaddingBottom();
-                }
-                is1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4 + i5, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(ytcVar.T.c(hm.L(4.0f))));
-                return;
-        }
-    }
-
-    private final void a(boolean z) {
     }
 }

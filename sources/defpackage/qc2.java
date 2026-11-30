@@ -1,58 +1,88 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 public final class qc2 implements Runnable {
     public final byte a;
-    public final bd2 b;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public qc2(bd2 bd2Var, byte b) {
-        this.a = b;
-        this.b = bd2Var;
+    public qc2(gv5 gv5Var, int i, long j, long j2, cv1 cv1Var, kqb kqbVar) {
+        this.a = (byte) 0;
+        this.e = gv5Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = cv1Var;
+        this.h = kqbVar;
     }
 
     @Override
     public final void run() {
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                vc2 vc2Var = this.b.fb;
-                if (vc2Var != null) {
-                    vc2Var.q();
-                    return;
-                }
-                return;
-            default:
-                bd2 bd2Var = this.b;
-                qc2 qc2Var = bd2Var.Jb;
-                s67 s67Var = bd2Var.Q5;
-                if (s67Var != null && (z2 = bd2Var.z2(s67Var)) != bd2Var.h3) {
-                    bd2Var.h3 = z2;
-                    if (!z2) {
-                        hm.d3(qc2Var, 1000L);
-                        bd2Var.sb = true;
-                        int L = bd2Var.b7 - hm.L(91.0f);
-                        bd2Var.e3 = new StaticLayout(TextUtils.ellipsize(nd6.M0(2131753927, null), brb.H2, L, TextUtils.TruncateAt.END), brb.H2, L, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    } else {
-                        s67 s67Var2 = bd2Var.Q5;
-                        bd2Var.Q5 = null;
-                        bd2Var.z3(s67Var2, bd2Var.L, bd2Var.G, bd2Var.F, bd2Var.H, false);
-                    }
-                }
-                if (bd2Var.h3) {
-                    bd2Var.invalidate();
-                    bd2Var.sb = false;
-                    return;
-                }
-                RectF rectF = bd2Var.c4;
-                bd2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
-                if (bd2Var.sb) {
-                    hm.d3(qc2Var, 1000L);
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qc2.run():void");
+    }
+
+    public qc2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.e = obj;
+        this.c = j;
+        this.d = j2;
+        this.f = obj2;
+        this.h = obj3;
+    }
+
+    public qc2(sa6 sa6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = (byte) 1;
+        this.e = sa6Var;
+        this.b = i;
+        this.f = tL_error;
+        this.c = j;
+        this.d = j2;
+        this.h = tL_textWithEntities;
+    }
+
+    public qc2(ot6 ot6Var, long j, long j2, TL_bots.BotInfo botInfo, ja7 ja7Var, int i) {
+        this.a = (byte) 2;
+        this.e = ot6Var;
+        this.c = j;
+        this.d = j2;
+        this.f = botInfo;
+        this.h = ja7Var;
+        this.b = i;
+    }
+
+    public qc2(ce7 ce7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        this.a = (byte) 3;
+        this.e = ce7Var;
+        this.c = j;
+        this.d = j2;
+        this.f = inputPeer;
+        this.b = i;
+        this.h = iArr;
+    }
+
+    public qc2(rg7 rg7Var, int i, long j, String str, long j2, String str2) {
+        this.a = (byte) 5;
+        this.e = rg7Var;
+        this.b = i;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.h = str2;
+    }
+
+    public qc2(rg7 rg7Var, long j, String str, long j2, int i, iv7 iv7Var) {
+        this.a = (byte) 4;
+        this.e = rg7Var;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.b = i;
+        this.h = iv7Var;
     }
 }

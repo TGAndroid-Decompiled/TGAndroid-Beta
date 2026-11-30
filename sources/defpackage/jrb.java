@@ -1,39 +1,14 @@
 package defpackage;
+public final class jrb {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class jrb implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
-
-    public jrb(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.h1(new krb(themeActivity, (byte) 0), 700, true);
-                return;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(brb.x, brb.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                hm.c3(new wbb(themeActivity, str, (byte) 7));
-                return;
-        }
+    public jrb(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

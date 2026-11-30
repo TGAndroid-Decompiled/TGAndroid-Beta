@@ -1,32 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class b5b {
-    public final String a;
-    public final String b;
-    public final c5b c;
+import android.animation.ValueAnimator;
+public final class b5b implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final e5b b;
 
-    public b5b(String str, String str2, c5b c5bVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = c5bVar;
+    public b5b(e5b e5bVar, byte b) {
+        this.a = b;
+        this.b = e5bVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof b5b) {
-                b5b b5bVar = (b5b) obj;
-                if (this.a.equals(b5bVar.a) && this.b.equals(b5bVar.b) && this.c.equals(b5bVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e5b e5bVar = this.b;
+        switch (b) {
+            case 0:
+                e5bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e5bVar.invalidate();
+                return;
+            case 1:
+                e5bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                e5bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e5bVar.invalidate();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

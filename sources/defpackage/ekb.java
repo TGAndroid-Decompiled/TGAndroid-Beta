@@ -1,29 +1,46 @@
 package defpackage;
+public final class ekb implements ena, b94 {
+    public final byte a;
+    public final ikb b;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class ekb {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto != null) {
-            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-            if (cls.isInstance(type)) {
-                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-            }
-            return null;
-        }
-        return null;
+    public ekb(ikb ikbVar, byte b) {
+        this.a = b;
+        this.b = ikbVar;
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final int b() {
+        return this.b.b0;
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (a(keyboardButtonProto, cls) != null) {
-            return true;
+    @Override
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        byte b = this.a;
+        ikb ikbVar = this.b;
+        switch (b) {
+            case 1:
+                ikbVar.G0();
+                return;
+            case 2:
+                ikbVar.G0();
+                return;
+            default:
+                ikbVar.X.setAlpha(f);
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final void v0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

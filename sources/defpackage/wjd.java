@@ -1,65 +1,51 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class wjd extends old {
-    public final byte r;
-    public final double s;
-    public final nc9 t;
-
-    public wjd(nc9 nc9Var, double d, byte b) {
-        super(nc9Var, false);
-        this.r = b;
-        this.t = nc9Var;
-        this.s = d;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+public final class wjd implements fkd, mmf, ac9 {
+    public static final efe a(Object obj, Object obj2) {
+        efe efeVar = (efe) obj;
+        efe efeVar2 = (efe) obj2;
+        if (!efeVar2.isEmpty()) {
+            if (!efeVar.a) {
+                if (efeVar.isEmpty()) {
+                    efeVar = new efe();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(efeVar);
+                    linkedHashMap.a = true;
+                    efeVar = linkedHashMap;
+                }
+            }
+            efeVar.c();
+            if (!efeVar2.isEmpty()) {
+                efeVar.putAll(efeVar2);
+            }
+        }
+        return efeVar;
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        nc9 nc9Var = this.t;
-        switch (b) {
-            case 0:
-                ahd ahdVar = nc9Var.c;
-                hhd o = o();
-                ahdVar.getClass();
-                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
-                    JSONObject jSONObject = new JSONObject();
-                    long l = ahdVar.l();
-                    try {
-                        jSONObject.put("requestId", l);
-                        jSONObject.put("type", "SET_VOLUME");
-                        jSONObject.put("mediaSessionId", ahdVar.p());
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("level", d);
-                        jSONObject.put("volume", jSONObject2);
-                    } catch (JSONException unused) {
-                    }
-                    ahdVar.n(l, jSONObject.toString());
-                    ahdVar.n.a(l, o);
-                    return;
-                }
-                throw new IllegalArgumentException("Volume cannot be " + d);
-            default:
-                ahd ahdVar2 = nc9Var.c;
-                hhd o2 = o();
-                if (ahdVar2.f != null) {
-                    JSONObject jSONObject3 = new JSONObject();
-                    long l2 = ahdVar2.l();
-                    try {
-                        jSONObject3.put("requestId", l2);
-                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
-                        jSONObject3.put("playbackRate", d);
-                        hze.i(ahdVar2.f, "mediaStatus should not be null");
-                        jSONObject3.put("mediaSessionId", ahdVar2.f.b);
-                    } catch (JSONException unused2) {
-                    }
-                    ahdVar2.n(l2, jSONObject3.toString());
-                    ahdVar2.u.a(l2, o2);
-                    return;
-                }
-                throw new Exception();
+    public final void accept(Object obj, Object obj2) {
+        zje zjeVar = (zje) ((nof) obj).k();
+        i6e i6eVar = new i6e((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = xod.a;
+        obtain.writeStrongBinder(i6eVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            zjeVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
+    }
+
+    @Override
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

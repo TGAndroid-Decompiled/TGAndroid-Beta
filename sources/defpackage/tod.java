@@ -1,55 +1,83 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 public final class tod extends c4 {
-    public static final Parcelable.Creator<tod> CREATOR = new iod((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+    public static final Parcelable.Creator<tod> CREATOR = new wnd((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ajd e;
+    public final String f;
+    public final Bundle h;
 
-    public tod(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public tod(String str, String str2, String str3, String str4, ajd ajdVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = ajdVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
+        } else {
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-        if (obj instanceof tod) {
-            tod todVar = (tod) obj;
-            if (this.a == todVar.a && this.b == todVar.b && this.c == todVar.c) {
-                return true;
-            }
+        ClassLoader classLoader = tod.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
         sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append("' } { objectName: '");
         sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return ow6.p(sb, this.c, "]");
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            km8.z("{ objectSameAs: '", str, "' } ", sb);
+        }
+        ajd ajdVar = this.e;
+        if (ajdVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(ajdVar.toString());
+            sb.append("' } ");
+        }
+        String str2 = this.f;
+        if (str2 != null) {
+            km8.z("{ actionStatus: '", str2, "' } ", sb);
+        }
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m1f.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        m1f.s(parcel, r);
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.l(parcel, 2, this.b);
+        a1f.l(parcel, 3, this.c);
+        a1f.l(parcel, 4, this.d);
+        a1f.k(parcel, 5, this.e, i);
+        a1f.l(parcel, 6, this.f);
+        a1f.b(parcel, 7, this.h);
+        a1f.s(parcel, r);
     }
 }

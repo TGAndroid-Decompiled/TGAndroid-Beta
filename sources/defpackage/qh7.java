@@ -1,18 +1,16 @@
 package defpackage;
-public enum qh7 implements az8 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
-    public final byte a;
 
-    qh7(int i) {
-        this.a = i;
+import java.util.ArrayList;
+public final class qh7 extends eba {
+    public final ArrayList a;
+
+    public qh7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qh7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    public qh7(ArrayList arrayList, String str, qh7 qh7Var) {
+        super(str, qh7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

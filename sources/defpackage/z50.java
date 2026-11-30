@@ -1,32 +1,17 @@
 package defpackage;
+public final class z50 implements us7 {
+    public static final z50 a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class z50 extends c4 {
-    public static final Parcelable.Creator<z50> CREATOR = new rxd((byte) 13);
-    public final boolean a;
-
-    public z50(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof z50) || this.a != ((z50) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    static {
+        ob4.c("clsId");
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

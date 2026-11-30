@@ -1,13 +1,15 @@
 package defpackage;
 public final class gf7 implements Runnable {
     public final byte a;
-    public final nh7 b;
-    public final zj6 c;
+    public final rg7 b;
+    public final long c;
+    public final long d;
 
-    public gf7(nh7 nh7Var, zj6 zj6Var, byte b) {
+    public gf7(rg7 rg7Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = nh7Var;
-        this.c = zj6Var;
+        this.b = rg7Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override

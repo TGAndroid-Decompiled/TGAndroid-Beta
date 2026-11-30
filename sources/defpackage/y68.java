@@ -1,26 +1,33 @@
 package defpackage;
-
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class y68 implements NativeLifecycleLock.NativePointerCallable {
+public final class y68 implements Runnable {
     public final byte a;
-    public final MediaStreamTrack.MediaType b;
+    public final Runnable b;
+    public final long c;
 
-    public y68(MediaStreamTrack.MediaType mediaType, byte b) {
+    public y68(Runnable runnable, long j, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = runnable;
+        this.c = j;
     }
 
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return PeerConnectionFactory.f(mediaType, j);
+                Runnable runnable = this.b;
+                gl.r(runnable);
+                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
+            case 1:
+                Runnable runnable2 = this.b;
+                gl.r(runnable2);
+                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
             default:
-                return PeerConnectionFactory.b(mediaType, j);
+                Runnable runnable3 = this.b;
+                gl.r(runnable3);
+                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
         }
     }
 }

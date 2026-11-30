@@ -1,25 +1,28 @@
 package defpackage;
-public final class hh9 extends ex5 {
-    public final fx5 e;
 
-    public hh9(fx5 fx5Var) {
-        this.e = fx5Var;
+import android.content.Context;
+import android.view.View;
+public final class hh9 extends sac {
+    public static final int b = 0;
+
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final boolean k() {
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ih9) view).h((mk0) tacVar.H, (rk9) tacVar.I);
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        ih9 ih9Var = new ih9(i, kqbVar, context);
+        ih9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
+        return ih9Var;
+    }
+
+    @Override
+    public final boolean f() {
         return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof er2;
-        fx5 fx5Var = this.e;
-        if (z) {
-            fx5Var.resumeWith(w0f.a(((er2) v).a));
-        } else {
-            fx5Var.resumeWith(mid.a(v));
-        }
     }
 }

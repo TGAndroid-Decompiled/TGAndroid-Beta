@@ -1,14 +1,17 @@
 package defpackage;
-public final class t2f implements et7 {
+public final class t2f implements us7 {
     public static final t2f a = new Object();
-    public static final vb4 b = new vb4("errorCode", b10.n(yqb.p(gqd.class, new bod(1))));
-    public static final vb4 c = new vb4("subjectSegmenterOptions", b10.n(yqb.p(gqd.class, new bod(2))));
+
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xif xifVar = (xif) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, xifVar.a);
-        ft7Var.a(c, xifVar.b);
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

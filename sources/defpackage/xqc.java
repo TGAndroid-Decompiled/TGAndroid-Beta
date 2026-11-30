@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class xqc extends View {
+import android.animation.ValueAnimator;
+public final class xqc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final zqc b;
 
-    public xqc(zqc zqcVar, Context context, byte b) {
-        super(context);
+    public xqc(zqc zqcVar, byte b) {
         this.a = b;
         this.b = zqcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        int i = -1;
         zqc zqcVar = this.b;
         switch (b) {
             case 0:
-                RectF rectF = hm.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!zqcVar.h0) {
-                    i = zqcVar.i0;
+                zqcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zqcVar.k.invalidate();
+                if (zqcVar.n > 1.0f && zqcVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(gl.M(12.0f), 0);
+                    zqcVar.r = ofInt;
+                    ofInt.addUpdateListener(new xqc(zqcVar, (byte) 2));
+                    zqcVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    zqcVar.r.start();
+                    return;
                 }
-                zqcVar.j(canvas, rectF, i, 1.0f);
+                return;
+            case 1:
+                zqcVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zqcVar.k.invalidate();
                 return;
             default:
-                RectF rectF2 = hm.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!zqcVar.h0) {
-                    i = zqcVar.i0;
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (zqcVar.i <= zqcVar.o / 2) {
+                    intValue = -intValue;
                 }
-                zqcVar.e(canvas, rectF2, i, 1.0f);
+                zqcVar.p = intValue;
+                zqcVar.k.invalidate();
                 return;
         }
     }

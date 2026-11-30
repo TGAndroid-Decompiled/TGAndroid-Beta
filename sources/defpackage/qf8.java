@@ -1,133 +1,232 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
-public final class qf8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
+public abstract class qf8 extends FrameLayout {
+    public TLRPC.WebPage E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public h58 M;
+    public int a;
+    public PhotoViewer b;
+    public LinearLayout c;
+    public TextView d;
+    public TextView e;
+    public nv3 f;
+    public sb h;
+    public RadialProgressView n;
+    public a8 r;
+    public String s;
+    public ArrayList w;
+    public String x;
+    public boolean y;
 
-    public qf8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(hm.L(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = nd6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = nd6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new ka6(this, (byte) 1));
+    public final void a(boolean z) {
+        h58 h58Var = this.M;
+        boolean z2 = this.H;
+        if (!z) {
+            if (z2) {
+                gl.e3(h58Var, 500L);
+            }
+        } else if (!z2) {
+            gl.r(h58Var);
+        }
+    }
+
+    public final java.lang.String b(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf8.b(int):java.lang.String");
+    }
+
+    public final boolean c() {
+        if (this.y && "inapp".equals(ce7.s1(this.a).l4.Q0.f)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.n.getVisibility() != 0) {
+            og8 a = oc3.b().a();
+            if (a != null) {
+                a.b();
+                gl.e3(new mf8(this, (byte) 0), 300L);
+                return true;
+            }
+            this.h.setVisibility(0);
+            PhotoViewer photoViewer = this.b;
+            if (photoViewer.E != null && photoViewer.g0 != null) {
+                photoViewer.V();
+                photoViewer.U8.i(photoViewer.E, null, true);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.f8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.f8)) - (((this.s.f8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.f8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.f8)) - (this.d << 1)) - (this.e << 1);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.L) {
+            return false;
         }
-        int L = hm.L(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.f8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.e8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void e() {
+        if (this.H && this.y) {
+            h("pauseVideo();");
+            this.H = false;
+            a(true);
+        }
+    }
+
+    public final void f() {
+        if (!this.H && this.y) {
+            h("playVideo();");
+            this.H = true;
+            a(false);
+        }
+    }
+
+    public final void g(String str) {
+        String str2;
+        double ceil;
+        int videoDuration = getVideoDuration() / 1000;
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        if (videoDuration > 15) {
+            String[] split = str.split("\\|");
+            String k = b00.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
+            String str3 = split[0].split("\\$N")[1];
+            if (split.length == 3) {
+                str2 = split[2].split("M#")[1];
+            } else if (split.length == 2) {
+                str2 = split[1].split("t#")[1];
             } else {
-                paint.setColor(1728053247);
+                str2 = split[3].split("M#")[1];
             }
-            float f2 = i6;
-            float f3 = L;
-            if (i2 == this.s.e8) {
-                i = hm.L(6.0f);
+            if (videoDuration <= 100) {
+                ceil = Math.ceil(videoDuration / 25.0f);
+            } else if (videoDuration <= 250) {
+                ceil = Math.ceil((videoDuration / 2.0f) / 25.0f);
+            } else if (videoDuration <= 500) {
+                ceil = Math.ceil((videoDuration / 4.0f) / 25.0f);
+            } else if (videoDuration <= 1000) {
+                ceil = Math.ceil((videoDuration / 5.0f) / 25.0f);
             } else {
-                i = this.c / 2;
+                ceil = Math.ceil((videoDuration / 10.0f) / 25.0f);
             }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.e8 + 1) {
-                    f = hm.N(2.0f);
-                } else {
-                    f = 0.0f;
-                }
-                if (i2 == this.s.e8) {
-                    f4 = hm.N(2.0f);
-                }
-                canvas.drawRect(f + i8, L - hm.L(1.0f), (i8 + this.f) - f4, hm.L(2.0f) + L, this.a);
+            int i = (int) ceil;
+            for (int i2 = 0; i2 < i; i2++) {
+                Locale locale = Locale.ROOT;
+                arrayList.add(k + "M" + i2 + str3 + "&sigh=" + str2);
             }
         }
-        canvas.drawText(this.h, this.e, L - hm.L(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), L - hm.L(16.0f), this.b);
+    }
+
+    public float getBufferedPosition() {
+        return this.K;
+    }
+
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getEmbedHeight() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_height;
+        }
+        return 0;
+    }
+
+    public int getEmbedWidth() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_width;
+        }
+        return 0;
+    }
+
+    public int getVideoDuration() {
+        return this.I;
+    }
+
+    public WebView getWebView() {
+        return this.f;
+    }
+
+    public final void h(String str) {
+        this.f.evaluateJavascript(str, null);
+    }
+
+    public final void i(long j) {
+        boolean z = this.H;
+        this.J = (int) j;
+        if (z) {
+            e();
+            gl.e3(new jt(this, j, (byte) 25), 100L);
+            return;
+        }
+        h("seekTo(" + Math.round(((float) j) / 1000.0f) + ", true);");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        nv3 nv3Var = this.f;
+        if (nv3Var.getParent() == this) {
+            TLRPC.WebPage webPage = this.E;
+            int i3 = webPage.embed_width;
+            int i4 = 100;
+            if (i3 == 0) {
+                i3 = 100;
+            }
+            int i5 = webPage.embed_height;
+            if (i5 != 0) {
+                i4 = i5;
+            }
+            int size = View.MeasureSpec.getSize(i);
+            int size2 = View.MeasureSpec.getSize(i2);
+            float f = i3;
+            float f2 = i4;
+            float min = Math.min(size / f, size2 / f2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nv3Var.getLayoutParams();
+            int i6 = (int) (f * min);
+            layoutParams.width = i6;
+            int i7 = (int) (f2 * min);
+            layoutParams.height = i7;
+            layoutParams.topMargin = (size2 - i7) / 2;
+            layoutParams.leftMargin = (size - i6) / 2;
+        }
         super.onMeasure(i, i2);
-        this.c = hm.L(8.0f);
-        this.d = hm.L(2.0f);
-        this.e = hm.L(18.0f);
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.e8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.f8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.e8 != i) {
-                        this.s.e8 = i;
-                        this.s.N();
-                        invalidate();
-                        return true;
-                    }
-                } else {
-                    i++;
-                }
+    public void setPlaybackSpeed(float f) {
+        this.F = f;
+        if (this.n.getVisibility() != 0) {
+            if (this.y) {
+                h("setPlaybackSpeed(" + f + ");");
+                return;
             }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.e8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
+            return;
         }
-        return true;
+        this.G = true;
+    }
+
+    public void setTouchDisabled(boolean z) {
+        this.L = z;
     }
 }

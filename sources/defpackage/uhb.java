@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class uhb extends fh5 {
-    public final jo r;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+public final class uhb {
+    public final kqb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public uhb(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        int i;
-        jo joVar = new jo(context, true, true, true);
-        this.r = joVar;
-        joVar.b(0.45f, 240L, r53.h);
-        if (nd6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public uhb(kqb kqbVar) {
+        this.a = kqbVar;
+    }
+
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(sc6.M0(2131743990, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
         }
-        joVar.setGravity(i);
-        joVar.setTextSize(hm.L(15.0f));
-        joVar.setTypeface(hm.o());
-        asb.U(joVar, brb.L6, wqbVar);
-        addView(joVar, dve.d(-2, 24.0f, (nd6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        asb.h(brb.h5, wqbVar, this);
+        sb.append(sc6.M0(i, null));
+    }
+
+    public final void a(defpackage.y57 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uhb.a(y57):void");
     }
 }

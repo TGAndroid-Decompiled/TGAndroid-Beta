@@ -1,37 +1,76 @@
 package defpackage;
-public final class vv9 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public vv9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class vv9 {
+    public long a;
+    public boolean b;
+    public int c;
+    public y57 d;
+    public int e;
+    public long f;
+    public long g;
+    public long h;
+    public boolean i;
+    public int j;
+    public int k;
+
+    public static vv9 a(int i, TLRPC.Message message) {
+        ?? obj = new Object();
+        obj.a = y57.Q1(pdc.h(i).e(), message);
+        obj.b = false;
+        obj.c = message.id;
+        obj.d = new y57(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        return obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static vv9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
+        TLRPC.Message message;
+        ?? obj = new Object();
+        obj.a = fg3.n(saveddialog.peer);
+        obj.b = saveddialog.pinned;
+        obj.c = saveddialog.top_message;
+        obj.f = saveddialog.unread_count;
+        obj.g = saveddialog.read_inbox_max_id;
+        obj.h = saveddialog.read_outbox_max_id;
+        int i2 = 0;
+        while (true) {
+            if (i2 < arrayList.size()) {
+                message = (TLRPC.Message) arrayList.get(i2);
+                if (obj.c == message.id) {
+                    break;
+                }
+                i2++;
+            } else {
+                message = null;
+                break;
+            }
         }
-        if (obj == null || vv9.class != obj.getClass()) {
-            return false;
+        TLRPC.Message message2 = message;
+        if (message2 != null) {
+            obj.d = new y57(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
         }
-        vv9 vv9Var = (vv9) obj;
-        if (this.a == vv9Var.a && this.c == vv9Var.c && this.b == vv9Var.b) {
+        return obj;
+    }
+
+    public final int c() {
+        TLRPC.Message message;
+        y57 y57Var = this.d;
+        if (y57Var != null && (message = y57Var.k) != null) {
+            if ((message.flags & 32768) != 0) {
+                return message.edit_date;
+            }
+            return message.date;
+        }
+        return this.j;
+    }
+
+    public final boolean d() {
+        TLRPC.Message message;
+        y57 y57Var = this.d;
+        if (y57Var != null && (message = y57Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

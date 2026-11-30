@@ -1,4 +1,3 @@
 package defpackage;
-public interface lmf {
-    void a(ry ryVar);
+public interface lmf extends qmf {
 }

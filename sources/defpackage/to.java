@@ -1,23 +1,26 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 public abstract class to {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final ro b = new ro("alpha", (byte) 0);
-    public static final qn c;
-    public static final ro d;
-    public static final ro e;
-    public static final qn f;
-    public static final qn g;
-    public static final qn h;
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (!locales.equals(locales2)) {
+            configuration3.setLocales(locales2);
+            configuration3.locale = configuration2.locale;
+        }
+    }
 
-    static {
-        new ro("color", (byte) 1);
-        c = new qn("currentAlpha", (byte) 1);
-        d = new ro("alpha", (byte) 2);
-        e = new ro("alpha", (byte) 3);
-        f = new qn("animationProgress", (byte) 2);
-        g = new qn("animationValue", (byte) 3);
-        h = new qn("clipProgress", (byte) 4);
+    public static uc6 b(Configuration configuration) {
+        return uc6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(uc6 uc6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(uc6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, uc6 uc6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(uc6Var.a.a()));
     }
 }

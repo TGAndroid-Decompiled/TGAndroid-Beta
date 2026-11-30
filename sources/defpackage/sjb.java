@@ -1,4 +1,4 @@
 package defpackage;
-public interface sjb {
-    Object k();
+public abstract class sjb {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 }

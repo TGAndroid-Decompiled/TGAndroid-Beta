@@ -1,78 +1,73 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class el2 implements v6d {
-    static {
-        Pattern.compile("[0-9]+");
-    }
+import java.io.IOException;
+public abstract class el2 {
+    public int a;
+    public cf0 b;
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
-                    return 3;
-                }
-                return 2;
-            }
-        }
-        return 1;
-    }
+    public abstract void a(int i);
 
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int[] iArr;
-        int i2 = i % 103;
-        if (i2 >= 0) {
-            int[][] iArr2 = z73.a;
-            arrayList.add(iArr2[i2]);
-            arrayList.add(iArr2[106]);
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                for (int i5 : (int[]) obj) {
-                    i3 += i5;
-                }
-            }
-            boolean[] zArr = new boolean[i3];
-            int size2 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size2) {
-                Object obj2 = arrayList.get(i7);
-                i7++;
-                boolean z = true;
-                int i8 = 0;
-                int i9 = i6;
-                for (int i10 : (int[]) obj2) {
-                    int i11 = 0;
-                    while (i11 < i10) {
-                        zArr[i9] = z;
-                        i11++;
-                        i9++;
-                    }
-                    i8 += i10;
-                    z = !z;
-                }
-                i6 += i8;
-            }
-            return zArr;
-        }
-        no5.i("Unable to compute a valid input checksum");
-        return null;
-    }
+    public abstract int b();
 
-    @Override
-    public final defpackage.rk0 v(java.lang.String r28, defpackage.bg0 r29, java.util.EnumMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.el2.v(java.lang.String, bg0, java.util.EnumMap):rk0");
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract o51 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u != 0) {
+                int i = this.a;
+                if (i < 100) {
+                    this.a = i + 1;
+                    this.a--;
+                } else {
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                }
+            } else {
+                return;
+            }
+        } while (x(u));
     }
 }

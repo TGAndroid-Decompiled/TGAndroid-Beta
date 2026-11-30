@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class umd {
-    public static final Class a;
+public final class umd implements us7 {
+    public static final umd a = new Object();
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        a = cls;
+        throw new ClassCastException();
     }
 }

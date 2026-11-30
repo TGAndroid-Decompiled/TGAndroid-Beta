@@ -1,39 +1,24 @@
 package defpackage;
+public final class o07 implements t07, xt2 {
+    public final kn2 a;
 
-import android.os.Build;
-import android.text.TextUtils;
-public final class o07 {
-    public r07 a;
-
-    public o07(String str, int i, int i2) {
-        if (str != null) {
-            if (!TextUtils.isEmpty(str)) {
-                if (Build.VERSION.SDK_INT >= 28) {
-                    this.a = new r07(str, i, i2);
-                    return;
-                } else {
-                    this.a = new r07(str, i, i2);
-                    return;
-                }
-            }
-            no5.i("packageName should be nonempty");
-            throw null;
-        }
-        w3d.j("package shouldn't be null");
-        throw null;
+    public o07(kn2 kn2Var) {
+        this.a = kn2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof o07)) {
-            return false;
-        }
-        return this.a.equals(((o07) obj).a);
+    @Override
+    public final void accept(Object obj) {
+        this.a.e((qi8) obj);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final Object m(cz6 cz6Var, by6 by6Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        a59 a59Var = (a59) obj;
+        pmf pmfVar = cz6Var.e;
+        cz6Var.q(by6Var);
+        pmfVar.getClass();
+        return cqe.c(new tca(-6));
     }
 }

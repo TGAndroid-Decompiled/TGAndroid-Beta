@@ -1,274 +1,113 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.RendererCommon;
-import org.webrtc.VideoFrame;
-import org.webrtc.YuvHelper;
-public final class qpc {
-    public static final float[] g = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f};
-    public int b;
-    public int c;
-    public VideoFrame e;
-    public final float[] a = new float[6];
-    public final ppc d = new Object();
-    public final Matrix f = new Matrix();
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+public final class qpc extends jh5 {
+    public final byte X0 = 1;
+    public final Object Y0;
+    public final Object Z0;
 
-    public final void a(VideoFrame videoFrame, qnc qncVar, Matrix matrix, int i, int i2, boolean z, boolean z2) {
-        int rotatedWidth;
-        int rotatedHeight;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ByteBuffer byteBuffer;
-        ByteBuffer byteBuffer2;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
+    public qpc(Activity activity) {
+        super(activity, 3);
+        int i;
+        int i2;
+        this.Y0 = new j49[2];
+        this.Z0 = new int[2];
+        q(true);
+        this.L = Layout.Alignment.ALIGN_NORMAL;
+        this.d = 3200L;
+        this.U = true;
+        this.e = true;
+        n(8.0f, 6.0f, 10.0f, 6.0f);
+        this.v0 = 0.0f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        for (int i3 = 0; i3 < 2; i3++) {
+            j49[] j49VarArr = (j49[]) this.Y0;
+            if (i3 == 0) {
+                i = 2131624288;
+            } else {
+                i = 2131624287;
+            }
+            j49VarArr[i3] = new j49(i, gl.M(24.0f), gl.M(24.0f));
+            ((j49[]) this.Y0)[i3].setCallback(this);
+            if (i3 > 0) {
+                spannableStringBuilder.append((CharSequence) "\n");
+            }
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) "x");
+            spannableStringBuilder.setSpan(new ch2(((j49[]) this.Y0)[i3]), length, spannableStringBuilder.length(), 33);
+            if (i3 == 0) {
+                i2 = 2131749044;
+            } else {
+                i2 = 2131749045;
+            }
+            spannableStringBuilder.append((CharSequence) sc6.M0(i2, null));
+        }
+        u(spannableStringBuilder);
+    }
+
+    @Override
+    public final void c(Canvas canvas, float f) {
+        switch (this.X0) {
+            case 0:
+                Paint paint = (Paint) this.Y0;
+                bmc bmcVar = (bmc) this.Z0;
+                paint.setShader(bmcVar.b().getShader());
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), bmcVar.b().getAlpha()) * f), 31);
+                canvas.drawPath(this.F0, paint);
+                if (bmcVar.e) {
+                    paint.setShader(((Paint) bmcVar.d.a).getShader());
+                    canvas.drawPath(this.F0, paint);
+                }
+                canvas.restore();
+                return;
+            default:
+                super.c(canvas, f);
+                return;
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.X0) {
+            case 0:
+                ((bmc) this.Z0).d(getX(), getY());
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.X0) {
+            case 1:
+                j49[] j49VarArr = (j49[]) this.Y0;
+                if ((j49VarArr != null && (drawable == j49VarArr[0] || drawable == j49VarArr[1])) || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public qpc(Activity activity, int i, bmc bmcVar, boolean z) {
+        super(activity, i);
+        Paint paint = new Paint(1);
+        this.Y0 = paint;
+        this.Z0 = bmcVar;
+        bmcVar.a(this);
+        paint.setPathEffect(new CornerPathEffect(this.w));
         if (z) {
-            rotatedWidth = videoFrame.getRotatedHeight();
-            rotatedHeight = videoFrame.getRotatedWidth();
-        } else {
-            rotatedWidth = videoFrame.getRotatedWidth();
-            rotatedHeight = videoFrame.getRotatedHeight();
+            j(true);
         }
-        float[] fArr = g;
-        float[] fArr2 = this.a;
-        matrix.mapPoints(fArr2, fArr);
-        for (int i11 = 0; i11 < 3; i11++) {
-            int i12 = i11 << 1;
-            fArr2[i12] = fArr2[i12] * rotatedWidth;
-            int i13 = i12 + 1;
-            fArr2[i13] = fArr2[i13] * rotatedHeight;
-        }
-        this.b = (int) Math.round(Math.hypot(fArr2[2] - fArr2[0], fArr2[3] - fArr2[1]));
-        int round = (int) Math.round(Math.hypot(fArr2[4] - fArr2[0], fArr2[5] - fArr2[1]));
-        this.c = round;
-        if (this.b > 0 && round > 0) {
-            boolean z3 = videoFrame.getBuffer() instanceof VideoFrame.TextureBuffer;
-            Matrix matrix2 = this.f;
-            matrix2.reset();
-            matrix2.preTranslate(0.5f, 0.5f);
-            if (!z3) {
-                matrix2.preScale(1.0f, -1.0f);
-            }
-            matrix2.preRotate(videoFrame.getRotation());
-            matrix2.preTranslate(-0.5f, -0.5f);
-            matrix2.preConcat(matrix);
-            if (z3) {
-                this.e = null;
-                VideoFrame.TextureBuffer textureBuffer = (VideoFrame.TextureBuffer) videoFrame.getBuffer();
-                int rotatedWidth2 = videoFrame.getRotatedWidth();
-                int rotatedHeight2 = videoFrame.getRotatedHeight();
-                Matrix matrix3 = new Matrix(textureBuffer.getTransformMatrix());
-                matrix3.preConcat(matrix2);
-                float[] convertMatrixFromAndroidGraphicsMatrix = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix3);
-                int i14 = opc.a[textureBuffer.getType().ordinal()];
-                if (i14 != 1) {
-                    if (i14 == 2) {
-                        int textureId = textureBuffer.getTextureId();
-                        textureBuffer.getWidth();
-                        textureBuffer.getHeight();
-                        qncVar.c(1, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                        GLES20.glActiveTexture(33984);
-                        GLES20.glBindTexture(3553, textureId);
-                        GLES20.glViewport(0, 0, i, i2);
-                        GLES20.glDrawArrays(5, 0, 4);
-                        GLES20.glBindTexture(3553, 0);
-                        return;
-                    }
-                    qj4.k("Unknown texture type.");
-                    return;
-                }
-                int textureId2 = textureBuffer.getTextureId();
-                int width = textureBuffer.getWidth();
-                int height = textureBuffer.getHeight();
-                int[] iArr = qncVar.f;
-                if (z2) {
-                    qncVar.b(width, height, 1);
-                    qncVar.k = convertMatrixFromAndroidGraphicsMatrix;
-                    float f = qncVar.l;
-                    int i15 = (int) (width / f);
-                    int i16 = (int) (height / f);
-                    GLES20.glViewport(0, 0, i15, i16);
-                    qncVar.c(0, qncVar.h, rotatedWidth2, rotatedHeight2, 0);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, textureId2);
-                    GLES20.glBindFramebuffer(36160, qncVar.g[1]);
-                    GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    GLES20.glBindTexture(36197, 0);
-                    GLES20.glBindFramebuffer(36160, 0);
-                    if (rotatedWidth2 != width) {
-                        i16 = i15;
-                        i15 = i16;
-                    }
-                    qncVar.b(width, height, 0);
-                    float[] fArr3 = qncVar.h;
-                    if (rotatedWidth2 != width) {
-                        i8 = i15;
-                        i7 = i16;
-                    } else {
-                        i7 = i15;
-                        i8 = i16;
-                    }
-                    qncVar.c(1, fArr3, i7, i8, 1);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(3553, iArr[1]);
-                    GLES20.glBindFramebuffer(36160, qncVar.g[0]);
-                    GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    GLES20.glBindFramebuffer(36160, 0);
-                    GLES20.glViewport(0, 0, i, i2);
-                    if (rotatedWidth2 != width) {
-                        i10 = i15;
-                        i9 = i16;
-                    } else {
-                        i9 = i15;
-                        i10 = i16;
-                    }
-                    qncVar.c(1, convertMatrixFromAndroidGraphicsMatrix, i9, i10, 2);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(3553, iArr[0]);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    return;
-                }
-                qncVar.c(0, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(36197, textureId2);
-                GLES20.glViewport(0, 0, i, i2);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindTexture(36197, 0);
-                return;
-            }
-            VideoFrame videoFrame2 = this.e;
-            ppc ppcVar = this.d;
-            if (videoFrame != videoFrame2) {
-                this.e = videoFrame;
-                VideoFrame.I420Buffer i420 = videoFrame.getBuffer().toI420();
-                int[] iArr2 = {i420.getStrideY(), i420.getStrideU(), i420.getStrideV()};
-                ByteBuffer[] byteBufferArr = {i420.getDataY(), i420.getDataU(), i420.getDataV()};
-                int width2 = i420.getWidth();
-                int height2 = i420.getHeight();
-                int i17 = width2 / 2;
-                int[] iArr3 = {width2, i17, i17};
-                int i18 = height2 / 2;
-                int[] iArr4 = {height2, i18, i18};
-                int i19 = 0;
-                for (int i20 = 0; i20 < 3; i20++) {
-                    int i21 = iArr2[i20];
-                    int i22 = iArr3[i20];
-                    if (i21 > i22) {
-                        i19 = Math.max(i19, i22 * iArr4[i20]);
-                    }
-                }
-                if (i19 > 0 && ((byteBuffer2 = ppcVar.a) == null || byteBuffer2.capacity() < i19)) {
-                    ppcVar.a = ByteBuffer.allocateDirect(i19);
-                }
-                if (ppcVar.b == null) {
-                    ppcVar.b = new int[3];
-                    for (int i23 = 0; i23 < 3; i23++) {
-                        ppcVar.b[i23] = GlUtil.generateTexture(3553);
-                    }
-                }
-                for (int i24 = 0; i24 < 3; i24++) {
-                    GLES20.glActiveTexture(i24 + 33984);
-                    GLES20.glBindTexture(3553, ppcVar.b[i24]);
-                    int i25 = iArr2[i24];
-                    int i26 = iArr3[i24];
-                    if (i25 == i26) {
-                        byteBuffer = byteBufferArr[i24];
-                    } else {
-                        YuvHelper.copyPlane(byteBufferArr[i24], i25, ppcVar.a, i26, i26, iArr4[i24]);
-                        byteBuffer = ppcVar.a;
-                    }
-                    GLES20.glTexImage2D(3553, 0, 6409, iArr3[i24], iArr4[i24], 0, 6409, 5121, byteBuffer);
-                }
-                i420.release();
-            }
-            int[] iArr5 = ppcVar.b;
-            int width3 = videoFrame.getBuffer().getWidth();
-            int height3 = videoFrame.getBuffer().getHeight();
-            int rotatedWidth3 = videoFrame.getRotatedWidth();
-            int rotatedHeight3 = videoFrame.getRotatedHeight();
-            float[] convertMatrixFromAndroidGraphicsMatrix2 = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix2);
-            int[] iArr6 = qncVar.f;
-            if (z2 && width3 > 0 && height3 > 0) {
-                qncVar.k = convertMatrixFromAndroidGraphicsMatrix2;
-                qncVar.b(width3, height3, 1);
-                float f2 = qncVar.l;
-                int i27 = (int) (width3 / f2);
-                int i28 = (int) (height3 / f2);
-                GLES20.glViewport(0, 0, i27, i28);
-                qncVar.c(2, qncVar.h, rotatedWidth3, rotatedHeight3, 0);
-                for (int i29 = 0; i29 < 3; i29++) {
-                    GLES20.glActiveTexture(i29 + 33984);
-                    GLES20.glBindTexture(3553, iArr5[i29]);
-                }
-                int i30 = 3553;
-                GLES20.glBindFramebuffer(36160, qncVar.g[1]);
-                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[1], 0);
-                GLES20.glDrawArrays(5, 0, 4);
-                int i31 = 0;
-                while (i31 < 3) {
-                    GLES20.glActiveTexture(i31 + 33984);
-                    GLES20.glBindTexture(i30, 0);
-                    i31++;
-                    i30 = 3553;
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-                if (rotatedWidth3 != width3) {
-                    i28 = i27;
-                    i27 = i28;
-                }
-                qncVar.b(width3, height3, 0);
-                float[] fArr4 = qncVar.h;
-                if (rotatedWidth3 != width3) {
-                    i4 = i27;
-                    i3 = i28;
-                } else {
-                    i3 = i27;
-                    i4 = i28;
-                }
-                qncVar.c(1, fArr4, i3, i4, 1);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, iArr6[1]);
-                GLES20.glBindFramebuffer(36160, qncVar.g[0]);
-                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[0], 0);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindFramebuffer(36160, 0);
-                GLES20.glViewport(0, 0, i, i2);
-                if (rotatedWidth3 != width3) {
-                    i6 = i27;
-                    i5 = i28;
-                } else {
-                    i5 = i27;
-                    i6 = i28;
-                }
-                qncVar.c(1, convertMatrixFromAndroidGraphicsMatrix2, i5, i6, 2);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, iArr6[0]);
-                GLES20.glDrawArrays(5, 0, 4);
-                return;
-            }
-            qncVar.c(2, convertMatrixFromAndroidGraphicsMatrix2, rotatedWidth3, rotatedHeight3, 0);
-            for (int i32 = 0; i32 < 3; i32++) {
-                GLES20.glActiveTexture(i32 + 33984);
-                GLES20.glBindTexture(3553, iArr5[i32]);
-            }
-            GLES20.glViewport(0, 0, i, i2);
-            GLES20.glDrawArrays(5, 0, 4);
-            for (int i33 = 0; i33 < 3; i33++) {
-                GLES20.glActiveTexture(i33 + 33984);
-                GLES20.glBindTexture(3553, 0);
-            }
-            return;
-        }
-        Logging.w("VoIPVideoFrameDrawer", "Illegal frame size: " + this.b + "x" + this.c);
     }
 }

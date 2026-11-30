@@ -1,32 +1,98 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class jbd extends c4 {
-    public static final Parcelable.Creator<jbd> CREATOR = new b9d((byte) 14);
-    public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+public final class jbd {
+    public wb6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile nx g;
+    public volatile nx h;
+    public final Semaphore i;
+    public final Set j;
 
-    public jbd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
-        this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+    public jbd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.k(parcel, 2, this.b, i);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m1f.k(parcel, 4, this.d, i);
-        m1f.s(parcel, r);
+    public final void a() {
+        if (this.h == null && this.g != null) {
+            this.g.getClass();
+            if (this.f == null) {
+                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+            }
+            nx nxVar = this.g;
+            Executor executor = this.f;
+            if (nxVar.b != 1) {
+                int F = km8.F(nxVar.b);
+                if (F != 1) {
+                    if (F != 2) {
+                        wtb.i("We should never reach this state");
+                        return;
+                    } else {
+                        wtb.i("Cannot execute task: the task has already been executed (a task can be executed only once)");
+                        return;
+                    }
+                }
+                wtb.i("Cannot execute task: the task is already running.");
+                return;
+            }
+            nxVar.b = 2;
+            executor.execute(nxVar.a);
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        nx nxVar = this.h;
+        nx nxVar2 = this.g;
+        if (nxVar != null) {
+            nxVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        nxVar2.getClass();
+        nx nxVar3 = this.g;
+        nxVar3.c.set(true);
+        boolean cancel = nxVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new nx(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

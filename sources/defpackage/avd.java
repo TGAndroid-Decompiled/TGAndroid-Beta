@@ -1,42 +1,89 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class avd extends w15 {
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class avd extends eq4 implements i46 {
+    public static final WeakHashMap m0 = new WeakHashMap();
+    public final rg8 l0 = new rg8();
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void A() {
+        this.V = true;
+        rg8 rg8Var = this.l0;
+        rg8Var.a = (byte) 5;
+        for (e46 e46Var : ((Map) rg8Var.b).values()) {
+            e46Var.onDestroy();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof c1e) {
-            return (c1e) queryLocalInterface;
+    }
+
+    @Override
+    public final void F() {
+        this.V = true;
+        rg8 rg8Var = this.l0;
+        rg8Var.a = (byte) 3;
+        for (e46 e46Var : ((Map) rg8Var.b).values()) {
+            e46Var.onResume();
         }
-        return new c1e(iBinder);
     }
 
     @Override
-    public final da4[] f() {
-        return zrd.b;
+    public final void G(Bundle bundle) {
+        this.l0.c(bundle);
     }
 
     @Override
-    public final int i() {
-        return 261200000;
+    public final void H() {
+        this.V = true;
+        rg8 rg8Var = this.l0;
+        rg8Var.a = (byte) 2;
+        for (e46 e46Var : ((Map) rg8Var.b).values()) {
+            e46Var.onStart();
+        }
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    public final void I() {
+        this.V = true;
+        rg8 rg8Var = this.l0;
+        rg8Var.a = (byte) 4;
+        for (e46 e46Var : ((Map) rg8Var.b).values()) {
+            e46Var.onStop();
+        }
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
+    public final void a(String str, e46 e46Var) {
+        this.l0.a(str, e46Var);
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final e46 b(Class cls, String str) {
+        return (e46) cls.cast(((Map) this.l0.b).get(str));
+    }
+
+    @Override
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        for (e46 e46Var : ((Map) this.l0.b).values()) {
+            e46Var.dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        for (e46 e46Var : ((Map) this.l0.b).values()) {
+            e46Var.onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0.b(bundle);
     }
 }

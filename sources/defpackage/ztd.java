@@ -1,17 +1,12 @@
 package defpackage;
-public final class ztd implements et7 {
-    public static final ztd a = new Object();
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class ztd {
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            wtb.m(e);
         }
-        throw new ClassCastException();
     }
 }

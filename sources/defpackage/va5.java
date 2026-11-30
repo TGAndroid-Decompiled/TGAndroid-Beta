@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class va5 extends td5 {
-    public final ya5 h0;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class va5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessagesController b;
+    public final long c;
+    public final GroupCallMessage d;
 
-    public va5(ya5 ya5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = ya5Var;
+    public va5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
     @Override
-    public final void d(td5 td5Var) {
-        db5 db5Var = this.h0.N;
-        db5 db5Var2 = db5.s5;
-        db5Var.B1(td5Var);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
+        switch (b) {
+            case 0:
+                GroupCallMessagesController.b(groupCallMessagesController, j, groupCallMessage);
+                return;
+            case 1:
+                GroupCallMessagesController.g(groupCallMessagesController, j, groupCallMessage);
+                return;
+            default:
+                GroupCallMessagesController.f(groupCallMessagesController, j, groupCallMessage);
+                return;
         }
     }
 }

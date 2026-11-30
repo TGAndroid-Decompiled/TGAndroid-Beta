@@ -1,192 +1,396 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.StaticLayout;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class ob2 extends t99 {
-    public final Context c;
-    public final rb2 d;
+public final class ob2 {
+    public final ec2 a;
+    public float b;
+    public float c;
+    public StaticLayout d;
+    public int e;
+    public StaticLayout f;
+    public int g;
+    public float h;
 
-    public ob2(rb2 rb2Var, Context context) {
-        this.d = rb2Var;
-        this.c = context;
+    public ob2(ec2 ec2Var) {
+        this.a = ec2Var;
     }
 
-    @Override
-    public final void A(xa9 xa9Var) {
-        View view = xa9Var.a;
-        if (view instanceof ll6) {
-            ((ll6) view).a();
-        }
+    public final void a(android.graphics.Canvas r18, float r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob2.a(android.graphics.Canvas, float, float):void");
     }
 
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        if (i != 0 && i != 2) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        rb2 rb2Var = this.d;
-        if (rb2Var.x && !rb2Var.y) {
-            return 0;
-        }
-        return rb2Var.N;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 3;
-        }
-        rb2 rb2Var = this.d;
-        if (i != rb2Var.G && i != rb2Var.J) {
-            if (i >= rb2Var.H && i < rb2Var.I) {
-                return 0;
-            }
-            if (i == rb2Var.L) {
-                return 4;
-            }
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        String i2;
-        rb2 rb2Var = this.d;
-        boolean z = rb2Var.s;
-        int i3 = xa9Var.f;
-        View view = xa9Var.a;
-        boolean z2 = false;
-        if (i3 != 0) {
-            if (i3 != 1) {
-                if (i3 == 2) {
-                    il6 il6Var = (il6) view;
-                    if (z) {
-                        if (rb2Var.h.linked_chat_id != 0) {
-                            int i4 = brb.p7;
-                            il6Var.a(i4, i4);
-                            il6Var.b(2131232334, 5, nd6.M0(2131751304, null), false);
-                            return;
-                        }
-                        il6Var.a(brb.v6, brb.u6);
-                        il6Var.b(2131232181, 5, nd6.M0(2131751318, null), true);
-                        return;
-                    }
-                    int i5 = brb.p7;
-                    il6Var.a(i5, i5);
-                    il6Var.b(2131232334, 5, nd6.M0(2131751306, null), false);
-                    return;
-                }
-                return;
-            }
-            job jobVar = (job) view;
-            if (i == rb2Var.M) {
-                jobVar.setText(nd6.M0(2131752237, null));
-                return;
-            } else if (i == rb2Var.K) {
-                if (z) {
-                    jobVar.setText(nd6.M0(2131751320, null));
-                    return;
-                } else {
-                    jobVar.setText(nd6.M0(2131751316, null));
-                    return;
-                }
-            } else {
-                return;
-            }
-        }
-        ll6 ll6Var = (ll6) view;
-        ll6Var.setTag(Integer.valueOf(i));
-        TLRPC.Chat chat = (TLRPC.Chat) rb2Var.w.get(i - rb2Var.H);
-        String K = de2.K(chat, false);
-        if (TextUtils.isEmpty(K)) {
-            i2 = null;
+    public final void b(Canvas canvas, float f, float f2, int i) {
+        float f3;
+        int i2;
+        float M;
+        int i3;
+        float M2;
+        float S1;
+        float f4;
+        float f5;
+        int i4;
+        int i5;
+        float videoTranscriptionProgress;
+        float videoTranscriptionProgress2;
+        boolean z;
+        float f6;
+        Paint paint;
+        boolean z2;
+        canvas.save();
+        ec2 ec2Var = this.a;
+        lc2 lc2Var = ec2Var.vb;
+        int currentBackgroundRight = ec2Var.getCurrentBackgroundRight() - ec2Var.getCurrentBackgroundLeft();
+        if (ec2Var.G) {
+            f3 = 6.0f;
         } else {
-            i2 = b10.i("@", K);
+            f3 = 0.0f;
         }
-        if (i != rb2Var.I - 1 || rb2Var.h.linked_chat_id != 0) {
+        int M3 = gl.M(f3) + currentBackgroundRight;
+        if (ec2Var.R1) {
+            i2 = 10;
+        } else {
+            i2 = 0;
+        }
+        int M4 = M3 - gl.M(i2 + 128);
+        if (ec2Var.J4 == null) {
+            nb2 nb2Var = new nb2(this, ec2Var, ec2Var.E4);
+            ec2Var.J4 = nb2Var;
+            y57 y57Var = ec2Var.Q5;
+            TLRPC.Message message = y57Var.k;
+            if (message != null && message.voiceTranscriptionOpen && message.voiceTranscriptionFinal && l5c.n(y57Var)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            nb2Var.v(z2, false);
+            ec2Var.J4.t(l5c.m(ec2Var.Q5), false);
+            ec2Var.J4.u(l5c.x(ec2Var.Q5), false);
+        }
+        if (ec2Var.R8 != 0) {
+            this.b = gl.S1(ck9.w(21.0f, i, M4), ec2Var.d9, 1.0f - ec2Var.getVideoTranscriptionProgress());
+            S1 = gl.S1(gl.M(3.0f) + ec2Var.H4, ec2Var.e9 - gl.M(40.0f), 1.0f - ec2Var.getVideoTranscriptionProgress());
+            this.c = S1;
+        } else {
+            float w = ck9.w(21.0f, i, M4);
+            y57 y57Var2 = ec2Var.Q5;
+            if (y57Var2 != null && y57Var2.O3()) {
+                M = (gl.M(28.0f) * f2) + (ec2Var.getCurrentBackgroundLeft() - gl.M(40.0f));
+            } else if (ec2Var.v2()) {
+                M = Math.min(ec2Var.getPhotoImage().w() + gl.M(8.0f), ec2Var.getCompactRight() - gl.M(32.0f));
+            } else {
+                M = (gl.M(8.0f) + ec2Var.getCurrentBackgroundRight()) - (gl.M(40.0f) * f2);
+            }
+            this.b = gl.S1(w, M, 1.0f - ec2Var.getVideoTranscriptionProgress());
+            float f7 = ec2Var.e7 + lc2Var.j0;
+            if (ec2Var.K) {
+                i3 = 2;
+            } else {
+                i3 = 0;
+            }
+            float M5 = f7 - gl.M(28 - i3);
+            f79 f79Var = ec2Var.O;
+            if (!f79Var.p) {
+                M5 -= f79Var.i(lc2Var.L1);
+            }
+            float S12 = gl.S1(M5, (ec2Var.getMediaOffsetY() + (gl.M(44.0f) + ec2Var.hb)) - gl.M(1.7f), ec2Var.getVideoTranscriptionProgress()) + gl.M(1.7f);
+            float M6 = gl.M(3.0f) + ec2Var.H4;
+            float M7 = S12 - gl.M(12.0f);
+            if (ec2Var.Q5.O3()) {
+                M2 = 0.0f;
+            } else {
+                M2 = gl.M(28.0f) * f2;
+            }
+            S1 = gl.S1(M6, M7 - M2, 1.0f - ec2Var.getVideoTranscriptionProgress());
+            this.c = S1;
+        }
+        nb2 nb2Var2 = ec2Var.J4;
+        int i6 = (int) this.b;
+        int i7 = (int) S1;
+        int V1 = gl.V1(1.0f - ec2Var.getVideoTranscriptionProgress(), gl.M(30.0f), gl.M(32.0f));
+        int V12 = gl.V1(1.0f - ec2Var.getVideoTranscriptionProgress(), gl.M(24.0f), gl.M(32.0f));
+        int V13 = gl.V1(1.0f - ec2Var.getVideoTranscriptionProgress(), gl.M(8.0f), gl.M(16.0f));
+        Rect rect = nb2Var2.u;
+        if (V1 == rect.width() && V12 == rect.height()) {
+            f4 = 8.0f;
+            f5 = 1.0f;
+        } else {
+            float f8 = V1 / 2.0f;
+            float f9 = V13;
+            float f10 = V12 / 2.0f;
+            f4 = 8.0f;
+            f5 = 1.0f;
+            nb2Var2.G = (float) ((Math.atan((f8 - f9) / f10) * 180.0d) / 3.141592653589793d);
+            nb2Var2.H = (float) ((Math.atan(f8 / (f10 - f9)) * 180.0d) / 3.141592653589793d);
+        }
+        rect.set(i6, i7, i6 + V1, i7 + V12);
+        int min = Math.min(Math.min(V1, V12) / 2, V13);
+        nb2Var2.E = min;
+        nb2Var2.F = min << 1;
+        nb2 nb2Var3 = ec2Var.J4;
+        if (ec2Var.v2()) {
+            i4 = pqb.Ta;
+        } else {
+            i4 = pqb.Zc;
+        }
+        int v0 = pqb.v0(i4, ec2Var.dc);
+        if (ec2Var.Q5.O3()) {
+            i5 = pqb.Jc;
+        } else {
+            i5 = pqb.tk;
+        }
+        int v02 = pqb.v0(i5, ec2Var.dc);
+        if (ec2Var.M1 == 3) {
+            videoTranscriptionProgress = f5;
+        } else {
+            videoTranscriptionProgress = ec2Var.getVideoTranscriptionProgress();
+        }
+        int f11 = en2.f(videoTranscriptionProgress, v0, v02);
+        pqb.v0(pqb.y6, ec2Var.dc);
+        ec2Var.Q5.N3();
+        if (ec2Var.M1 == 3) {
+            videoTranscriptionProgress2 = 0.0f;
+        } else {
+            videoTranscriptionProgress2 = f5 - ec2Var.getVideoTranscriptionProgress();
+        }
+        j49 j49Var = nb2Var3.p;
+        j49 j49Var2 = nb2Var3.n;
+        if (nb2Var3.b != f11) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nb2Var3.b = f11;
+        nb2Var3.c = f11;
+        int o = en2.o(f11, (int) (Color.alpha(f11) * 0.156f));
+        nb2Var3.a = o;
+        nb2Var3.e = videoTranscriptionProgress2;
+        float alpha = Color.alpha(f11);
+        if (pqb.I.o()) {
+            f6 = 0.3f;
+        } else {
+            f6 = 0.2f;
+        }
+        nb2Var3.d = pqb.v(o, en2.o(f11, (int) (alpha * f6)));
+        Paint paint2 = nb2Var3.f;
+        if (paint2 == null) {
+            paint2 = new Paint();
+            nb2Var3.f = paint2;
+        }
+        paint2.setColor(nb2Var3.a);
+        nb2Var3.f.setAlpha((int) ((f5 - videoTranscriptionProgress2) * paint.getAlpha()));
+        if (z || nb2Var3.q == null) {
+            int M8 = gl.M(f4);
+            int i8 = nb2Var3.d;
+            hf0 i0 = pqb.i0(M8, M8, M8, M8, 0, i8, i8);
+            nb2Var3.q = i0;
+            i0.setCallback(nb2Var3.r);
+        }
+        if (z) {
+            j49Var2.a0 = true;
+            j49Var2.L(nb2Var3.c, "Artboard Outlines");
+            j49Var2.j();
+            j49Var2.E(true);
+            j49Var2.Q(0L);
+            int alpha2 = Color.alpha(f11);
+            nb2Var3.m = alpha2;
+            j49Var2.setAlpha(alpha2);
+            j49Var.a0 = true;
+            j49Var.L(nb2Var3.c, "Artboard Outlines");
+            j49Var.j();
+            j49Var.E(true);
+            j49Var.Q(0L);
+            int alpha3 = Color.alpha(f11);
+            nb2Var3.o = alpha3;
+            j49Var.setAlpha(alpha3);
+        }
+        if (nb2Var3.g == null) {
+            Paint paint3 = new Paint(1);
+            nb2Var3.g = paint3;
+            paint3.setStyle(Paint.Style.STROKE);
+            nb2Var3.g.setStrokeCap(Paint.Cap.ROUND);
+        }
+        nb2Var3.g.setColor(f11);
+        ec2Var.J4.f(canvas, f);
+        canvas.restore();
+    }
+
+    public final void c(Canvas canvas, int i, float f) {
+        int i2;
+        canvas.save();
+        int M = gl.M(44.0f);
+        ec2 ec2Var = this.a;
+        canvas.translate(i, ec2Var.getMediaOffsetY() + M + ec2Var.hb + f);
+        ec2Var.L4.draw(canvas);
+        canvas.restore();
+        y57 y57Var = ec2Var.Q5;
+        if (y57Var.D != 0 && y57Var.k.media_unread) {
+            Paint paint = pqb.S1;
+            if (y57Var.O3()) {
+                i2 = pqb.tc;
+            } else {
+                i2 = pqb.re;
+            }
+            paint.setColor(pqb.v0(i2, ec2Var.dc));
+            canvas.drawCircle(gl.M(6.0f) + i + ec2Var.N4, ec2Var.getMediaOffsetY() + gl.M(51.0f) + ec2Var.hb, gl.M(3.0f), pqb.S1);
+        }
+    }
+
+    public final void d(y57 y57Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        q57 q57Var;
+        int M;
+        t57 t57Var;
+        ec2 ec2Var = this.a;
+        f79 f79Var = ec2Var.O;
+        int i = 0;
+        if (!ec2Var.u6 && y57Var.k.fwd_from != null) {
             z2 = true;
+        } else {
+            z2 = false;
         }
-        ll6Var.c(chat, null, i2, z2);
+        ec2Var.F9 = z2;
+        if ((ec2Var.h6 && !y57Var.O3() && (y57Var.P1() < 0 || y57Var.P1() == 2666000)) || (((y57Var.o3() && y57Var.z4()) || (y57Var.y3() && y57Var.k.fwd_from.from_id == null)) && ((q57Var = ec2Var.M) == null || (q57Var.l & 4) != 0))) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        ec2Var.v9 = z3;
+        if (gl.P1()) {
+            int Q0 = gl.Q0();
+            if (ec2Var.X6) {
+                i = 71;
+            } else if (z) {
+                i = 52;
+            }
+            M = Q0 - gl.M(i + 50);
+            ec2Var.b7 = Math.min(gl.M(270.0f), M);
+        } else {
+            int parentWidth = ec2Var.getParentWidth();
+            if (ec2Var.X6) {
+                i = 71;
+            } else if (z) {
+                i = 52;
+            }
+            M = parentWidth - gl.M(i + 50);
+            ec2Var.b7 = Math.min(gl.M(270.0f), M);
+        }
+        if (ec2Var.M != null) {
+            ec2Var.b7 = M;
+        }
+        int w0 = ec2Var.w0(M, y57Var);
+        ec2Var.setMessageObjectInternal(y57Var);
+        ec2Var.v0 = gl.M(82.0f) + ec2Var.hb;
+        if (gl.M(76.0f) + w0 >= (ec2Var.b7 - ec2Var.N9) - gl.M(12.0f)) {
+            ec2Var.v0 = gl.M(14.0f) + ec2Var.v0;
+        }
+        if (ec2Var.M != null && (t57Var = ec2Var.L) != null && t57Var.d.size() > 1) {
+            if ((ec2Var.M.l & 4) == 0) {
+                ec2Var.v0 -= gl.M(6.0f);
+                ec2Var.X1 -= gl.M(6.0f);
+            }
+            if ((ec2Var.M.l & 8) == 0) {
+                ec2Var.v0 -= gl.M(6.0f);
+            }
+        }
+        if (ec2Var.J) {
+            ec2Var.hb -= gl.M(1.0f);
+        }
+        f79Var.getClass();
+        f79Var.o(M - gl.M(24.0f), 3);
+        if (!f79Var.p) {
+            f79Var.n = gl.M(12.0f) + f79Var.m;
+            ec2Var.Z2(y57Var);
+            int i2 = f79Var.o;
+            if (i2 > ec2Var.b7) {
+                ec2Var.b7 = i2;
+            }
+            if (gl.M(24.0f) + f79Var.r + ec2Var.N9 > ec2Var.b7) {
+                f79Var.n = gl.M(12.0f) + f79Var.n;
+                f79Var.k -= gl.M(12.0f);
+            }
+            if (!y57Var.G0 && y57Var.z != null) {
+                f79Var.k = gl.M(14.0f) + f79Var.k;
+            }
+            ec2Var.v0 += f79Var.n;
+        }
     }
 
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        FrameLayout ll6Var;
-        TLRPC.Chat chat;
-        rb2 rb2Var = this.d;
-        boolean z = rb2Var.s;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 4) {
-                        FrameLayout frameLayout = new FrameLayout(context);
-                        ?? linearLayout = new LinearLayout(context);
-                        linearLayout.c = aec.t0;
-                        linearLayout.setPadding(0, hm.L(12.0f), 0, hm.L(12.0f));
-                        linearLayout.setOrientation(1);
-                        df0 df0Var = new df0(context);
-                        linearLayout.a = df0Var;
-                        yc6 yc6Var = new yc6(df0Var, "M476.1,397.4c25.8-47.2,0.3-105.9-50.9-120c-2.5-6.9-7.8-12.7-15-16.4l0.4-229.4c0-12.3-10-22.4-22.4-22.4H128.5c-12.3,0-22.4,10-22.4,22.4l-0.4,229.8v0c0,6.7,2.9,12.6,7.6,16.7c-51.6,15.9-79.2,77.2-48.1,116.4c-8.7,11.7-13.4,27.5-14,47.2c-1.7,34.5,21.6,45.8,55.9,45.8c52.3,0,99.1,4.6,105.1-36.2c16.5,0.9,7.1-37.3-6.5-53.3c18.4-22.4,18.3-52.9,4.9-78.2c-0.7-5.3-3.8-9.8-8.1-12.6c-1.5-2-1.6-2-2.1-2.7c0.2-1,1.2-11.8-3.4-20.9h138.5c-4.8,8.8-4.7,17-2.9,22.1c-5.3,4.8-6.8,12.3-5.2,17c-11.4,24.9-10,53.8,4.3,77.5c-6.8,9.7-11.2,21.7-12.6,31.6c-0.2-0.2-0.4-0.3-0.6-0.5c0.8-3.3,0.4-6.4-1.3-7.8c9.3-12.1-4.5-29.2-17-21.7c-3.8-2.8-10.6-3.2-18.1-0.5c-2.4-10.6-21.1-10.6-28.6-1c-1.3,0.3-2.9,0.8-4.5,1.9c-5.2-0.9-10.9,0.1-14.1,4.4c-6.9,3-9.5,10.4-7.8,17c-0.9,1.8-1.1,4-0.8,6.3c-1.6,1.2-2.3,3.1-2,4.9c0.1,0.6,10.4,56.6,11.2,62c0.3,1.8,1.5,3.2,3.1,3.9c8.7,3.4,12,3.8,30.1,9.4c2.7,0.8,2.4,0.8,6.7-0.1c16.4-3.5,30.2-8.9,30.8-9.2c1.6-0.6,2.7-2,3.1-3.7c0.1-0.4,6.8-36.5,10-53.2c0.9,4.2,3.3,7.3,7.4,7.5c1.2,7.8,4.4,14.5,9.5,19.9c16.4,17.3,44.9,15.7,64.9,16.1c38.3,0.8,74.5,1.5,84.4-24.4C488.9,453.5,491.3,421.3,476.1,397.4z", hm.L(104.0f), hm.L(104.0f));
-                        linearLayout.b = yc6Var;
-                        df0Var.setImageDrawable(yc6Var);
-                        linearLayout.addView(df0Var, dve.t(104, 104, 49, 0, 2, 0, 0));
-                        frameLayout.addView((View) linearLayout, dve.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
-                        TextView textView = new TextView(context);
-                        asb.X(textView, brb.g9, null);
-                        textView.setTextSize(1, 14.0f);
-                        textView.setGravity(17);
-                        if (z) {
-                            TLRPC.ChatFull chatFull = rb2Var.h;
-                            if (chatFull != null && chatFull.linked_chat_id != 0) {
-                                TLRPC.Chat N0 = rb2Var.getMessagesController().N0(Long.valueOf(rb2Var.h.linked_chat_id));
-                                if (N0 != null) {
-                                    mk9.r("DiscussionChannelGroupSetHelp2", null, 2131751321, new Object[]{N0.title}, textView);
-                                }
-                            } else {
-                                textView.setText(nd6.M0(2131751319, null));
-                            }
-                        } else {
-                            TLRPC.Chat N02 = rb2Var.getMessagesController().N0(Long.valueOf(rb2Var.h.linked_chat_id));
-                            if (N02 != null) {
-                                mk9.r("DiscussionGroupHelp", null, 2131751317, new Object[]{N02.title}, textView);
-                            }
-                        }
-                        frameLayout.addView(textView, dve.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
-                        frameLayout.setTag(-33024);
-                        ll6Var = frameLayout;
-                    } else {
-                        if (z) {
-                            chat = (TLRPC.Chat) rb2Var.w.get(0);
-                        } else {
-                            chat = rb2Var.f;
-                        }
-                        nb2 nb2Var = new nb2(this, context, chat, chat);
-                        rb2Var.E = nb2Var;
-                        ll6Var = nb2Var;
-                    }
-                } else {
-                    ll6Var = new il6(context);
-                }
-            } else {
-                ll6Var = new job(context);
-            }
-        } else {
-            ll6Var = new ll6(this.c, 6, 2, false, null);
+    public final void e(y57 y57Var, boolean z) {
+        int min;
+        float f;
+        ec2 ec2Var = this.a;
+        f79 f79Var = ec2Var.O;
+        boolean z2 = true;
+        ec2Var.F9 = !ec2Var.u6;
+        int i = 0;
+        if ((!ec2Var.h6 || y57Var.O3() || (y57Var.P1() >= 0 && y57Var.P1() != 2666000)) && ((!y57Var.o3() || !y57Var.z4()) && ((!y57Var.y3() || y57Var.k.fwd_from.from_id != null) && (!ec2Var.Y6 || y57Var.O3() || (!ec2Var.l6 && (!ec2Var.m6 || !ec2Var.W6)))))) {
+            z2 = false;
         }
-        return new xa9(ll6Var);
+        ec2Var.v9 = z2;
+        if (gl.P1()) {
+            int Q0 = gl.Q0();
+            if (ec2Var.X6) {
+                i = 71;
+            } else if (z) {
+                i = 52;
+            }
+            min = Math.min(Q0 - gl.M(i + 50), gl.M(270.0f));
+            ec2Var.b7 = min;
+        } else {
+            int parentWidth = ec2Var.getParentWidth();
+            if (ec2Var.X6) {
+                i = 71;
+            } else if (z) {
+                i = 52;
+            }
+            min = Math.min(parentWidth - gl.M(i + 50), gl.M(270.0f));
+            ec2Var.b7 = min;
+        }
+        ec2Var.w0(min, y57Var);
+        ec2Var.setMessageObjectInternal(y57Var);
+        int M = gl.M(70.0f);
+        int i2 = ec2Var.hb;
+        ec2Var.v0 = M + i2;
+        if (ec2Var.J) {
+            ec2Var.hb = i2 - gl.M(1.0f);
+        }
+        f79Var.getClass();
+        if (y57Var.O3()) {
+            f = 32.0f;
+        } else {
+            f = 24.0f;
+        }
+        f79Var.o(min - gl.M(f), 3);
+        if (!f79Var.p) {
+            f79Var.n = f79Var.m;
+            if (TextUtils.isEmpty(y57Var.z)) {
+                f79Var.n = gl.M(12.0f) + f79Var.n;
+            } else {
+                f79Var.n = gl.M(8.0f) + f79Var.n;
+            }
+            int i3 = f79Var.o;
+            if (i3 > ec2Var.b7) {
+                ec2Var.b7 = i3;
+            }
+            int M2 = gl.M(6.0f) + ec2Var.N9;
+            if (y57.a4(y57Var.k) && !y57Var.m4()) {
+                M2 -= gl.M(3.0f);
+            } else if (y57Var.O3()) {
+                M2 += gl.M(20.5f);
+            }
+            int extraTimeX = ec2Var.getExtraTimeX() + M2;
+            if (!ec2Var.y2() && f79Var.r + extraTimeX >= ec2Var.b7) {
+                f79Var.n = gl.M(12.0f) + f79Var.n;
+                f79Var.k -= gl.M(12.0f);
+            }
+            ec2Var.v0 += f79Var.n;
+        }
     }
 }

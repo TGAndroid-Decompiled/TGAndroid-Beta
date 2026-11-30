@@ -1,84 +1,32 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class lhd implements Parcelable.Creator {
+import android.content.Context;
+public final class lhd implements Runnable {
     public final byte a;
+    public final hid b;
 
-    public lhd(byte b) {
+    public lhd(hid hidVar, byte b) {
         this.a = b;
+        this.b = hidVar;
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lhd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        hid hidVar = this.b;
+        switch (b) {
             case 0:
-                return new m43[i];
-            case 1:
-                return new p09[i];
-            case 2:
-                return new q09[i];
-            case 3:
-                return new ohd[i];
-            case 4:
-                return new uhd[i];
-            case 5:
-                return new jg9[i];
-            case 6:
-                return new did[i];
-            case 7:
-                return new jid[i];
-            case 8:
-                return new zwb[i];
-            case 9:
-                return new bxb[i];
-            case 10:
-                return new dz[i];
-            case 11:
-                return new UserAddress[i];
-            case 12:
-                return new q64[i];
-            case 13:
-                return new ucd[i];
-            case 14:
-                return new zf0[i];
-            case 15:
-                return new xcd[i];
-            case 16:
-                return new cdd[i];
-            case 17:
-                return new ivd[i];
-            case 18:
-                return new da4[i];
-            case 19:
-                return new aa[i];
-            case 20:
-                return new vec[i];
-            case 21:
-                return new wec[i];
-            case 22:
-                return new yfc[i];
-            case 23:
-                return new zfc[i];
-            case 24:
-                return new vkd[i];
-            case 25:
-                return new omd[i];
-            case 26:
-                return new c46[i];
-            case 27:
-                return new snd[i];
-            case 28:
-                return new MediaError[i];
+                z9b z9bVar = hidVar.e;
+                px6 px6Var = (px6) z9bVar.c;
+                if (px6Var == null) {
+                    px6Var = px6.d((Context) z9bVar.b);
+                    z9bVar.c = px6Var;
+                }
+                px6Var.h(hidVar);
+                return;
             default:
-                return new MediaInfo[i];
+                hidVar.n();
+                return;
         }
     }
 }

@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class uc2 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final bd2 b;
-
-    public uc2(bd2 bd2Var, byte b) {
-        this.a = b;
-        this.b = bd2Var;
-    }
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class uc2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path U;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bd2 bd2Var = this.b;
-        switch (b) {
-            case 0:
-                bd2Var.Q5.O0 = true;
-                bd2Var.invalidate();
-                return;
-            default:
-                bd2Var.setSelectedBackgroundProgress(0.0f);
-                return;
-        }
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.U.rewind();
+        RectF rectF = gl.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.U.addRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.U);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

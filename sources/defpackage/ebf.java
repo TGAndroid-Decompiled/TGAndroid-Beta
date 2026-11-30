@@ -1,46 +1,37 @@
 package defpackage;
-public final class ebf extends umf {
-    private static final ebf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private cnf zzi;
-    private cnf zzj;
-    private String zzk;
-
-    static {
-        ebf ebfVar = new ebf();
-        zzb = ebfVar;
-        umf.e(ebf.class, ebfVar);
-    }
-
-    public ebf() {
-        qof qofVar = qof.d;
-        this.zzi = qofVar;
-        this.zzj = qofVar;
-        this.zzk = "";
-    }
-
-    @Override
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new tmf(zzb);
-                }
-                return new ebf();
+public abstract class ebf {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
             }
-            return new rof(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", vi7.h, "zzf", "zzg", yk2.r, "zzh", "zzi", xgf.class, "zzj", xgf.class, "zzk"});
         }
-        return (byte) 1;
+        throw twe.c();
+    }
+
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (!d(b2) && ((b != -32 || b2 >= -96) && ((b != -19 || b2 < -96) && !d(b3)))) {
+            cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+            return;
+        }
+        throw twe.c();
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b >= -62 && !d(b2)) {
+            cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+            return;
+        }
+        throw twe.c();
+    }
+
+    public static boolean d(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
     }
 }

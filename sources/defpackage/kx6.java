@@ -1,30 +1,16 @@
 package defpackage;
-
-import android.view.View;
-public final class kx6 implements View.OnClickListener {
+public final class kx6 implements Runnable {
     public final byte a;
-    public final ux6 b;
+    public final lx6 b;
 
-    public kx6(ux6 ux6Var, byte b) {
+    public kx6(lx6 lx6Var, byte b) {
         this.a = b;
-        this.b = ux6Var;
+        this.b = lx6Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        ux6 ux6Var = this.b;
-        switch (b) {
-            case 0:
-                ux6Var.dismiss();
-                return;
-            default:
-                if (ux6Var.r.g()) {
-                    ux6Var.f.getClass();
-                    iy6.j(2);
-                }
-                ux6Var.dismiss();
-                return;
-        }
+        this.b.j();
     }
 }

@@ -1,161 +1,206 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.FragmentContextView;
-public final class v02 extends pn {
-    public jm0 s;
-    private final Path w;
-    public final RectF x;
-    public FragmentContextView y;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
+public final class v02 implements TextWatcher {
+    public final byte a;
+    public boolean b;
+    public boolean c;
+    public final KeyEvent.Callback d;
 
-    public v02(Context context) {
-        super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        setOrientation(1);
-        jm0 jm0Var = this.s;
-        if (jm0Var != null) {
-            jm0Var.updateColors();
-        }
-        brb.w0(null, brb.d6, false);
-        invalidate();
+    public v02(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.d = callback;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void afterTextChanged(Editable editable) {
         boolean z;
-        FragmentContextView fragmentContextView;
-        int currentStyle;
-        FragmentContextView fragmentContextView2;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a == 0.0f) {
-            return;
-        }
-        jm0 jm0Var = this.s;
-        if (jm0Var != null) {
-            jm0Var.draw(canvas2);
-        }
-        FragmentContextView fragmentContextView3 = this.y;
-        z86 z86Var = this.c;
-        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
-            int entriesCount = getEntriesCount();
-            boolean z2 = false;
-            for (int i = 0; i < entriesCount; i++) {
-                w86 i2 = z86Var.i(i);
-                float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((on) i2.a).a;
-                float c = i2.c();
-                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
-                    ec1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int L = hm.L(1.0f) + ((int) capsuleBlobDrawable.d());
-                    int i3 = -L;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - L, i3, (getMeasuredWidth() - getPaddingRight()) + L, hm.L(36.0f) + (L << 1) + i3);
-                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                    canvas2.save();
-                    canvas2.translate(0.0f, paddingTop);
-                    capsuleBlobDrawable.draw(canvas2);
-                    canvas2.restore();
+        boolean z2;
+        int i;
+        boolean z3;
+        byte b = this.a;
+        boolean z4 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                s12 s12Var = (s12) callback;
+                hn hnVar = s12Var.u1;
+                u02 u02Var = s12Var.B2;
+                hn hnVar2 = s12Var.t1;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    k12 k12Var = s12Var.v2;
+                    if (k12Var != null) {
+                        k12Var.E(k12Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    yv3.l(editable, u02Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                s12Var.F1 = codePointCount;
+                fm0 fm0Var = s12Var.o1;
+                if (codePointCount > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                fm0Var.a(z, true);
+                int i2 = s12Var.E1;
+                if (i2 > 0 && (i = i2 - s12Var.F1) <= 100) {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    String E = sc6.E(j, ',');
+                    if (hnVar2.getVisibility() == 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    hnVar2.c(E, z3, true);
+                    if (hnVar2.getVisibility() != 0) {
+                        hnVar2.setVisibility(0);
+                        hnVar2.setAlpha(0.0f);
+                        hnVar2.setScaleX(0.5f);
+                        hnVar2.setScaleY(0.5f);
+                    }
+                    hnVar2.animate().setListener(null).cancel();
+                    hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        nrb.U(hnVar2, pqb.p7, s12Var.J0);
+                        z2 = false;
+                    } else {
+                        nrb.U(hnVar2, pqb.y6, s12Var.J0);
+                        z2 = true;
+                    }
+                    hnVar.c(sc6.E(j, ','), false, true);
+                    hnVar.setAlpha(1.0f);
+                } else {
+                    hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new lb1(this, (byte) 11));
+                    hnVar.setAlpha(0.0f);
                     z2 = true;
                 }
-            }
-            z = z2;
-        } else {
-            z = false;
-        }
-        canvas2.save();
-        canvas2.clipPath(this.w);
-        int entriesCount2 = getEntriesCount();
-        int i4 = 0;
-        while (i4 < entriesCount2) {
-            w86 i5 = z86Var.i(i4);
-            float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((on) i5.a).a;
-            float min = Math.min(1.0f, i5.c.a) * i5.c();
-            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = brb.j0.getAlpha();
-                brb.j0.setAlpha((int) (alpha * min));
-                float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (hm.L(16.0f) * f), paddingTop2, getWidth() - ((hm.L(16.0f) * f) + getPaddingRight()), paddingTop2, brb.j0);
-                brb.j0.setAlpha(alpha);
-            }
-            i4++;
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        jm0 jm0Var;
-        if (!super.dispatchTouchEvent(motionEvent)) {
-            if (motionEvent.getAction() != 0 || (jm0Var = this.s) == null || !jm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void e() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(hm.L(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
-        jm0 jm0Var = this.s;
-        if (jm0Var != null) {
-            jm0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - hm.L(7.0f), 0, hm.L(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(hm.L(18.0f), f / 2.0f));
+                if (s12Var.R2 != z2) {
+                    s12Var.R2 = z2;
+                    s12Var.F2.invalidate();
+                }
+                if (!s12Var.W1) {
+                    if (u02Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(u02Var.getText().toString().trim())) {
+                        z4 = true;
+                    }
+                    s12Var.x1(z4);
+                }
+                s12Var.J0(true);
+                return;
+            default:
+                ywc ywcVar = (ywc) callback;
+                if (this.b) {
+                    this.b = false;
+                    this.c = true;
+                    try {
+                        editable.append('.');
+                        this.c = false;
+                        ywcVar.c.setSelection(editable.length());
+                        return;
+                    } catch (Throwable th) {
+                        this.c = false;
+                        throw th;
+                    }
+                }
+                ywcVar.f(editable);
+                return;
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(jm0 jm0Var) {
-        this.s = jm0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.y = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        k();
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable)) {
-            FragmentContextView fragmentContextView = this.y;
-            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
-                return false;
-            }
-            return true;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ywc ywcVar = (ywc) this.d;
+                twc twcVar = ywcVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && twcVar.getLayout() != null) {
+                    ywcVar.O = twcVar.getLayout().getLineLeft(0) - twcVar.getScrollX();
+                    return;
+                }
+                return;
         }
-        return true;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z;
+        float f;
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                s12 s12Var = (s12) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (s12Var.B4 == null) {
+                    s12Var.P0();
+                }
+                if (s12Var.B4.getAdapter() != null) {
+                    s12Var.B4.setReversed(false);
+                    s12Var.B4.getAdapter().U(charSequence, s12Var.B2.getEditText().getSelectionStart(), null, false, false);
+                    s12Var.F1();
+                    return;
+                }
+                return;
+            default:
+                if (i3 > 0 && TextUtils.equals(charSequence, "0")) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.b = z;
+                ywc ywcVar = (ywc) callback;
+                if (!ywcVar.S && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        uuc uucVar = ywcVar.d;
+                        if (i3 <= 0 || i3 < i2) {
+                            z2 = false;
+                        }
+                        if (uucVar.y && uucVar.r && uucVar.E == -1) {
+                            m49 m49Var = uucVar.h;
+                            if (m49Var != null) {
+                                if (!m49Var.b()) {
+                                    uucVar.h.setProgress(0.0f);
+                                    uucVar.h.d();
+                                    return;
+                                }
+                                return;
+                            }
+                            float f2 = uucVar.e0;
+                            if (z2) {
+                                f = -160.0f;
+                            } else {
+                                f = 160.0f;
+                            }
+                            uucVar.e0 = mqb.f(f2, f, 360.0f, -360.0f);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

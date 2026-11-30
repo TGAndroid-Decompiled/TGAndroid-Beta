@@ -1,78 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class bo8 extends u99 {
-    public final Paint f3;
-    private Path g3;
-    public final eo8 h3;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class bo8 extends on8 {
+    public static bo8 N2;
+    public final n8 L2;
+    public final String M2;
 
-    public bo8(eo8 eo8Var, Context context) {
-        super(context, null);
-        this.h3 = eo8Var;
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        paint.setColor(brb.w0(null, brb.h5, false));
-        this.g3 = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        this.g3.rewind();
-        RectF rectF = hm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.g3.addRoundRect(rectF, hm.L(16.0f), hm.L(16.0f), Path.Direction.CW);
-        int w0 = brb.w0(null, brb.h5, false);
-        Paint paint = this.f3;
-        paint.setColor(w0);
-        canvas.drawPath(this.g3, paint);
-        canvas.save();
-        canvas.clipPath(this.g3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public bo8(e eVar, int i, TLRPC.User user, mx4 mx4Var, String str, boolean z, kqb kqbVar) {
+        super(eVar, i, user, mx4Var, null, kqbVar);
+        this.M2 = str;
+        w21.a((FrameLayout) this.b, new oy((byte) 11));
+        if (!z) {
+            l99 l99Var = this.n1;
+            int i2 = this.u0;
+            l99Var.setPadding(i2, 0, i2, gl.M(68.0f));
+            n8 n8Var = new n8(getContext(), this.J0);
+            this.L2 = n8Var;
+            n8Var.setOnClickListener(new ls7(this, (byte) 26));
+            n8 n8Var2 = this.L2;
+            n8Var2.e = true;
+            d51 d51Var = n8Var2.a;
+            d51Var.setEnabled(true);
+            d51Var.i(sc6.M0(2131749456, null), false, true);
+            nrb.h(pqb.h5, n8Var2.c, n8Var2.b);
+            this.b.addView(this.L2, que.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
-        return super.dispatchTouchEvent(motionEvent);
+        J();
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public final void H() {
+        super.H();
+        N2 = null;
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 < arrayList.size()) {
-                premiumPreviewFragment.N.a((go8) arrayList.get(i5), false);
-                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-                ((go8) arrayList.get(i5)).h = i6;
-                i6 += premiumPreviewFragment.N.getMeasuredHeight();
-                i5++;
-            } else {
-                premiumPreviewFragment.P = i6;
-                return;
-            }
+    public final int b1() {
+        return 6;
+    }
+
+    @Override
+    public final void c1(View view) {
+        ((n66) view).setSlug(this.M2);
+    }
+
+    @Override
+    public final View d1(Context context, int i) {
+        if (i == 6) {
+            n66 n66Var = new n66(context, this.J0);
+            n66Var.setPadding(0, 0, 0, gl.M(8.0f));
+            return n66Var;
         }
+        return null;
+    }
+
+    @Override
+    public final void f1(boolean z) {
+        super.f1(z);
+        this.K2.setLineSpacing(gl.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).bottomMargin = gl.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).topMargin = gl.M(12.0f);
+        this.K2.setText(gl.H2(gl.O2(sc6.M0(2131749460, "GiftPremiumAboutThisLink"), pqb.Xc, 0, new zn8(this, (byte) 0), null), gl.T2(sc6.M0(2131749459, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override
+    public final void g1() {
+        int i = this.a2;
+        this.b2 = i;
+        this.c2 = i + 1;
+        int i2 = i + 2;
+        this.a2 = i2;
+        this.d2 = i2;
+        this.e2 = i2;
+        int size = this.S1.size() + i2;
+        this.f2 = size;
+        this.a2 = size + 1;
+        this.g2 = size;
     }
 }

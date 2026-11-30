@@ -1,63 +1,69 @@
 package defpackage;
-public final class ji7 {
-    public final ti7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final ji7 e;
-    public final int f;
 
-    public ji7(bj4 bj4Var, ti7 ti7Var, int i, int i2, int i3, ji7 ji7Var, zgc zgcVar) {
-        int i4;
-        int i5;
-        this.a = ti7Var;
-        this.b = i;
-        ti7 ti7Var2 = ti7.BYTE;
-        if (ti7Var != ti7Var2 && ji7Var != null) {
-            i4 = ji7Var.c;
-        } else {
-            i4 = i2;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class ji7 extends wpe implements ScheduledFuture, a96, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
+
+    public ji7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
+    }
+
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
-        this.c = i4;
-        this.d = i3;
-        this.e = ji7Var;
-        boolean z = false;
-        if (ji7Var != null) {
-            i5 = ji7Var.f;
-        } else {
-            i5 = 0;
-        }
-        if ((ti7Var == ti7Var2 && ji7Var == null && i4 != 0) || (ji7Var != null && i4 != ji7Var.c)) {
-            z = true;
-        }
-        int i6 = 4;
-        i5 = (ji7Var == null || ti7Var != ji7Var.a || z) ? i5 + ti7Var.a(zgcVar) + 4 : i5;
-        int ordinal = ti7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal != 2) {
-                if (ordinal != 4) {
-                    if (ordinal == 6) {
-                        i5 += 13;
-                    }
-                } else {
-                    i5 += ((String) bj4Var.b).substring(i, i3 + i).getBytes(((gu3) bj4Var.c).a[i2].charset()).length << 3;
-                    if (z) {
-                        i5 += 12;
-                    }
-                }
-            } else {
-                i5 += i3 != 1 ? 11 : 6;
-            }
-        } else {
-            if (i3 != 1) {
-                if (i3 == 2) {
-                    i6 = 7;
-                } else {
-                    i6 = 10;
-                }
-            }
-            i5 += i6;
-        }
-        this.f = i5;
+        return e;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,18 +1,72 @@
 package defpackage;
 
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.List;
-public final class wi5 extends xi5 {
-    public final String x;
-    public final kq5 y;
+public final class wi5 implements ah7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public wi5(String str, wi5 wi5Var, String str2, long j, int i, long j2, ps3 ps3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
-        super(str, wi5Var, j, i, j2, ps3Var, str3, str4, j3, j4, z);
-        this.x = str2;
-        this.y = kq5.q(list);
+    public wi5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
-    public wi5(String str, long j, long j2, String str2, String str3) {
-        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, bc9.e);
-        iq5 iq5Var = kq5.b;
+    @Override
+    public final ip4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wi5.class == obj.getClass()) {
+            wi5 wi5Var = (wi5) obj;
+            if (TextUtils.equals(this.a, wi5Var.a) && TextUtils.equals(this.b, wi5Var.b) && this.c.equals(wi5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return this.c.hashCode() + ((i3 + i2) * 31);
+    }
+
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = b00.k(km8.p(" [", str2, ", "), this.b, "]");
+        } else {
+            str = "";
+        }
+        return "HlsTrackMetadataEntry".concat(str);
+    }
+
+    @Override
+    public final void b(pu6 pu6Var) {
     }
 }

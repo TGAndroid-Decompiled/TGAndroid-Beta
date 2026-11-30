@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class lrc extends VolumeProvider {
-    public final tz3 a;
+import java.util.Arrays;
+public final class lrc implements vn {
+    public final byte a;
 
-    public lrc(tz3 tz3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = tz3Var;
+    public lrc(d00 d00Var) {
+        this.a = d00Var.a;
     }
 
-    @Override
-    public final void onAdjustVolume(int i) {
-        tz3 tz3Var = this.a;
-        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 1));
+    public final boolean equals(Object obj) {
+        if ((obj instanceof lrc) && txe.a(Integer.valueOf(this.a), Integer.valueOf(((lrc) obj).a)) && txe.a(1, 1) && txe.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (txe.a(bool, bool)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final void onSetVolumeTo(int i) {
-        tz3 tz3Var = this.a;
-        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 0));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

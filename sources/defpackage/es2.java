@@ -1,89 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-public final class es2 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public int d;
-    public int e;
-    public final ArrayList c = new ArrayList();
-    public boolean f = false;
-    public final mn g = new mn(new rd2(this, (byte) 14), 420, r53.h);
-    public int h = 255;
+import java.util.HashMap;
+public abstract class es2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public es2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    public final void a(int i, int i2) {
-        this.d = i;
-        this.e = i2;
+    public final void o(String str) {
+        this.b = str;
     }
 
-    public final void b(boolean z) {
-        if (this.f == z) {
+    public abstract void p(int i);
+
+    public final void q(ss2 ss2Var, hs2 hs2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            hs2Var.b = (String) this.c;
+        }
+        HashMap hashMap = ss2Var.a;
+        String str2 = hs2Var.a;
+        if (!hashMap.containsKey(str2)) {
+            if (ss2Var.b.add(hs2Var.e())) {
+                hashMap.put(str2, hs2Var);
+                return;
+            } else {
+                kr5.o(hs2Var.e(), "Config storage key used twice: ");
+                return;
+            }
+        }
+        wtb.i(b00.i("Config key registered twice: ", str2));
+    }
+
+    public final void r(boolean z, Number number) {
+        if (z) {
             return;
         }
-        this.f = z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+        String s = s();
+        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
         }
-        invalidateSelf();
+        wtb.i("Config key without a name");
+        return null;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float d = this.g.d(this.f);
-        int i = this.h;
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        if (d > 0.0f) {
-            Drawable drawable2 = this.b;
-            drawable2.setAlpha((int) (this.h * d));
-            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
-            float R1 = hm.R1(0.5f, 1.0f, d);
-            canvas.save();
-            canvas.scale(R1, R1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            drawable2.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final void t(String str) {
+        this.c = str;
     }
 }

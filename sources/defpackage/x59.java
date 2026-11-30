@@ -1,75 +1,128 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class x59 extends aa9 {
-    public final int c;
-    public final Context d;
-    public final wqb e;
-    public final boolean f;
-    public final e69 h;
+public final class x59 {
+    public final ImageReceiver a;
+    public vl b;
+    public e79 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = pdc.t0;
+    public float h = 1.0f;
 
-    public x59(e69 e69Var, int i, Context context, wqb wqbVar, boolean z) {
-        this.h = e69Var;
-        this.c = i;
-        this.d = context;
-        this.e = wqbVar;
-        this.f = z;
+    public x59(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    @Override
-    public final int b() {
-        int i;
-        e69 e69Var = this.h;
-        int size = e69Var.n.size();
-        if (!e69Var.I.isEmpty() && !ye7.t1(this.c).N3()) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        return size + i;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i < this.h.n.size()) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        if (xa9Var.f == 0) {
-            ((t59) xa9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        FrameLayout t59Var;
-        if (i != 0) {
-            e69 e69Var = this.h;
-            o57 o57Var = e69Var.K;
-            if (o57Var != null) {
-                if (o57Var.getParent() != null) {
-                    ((ViewGroup) e69Var.K.getParent()).removeView(e69Var.K);
-                }
-            } else {
-                e69Var.e();
+    public final void a(Canvas canvas) {
+        vl vlVar = this.b;
+        Rect rect = this.c;
+        if (vlVar != null) {
+            ml mlVar = vlVar.k;
+            if (mlVar != null) {
+                mlVar.q0((int) (rect.width() * 0.1f));
             }
-            Context context = this.d;
-            t59Var = new FrameLayout(context);
-            View view = new View(context);
-            asb.i(view, asb.K(0.06f, brb.E8), this.e);
-            t59Var.addView(view, dve.c(8.0f, -1));
-            t59Var.addView(e69Var.K, dve.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
-        } else {
-            t59Var = new t59(0, this.c, this.e, this.d, true, this.f);
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
-        return new xa9(t59Var);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.b(this.f);
+                return;
+            }
+            return;
+        }
+        imageReceiver.K();
+        vl vlVar2 = this.b;
+        if (vlVar2 != null) {
+            vlVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    public final void e(e79 e79Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, e79Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.o(this.f);
+                this.b = null;
+            }
+            this.e = e79Var;
+            boolean z = this.i;
+            if (z) {
+                str = "60_60_firstframe";
+            } else {
+                str = "60_60";
+            }
+            if (e79Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(this.d).r.get(e79Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(io5.b(tL_availableReaction.select_animation), str, null, null, vp3.f(tL_availableReaction.select_animation, pqb.m6, 0.2f, null), 0L, "tgs", e79Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            vl vlVar2 = new vl(i, pdc.t0, e79Var.g);
+            this.b = vlVar2;
+            if (this.g) {
+                vlVar2.b(this.f);
+            }
+            vl vlVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            vlVar3.setColorFilter(porterDuffColorFilter);
+        }
     }
 }

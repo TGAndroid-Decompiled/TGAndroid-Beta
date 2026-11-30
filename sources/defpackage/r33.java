@@ -1,16 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public interface r33 {
-    boolean isAvailableOnDevice();
+import android.widget.FrameLayout;
+public final class r33 extends k43 {
+    public final byte Q;
+    public final FrameLayout R;
 
-    void onCreateCredential(Context context, h23 h23Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    public r33(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
+    }
 
-    void onGetCredential(Context context, so8 so8Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    @Override
+    public final int getCurrentHeight() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                return u33.a((u33) frameLayout);
+            default:
+                return z33.a((z33) frameLayout);
+        }
+    }
 
-    void onGetCredential(Context context, sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
-
-    void onPrepareCredential(sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    @Override
+    public final int getCurrentWidth() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                return u33.b((u33) frameLayout);
+            default:
+                return z33.b((z33) frameLayout);
+        }
+    }
 }

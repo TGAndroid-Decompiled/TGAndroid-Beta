@@ -1,593 +1,227 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-public final class bm2 extends cm2 {
-    public final FileInputStream c;
-    public final byte[] d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j = Integer.MAX_VALUE;
-
-    public bm2(FileInputStream fileInputStream) {
-        Charset charset = kt5.a;
-        this.c = fileInputStream;
-        this.d = new byte[4096];
-        this.e = 0;
-        this.g = 0;
-        this.i = 0;
-    }
-
-    public final byte[] A(int i) {
-        if (i == 0) {
-            return kt5.b;
-        }
-        if (i >= 0) {
-            int i2 = this.i;
-            int i3 = this.g;
-            int i4 = i2 + i3 + i;
-            if (i4 - Integer.MAX_VALUE <= 0) {
-                int i5 = this.j;
-                if (i4 <= i5) {
-                    int i6 = this.e - i3;
-                    int i7 = i - i6;
-                    FileInputStream fileInputStream = this.c;
-                    if (i7 >= 4096) {
-                        try {
-                            if (i7 > fileInputStream.available()) {
-                                return null;
-                            }
-                        } catch (wt5 e) {
-                            e.a = true;
-                            throw e;
-                        }
-                    }
-                    byte[] bArr = new byte[i];
-                    System.arraycopy(this.d, this.g, bArr, 0, i6);
-                    this.i += this.e;
-                    this.g = 0;
-                    this.e = 0;
-                    while (i6 < i) {
-                        try {
-                            int read = fileInputStream.read(bArr, i6, i - i6);
-                            if (read != -1) {
-                                this.i += read;
-                                i6 += read;
-                            } else {
-                                throw wt5.e();
-                            }
-                        } catch (wt5 e2) {
-                            e2.a = true;
-                            throw e2;
-                        }
-                    }
-                    return bArr;
-                }
-                J((i5 - i2) - i3);
-                throw wt5.e();
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public abstract class bm2 extends hm2 {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, rs4 rs4Var) {
+        iterable.getClass();
+        sb.append(charSequence2);
+        int i = 0;
+        for (Object obj : iterable) {
+            i++;
+            if (i > 1) {
+                sb.append(charSequence);
             }
-            throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+            vfb.a(sb, obj, rs4Var);
         }
-        throw wt5.d();
+        sb.append(charSequence3);
     }
 
-    public final ArrayList B(int i) {
-        ArrayList arrayList = new ArrayList();
-        while (i > 0) {
-            int min = Math.min(i, 4096);
-            byte[] bArr = new byte[min];
-            int i2 = 0;
-            while (i2 < min) {
-                int read = this.c.read(bArr, i2, min - i2);
-                if (read != -1) {
-                    this.i += read;
-                    i2 += read;
-                } else {
-                    throw wt5.e();
-                }
-            }
-            i -= min;
-            arrayList.add(bArr);
+    public static String f(Iterable iterable, String str, String str2, String str3, rs4 rs4Var, int i) {
+        String str4;
+        String str5;
+        if ((i & 1) != 0) {
+            str = ", ";
         }
-        return arrayList;
-    }
-
-    public final int C() {
-        int i = this.g;
-        if (this.e - i < 4) {
-            I(4);
-            i = this.g;
-        }
-        this.g = i + 4;
-        byte[] bArr = this.d;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public final long D() {
-        int i = this.g;
-        if (this.e - i < 8) {
-            I(8);
-            i = this.g;
-        }
-        this.g = i + 8;
-        byte[] bArr = this.d;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public final int E() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm2.E():int");
-    }
-
-    public final long F() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm2.F():long");
-    }
-
-    public final long G() {
-        long j = 0;
-        for (int i = 0; i < 64; i += 7) {
-            if (this.g == this.e) {
-                I(1);
-            }
-            int i2 = this.g;
-            this.g = i2 + 1;
-            byte b = this.d[i2];
-            j |= (b & Byte.MAX_VALUE) << i;
-            if ((b & 128) == 0) {
-                return j;
-            }
-        }
-        throw wt5.c();
-    }
-
-    public final void H() {
-        int i = this.e + this.f;
-        this.e = i;
-        int i2 = this.i + i;
-        int i3 = this.j;
-        if (i2 > i3) {
-            int i4 = i2 - i3;
-            this.f = i4;
-            this.e = i - i4;
-            return;
-        }
-        this.f = 0;
-    }
-
-    public final void I(int i) {
-        if (!K(i)) {
-            if (i > (Integer.MAX_VALUE - this.i) - this.g) {
-                throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
-            }
-            throw wt5.e();
-        }
-    }
-
-    public final void J(int i) {
-        int i2 = this.e;
-        int i3 = this.g;
-        int i4 = i2 - i3;
-        if (i <= i4 && i >= 0) {
-            this.g = i3 + i;
-            return;
-        }
-        FileInputStream fileInputStream = this.c;
-        if (i >= 0) {
-            int i5 = this.i;
-            int i6 = i5 + i3;
-            int i7 = i6 + i;
-            int i8 = this.j;
-            if (i7 <= i8) {
-                this.i = i6;
-                this.e = 0;
-                this.g = 0;
-                while (i4 < i) {
-                    long j = i - i4;
-                    try {
-                        try {
-                            long skip = fileInputStream.skip(j);
-                            int i9 = (skip > 0L ? 1 : (skip == 0L ? 0 : -1));
-                            if (i9 >= 0 && skip <= j) {
-                                if (i9 == 0) {
-                                    break;
-                                }
-                                i4 += (int) skip;
-                            } else {
-                                throw new IllegalStateException(fileInputStream.getClass() + "#skip returned invalid result: " + skip + "\nThe InputStream implementation is buggy.");
-                            }
-                        } catch (wt5 e) {
-                            e.a = true;
-                            throw e;
-                        }
-                    } finally {
-                        this.i += i4;
-                        H();
-                    }
-                }
-                if (i4 < i) {
-                    int i10 = this.e;
-                    int i11 = i10 - this.g;
-                    this.g = i10;
-                    I(1);
-                    while (true) {
-                        int i12 = i - i11;
-                        int i13 = this.e;
-                        if (i12 > i13) {
-                            i11 += i13;
-                            this.g = i13;
-                            I(1);
-                        } else {
-                            this.g = i12;
-                            return;
-                        }
-                    }
-                }
-            } else {
-                J((i8 - i5) - i3);
-                throw wt5.e();
-            }
+        String str6 = str;
+        if ((i & 2) != 0) {
+            str4 = "";
         } else {
-            throw wt5.d();
+            str4 = str2;
         }
+        if ((i & 4) != 0) {
+            str5 = "";
+        } else {
+            str5 = str3;
+        }
+        if ((i & 32) != 0) {
+            rs4Var = null;
+        }
+        iterable.getClass();
+        StringBuilder sb = new StringBuilder();
+        e(iterable, sb, str6, str4, str5, "...", rs4Var);
+        return sb.toString();
     }
 
-    public final boolean K(int i) {
-        FileInputStream fileInputStream = this.c;
-        int i2 = this.g;
-        int i3 = i2 + i;
-        int i4 = this.e;
-        if (i3 > i4) {
-            int i5 = this.i;
-            if (i <= (Integer.MAX_VALUE - i5) - i2 && i5 + i2 + i <= this.j) {
-                byte[] bArr = this.d;
-                if (i2 > 0) {
-                    if (i4 > i2) {
-                        System.arraycopy(bArr, i2, bArr, 0, i4 - i2);
-                    }
-                    i5 = this.i + i2;
-                    this.i = i5;
-                    i4 = this.e - i2;
-                    this.e = i4;
-                    this.g = 0;
+    public static List g(Iterable iterable, int i) {
+        Object next;
+        iterable.getClass();
+        if (i >= 0) {
+            g34 g34Var = g34.a;
+            if (i == 0) {
+                return g34Var;
+            }
+            if (iterable instanceof Collection) {
+                if (i >= ((Collection) iterable).size()) {
+                    return k(iterable);
                 }
-                try {
-                    int read = fileInputStream.read(bArr, i4, Math.min(bArr.length - i4, (Integer.MAX_VALUE - i5) - i4));
-                    if (read != 0 && read >= -1 && read <= bArr.length) {
-                        if (read > 0) {
-                            this.e += read;
-                            H();
-                            if (this.e >= i) {
-                                return true;
-                            }
-                            return K(i);
+                if (i == 1) {
+                    if (iterable instanceof List) {
+                        List list = (List) iterable;
+                        if (!list.isEmpty()) {
+                            next = list.get(0);
+                        } else {
+                            throw new NoSuchElementException("List is empty.");
                         }
                     } else {
-                        throw new IllegalStateException(fileInputStream.getClass() + "#read(byte[]) returned invalid result: " + read + "\nThe InputStream implementation is buggy.");
-                    }
-                } catch (wt5 e) {
-                    e.a = true;
-                    throw e;
-                }
-            }
-            return false;
-        }
-        okb.g(te4.n(i, "refillBuffer() called when ", " bytes were already available in buffer"));
-        return false;
-    }
-
-    @Override
-    public final void a(int i) {
-        if (this.h == i) {
-            return;
-        }
-        throw new IOException("Protocol message end-group tag did not match expected tag.");
-    }
-
-    @Override
-    public final int b() {
-        return this.i + this.g;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.g == this.e && !K(1)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(int i) {
-        this.j = i;
-        H();
-    }
-
-    @Override
-    public final int e(int i) {
-        if (i >= 0) {
-            int i2 = this.i + this.g + i;
-            if (i2 >= 0) {
-                int i3 = this.j;
-                if (i2 <= i3) {
-                    this.j = i2;
-                    H();
-                    return i3;
-                }
-                throw wt5.e();
-            }
-            throw new IOException("Failed to parse the message.");
-        }
-        throw wt5.d();
-    }
-
-    @Override
-    public final boolean f() {
-        if (F() != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final n61 g() {
-        int E = E();
-        int i = this.e;
-        int i2 = this.g;
-        int i3 = i - i2;
-        byte[] bArr = this.d;
-        if (E <= i3 && E > 0) {
-            n61 j = n61.j(i2, E, bArr);
-            this.g += E;
-            return j;
-        } else if (E == 0) {
-            return n61.c;
-        } else {
-            if (E >= 0) {
-                byte[] A = A(E);
-                if (A != null) {
-                    return n61.j(0, A.length, A);
-                }
-                int i4 = this.g;
-                int i5 = this.e;
-                int i6 = i5 - i4;
-                this.i += i5;
-                this.g = 0;
-                this.e = 0;
-                ArrayList B = B(E - i6);
-                byte[] bArr2 = new byte[E];
-                System.arraycopy(bArr, i4, bArr2, 0, i6);
-                int size = B.size();
-                int i7 = 0;
-                while (i7 < size) {
-                    Object obj = B.get(i7);
-                    i7++;
-                    byte[] bArr3 = (byte[]) obj;
-                    System.arraycopy(bArr3, 0, bArr2, i6, bArr3.length);
-                    i6 += bArr3.length;
-                }
-                n61 n61Var = n61.c;
-                return new n61(bArr2);
-            }
-            throw wt5.d();
-        }
-    }
-
-    @Override
-    public final double h() {
-        return Double.longBitsToDouble(D());
-    }
-
-    @Override
-    public final int i() {
-        return E();
-    }
-
-    @Override
-    public final int j() {
-        return C();
-    }
-
-    @Override
-    public final long k() {
-        return D();
-    }
-
-    @Override
-    public final float l() {
-        return Float.intBitsToFloat(C());
-    }
-
-    @Override
-    public final int m() {
-        return E();
-    }
-
-    @Override
-    public final long n() {
-        return F();
-    }
-
-    @Override
-    public final int o() {
-        return C();
-    }
-
-    @Override
-    public final long p() {
-        return D();
-    }
-
-    @Override
-    public final int q() {
-        int E = E();
-        return (E >>> 1) ^ (-(E & 1));
-    }
-
-    @Override
-    public final long r() {
-        long F = F();
-        return (F >>> 1) ^ (-(F & 1));
-    }
-
-    @Override
-    public final String s() {
-        int E = E();
-        byte[] bArr = this.d;
-        if (E > 0) {
-            int i = this.e;
-            int i2 = this.g;
-            if (E <= i - i2) {
-                String str = new String(bArr, i2, E, kt5.a);
-                this.g += E;
-                return str;
-            }
-        }
-        if (E == 0) {
-            return "";
-        }
-        if (E >= 0) {
-            if (E <= this.e) {
-                I(E);
-                String str2 = new String(bArr, this.g, E, kt5.a);
-                this.g += E;
-                return str2;
-            }
-            return new String(z(E), kt5.a);
-        }
-        throw wt5.d();
-    }
-
-    @Override
-    public final String t() {
-        int E = E();
-        int i = this.g;
-        int i2 = this.e;
-        int i3 = i2 - i;
-        byte[] bArr = this.d;
-        if (E <= i3 && E > 0) {
-            this.g = i + E;
-        } else if (E == 0) {
-            return "";
-        } else {
-            if (E >= 0) {
-                i = 0;
-                if (E <= i2) {
-                    I(E);
-                    this.g = E;
-                } else {
-                    bArr = z(E);
-                }
-            } else {
-                throw wt5.d();
-            }
-        }
-        return hfc.a.a(i, E, bArr);
-    }
-
-    @Override
-    public final int u() {
-        if (c()) {
-            this.h = 0;
-            return 0;
-        }
-        int E = E();
-        this.h = E;
-        if ((E >>> 3) != 0) {
-            return E;
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
-    }
-
-    @Override
-    public final int v() {
-        return E();
-    }
-
-    @Override
-    public final long w() {
-        return F();
-    }
-
-    @Override
-    public final boolean x(int i) {
-        int i2 = i & 7;
-        int i3 = 0;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 == 4) {
-                            return false;
+                        Iterator it = iterable.iterator();
+                        if (it.hasNext()) {
+                            next = it.next();
+                        } else {
+                            throw new NoSuchElementException("Collection is empty.");
                         }
-                        if (i2 == 5) {
-                            J(4);
-                            return true;
-                        }
-                        throw wt5.b();
                     }
-                    y();
-                    a(((i >>> 3) << 3) | 4);
-                    return true;
-                }
-                J(E());
-                return true;
-            }
-            J(8);
-            return true;
-        }
-        int i4 = this.e - this.g;
-        byte[] bArr = this.d;
-        if (i4 >= 10) {
-            while (i3 < 10) {
-                int i5 = this.g;
-                this.g = i5 + 1;
-                if (bArr[i5] < 0) {
-                    i3++;
+                    return cm2.a(next);
                 }
             }
-            throw wt5.c();
-        }
-        while (i3 < 10) {
-            if (this.g == this.e) {
-                I(1);
+            ArrayList arrayList = new ArrayList(i);
+            int i2 = 0;
+            for (Object obj : iterable) {
+                arrayList.add(obj);
+                i2++;
+                if (i2 == i) {
+                    break;
+                }
             }
-            int i6 = this.g;
-            this.g = i6 + 1;
-            if (bArr[i6] < 0) {
-                i3++;
+            int size = arrayList.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return arrayList;
+                }
+                return cm2.a(arrayList.get(0));
             }
+            return g34Var;
         }
-        throw wt5.c();
-        return true;
+        p0b.a(me4.n(i, "Requested element count ", " is less than zero."));
+        return null;
     }
 
-    public final byte[] z(int i) {
-        byte[] A = A(i);
-        if (A != null) {
-            return A;
-        }
-        int i2 = this.g;
-        int i3 = this.e;
-        int i4 = i3 - i2;
-        this.i += i3;
-        this.g = 0;
-        this.e = 0;
-        ArrayList B = B(i - i4);
-        byte[] bArr = new byte[i];
-        System.arraycopy(this.d, i2, bArr, 0, i4);
-        int size = B.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = B.get(i5);
-            i5++;
-            byte[] bArr2 = (byte[]) obj;
-            System.arraycopy(bArr2, 0, bArr, i4, bArr2.length);
-            i4 += bArr2.length;
+    public static byte[] h(ArrayList arrayList) {
+        byte[] bArr = new byte[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            bArr[i] = ((Number) obj).byteValue();
+            i++;
         }
         return bArr;
+    }
+
+    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
+        iterable.getClass();
+        for (Object obj : iterable) {
+            abstractCollection.add(obj);
+        }
+    }
+
+    public static int[] j(ArrayList arrayList) {
+        int[] iArr = new int[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            iArr[i] = ((Number) obj).intValue();
+            i++;
+        }
+        return iArr;
+    }
+
+    public static List k(Iterable iterable) {
+        ArrayList arrayList;
+        Object next;
+        iterable.getClass();
+        boolean z = iterable instanceof Collection;
+        g34 g34Var = g34.a;
+        if (z) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new ArrayList(collection);
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                return cm2.a(next);
+            }
+            return g34Var;
+        }
+        if (z) {
+            arrayList = new ArrayList((Collection) iterable);
+        } else {
+            arrayList = new ArrayList();
+            i(iterable, arrayList);
+        }
+        int size2 = arrayList.size();
+        if (size2 != 0) {
+            if (size2 != 1) {
+                return arrayList;
+            }
+            return cm2.a(arrayList.get(0));
+        }
+        return g34Var;
+    }
+
+    public static long[] l(Collection collection) {
+        collection.getClass();
+        long[] jArr = new long[collection.size()];
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            jArr[i] = ((Number) it.next()).longValue();
+            i++;
+        }
+        return jArr;
+    }
+
+    public static Set m(Iterable iterable) {
+        Object next;
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(zl6.b(collection.size()));
+                    i(iterable, linkedHashSet);
+                    return linkedHashSet;
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                Set singleton = Collections.singleton(next);
+                singleton.getClass();
+                return singleton;
+            }
+        } else {
+            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+            i(iterable, linkedHashSet2);
+            int size2 = linkedHashSet2.size();
+            if (size2 != 0) {
+                if (size2 != 1) {
+                    return linkedHashSet2;
+                }
+                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
+                singleton2.getClass();
+                return singleton2;
+            }
+        }
+        return j34.a;
     }
 }

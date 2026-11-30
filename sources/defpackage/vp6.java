@@ -1,12 +1,64 @@
 package defpackage;
 
-import java.io.File;
-public final class vp6 extends File {
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class vp6 extends kp6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
+
     @Override
-    public final boolean delete() {
-        if (f21.a) {
-            fd4.d("delete voice file");
+    public final String a() {
+        if (this.L != null) {
+            tc4.H(pdc.t0);
+            return tc4.K(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            tc4.H(pdc.t0);
+            return tc4.K(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return ho5.w(this.C).getAbsolutePath();
         }
-        return super.delete();
+    }
+
+    public final vp6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            tc4.H(pdc.t0);
+            return tc4.K(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            tc4.H(pdc.t0);
+            return tc4.K(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
+        }
     }
 }

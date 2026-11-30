@@ -1,22 +1,15 @@
 package defpackage;
+public final class h9d implements pd0 {
+    public final k15 a;
 
-import java.lang.ref.WeakReference;
-public final class h9d extends z8d {
-    public final WeakReference c;
-
-    public h9d(j9d j9dVar) {
-        super((byte) 1);
-        this.c = new WeakReference(j9dVar);
+    public h9d(k15 k15Var) {
+        this.a = k15Var;
     }
 
     @Override
-    public final void U(cbd cbdVar) {
-        j9d j9dVar = (j9d) this.c.get();
-        if (j9dVar == null) {
-            return;
-        }
-        f9d f9dVar = new f9d(this, j9dVar, j9dVar, cbdVar);
-        k9d k9dVar = j9dVar.a.e;
-        k9dVar.sendMessage(k9dVar.obtainMessage(1, f9dVar));
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        jb9 jb9Var = this.a.y;
+        jb9Var.sendMessage(jb9Var.obtainMessage(1, valueOf));
     }
 }

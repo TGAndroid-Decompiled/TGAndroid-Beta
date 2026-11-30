@@ -1,69 +1,200 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class zbf {
-    public static hnd k;
-    public static final god l;
-    public final String a;
-    public final String b;
-    public final nbf c;
-    public final fma d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class zbf extends imf {
+    private static final zbf zzb;
+    private int zzd;
+    private vdf zze;
+    private long zzf;
+    private int zzg;
+    private qmf zzh;
+    private qmf zzi;
+    private qmf zzj;
+    private qmf zzk;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new god(objArr);
+        zbf zbfVar = new zbf();
+        zzb = zbfVar;
+        imf.e(zbf.class, zbfVar);
     }
 
-    public zbf(Context context, fma fmaVar, nbf nbfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = oo2.a(context);
-        this.d = fmaVar;
-        this.c = nbfVar;
-        odf.D0();
-        this.g = "play-services-mlkit-image-labeling";
-        rk6.q();
-        this.e = rk6.F(new xi7(this, (byte) 7));
-        rk6.q();
-        fmaVar.getClass();
-        this.f = rk6.F(new i5f(fmaVar, (byte) 2));
-        god godVar = l;
-        if (godVar.containsKey("play-services-mlkit-image-labeling")) {
-            i = eu3.d(context, (String) godVar.get("play-services-mlkit-image-labeling"), false);
-        } else {
-            i = -1;
+    public zbf() {
+        eof eofVar = eof.d;
+        this.zzh = eofVar;
+        this.zzi = eofVar;
+        this.zzj = eofVar;
+        this.zzk = eofVar;
+    }
+
+    public static xbf l() {
+        return (xbf) zzb.j();
+    }
+
+    public static void m(zbf zbfVar, vdf vdfVar) {
+        zbfVar.zze = vdfVar;
+        zbfVar.zzd |= 1;
+    }
+
+    public static void n(zbf zbfVar, long j) {
+        zbfVar.zzd |= 2;
+        zbfVar.zzf = j;
+    }
+
+    public static void o(zbf zbfVar, ArrayList arrayList) {
+        qmf qmfVar = zbfVar.zzh;
+        if (!((ykf) qmfVar).a) {
+            qmfVar = imf.b(qmfVar);
+            zbfVar.zzh = qmfVar;
         }
-        this.h = i;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+        Charset charset = rmf.a;
+        if (qmfVar instanceof ArrayList) {
+            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
         }
-        return s46.c.a(this.g);
+        int size = qmfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
+                int size3 = qmfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        qmfVar.remove(size3);
+                    } else {
+                        m6d.h(n);
+                        return;
+                    }
+                }
+            } else {
+                qmfVar.add(obj);
+            }
+        }
     }
 
-    public final boolean c(e1f e1fVar, long j) {
-        HashMap hashMap = this.i;
-        if (hashMap.get(e1fVar) == null || j - ((Long) hashMap.get(e1fVar)).longValue() > 30000) {
-            return true;
+    public static void p(zbf zbfVar, ArrayList arrayList) {
+        qmf qmfVar = zbfVar.zzi;
+        if (!((ykf) qmfVar).a) {
+            qmfVar = imf.b(qmfVar);
+            zbfVar.zzi = qmfVar;
         }
-        return false;
+        Charset charset = rmf.a;
+        if (qmfVar instanceof ArrayList) {
+            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
+        }
+        int size = qmfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
+                int size3 = qmfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        qmfVar.remove(size3);
+                    } else {
+                        m6d.h(n);
+                        return;
+                    }
+                }
+            } else {
+                qmfVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(zbf zbfVar, ArrayList arrayList) {
+        qmf qmfVar = zbfVar.zzj;
+        if (!((ykf) qmfVar).a) {
+            qmfVar = imf.b(qmfVar);
+            zbfVar.zzj = qmfVar;
+        }
+        Charset charset = rmf.a;
+        if (qmfVar instanceof ArrayList) {
+            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
+        }
+        int size = qmfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
+                int size3 = qmfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        qmfVar.remove(size3);
+                    } else {
+                        m6d.h(n);
+                        return;
+                    }
+                }
+            } else {
+                qmfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(zbf zbfVar, ArrayList arrayList) {
+        qmf qmfVar = zbfVar.zzk;
+        if (!((ykf) qmfVar).a) {
+            qmfVar = imf.b(qmfVar);
+            zbfVar.zzk = qmfVar;
+        }
+        Charset charset = rmf.a;
+        if (qmfVar instanceof ArrayList) {
+            ((ArrayList) qmfVar).ensureCapacity(arrayList.size() + qmfVar.size());
+        }
+        int size = qmfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = me4.n(qmfVar.size() - size, "Element at index ", " is null.");
+                int size3 = qmfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        qmfVar.remove(size3);
+                    } else {
+                        m6d.h(n);
+                        return;
+                    }
+                }
+            } else {
+                qmfVar.add(obj);
+            }
+        }
+    }
+
+    @Override
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new zbf();
+            }
+            return new fof(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", w9f.y, "zzh", vbf.class, "zzi", rbf.class, "zzj", icf.class, "zzk", dcf.class});
+        }
+        return (byte) 1;
     }
 }

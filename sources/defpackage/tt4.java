@@ -1,4 +1,6 @@
 package defpackage;
 public interface tt4 {
-    v31 a(d41 d41Var);
+    void k(Throwable th);
+
+    void onSuccess(Object obj);
 }

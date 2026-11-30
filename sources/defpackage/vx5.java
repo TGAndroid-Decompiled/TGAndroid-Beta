@@ -1,6 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface vx5 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+public final class vx5 implements pfc {
+    public static final SimpleDateFormat a;
+
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((qfc) obj2).b(a.format((Date) obj));
+    }
 }

@@ -1,4 +1,12 @@
 package defpackage;
 public final class k74 {
-    public static final k74 a = new Object();
+    public final qub a;
+    public final int b;
+    public final long c;
+
+    public k74(qub qubVar, int i, long j) {
+        this.a = qubVar;
+        this.b = i;
+        this.c = j;
+    }
 }

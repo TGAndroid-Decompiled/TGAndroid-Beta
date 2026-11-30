@@ -1,40 +1,18 @@
 package defpackage;
+public final class d1b implements ap7 {
+    public final boolean[] a;
+    public final nx0[] b;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class d1b implements View.OnClickListener {
-    public final byte a;
-    public final w1b b;
-
-    public d1b(w1b w1bVar, byte b) {
-        this.a = b;
-        this.b = w1bVar;
+    public d1b(boolean[] zArr, nx0[] nx0VarArr) {
+        this.a = zArr;
+        this.b = nx0VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        w1b w1bVar = this.b;
-        switch (b) {
-            case 0:
-                if (w1bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    Q.showAsSheet(new h2b(), obj);
-                    return;
-                }
-                return;
-            default:
-                if (w1bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q2.showAsSheet(new h2b(), obj2);
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        nx0 nx0Var;
+        if (i == ep7.C3 && this.a[0] && (nx0Var = this.b[0]) != null) {
+            nx0Var.dismiss();
         }
     }
 }

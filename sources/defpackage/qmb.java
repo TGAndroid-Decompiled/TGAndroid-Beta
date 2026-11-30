@@ -1,16 +1,10 @@
 package defpackage;
-public final class qmb extends bd2 {
-    @Override
-    public final int getParentWidth() {
-        return um8.D(128.0f, hm.q.x, 2);
-    }
+public final class qmb {
+    public final String a;
+    public final gn6 b;
 
-    @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final void d4() {
+    public qmb(String str, gn6 gn6Var) {
+        this.a = str;
+        this.b = gn6Var;
     }
 }

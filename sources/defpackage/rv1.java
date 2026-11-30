@@ -1,45 +1,83 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
-public final class rv1 implements Runnable {
-    public final byte a;
-    public final xv1 b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class rv1 implements yj7, xj3 {
+    public final ChatActivityEnterView a;
+    public final y57 b;
+    public final TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public rv1(xv1 xv1Var, byte b) {
-        this.a = b;
-        this.b = xv1Var;
+    public rv1(ChatActivityEnterView chatActivityEnterView, y57 y57Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+        this.a = chatActivityEnterView;
+        this.b = y57Var;
+        this.c = tL_buttonTypeRequestPeer;
     }
 
     @Override
-    public final void run() {
-        qm5 qm5Var;
-        qm5 qm5Var2;
-        byte b = this.a;
-        xv1 xv1Var = this.b;
-        switch (b) {
-            case 0:
-                xv1Var.e = new SparseIntArray();
-                zv1 zv1Var = xv1Var.G;
-                s57 s57Var = (s57) zv1Var.getThemedDrawable("drawableMsgOut");
-                xv1Var.t = s57Var;
-                qm5Var = ((e) zv1Var).parentLayout;
-                s57Var.J = qm5Var.getMessageDrawableOutStart();
-                s57 s57Var2 = (s57) zv1Var.getThemedDrawable("drawableMsgOutMedia");
-                xv1Var.u = s57Var2;
-                qm5Var2 = ((e) zv1Var).parentLayout;
-                s57Var2.J = qm5Var2.getMessageDrawableOutMediaStart();
-                xv1Var.t.K = 0.0f;
-                xv1Var.u.K = 0.0f;
-                zv1Var.dd();
-                xv1Var.t(0.0f);
-                return;
-            default:
-                xv1Var.t.J = null;
-                xv1Var.u.J = null;
-                xv1Var.e = null;
-                xv1Var.t(1.0f);
-                return;
+    public final boolean E() {
+        return false;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList) {
+        int i = ChatActivityEnterView.X7;
+        if (!arrayList.isEmpty()) {
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            ce7 s1 = ce7.s1(chatActivityEnterView.R);
+            y57 y57Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(y57Var.k.peer_id);
+            tL_messages_sendBotRequestedPeer.flags |= 1;
+            tL_messages_sendBotRequestedPeer.msg_id = y57Var.e1();
+            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                tL_messages_sendBotRequestedPeer.requested_peers.add(ce7.s1(chatActivityEnterView.R).j1(((Long) obj).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
         }
+    }
+
+    @Override
+    public final boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar) {
+        int i3 = ChatActivityEnterView.X7;
+        if (!arrayList.isEmpty()) {
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            ce7 s1 = ce7.s1(chatActivityEnterView.R);
+            y57 y57Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(y57Var.k.peer_id);
+            tL_messages_sendBotRequestedPeer.flags |= 1;
+            tL_messages_sendBotRequestedPeer.msg_id = y57Var.e1();
+            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                hashSet.add(Long.valueOf(((qg7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                tL_messages_sendBotRequestedPeer.requested_peers.add(ce7.s1(chatActivityEnterView.R).j1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
+        }
+        dk3Var.finishFragment();
+        return true;
+    }
+
+    @Override
+    public final boolean s(dk3 dk3Var) {
+        return false;
     }
 }

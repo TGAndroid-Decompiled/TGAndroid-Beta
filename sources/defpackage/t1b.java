@@ -1,184 +1,152 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.view.View;
 import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class t1b extends nz0 implements kp7 {
-    public final zh2 S1;
-    public final FrameLayout T1;
-    public final TLRPC.User U1;
-    public final Runnable V1;
-    public ncc W1;
-    public boolean X1;
+import org.telegram.tgnet.tl.TL_stars;
+public final class t1b extends sac {
+    public static final int b = 0;
 
-    public t1b(Context context, wqb wqbVar, TLRPC.User user, Runnable runnable) {
-        super(context, null, false, false, wqbVar);
-        this.U1 = user;
-        this.V1 = runnable;
-        this.u1 = 0.2f;
-        op7.f(this.a).b(this, op7.x3);
-        op7.f(this.a).b(this, op7.z3);
-        J();
-        u99 u99Var = this.n1;
-        int i = this.u0;
-        u99Var.setPadding(i, 0, i, 0);
-        this.n1.setOnItemClickListener(new u59(this, (byte) 13));
-        hd3 hd3Var = new hd3();
-        hd3Var.m = false;
-        hd3Var.C = false;
-        hd3Var.o(r53.h);
-        hd3Var.n(350L);
-        this.n1.setItemAnimator(hd3Var);
-        u0(brb.i5);
-        zh2 zh2Var = new zh2(context, wqbVar, (byte) 6);
-        this.S1 = zh2Var;
-        ((TextView) zh2Var.c).setText(nd6.M0(2131749346, null));
-        n86 n86Var = (n86) zh2Var.d;
-        n86Var.setText(TextUtils.concat(hm.S2(nd6.a0(null, null, 2131749348, nec.l(user))), " ", hm.D2(hm.P2(nd6.M0(2131749347, null).replace(' ', (char) 160), new Runnable(this) {
-            public final t1b b;
+    static {
+        sac.h(new sac());
+    }
 
-            {
-                this.b = this;
+    @Override
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
+        float f;
+        int i;
+        u1b u1bVar = (u1b) view;
+        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) tacVar.H;
+        qoa qoaVar = u1bVar.d;
+        de0 de0Var = u1bVar.c;
+        kqb kqbVar = u1bVar.b;
+        TextView textView = u1bVar.f;
+        TextView textView2 = u1bVar.e;
+        TextView textView3 = u1bVar.h;
+        TextView textView4 = u1bVar.n;
+        long n = fg3.n(starsSubscription.peer);
+        u1bVar.r = !TextUtils.isEmpty(starsSubscription.title);
+        int i2 = (n > 0L ? 1 : (n == 0L ? 0 : -1));
+        int i3 = u1bVar.a;
+        if (i2 < 0) {
+            TLRPC.Chat M0 = ce7.s1(i3).M0(Long.valueOf(-n));
+            rb0 rb0Var = new rb0((kqb) null);
+            rb0Var.p(M0);
+            de0Var.g(M0, rb0Var);
+            if (M0 != null) {
+                r = M0.title;
+            } else {
+                r = null;
             }
-
-            @Override
-            public final void run() {
-                e eVar;
-                byte b = r2;
-                t1b t1bVar = this.b;
-                switch (b) {
-                    case 0:
-                        rta rtaVar = new rta(t1bVar.getContext());
-                        if (!hm.O1() && !hm.s1(t1bVar.i1) && (eVar = t1bVar.i1) != null) {
-                            rtaVar.Y(eVar);
-                        }
-                        rtaVar.show();
-                        return;
-                    default:
-                        m11.u(t1bVar.getContext(), nd6.M0(2131744591, null));
-                        return;
+            z2 = false;
+        } else {
+            TLRPC.User X1 = ce7.s1(i3).X1(Long.valueOf(n));
+            rb0 rb0Var2 = new rb0((kqb) null);
+            rb0Var2.q(X1);
+            de0Var.g(X1, rb0Var2);
+            r = cec.r(X1);
+            z2 = !cec.v(X1);
+        }
+        long currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+        qoaVar.l(b00.f(qoaVar, r, false, null, 0), false);
+        if (!TextUtils.isEmpty(starsSubscription.title)) {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (starsSubscription.photo != null) {
+                qo5 qo5Var = new qo5(14.0f, i3, textView2);
+                qo5Var.a(4.0f);
+                qo5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(qo5Var, 0, 1, 33);
+                qo5Var.b.d0(io5.p(g0d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(b00.f(qoaVar, starsSubscription.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        } else {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        }
+        if (u1bVar.r) {
+            f = 13.0f;
+        } else {
+            f = 14.0f;
+        }
+        textView.setTextSize(1, f);
+        int i4 = 2131744639;
+        if (!starsSubscription.canceled && !starsSubscription.bot_canceled) {
+            long j2 = starsSubscription.until_date;
+            if (j2 < j) {
+                textView.setText(sc6.a0(null, null, 2131744639, sc6.u(j2, false)));
+                textView3.setVisibility(8);
+                km8.x(textView4, pqb.nk, kqbVar, null, 2131744621);
+            } else {
+                textView.setText(sc6.a0(null, null, 2131744626, sc6.u(j2, false)));
+                textView3.setVisibility(0);
+                textView3.setText(b2b.a1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
+                nrb.X(textView4, pqb.z6, kqbVar);
+                int i5 = starsSubscription.pricing.period;
+                if (i5 == 2592000) {
+                    textView4.setText(sc6.M0(2131744705, null));
+                } else if (i5 == 60) {
+                    textView4.setText("per minute");
+                } else if (i5 == 300) {
+                    textView4.setText("per 5 minutes");
                 }
             }
-        }), true)));
-        n86Var.setMaxWidth(ei5.a(n86Var.getText(), n86Var.getPaint()) + 1);
-        this.o1.setTitle(K0());
-        rc0 rc0Var = new rc0((wqb) null);
-        rc0Var.q(user);
-        ((df0) zh2Var.b).g(user, rc0Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.T1 = frameLayout;
-        n86 n86Var2 = new n86(context, wqbVar);
-        frameLayout.setPadding(0, hm.L(11.0f), 0, hm.L(11.0f));
-        n86Var2.setTextSize(1, 12.0f);
-        asb.X(n86Var2, brb.B6, wqbVar);
-        asb.G(n86Var2, brb.Xc, wqbVar);
-        n86Var2.setText(hm.N2(nd6.M0(2131744592, null), -1, 0, new Runnable(this) {
-            public final t1b b;
-
-            {
-                this.b = this;
+        } else {
+            long j3 = starsSubscription.until_date;
+            if (j3 >= j) {
+                i4 = 2131744633;
             }
-
-            @Override
-            public final void run() {
-                e eVar;
-                byte b = r2;
-                t1b t1bVar = this.b;
-                switch (b) {
-                    case 0:
-                        rta rtaVar = new rta(t1bVar.getContext());
-                        if (!hm.O1() && !hm.s1(t1bVar.i1) && (eVar = t1bVar.i1) != null) {
-                            rtaVar.Y(eVar);
-                        }
-                        rtaVar.show();
-                        return;
-                    default:
-                        m11.u(t1bVar.getContext(), nd6.M0(2131744591, null));
-                        return;
+            textView.setText(sc6.a0(null, null, i4, sc6.u(j3, false)));
+            textView3.setVisibility(8);
+            nrb.X(textView4, pqb.nk, kqbVar);
+            if (starsSubscription.bot_canceled) {
+                if (z3) {
+                    i = 2131744624;
+                } else {
+                    i = 2131744623;
                 }
+            } else {
+                i = 2131744622;
             }
-        }, null));
-        n86Var2.setGravity(17);
-        n86Var2.setMaxWidth(ei5.a(n86Var2.getText(), n86Var2.getPaint()));
-        frameLayout.addView(n86Var2, dve.e(-2, -1, 17));
-        asb.h(brb.h5, wqbVar, frameLayout);
-        this.b.addView(new xk4(getContext()), dve.c(-1.0f, -1));
-        ncc nccVar = this.W1;
-        if (nccVar != null) {
-            nccVar.O(false);
+            textView4.setText(sc6.M0(i, null));
         }
+        u1bVar.s = z;
+        u1bVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final void H() {
-        super.H();
-        op7.f(this.a).n(this, op7.x3);
-        op7.f(this.a).n(this, op7.z3);
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new u1b(i, kqbVar, context);
     }
 
     @Override
-    public final t99 H0(u99 u99Var) {
-        ncc nccVar = new ncc(this.n1, getContext(), this.a, 0, true, new tl8(this, (byte) 25), this.J0);
-        this.W1 = nccVar;
-        return nccVar;
-    }
-
-    @Override
-    public final CharSequence K0() {
-        zh2 zh2Var = this.S1;
-        if (zh2Var == null) {
-            return null;
-        }
-        return ((TextView) zh2Var.c).getText();
-    }
-
-    public final void Z0(ebc ebcVar, long j, Boolean bool, String str) {
-        Runnable runnable;
-        if (getContext() != null) {
-            if ((bool.booleanValue() || str != null) && (runnable = this.V1) != null) {
-                runnable.run();
+    public final boolean e(tac tacVar, tac tacVar2) {
+        Object obj = tacVar.H;
+        if (obj instanceof TL_stars.StarsSubscription) {
+            Object obj2 = tacVar2.H;
+            if (obj2 instanceof TL_stars.StarsSubscription) {
+                return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
             }
-            super.dismiss();
-            e S = LaunchActivity.S();
-            v36 v36Var = LaunchActivity.H1.w0;
-            if (S != null) {
-                if (bool.booleanValue()) {
-                    v31 L = d41.b0(S).L(2131624220, nd6.M0(2131744725, null), hm.S2(nd6.G((int) ebcVar.C, "StarsGiftSentPopupInfo", nec.l(this.U1))), nd6.M0(2131743172, null), new q17((byte) 5, j));
-                    L.j = 5000;
-                    L.k(true);
-                    if (v36Var != null) {
-                        v36Var.c(true);
-                    }
-                    e0b.v(this.a, false).Q(true);
-                } else if (str != null) {
-                    d41.b0(S).Q(2131624012, 36, nd6.a0(null, null, 2131743501, str)).j();
-                }
-            }
+            return false;
         }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ncc nccVar;
-        if ((i == op7.x3 || i == op7.z3) && (nccVar = this.W1) != null) {
-            nccVar.O(true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        ns1 ns1Var;
-        e Q = LaunchActivity.Q();
-        if (Q instanceof zv1) {
-            zv1 zv1Var = (zv1) Q;
-            if (zv1Var.Y7() && (ns1Var = zv1Var.a0) != null) {
-                ns1Var.U();
-            }
-        }
-        super.show();
+        return false;
     }
 }

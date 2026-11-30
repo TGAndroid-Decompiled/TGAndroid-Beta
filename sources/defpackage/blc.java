@@ -1,63 +1,107 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class blc {
-    public static final yj a = new yj((byte) 20);
-    public static final yj b = new yj((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class blc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final mlc b;
 
-    public static void a(Canvas canvas, d68 d68Var, nk7 nk7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = d68Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && d68Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
+    public blc(mlc mlcVar, byte b) {
+        this.a = b;
+        this.b = mlcVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mlc mlcVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = mlcVar.e;
+                View[] viewArr2 = mlcVar.e;
+                if (viewArr[1] != null) {
+                    mlcVar.H();
+                    mlcVar.h.put(mlcVar.f[1], viewArr2[1]);
+                    mlcVar.removeView(viewArr2[1]);
+                    mlcVar.G(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
                 }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(d68Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                mlcVar.T = null;
+                mlcVar.y(true);
+                clc clcVar = mlcVar.N;
+                if (clcVar != null) {
+                    clcVar.w.invalidate();
+                    mlcVar.N.w.k1();
+                    mlcVar.N.invalidate();
                 }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                nk7Var.a(canvas);
-                canvas.restoreToCount(save);
+                mlcVar.v();
+                mlcVar.K.e();
                 return;
-            }
-            nk7Var.a(canvas);
-            return;
+            case 1:
+                mlcVar.x = null;
+                View[] viewArr3 = mlcVar.e;
+                if (viewArr3[1] != null) {
+                    if (!mlcVar.G) {
+                        mlcVar.H();
+                    }
+                    mlcVar.h.put(mlcVar.f[1], viewArr3[1]);
+                    mlcVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                mlcVar.y = false;
+                mlcVar.J = false;
+                clc clcVar2 = mlcVar.N;
+                if (clcVar2 != null) {
+                    clcVar2.setEnabled(true);
+                }
+                mlcVar.y(false);
+                mlcVar.v();
+                mlcVar.K.e();
+                return;
+            case 2:
+                mlcVar.x = null;
+                View[] viewArr4 = mlcVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    mlcVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                mlcVar.y = false;
+                clc clcVar3 = mlcVar.N;
+                if (clcVar3 != null) {
+                    clcVar3.setEnabled(true);
+                    clc clcVar4 = mlcVar.N;
+                    clcVar4.K = false;
+                    clcVar4.a = 1.0f;
+                    clcVar4.w.k1();
+                    mlcVar.N.invalidate();
+                    return;
+                }
+                return;
+            default:
+                mlcVar.x = null;
+                View[] viewArr5 = mlcVar.e;
+                if (viewArr5[1] != null) {
+                    if (!mlcVar.G) {
+                        mlcVar.H();
+                    }
+                    mlcVar.h.put(mlcVar.f[1], viewArr5[1]);
+                    mlcVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                mlcVar.y = false;
+                mlcVar.J = false;
+                clc clcVar5 = mlcVar.N;
+                if (clcVar5 != null) {
+                    clcVar5.setEnabled(true);
+                }
+                mlcVar.y(false);
+                mlcVar.v();
+                mlcVar.K.e();
+                return;
         }
-        nk7Var.a(canvas);
     }
 }

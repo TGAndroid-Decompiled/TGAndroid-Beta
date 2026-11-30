@@ -1,133 +1,101 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.HandlerThread;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
 import java.util.ArrayList;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.TLRPC;
-public final class g11 implements m01 {
-    public final HandlerThread a;
-    public final Handler b;
-    public final i11 c;
-    public final x01 d;
-    public final NativeInstance e;
-    public final f11 f;
-    public final Object g = new Object();
-    public boolean h;
-    public final e11 i;
+import org.telegram.messenger.a;
+public abstract class g11 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public g11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, NativeInstance nativeInstance, f11 f11Var) {
-        this.e = nativeInstance;
-        this.f = f11Var;
-        HandlerThread handlerThread = new HandlerThread("BroadcastListener");
-        this.a = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        this.b = handler;
-        this.c = new i11(i, inputGroupCall, i2, false, new h50(handler, (byte) 0), null);
-        this.d = new x01(this, true);
-        this.i = new e11(nativeInstance);
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        c = "13.4.1";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    yc4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
+        }
     }
 
-    @Override
-    public final void b(t01 t01Var) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
             }
-            int i = t01Var.d;
-            if (i > 0 && !this.e.deliverListenerAudio(t01Var.a, t01Var.c, i)) {
-                c("segment " + t01Var.a + " was not queued");
-            }
-            ArrayList arrayList = t01Var.f;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                w01 w01Var = (w01) obj;
-                if (!this.i.a(t01Var.a, w01Var)) {
-                    this.e.deliverListenerVideo(t01Var.a, w01Var.d, w01Var.e);
+            bool = Boolean.valueOf(z);
+            k = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean b() {
+        cr8 cr8Var;
+        if (!di0.n) {
+            a.t();
+            a();
+            a.q();
+            if (di0.h().j() && (cr8Var = di0.l) != null) {
+                ArrayList arrayList = cr8Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = ((br8) obj).b.a;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        ar8 ar8Var = (ar8) obj2;
+                        for (String str : ce7.s1(pdc.t0).l4.I3.f) {
+                            if (Objects.equals(ar8Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
                 }
             }
+            return false;
         }
-    }
-
-    @Override
-    public final void c(String str) {
-        if (f21.a) {
-            fd4.b("[BroadcastListener] ".concat(str));
-        }
-    }
-
-    @Override
-    public final void e(d01 d01Var) {
-        this.c.b(d01Var);
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        f11 f11Var = this.f;
-        synchronized (this.g) {
-            z = this.h;
-        }
-        if (!z) {
-            f11Var.onRejoinRequested();
-        }
-    }
-
-    @Override
-    public final void g(long j, int i, long j2) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.e.playListenerAudio(j, j2 * 1000, i);
-            this.i.d(j, i, j2);
-        }
-    }
-
-    @Override
-    public final long h() {
-        return System.nanoTime() / 1000000;
-    }
-
-    @Override
-    public final wh i(q01 q01Var, p01 p01Var) {
-        return this.c.a(q01Var, new o(q01Var, p01Var, (byte) 28));
-    }
-
-    @Override
-    public final l01 j(Runnable runnable, long j) {
-        x30 x30Var = new x30(this, runnable, (byte) 27);
-        this.b.postDelayed(x30Var, Math.max(0L, j));
-        return new o(this, x30Var, (byte) 27);
-    }
-
-    public final void k() {
-        synchronized (this.g) {
-            this.h = true;
-        }
-        e11 e11Var = this.i;
-        e11Var.f = true;
-        ArrayList arrayList = new ArrayList(e11Var.b.keySet());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            e11Var.e((String) obj);
-        }
-        e11Var.e.clear();
-        this.b.post(new vs0(this, (byte) 10));
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void d(long j) {
+        return true;
     }
 }

@@ -47,7 +47,7 @@ public final class b0 extends FrameLayout {
         int i;
         float f;
         this.J = editorAlert;
-        this.b = hm.L(20.0f);
+        this.b = gl.M(20.0f);
         this.n = new EditTextBoldCursor[4];
         this.s = new float[]{0.0f, 0.0f, 1.0f};
         this.w = 1.0f;
@@ -55,7 +55,7 @@ public final class b0 extends FrameLayout {
         this.I = new DecelerateInterpolator();
         setWillNotDraw(false);
         this.e = new Paint(1);
-        this.f = b10.e(context, 2131231604);
+        this.f = b00.e(context, 2131231606);
         Paint paint = new Paint();
         this.c = paint;
         paint.setAntiAlias(true);
@@ -67,17 +67,17 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, dve.e(-2, -2, 49));
+        addView(linearLayout, que.e(-2, -2, 49));
         for (int i2 = 0; i2 < 4; i2++) {
             this.n[i2] = new EditTextBoldCursor(context);
             this.n[i2].setInputType(2);
             this.n[i2].setTextColor(-14606047);
             this.n[i2].setCursorColor(-14606047);
-            this.n[i2].setCursorSize(hm.L(20.0f));
+            this.n[i2].setCursorSize(gl.M(20.0f));
             this.n[i2].setCursorWidth(1.5f);
             this.n[i2].setTextSize(1, 18.0f);
             this.n[i2].setBackground(null);
-            asb.F(this.n[i2], brb.u5, brb.v5, brb.q7, null);
+            nrb.F(this.n[i2], pqb.u5, pqb.v5, pqb.q7, null);
             this.n[i2].setMaxLines(1);
             this.n[i2].setTag(Integer.valueOf(i2));
             this.n[i2].setGravity(17);
@@ -105,24 +105,24 @@ public final class b0 extends FrameLayout {
             } else {
                 f = 0.0f;
             }
-            linearLayout2.addView(editTextBoldCursor2, dve.k(0.0f, 0.0f, f, 0.0f, 55, 36));
+            linearLayout2.addView(editTextBoldCursor2, que.k(0.0f, 0.0f, f, 0.0f, 55, 36));
             this.n[i2].addTextChangedListener(new a0(this, i2));
-            this.n[i2].setOnEditorActionListener(new mi((byte) 5));
+            this.n[i2].setOnEditorActionListener(new lh((byte) 5));
         }
     }
 
     public final void a(Canvas canvas, int i, int i2, int i3) {
-        int L = hm.L(13.0f);
+        int M = gl.M(13.0f);
         Drawable drawable = this.f;
-        drawable.setBounds(i - L, i2 - L, i + L, L + i2);
+        drawable.setBounds(i - M, i2 - M, i + M, M + i2);
         drawable.draw(canvas);
         Paint paint = this.e;
         paint.setColor(-1);
         float f = i;
         float f2 = i2;
-        canvas.drawCircle(f, f2, hm.L(11.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(11.0f), paint);
         paint.setColor(i3);
-        canvas.drawCircle(f, f2, hm.L(9.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(9.0f), paint);
     }
 
     public final int b() {
@@ -169,14 +169,14 @@ public final class b0 extends FrameLayout {
         editorAlert.D1 = z;
         AnimatorSet animatorSet2 = new AnimatorSet();
         editorAlert.C1 = animatorSet2;
-        id idVar = editorAlert.Z;
-        ro roVar = to.d;
+        gc gcVar = editorAlert.Z;
+        pn pnVar = rn.d;
         if (z) {
             i = 0;
         } else {
             i = 51;
         }
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(idVar, roVar, i);
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(gcVar, pnVar, i);
         ViewGroup viewGroup = editorAlert.b;
         if (z) {
             f = 0.2f;
@@ -194,7 +194,7 @@ public final class b0 extends FrameLayout {
         char c;
         int i = this.b;
         int width = (getWidth() / 2) - (i << 1);
-        int height = (getHeight() / 2) - hm.L(8.0f);
+        int height = (getHeight() / 2) - gl.M(8.0f);
         Bitmap bitmap = this.h;
         int i2 = this.r;
         canvas.drawBitmap(bitmap, width - i2, height - i2, (Paint) null);
@@ -210,12 +210,12 @@ public final class b0 extends FrameLayout {
         int i3 = this.r;
         int i4 = width + i3 + i;
         int i5 = height - i3;
-        int L = hm.L(9.0f);
+        int M = gl.M(9.0f);
         int i6 = this.r << 1;
         LinearGradient linearGradient = this.y;
         if (linearGradient == null) {
             c = 2;
-            linearGradient = new LinearGradient(i4, i5, i4 + L, i5 + i6, new int[]{-16777216, Color.HSVToColor(fArr2)}, (float[]) null, Shader.TileMode.CLAMP);
+            linearGradient = new LinearGradient(i4, i5, i4 + M, i5 + i6, new int[]{-16777216, Color.HSVToColor(fArr2)}, (float[]) null, Shader.TileMode.CLAMP);
             this.y = linearGradient;
         } else {
             c = 2;
@@ -224,20 +224,20 @@ public final class b0 extends FrameLayout {
         paint.setShader(linearGradient);
         float f3 = i5;
         float f4 = i5 + i6;
-        canvas.drawRect(i4, f3, i4 + L, f4, paint);
-        int i7 = L / 2;
+        canvas.drawRect(i4, f3, i4 + M, f4, paint);
+        int i7 = M / 2;
         float f5 = i6;
         a(canvas, i4 + i7, (int) ((fArr[c] * f5) + f3), Color.HSVToColor(fArr));
         int i8 = i4 + (i << 1);
         LinearGradient linearGradient2 = this.E;
         if (linearGradient2 == null) {
             int HSVToColor = Color.HSVToColor(fArr2);
-            linearGradient2 = new LinearGradient(i8, f3, i8 + L, f4, new int[]{HSVToColor, HSVToColor & 16777215}, (float[]) null, Shader.TileMode.CLAMP);
+            linearGradient2 = new LinearGradient(i8, f3, i8 + M, f4, new int[]{HSVToColor, HSVToColor & 16777215}, (float[]) null, Shader.TileMode.CLAMP);
             this.E = linearGradient2;
         }
         paint.setShader(linearGradient2);
-        canvas.drawRect(i8, f3, L + i8, f4, paint);
-        a(canvas, i8 + i7, (int) te4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        canvas.drawRect(i8, f3, M + i8, f4, paint);
+        a(canvas, i8 + i7, (int) me4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override
@@ -249,7 +249,7 @@ public final class b0 extends FrameLayout {
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int d = b10.d(20.0f, (i / 2) - (this.b << 1), 1);
+        int d = b00.d(20.0f, (i / 2) - (this.b << 1), 1);
         this.r = d;
         int i5 = d << 1;
         int i6 = d << 1;

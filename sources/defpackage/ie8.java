@@ -1,81 +1,144 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
-public final class ie8 extends VideoPlayerRewinder {
-    public final PhotoViewer a;
+import org.telegram.ui.SecretMediaViewer;
+public final class ie8 extends te8 {
+    public final byte p0;
+    public final ap7 q0;
 
-    public ie8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public ie8(ap7 ap7Var, Context context, we8 we8Var, FrameLayout frameLayout, byte b) {
+        super(context, we8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = ap7Var;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        an4 an4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        xg8 xg8Var = photoViewer.V8;
-        if (xg8Var != null && (an4Var = xg8Var.e) != null) {
-            an4Var.I.d(false);
+    public final boolean D() {
+        switch (this.p0) {
+            case 0:
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
         }
     }
 
     @Override
-    public final void onRewindStart(boolean z) {
-        an4 an4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        xg8 xg8Var = photoViewer.V8;
-        if (xg8Var != null && (an4Var = xg8Var.e) != null) {
-            thc thcVar = an4Var.I;
-            thcVar.c(false);
-            thcVar.b(z2);
-            thcVar.d(true);
-            zc zcVar = an4Var.q;
-            if (zcVar != null) {
-                zcVar.invalidate();
-            }
-            tm4 tm4Var = an4Var.o;
-            if (tm4Var != null) {
-                tm4Var.invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        an4 an4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        xg8 xg8Var = photoViewer.V8;
-        if (xg8Var != null && (an4Var = xg8Var.e) != null) {
-            an4Var.I.e(0L);
-            if (z) {
-                an4Var.L = f;
-                zc zcVar = an4Var.q;
-                if (zcVar != null) {
-                    zcVar.invalidate();
+    public final void E() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    gl.e3(secretMediaViewer.q1, 3000L);
+                    return;
                 }
-                tm4 tm4Var = an4Var.o;
-                if (tm4Var != null) {
-                    tm4Var.invalidate();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void F() {
+        switch (this.p0) {
+            case 1:
+                gl.r(((SecretMediaViewer) this.q0).q1);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void G() {
+        boolean z;
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    secretMediaViewer.l(z, true);
+                    return;
                 }
-            }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                kd8[] kd8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    float f = 0.0f;
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (!z) {
+                        int b = kd8VarArr[0].b() + kd8VarArr[0].j;
+                        if (D()) {
+                            i = gl.m;
+                        } else {
+                            i = 0;
+                        }
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - gl.M(12.0f);
+                        if (top > gl.M(32.0f) + ((int) imageViewArr[0].getY())) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (top > b) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new la8(this, (byte) 6)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    kd8 kd8Var = kd8VarArr[0];
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    kd8Var.e(2, f, true);
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
         }
     }
 }

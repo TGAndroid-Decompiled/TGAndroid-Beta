@@ -1,31 +1,19 @@
 package defpackage;
-public final class vu2 implements Runnable {
-    public final byte a;
-    public final hv2 b;
 
-    public vu2(hv2 hv2Var, byte b) {
+import java.util.Comparator;
+public final class vu2 implements Comparator {
+    public final byte a;
+    public final ce7 b;
+    public final int c;
+
+    public vu2(ce7 ce7Var, int i, byte b) {
         this.a = b;
-        this.b = hv2Var;
+        this.b = ce7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hv2 hv2Var = this.b;
-        switch (b) {
-            case 0:
-                hv2Var.e0();
-                return;
-            case 1:
-                if (hv2Var.K) {
-                    hv2Var.d.d.requestFocus();
-                    hm.E3(hv2Var.d.d);
-                    return;
-                }
-                return;
-            default:
-                hv2Var.presentFragment(zv1.ha(hv2Var.I), true);
-                return;
-        }
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

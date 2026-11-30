@@ -1,46 +1,96 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class a0c extends t99 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public zzb e;
-    public int f;
-    public final b0c h;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.Window;
+import androidx.appcompat.widget.Toolbar;
+public final class a0c implements ia3 {
+    public Toolbar a;
+    public int b;
+    public View c;
+    public Drawable d;
+    public Drawable e;
+    public Drawable f;
+    public boolean g;
+    public CharSequence h;
+    public CharSequence i;
+    public CharSequence j;
+    public Window.Callback k;
+    public boolean l;
+    public b9 m;
+    public int n;
+    public Drawable o;
 
-    public a0c(b0c b0cVar) {
-        this.h = b0cVar;
-    }
-
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        ue5 ue5Var = (ue5) xa9Var.a;
-        String str2 = chat.title;
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final void a(int i) {
+        View view;
+        Toolbar toolbar = this.a;
+        int i2 = this.b ^ i;
+        this.b = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    b();
+                }
+                if ((this.b & 4) != 0) {
+                    Drawable drawable = this.f;
+                    if (drawable == null) {
+                        drawable = this.o;
+                    }
+                    toolbar.setNavigationIcon(drawable);
+                } else {
+                    toolbar.setNavigationIcon((Drawable) null);
+                }
+            }
+            if ((i2 & 3) != 0) {
+                c();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    toolbar.setTitle(this.h);
+                    toolbar.setSubtitle(this.i);
+                } else {
+                    toolbar.setTitle((CharSequence) null);
+                    toolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) != 0 && (view = this.c) != null) {
+                if ((i & 16) != 0) {
+                    toolbar.addView(view);
+                } else {
+                    toolbar.removeView(view);
+                }
+            }
         }
-        ue5Var.e(chat, str2, str, z);
-        ue5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
     }
 
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        return new xa9(new ue5(viewGroup.getContext(), 1, 0, false));
+    public final void b() {
+        if ((this.b & 4) != 0) {
+            boolean isEmpty = TextUtils.isEmpty(this.j);
+            Toolbar toolbar = this.a;
+            if (isEmpty) {
+                toolbar.setNavigationContentDescription(this.n);
+            } else {
+                toolbar.setNavigationContentDescription(this.j);
+            }
+        }
+    }
+
+    public final void c() {
+        Drawable drawable;
+        int i = this.b;
+        if ((i & 2) != 0) {
+            if ((i & 1) != 0) {
+                drawable = this.e;
+                if (drawable == null) {
+                    drawable = this.d;
+                }
+            } else {
+                drawable = this.d;
+            }
+        } else {
+            drawable = null;
+        }
+        this.a.setLogo(drawable);
     }
 }

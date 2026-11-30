@@ -1,38 +1,15 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ji5 extends yi2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class ji5 implements dh4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
 
-    @Override
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + 16384) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, 16384);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            wje.a(this.r);
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.w = true;
+    public ji5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
     }
 }

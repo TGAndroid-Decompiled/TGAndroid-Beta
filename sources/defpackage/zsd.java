@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class zsd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return xk1.b[c];
+public final class zsd implements us7 {
+    public static final zsd a = new Object();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return (byte) 0;
+        throw new ClassCastException();
     }
 }

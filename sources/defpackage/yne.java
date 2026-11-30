@@ -1,27 +1,17 @@
 package defpackage;
+public final class yne implements us7 {
+    public static final yne a = new Object();
 
-import java.io.Serializable;
-public abstract class yne {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (int i = 0; i < bArr.length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
     }
 
-    public static long[] b(Serializable serializable) {
-        if (serializable instanceof int[]) {
-            int[] iArr = (int[]) serializable;
-            long[] jArr = new long[iArr.length];
-            for (int i = 0; i < iArr.length; i++) {
-                jArr[i] = iArr[i];
-            }
-            return jArr;
-        } else if (serializable instanceof long[]) {
-            return (long[]) serializable;
-        } else {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

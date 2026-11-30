@@ -1,218 +1,84 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class zgd extends AbstractCollection implements Serializable {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class zgd implements Parcelable.Creator {
     public final byte a;
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public zgd(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zgd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
     @Override
-    public final void clear() {
+    public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                throw new UnsupportedOperationException();
+                return new o33[i];
             case 1:
-                throw new UnsupportedOperationException();
+                return new h09[i];
             case 2:
-                throw new UnsupportedOperationException();
+                return new i09[i];
+            case 3:
+                return new chd[i];
+            case 4:
+                return new ihd[i];
+            case 5:
+                return new zf9[i];
+            case 6:
+                return new rhd[i];
+            case 7:
+                return new xhd[i];
+            case 8:
+                return new pwb[i];
+            case 9:
+                return new rwb[i];
+            case 10:
+                return new dy[i];
+            case 11:
+                return new UserAddress[i];
+            case 12:
+                return new v54[i];
+            case 13:
+                return new icd[i];
+            case 14:
+                return new ze0[i];
+            case 15:
+                return new lcd[i];
+            case 16:
+                return new qcd[i];
+            case 17:
+                return new vud[i];
+            case 18:
+                return new j94[i];
+            case 19:
+                return new z9[i];
+            case 20:
+                return new kec[i];
+            case 21:
+                return new lec[i];
+            case 22:
+                return new nfc[i];
+            case 23:
+                return new ofc[i];
+            case 24:
+                return new jkd[i];
+            case 25:
+                return new cmd[i];
+            case 26:
+                return new h36[i];
+            case 27:
+                return new gnd[i];
+            case 28:
+                return new MediaError[i];
             default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int j() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public Object[] k() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, j(), i(), objArr.getClass());
-                    }
-                } else if (length > size) {
-                    objArr[size] = null;
-                }
-                h(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] k2 = k();
-                    if (k2 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
-                    } else {
-                        return Arrays.copyOfRange(k2, j(), i(), objArr.getClass());
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                h(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] k3 = k();
-                    if (k3 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
-                    } else {
-                        return Arrays.copyOfRange(k3, j(), i(), objArr.getClass());
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                h(objArr);
-                return objArr;
-            default:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] k4 = k();
-                    if (k4 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
-                    } else {
-                        return Arrays.copyOfRange(k4, j(), i(), objArr.getClass());
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                h(objArr);
-                return objArr;
-        }
-    }
-
-    @Override
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            default:
-                return toArray(e);
+                return new MediaInfo[i];
         }
     }
 }

@@ -1,62 +1,96 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-public interface qm5 {
-    e getBackgroundFragment();
+import j$.util.Objects;
+public final class qm5 implements ah7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+    public final int f;
 
-    my0 getBottomSheet();
+    public qm5(int i, String str, String str2, String str3, boolean z, int i2) {
+        boolean z2;
+        if (i2 != -1 && i2 <= 0) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        yye.f(z2);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
+    }
 
-    List getFragmentStack();
+    public static defpackage.qm5 d(java.util.Map r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm5.d(java.util.Map):qm5");
+    }
 
-    e getLastFragment();
+    @Override
+    public final ip4 a() {
+        return null;
+    }
 
-    s57 getMessageDrawableOutMediaStart();
+    @Override
+    public final void b(pu6 pu6Var) {
+        String str = this.c;
+        if (str != null) {
+            pu6Var.H = str;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            pu6Var.F = str2;
+        }
+    }
 
-    s57 getMessageDrawableOutStart();
+    @Override
+    public final byte[] c() {
+        return null;
+    }
 
-    FrameLayout getOverlayContainerView();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && qm5.class == obj.getClass()) {
+            qm5 qm5Var = (qm5) obj;
+            if (this.a == qm5Var.a && Objects.equals(this.b, qm5Var.b) && Objects.equals(this.c, qm5Var.c) && Objects.equals(this.d, qm5Var.d) && this.e == qm5Var.e && this.f == qm5Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    Activity getParentActivity();
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3 = (527 + this.a) * 31;
+        int i4 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i5 = (i3 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i6 = (i5 + i2) * 31;
+        String str3 = this.d;
+        if (str3 != null) {
+            i4 = str3.hashCode();
+        }
+        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
 
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(mm5 mm5Var);
-
-    void setDrawerLayoutContainer(ls3 ls3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    }
 }

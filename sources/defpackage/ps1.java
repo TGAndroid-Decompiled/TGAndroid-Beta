@@ -1,76 +1,160 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class ps1 extends kw1 {
-    public hg0 e;
-    public int f;
-    public final boolean h;
-    public final zv1 n;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ProfileActivity;
+public final class ps1 extends qoa {
+    public final byte N0;
+    public final Object O0;
 
-    public ps1(zv1 zv1Var, Context context, boolean z) {
+    public ps1(Context context, AtomicReference atomicReference) {
         super(context);
-        this.n = zv1Var;
-        this.h = z;
+        this.N0 = (byte) 1;
+        this.O0 = atomicReference;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(brb.nf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        brb.F1(drawable, 436207615 & themedColor, true);
+    public final boolean k(CharSequence charSequence) {
+        qoa qoaVar;
+        switch (this.N0) {
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) this.O0;
+                if (atomicReference != null && (qoaVar = (qoa) atomicReference.get()) != null) {
+                    qoaVar.k(charSequence);
+                }
+                return l(charSequence, false);
+            default:
+                return super.k(charSequence);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.N0) {
+            case 2:
+                super.onAttachedToWindow();
+                ((e68) this.O0).s.a();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.N0) {
+            case 2:
+                super.onDetachedFromWindow();
+                ((e68) this.O0).s.b();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.N0) {
+            case 3:
+                int rightDrawableX = getRightDrawableX();
+                super.onDraw(canvas);
+                if (rightDrawableX != getRightDrawableX()) {
+                    ((ProfileActivity) this.O0).J3();
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.N0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.O0;
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (isFocusable()) {
+                    if (profileActivity.h != null || profileActivity.n != null) {
+                        StringBuilder sb = new StringBuilder(getText());
+                        if (profileActivity.n != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.n);
+                        }
+                        if (profileActivity.h != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.h);
+                        }
+                        accessibilityNodeInfo.setText(sb);
+                        return;
                     }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        switch (this.N0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.O0;
+                profileActivity.J5 = i;
+                super.setTextColor(en2.f(profileActivity.G5, i, pqb.v0(pqb.G6, profileActivity.A0)));
+                return;
+            default:
+                super.setTextColor(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        qoa qoaVar;
+        byte b = this.N0;
+        Object obj = this.O0;
+        switch (b) {
+            case 0:
+                super.setTranslationY(f);
+                cv1 cv1Var = (cv1) obj;
+                if (this == cv1Var.S2[0] && cv1Var.W2[1] != null) {
+                    if (cv1Var.c5 && f < 0.0f) {
+                        cv1Var.O2.setTranslationY(f / 2.0f);
+                        return;
+                    } else {
+                        cv1Var.O2.setTranslationY(0.0f);
                         return;
                     }
                 }
-            }
-            if (this.h) {
-                i = hm.L(4.0f);
-            } else {
-                i = 0;
-            }
-            int i2 = i;
-            hg0 W = brb.W(hm.L(19.0f), themedColor & 436207615, i2, hm.L(3.0f), 0, hm.L(3.0f));
-            this.e = W;
-            setBackground(W);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
+                return;
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) obj;
+                if (atomicReference != null && (qoaVar = (qoa) atomicReference.get()) != null) {
+                    qoaVar.setTranslationY(f);
+                }
+                super.setTranslationY(f);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
         }
     }
 
-    @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = hm.L(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            textView.setMaxWidth(i);
-        }
+    public ps1(byte b, Context context, Object obj) {
+        super(context);
+        this.N0 = b;
+        this.O0 = obj;
     }
 }

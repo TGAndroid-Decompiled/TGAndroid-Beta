@@ -1,17 +1,20 @@
 package defpackage;
-public final class j85 extends hd3 {
-    public final db5 F;
 
-    public j85(db5 db5Var) {
-        this.F = db5Var;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class j85 extends View {
+    public final ha5 a;
+
+    public j85(ha5 ha5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = ha5Var;
     }
 
     @Override
-    public final void P(xa9 xa9Var) {
-        db5 db5Var = this.F;
-        db5Var.J1.invalidate();
-        db5Var.T3.invalidate();
-        db5Var.b.invalidate();
-        db5Var.G1();
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.J0();
+        }
     }
 }

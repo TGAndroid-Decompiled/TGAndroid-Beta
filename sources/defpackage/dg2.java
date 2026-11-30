@@ -1,65 +1,13 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class dg2 implements RequestDelegate {
-    public final byte a;
+public interface dg2 {
+    void a(TLRPC.User user);
 
-    public dg2(byte b) {
-        this.a = b;
-    }
+    void b(long j);
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 2:
-                hm.c3(new tj1(tL_error, (byte) 1));
-                return;
-            case 3:
-                hm.c3(new ga7(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.e7;
-                return;
-            case 5:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 6:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 7:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 8:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 9:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 10:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 11:
-                hm.c3(new kd((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                return;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                return;
-        }
-    }
+    void c(long j, TLObject tLObject);
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
-    }
+    void d(long j);
 }

@@ -59,12 +59,12 @@ public class CheckBox extends View {
             paint5.setColor(-1);
             L.setStyle(style);
         }
-        K.setStrokeWidth(hm.L(28.0f));
-        L.setStrokeWidth(hm.L(2.0f));
+        K.setStrokeWidth(gl.M(28.0f));
+        L.setStrokeWidth(gl.M(2.0f));
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
-        textPaint.setTextSize(hm.L(18.0f));
-        textPaint.setTypeface(hm.o());
+        textPaint.setTextSize(gl.M(18.0f));
+        textPaint.setTypeface(gl.o());
         this.a = context.getResources().getDrawable(i).mutate();
     }
 
@@ -85,7 +85,7 @@ public class CheckBox extends View {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.s = ofFloat;
-            ofFloat.addListener(new c91(this, (byte) 29));
+            ofFloat.addListener(new lb1(this, (byte) 27));
             this.s.setDuration(300L);
             this.s.start();
             return;
@@ -186,7 +186,7 @@ public class CheckBox extends View {
     public void setSize(int i) {
         this.E = i;
         if (i == 40) {
-            this.b.setTextSize(hm.L(24.0f));
+            this.b.setTextSize(gl.M(24.0f));
         }
     }
 
@@ -199,12 +199,12 @@ public class CheckBox extends View {
         super.setVisibility(i);
         if (i == 0 && this.c == null) {
             try {
-                int L2 = hm.L(this.E);
-                int L3 = hm.L(this.E);
+                int M = gl.M(this.E);
+                int M2 = gl.M(this.E);
                 Bitmap.Config config = Bitmap.Config.ARGB_4444;
-                this.c = Bitmap.createBitmap(L2, L3, config);
+                this.c = Bitmap.createBitmap(M, M2, config);
                 this.e = new Canvas(this.c);
-                this.d = Bitmap.createBitmap(hm.L(this.E), hm.L(this.E), config);
+                this.d = Bitmap.createBitmap(gl.M(this.E), gl.M(this.E), config);
                 this.f = new Canvas(this.d);
             } catch (Throwable unused) {
             }

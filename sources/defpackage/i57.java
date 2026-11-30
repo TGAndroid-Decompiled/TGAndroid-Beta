@@ -1,15 +1,314 @@
 package defpackage;
-public final class i57 {
-    public final kt4 a;
-    public final br2 b;
-    public final c3b c;
-    public final sy2 d;
 
-    public i57(kt4 kt4Var, br2 br2Var, c3b c3bVar, sy2 sy2Var) {
-        sy2Var.getClass();
-        this.a = kt4Var;
-        this.b = br2Var;
-        this.c = c3bVar;
-        this.d = sy2Var;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.util.SparseIntArray;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class i57 extends q44 {
+    public int A0;
+    public int B0;
+    public boolean C0;
+    public boolean D0;
+    public final SparseIntArray E0;
+    public final g57 F0;
+    public y47 G0;
+    public y47 H0;
+    public y47 I0;
+    public y47 J0;
+    public y47 K0;
+    public y47 L0;
+    public y47 M0;
+    public y47 N0;
+    public final a57 s0;
+    public final b57 t0;
+    public final ArrayList u0;
+    public final t57 v0;
+    public boolean w0;
+    public boolean x0;
+    public TextureView y0;
+    public boolean z0;
+
+    public i57(Context context, PointF pointF, ArrayList arrayList, tl0 tl0Var, boolean z, n00 n00Var) {
+        super(context, pointF);
+        vu4 vu4Var;
+        TLRPC.Message message;
+        TLRPC.Message tL_messageService;
+        Boolean C;
+        TLRPC.MessageFwdHeader messageFwdHeader;
+        TLRPC.Peer peer;
+        this.u0 = new ArrayList();
+        this.A0 = 1;
+        this.B0 = 1;
+        this.C0 = true;
+        this.D0 = pqb.I.o();
+        this.E0 = new SparseIntArray();
+        ry7 ry7Var = (ry7) this;
+        this.F0 = new g57(ry7Var);
+        setRotation(0.0f);
+        setScale(1.0f);
+        for (int i = 0; i < arrayList.size(); i++) {
+            y57 y57Var = (y57) arrayList.get(i);
+            TLRPC.Message message2 = y57Var.k;
+            int i2 = message2.date;
+            if (message2 instanceof TLRPC.TL_message) {
+                tL_messageService = new TLRPC.TL_message();
+            } else if (message2 instanceof TLRPC.TL_messageService) {
+                tL_messageService = new TLRPC.TL_messageService();
+            } else {
+                message = message2;
+                C = rab.C(y57Var);
+                if (C != null && C.booleanValue() && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
+                    message.from_id = peer;
+                    message.peer_id = peer;
+                    message.flags &= -5;
+                    message.fwd_from = null;
+                }
+                message.voiceTranscriptionOpen = false;
+                int i3 = y57Var.K1;
+                y57 y57Var2 = new y57(i3, message, y57Var.C, ce7.s1(i3).d, ce7.s1(y57Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
+                y57Var2.K5();
+                this.u0.add(y57Var2);
+            }
+            tL_messageService.id = message2.id;
+            tL_messageService.from_id = message2.from_id;
+            tL_messageService.peer_id = message2.peer_id;
+            tL_messageService.date = message2.date;
+            tL_messageService.expire_date = message2.expire_date;
+            tL_messageService.action = message2.action;
+            tL_messageService.message = message2.message;
+            tL_messageService.media = message2.media;
+            tL_messageService.flags = message2.flags;
+            tL_messageService.flags2 = message2.flags2;
+            tL_messageService.rich_message = message2.rich_message;
+            tL_messageService.translatedRichMessage = message2.translatedRichMessage;
+            tL_messageService.mentioned = message2.mentioned;
+            tL_messageService.media_unread = message2.media_unread;
+            tL_messageService.out = message2.out;
+            tL_messageService.unread = message2.unread;
+            tL_messageService.entities = message2.entities;
+            tL_messageService.via_bot_name = message2.via_bot_name;
+            tL_messageService.reply_markup = message2.reply_markup;
+            tL_messageService.views = message2.views;
+            tL_messageService.forwards = message2.forwards;
+            tL_messageService.replies = message2.replies;
+            tL_messageService.edit_date = message2.edit_date;
+            tL_messageService.silent = message2.silent;
+            tL_messageService.post = message2.post;
+            tL_messageService.from_scheduled = message2.from_scheduled;
+            tL_messageService.legacy = message2.legacy;
+            tL_messageService.edit_hide = message2.edit_hide;
+            tL_messageService.pinned = message2.pinned;
+            tL_messageService.fwd_from = message2.fwd_from;
+            tL_messageService.via_bot_id = message2.via_bot_id;
+            tL_messageService.reply_to = message2.reply_to;
+            tL_messageService.post_author = message2.post_author;
+            tL_messageService.grouped_id = message2.grouped_id;
+            tL_messageService.reactions = message2.reactions;
+            tL_messageService.restriction_reason = message2.restriction_reason;
+            tL_messageService.ttl_period = message2.ttl_period;
+            tL_messageService.noforwards = message2.noforwards;
+            tL_messageService.invert_media = message2.invert_media;
+            tL_messageService.send_state = message2.send_state;
+            tL_messageService.fwd_msg_id = message2.fwd_msg_id;
+            tL_messageService.attachPath = message2.attachPath;
+            tL_messageService.params = message2.params;
+            tL_messageService.random_id = message2.random_id;
+            tL_messageService.local_id = message2.local_id;
+            tL_messageService.dialog_id = message2.dialog_id;
+            tL_messageService.ttl = message2.ttl;
+            tL_messageService.destroyTime = message2.destroyTime;
+            tL_messageService.destroyTimeMillis = message2.destroyTimeMillis;
+            tL_messageService.layer = message2.layer;
+            tL_messageService.seq_in = message2.seq_in;
+            tL_messageService.seq_out = message2.seq_out;
+            tL_messageService.with_my_score = message2.with_my_score;
+            tL_messageService.replyMessage = message2.replyMessage;
+            tL_messageService.reqId = message2.reqId;
+            tL_messageService.realId = message2.realId;
+            tL_messageService.stickerVerified = message2.stickerVerified;
+            tL_messageService.isThreadMessage = message2.isThreadMessage;
+            tL_messageService.voiceTranscription = message2.voiceTranscription;
+            tL_messageService.voiceTranscriptionOpen = message2.voiceTranscriptionOpen;
+            tL_messageService.voiceTranscriptionRated = message2.voiceTranscriptionRated;
+            tL_messageService.voiceTranscriptionFinal = message2.voiceTranscriptionFinal;
+            tL_messageService.voiceTranscriptionForce = message2.voiceTranscriptionForce;
+            tL_messageService.voiceTranscriptionId = message2.voiceTranscriptionId;
+            tL_messageService.premiumEffectWasPlayed = message2.premiumEffectWasPlayed;
+            tL_messageService.originalLanguage = message2.originalLanguage;
+            tL_messageService.translatedToLanguage = message2.translatedToLanguage;
+            tL_messageService.translatedText = message2.translatedText;
+            tL_messageService.replyStory = message2.replyStory;
+            message = tL_messageService;
+            C = rab.C(y57Var);
+            if (C != null) {
+                message.from_id = peer;
+                message.peer_id = peer;
+                message.flags &= -5;
+                message.fwd_from = null;
+            }
+            message.voiceTranscriptionOpen = false;
+            int i32 = y57Var.K1;
+            y57 y57Var22 = new y57(i32, message, y57Var.C, ce7.s1(i32).d, ce7.s1(y57Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
+            y57Var22.K5();
+            this.u0.add(y57Var22);
+        }
+        this.v0 = null;
+        if (this.u0.size() > 1) {
+            t57 t57Var = new t57();
+            this.v0 = t57Var;
+            t57Var.d.addAll(this.u0);
+            t57Var.a = ((y57) this.u0.get(0)).c1();
+            t57Var.a();
+        }
+        a57 a57Var = new a57(ry7Var, context);
+        this.s0 = a57Var;
+        addView(a57Var, que.c(-1.0f, -1));
+        b57 b57Var = new b57(ry7Var, context, this.F0);
+        this.t0 = b57Var;
+        b57Var.setAdapter(new e57(ry7Var, context, tl0Var, n00Var, z));
+        f57 f57Var = new f57(ry7Var, (byte) 0);
+        f57Var.O = new cr1(ry7Var, (byte) 8);
+        b57Var.setLayoutManager(f57Var);
+        b57Var.i(new dr1((byte) 8));
+        a57Var.addView(b57Var, que.c(-1.0f, -1));
+        if (n00Var != null && n00Var.g) {
+            ik3 ik3Var = new ik3(ry7Var, (byte) 26);
+            vu4 vu4Var2 = new vu4(ry7Var, (byte) 17);
+            n00Var.b = ik3Var;
+            n00Var.c = vu4Var2;
+            TextureView textureView = (TextureView) n00Var.a;
+            if (textureView != null) {
+                ik3Var.a(textureView);
+            }
+            if (n00Var.d && (vu4Var = (vu4) n00Var.c) != null) {
+                vu4Var.a(Integer.valueOf(n00Var.e), Integer.valueOf(n00Var.f));
+            }
+        }
+        k();
+    }
+
+    public ec2 getCell() {
+        b57 b57Var = this.t0;
+        if (b57Var != null) {
+            for (int i = 0; i < b57Var.getChildCount(); i++) {
+                if (b57Var.getChildAt(i) instanceof ec2) {
+                    return (ec2) b57Var.getChildAt(i);
+                }
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final p44 a() {
+        return new h57(this, getContext());
+    }
+
+    @Override
+    public float getBounceScale() {
+        return 0.02f;
+    }
+
+    @Override
+    public i89 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        return new i89(((getPositionX() * scaleX) - (((getScale() * getMeasuredWidth()) / 2.0f) * scaleX)) - gl.M(35.5f), ((getPositionY() * scaleX) - (((getScale() * getMeasuredHeight()) / 2.0f) * scaleX)) - gl.M(35.5f), (getScale() * getMeasuredWidth() * scaleX) + gl.M(71.0f), (getScale() * getMeasuredHeight() * scaleX) + gl.M(71.0f));
+    }
+
+    @Override
+    public final void k() {
+        setX(getPositionX() - (getMeasuredWidth() / 2.0f));
+        setY(getPositionY() - (getMeasuredHeight() / 2.0f));
+        m();
+        if (this.x0) {
+            s();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i57.onMeasure(int, int):void");
+    }
+
+    public final float r(RectF rectF) {
+        float y;
+        float f;
+        float f2;
+        float M;
+        float f3 = 2.1474836E9f;
+        float f4 = -2.1474836E9f;
+        int i = 0;
+        float f5 = 2.1474836E9f;
+        float f6 = -2.1474836E9f;
+        while (true) {
+            b57 b57Var = this.t0;
+            if (i < b57Var.getChildCount()) {
+                View childAt = b57Var.getChildAt(i);
+                boolean z = childAt instanceof ec2;
+                a57 a57Var = this.s0;
+                if (z) {
+                    ec2 ec2Var = (ec2) childAt;
+                    if (ec2Var.getMessageObject() != null && ec2Var.getMessageObject().g4() && ec2Var.getPhotoImage() != null) {
+                        f = ec2Var.getX() + a57Var.getX() + ec2Var.getPhotoImage().L0;
+                        f2 = ec2Var.getPhotoImage().w() + ec2Var.getX() + a57Var.getX();
+                        M = ec2Var.getY() + a57Var.getY() + ec2Var.getPhotoImage().M0;
+                        y = ec2Var.getPhotoImage().x() + ec2Var.getY() + a57Var.getY();
+                    } else {
+                        float x = childAt.getX() + a57Var.getX() + ec2Var.getBackgroundDrawableLeft() + gl.M(1.0f);
+                        if (this.v0 == null) {
+                            x += gl.M(8.0f);
+                        }
+                        float x2 = ((childAt.getX() + a57Var.getX()) + ec2Var.getBackgroundDrawableRight()) - gl.M(1.66f);
+                        float y2 = childAt.getY() + a57Var.getY() + ec2Var.getBackgroundDrawableTop();
+                        y = ((childAt.getY() + a57Var.getY()) + ec2Var.getBackgroundDrawableBottom()) - gl.M(1.0f);
+                        f = x;
+                        f2 = x2;
+                        M = gl.M(2.0f) + y2;
+                    }
+                    f3 = Math.min(Math.min(f3, f), f2);
+                    f6 = Math.max(Math.max(f6, f), f2);
+                    f5 = Math.min(Math.min(f5, M), y);
+                    f4 = Math.max(Math.max(f4, M), y);
+                } else if (childAt instanceof fl1) {
+                    fl1 fl1Var = (fl1) childAt;
+                    if (fl1Var.T()) {
+                        float x3 = fl1Var.getX() + a57Var.getX() + fl1Var.getBoundsLeft();
+                        float x4 = fl1Var.getX() + a57Var.getX() + fl1Var.getBoundsRight();
+                        float y3 = fl1Var.getY() + a57Var.getY();
+                        float y4 = fl1Var.getY() + a57Var.getY() + fl1Var.getMeasuredHeight();
+                        f3 = Math.min(Math.min(f3, x3), x4);
+                        f6 = Math.max(Math.max(f6, x3), x4);
+                        f5 = Math.min(Math.min(f5, y3), y4);
+                        f4 = Math.max(Math.max(f4, y3), y4);
+                    }
+                }
+                i++;
+            } else {
+                rectF.set(f3, f5, f6, f4);
+                return gl.M(kha.U0);
+            }
+        }
+    }
+
+    public final void s() {
+        b57 b57Var = this.t0;
+        b57Var.invalidate();
+        for (int i = 0; i < b57Var.getChildCount(); i++) {
+            b57Var.getChildAt(i).invalidate();
+        }
+    }
+
+    public void setupTheme(defpackage.rab r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i57.setupTheme(rab):void");
     }
 }

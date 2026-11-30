@@ -1,17 +1,9 @@
 package defpackage;
-public final class g2f implements et7 {
-    public static final g2f a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class g2f {
+    public static String a(String str) {
+        if (!"null".equals(str) && !"".equals(str)) {
+            return str;
         }
-        throw new ClassCastException();
+        return null;
     }
 }

@@ -1,155 +1,75 @@
 package defpackage;
+public final class lx implements ye3 {
+    public final char a;
 
-import android.view.View;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class lx implements lf8 {
-    public final TLRPC.WebPage a;
-    public final List b;
-    public final o c;
-
-    public lx(o oVar, TLRPC.WebPage webPage, List list) {
-        this.c = oVar;
-        this.a = webPage;
-        this.b = list;
-    }
-
-    @Override
-    public final boolean a(int i) {
-        if (i < this.b.size() && i >= 0 && dy.g(this.a, get(i))) {
-            return true;
+    public lx(byte b) {
+        this('*');
+        switch (b) {
+            case 1:
+                this('_');
+                return;
+            default:
+                return;
         }
-        return false;
     }
 
     @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize w;
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                TLRPC.Photo e = dy.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (w = ad4.w(e.sizes, hm.Y0(false), false, null, false)) != null) {
-                    return dy.c(w);
-                }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = dy.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                return dy.c(a);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = ad4.w(((TLRPC.Photo) d).sizes, hm.Y0(false), false, null, false);
-        }
-        return ad4.r(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                return dy.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-            }
-            if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return dy.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !dy.g(this.a, get(i))) {
-            ey eyVar = this.c.v0[0].c;
-            TL_iv.PageBlock pageBlock = get(i);
-            eyVar.getClass();
-            if (ey.I(pageBlock) == 5) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize w;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize w2 = ad4.w(((TLRPC.Photo) tLObject).sizes, hm.Y0(false), false, null, false);
-            if (w2 != null) {
-                int i = w2.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return w2;
-            }
-            iArr[0] = -1;
-            return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (w = ad4.w(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
-            return null;
+    public final void a(fnb fnbVar, fnb fnbVar2, int i) {
+        y24 y24Var;
+        String.valueOf(this.a);
+        if (i == 1) {
+            y24Var = new y24((byte) 0);
         } else {
-            int i2 = w.size;
-            iArr[0] = i2;
-            if (i2 == 0) {
-                iArr[0] = -1;
-            }
-            return w;
+            y24Var = new y24((byte) 3);
+        }
+        for (dk6 dk6Var = (dk6) fnbVar.f; dk6Var != null && dk6Var != fnbVar2; dk6Var = (dk6) dk6Var.f) {
+            y24Var.b(dk6Var);
+        }
+        y24Var.g();
+        dk6 dk6Var2 = (dk6) fnbVar.f;
+        y24Var.f = dk6Var2;
+        if (dk6Var2 != null) {
+            dk6Var2.e = y24Var;
+        }
+        y24Var.e = fnbVar;
+        fnbVar.f = y24Var;
+        dk6 dk6Var3 = (dk6) fnbVar.b;
+        y24Var.b = dk6Var3;
+        if (((dk6) y24Var.f) == null) {
+            dk6Var3.d = y24Var;
         }
     }
 
     @Override
-    public final Object g() {
+    public final char b() {
         return this.a;
     }
 
     @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
+    public final int c() {
+        return 1;
     }
 
     @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        o oVar = this.c;
-        int childCount = oVar.v0[0].b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = oVar.v0[0].b.getChildAt(i);
-            if (childAt instanceof pw) {
-                pw pwVar = (pw) childAt;
-                int indexOf = pwVar.e.items.indexOf(pageBlock);
-                if (indexOf != -1) {
-                    pwVar.b.x(indexOf, false);
-                    return;
-                }
+    public final int d(xe3 xe3Var, xe3 xe3Var2) {
+        if (xe3Var.d || xe3Var2.c) {
+            int i = xe3Var2.h;
+            if (i % 3 != 0 && (xe3Var.h + i) % 3 == 0) {
+                return 0;
             }
         }
+        if (xe3Var.g >= 2 && xe3Var2.g >= 2) {
+            return 2;
+        }
+        return 1;
     }
 
     @Override
-    public final java.lang.CharSequence i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx.i(int):java.lang.CharSequence");
+    public final char e() {
+        return this.a;
     }
 
-    @Override
-    public final int j() {
-        return this.b.size();
+    public lx(char c) {
+        this.a = c;
     }
 }

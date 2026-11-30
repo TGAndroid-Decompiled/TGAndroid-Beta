@@ -1,463 +1,149 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ll6 extends FrameLayout implements tqb {
-    public TLRPC.FileLocation E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public int J;
-    public final byte K;
-    public int L;
-    public kl6 M;
-    public final int N;
-    public final n9b O;
-    public boolean P;
-    public final jl6 a;
-    public final yoa b;
-    public final yoa c;
-    public final wqb d;
-    public final rc0 e;
-    public final ImageView f;
-    public ImageView h;
-    public TLObject n;
-    public TL_stories.StoryItem r;
-    public CharSequence s;
-    public CharSequence w;
-    public String x;
-    public int y;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class ll6 extends LinkedHashMap {
+    public static final ll6 b;
+    public boolean a = true;
 
-    public ll6(Context context, int i, int i2, boolean z, wqb wqbVar) {
-        super(context);
-        int i3;
-        float f;
-        int i4;
-        int i5;
-        float f2;
-        int i6;
-        int i7;
-        float f3;
-        this.L = -1;
-        this.N = aec.t0;
-        this.O = new n9b(null, false);
-        this.d = wqbVar;
-        this.I = brb.v0(brb.y6, wqbVar);
-        this.J = brb.v0(brb.n6, wqbVar);
-        this.K = i2;
-        this.e = new rc0((wqb) null);
-        jl6 jl6Var = new jl6(this, context, wqbVar);
-        this.a = jl6Var;
-        jl6Var.setRoundRadius(hm.L(23.0f));
-        boolean z2 = nd6.a0;
-        if (z2) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i8 = i3 | 48;
-        if (z2) {
-            f = 0.0f;
-        } else {
-            f = i + 7;
-        }
-        addView(jl6Var, dve.d(46, 46.0f, i8, f, 8.0f, z2 ? i + 7 : 0.0f, 0.0f));
-        yoa yoaVar = new yoa(context);
-        this.b = yoaVar;
-        asb.W(yoaVar, brb.G6, wqbVar);
-        yoaVar.setTextSize(17);
-        yoaVar.setTypeface(hm.o());
-        if (nd6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        yoaVar.setGravity(i4 | 48);
-        boolean z3 = nd6.a0;
-        if (z3) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        int i9 = i5 | 48;
-        if (z3) {
-            f2 = 46.0f;
-        } else {
-            f2 = i2 + 68;
-        }
-        addView(yoaVar, dve.d(-1, 20.0f, i9, f2, 11.5f, z3 ? i2 + 68 : 46.0f, 0.0f));
-        op7.i(yoaVar);
-        yoa yoaVar2 = new yoa(context);
-        this.c = yoaVar2;
-        yoaVar2.setTextSize(14);
-        if (nd6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        yoaVar2.setGravity(i6 | 48);
-        boolean z4 = nd6.a0;
-        if (z4) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        int i10 = i7 | 48;
-        if (z4) {
-            f3 = 28.0f;
-        } else {
-            f3 = i2 + 68;
-        }
-        addView(yoaVar2, dve.d(-1, 20.0f, i10, f3, 34.5f, z4 ? i2 + 68 : 28.0f, 0.0f));
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.f = imageView;
-            imageView.setFocusable(false);
-            int i11 = brb.Mi;
-            hg0 f0 = brb.f0(brb.v0(i11, wqbVar), 1, -1);
-            wrb M = asb.M(i11);
-            imageView.setBackground(f0);
-            asb.j(imageView, f0, null, M, wqbVar);
-            imageView.setImageResource(2131231248);
-            asb.s(imageView, brb.Li, wqbVar, PorterDuff.Mode.MULTIPLY);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, dve.e(60, 64, (nd6.a0 ? 3 : 5) | 48));
-            imageView.setOnClickListener(new fc5(this, (byte) 25));
-            imageView.setContentDescription(nd6.M0(2131754735, null));
-        }
-    }
-
-    public final void a() {
-        this.a.getImageReceiver().c();
+    static {
+        ll6 ll6Var = new ll6();
+        b = ll6Var;
+        ll6Var.a = false;
     }
 
     public final void b() {
-        if (!this.P) {
-            int i = brb.y6;
-            wqb wqbVar = this.d;
-            int v0 = brb.v0(i, wqbVar);
-            int v02 = brb.v0(brb.n6, wqbVar);
-            if (v0 == this.I && v02 == this.J) {
-                return;
-            }
-            yoa yoaVar = this.c;
-            if (yoaVar != null) {
-                int textColor = yoaVar.getTextColor();
-                if (textColor == this.I) {
-                    yoaVar.setTextColor(v0);
-                } else if (textColor == this.J) {
-                    yoaVar.setTextColor(v02);
-                }
-            }
-            this.I = v0;
-            this.J = v02;
-        }
-    }
-
-    public final void c(TLObject tLObject, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        boolean z2;
-        int i;
-        int i2;
-        float f;
-        int i3;
-        int i4;
-        float f2;
-        int i5;
-        int i6;
-        int i7;
-        float f3;
-        int i8;
-        int i9;
-        float f4;
-        yoa yoaVar = this.c;
-        yoa yoaVar2 = this.b;
-        if (tLObject == null) {
-            this.w = null;
-            this.s = null;
-            this.n = null;
-            yoaVar2.l("", false);
-            yoaVar.l("", false);
-            this.a.setImageDrawable(null);
+        if (this.a) {
             return;
         }
-        this.w = charSequence2;
-        this.s = charSequence;
-        this.n = tLObject;
-        ImageView imageView = this.f;
-        int i10 = 3;
-        byte b = this.K;
-        int i11 = 28;
-        if (imageView != null) {
-            boolean a = this.M.a(this, false);
-            if (a) {
-                i5 = 0;
-            } else {
-                i5 = 4;
-            }
-            imageView.setVisibility(i5);
-            boolean z3 = nd6.a0;
-            if (z3) {
-                i6 = 5;
-            } else {
-                i6 = 3;
-            }
-            int i12 = i6 | 48;
-            if (z3) {
-                if (a) {
-                    i7 = 46;
-                } else {
-                    i7 = 28;
-                }
-            } else {
-                i7 = b + 68;
-            }
-            float f5 = i7;
-            if (charSequence2 != null && charSequence2.length() <= 0) {
-                f3 = 20.5f;
-            } else {
-                f3 = 11.5f;
-            }
-            if (nd6.a0) {
-                i8 = b + 68;
-            } else if (a) {
-                i8 = 46;
-            } else {
-                i8 = 28;
-            }
-            yoaVar2.setLayoutParams(dve.d(-1, 20.0f, i12, f5, f3, i8, 0.0f));
-            boolean z4 = nd6.a0;
-            if (z4) {
-                i10 = 5;
-            }
-            int i13 = i10 | 48;
-            if (z4) {
-                if (a) {
-                    i9 = 46;
-                } else {
-                    i9 = 28;
-                }
-            } else {
-                i9 = b + 68;
-            }
-            float f6 = i9;
-            if (z4) {
-                f4 = b + 68;
-            } else {
-                if (a) {
-                    i11 = 46;
-                }
-                f4 = i11;
-            }
-            yoaVar.setLayoutParams(dve.d(-1, 20.0f, i13, f6, 34.5f, f4, 0.0f));
-        } else {
-            ImageView imageView2 = this.h;
-            if (imageView2 != null) {
-                if (imageView2.getVisibility() == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                boolean z5 = nd6.a0;
-                if (z5) {
-                    i = 5;
-                } else {
-                    i = 3;
-                }
-                int i14 = i | 48;
-                if (z5) {
-                    if (z2) {
-                        i2 = 54;
-                    } else {
-                        i2 = 28;
-                    }
-                } else {
-                    i2 = b + 68;
-                }
-                float f7 = i2;
-                if (charSequence2 != null && charSequence2.length() <= 0) {
-                    f = 20.5f;
-                } else {
-                    f = 11.5f;
-                }
-                if (nd6.a0) {
-                    i3 = b + 68;
-                } else if (z2) {
-                    i3 = 54;
-                } else {
-                    i3 = 28;
-                }
-                yoaVar2.setLayoutParams(dve.d(-1, 20.0f, i14, f7, f, i3, 0.0f));
-                boolean z6 = nd6.a0;
-                if (z6) {
-                    i10 = 5;
-                }
-                int i15 = i10 | 48;
-                if (z6) {
-                    if (z2) {
-                        i4 = 54;
-                    } else {
-                        i4 = 28;
-                    }
-                } else {
-                    i4 = b + 68;
-                }
-                float f8 = i4;
-                if (z6) {
-                    f2 = b + 68;
-                } else {
-                    if (z2) {
-                        i11 = 54;
-                    }
-                    f2 = i11;
-                }
-                yoaVar.setLayoutParams(dve.d(-1, 20.0f, i15, f8, 34.5f, f2, 0.0f));
-            }
+        m6d.a();
+    }
+
+    public final ll6 c() {
+        if (isEmpty()) {
+            return new ll6();
         }
-        this.G = z;
-        setWillNotDraw(true ^ z);
-        d(0);
-    }
-
-    public final void d(int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll6.d(int):void");
-    }
-
-    public df0 getAvatarImageView() {
-        return this.a;
-    }
-
-    public Object getCurrentObject() {
-        return this.n;
-    }
-
-    public n9b getStoryAvatarParams() {
-        return this.O;
-    }
-
-    public TL_stories.StoryItem getStoryItem() {
-        return this.r;
-    }
-
-    public long getUserId() {
-        TLObject tLObject = this.n;
-        if (tLObject instanceof TLRPC.User) {
-            return ((TLRPC.User) tLObject).id;
-        }
-        return 0L;
+        ?? linkedHashMap = new LinkedHashMap(this);
+        linkedHashMap.a = true;
+        return linkedHashMap;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        Paint paint;
-        if (this.G) {
-            int i2 = this.L;
-            if (i2 >= 0) {
-                brb.k0.setColor(brb.v0(i2, this.d));
-            }
-            if (nd6.a0) {
-                L = 0.0f;
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = ps5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
             } else {
-                L = hm.L(68.0f);
+                hashCode = key.hashCode();
             }
-            float f = L;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (nd6.a0) {
-                i = hm.L(68.0f);
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = ps5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
             } else {
-                i = 0;
+                i2 = value.hashCode();
             }
-            float f2 = measuredWidth - i;
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            if (this.L >= 0) {
-                paint = brb.k0;
-            } else {
-                paint = brb.j0;
-            }
-            canvas.drawLine(f, measuredHeight, f2, measuredHeight2, paint);
+            i += hashCode ^ i2;
         }
+        return i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(64.0f) + (this.G ? 1 : 0), 1073741824));
-    }
-
-    public void setCustomImageVisible(boolean z) {
-        int i;
-        ImageView imageView = this.h;
-        if (imageView == null) {
-            return;
-        }
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        imageView.setVisibility(i);
-    }
-
-    public void setCustomRightImage(int i) {
-        int i2;
-        ImageView imageView = new ImageView(getContext());
-        this.h = imageView;
-        imageView.setImageResource(i);
-        this.h.setScaleType(ImageView.ScaleType.CENTER);
-        asb.s(this.h, brb.dh, this.d, PorterDuff.Mode.MULTIPLY);
-        ImageView imageView2 = this.h;
-        if (nd6.a0) {
-            i2 = 3;
-        } else {
-            i2 = 5;
-        }
-        addView(imageView2, dve.e(52, 64, i2 | 48));
-    }
-
-    public void setDelegate(kl6 kl6Var) {
-        this.M = kl6Var;
-    }
-
-    public void setDividerColor(int i) {
-        this.L = i;
-    }
-
-    public void setIsAdmin(boolean z) {
-        this.F = z;
-    }
-
-    public void setNameColor(int i) {
-        yoa yoaVar = this.b;
-        asb.q(yoaVar);
-        yoaVar.setTextColor(i);
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = ps5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            b();
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = ps5.a;
+            obj.getClass();
+            map.get(obj).getClass();
         }
+        super.putAll(map);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

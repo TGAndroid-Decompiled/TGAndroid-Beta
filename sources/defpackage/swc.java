@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class swc implements View.OnClickListener {
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class swc implements TextView.OnEditorActionListener {
     public final byte a;
     public final Object b;
 
@@ -12,33 +14,76 @@ public final class swc implements View.OnClickListener {
     }
 
     @Override
-    public final void onClick(View view) {
-        float f;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        boolean z;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                twc twcVar = (twc) obj;
-                twcVar.b(!twcVar.E);
-                return;
-            case 1:
-                exc excVar = ((ixc) obj).c;
-                excVar.requestFocus();
-                hm.E3(excVar);
-                return;
-            default:
-                m0d m0dVar = (m0d) obj;
-                ai2 ai2Var = m0dVar.a;
-                ai2Var.c(!ai2Var.b(), true);
-                m0dVar.c.setEnabled(m0dVar.a.b());
-                ViewPropertyAnimator animate = m0dVar.c.animate();
-                if (m0dVar.a.b()) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
+                zwc zwcVar = (zwc) obj;
+                if (i == 6) {
+                    d51 d51Var = zwcVar.e0;
+                    if (d51Var.e0) {
+                        d51Var.performClick();
+                        return true;
+                    }
                 }
-                animate.alpha(f).start();
-                return;
+                return false;
+            default:
+                uxc uxcVar = (uxc) obj;
+                EditText editText = uxcVar.a;
+                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && uxcVar.b()) {
+                    uxcVar.setError(false);
+                    uxcVar.a();
+                    Runnable runnable = uxcVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str != null) {
+                    editText.setText(str);
+                    editText.setSelection(str.length());
+                    uxcVar.setError(false);
+                    uxcVar.a();
+                    Runnable runnable2 = uxcVar.r;
+                    if (runnable2 == null) {
+                        return true;
+                    }
+                    editText.post(runnable2);
+                    return true;
+                }
+                uxcVar.setError(true);
+                return true;
         }
     }
 }

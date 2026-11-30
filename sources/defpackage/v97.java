@@ -1,40 +1,38 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_account;
 public final class v97 implements Runnable {
     public final byte a;
-    public final ye7 b;
-    public final TL_update.TL_updatePeerBlocked c;
+    public final ce7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public v97(ye7 ye7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
+    public v97(ce7 ce7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = tL_updatePeerBlocked;
+        this.b = ce7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        ye7 ye7Var = this.b;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        ce7 ce7Var = this.b;
         switch (b) {
             case 0:
-                hm.c3(new v97(ye7Var, tL_updatePeerBlocked, (byte) 1));
+                s97 s97Var = ce7Var.n5;
+                if (tL_webBrowserSettings != null) {
+                    ce7Var.o5 = tL_webBrowserSettings;
+                    ce7Var.getNotificationCenter().k(350, new Object[0]);
+                }
+                gl.r(s97Var);
+                gl.e3(s97Var, 3600010L);
                 return;
             default:
-                long B1 = s67.B1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = ye7Var.x0;
-                if (z) {
-                    if (longSparseIntArray.indexOfKey(B1) < 0) {
-                        longSparseIntArray.put(B1, 1);
-                    }
-                } else {
-                    longSparseIntArray.delete(B1);
+                if (tL_webBrowserSettings != null) {
+                    ce7Var.o5 = tL_webBrowserSettings;
+                    ce7Var.getNotificationCenter().k(350, new Object[0]);
+                    return;
                 }
-                ye7Var.getNotificationCenter().k(44, new Object[0]);
-                ye7Var.P1().m0(B1, tL_updatePeerBlocked.blocked_my_stories_from, false);
                 return;
         }
     }

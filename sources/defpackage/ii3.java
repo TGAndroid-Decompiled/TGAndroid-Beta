@@ -1,40 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ii3 implements Runnable {
-    public final byte a = 0;
-    public final bl3 b;
-    public final ArrayList c;
-    public final int d;
-    public final boolean e;
-    public final HashSet f;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.FragmentContextView;
+public final class ii3 extends FragmentContextView {
+    public final byte X0;
+    public final dk3 Y0;
 
-    public ii3(bl3 bl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = bl3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+    public ii3(dk3 dk3Var, Context context, dk3 dk3Var2, byte b) {
+        super(context, dk3Var2, true);
+        this.X0 = b;
+        switch (b) {
+            case 1:
+                this.Y0 = dk3Var;
+                super(context, dk3Var2, false);
                 return;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                this.Y0 = dk3Var;
                 return;
         }
     }
 
-    public ii3(bl3 bl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = bl3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
+    @Override
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        boolean z = false;
+        dk3 dk3Var = this.Y0;
+        switch (b) {
+            case 0:
+                gk3 gk3Var = dk3Var.L1;
+                FrameLayout frameLayout = dk3Var.I1;
+                if (i == 0) {
+                    z = true;
+                }
+                gk3Var.j(frameLayout, z, true);
+                return;
+            default:
+                gk3 gk3Var2 = dk3Var.L1;
+                FrameLayout frameLayout2 = dk3Var.K1;
+                if (i == 0) {
+                    z = true;
+                }
+                gk3Var2.j(frameLayout2, z, true);
+                return;
+        }
     }
 }

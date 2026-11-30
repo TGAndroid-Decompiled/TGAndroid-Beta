@@ -1,9 +1,6 @@
 package defpackage;
-public final class fr5 extends hl0 {
-    public String g;
 
-    @Override
-    public final void a(ntd ntdVar) {
-        ntdVar.j(this);
-    }
+import android.os.Bundle;
+public interface fr5 {
+    boolean a(hk4 hk4Var, int i, Bundle bundle);
 }

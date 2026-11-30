@@ -1,44 +1,23 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qv2 implements TextWatcher {
-    public final EditTextBoldCursor a;
-
-    public qv2(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
-    }
-
+import java.text.CollationKey;
+import java.text.Collator;
+public final class qv2 extends Collator {
     @Override
-    public final void afterTextChanged(Editable editable) {
-        try {
-            String obj = editable.toString();
-            if (!obj.isEmpty()) {
-                int intValue = Utilities.z(obj).intValue();
-                EditTextBoldCursor editTextBoldCursor = this.a;
-                if (intValue < 0) {
-                    editTextBoldCursor.setText("0");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (intValue > 300) {
-                    editTextBoldCursor.setText("300");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (!obj.equals(String.valueOf(intValue))) {
-                    editTextBoldCursor.setText(String.valueOf(intValue));
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                }
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
         }
+        return 0;
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final CollationKey getCollationKey(String str) {
+        return null;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int hashCode() {
+        return 0;
     }
 }

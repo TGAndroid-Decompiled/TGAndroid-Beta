@@ -1,77 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class n67 {
-    public long a;
-    public boolean b;
-    public boolean c;
-    public s67 h;
-    public boolean i;
-    public boolean j;
-    public final m67 m;
-    public boolean n;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final HashMap f = new HashMap();
-    public final zj6 g = new zj6();
-    public int k = -1;
-    public int l = 800;
+import org.telegram.tgnet.TLRPC;
+public final class n67 extends rob {
+    public final t67 w0;
 
-    public n67() {
-        ?? obj = new Object();
-        obj.n = 1.0f;
-        this.m = obj;
+    public n67(t67 t67Var) {
+        this.w0 = t67Var;
+        this.g0 = t67Var.d0.G;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n67.a():void");
-    }
-
-    public final s67 b(int i) {
-        ArrayList arrayList = this.d;
-        boolean isEmpty = arrayList.isEmpty();
-        HashMap hashMap = this.f;
-        if (!isEmpty && hashMap.isEmpty()) {
-            a();
+    @Override
+    public final void H(int i, int i2, y57 y57Var) {
+        ru1 ru1Var;
+        y57 y57Var2;
+        t67 t67Var = this.w0;
+        n67 n67Var = t67Var.e;
+        int i3 = n67Var.v - n67Var.u;
+        z67 z67Var = t67Var.d0;
+        if (i3 > ce7.s1(z67Var.x).l4.V1.f()) {
+            t67Var.f();
+            return;
         }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            s67 s67Var = (s67) arrayList.get(i2);
-            k67 k67Var = (k67) hashMap.get(s67Var);
-            if (k67Var != null && (k67Var.l & i) == i) {
-                return s67Var;
+        c67 c67Var = z67Var.d;
+        c67Var.e = n67Var.u;
+        c67Var.f = n67Var.v;
+        y57 a = t67Var.a(y57Var);
+        if (a != null && ((ru1Var = z67Var.d.d) == null || ru1Var.m || (y57Var2 = ru1Var.a) == null || y57Var2.e1() != a.e1())) {
+            z67Var.d.d = ru1.b(i, i2, a);
+        }
+        z67Var.b();
+        z67Var.a(true);
+    }
+
+    @Override
+    public final boolean a() {
+        y57 a;
+        TLRPC.Message message;
+        t67 t67Var = this.w0;
+        if (t67Var.a == 0 && (a = t67Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
+            return false;
+        }
+        c67 c67Var = t67Var.d0.d;
+        if (c67Var != null && c67Var.s) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        y57 a;
+        TLRPC.Message message;
+        t67 t67Var = this.w0;
+        int i = t67Var.a;
+        if (i == 0 && !t67Var.d0.d.i) {
+            if (i != 0 || (a = t67Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || tn9.c(t67Var.a(null))) {
+                return true;
             }
+            return false;
         }
-        return null;
+        return false;
     }
 
-    public final s67 c() {
-        int i;
-        if (this.n) {
-            i = 10;
-        } else {
-            i = 5;
-        }
-        return b(i);
+    @Override
+    public final kqb p() {
+        return this.g0;
     }
 
-    public final k67 d(s67 s67Var) {
-        if (s67Var == null) {
-            return null;
+    @Override
+    public final void v() {
+        super.v();
+        fu fuVar = this.w0.f;
+        if (fuVar != null) {
+            fuVar.invalidate();
         }
-        k67 k67Var = (k67) this.f.get(s67Var);
-        if (k67Var == null) {
-            return (k67) this.g.f(s67Var.e1());
-        }
-        return k67Var;
     }
 
-    public final float e(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    @Override
+    public final boolean y(y57 y57Var) {
+        t67 t67Var = this.w0;
+        if (t67Var.a == 0 && !t67Var.d0.d.i && w()) {
+            return true;
         }
-        return this.l / f;
+        return false;
     }
 }

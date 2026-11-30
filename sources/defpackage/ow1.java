@@ -1,17 +1,45 @@
 package defpackage;
 
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ow1 implements Runnable {
+public final class ow1 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final ChatActivityEnterView b;
+    public final boolean b;
+    public final ap7 c;
 
-    public ow1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public ow1(ap7 ap7Var, boolean z, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.c = ap7Var;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ow1.run():void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = true;
+        boolean z2 = this.b;
+        ap7 ap7Var = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ap7Var;
+                int i = ChatActivityEnterView.X7;
+                if (ec.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
+                    z = false;
+                }
+                if (z || z2) {
+                    gl.e3(new yv1(chatActivityEnterView, z, (byte) 0), 180L);
+                    return;
+                }
+                return;
+            default:
+                jeb jebVar = (jeb) ap7Var;
+                jebVar.A2 = false;
+                jebVar.Y0.x(7, true);
+                if (z2) {
+                    jebVar.p(true);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,30 +1,17 @@
 package defpackage;
+public final class szd implements us7 {
+    public static final szd a = new Object();
 
-import java.io.IOException;
-public abstract class szd {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            dae daeVar = (dae) this;
-            int e = daeVar.e();
-            byte[] bArr = new byte[e];
-            c4e c4eVar = new c4e(e, bArr);
-            bje a = jie.c.a(daeVar.getClass());
-            ha9 ha9Var = c4eVar.a;
-            if (ha9Var == null) {
-                ha9Var = new ha9(c4eVar);
-            }
-            a.e(daeVar, ha9Var);
-            if (e - c4eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            okb.h(te4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
     }
 
-    public abstract int b(bje bjeVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

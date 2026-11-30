@@ -1,32 +1,29 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public class a2d {
-    public final String a;
-    public final LinkedHashMap b;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class a2d {
+    public static final c2d a;
 
-    public a2d(String str) {
-        if (r3f.a(str)) {
-            this.a = str;
-            this.b = new LinkedHashMap();
+    static {
+        c2d zj2Var;
+        try {
+            zj2Var = new t29((WebViewProviderFactoryBoundaryInterface) qy0.a(WebViewProviderFactoryBoundaryInterface.class, v5f.a()), (byte) 20);
+        } catch (ClassNotFoundException unused) {
+            zj2Var = new zj2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            wtb.m(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            wtb.m(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            wtb.m(e);
             return;
         }
-        no5.i("'name' is not a valid token.");
-        throw null;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
-        }
-        return sb.toString();
+        a = zj2Var;
     }
 }

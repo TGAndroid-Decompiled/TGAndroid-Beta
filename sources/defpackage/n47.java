@@ -1,93 +1,168 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-public abstract class n47 implements jna, x47, AdapterView.OnItemClickListener {
-    public Rect a;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+public final class n47 implements jv9 {
+    public final gy8 a;
+    public final gy8 b;
+    public final vn4 c = new vn4((byte) 1, false);
+    public final ba3 d = new ba3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
+    public n47(gy8 gy8Var, gy8 gy8Var2, ip4 ip4Var) {
+        int i;
+        this.a = gy8Var;
+        this.b = gy8Var2;
+        int i2 = ip4Var.v;
+        if (i2 != -1) {
+            i = i2 + 2;
+        } else {
+            i = 18;
         }
-        return i2;
+        this.f = i;
+        this.n = -9223372036854775807L;
     }
 
     @Override
-    public final boolean e(h47 h47Var) {
-        return false;
+    public final int a() {
+        return this.a.a();
     }
 
     @Override
-    public final boolean i(h47 h47Var) {
-        return false;
+    public final void g() {
+        this.a.g();
+        if (!this.r) {
+            this.b.g();
+        }
     }
 
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
     @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a47 a47Var;
+    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
+        byte[] bArr;
+        boolean z;
         int i2;
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        if (listAdapter instanceof HeaderViewListAdapter) {
-            a47Var = (a47) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
-        } else {
-            a47Var = (a47) listAdapter;
+        int i3;
+        int i4 = this.a.i(vn4Var, ba3Var, i);
+        if (i4 == -4 && !ba3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = ba3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        ba3 ba3Var2 = this.d;
+                        ba3Var2.clear();
+                        gy8 gy8Var = this.b;
+                        vn4 vn4Var2 = this.c;
+                        int i5 = gy8Var.i(vn4Var2, ba3Var2, 0);
+                        if (i5 == -3) {
+                            break;
+                        } else if (i5 != -5) {
+                            if (ba3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = ba3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = ba3Var2.c;
+                            if (!this.r && byteBuffer != null) {
+                                ba3Var2.d();
+                                ip4 ip4Var = (ip4) vn4Var2.c;
+                                if (ip4Var != null) {
+                                    List list = ip4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i6 = 0; i6 < list.size(); i6++) {
+                                        i2 += ((byte[]) list.get(i6)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (ip4Var != null) {
+                                    List list2 = ip4Var.w;
+                                    i3 = 0;
+                                    for (int i7 = 0; i7 < list2.size(); i7++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i7);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            } else {
+                                z = z2;
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = ba3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size >= 0) {
+                        if (longSparseArray.keyAt(size) <= j4) {
+                            bArr = (byte[]) longSparseArray.valueAt(size);
+                            break;
+                        }
+                        size--;
+                    } else {
+                        bArr = null;
+                        break;
+                    }
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = ba3Var.f;
+                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
+                        ba3Var.f.clear();
+                    } else {
+                        ba3Var.f = ByteBuffer.allocate(length);
+                    }
+                    ba3Var.f.put(bArr5);
+                    ba3Var.addFlag(268435456);
+                    return i4;
+                }
+            }
         }
-        d47 d47Var = a47Var.a;
-        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
-        if (!(this instanceof ge1)) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        d47Var.q(menuItem, this, i2);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(d47 d47Var) {
+        return i4;
     }
 
     @Override
-    public final void k(Context context, d47 d47Var) {
+    public final boolean k() {
+        return this.a.k();
+    }
+
+    @Override
+    public final int o(long j) {
+        return this.a.o(j);
     }
 }

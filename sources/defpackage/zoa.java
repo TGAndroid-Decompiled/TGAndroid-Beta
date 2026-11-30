@@ -1,21 +1,23 @@
 package defpackage;
-public final class zoa extends ywb {
-    public final short c;
-    public final short d;
-
-    public zoa(ywb ywbVar, int i, int i2) {
-        super(ywbVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+public final class zoa implements k1a {
+    @Override
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void a(qk0 qk0Var, byte[] bArr) {
-        qk0Var.b(this.c, this.d);
+    public final boolean d() {
+        return false;
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override
+    public final j1a e(long j) {
+        m1a m1aVar = new m1a(j, 0L);
+        return new j1a(m1aVar, m1aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

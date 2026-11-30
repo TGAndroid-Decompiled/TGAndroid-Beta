@@ -1,17 +1,19 @@
 package defpackage;
-public final class k90 extends m03 {
-    public final l90 a;
 
-    public k90(l90 l90Var) {
-        this.a = l90Var;
+import java.util.List;
+public final class k90 extends g03 {
+    public final List a;
+
+    public k90(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof m03) {
-            return this.a.equals(((k90) ((m03) obj)).a);
+        if (obj instanceof g03) {
+            return this.a.equals(((k90) ((g03) obj)).a);
         }
         return false;
     }
@@ -21,6 +23,6 @@ public final class k90 extends m03 {
     }
 
     public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

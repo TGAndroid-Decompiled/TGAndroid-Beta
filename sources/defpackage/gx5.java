@@ -1,36 +1,29 @@
 package defpackage;
-public final class gx5 extends ex5 {
-    public final ox5 e;
-    public final hx5 f;
-    public final fi2 h;
-    public final Object n;
 
-    public gx5(ox5 ox5Var, hx5 hx5Var, fi2 fi2Var, Object obj) {
-        this.e = ox5Var;
-        this.f = hx5Var;
-        this.h = fi2Var;
-        this.n = obj;
+import android.content.DialogInterface;
+public final class gx5 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final kx5 b;
+    public final boolean c;
+
+    public gx5(kx5 kx5Var, boolean z, byte b) {
+        this.a = b;
+        this.b = kx5Var;
+        this.c = z;
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        fi2 fi2Var = this.h;
-        fi2 E = ox5.E(fi2Var);
-        ox5 ox5Var = this.e;
-        hx5 hx5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !ox5Var.O(hx5Var, E, obj)) {
-            hx5Var.a.c(new e96(2), 2);
-            fi2 E2 = ox5.E(fi2Var);
-            if (E2 != null && ox5Var.O(hx5Var, E2, obj)) {
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        kx5 kx5Var = this.b;
+        switch (b) {
+            case 0:
+                kx5.F0(kx5Var.getContext(), kx5Var.n1, kx5Var.s1, z);
                 return;
-            }
-            ox5Var.f(ox5Var.p(hx5Var, obj));
+            default:
+                kx5.F0(kx5Var.getContext(), kx5Var.n1, kx5Var.s1, z);
+                return;
         }
     }
 }

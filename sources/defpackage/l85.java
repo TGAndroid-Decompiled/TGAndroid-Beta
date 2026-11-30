@@ -1,20 +1,45 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class l85 extends fb5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final db5 f;
+import org.telegram.ui.ProfileActivity;
+public final class l85 implements qa5 {
+    public final ha5 a;
 
-    public l85(db5 db5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = db5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public l85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l85.dispatchDraw(android.graphics.Canvas):void");
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        boolean z = Q instanceof ProfileActivity;
+        ha5 ha5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            ha5Var.dismiss();
+            return;
+        }
+        int G0 = ha5Var.G0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        boolean z2 = true;
+        if (groupCallMessage.fromId == pdc.h(ha5Var.n1.a).e()) {
+            bundle.putBoolean("my_profile", true);
+        }
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (G0 > 0 && G0 != Integer.MAX_VALUE) {
+            z2 = false;
+        }
+        Q.presentFragment(profileActivity, false, z2);
+        ha5Var.dismiss();
     }
 }

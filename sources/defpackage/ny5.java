@@ -1,8 +1,10 @@
 package defpackage;
+public final class ny5 {
+    public final a8 a;
+    public final byte b;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface ny5 {
-    String discriminator();
+    public ny5(a8 a8Var, int i) {
+        this.a = a8Var;
+        this.b = i;
+    }
 }

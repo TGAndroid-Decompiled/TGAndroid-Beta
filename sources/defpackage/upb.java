@@ -1,252 +1,161 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class upb extends c4 {
-    public static final Parcelable.Creator<upb> CREATOR = new rxd((byte) 6);
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.util.ArrayList;
+public final class upb {
+    public final int[] A;
+    public final int[] B;
+    public Bitmap C;
+    public final boolean D;
+    public final vpb E;
+    public final ArrayList a;
+    public long b;
+    public float c;
+    public boolean d;
+    public final Runnable e;
+    public Runnable f;
+    public float g;
+    public float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final float l;
+    public final float m;
+    public boolean n;
+    public final boolean o;
+    public final float[] p;
+    public final float[] q;
+    public final Matrix r;
     public int s;
+    public final int t;
+    public final int u;
+    public int v;
     public int w;
-    public String x;
-    public JSONObject y;
+    public float x;
+    public final float y;
+    public int z;
 
-    public upb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 != null) {
-            try {
-                this.y = new JSONObject(this.x);
-                return;
-            } catch (JSONException unused) {
-                this.y = null;
-                this.x = null;
-                return;
-            }
+    public upb(defpackage.vpb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.upb.<init>(vpb, java.util.ArrayList, java.lang.Runnable):void");
+    }
+
+    public static void b(Canvas canvas, ec2 ec2Var, int i, float f, float f2) {
+        float f3;
+        canvas.save();
+        if (ec2Var.a()) {
+            f3 = ec2Var.getAlpha();
+        } else {
+            f3 = 1.0f;
         }
-        this.y = null;
-    }
-
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
+        canvas.translate(f, f2);
+        boolean z = true;
+        ec2Var.setInvalidatesParent(true);
+        if (i == 0) {
+            ec2Var.A1(f3, canvas, true);
+        } else if (i == 1) {
+            ec2Var.h1(canvas, f3);
+        } else if (i == 2) {
+            if (ec2Var.getCurrentPosition() == null || (ec2Var.getCurrentPosition().l & 1) != 0) {
+                z = false;
             }
+            ec2Var.Q0(f3, canvas, z);
+        } else if (ec2Var.getCurrentPosition() == null || (ec2Var.getCurrentPosition().l & 1) != 0) {
+            ec2Var.q1(canvas, f3, null);
+            ec2Var.V0(canvas, f3);
         }
-        return 0;
+        ec2Var.setInvalidatesParent(false);
+        canvas.restore();
     }
 
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
+    public final void a() {
         try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            if (i3 == 4) {
-                                jSONObject.put("edgeType", "DEPRESSED");
-                            }
-                        } else {
-                            jSONObject.put("edgeType", "RAISED");
-                        }
-                    } else {
-                        jSONObject.put("edgeType", "DROP_SHADOW");
-                    }
-                } else {
-                    jSONObject.put("edgeType", "OUTLINE");
-                }
-            } else {
-                jSONObject.put("edgeType", "NONE");
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 == 2) {
-                        jSONObject.put("windowType", "ROUNDED_CORNERS");
-                    }
-                } else {
-                    jSONObject.put("windowType", "NORMAL");
-                }
-            } else {
-                jSONObject.put("windowType", "NONE");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 == 3) {
-                            jSONObject.put("fontStyle", "BOLD_ITALIC");
-                        }
-                    } else {
-                        jSONObject.put("fontStyle", "ITALIC");
-                    }
-                } else {
-                    jSONObject.put("fontStyle", "BOLD");
-                }
-            } else {
-                jSONObject.put("fontStyle", "NORMAL");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
+            GLES20.glDeleteBuffers(2, this.B, 0);
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return jSONObject;
+        vpb vpbVar = this.E;
+        int i = vpbVar.x;
+        if (i != 0) {
+            try {
+                GLES20.glDeleteProgram(i);
+            } catch (Exception e2) {
+                yc4.g(e2, true);
+            }
+            vpbVar.x = 0;
+        }
+        try {
+            GLES20.glDeleteTextures(1, this.A, 0);
+        } catch (Exception e3) {
+            yc4.g(e3, true);
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            xpb.b(runnable);
+            this.f = null;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof upb)) {
-            return false;
-        }
-        upb upbVar = (upb) obj;
-        JSONObject jSONObject = this.y;
-        if (jSONObject != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        JSONObject jSONObject2 = upbVar.y;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || wy5.a(jSONObject, jSONObject2)) && this.a == upbVar.a && this.b == upbVar.b && this.c == upbVar.c && this.d == upbVar.d && this.e == upbVar.e && this.f == upbVar.f && this.h == upbVar.h && this.n == upbVar.n && re1.d(this.r, upbVar.r) && this.s == upbVar.s && this.w == upbVar.w) {
-            return true;
-        }
-        return false;
+    public final void c() {
+        Matrix matrix = this.r;
+        float[] fArr = this.q;
+        matrix.getValues(fArr);
+        float f = fArr[0];
+        float[] fArr2 = this.p;
+        fArr2[0] = f;
+        fArr2[1] = fArr[3];
+        fArr2[2] = fArr[6];
+        fArr2[3] = fArr[1];
+        fArr2[4] = fArr[4];
+        fArr2[5] = fArr[7];
+        fArr2[6] = fArr[2];
+        fArr2[7] = fArr[5];
+        fArr2[8] = fArr[8];
+        this.n = false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    public upb(vpb vpbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.E = vpbVar;
+        this.a = new ArrayList();
+        this.b = -1L;
+        this.c = 0.0f;
+        this.d = true;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = gl.p;
+        this.l = 1.5f;
+        this.m = 1.15f;
+        this.n = true;
+        this.o = false;
+        this.p = new float[9];
+        this.q = new float[9];
+        Matrix matrix2 = new Matrix();
+        this.r = matrix2;
+        this.y = (float) (Math.random() * 2.0d);
+        this.A = new int[1];
+        this.B = new int[2];
+        this.D = true;
+        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+        matrix.mapPoints(fArr);
+        this.i = fArr[0];
+        this.j = fArr[1];
+        this.t = (int) awe.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) awe.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.o = true;
+        matrix2.set(matrix);
+        c();
+        this.e = runnable;
+        this.f = runnable2;
+        this.l = 4.0f;
+        this.c = -0.1f;
+        this.C = bitmap;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.y;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
-        }
-        this.x = jSONObject;
-        int r = m1f.r(parcel, 20293);
-        float f = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        m1f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        m1f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        m1f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        m1f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        m1f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        m1f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        m1f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        m1f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        m1f.l(parcel, 13, this.x);
-        m1f.s(parcel, r);
+    public upb(defpackage.vpb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.upb.<init>(vpb, android.view.View, float, java.lang.Runnable):void");
     }
 }

@@ -1,25 +1,38 @@
 package defpackage;
-public final class s99 {
-    public static final s99 a;
-    public static final s99 b;
-    public static final s99[] c;
-    s99 EF0;
 
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new s99[]{r0, r1, r3, r5};
+import android.database.Observable;
+public final class s99 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public static s99 valueOf(String str) {
-        return (s99) Enum.valueOf(s99.class, str);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).a();
+        }
     }
 
-    public static s99[] values() {
-        return (s99[]) c.clone();
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public class GroupCreateCheckBox extends View implements tqb {
+public class GroupCreateCheckBox extends View implements hqb {
     public float a;
 
     public float getProgress() {
@@ -30,7 +30,7 @@ public class GroupCreateCheckBox extends View implements tqb {
         }
         getMeasuredWidth();
         getMeasuredHeight();
-        Typeface typeface = hm.a;
+        Typeface typeface = gl.a;
         throw null;
     }
 
@@ -44,7 +44,7 @@ public class GroupCreateCheckBox extends View implements tqb {
 
     @Override
     public final void updateColors() {
-        brb.u0(0);
+        pqb.u0(0);
         throw null;
     }
 

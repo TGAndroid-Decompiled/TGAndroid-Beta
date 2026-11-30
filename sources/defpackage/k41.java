@@ -1,54 +1,38 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
-public final class k41 {
-    public static final int b = o61.a;
-    public final f41 a;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class k41 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final KeyEvent.Callback b;
+    public final Object c;
 
-    public k41(byte[] bArr) {
-        hq5 p = kq5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = ifc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new f41(p.f());
+    public k41(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.c = obj;
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(l41.g);
-        if (binder != null) {
-            try {
-                kq5 a = f41.a(binder);
-                if (a.isEmpty()) {
-                    return ifc.b;
+    @Override
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.c;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) callback;
+                l41 l41Var = (l41) obj;
+                if (view != null) {
+                    view.clearFocus();
                 }
-                byte[] byteArray = ((Bundle) nte.b(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
-                }
-            } catch (RuntimeException e) {
-                rid.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+                l41Var.requestFocus();
+                gl.F3(l41Var);
+                return;
+            default:
+                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((nx0) callback, (Integer) obj, dialogInterface);
+                return;
         }
-        return null;
     }
 }

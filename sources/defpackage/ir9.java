@@ -1,153 +1,111 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import java.io.File;
-import org.telegram.messenger.Utilities;
-public abstract class ir9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final hr9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final fr9 h;
-    public qp0 n;
-    public wc1 r;
-    public float s;
-    public hs9 w;
-    public ValueAnimator x;
-    public boolean y;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
+public final class ir9 implements Runnable {
+    public final byte a = 1;
+    public final tr9 b;
+    public final pr9 c;
+    public final long d;
+    public final File e;
+    public final boolean f;
 
-    public ir9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new fr9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = zab.w(aec.t0, "mp4");
-        hr9 hr9Var = new hr9(this, context);
-        this.a = hr9Var;
-        hr9Var.setScaleX(0.0f);
-        hr9Var.setScaleY(0.0f);
-        addView(hr9Var);
-        hr9Var.setDelegate(new gr9(this));
-        hr9Var.initTexture();
-        setWillNotDraw(false);
+    public ir9(tr9 tr9Var, pr9 pr9Var, long j, File file, boolean z) {
+        this.b = tr9Var;
+        this.c = pr9Var;
+        this.d = j;
+        this.e = file;
+        this.f = z;
     }
 
-    public final void a(boolean z) {
-        wc1 wc1Var = this.r;
-        if (wc1Var != null) {
-            wc1Var.run();
-            this.r = null;
-        }
-        hm.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
-        if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
-                return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new o69(this, (byte) 8));
-        this.E.addListener(new z89(this, (byte) 2));
-        this.E.setInterpolator(r53.h);
-        this.E.setDuration(280L);
-        this.E.start();
-    }
-
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
-        }
+    private final void a() {
+        tr9 tr9Var = this.b;
+        pr9 pr9Var = this.c;
+        File file = this.e;
         long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
-    }
-
-    public abstract void c();
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = hm.P;
-        hr9 hr9Var = this.a;
-        rectF.set(((1.0f - hr9Var.getScaleX()) * (hr9Var.getWidth() / 2.0f)) + hr9Var.getX(), ((1.0f - hr9Var.getScaleY()) * (hr9Var.getHeight() / 2.0f)) + hr9Var.getY(), (hr9Var.getX() + hr9Var.getWidth()) - ((1.0f - hr9Var.getScaleX()) * (hr9Var.getWidth() / 2.0f)), (hr9Var.getY() + hr9Var.getHeight()) - ((1.0f - hr9Var.getScaleY()) * (hr9Var.getHeight() / 2.0f)));
-        int p1 = brb.p1(this.s, 536870912);
-        Paint paint = this.e;
-        paint.setShadowLayer(hm.L(2.0f), 0.0f, hm.L(0.66f), p1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
-        super.dispatchDraw(canvas);
-        hs9 hs9Var = this.w;
-        if (hs9Var != null && hs9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
-        }
-        if (this.c > 0) {
-            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(hm.L(3.33f));
-            paint2.setColor(brb.p1(this.s, -1090519041));
-            paint2.setShadowLayer(hm.L(1.0f), 0.0f, hm.L(0.33f), brb.p1(this.s, 536870912));
-            rectF.inset(-hm.L(7.665f), -hm.L(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
+        boolean z = this.f;
+        synchronized (tr9Var.g) {
+            if (!tr9Var.I && !pr9Var.d && !pr9Var.e) {
+                pr9Var.e = true;
+                ((wmb) tr9Var.e).b(pr9Var.a, file.length(), file);
+                tr9Var.i.post(new ir9(tr9Var, pr9Var, j, file, z));
             }
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        hr9 hr9Var = this.a;
-        int measuredWidth = ((i3 - i) - hr9Var.getMeasuredWidth()) - hm.L(16.0f);
-        int L = hm.L(72.0f);
-        hr9Var.layout(measuredWidth, L, hr9Var.getMeasuredWidth() + measuredWidth, hr9Var.getMeasuredHeight() + L);
+    public final void run() {
+        vmb vmbVar;
+        vmb vmbVar2;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                tr9 tr9Var = this.b;
+                pr9 pr9Var = this.c;
+                long j = this.d;
+                File file = this.e;
+                boolean z = this.f;
+                int i = tr9Var.b0;
+                if (i != 10 && i != 9) {
+                    tr9Var.x(8);
+                    tr9Var.m.b("output completed: generation=" + pr9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
+                    tr9Var.m("completed");
+                    hk4 hk4Var = tr9Var.d;
+                    long j2 = pr9Var.a;
+                    r rVar = (r) hk4Var.b;
+                    wr5 wr5Var = rVar.W;
+                    if (wr5Var != null) {
+                        rVar.W = null;
+                        rVar.m0 = true;
+                        wmb wmbVar = rVar.U;
+                        if (wmbVar == null) {
+                            vmbVar2 = null;
+                        } else {
+                            synchronized (wmbVar) {
+                                umb umbVar = (umb) wmbVar.c.get(Long.valueOf(j2));
+                                if (umbVar != null && !umbVar.e) {
+                                    vmbVar = new vmb(Math.max(umbVar.c, file.length()), umbVar.f, umbVar.g, umbVar.h, umbVar.i);
+                                } else {
+                                    vmbVar = new vmb(file.length(), null, null, null, null);
+                                }
+                            }
+                            vmbVar2 = vmbVar;
+                        }
+                        fhc i2 = rVar.i(file, j, vmbVar2);
+                        i2.t = !z;
+                        rp6 rp6Var = new rp6(0, file.getAbsolutePath(), 0, true, 0, 0);
+                        rp6Var.x = wr5Var.c;
+                        rp6Var.y = wr5Var.d;
+                        rVar.f.F(rp6Var, i2, wr5Var.a, wr5Var.b, false, wr5Var.e);
+                        wmb wmbVar2 = rVar.U;
+                        if (wmbVar2 != null) {
+                            wmbVar2.d(false);
+                        }
+                        rVar.U = null;
+                        MediaController.z().c0(false);
+                        if (rVar.b0) {
+                            rVar.b0 = false;
+                            rVar.Q = null;
+                        }
+                    }
+                    if (tr9Var.H) {
+                        tr9Var.s();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-        setMeasuredDimension(size, size2);
+    public ir9(tr9 tr9Var, pr9 pr9Var, File file, long j, boolean z) {
+        this.b = tr9Var;
+        this.c = pr9Var;
+        this.e = file;
+        this.d = j;
+        this.f = z;
     }
 }

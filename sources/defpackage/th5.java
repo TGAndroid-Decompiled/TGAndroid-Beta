@@ -1,167 +1,169 @@
 package defpackage;
 
-import java.util.Collections;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 public final class th5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final t1d o;
+    public final z4b a;
+    public final kp9 b;
+    public final ua3 c;
+    public final op5 d;
+    public final op5 e;
+    public final op5 f;
+    public final op5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final njb j;
+    public boolean k;
+    public String l;
+    public op5 m;
 
-    public th5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, t1d t1dVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = t1dVar;
+    public th5(wbd wbdVar, vb3 vb3Var, kp9 kp9Var, ua3 ua3Var) {
+        this.a = new z4b(new b15(wbdVar, (byte) 11));
+        this.b = kp9Var;
+        this.c = ua3Var;
+        op5 c = vb3Var.c(0);
+        c.getClass();
+        this.d = c;
+        op5 c2 = vb3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        op5 c3 = vb3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        op5 c4 = vb3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        yye.p(!c.isEmpty());
+        pi5 pi5Var = (pi5) c.get(0);
+        pi5Var.getClass();
+        this.h = new HashSet(pi5Var.a());
+        this.i = new HashSet();
+        this.j = new njb(new Handler(xec.z(), null));
+        this.l = ((pi5) c.get(0)).d;
     }
 
-    public static th5 a(n08 n08Var, boolean z, t1d t1dVar) {
-        String str;
-        boolean z2;
-        List singletonList;
-        g40 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                n08Var.O(4);
+    public static Uri.Builder b(Uri uri, w4b w4bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = w4bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
+        }
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
+        }
+        treeMap.putAll(w4bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
+    }
+
+    public static void d(v4b v4bVar, List list, lp5 lp5Var, lp5 lp5Var2) {
+        Uri build;
+        w4b w4bVar = v4bVar.c;
+        sp5 sp5Var = w4bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            pi5 pi5Var = (pi5) it.next();
+            Uri uri = (Uri) pi5Var.b.get(v4bVar.a);
+            String str = pi5Var.a.b;
+            uri.getClass();
+            if (sp5Var.containsKey(str)) {
+                build = (Uri) sp5Var.get(str);
+                build.getClass();
             } else {
-                n08Var.O(21);
+                build = b(uri, w4bVar).build();
             }
-            int A = n08Var.A() & 3;
-            int A2 = n08Var.A();
-            int i3 = n08Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
+            if (build != null) {
+                lp5Var.c(build);
+                lp5Var2.c(uri);
+            }
+        }
+    }
+
+    public final boolean a(long j) {
+        if (this.k && this.m != null) {
+            String str = this.l;
+            e(j);
+            if (!this.l.equals(str)) {
+                this.i.add(str);
+                this.j.a.postDelayed(new sh5(this, str, (byte) 0), j);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void c(long j) {
+        boolean z;
+        Uri uri;
+        String str = this.l;
+        vb3 vb3Var = (vb3) this.b.b;
+        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
+        if (i == 0 && vb3Var.J == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (ub3 ub3Var : vb3Var.d.values()) {
+            if (i != 0) {
+                uri = ub3Var.a.b();
+            } else {
+                uri = null;
+            }
+            if (uri == null) {
+                ub3Var.f(str, z);
+            } else {
+                ub3Var.a(j, uri, str);
+            }
+        }
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        mp5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
                     break;
                 }
-                n08Var.O(1);
-                int H = n08Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = n08Var.H();
-                    i6 += H2 + 4;
-                    n08Var.O(H2);
-                }
-                i5++;
             }
-            n08Var.N(i3);
-            byte[] bArr = new byte[i6];
-            t1d t1dVar2 = t1dVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str2 = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = n08Var.A() & 63;
-                int H3 = n08Var.H();
-                int i20 = i4;
-                t1d t1dVar3 = t1dVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = n08Var.H();
-                    int i21 = A;
-                    System.arraycopy(bjd.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(n08Var.a, n08Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        t1dVar3 = bjd.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            im7 i23 = bjd.i(bArr, i22, i22 + H4, t1dVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            fm7 fm7Var = i23.b;
-                            if (fm7Var != null) {
-                                i = i28;
-                                str2 = yl2.a(fm7Var.a, fm7Var.c, fm7Var.d, fm7Var.f, fm7Var.b, fm7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = bjd.h(i22, i22 + H4, bArr)) != null && t1dVar3 != null) {
-                            i4 = 0;
-                            if (h.a == ((em7) ((kq5) t1dVar3.b).get(0)).b) {
-                                i16 = 4;
-                            } else {
-                                i16 = 5;
-                            }
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    n08Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                t1dVar2 = t1dVar3;
-                i2 = 4;
-            }
-            int i29 = A;
-            if (i6 == 0) {
-                singletonList = Collections.EMPTY_LIST;
-            } else {
-                singletonList = Collections.singletonList(bArr);
-            }
-            return new th5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, t1dVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            if (z) {
-                str = "L-HEVC config";
-            } else {
-                str = "HEVC config";
-            }
-            throw q08.a("Error parsing".concat(str), e);
         }
+        if (!this.l.equals(str)) {
+            c(j);
+        }
+    }
+
+    public final void f() {
+        z4b z4bVar = this.a;
+        vy6 vy6Var = z4bVar.i;
+        if (vy6Var != null) {
+            vy6Var.g0(null);
+            z4bVar.i = null;
+        }
+        njb njbVar = z4bVar.h;
+        if (njbVar != null) {
+            njbVar.f();
+            z4bVar.h = null;
+        }
+        z4bVar.e = null;
+        z4bVar.g = null;
+        z4bVar.f = null;
+        z4bVar.j = false;
+        this.j.f();
+        this.k = false;
     }
 }

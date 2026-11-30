@@ -1,44 +1,21 @@
 package defpackage;
+public final class xa3 extends qg0 {
+    public final wa3 d;
 
-import java.util.Locale;
-public final class xa3 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public long k;
-    public int l;
+    public xa3(wa3 wa3Var, long j, long j2) {
+        super(j, j2);
+        this.d = wa3Var;
+    }
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        int i4 = this.d;
-        int i5 = this.e;
-        int i6 = this.f;
-        int i7 = this.g;
-        int i8 = this.h;
-        int i9 = this.i;
-        int i10 = this.j;
-        long j = this.k;
-        int i11 = this.l;
-        String str = ifc.a;
-        Locale locale = Locale.US;
-        StringBuilder p = ht2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
-        ht2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
-        ht2.w(p, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
-        ht2.w(p, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
-        ht2.w(p, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
-        p.append(j);
-        p.append("\n videoFrameProcessingOffsetCount=");
-        p.append(i11);
-        p.append("\n}");
-        return p.toString();
+    @Override
+    public final long a() {
+        b();
+        return this.d.e(this.c);
+    }
+
+    @Override
+    public final long g() {
+        b();
+        return this.d.d(this.c);
     }
 }

@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class gq7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
+import android.content.ComponentName;
+import android.os.IBinder;
+public final class gq7 {
+    public final ComponentName a;
+    public final IBinder b;
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public gq7(ComponentName componentName, IBinder iBinder) {
+        this.a = componentName;
+        this.b = iBinder;
     }
 }

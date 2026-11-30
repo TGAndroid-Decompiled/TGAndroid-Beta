@@ -1,74 +1,161 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
-public final class ib6 extends LinearLayout {
-    public s2b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final mn e;
-    public final lb6 f;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class ib6 extends TextureView implements zt9, TextureView.SurfaceTextureListener {
+    public final hk4 a;
+    public volatile Surface b;
+    public volatile boolean c;
+    public int d;
+    public int e;
 
-    public ib6(lb6 lb6Var, Context context) {
+    public ib6(Context context, hk4 hk4Var) {
         super(context);
-        this.f = lb6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new mn(this, 0L, 1000L, new LinearInterpolator());
+        this.a = hk4Var;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = hm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, hm.L(13.0f), hm.L(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        lb6 lb6Var = this.f;
-        nb6 nb6Var = lb6Var.f;
-        if (nb6Var != null) {
-            int b = xh5.b(nb6Var.a, nb6Var.b(), 3);
-            nb6 nb6Var2 = lb6Var.f;
-            int b2 = xh5.b(nb6Var2.a, nb6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            nb6 nb6Var3 = lb6Var.f;
-            int i = (j > nb6Var3.b ? 1 : (j == nb6Var3.b ? 0 : -1));
-            mn mnVar = this.e;
-            if (i != 0) {
-                mnVar.e(true, nb6Var3.a());
-            }
-            float e = mnVar.e(false, lb6Var.f.a());
-            this.d = lb6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(127);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * e, 0.0f, getWidth(), getHeight(), paint);
+    public final void a(int i, int i2) {
+        gl.d3(new at(this, i, i2, (byte) 9));
+    }
+
+    @Override
+    public final boolean b() {
+        return this.c;
+    }
+
+    public final void c() {
+        boolean z;
+        if (isAttachedToWindow() && getWindowVisibility() == 0 && isShown()) {
+            z = true;
         } else {
-            canvas2 = canvas;
+            z = false;
         }
-        s2b s2bVar = this.a;
-        if (s2bVar == null) {
-            s2bVar = new s2b(1, 250);
-            this.a = s2bVar;
+        this.c = z;
+    }
+
+    @Override
+    public Surface getSurface() {
+        return this.b;
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        c();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int defaultSize = View.getDefaultSize(Integer.MAX_VALUE, i);
+        int defaultSize2 = View.getDefaultSize(Integer.MAX_VALUE, i2);
+        int i4 = this.d;
+        if (i4 > 0 && (i3 = this.e) > 0 && defaultSize > 0 && defaultSize2 > 0) {
+            float f = i4 / i3;
+            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
+            return;
         }
-        s2bVar.f(0, 0, getWidth(), getHeight());
-        s2b s2bVar2 = this.a;
-        s2bVar2.h = 30.0f;
-        s2bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+        setMeasuredDimension(defaultSize, defaultSize2);
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.b = new Surface(surfaceTexture);
+        us9.I(this, null);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        Surface surface = this.b;
+        this.b = null;
+        us9.I(this, new fb6(surface, surfaceTexture, (byte) 2));
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int i;
+        bb6 bb6Var = (bb6) this.a.b;
+        if (!bb6Var.y) {
+            bb6Var.onFirstFrameRendered();
+        }
+        ib6 ib6Var = bb6Var.e;
+        if (ib6Var != null && ib6Var.isAvailable() && l96.e(512)) {
+            int videoWidth = bb6Var.e.getVideoWidth();
+            int videoHeight = bb6Var.e.getVideoHeight();
+            if (videoWidth > 0 && videoHeight > 0) {
+                if (bb6Var.e.getMeasuredWidth() < bb6Var.getMeasuredWidth() || bb6Var.e.getMeasuredHeight() < bb6Var.getMeasuredHeight()) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    if (elapsedRealtime - bb6Var.n >= 100) {
+                        bb6Var.n = elapsedRealtime;
+                        int i2 = 48;
+                        if (videoWidth >= videoHeight) {
+                            i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
+                        } else {
+                            i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
+                            i = 48;
+                        }
+                        Bitmap bitmap = bb6Var.h;
+                        if (bitmap == null || bitmap.getWidth() != i2 || bb6Var.h.getHeight() != i) {
+                            bb6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
+                        }
+                        try {
+                            bb6Var.e.getBitmap(bb6Var.h);
+                            Utilities.stackBlurBitmap(bb6Var.h, 3);
+                            b81 b81Var = bb6Var.f;
+                            b81Var.c = bb6Var.h;
+                            b81Var.invalidate();
+                        } catch (Exception e) {
+                            yc4.g(e, true);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        c();
+    }
+
+    @Override
+    public final void onWindowVisibilityChanged(int i) {
+        boolean z;
+        super.onWindowVisibilityChanged(i);
+        if (isAttachedToWindow() && i == 0 && isShown()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

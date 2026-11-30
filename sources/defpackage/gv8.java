@@ -1,67 +1,10 @@
 package defpackage;
+public interface gv8 {
+    void a();
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class gv8 implements tg3 {
-    public final e a;
-    public final Context b;
-    public final bu8 c;
+    void b(boolean z);
 
-    public gv8(bu8 bu8Var, e eVar, Context context) {
-        this.c = bu8Var;
-        this.a = eVar;
-        this.b = context;
-    }
+    void c();
 
-    @Override
-    public final void k(xg3 xg3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().P1().J(xg3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), xg3Var.getDialogId(), new i9b(this.c));
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        z8b P1 = eVar.getMessagesController().P1();
-        ArrayList arrayList = P1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (P1.D(0, fh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = fh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || P1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new i9b(this.c), false);
-    }
-
-    @Override
-    public final void o(xg3 xg3Var) {
-    }
-
-    @Override
-    public final void u(xg3 xg3Var) {
-    }
-
-    @Override
-    public final void v(xg3 xg3Var) {
-    }
+    void d();
 }

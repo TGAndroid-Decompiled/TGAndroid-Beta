@@ -1,21 +1,15 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum zw5 {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(n61.class, n61.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class zw5 extends da9 {
+    public final cx5 a;
 
-    zw5(Class cls, Serializable serializable) {
-        this.a = cls;
+    public zw5(cx5 cx5Var) {
+        this.a = cx5Var;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.I0();
     }
 }

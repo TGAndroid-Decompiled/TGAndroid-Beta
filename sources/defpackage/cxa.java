@@ -1,40 +1,40 @@
 package defpackage;
 
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class cxa extends zwa {
-    public final boolean c;
-    public final ImageReceiver d;
+public final class cxa implements View.OnClickListener {
+    public final byte a;
+    public final gxa b;
 
-    public cxa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        h2b.e1(imageReceiver, stargiftattributemodel.document, 160);
+    public cxa(gxa gxaVar, byte b) {
+        this.a = b;
+        this.b = gxaVar;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.K();
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
+        byte b = this.a;
+        gxa gxaVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence text = gxaVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (gxaVar.P.getVisibility() == 0 && (onClickListener = gxaVar.a0) != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.y() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public cxa(df0 df0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = df0Var.getImageReceiver();
     }
 }

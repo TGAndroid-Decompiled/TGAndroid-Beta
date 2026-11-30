@@ -1,62 +1,45 @@
 package defpackage;
+public final class tt9 implements Runnable {
+    public final byte a;
+    public final au9 b;
+    public final Runnable c;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class tt9 implements f15, km0 {
-    public final RenderNode a;
-    public final y89 b;
-    public boolean c;
-
-    public tt9(y89 y89Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = y89Var;
-        float max = Math.max(0.0f, ((((hm.N(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public tt9(au9 au9Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = au9Var;
+        this.c = runnable;
     }
 
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && o05.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.f(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        au9 au9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!au9Var.h) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            default:
+                if (!au9Var.h) {
+                    au9Var.h = true;
+                    au9Var.e.C();
+                    au9Var.b.removeCallbacks(au9Var.n);
+                    b74 b74Var = au9Var.f;
+                    if (b74Var != null) {
+                        b74Var.g1();
+                        au9Var.f = null;
+                    }
+                    au9Var.g = null;
+                    au9Var.a.quitSafely();
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final jm0 b() {
-        return new st9(this);
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (o05.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(jm0 jm0Var) {
     }
 }

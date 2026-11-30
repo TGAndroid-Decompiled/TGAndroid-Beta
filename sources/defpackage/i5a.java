@@ -1,63 +1,41 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class i5a implements rfc {
-    public final byte a;
-    public final l5a b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class i5a extends FrameLayout {
+    public final kqb a;
+    public final TextView b;
 
-    public i5a(l5a l5aVar, byte b) {
-        this.a = b;
-        this.b = l5aVar;
+    public i5a(Context context, kqb kqbVar) {
+        super(context);
+        int i;
+        this.a = kqbVar;
+        nrb.h(pqb.e7, kqbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        ks2.t(textView, 1, 14.0f);
+        nrb.X(textView, pqb.f7, kqbVar);
+        if (sc6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ArrayList arrayList = l5aVar.b2;
-                pk7 pk7Var = l5aVar.q2;
-                l5aVar.i2 = str;
-                byte b2 = l5aVar.m2;
-                if (b2 != 1) {
-                    if (b2 != 2) {
-                        if (b2 == 3) {
-                            l5aVar.i1(false, true);
-                            l5aVar.f1(true);
-                            return;
-                        }
-                        return;
-                    } else if (TextUtils.isEmpty(str)) {
-                        hm.r(pk7Var);
-                        arrayList.clear();
-                        arrayList.addAll(oo0.f(l5aVar.l2.id));
-                        l5aVar.i1(false, true);
-                        l5aVar.f1(true);
-                        return;
-                    } else {
-                        hm.r(pk7Var);
-                        hm.d3(pk7Var, 350L);
-                        return;
-                    }
-                }
-                hm.r(pk7Var);
-                hm.d3(pk7Var, 350L);
-                return;
-            default:
-                List list = (List) obj;
-                ArrayList arrayList2 = l5aVar.b2;
-                if (!TextUtils.isEmpty(l5aVar.i2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    l5aVar.j1(true, true);
-                    l5aVar.f1(true);
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        nrb.X(this.b, i, this.a);
     }
 }

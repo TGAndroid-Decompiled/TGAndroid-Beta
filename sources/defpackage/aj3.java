@@ -1,76 +1,158 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class aj3 implements Runnable {
+import org.telegram.ui.ActionBar.e;
+public final class aj3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final al3 b;
+    public final boolean b;
+    public final dk3 c;
 
-    public aj3(al3 al3Var, byte b) {
+    public aj3(dk3 dk3Var, boolean z, byte b) {
         this.a = b;
-        this.b = al3Var;
+        this.c = dk3Var;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 1;
-        al3 al3Var = this.b;
-        switch (b) {
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
             case 0:
-                al3Var.d.f();
-                return;
-            case 1:
-                bl3 bl3Var = al3Var.L;
-                xk3 xk3Var = al3Var.a;
-                if (xk3Var != null && xk3Var.getScrollState() == 0 && al3Var.a.getChildCount() > 0 && al3Var.a.getLayoutManager() != null) {
-                    if (al3Var.s == 0 && bl3Var.y3() && al3Var.w == 2) {
-                        z = true;
+                dk3 dk3Var = this.c;
+                dk3Var.r3.e();
+                if (dk3Var.y1 == animator) {
+                    ck3[] ck3VarArr = dk3Var.f0;
+                    if (this.b) {
+                        ck3VarArr[0].a.g1();
                     } else {
-                        z = false;
-                    }
-                    float f = bl3Var.O;
-                    v66 v66Var = (v66) al3Var.a.getLayoutManager();
-                    View view = null;
-                    int i2 = Integer.MAX_VALUE;
-                    int i3 = -1;
-                    for (int i4 = 0; i4 < al3Var.a.getChildCount(); i4++) {
-                        int S = RecyclerView.S(al3Var.a.getChildAt(i4));
-                        View childAt = al3Var.a.getChildAt(i4);
-                        if (S != -1 && childAt != null && childAt.getTop() < i2) {
-                            i2 = childAt.getTop();
-                            i3 = S;
-                            view = childAt;
+                        zj3 zj3Var = ck3VarArr[0].a;
+                        if (zj3Var.h1) {
+                            zj3Var.h1 = false;
+                            zj3Var.N0(false);
                         }
                     }
-                    if (view != null) {
-                        float top = view.getTop() - al3Var.a.getPaddingTop();
-                        if (bl3Var.L) {
-                            f = 0.0f;
-                        }
-                        if (al3Var.a.getScrollState() != 1) {
-                            if (z && i3 == 0 && ((al3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
-                                top = f;
-                            } else {
-                                i = i3;
-                            }
-                            v66Var.g1(i, (int) top);
-                            return;
-                        }
-                        return;
-                    }
+                    dk3Var.y1 = null;
                     return;
                 }
                 return;
             default:
-                al3Var.d.S(al3Var.J);
-                al3Var.L.R = true;
-                xk3 xk3Var2 = al3Var.a;
-                xk3Var2.k3 = true;
-                al3Var.I = false;
-                xk3Var2.invalidate();
+                super.onAnimationCancel(animator);
                 return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        r7 r7Var;
+        byte b = this.a;
+        int i2 = 0;
+        float f = 0.0f;
+        boolean z = this.b;
+        dk3 dk3Var = this.c;
+        switch (b) {
+            case 0:
+                dk3Var.r3.e();
+                if (dk3Var.y1 == animator) {
+                    dk3Var.T4(false, true);
+                    if (z) {
+                        dk3Var.f0[0].a.g1();
+                        ri3 ri3Var = dk3Var.F0;
+                        if (ri3Var != null) {
+                            ri3Var.setVisibility(8);
+                        }
+                        dk3Var.t3 = true;
+                        Activity parentActivity = dk3Var.getParentActivity();
+                        i = ((e) dk3Var).classGuid;
+                        gl.W2(parentActivity, i);
+                        dk3Var.k0.setVisibility(8);
+                        ui3 ui3Var = dk3Var.H3;
+                        if (ui3Var != null) {
+                            ui3Var.setVisibility(8);
+                        }
+                    } else {
+                        dk3Var.u3 = false;
+                        kj3 kj3Var = dk3Var.D0;
+                        if (kj3Var != null) {
+                            kj3Var.setVisibility(8);
+                        }
+                        qj3 qj3Var = dk3Var.Y;
+                        if (qj3Var != null) {
+                            qj3Var.d();
+                        }
+                        kj3 kj3Var2 = dk3Var.D0;
+                        if (kj3Var2 != null) {
+                            kj3Var2.D0.clear();
+                            kj3Var2.M();
+                        }
+                        zj3 zj3Var = dk3Var.f0[0].a;
+                        if (zj3Var.h1) {
+                            zj3Var.h1 = false;
+                            zj3Var.N0(false);
+                        }
+                        dk3Var.t3 = false;
+                        ui3 ui3Var2 = dk3Var.H3;
+                        if (ui3Var2 != null) {
+                            ui3Var2.setVisibility(0);
+                        }
+                    }
+                    View view = dk3Var.fragmentView;
+                    if (view != null) {
+                        view.requestLayout();
+                    }
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    dk3Var.W4(f);
+                    dk3Var.f0[0].a.setVerticalScrollBarEnabled(true);
+                    kj3 kj3Var3 = dk3Var.D0;
+                    if (kj3Var3 != null) {
+                        kj3Var3.setBackground(null);
+                    }
+                    dk3Var.y1 = null;
+                    return;
+                }
+                return;
+            case 1:
+                dk3Var.V3 = null;
+                if (!z && (r7Var = dk3Var.n0) != null) {
+                    r7Var.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                dk3Var.J = null;
+                dk3Var.L = z;
+                if (!z && !dk3Var.M) {
+                    dk3Var.F0.setVisibility(8);
+                }
+                if (!z) {
+                    dk3Var.V4(0.0f);
+                    dk3Var.A3 = gl.M(81.0f);
+                } else {
+                    dk3Var.A3 = -gl.M(81.0f);
+                    dk3Var.V4(-dk3Var.q3());
+                }
+                while (true) {
+                    ck3[] ck3VarArr = dk3Var.f0;
+                    if (i2 < ck3VarArr.length) {
+                        ck3 ck3Var = ck3VarArr[i2];
+                        if (ck3Var != null) {
+                            ck3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        View view2 = dk3Var.fragmentView;
+                        if (view2 != null) {
+                            view2.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,88 +1,181 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public class ab3 extends w11 {
-    public np4 a;
-    public final n53 b = new n53();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.util.Pair;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+public final class ab3 extends Handler {
+    public final byte a = 0;
+    public boolean b;
+    public final Object c;
 
-    static {
-        ev6.a("media3.decoder");
+    public ab3(cw6 cw6Var, Looper looper) {
+        super(looper);
+        this.c = cw6Var;
+        this.b = false;
     }
 
-    public ab3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
+    public final boolean a(Message message, tt6 tt6Var) {
+        Throwable iOException;
+        long min;
+        bb3 bb3Var = (bb3) message.obj;
+        if (bb3Var.b) {
+            int i = bb3Var.e + 1;
+            bb3Var.e = i;
+            ((cb3) this.c).i.getClass();
+            if (i <= 3) {
+                mb6 mb6Var = new mb6(bb3Var.a, tt6Var.a, SystemClock.elapsedRealtime());
+                mb6Var.d = tt6Var.b;
+                mb6Var.e = tt6Var.c;
+                mb6Var.f = SystemClock.elapsedRealtime() - bb3Var.c;
+                mb6Var.g = tt6Var.d;
+                nb6 nb6Var = new nb6(mb6Var);
+                if (tt6Var.getCause() instanceof IOException) {
+                    iOException = (IOException) tt6Var.getCause();
+                } else {
+                    iOException = new IOException(tt6Var.getCause());
+                }
+                w9f w9fVar = ((cb3) this.c).i;
+                int i2 = bb3Var.e;
+                w9fVar.getClass();
+                while (iOException != null) {
+                    if (!(iOException instanceof e08) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof jj5) && !(iOException instanceof ub6) && (!(iOException instanceof t73) || ((t73) iOException).a != 2008)) {
+                        iOException = iOException.getCause();
+                    } else {
+                        min = -9223372036854775807L;
+                        break;
+                    }
+                }
+                min = Math.min((i2 - 1) * 1000, 5000);
+                if (min != -9223372036854775807L) {
+                    synchronized (((cb3) this.c).o) {
+                        ui4 ui4Var = ((cb3) this.c).y;
+                        if (ui4Var != null) {
+                            ((lp5) ui4Var.b).c(nb6Var);
+                        }
+                    }
+                    synchronized (this) {
+                        if (this.b) {
+                            return false;
+                        }
+                        sendMessageDelayed(Message.obtain(message), min);
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    public final ByteBuffer a(int i) {
-        int capacity;
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            capacity = 0;
-        } else {
-            capacity = byteBuffer.capacity();
-        }
-        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
-    }
-
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
+    public final synchronized void b() {
+        removeCallbacksAndMessages(null);
+        this.b = true;
     }
 
     @Override
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
+    public final void handleMessage(Message message) {
+        st6 st6Var;
+        nb6 nb6Var;
+        switch (this.a) {
+            case 0:
+                bb3 bb3Var = (bb3) message.obj;
+                try {
+                    int i = message.what;
+                    if (i != 1) {
+                        if (i == 2) {
+                            cb3 cb3Var = (cb3) this.c;
+                            st6 o = cb3Var.k.o(cb3Var.l, (k64) bb3Var.d);
+                            synchronized (((cb3) this.c).o) {
+                                ui4 ui4Var = ((cb3) this.c).y;
+                                if (ui4Var != null && (nb6Var = o.b) != null) {
+                                    mb6 a = nb6Var.a();
+                                    a.a = bb3Var.a;
+                                    a.f = SystemClock.elapsedRealtime() - bb3Var.c;
+                                    ((lp5) ui4Var.b).c(new nb6(a));
+                                }
+                            }
+                            st6Var = o;
+                        } else {
+                            throw new RuntimeException();
+                        }
+                    } else {
+                        st6Var = ((cb3) this.c).k.p((l64) bb3Var.d);
+                    }
+                } catch (tt6 e) {
+                    boolean a2 = a(message, e);
+                    st6Var = e;
+                    if (a2) {
+                        return;
+                    }
+                } catch (Exception e2) {
+                    bid.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    st6Var = e2;
+                }
+                w9f w9fVar = ((cb3) this.c).i;
+                long j = bb3Var.a;
+                w9fVar.getClass();
+                synchronized (this) {
+                    if (!this.b) {
+                        ((cb3) this.c).n.obtainMessage(message.what, Pair.create(bb3Var.d, st6Var)).sendToTarget();
+                    }
+                }
+                return;
+            default:
+                cw6 cw6Var = (cw6) this.c;
+                if (this.b) {
+                    switch (message.what) {
+                        case 1:
+                            vy6.D(message.getData());
+                            String str = (String) message.obj;
+                            return;
+                        case 2:
+                            cw6Var.b((PlaybackStateCompat) message.obj);
+                            return;
+                        case 3:
+                            cw6Var.a((MediaMetadataCompat) message.obj);
+                            return;
+                        case 4:
+                            eq6 eq6Var = (eq6) message.obj;
+                            return;
+                        case 5:
+                            List list = (List) message.obj;
+                            return;
+                        case 6:
+                            CharSequence charSequence = (CharSequence) message.obj;
+                            return;
+                        case 7:
+                            vy6.D((Bundle) message.obj);
+                            return;
+                        case 8:
+                            cw6Var.d();
+                            return;
+                        case 9:
+                            ((Integer) message.obj).getClass();
+                            return;
+                        case 10:
+                        default:
+                            return;
+                        case 11:
+                            ((Boolean) message.obj).getClass();
+                            return;
+                        case 12:
+                            ((Integer) message.obj).getClass();
+                            return;
+                    }
+                }
+                return;
         }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
     }
 
-    public final void d() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
+    public ab3(cb3 cb3Var, Looper looper) {
+        super(looper);
+        this.c = cb3Var;
     }
 }

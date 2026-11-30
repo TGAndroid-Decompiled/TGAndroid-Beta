@@ -1,14 +1,18 @@
 package defpackage;
-public final class rx7 {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public final byte d;
 
-    public rx7(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+import java.io.RandomAccessFile;
+public final class rx7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public rx7(RandomAccessFile randomAccessFile) {
+        randomAccessFile.readUnsignedShort();
+        this.a = randomAccessFile.readUnsignedShort();
+        randomAccessFile.readUnsignedShort();
+        this.b = randomAccessFile.readUnsignedShort();
+        this.c = randomAccessFile.readUnsignedShort();
+        this.d = randomAccessFile.readUnsignedShort();
     }
 }

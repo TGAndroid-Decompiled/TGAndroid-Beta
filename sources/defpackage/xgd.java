@@ -1,28 +1,4 @@
 package defpackage;
-public final class xgd extends hfd {
-    public static final xgd n = new xgd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
-
-    public xgd(Object obj, Object[] objArr, int i) {
-        super((byte) 0);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    public static defpackage.xgd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgd.c(int, java.lang.Object[], kq):xgd");
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
-    }
+public abstract class xgd {
+    public static final w6f a = new w6f((byte) 19);
 }

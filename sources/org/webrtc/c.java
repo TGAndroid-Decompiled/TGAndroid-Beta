@@ -20,7 +20,7 @@ public abstract class c {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        no5.i("Unrecognized Context");
+        kr5.i("Unrecognized Context");
         return null;
     }
 

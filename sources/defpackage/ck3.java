@@ -1,73 +1,88 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class ck3 extends UndoView {
-    public final bl3 k0;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class ck3 extends FrameLayout {
+    public static final int M = 0;
+    public q89 E;
+    public boolean F;
+    public si3 G;
+    public pk3 H;
+    public boolean I;
+    public final ci3 J;
+    public final ci3 K;
+    public final dk3 L;
+    public zj3 a;
+    public kp b;
+    public di3 c;
+    public hi3 d;
+    public mv5 e;
+    public bk3 f;
+    public int h;
+    public gi3 n;
+    public lx6 r;
+    public int s;
+    public byte w;
+    public pl4 x;
+    public bi3 y;
 
-    public ck3(bl3 bl3Var, Activity activity) {
-        super(activity);
-        this.k0 = bl3Var;
+    public ck3(dk3 dk3Var, Context context) {
+        super(context);
+        this.L = dk3Var;
+        this.J = new ci3(this, (byte) 1);
+        this.K = new ci3(this, (byte) 2);
     }
 
-    @Override
     public final boolean a() {
-        int i = 0;
-        while (true) {
-            al3[] al3VarArr = this.k0.f0;
-            if (i < al3VarArr.length) {
-                if (al3VarArr[i].y.k()) {
-                    return false;
-                }
-                i++;
+        int i = this.s;
+        if (i != 0 && i != 7 && i != 8) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void b(boolean z) {
+        if (!dk3.U0(this.L)) {
+            ci3 ci3Var = this.K;
+            if (z) {
+                gl.r(ci3Var);
+                this.a.setItemAnimator(this.y);
+                ci3Var.run();
+            } else if (this.I) {
             } else {
-                return true;
+                this.I = true;
+                if (!this.y.k()) {
+                    this.a.setItemAnimator(null);
+                }
+                gl.e3(ci3Var, 36L);
             }
         }
     }
 
     @Override
-    public final void g(int i, long j) {
-        if (i != 1 && i != 27) {
-            return;
-        }
-        bl3 bl3Var = this.k0;
-        bl3Var.U4(true, true);
-        if (bl3Var.T1 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < bl3Var.T1.size()) {
-                    if (((TLRPC.Dialog) bl3Var.T1.get(i2)).id == j) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                bl3Var.f0[0].d.f();
-                hm.c3(new eh7(this, i2, (TLRPC.Dialog) bl3Var.T1.remove(i2), (byte) 18));
-            } else {
-                bl3Var.U4(false, true);
-            }
-        }
-        bl3Var.I2();
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final void setTranslationY(float f) {
+    public void setTranslationX(float f) {
+        ck3 ck3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            dk3 dk3Var = this.L;
+            if (dk3Var.j3 && (ck3Var = dk3Var.f0[0]) == this) {
+                dk3Var.A0.j(Math.abs(ck3Var.getTranslationX()) / dk3Var.f0[0].getMeasuredWidth(), dk3Var.f0[1].h);
+            }
+            dk3.Y(dk3Var).g();
+        }
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            dk3.X(this.L).g();
+        }
         super.setTranslationY(f);
-        bl3 bl3Var = this.k0;
-        UndoView[] undoViewArr = bl3Var.z0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                bl3Var.w1 = Math.max(0.0f, (hm.L(8.0f) + getMeasuredHeight()) - f);
-                bl3Var.u5();
-            }
-        }
     }
 }

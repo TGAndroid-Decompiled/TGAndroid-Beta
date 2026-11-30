@@ -1,15 +1,35 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 public abstract class ale {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (i7f.G == null) {
-                i7f.G = new i7f((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", ht2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        return i;
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
+            }
+            if (bool2.booleanValue()) {
+                if (!pye.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

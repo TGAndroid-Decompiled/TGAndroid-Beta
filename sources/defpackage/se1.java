@@ -1,83 +1,34 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import java.net.URL;
-public final class se1 {
-    public int a;
-    public long b;
-    public Object c;
+public final class se1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final te1 b;
 
-    public se1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
-    }
-
-    public final void a(ml0 ml0Var, y89 y89Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = x0f.b(ml0Var);
-        if (ml0Var != null) {
-            j = ml0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
-        }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new ll(this, y89Var, (byte) 25));
-            ofInt.setInterpolator(r53.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
+    public se1(te1 te1Var, byte b) {
         this.a = b;
-        y89Var.a(b);
+        this.b = te1Var;
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        te1 te1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                te1Var.n = floatValue;
+                te1Var.f.setTranslationX(floatValue * gl.M(16.0f));
+                te1Var.d.setAlpha(te1Var.n);
+                return;
+            default:
+                te1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = pqb.z6;
+                kqb kqbVar = te1Var.b;
+                int f = en2.f(te1Var.F, pqb.v0(i, kqbVar), pqb.v0(pqb.n6, kqbVar));
+                te1Var.e.b(f);
+                te1Var.f.setTextColor(f);
+                return;
         }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((vfc) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
-            }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((vfc) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
-        }
-        d();
     }
 }

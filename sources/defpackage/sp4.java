@@ -1,51 +1,69 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class sp4 implements Runnable {
-    public final byte a;
-    public final u2c b;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class sp4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public rp4 e;
+    public rp4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public sp4(u2c u2cVar, byte b) {
-        this.a = b;
-        this.b = u2cVar;
+    public sp4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        rp4 rp4Var = this.f;
+        View view = this.d;
+        if (rp4Var != null) {
+            view.removeCallbacks(rp4Var);
+        }
+        rp4 rp4Var2 = this.e;
+        if (rp4Var2 != null) {
+            view.removeCallbacks(rp4Var2);
+        }
+    }
+
+    public abstract ana b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        ana b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u2c u2cVar = this.b;
-        switch (b) {
-            case 0:
-                if (u2cVar.getParentLayout() != null) {
-                    u2cVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", u2cVar.a);
-                    zv1 zv1Var = new zv1(bundle);
-                    zv1Var.Ha = true;
-                    u2cVar.presentFragment(zv1Var);
-                    return;
-                }
-                return;
-            case 1:
-                u2cVar.y0();
-                u2cVar.C0();
-                return;
-            case 2:
-                u2cVar.y0();
-                return;
-            case 3:
-                u2cVar.S0(true);
-                return;
-            case 4:
-                u2cVar.B0 = null;
-                u2cVar.Z0(true, false);
-                return;
-            case 5:
-                u2cVar.finishPreviewFragment();
-                return;
-            default:
-                u2cVar.O.postOnAnimation(new sp4(u2cVar, (byte) 2));
-                return;
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sp4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        rp4 rp4Var = this.e;
+        if (rp4Var != null) {
+            this.d.removeCallbacks(rp4Var);
         }
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

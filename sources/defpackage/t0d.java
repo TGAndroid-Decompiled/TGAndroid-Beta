@@ -1,78 +1,111 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class t0d implements ValueCallback {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class t0d extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public t0d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public static t0d a(nv0 nv0Var) {
+        t0d t0dVar = new t0d();
+        String K0 = gl.K0(nv0Var.getUrl(), true);
+        t0dVar.b = K0;
+        if (TextUtils.isEmpty(K0)) {
+            return null;
+        }
+        if (nv0Var.K) {
+            t0dVar.c = nv0Var.L;
+        }
+        t0dVar.d = nv0Var.r;
+        if (nv0Var.s) {
+            t0dVar.e = nv0Var.x;
+        }
+        if (nv0Var.w) {
+            t0dVar.f = nv0Var.y;
+        }
+        if (nv0Var.N) {
+            t0dVar.i = nv0Var.P;
+        }
+        return t0dVar;
     }
 
     @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                z0d z0dVar = (z0d) this.b;
-                mw0 mw0Var = (mw0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                mw0Var.saveWebArchive(file.getAbsolutePath(), false, new t0d(z0dVar, mw0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                z0d z0dVar2 = (z0d) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((mw0) this.c).evaluateJavascript(hm.v2(null, 2131624110).replace("$OPEN$", "false"), new Object());
-                try {
-                    t1d t1dVar = new t1d(file2);
-                    z0dVar2.b = t1dVar;
-                    if (!((ArrayList) t1dVar.c).isEmpty()) {
-                        aVar.a(((nk6) ((ArrayList) z0dVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                x1d x1dVar = (x1d) this.b;
-                WebView webView = (WebView) this.d;
-                yw5 yw5Var = (yw5) this.e;
-                String str3 = (String) obj;
-                hm.r((pzc) this.c);
-                synchronized (x1dVar.a) {
-                    if (!x1dVar.u && x1dVar.o == webView && x1dVar.p == yw5Var && !x1dVar.r) {
-                        if (!"true".equals(str3)) {
-                            fd4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            x1dVar.q();
-                            return;
-                        } else if (!x1dVar.j(webView)) {
-                            x1dVar.h();
-                            return;
-                        } else {
-                            x1dVar.s = false;
-                            x1dVar.r = true;
-                            fd4.b("WEB proxy: Base64 bridge ready");
-                            x1dVar.n(16, 0, new byte[]{1});
-                            return;
-                        }
-                    }
-                    return;
-                }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
+            return;
+        }
+        this.j = inputSerializedData.readByteArray(z);
+        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        String str2 = "";
+        if (str == null) {
+            str = "";
+        }
+        outputSerializedData.writeString(str);
+        String str3 = this.c;
+        if (str3 == null) {
+            str3 = "";
+        }
+        outputSerializedData.writeString(str3);
+        String str4 = this.d;
+        if (str4 != null) {
+            str2 = str4;
+        }
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(1450380236);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 }

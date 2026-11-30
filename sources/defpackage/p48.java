@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class p48 implements h58 {
+public final class p48 implements x48 {
     public final p a;
 
     public p48(p pVar) {
@@ -11,22 +11,32 @@ public final class p48 implements h58 {
     }
 
     @Override
+    public final void a(TL_account.Password password) {
+        this.a.b0 = password;
+    }
+
+    @Override
+    public final void b() {
+        this.a.g0 = null;
+    }
+
+    @Override
     public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        p pVar = this.a;
+        x48 x48Var = pVar.U;
+        if (x48Var != null) {
+            x48Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+        }
+        if (pVar.T0) {
+            pVar.removeSelfFromStack();
+        }
+        if (pVar.U != null) {
+            return true;
+        }
         return false;
     }
 
     @Override
     public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.H0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
     }
 }

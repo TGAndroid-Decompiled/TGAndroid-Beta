@@ -1,44 +1,85 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-public final class umc implements ViewTreeObserver.OnPreDrawListener {
-    public final float a;
-    public final float b;
-    public final wmc c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class umc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final enc b;
 
-    public umc(wmc wmcVar, float f, float f2) {
-        this.c = wmcVar;
-        this.a = f;
-        this.b = f2;
+    public umc(enc encVar, byte b) {
+        this.a = b;
+        this.b = encVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        wmc wmcVar = this.c;
-        if (!wmcVar.Q) {
-            ValueAnimator valueAnimator = wmcVar.e0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(wmcVar.K, 0.0f);
-            wmcVar.e0 = ofFloat;
-            ofFloat.addUpdateListener(wmcVar.f0);
-            wmcVar.e0.setDuration(300L);
-            wmcVar.e0.start();
-            float measuredWidth = this.a - ((wmcVar.getMeasuredWidth() - (wmcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-            float measuredHeight = this.b - ((wmcVar.getMeasuredHeight() - (wmcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-            wmcVar.getViewTreeObserver().removeOnPreDrawListener(this);
-            wmcVar.setTranslationX(measuredWidth);
-            wmcVar.setTranslationY(measuredHeight);
-            wmcVar.setScaleX(0.23f);
-            wmcVar.setScaleY(0.23f);
-            wmcVar.animate().setListener(null).cancel();
-            wmcVar.animate().setListener(new ocb(this, (byte) 20)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(r53.f).start();
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        ml mlVar;
+        ml mlVar2;
+        byte b = this.a;
+        enc encVar = this.b;
+        switch (b) {
+            case 0:
+                encVar.i1 = null;
+                encVar.f1 = 1.0f;
+                encVar.Y0 = 0.0f;
+                encVar.Z0 = 0.0f;
+                encVar.s.invalidate();
+                return;
+            case 1:
+                wnc.d().a.setAlpha(1.0f);
+                gl.e3(new l1c(this, (byte) 26), 200L);
+                return;
+            case 2:
+                encVar.L0.e();
+                encVar.Z.setCornerRadius(-1.0f);
+                encVar.E0 = false;
+                encVar.Z.c0 = false;
+                encVar.q0 = encVar.p0;
+                encVar.y();
+                return;
+            case 3:
+                for (de0 de0Var : encVar.W) {
+                    vl vlVar = de0Var.e;
+                    if (vlVar != null && (mlVar = vlVar.k) != null) {
+                        mlVar.u0 = true;
+                        mlVar.w0(false);
+                    }
+                }
+                return;
+            case 4:
+                encVar.s();
+                for (de0 de0Var2 : encVar.W) {
+                    vl vlVar2 = de0Var2.e;
+                    if (vlVar2 != null && (mlVar2 = vlVar2.k) != null) {
+                        mlVar2.u0 = false;
+                        mlVar2.x0();
+                    }
+                }
+                encVar.S.setVisibility(8);
+                return;
+            case 5:
+                encVar.F.setText(sc6.M0(2131743134, null));
+                encVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                return;
+            case 6:
+                if (encVar.a0.getTag() == null) {
+                    encVar.a0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 7:
+                encVar.Z.setTranslationX(0.0f);
+                encVar.Z.setTranslationY(0.0f);
+                encVar.Z.setScaleY(1.0f);
+                encVar.Z.setScaleX(1.0f);
+                encVar.Z.setVisibility(8);
+                return;
+            case 8:
+                encVar.E.setVisibility(8);
+                return;
+            default:
+                encVar.f0.setVisibility(8);
+                return;
         }
-        wmcVar.N = false;
-        wmcVar.requestLayout();
-        return false;
     }
 }

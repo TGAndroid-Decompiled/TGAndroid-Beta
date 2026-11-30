@@ -1,13 +1,17 @@
 package defpackage;
-public final class a31 extends c31 {
-    public n86 d;
+public final class a31 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public a31(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
     @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        n86 n86Var = this.d;
-        if (n86Var != null) {
-            n86Var.setTextColor(i);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a31.run():void");
     }
 }

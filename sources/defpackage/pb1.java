@@ -1,41 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraView;
-public final class pb1 implements Runnable {
-    public final byte a;
-    public final CameraView b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
+public final class pb1 extends ImageView {
+    public final float a;
+    public final w41 b;
 
-    public pb1(CameraView cameraView, byte b) {
-        this.a = b;
-        this.b = cameraView;
+    public pb1(Context context) {
+        super(context);
+        this.b = new w41(this);
+        this.a = 0.2f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        CameraView cameraView = this.b;
-        switch (b) {
-            case 0:
-                CameraView.g(cameraView);
-                return;
-            case 1:
-                CameraView.b(cameraView);
-                return;
-            case 2:
-                CameraView.j(cameraView);
-                return;
-            case 3:
-                CameraView.m(cameraView);
-                return;
-            case 4:
-                CameraView.k(cameraView);
-                return;
-            case 5:
-                CameraView.a(cameraView);
-                return;
-            default:
-                CameraView.f(cameraView);
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

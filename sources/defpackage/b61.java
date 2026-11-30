@@ -1,28 +1,35 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class b61 extends AnimatorListenerAdapter {
+public final class b61 implements my5 {
     public final byte a;
-    public final c61 b;
+    public final e61 b;
+    public final v51 c;
 
-    public b61(c61 c61Var, byte b) {
+    public b61(e61 e61Var, v51 v51Var, byte b) {
         this.a = b;
-        this.b = c61Var;
+        this.b = e61Var;
+        this.c = v51Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(int i) {
         byte b = this.a;
-        c61 c61Var = this.b;
+        v51 v51Var = this.c;
+        e61 e61Var = this.b;
         switch (b) {
             case 0:
-                c61Var.N = false;
-                c61Var.e.t(null, false, true);
+                v51Var.b = i;
+                e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
+                gl.W3(e61Var.b);
                 return;
             default:
-                c61Var.U = 1.0f;
-                c61Var.invalidate();
+                if (i == 4) {
+                    e61Var.d.remove(v51Var);
+                    e61Var.X();
+                } else {
+                    v51Var.b = i;
+                    gl.W3(e61Var.b);
+                }
+                e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
                 return;
         }
     }

@@ -1,138 +1,175 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.ImageView;
-import java.util.Arrays;
-public final class wtb extends ImageView {
-    public static final qy1 x = new qy1(Float.class, "radius", (byte) 4);
-    public final Paint a;
-    public final Matrix b;
-    public RadialGradient c;
-    public boolean d;
-    public float e;
-    public float f;
-    public float h;
-    public t49 n;
-    public ColorFilter r;
-    public final int[] s;
-    public final int[] w;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TimestampAligner;
+import org.webrtc.TurnCustomizer;
+public final class wtb implements NativeLifecycleLock.NativeDisposer, ed, krb, lrb, f06, Vector.TLDeserializer, z7c, cr2, yj0, hyc {
+    public final byte a;
 
-    public wtb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
-        this.s = new int[2];
-        this.w = new int[2];
+    public wtb(byte b) {
+        this.a = b;
     }
 
-    public static void a(Bitmap bitmap, View view, t49 t49Var) {
-        Drawable drawable = t49Var.getDrawable();
-        if (drawable != null && t49Var.isAttachedToWindow() && bitmap.isMutable()) {
-            int[] iArr = new int[2];
-            RectF rectF = new RectF(drawable.getBounds());
-            t49Var.getImageMatrix().mapRect(rectF);
-            t49Var.getLocationInWindow(iArr);
-            rectF.offset(t49Var.getPaddingLeft() + iArr[0], t49Var.getPaddingTop() + iArr[1]);
-            if (view != null) {
-                view.getLocationInWindow(iArr);
-                rectF.offset(-iArr[0], -iArr[1]);
-            }
-            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
-            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
-            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
-            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
-            if (max < min && max2 < min2) {
-                int i = min - max;
-                int[] iArr2 = new int[i];
-                for (int i2 = max2; i2 < min2; i2++) {
-                    Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
-                    bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
-                }
-            }
-        }
+    public static void g() {
+        throw new IllegalStateException();
     }
 
-    public final void b(float f, float f2, boolean z) {
-        PorterDuff.Mode mode;
-        this.e = f;
-        this.f = f2;
-        this.d = z;
-        RadialGradient radialGradient = this.c;
-        Paint paint = this.a;
-        if (radialGradient == null) {
-            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.c = radialGradient2;
-            paint.setShader(radialGradient2);
-        }
-        if (z) {
-            mode = PorterDuff.Mode.DST_OUT;
-        } else {
-            mode = PorterDuff.Mode.DST_IN;
-        }
-        paint.setXfermode(new PorterDuffXfermode(mode));
+    public static void h(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void i(String str) {
+        throw new IllegalStateException(str);
+    }
+
+    public static void j(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void k(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void m(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void o() {
+        throw new ClassCastException();
+    }
+
+    public static void p(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable;
-        if (this.c == null) {
-            super.onDraw(canvas);
-        } else if (this.h < 1.0f && !this.d) {
-        } else {
-            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-            super.onDraw(canvas);
-            t49 t49Var = this.n;
-            if (t49Var != null) {
-                drawable = t49Var.getDrawable();
-            } else {
-                drawable = null;
-            }
-            if (drawable != null && this.n.isAttachedToWindow()) {
-                t49 t49Var2 = this.n;
-                int[] iArr = this.s;
-                t49Var2.getLocationInWindow(iArr);
-                int[] iArr2 = this.w;
-                getLocationInWindow(iArr2);
-                ColorFilter colorFilter = drawable.getColorFilter();
-                canvas.save();
-                canvas.translate(this.n.getPaddingLeft() + (iArr[0] - iArr2[0]), this.n.getPaddingTop() + (iArr[1] - iArr2[1]));
-                canvas.concat(this.n.getImageMatrix());
-                drawable.setColorFilter(this.r);
-                drawable.draw(canvas);
-                drawable.setColorFilter(colorFilter);
-                canvas.restore();
-                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
-                    invalidate();
+    public final Object a(Bitmap bitmap) {
+        int i = 0;
+        switch (this.a) {
+            case 25:
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
+                    E.setHasAlpha(false);
+                    return E;
                 }
-            }
-            float f = this.h;
-            if (f >= 1.0f) {
-                float f2 = f / 100.0f;
-                Matrix matrix = this.b;
-                matrix.setScale(f2, f2);
-                matrix.postTranslate(this.e, this.f);
-                this.c.setLocalMatrix(matrix);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
-            }
-            canvas.restoreToCount(saveLayer);
+                return null;
+            case 26:
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    int height = bitmap.getHeight();
+                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
+                    break;
+                }
+                break;
+            default:
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
+                    break;
+                }
+                break;
+        }
+        return Integer.valueOf(i);
+    }
+
+    @Override
+    public final InputStream b() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final Object b0(jm2 jm2Var) {
+        v7c lambda$getComponents$0;
+        v7c lambda$getComponents$1;
+        v7c lambda$getComponents$2;
+        switch (this.a) {
+            case 11:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(jm2Var);
+                return lambda$getComponents$0;
+            case 12:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(jm2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(jm2Var);
+                return lambda$getComponents$2;
         }
     }
 
-    public void setRadius(float f) {
-        this.h = f;
-        invalidate();
+    @Override
+    public final void d(int i, View view) {
+        c5c c5cVar = (c5c) view;
+        ShapeDrawable shapeDrawable = c5cVar.f0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            c5cVar.f0.invalidateSelf();
+        }
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 9:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 2:
+                TimestampAligner.lambda$dispose$1(j);
+                return;
+            default:
+                TurnCustomizer.lambda$dispose$0(j);
+                return;
+        }
+    }
+
+    @Override
+    public final int f(View view) {
+        ShapeDrawable shapeDrawable = ((c5c) view).f0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        yc4.g(exc, true);
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        switch (this.a) {
+            case 3:
+                hdVar.dismiss();
+                return;
+            case 4:
+                hdVar.dismiss();
+                return;
+            case 24:
+                hdVar.dismiss();
+                return;
+            default:
+                hdVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void e(Exception exc) {
     }
 }

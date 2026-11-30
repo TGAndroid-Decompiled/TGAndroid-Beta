@@ -1,93 +1,114 @@
 package defpackage;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-public final class rj2 implements pj2, az5, yy5 {
-    public static final Map b;
-    public final Class a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class rj2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
 
-    static {
-        int i = 0;
-        List b2 = an2.b(us4.class, ws4.class, kt4.class, mt4.class, nt4.class, ot4.class, pt4.class, qt4.class, rt4.class, st4.class, vs4.class, xs4.class, ys4.class, zs4.class, at4.class, bt4.class, ct4.class, dt4.class, et4.class, ft4.class, ht4.class, it4.class, jt4.class);
-        ArrayList arrayList = new ArrayList(bn2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i >= 0) {
-                arrayList.add(new a08((Class) obj, Integer.valueOf(i)));
-                i = i2;
-            } else {
-                throw new ArithmeticException("Index overflow has happened.");
-            }
+    public rj2(Drawable drawable) {
+        in inVar = new in(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
         }
-        b = um6.e(arrayList);
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(inVar);
+        }
     }
 
-    public rj2(Class cls) {
-        cls.getClass();
-        this.a = cls;
+    public final void a() {
+        if (!this.e) {
+            return;
+        }
+        Path path = this.b;
+        if (path == null) {
+            this.b = new Path();
+        } else {
+            path.rewind();
+        }
+        Rect bounds = getBounds();
+        RectF rectF = this.c;
+        rectF.set(bounds);
+        float f = rectF.left;
+        RectF rectF2 = this.d;
+        rectF.left = f + rectF2.left;
+        rectF.top += rectF2.top;
+        rectF.right -= rectF2.right;
+        rectF.bottom -= rectF2.bottom;
+        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
     }
 
     @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (cls.isLocalClass()) {
-            String simpleName = cls.getSimpleName();
-            Method enclosingMethod = cls.getEnclosingMethod();
-            if (enclosingMethod != null) {
-                return egb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
             }
-            Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-            if (enclosingConstructor != null) {
-                return egb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-            }
-            int g = egb.g(simpleName, '$', 0, 6);
-            if (g == -1) {
-                return simpleName;
-            }
-            return simpleName.substring(g + 1, simpleName.length());
-        } else if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = ezd.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            if (str == null) {
-                return "Array";
-            }
-            return str;
-        } else {
-            String b3 = ezd.b(cls.getName());
-            if (b3 == null) {
-                return cls.getSimpleName();
-            }
-            return b3;
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof rj2) && vte.a(this).equals(vte.a((rj2) obj))) {
-            return true;
+    @Override
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicHeight();
         }
-        return false;
+        return super.getIntrinsicHeight();
     }
 
-    public final int hashCode() {
-        return vte.a(this).hashCode();
+    @Override
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicWidth();
+        }
+        return super.getIntrinsicWidth();
     }
 
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

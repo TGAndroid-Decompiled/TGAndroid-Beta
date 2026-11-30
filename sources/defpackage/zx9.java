@@ -1,83 +1,51 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
-public final class zx9 implements ServiceConnection {
-    public zm5 a;
-    public final ay9 b;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+public final class zx9 implements Runnable {
+    public final byte a;
+    public final cy9 b;
 
-    public zx9(ay9 ay9Var) {
-        this.b = ay9Var;
-    }
-
-    public final boolean a() {
-        if (this.a != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b(Intent intent, Bundle bundle) {
-        boolean z;
-        zm5 zm5Var = this.a;
-        if (zm5Var != null) {
-            xm5 xm5Var = (xm5) zm5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = zl2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = xm5Var.a(obtain, 1);
-            if (a.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            a.recycle();
-            if (z) {
-                return true;
-            }
-        }
-        return false;
+    public zx9(cy9 cy9Var, byte b) {
+        this.a = b;
+        this.b = cy9Var;
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        zm5 xm5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
-        }
-        int i = ym5.a;
-        if (iBinder == null) {
-            xm5Var = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            if (queryLocalInterface instanceof zm5) {
-                xm5Var = (zm5) queryLocalInterface;
-            } else {
-                xm5Var = new xm5(iBinder);
-            }
-        }
-        this.a = xm5Var;
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
+    public final void run() {
+        byte b = this.a;
+        cy9 cy9Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = rg7.a0(cy9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.stringValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        arrayList.add(obj);
+                        hashMap.put(obj.a, obj);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new sn7((byte) 20));
+                    gl.d3(new hp9(cy9Var, arrayList, hashMap, (byte) 8));
+                    return;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    rg7.a0(cy9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
+                }
         }
     }
 }

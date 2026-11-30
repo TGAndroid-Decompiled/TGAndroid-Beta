@@ -1,19 +1,38 @@
 package defpackage;
-public final class god extends hfd {
-    public final transient Object[] e;
 
-    public god(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class god {
+    public static final int a = 0;
+
+    static {
+        god.class.getClassLoader();
     }
 
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.god.get(java.lang.Object):java.lang.Object");
+    public static void a(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(ck9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final int size() {
-        return 1;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

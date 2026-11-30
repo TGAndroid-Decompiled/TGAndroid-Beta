@@ -1,167 +1,39 @@
 package defpackage;
+public final class jse extends p9e {
+    private static final jse zzb;
+    private int zzd;
+    private int zzf;
+    private tqe zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private jae zzg = u9e.e;
+    private nae zzh = cie.e;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class jse extends w15 {
-    public final ExecutorService F;
-    public final qc9 G;
-    public final qc9 H;
-    public final qc9 I;
-    public final qc9 J;
-    public final qc9 K;
-    public final qc9 L;
-    public final qc9 M;
-    public final qc9 N;
-    public final qc9 O;
-    public final qc9 P;
-    public final tte Q;
-
-    public jse(c25 c25Var, d25 d25Var, q0c q0cVar, Context context, Looper looper) {
-        super(14, c25Var, d25Var, q0cVar, context, looper);
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-        tte a = tte.a(context);
-        this.G = new qc9((byte) 2);
-        this.H = new qc9((byte) 2);
-        this.I = new qc9((byte) 2);
-        this.J = new qc9((byte) 2);
-        this.K = new qc9((byte) 2);
-        this.L = new qc9((byte) 2);
-        this.M = new qc9((byte) 2);
-        this.N = new qc9((byte) 2);
-        this.O = new qc9((byte) 2);
-        this.P = new qc9((byte) 2);
-        hze.h(unconfigurableExecutorService);
-        this.F = unconfigurableExecutorService;
-        this.Q = a;
-        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
-        file.mkdirs();
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                file2.delete();
-            }
-        }
+    static {
+        jse jseVar = new jse();
+        zzb = jseVar;
+        p9e.k(jse.class, jseVar);
     }
 
     @Override
-    public final void a(gh0 gh0Var) {
-        int i;
-        rjd rjdVar = this.k;
-        AtomicInteger atomicInteger = this.C;
-        Context context = this.h;
-        if (!v()) {
-            try {
-                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
-                if (bundle != null) {
-                    i = bundle.getInt("com.google.android.wearable.api.version", 0);
-                } else {
-                    i = 0;
-                }
-                if (i < 8600000) {
-                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
-                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
-                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
-                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
                     }
-                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, fvd.a);
-                    hze.i(gh0Var, "Connection progress callbacks cannot be null.");
-                    this.o = gh0Var;
-                    rjdVar.sendMessage(rjdVar.obtainMessage(3, atomicInteger.get(), 6, activity));
-                    return;
+                    return new r7e(zzb);
                 }
-            } catch (PackageManager.NameNotFoundException unused) {
-                hze.i(gh0Var, "Connection progress callbacks cannot be null.");
-                this.o = gh0Var;
-                rjdVar.sendMessage(rjdVar.obtainMessage(3, atomicInteger.get(), 16, null));
-                return;
+                return new jse();
             }
+            return new iie(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", lyd.f, "zzg", lyd.e, "zzh", xwe.class, "zzi", "zzj", "zzk"});
         }
-        super.a(gh0Var);
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-        if (queryLocalInterface instanceof m7e) {
-            return (m7e) queryLocalInterface;
-        }
-        return new e7d(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
-    }
-
-    @Override
-    public final da4[] f() {
-        return wmd.a;
-    }
-
-    @Override
-    public final int i() {
-        return 8600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wearable.internal.IWearableService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wearable.BIND";
-    }
-
-    @Override
-    public final String o() {
-        if (this.Q.b()) {
-            return "com.google.android.wearable.app.cn";
-        }
-        return "com.google.android.gms";
-    }
-
-    @Override
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        if (Log.isLoggable("WearableClient", 2)) {
-            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
-        }
-        if (i == 0) {
-            this.G.a(iBinder);
-            this.H.a(iBinder);
-            this.I.a(iBinder);
-            this.K.a(iBinder);
-            this.L.a(iBinder);
-            this.M.a(iBinder);
-            this.N.a(iBinder);
-            this.O.a(iBinder);
-            this.P.a(iBinder);
-            this.J.a(iBinder);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
-    }
-
-    @Override
-    public final boolean v() {
-        if (!this.Q.b()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return (byte) 1;
     }
 }

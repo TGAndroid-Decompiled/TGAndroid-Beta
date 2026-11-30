@@ -1,133 +1,71 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.ui.ProfileActivity;
-public final class eh0 implements sk5 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+public final class eh0 extends c4 {
+    public static final Parcelable.Creator<eh0> CREATOR = new p8d((byte) 19);
+    public final boolean a;
+    public final String b;
+    public final String c;
+    public final boolean d;
+    public final String e;
+    public final ArrayList f;
+    public final boolean h;
 
-    public eh0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    @Override
-    public final void a(rhb rhbVar, RectF rectF) {
-        byte b = this.a;
-        rhbVar.b = true;
-    }
-
-    @Override
-    public final void g(Canvas canvas, RectF rectF) {
-        float f;
-        Canvas canvas2;
-        float f2;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                g1a g1aVar = (g1a) obj2;
-                ul0.a(g1aVar, canvas, rectF, g1aVar, (FrameLayout) obj);
-                return;
-            case 1:
-                u99 u99Var = (u99) obj2;
-                ul0.a(u99Var, canvas, rectF, u99Var, (FrameLayout) obj);
-                return;
-            case 2:
-                ((au0) obj2).f.d(canvas, rectF, (ke) obj);
-                return;
-            case 3:
-                ((z71) obj2).c0.d(canvas, rectF, (zg0) obj);
-                return;
-            case 4:
-                ia3 ia3Var = (ia3) obj2;
-                b6 b6Var = (b6) obj;
-                int childCount = ia3Var.a.getChildCount();
-                while (i < childCount) {
-                    View childAt = ia3Var.a.getChildAt(i);
-                    if (childAt instanceof u99) {
-                        u99 u99Var2 = (u99) childAt;
-                        ul0.a(u99Var2, canvas, rectF, u99Var2, b6Var);
-                    }
-                    i++;
-                }
-                return;
-            case 5:
-                ((ng5) obj2).n.w(canvas, rectF, (FrameLayout) obj);
-                return;
-            case 6:
-                ((co6) obj2).S.w(canvas, rectF, (a46) obj);
-                return;
-            case 7:
-                a46 a46Var = (a46) obj;
-                oo7[] oo7VarArr = ((qo7) obj2).b;
-                int length = oo7VarArr.length;
-                while (i < length) {
-                    no7 no7Var = oo7VarArr[i].f;
-                    if (no7Var != null && no7Var.H && no7Var.getVisibility() == 0 && no7Var.getAlpha() > 0.0f) {
-                        ul0.a(no7Var, canvas, rectF, no7Var, a46Var);
-                    }
-                    i++;
-                }
-                return;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                okc okcVar = (okc) obj;
-                RectF rectF2 = ProfileActivity.e7;
-                Paint paint = profileActivity.Y6;
-                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                vt8 vt8Var = profileActivity.O;
-                if (vt8Var != null && vt8Var.getParent() == profileActivity.a) {
-                    f = profileActivity.b6;
-                } else {
-                    f = 0.0f;
-                }
-                int i2 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-                if (i2 < 0) {
-                    xu8 xu8Var = profileActivity.d1;
-                    RectF rectF3 = ProfileActivity.e7;
-                    if (amc.c(xu8Var, viewGroup, rectF3) && RectF.intersects(rectF3, rectF)) {
-                        ul0.a(new ms0(profileActivity, (byte) 8), canvas, rectF, profileActivity.d1, viewGroup);
-                    }
-                    os8 os8Var = profileActivity.a;
-                    Objects.requireNonNull(os8Var);
-                    ul0.a(new ms0(os8Var, (byte) 9), canvas, rectF, profileActivity.a, viewGroup);
-                    okcVar.g(canvas, rectF);
-                }
-                if (f > 0.0f) {
-                    if (i2 < 0) {
-                        f2 = profileActivity.O.getY() + profileActivity.a.getY();
-                    } else {
-                        f2 = Float.MAX_VALUE;
-                    }
-                    paint.setColor(brb.v0(brb.a7, profileActivity.A0));
-                    paint.setAlpha((int) (f * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(rectF.left, rectF.top, rectF.right, Math.min(rectF.bottom, f2), paint);
-                } else {
-                    canvas2 = canvas;
-                }
-                profileActivity.O.w(canvas2, rectF, viewGroup);
-                ProfileActivity.G1(profileActivity.u0, canvas2, rectF, viewGroup);
-                ProfileActivity.G1(profileActivity.o0, canvas2, rectF, viewGroup);
-                ProfileActivity.G1(profileActivity.n0, canvas2, rectF, viewGroup);
-                return;
-            case 9:
-                ((h2b) obj2).V.d(canvas, rectF, (e1b) obj);
-                return;
-            default:
-                ((tkb) obj2).V.d(canvas, rectF, (e1b) obj);
-                return;
+    public eh0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
+        boolean z4 = true;
+        if (z2 && z3) {
+            z4 = false;
         }
+        vye.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        this.a = z;
+        if (z) {
+            vye.i(str, "serverClientId must be provided if Google ID tokens are requested");
+        }
+        this.b = str;
+        this.c = str2;
+        this.d = z2;
+        ArrayList arrayList2 = null;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            arrayList2 = new ArrayList(arrayList);
+            Collections.sort(arrayList2);
+        }
+        this.f = arrayList2;
+        this.e = str3;
+        this.h = z3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof eh0) {
+            eh0 eh0Var = (eh0) obj;
+            if (this.a == eh0Var.a && txe.a(this.b, eh0Var.b) && txe.a(this.c, eh0Var.c) && this.d == eh0Var.d && txe.a(this.e, eh0Var.e) && txe.a(this.f, eh0Var.f) && this.h == eh0Var.h) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.l(parcel, 2, this.b);
+        a1f.l(parcel, 3, this.c);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        a1f.l(parcel, 5, this.e);
+        a1f.n(parcel, 6, this.f);
+        a1f.q(parcel, 7, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

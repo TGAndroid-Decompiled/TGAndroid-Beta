@@ -1,25 +1,63 @@
 package defpackage;
-public final class c70 implements et7 {
-    public static final c70 a = new Object();
-    public static final vb4 b = vb4.c("execution");
-    public static final vb4 c = vb4.c("customAttributes");
-    public static final vb4 d = vb4.c("internalKeys");
-    public static final vb4 e = vb4.c("background");
-    public static final vb4 f = vb4.c("currentProcessDetails");
-    public static final vb4 g = vb4.c("appProcessDetails");
-    public static final vb4 h = vb4.c("uiOrientation");
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c70 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+
+    public c70(int i, int i2, long j, rg7 rg7Var, ArrayList arrayList) {
+        this.a = (byte) 5;
+        this.b = rg7Var;
+        this.d = j;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        x03 x03Var = (x03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((v90) x03Var).a);
-        v90 v90Var = (v90) x03Var;
-        ft7Var.a(c, v90Var.b);
-        ft7Var.a(d, v90Var.c);
-        ft7Var.a(e, v90Var.d);
-        ft7Var.a(f, v90Var.e);
-        ft7Var.a(g, v90Var.f);
-        ft7Var.e(h, v90Var.g);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c70.run():void");
+    }
+
+    public c70(k5 k5Var, TLObject tLObject, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.f = tLObject;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+    }
+
+    public c70(w96 w96Var, int i, float[] fArr, int i2, long j) {
+        this.a = (byte) 2;
+        this.b = w96Var;
+        this.c = i;
+        this.f = fArr;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public c70(ot6 ot6Var, ArrayList arrayList, int i, int i2, long j) {
+        this.a = (byte) 3;
+        this.b = ot6Var;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public c70(rg7 rg7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+        this.a = (byte) 4;
+        this.b = rg7Var;
+        this.c = i;
+        this.f = tL_forumTopic;
+        this.d = j;
+        this.e = i2;
     }
 }

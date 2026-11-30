@@ -1,56 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class mc4 implements Runnable {
-    public final ad4 a;
-    public final kc4[] b;
-    public final TLRPC.Document c;
-    public final ep5 d;
-    public final Object e;
-    public final int f;
-    public final lc4 h;
-    public final long n;
-    public final boolean r;
-    public final int s;
-    public final CountDownLatch w;
+    public final byte a;
+    public final tc4 b;
 
-    public mc4(ad4 ad4Var, kc4[] kc4VarArr, TLRPC.Document document, ep5 ep5Var, Object obj, int i, lc4 lc4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = ad4Var;
-        this.b = kc4VarArr;
-        this.c = document;
-        this.d = ep5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = lc4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public mc4(tc4 tc4Var, byte b) {
+        this.a = b;
+        this.b = tc4Var;
     }
 
     @Override
     public final void run() {
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        long j;
-        TLRPC.Document document = this.c;
-        ep5 ep5Var = this.d;
-        String str = null;
-        if (document == null && ep5Var != null) {
-            tL_fileLocationToBeDeprecated = ep5Var.f;
-        } else {
-            tL_fileLocationToBeDeprecated = null;
+        byte b = this.a;
+        tc4 tc4Var = this.b;
+        switch (b) {
+            case 0:
+                vc4[] vc4VarArr = tc4Var.c;
+                vc4[] vc4VarArr2 = tc4Var.b;
+                for (int i = 0; i < vc4VarArr2.length; i++) {
+                    if (((ArrayList) vc4VarArr2[i].d).size() > 0 || ((ArrayList) vc4VarArr[i].d).size() > 0) {
+                        yc4.b("download queue: dc" + (i + 1) + " account=" + tc4Var.currentAccount + " small_operations=" + ((ArrayList) vc4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) vc4VarArr[i].d).size());
+                    }
+                }
+                if (g11.a) {
+                    tc4.K.a(tc4Var.I);
+                    tc4.K.d(tc4Var.I, 10000L);
+                    return;
+                }
+                return;
+            default:
+                tc4Var.getNotificationCenter().k(308, new Object[0]);
+                return;
         }
-        if (document == null && ep5Var != null) {
-            str = "mp4";
-        }
-        String str2 = str;
-        if (document == null && ep5Var != null) {
-            j = ep5Var.r;
-        } else {
-            j = 0;
-        }
-        this.b[0] = this.a.Y(document, null, null, tL_fileLocationToBeDeprecated, ep5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
     }
 }

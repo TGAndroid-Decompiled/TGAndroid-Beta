@@ -1,80 +1,125 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class wp0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public qnb h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public ir0 j;
-    public gr0 k;
-    public boolean l;
-    public boolean m;
-    private final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public uc6 r;
-    public hg0 s;
-    public Drawable t;
-    public wm u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+public final class wp0 extends rf0 {
+    public static volatile wp0[] f = new wp0[4];
+    public final kp9 a;
+    public final kp9 b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public wp0(Runnable runnable) {
-        this.a = runnable;
+    public wp0(int i) {
+        super(i);
+        this.a = new kp9((byte) 10);
+        this.b = new kp9((byte) 10);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        Context context = a.b;
+        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.wqb r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, wqb):boolean");
-    }
-
-    public final float b() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / hm.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
+    public static wp0 b(int i) {
+        wp0 wp0Var;
+        wp0 wp0Var2 = f[i];
+        if (wp0Var2 == null) {
+            synchronized (wp0.class) {
+                wp0Var = f[i];
+                if (wp0Var == null) {
+                    wp0[] wp0VarArr = f;
+                    wp0 wp0Var3 = new wp0(i);
+                    wp0VarArr[i] = wp0Var3;
+                    wp0Var = wp0Var3;
+                }
             }
+            return wp0Var;
         }
-        return te4.A(1.0f, this.w, 0.04f, 0.96f);
+        return wp0Var2;
     }
 
-    public final void c(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (!z) {
-                float f = this.w;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.x = ofFloat;
-                    ofFloat.addUpdateListener(new g0(this, (byte) 17));
-                    this.x.addListener(new h0(this, (byte) 24));
-                    b10.o(2.0f, this.x);
-                    this.x.setDuration(350L);
-                    this.x.start();
+    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray H0 = this.a.H0(j, i);
+        if (H0 != null && H0.size() > 0) {
+            int size = H0.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((rp0) H0.valueAt(i2)).e) {
+                    return true;
                 }
             }
         }
+        return false;
+    }
+
+    public final boolean d(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3 = i;
+        rp0 rp0Var = (rp0) this.a.O0(j, j3, j2);
+        if (rp0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(ep7.O5, new sp0(j, rp0Var.b, j3));
+    }
+
+    public final void f(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List<lg7> list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            for (lg7 lg7Var : list) {
+                lg7Var.a(i);
+            }
+        }
+    }
+
+    public final void g(int i, long j) {
+        long j2;
+        kp9 kp9Var;
+        long j3 = i;
+        kp9 kp9Var2 = this.a;
+        long j4 = j;
+        LongSparseArray H0 = kp9Var2.H0(j4, j3);
+        if (H0 != null) {
+            int size = H0.size();
+            int i2 = 0;
+            while (i2 < size) {
+                rp0 rp0Var = (rp0) H0.valueAt(i2);
+                if (rp0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(ep7.O5, new sp0(j4, rp0Var.b, j5));
+                    kp9Var = kp9Var2;
+                    kp9Var.O0(j, j5, rp0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    kp9Var = kp9Var2;
+                }
+                i2++;
+                j4 = j;
+                kp9Var2 = kp9Var;
+                j3 = j2;
+            }
+        }
+    }
+
+    public final void h(long j, long j2, boolean z) {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.putBoolean(j + "_" + j2, z).apply();
     }
 }

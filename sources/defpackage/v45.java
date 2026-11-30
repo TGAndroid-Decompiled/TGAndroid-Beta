@@ -1,107 +1,27 @@
 package defpackage;
+public final class v45 implements Runnable {
+    public final byte a;
+    public final s45 b;
+    public final String c;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class v45 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
-
-    public v45(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            no5.i("Missing recovery phrase");
-            throw null;
-        }
-    }
-
-    public static boolean e(byte b) {
-        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void a() {
-        if (!this.b) {
-            return;
-        }
-        okb.g("Recovery phrase is closed");
-    }
-
-    public final synchronized v45 b() {
-        a();
-        return new v45(this.a);
-    }
-
-    public final synchronized byte[] c() {
-        a();
-        return (byte[]) this.a.clone();
+    public v45(s45 s45Var, String str, byte b) {
+        this.a = b;
+        this.b = s45Var;
+        this.c = str;
     }
 
     @Override
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        if (g() == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        s45 s45Var = this.b;
+        switch (b) {
+            case 0:
+                s45Var.a(str);
+                return;
+            default:
+                s45Var.a(str);
+                return;
         }
-        return z;
-    }
-
-    public final synchronized ArrayList f() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !e(bArr[i])) {
-                    break;
-                }
-                i++;
-            }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || e(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
-        }
-        return arrayList;
-    }
-
-    public final synchronized int g() {
-        int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (e(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
     }
 }

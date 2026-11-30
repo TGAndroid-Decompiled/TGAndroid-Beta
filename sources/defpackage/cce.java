@@ -1,11 +1,17 @@
 package defpackage;
+public final class cce implements us7 {
+    public static final cce a = new Object();
 
-import java.io.Serializable;
-public final class cce extends hce implements Serializable {
-    public final byte[] b;
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)));
+    }
 
-    public cce(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

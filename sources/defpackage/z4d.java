@@ -1,171 +1,295 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Rect;
 import android.os.Build;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
 import j$.util.Objects;
-import java.util.WeakHashMap;
-public final class z4d implements View.OnApplyWindowInsetsListener {
-    public final r4d a;
-    public t5d b;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class z4d extends f5d {
+    public static boolean i = false;
+    public static Method j;
+    public static Class k;
+    public static Field l;
+    public static Field m;
+    public final WindowInsets c;
+    public lr5[] d;
+    public lr5 e;
+    public i5d f;
+    public lr5 g;
+    public int h;
 
-    public z4d(FrameLayout frameLayout, r4d r4dVar) {
-        t5d t5dVar;
-        j5d f5dVar;
-        this.a = r4dVar;
-        WeakHashMap weakHashMap = lkc.a;
-        t5d a = ekc.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 34) {
-                f5dVar = new i5d(a);
-            } else if (i >= 30) {
-                f5dVar = new h5d(a);
-            } else if (i >= 29) {
-                f5dVar = new g5d(a);
-            } else {
-                f5dVar = new f5d(a);
-            }
-            t5dVar = f5dVar.b();
-        } else {
-            t5dVar = null;
+    public z4d(i5d i5dVar, WindowInsets windowInsets) {
+        super(i5dVar);
+        this.e = null;
+        this.c = windowInsets;
+    }
+
+    public static boolean B(int i2, int i3) {
+        if ((i2 & 6) == (i3 & 6)) {
+            return true;
         }
-        this.b = t5dVar;
+        return false;
+    }
+
+    private lr5 u(int i2, boolean z) {
+        lr5 lr5Var = lr5.e;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0) {
+                lr5Var = lr5.a(lr5Var, v(i3, z));
+            }
+        }
+        return lr5Var;
+    }
+
+    private lr5 w() {
+        i5d i5dVar = this.f;
+        if (i5dVar != null) {
+            return i5dVar.a.i();
+        }
+        return lr5.e;
+    }
+
+    private lr5 x(View view) {
+        if (Build.VERSION.SDK_INT < 30) {
+            if (!i) {
+                z();
+            }
+            Method method = j;
+            if (method != null && k != null && l != null) {
+                try {
+                    Object invoke = method.invoke(view, null);
+                    if (invoke == null) {
+                        Log.w("WindowInsetsCompat", "Failed to get visible insets. getViewRootImpl() returned null from the provided view. This means that the view is either not attached or the method has been overridden", new NullPointerException());
+                        return null;
+                    }
+                    Rect rect = (Rect) l.get(m.get(invoke));
+                    if (rect != null) {
+                        return lr5.b(rect.left, rect.top, rect.right, rect.bottom);
+                    }
+                } catch (ReflectiveOperationException e) {
+                    Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
+                }
+            }
+            return null;
+        }
+        n1d.c("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+        return null;
+    }
+
+    private static void z() {
+        try {
+            j = View.class.getDeclaredMethod("getViewRootImpl", null);
+            Class<?> cls = Class.forName("android.view.View$AttachInfo");
+            k = cls;
+            l = cls.getDeclaredField("mVisibleInsets");
+            m = Class.forName("android.view.ViewRootImpl").getDeclaredField("mAttachInfo");
+            l.setAccessible(true);
+            m.setAccessible(true);
+        } catch (ReflectiveOperationException e) {
+            Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
+        }
+        i = true;
+    }
+
+    public void A(lr5 lr5Var) {
+        this.g = lr5Var;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        Interpolator interpolator;
-        long j;
-        int[] iArr;
-        boolean z;
-        boolean z2;
-        if (!view.isLaidOut()) {
-            this.b = t5d.h(view, windowInsets);
-            if (view.getTag(2131296689) != null) {
-                return windowInsets;
-            }
-            return view.onApplyWindowInsets(windowInsets);
+    public void d(View view) {
+        lr5 x = x(view);
+        if (x == null) {
+            x = lr5.e;
         }
-        t5d h = t5d.h(view, windowInsets);
-        q5d q5dVar = h.a;
-        t5d t5dVar = this.b;
-        if (t5dVar == null) {
-            WeakHashMap weakHashMap = lkc.a;
-            t5dVar = ekc.a(view);
-            this.b = t5dVar;
+        A(x);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!super.equals(obj)) {
+            return false;
         }
-        if (t5dVar == null) {
-            this.b = h;
-            if (view.getTag(2131296689) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
+        z4d z4dVar = (z4d) obj;
+        if (!Objects.equals(this.g, z4dVar.g) || !B(this.h, z4dVar.h)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public lr5 f(int i2) {
+        return u(i2, false);
+    }
+
+    @Override
+    public lr5 g(int i2) {
+        return u(i2, true);
+    }
+
+    @Override
+    public final lr5 k() {
+        lr5 lr5Var = this.e;
+        if (lr5Var == null) {
+            WindowInsets windowInsets = this.c;
+            lr5 b = lr5.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
+            this.e = b;
+            return b;
+        }
+        return lr5Var;
+    }
+
+    @Override
+    public i5d m(int i2, int i3, int i4, int i5) {
+        y4d u4dVar;
+        i5d h = i5d.h(null, this.c);
+        int i6 = Build.VERSION.SDK_INT;
+        if (i6 >= 34) {
+            u4dVar = new x4d(h);
+        } else if (i6 >= 30) {
+            u4dVar = new w4d(h);
+        } else if (i6 >= 29) {
+            u4dVar = new v4d(h);
         } else {
-            r4d i = a5d.i(view);
-            if (i != null && Objects.equals(i.a, h)) {
-                if (view.getTag(2131296689) == null) {
-                    return view.onApplyWindowInsets(windowInsets);
-                }
-            } else {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                t5d t5dVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    gs5 f = q5dVar.f(i2);
-                    gs5 f2 = t5dVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
-                        iArr = iArr2;
-                        z = false;
-                    } else {
-                        iArr = iArr2;
-                        z = true;
-                    }
-                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (z != z2) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
+            u4dVar = new u4d(h);
+        }
+        u4dVar.g(i5d.e(k(), i2, i3, i4, i5));
+        u4dVar.e(i5d.e(i(), i2, i3, i4, i5));
+        return u4dVar.b();
+    }
+
+    @Override
+    public boolean o() {
+        return this.c.isRound();
+    }
+
+    @Override
+    public boolean p(int i2) {
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0 && !y(i3)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void q(lr5[] lr5VarArr) {
+        this.d = lr5VarArr;
+    }
+
+    @Override
+    public void r(i5d i5dVar) {
+        this.f = i5dVar;
+    }
+
+    @Override
+    public void t(int i2) {
+        this.h = i2;
+    }
+
+    public lr5 v(int i2, boolean z) {
+        int i3;
+        mp3 e;
+        int i4;
+        int i5;
+        int i6;
+        lr5 lr5Var = lr5.e;
+        int i7 = 0;
+        if (i2 != 1) {
+            lr5 lr5Var2 = null;
+            if (i2 != 2) {
+                if (i2 != 8) {
+                    if (i2 != 16) {
+                        if (i2 != 32) {
+                            if (i2 != 64) {
+                                if (i2 == 128) {
+                                    i5d i5dVar = this.f;
+                                    if (i5dVar != null) {
+                                        e = i5dVar.a.e();
+                                    } else {
+                                        e = e();
+                                    }
+                                    if (e != null) {
+                                        if (Build.VERSION.SDK_INT >= 28) {
+                                            int n = fo.n(e.a);
+                                            i5 = fo.p(e.a);
+                                            i6 = fo.o(e.a);
+                                            i7 = fo.m(e.a);
+                                            i4 = n;
+                                        } else {
+                                            i4 = 0;
+                                            i5 = 0;
+                                            i6 = 0;
+                                        }
+                                        return lr5.b(i4, i5, i6, i7);
+                                    }
+                                }
+                            } else {
+                                return l();
+                            }
                         } else {
-                            iArr3[0] = iArr3[0] | i2;
+                            return h();
                         }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
+                    } else {
+                        return j();
                     }
                 } else {
-                    t5d t5dVar3 = this.b;
-                    if ((i11 & 8) != 0) {
-                        interpolator = a5d.e;
-                    } else if ((i12 & 8) != 0) {
-                        interpolator = a5d.f;
-                    } else if ((i11 & 519) != 0) {
-                        interpolator = a5d.g;
-                    } else if ((i12 & 519) != 0) {
-                        interpolator = a5d.h;
-                    } else {
-                        interpolator = null;
+                    lr5[] lr5VarArr = this.d;
+                    if (lr5VarArr != null) {
+                        lr5Var2 = lr5VarArr[z5f.a(8)];
                     }
-                    if ((i13 & 8) != 0) {
-                        j = 160;
-                    } else {
-                        j = 250;
+                    if (lr5Var2 != null) {
+                        return lr5Var2;
                     }
-                    e5d e5dVar = new e5d(i13, interpolator, j);
-                    e5dVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(e5dVar.a.a());
-                    gs5 f3 = q5dVar.f(i13);
-                    gs5 f4 = t5dVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    ufb ufbVar = new ufb(gs5.b(min, min2, min3, Math.min(i18, i19)), gs5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), false, (byte) 7);
-                    a5d.f(view, h, false);
-                    duration.addUpdateListener(new y4d(e5dVar, h, t5dVar3, i13, view));
-                    duration.addListener(new gg8((Object) e5dVar, view, (byte) 25));
-                    uz1 uz1Var = new uz1(view, e5dVar, ufbVar, duration);
-                    if (view != null) {
-                        vv7 vv7Var = new vv7(view, uz1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(vv7Var);
-                        view.addOnAttachStateChangeListener(vv7Var);
-                    } else {
-                        w3d.j("view == null");
+                    lr5 k2 = k();
+                    lr5 w = w();
+                    int i8 = k2.d;
+                    if (i8 > w.d) {
+                        return lr5.b(0, 0, 0, i8);
                     }
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
+                    lr5 lr5Var3 = this.g;
+                    if (lr5Var3 != null && !lr5Var3.equals(lr5Var) && (i3 = this.g.d) > w.d) {
+                        return lr5.b(0, 0, 0, i3);
                     }
                 }
+            } else if (z) {
+                lr5 w2 = w();
+                lr5 i9 = i();
+                return lr5.b(Math.max(w2.a, i9.a), 0, Math.max(w2.c, i9.c), Math.max(w2.d, i9.d));
+            } else if ((this.h & 2) == 0) {
+                lr5 k3 = k();
+                i5d i5dVar2 = this.f;
+                if (i5dVar2 != null) {
+                    lr5Var2 = i5dVar2.a.i();
+                }
+                int i10 = k3.d;
+                if (lr5Var2 != null) {
+                    i10 = Math.min(i10, lr5Var2.d);
+                }
+                return lr5.b(k3.a, 0, k3.c, i10);
+            }
+        } else if (z) {
+            return lr5.b(0, Math.max(w().b, k().b), 0, 0);
+        } else {
+            if ((this.h & 4) == 0) {
+                return lr5.b(0, k().b, 0, 0);
             }
         }
-        return windowInsets;
+        return lr5Var;
+    }
+
+    public boolean y(int i2) {
+        if (i2 != 1 && i2 != 2) {
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 8 && i2 != 128) {
+                return true;
+            }
+        }
+        return !v(i2, false).equals(lr5.e);
     }
 }

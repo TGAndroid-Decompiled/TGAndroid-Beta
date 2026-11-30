@@ -1,36 +1,53 @@
 package defpackage;
+public final class bya implements zec {
+    public final byte a = 0;
+    public final boolean[] b;
+    public final zec c;
+    public final gfc d;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class bya implements Runnable {
-    public final byte a;
-    public final eya b;
-
-    public bya(eya eyaVar, byte b) {
-        this.a = b;
-        this.b = eyaVar;
+    public bya(gfc gfcVar, boolean[] zArr, zec zecVar) {
+        this.d = gfcVar;
+        this.b = zArr;
+        this.c = zecVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        eya eyaVar = this.b;
+        String str = "failed";
+        gfc gfcVar = this.d;
+        zec zecVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
         switch (b) {
             case 0:
-                eyaVar.invalidate();
-                hm.c3(new bya(eyaVar, (byte) 1));
+                if (gfcVar != null) {
+                    gfcVar.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
+                }
+                zecVar.a(str, l);
                 return;
             default:
-                dya dyaVar = eyaVar.e;
-                if (dyaVar != null) {
-                    eyaVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((qr8) dyaVar).b;
-                    RectF rectF = ProfileActivity.e7;
-                    profileActivity.r.setTranslationX(profileActivity.h2(profileActivity.G6, profileActivity.I6));
-                    profileActivity.r.setTranslationY(profileActivity.i2(profileActivity.J6));
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
+                }
+                zecVar.a(str, l);
+                if (gfcVar != null) {
+                    gfcVar.a(Boolean.TRUE);
                     return;
                 }
                 return;
         }
+    }
+
+    public bya(boolean[] zArr, zec zecVar, gfc gfcVar) {
+        this.b = zArr;
+        this.c = zecVar;
+        this.d = gfcVar;
     }
 }

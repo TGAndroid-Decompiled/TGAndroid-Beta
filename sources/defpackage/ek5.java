@@ -1,3 +1,4 @@
 package defpackage;
-public final class ek5 extends fk5 {
+public final class ek5 {
+    public byte[] a;
 }

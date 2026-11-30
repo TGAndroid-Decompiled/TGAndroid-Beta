@@ -1,98 +1,39 @@
 package defpackage;
-
-import java.util.Arrays;
-import java.util.List;
-public final class u11 extends v11 {
-    public static final List c = Arrays.asList(new u11((byte) 2), new u11((byte) 3), new u11((byte) 4), new u11((byte) 1), new u11((byte) 0));
-    public final byte b;
+public final class u11 extends rl4 {
+    public final byte a;
 
     public u11(byte b) {
-        this.b = b;
-    }
-
-    public static u11 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (u11) list.get(i);
-        }
-        qj4.l("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
+        this.a = b;
     }
 
     @Override
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override
-    public final int d() {
-        switch (this.b) {
+    public final float a(Object obj) {
+        switch (this.a) {
             case 0:
-                return 2131232536;
+                return ((a21) obj).inOutOffset;
             case 1:
-                return 2131232259;
-            case 2:
-                return 2131232537;
-            case 3:
-                return 2131232542;
+                return ((mk6) obj).O;
             default:
-                return 2131232544;
+                return ((mk6) obj).N;
         }
     }
 
     @Override
-    public final String h(int i) {
-        if (i != 0 && i != 1) {
-            if (i != 2) {
-                return null;
-            }
-            return "brush";
-        }
-        return "shape";
-    }
-
-    public final int l() {
-        switch (this.b) {
+    public final void b(Object obj, float f) {
+        switch (this.a) {
             case 0:
-                return 2131232536;
+                a21.b((a21) obj, f);
+                return;
             case 1:
-                return 2131232260;
-            case 2:
-                return 2131232538;
-            case 3:
-                return 2131232543;
+                mk6 mk6Var = (mk6) obj;
+                mk6Var.O = f;
+                mk6Var.invalidate();
+                return;
             default:
-                return 2131232545;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return nd6.M0(2131747371, null);
-            case 1:
-                return nd6.M0(2131747369, null);
-            case 2:
-                return nd6.M0(2131747368, null);
-            case 3:
-                return nd6.M0(2131747357, null);
-            default:
-                return nd6.M0(2131747356, null);
-        }
-    }
-
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+                mk6 mk6Var2 = (mk6) obj;
+                mk6Var2.N = f;
+                mk6Var2.invalidate();
+                return;
         }
     }
 }

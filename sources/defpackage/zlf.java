@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class zlf {
+public interface zlf {
+    void a(qx qxVar);
 }

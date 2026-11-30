@@ -1,8 +1,32 @@
 package defpackage;
-public final class m25 implements ml5 {
-    public final p15 a;
 
-    public m25(p15 p15Var) {
-        this.a = p15Var;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class m25 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TwoStepVerificationActivity c;
+
+    public m25(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, obj);
+                return;
+        }
     }
 }

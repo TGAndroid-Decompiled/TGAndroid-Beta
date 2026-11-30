@@ -1,92 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.graphics.Canvas;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class u1b extends dbc {
-    public static final int b = 0;
+public final class u1b extends LinearLayout {
+    public final int a;
+    public final kqb b;
+    public final de0 c;
+    public final qoa d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public final TextView n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        dbc.h(new dbc());
-    }
-
-    public static ebc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
-        String e;
-        ebc K = ebc.K(u1b.class);
-        K.d = i;
-        K.A = i2;
-        long j = tL_starsTopupOption.stars;
-        K.C = j;
-        K.m = nd6.H(' ', "StarsCount", (int) j);
-        if (tL_starsTopupOption.loadingStorePrice) {
-            e = null;
-        } else {
-            e = dj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
-        }
-        K.n = e;
-        K.H = tL_starsTopupOption;
-        return K;
+    public u1b(int i, kqb kqbVar, Context context) {
+        super(context);
+        this.a = i;
+        this.b = kqbVar;
+        setOrientation(0);
+        de0 de0Var = new de0(context);
+        this.c = de0Var;
+        de0Var.setRoundRadius(gl.M(46.0f));
+        addView(de0Var, que.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, que.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
+        qoa qoaVar = new qoa(context);
+        this.d = qoaVar;
+        int i2 = pqb.G6;
+        nrb.W(qoaVar, i2, kqbVar);
+        qoaVar.setTextSize(16);
+        qoaVar.setTypeface(gl.o());
+        ep7.i(qoaVar);
+        linearLayout.addView(qoaVar, que.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        nrb.X(textView, i2, kqbVar);
+        textView.setTextSize(1, 13.0f);
+        textView.setVisibility(8);
+        TextView m = km8.m(linearLayout, textView, que.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
+        this.f = m;
+        int i3 = pqb.z6;
+        nrb.X(m, i3, kqbVar);
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, que.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        addView(linearLayout2, que.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
+        TextView textView2 = new TextView(context);
+        this.h = textView2;
+        me4.w(textView2, i2, kqbVar, 1, 16.0f);
+        textView2.setGravity(5);
+        TextView m2 = km8.m(linearLayout2, textView2, que.t(-1, -2, 5, 0, 0, 0, 1), context);
+        this.n = m2;
+        nrb.X(m2, i3, kqbVar);
+        m2.setTextSize(1, 13.0f);
+        m2.setGravity(5);
+        linearLayout2.addView(m2, que.t(-1, -2, 5, 0, 0, 0, 0));
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            canvas.drawRect(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), pqb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         float f;
-        v1b v1bVar = (v1b) view;
-        int i = ebcVar.A;
-        CharSequence charSequence = ebcVar.m;
-        CharSequence charSequence2 = ebcVar.n;
-        jo joVar = v1bVar.e;
-        TextView textView = v1bVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        v1bVar.n = i;
-        if (!equals) {
-            v1bVar.r.e(true, i);
-        }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (v1bVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                v1bVar.f = spannableString;
-                spannableString.setSpan(new xc6(hm.L(55.0f), joVar), 0, v1bVar.f.length(), 33);
-            }
-            charSequence2 = v1bVar.f;
-        }
-        joVar.setText(charSequence2);
-        if (nd6.a0) {
-            f = -1.0f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 68.0f;
         } else {
-            f = 1.0f;
+            f = 58.0f;
         }
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * hm.L(2.66f)).setDuration(320L).setInterpolator(r53.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * hm.L(2.66f));
-        }
-        v1bVar.h = z;
-        v1bVar.invalidate();
-    }
-
-    @Override
-    public final boolean c(ebc ebcVar, ebc ebcVar2) {
-        if (ebcVar.A == ebcVar2.A && ebcVar.d == ebcVar2.d && TextUtils.equals(ebcVar.n, ebcVar2.n)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new v1b(context, wqbVar);
-    }
-
-    @Override
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        if (ebcVar.d == ebcVar2.d) {
-            return true;
-        }
-        return false;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
     }
 }

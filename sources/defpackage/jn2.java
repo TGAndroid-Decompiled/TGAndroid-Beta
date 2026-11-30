@@ -1,177 +1,352 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class jn2 {
-    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
-    public static final HashMap d;
+import android.os.Bundle;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class jn2 {
+    public int a;
+    public final int b;
+    public final boolean c;
+    public Object d;
+    public final Cloneable e;
+    public Serializable f;
+    public Object g;
 
-    static {
-        HashMap hashMap = new HashMap();
-        d = hashMap;
-        bq1.q(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
-        hashMap.put("aqua", -16711681);
-        hashMap.put("aquamarine", -8388652);
-        bq1.q(-983041, hashMap, "azure", -657956, "beige");
-        bq1.q(-6972, hashMap, "bisque", -16777216, "black");
-        bq1.q(-5171, hashMap, "blanchedalmond", -16776961, "blue");
-        bq1.q(-7722014, hashMap, "blueviolet", -5952982, "brown");
-        bq1.q(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
-        bq1.q(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
-        bq1.q(-32944, hashMap, "coral", -10185235, "cornflowerblue");
-        bq1.q(-1828, hashMap, "cornsilk", -2354116, "crimson");
-        hashMap.put("cyan", -16711681);
-        hashMap.put("darkblue", -16777077);
-        bq1.q(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
-        hashMap.put("darkgray", -5658199);
-        hashMap.put("darkgreen", -16751616);
-        hashMap.put("darkgrey", -5658199);
-        hashMap.put("darkkhaki", -4343957);
-        bq1.q(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
-        bq1.q(-29696, hashMap, "darkorange", -6737204, "darkorchid");
-        bq1.q(-7667712, hashMap, "darkred", -1468806, "darksalmon");
-        bq1.q(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
-        hashMap.put("darkslategray", -13676721);
-        hashMap.put("darkslategrey", -13676721);
-        hashMap.put("darkturquoise", -16724271);
-        hashMap.put("darkviolet", -7077677);
-        bq1.q(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
-        hashMap.put("dimgray", -9868951);
-        hashMap.put("dimgrey", -9868951);
-        hashMap.put("dodgerblue", -14774017);
-        hashMap.put("firebrick", -5103070);
-        bq1.q(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
-        hashMap.put("fuchsia", -65281);
-        hashMap.put("gainsboro", -2302756);
-        bq1.q(-460545, hashMap, "ghostwhite", -10496, "gold");
-        hashMap.put("goldenrod", -2448096);
-        hashMap.put("gray", -8355712);
-        bq1.q(-16744448, hashMap, "green", -5374161, "greenyellow");
-        hashMap.put("grey", -8355712);
-        hashMap.put("honeydew", -983056);
-        bq1.q(-38476, hashMap, "hotpink", -3318692, "indianred");
-        bq1.q(-11861886, hashMap, "indigo", -16, "ivory");
-        bq1.q(-989556, hashMap, "khaki", -1644806, "lavender");
-        bq1.q(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
-        bq1.q(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
-        bq1.q(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
-        hashMap.put("lightgoldenrodyellow", -329006);
-        hashMap.put("lightgray", -2894893);
-        hashMap.put("lightgreen", -7278960);
-        hashMap.put("lightgrey", -2894893);
-        bq1.q(-18751, hashMap, "lightpink", -24454, "lightsalmon");
-        bq1.q(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
-        hashMap.put("lightslategray", -8943463);
-        hashMap.put("lightslategrey", -8943463);
-        hashMap.put("lightsteelblue", -5192482);
-        hashMap.put("lightyellow", -32);
-        bq1.q(-16711936, hashMap, "lime", -13447886, "limegreen");
-        hashMap.put("linen", -331546);
-        hashMap.put("magenta", -65281);
-        bq1.q(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
-        bq1.q(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
-        bq1.q(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
-        bq1.q(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
-        bq1.q(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
-        bq1.q(-15132304, hashMap, "midnightblue", -655366, "mintcream");
-        bq1.q(-6943, hashMap, "mistyrose", -6987, "moccasin");
-        bq1.q(-8531, hashMap, "navajowhite", -16777088, "navy");
-        bq1.q(-133658, hashMap, "oldlace", -8355840, "olive");
-        bq1.q(-9728477, hashMap, "olivedrab", -23296, "orange");
-        bq1.q(-47872, hashMap, "orangered", -2461482, "orchid");
-        bq1.q(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
-        bq1.q(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
-        bq1.q(-4139, hashMap, "papayawhip", -9543, "peachpuff");
-        bq1.q(-3308225, hashMap, "peru", -16181, "pink");
-        bq1.q(-2252579, hashMap, "plum", -5185306, "powderblue");
-        bq1.q(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
-        bq1.q(-65536, hashMap, "red", -4419697, "rosybrown");
-        bq1.q(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
-        bq1.q(-360334, hashMap, "salmon", -744352, "sandybrown");
-        bq1.q(-13726889, hashMap, "seagreen", -2578, "seashell");
-        bq1.q(-6270419, hashMap, "sienna", -4144960, "silver");
-        bq1.q(-7876885, hashMap, "skyblue", -9807155, "slateblue");
-        hashMap.put("slategray", -9404272);
-        hashMap.put("slategrey", -9404272);
-        hashMap.put("snow", -1286);
-        hashMap.put("springgreen", -16711809);
-        bq1.q(-12156236, hashMap, "steelblue", -2968436, "tan");
-        bq1.q(-16744320, hashMap, "teal", -2572328, "thistle");
-        bq1.q(-40121, hashMap, "tomato", 0, "transparent");
-        bq1.q(-12525360, hashMap, "turquoise", -1146130, "violet");
-        bq1.q(-663885, hashMap, "wheat", -1, "white");
-        bq1.q(-657931, hashMap, "whitesmoke", -256, "yellow");
-        hashMap.put("yellowgreen", -6632142);
+    public jn2(nle nleVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+        vo3 vo3Var;
+        int i;
+        int i2;
+        int i3;
+        this.d = arrayList;
+        this.e = iArr;
+        this.f = iArr2;
+        Arrays.fill(iArr, 0);
+        Arrays.fill(iArr2, 0);
+        this.g = nleVar;
+        int d = nleVar.d();
+        this.a = d;
+        int c = nleVar.c();
+        this.b = c;
+        this.c = z;
+        if (arrayList.isEmpty()) {
+            vo3Var = null;
+        } else {
+            vo3Var = (vo3) arrayList.get(0);
+        }
+        if (vo3Var == null || vo3Var.a != 0 || vo3Var.b != 0) {
+            ?? obj = new Object();
+            obj.a = 0;
+            obj.b = 0;
+            obj.d = false;
+            obj.c = 0;
+            obj.e = false;
+            arrayList.add(0, obj);
+        }
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            vo3 vo3Var2 = (vo3) arrayList.get(size);
+            int i4 = vo3Var2.a;
+            int i5 = vo3Var2.c;
+            int i6 = i4 + i5;
+            int i7 = vo3Var2.b + i5;
+            if (this.c) {
+                while (d > i6) {
+                    if (iArr[d - 1] == 0) {
+                        d(d, c, size, false);
+                    }
+                    d--;
+                }
+                while (c > i7) {
+                    if (iArr2[c - 1] == 0) {
+                        d(d, c, size, true);
+                    }
+                    c--;
+                }
+            }
+            int i8 = 0;
+            while (true) {
+                int i9 = vo3Var2.c;
+                i = vo3Var2.a;
+                i2 = vo3Var2.b;
+                if (i8 < i9) {
+                    int i10 = i + i8;
+                    int i11 = i2 + i8;
+                    if (((nle) this.g).a(i10, i11)) {
+                        i3 = 1;
+                    } else {
+                        i3 = 2;
+                    }
+                    iArr[i10] = (i11 << 5) | i3;
+                    iArr2[i11] = (i10 << 5) | i3;
+                    i8++;
+                }
+            }
+            size--;
+            d = i;
+            c = i2;
+        }
     }
 
-    public static int a(String str, boolean z) {
-        Pattern pattern;
-        int parseInt;
-        kze.f(!TextUtils.isEmpty(str));
-        String replace = str.replace(" ", "");
-        if (replace.charAt(0) == '#') {
-            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
-            if (replace.length() == 7) {
-                return parseLong | (-16777216);
-            }
-            if (replace.length() == 9) {
-                return ((parseLong & 255) << 24) | (parseLong >>> 8);
-            }
-            vr8.c();
-            return 0;
-        }
-        if (replace.startsWith("rgba")) {
-            if (z) {
-                pattern = c;
-            } else {
-                pattern = b;
-            }
-            Matcher matcher = pattern.matcher(replace);
-            if (matcher.matches()) {
-                if (z) {
-                    String group = matcher.group(4);
-                    group.getClass();
-                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
-                } else {
-                    String group2 = matcher.group(4);
-                    group2.getClass();
-                    parseInt = Integer.parseInt(group2, 10);
+    public static to3 e(int i, ArrayList arrayList, boolean z) {
+        int i2;
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            to3 to3Var = (to3) arrayList.get(size);
+            if (to3Var.a == i && to3Var.c == z) {
+                arrayList.remove(size);
+                while (size < arrayList.size()) {
+                    to3 to3Var2 = (to3) arrayList.get(size);
+                    int i3 = to3Var2.b;
+                    if (z) {
+                        i2 = 1;
+                    } else {
+                        i2 = -1;
+                    }
+                    to3Var2.b = i3 + i2;
+                    size++;
                 }
-                String group3 = matcher.group(1);
-                group3.getClass();
-                int parseInt2 = Integer.parseInt(group3, 10);
-                String group4 = matcher.group(2);
-                group4.getClass();
-                int parseInt3 = Integer.parseInt(group4, 10);
-                String group5 = matcher.group(3);
-                group5.getClass();
-                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+                return to3Var;
             }
-        } else if (replace.startsWith("rgb")) {
-            Matcher matcher2 = a.matcher(replace);
-            if (matcher2.matches()) {
-                String group6 = matcher2.group(1);
-                group6.getClass();
-                int parseInt4 = Integer.parseInt(group6, 10);
-                String group7 = matcher2.group(2);
-                group7.getClass();
-                int parseInt5 = Integer.parseInt(group7, 10);
-                String group8 = matcher2.group(3);
-                group8.getClass();
-                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
-            }
-        } else {
-            Integer num = (Integer) d.get(wud.c(replace));
-            if (num != null) {
-                return num.intValue();
-            }
+            size--;
         }
-        vr8.c();
-        return 0;
+        return null;
+    }
+
+    public final kn2 a() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (((uba) this.d) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.a == -1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2) {
+            z3 = true;
+        }
+        yye.o("Exactly one of sessionCommand and playerCommand should be set", z3);
+        if (((kp5) this.f) == null) {
+            int i2 = this.a;
+            if (i2 != 1) {
+                if (i2 != 11 && i2 != 7) {
+                    i = 6;
+                    if (i2 != 6) {
+                        if (i2 == 12 || i2 == 9 || i2 == 8) {
+                            i = 3;
+                        }
+                    }
+                }
+                i = 2;
+            } else {
+                i = 1;
+            }
+            this.f = new kp5(new int[]{i}, 1);
+        }
+        return new kn2((uba) this.d, this.a, this.b, (Bundle) this.e, this.c, (kp5) this.f, this.g);
+    }
+
+    public final void b(y86 y86Var) {
+        ch0 ch0Var;
+        int i;
+        int[] iArr = (int[]) this.e;
+        ArrayList arrayList = (ArrayList) this.d;
+        nle nleVar = (nle) this.g;
+        if (y86Var instanceof ch0) {
+            ch0Var = (ch0) y86Var;
+        } else {
+            ch0Var = new ch0(y86Var);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = this.a;
+        int size = arrayList.size() - 1;
+        int i3 = this.b;
+        while (size >= 0) {
+            vo3 vo3Var = (vo3) arrayList.get(size);
+            int i4 = vo3Var.c;
+            int i5 = vo3Var.a + i4;
+            int i6 = vo3Var.b + i4;
+            boolean z = this.c;
+            int[] iArr2 = iArr;
+            if (i5 < i2) {
+                int i7 = i2 - i5;
+                if (!z) {
+                    ch0Var.X(i5, i7);
+                } else {
+                    int i8 = i7 - 1;
+                    while (i8 >= 0) {
+                        int i9 = i5 + i8;
+                        int i10 = iArr2[i9];
+                        ArrayList arrayList3 = arrayList;
+                        int i11 = i10 & 31;
+                        nle nleVar2 = nleVar;
+                        if (i11 != 0) {
+                            if (i11 != 4 && i11 != 8) {
+                                if (i11 == 16) {
+                                    arrayList2.add(new to3(i9, i9, true));
+                                    i = i8;
+                                } else {
+                                    wtb.k(ck9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                                    return;
+                                }
+                            } else {
+                                int i12 = i10 >> 5;
+                                i = i8;
+                                to3 e = e(i12, arrayList2, false);
+                                ch0Var.n(i9, e.b - 1);
+                                if (i11 == 4) {
+                                    nleVar2.getClass();
+                                    ch0Var.x0(e.b - 1, 1);
+                                }
+                            }
+                        } else {
+                            i = i8;
+                            boolean z2 = true;
+                            ch0Var.X(i9, 1);
+                            int size2 = arrayList2.size();
+                            int i13 = 0;
+                            while (i13 < size2) {
+                                Object obj = arrayList2.get(i13);
+                                i13++;
+                                to3 to3Var = (to3) obj;
+                                to3Var.b--;
+                                z2 = true;
+                            }
+                        }
+                        i8 = i - 1;
+                        arrayList = arrayList3;
+                        nleVar = nleVar2;
+                    }
+                }
+            }
+            ArrayList arrayList4 = arrayList;
+            nle nleVar3 = nleVar;
+            if (i6 < i3) {
+                int i14 = i3 - i6;
+                if (!z) {
+                    ch0Var.C(i5, i14);
+                } else {
+                    for (int i15 = i14 - 1; i15 >= 0; i15--) {
+                        int i16 = i6 + i15;
+                        int i17 = ((int[]) this.f)[i16];
+                        int i18 = i17 & 31;
+                        if (i18 != 0) {
+                            if (i18 != 4 && i18 != 8) {
+                                if (i18 == 16) {
+                                    arrayList2.add(new to3(i16, i5, false));
+                                } else {
+                                    wtb.k(ck9.m(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
+                                    return;
+                                }
+                            } else {
+                                ch0Var.n(e(i17 >> 5, arrayList2, true).b, i5);
+                                if (i18 == 4) {
+                                    nleVar3.getClass();
+                                    ch0Var.x0(i5, 1);
+                                }
+                            }
+                        } else {
+                            boolean z3 = true;
+                            ch0Var.C(i5, 1);
+                            int size3 = arrayList2.size();
+                            int i19 = 0;
+                            while (i19 < size3) {
+                                Object obj2 = arrayList2.get(i19);
+                                i19++;
+                                ((to3) obj2).b++;
+                                z3 = true;
+                            }
+                        }
+                    }
+                }
+            }
+            while (true) {
+                i4--;
+                i2 = vo3Var.a;
+                if (i4 >= 0) {
+                    int i20 = i2 + i4;
+                    if ((iArr2[i20] & 31) == 2) {
+                        nleVar3.getClass();
+                        ch0Var.x0(i20, 1);
+                    }
+                }
+            }
+            i3 = vo3Var.b;
+            size--;
+            iArr = iArr2;
+            arrayList = arrayList4;
+            nleVar = nleVar3;
+        }
+        ch0Var.a();
+    }
+
+    public final void c(r99 r99Var) {
+        b(new wbd(r99Var, (byte) 4));
+    }
+
+    public final void d(int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        int[] iArr = (int[]) this.e;
+        int[] iArr2 = (int[]) this.f;
+        nle nleVar = (nle) this.g;
+        if (z) {
+            i2--;
+            i5 = i;
+            i4 = i2;
+        } else {
+            i4 = i - 1;
+            i5 = i4;
+        }
+        while (i3 >= 0) {
+            vo3 vo3Var = (vo3) ((ArrayList) this.d).get(i3);
+            int i6 = vo3Var.a;
+            int i7 = vo3Var.c;
+            int i8 = i6 + i7;
+            int i9 = vo3Var.b + i7;
+            int i10 = 4;
+            if (z) {
+                for (int i11 = i5 - 1; i11 >= i8; i11--) {
+                    if (nleVar.b(i11, i4)) {
+                        if (nleVar.a(i11, i4)) {
+                            i10 = 8;
+                        }
+                        iArr2[i4] = (i11 << 5) | 16;
+                        iArr[i11] = (i4 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            } else {
+                for (int i12 = i2 - 1; i12 >= i9; i12--) {
+                    if (nleVar.b(i4, i12)) {
+                        if (nleVar.a(i4, i12)) {
+                            i10 = 8;
+                        }
+                        int i13 = i - 1;
+                        iArr[i13] = (i12 << 5) | 16;
+                        iArr2[i12] = (i13 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            }
+            i5 = vo3Var.a;
+            i2 = vo3Var.b;
+            i3--;
+        }
+    }
+
+    public jn2() {
+        this.b = 0;
+        this.e = Bundle.EMPTY;
+        this.a = -1;
+        this.c = true;
     }
 }

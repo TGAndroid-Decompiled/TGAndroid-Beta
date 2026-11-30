@@ -1,344 +1,231 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.HashSet;
-public abstract class z61 extends View implements tqb {
-    public static final int[] a0;
-    public static final int[] b0;
-    public static long c0;
-    public static Long d0;
-    public static Long e0;
-    public final Paint E;
-    public RectF F;
-    private Path G;
-    public final Paint H;
-    public final Paint I;
-    public final LinearGradient J;
-    public final LinearGradient K;
-    public final Matrix L;
-    public final Matrix M;
-    public final io N;
-    public final io O;
-    public final io P;
-    public final io Q;
-    public yxa R;
-    public boolean S;
-    public boolean T;
-    public int U;
-    public int[] V;
-    public float[] W;
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final boolean d;
-    public final boolean e;
-    public final int[] f;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class z61 extends FrameLayout implements ap7 {
+    public u61 a;
+    public final kqb b;
+    public final TextView c;
+    public final hn d;
+    public final de0 e;
+    public boolean f;
     public boolean h;
-    public final mn n;
-    public boolean r;
-    public final mn s;
-    public final x61[] w;
-    public final float[] x;
-    public final RectF y;
+    public xg2 n;
 
-    static {
-        int i = brb.ck;
-        int i2 = brb.Yj;
-        int i3 = brb.Zj;
-        int i4 = brb.gk;
-        int i5 = brb.dk;
-        int i6 = brb.ak;
-        int i7 = brb.ek;
-        int i8 = brb.hk;
-        int i9 = brb.bk;
-        a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
-        b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
-        c0 = -1L;
-    }
-
-    public z61(Context context, int i, int[] iArr, int i2, int[] iArr2) {
+    public z61(Context context, kqb kqbVar) {
         super(context);
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.h = true;
-        r53 r53Var = r53.h;
-        this.n = new mn(750L, this, r53Var);
-        this.r = false;
-        this.s = new mn(650L, this, r53Var);
-        this.x = new float[2];
-        this.y = new RectF();
-        Paint paint = new Paint(1);
-        this.E = paint;
-        this.G = new Path();
-        Paint paint2 = new Paint(1);
-        this.H = paint2;
-        Paint paint3 = new Paint(1);
-        this.I = paint3;
-        io ioVar = new io(false, true, true);
-        this.N = ioVar;
-        io ioVar2 = new io(false, true, true);
-        this.O = ioVar2;
-        io ioVar3 = new io(false, true, true);
-        this.P = ioVar3;
-        io ioVar4 = new io(false, true, true);
-        this.Q = ioVar4;
-        this.S = true;
-        this.U = -1;
-        setLayerType(2, null);
-        this.f = iArr2;
-        this.d = i2;
-        this.e = i2 == 0;
-        this.w = new x61[i];
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(brb.w0(null, brb.i6, false));
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hm.L(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.J = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, hm.L(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.K = linearGradient2;
-        this.L = new Matrix();
-        this.M = new Matrix();
-        paint2.setShader(linearGradient);
-        paint3.setShader(linearGradient);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        ioVar.n(0.2f, 450L, r53Var);
-        ioVar.B = 0.6f;
-        ioVar.u(brb.w0(null, brb.G6, false));
-        ioVar.x(hm.o());
-        ioVar.w(hm.L(32.0f));
-        ioVar.b = 17;
-        ioVar2.n(0.6f, 450L, r53Var);
-        ioVar2.B = 0.6f;
-        ioVar2.u(brb.w0(null, brb.y6, false));
-        ioVar2.w(hm.L(12.0f));
-        ioVar2.b = 17;
-        ioVar3.n(0.2f, 450L, r53Var);
-        ioVar3.B = 0.6f;
-        ioVar3.a.setShader(linearGradient2);
-        ioVar3.x(hm.o());
-        ioVar3.w(hm.L(32.0f));
-        ioVar3.b = 17;
-        ioVar4.n(0.6f, 450L, r53Var);
-        ioVar4.B = 0.6f;
-        ioVar4.a.setShader(linearGradient2);
-        ioVar4.x(hm.o());
-        ioVar4.w(hm.L(12.0f));
-        ioVar4.b = 17;
-        int i3 = 0;
-        while (true) {
-            x61[] x61VarArr = this.w;
-            if (i3 < x61VarArr.length) {
-                x61 x61Var = new x61(this);
-                x61VarArr[i3] = x61Var;
-                int v = brb.v(brb.w0(null, iArr[i3], false), 50331648);
-                int v2 = brb.v(brb.w0(null, iArr[i3], false), 822083583);
-                Typeface typeface = hm.a;
-                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hm.L(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
-                x61Var.v = radialGradient;
-                Matrix matrix = new Matrix();
-                x61Var.w = matrix;
-                radialGradient.setLocalMatrix(matrix);
-                x61Var.q.setShader(x61Var.v);
-                i3++;
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = kqbVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (sc6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        nrb.X(textView, pqb.G6, kqbVar);
+        boolean z = sc6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, que.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        hn hnVar = new hn(context, true, true, !sc6.a0);
+        this.d = hnVar;
+        hnVar.b(0.55f, 320L, t43.h);
+        hnVar.setTextSize(gl.M(16.0f));
+        if (sc6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        hnVar.setGravity(i3 | 16);
+        nrb.U(hnVar, pqb.I6, kqbVar);
+        boolean z2 = sc6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(hnVar, que.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        de0 de0Var = new de0(context);
+        this.e = de0Var;
+        de0Var.getAvatarDrawable().p = 0.8f;
+        addView(de0Var, que.d(38, 38.0f, (sc6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == ep7.l4 && (textView = this.c) != null) {
+            textView.invalidate();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (sc6.a0) {
+                M = 0.0f;
             } else {
-                return;
+                M = gl.M(72.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                i = gl.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
         }
     }
 
-    public static void a(Canvas canvas, io ioVar, float f, float f2, float f3, float f4) {
-        if (f4 <= 0.0f) {
-            return;
-        }
-        ioVar.C = (int) (f4 * 255.0f);
-        ioVar.setBounds(0, 0, 0, 0);
-        canvas.save();
-        canvas.translate(f, f2);
-        canvas.scale(f3, f3);
-        ioVar.draw(canvas);
-        canvas.restore();
-        ioVar.h();
+    public de0 getImageView() {
+        return this.e;
     }
 
-    public static float f(float f) {
-        return (float) ((f / 180.0f) * 3.141592653589793d);
+    public TextView getTextView() {
+        return this.c;
     }
 
-    public int b() {
-        return 200;
-    }
-
-    public abstract void c(int i, boolean z);
-
-    public int d() {
-        return 0;
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r65) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z61.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z61.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public final void e(long r30, boolean r32, defpackage.y61... r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z61.e(long, boolean, y61[]):void");
+    public hn getValueTextView() {
+        return this.d;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.T = true;
-        int i = 0;
-        while (true) {
-            x61[] x61VarArr = this.w;
-            if (i < x61VarArr.length) {
-                x61 x61Var = x61VarArr[i];
-                if (x61Var.b == null) {
-                    boolean z = this.e;
-                    int[] iArr = this.f;
-                    if (z) {
-                        x61Var.b = hjb.d(iArr[i], hm.L(16.0f), hm.L(16.0f), -1);
-                    } else {
-                        x61Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
-                    }
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+        ep7.e().b(this, ep7.l4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        int i = 0;
-        this.T = false;
-        while (true) {
-            x61[] x61VarArr = this.w;
-            if (i < x61VarArr.length) {
-                Bitmap bitmap = x61VarArr[i].b;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    x61VarArr[i].b = null;
-                }
-                i++;
-            } else {
-                return;
-            }
+        ep7.e().n(this, ep7.l4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        hn hnVar = this.d;
+        if (hnVar != null && hnVar.getVisibility() == 0) {
+            str = "\n" + ((Object) hnVar.getText());
+        } else {
+            str = "";
         }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int L = hm.L(b());
-        int L2 = hm.L(172.0f);
-        RectF rectF = this.a;
-        rectF.set((size - L2) / 2.0f, (L - L2) / 2.0f, (size + L2) / 2.0f, (L2 + L) / 2.0f);
-        Matrix matrix = this.L;
-        matrix.reset();
-        matrix.setTranslate(rectF.left, 0.0f);
-        this.J.setLocalMatrix(matrix);
-        Matrix matrix2 = this.M;
-        matrix2.reset();
-        matrix2.setTranslate(rectF.left, -rectF.centerY());
-        this.K.setLocalMatrix(matrix2);
-        yxa yxaVar = this.R;
-        if (yxaVar != null) {
-            yxaVar.a.set(0.0f, 0.0f, hm.L(140.0f), hm.L(140.0f));
-            this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
-            this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            this.R.f();
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
+        int i3 = measuredWidth / 2;
+        de0 de0Var = this.e;
+        if (de0Var.getVisibility() == 0) {
+            de0Var.measure(View.MeasureSpec.makeMeasureSpec(gl.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(38.0f), 1073741824));
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(L, 1073741824));
+        hn hnVar = this.d;
+        if (hnVar.getVisibility() == 0) {
+            hnVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - hnVar.getMeasuredWidth()) - gl.M(8.0f);
+        }
+        int M = gl.M(12.0f) + hnVar.getMeasuredWidth();
+        boolean z = sc6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        xg2 xg2Var = this.n;
+        if (xg2Var != null) {
+            xg2Var.measure(View.MeasureSpec.makeMeasureSpec(gl.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(24.0f), 1073741824));
+        }
     }
 
-    public void setInterceptTouch(boolean z) {
-        this.S = z;
-    }
-
-    public void setSelected(int i) {
-        boolean z;
-        if (i == this.U) {
-            return;
-        }
-        int i2 = 0;
-        while (true) {
-            x61[] x61VarArr = this.w;
-            if (i2 < x61VarArr.length) {
-                if (i == i2 && x61VarArr[i2].d <= 0.0f) {
-                    i = -1;
-                }
-                x61 x61Var = x61VarArr[i2];
-                if (i == i2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                x61Var.n = z;
-                i2++;
-            } else {
-                this.U = i;
-                invalidate();
-                return;
-            }
-        }
+    public void setCanDisable(boolean z) {
+        this.h = z;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.E.setColor(brb.w0(null, brb.i6, false));
-            try {
-                io ioVar = this.N;
-                if (ioVar != null) {
-                    ioVar.u(brb.w0(null, brb.G6, false));
-                }
-                io ioVar2 = this.O;
-                if (ioVar2 != null) {
-                    ioVar2.u(brb.w0(null, brb.y6, false));
-                }
-            } catch (Exception e) {
-                fd4.g(e, true);
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        hn hnVar = this.d;
+        if (hnVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
             }
-            invalidate();
-        } catch (Exception e2) {
-            fd4.g(e2, true);
+            hnVar.setAlpha(f2);
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

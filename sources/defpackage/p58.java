@@ -1,57 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class p58 implements kfc {
-    public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final kp7 d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class p58 extends l99 {
+    public final boolean f3;
+    public final z58 g3;
 
-    public p58(kp7 kp7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = kp7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    public p58(z58 z58Var, Context context, kqb kqbVar, int i) {
+        super(context, kqbVar);
+        this.g3 = z58Var;
+        this.f3 = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        kp7 kp7Var = this.d;
-        switch (b) {
-            case 0:
-                ((p68) kp7Var).H0((boolean[]) obj4, this.b, this.c, (m58) obj3, (vwa) obj, (l11) obj2);
+    public final Integer Z0(int i) {
+        z58 z58Var = this.g3;
+        if ((i >= z58Var.c0 && i < z58Var.d0) || (i >= z58Var.e0 && i < z58Var.f0)) {
+            return 0;
+        }
+        return super.Z0(i);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        z58 z58Var = this.g3;
+        f68 f68Var = z58Var.F;
+        if (z58Var.H && f68Var != null && z58Var.G != null) {
+            int save = canvas.save();
+            canvas.translate(f68Var.getLeft() + z58Var.G.getLeft(), z58Var.G.getTop());
+            f68Var.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        nza nzaVar;
+        super.onLayout(z, i, i2, i3, i4);
+        z58 z58Var = this.g3;
+        z58Var.h();
+        if (z58Var.L != null) {
+            if (z58Var.K != null && z58Var.b()) {
+                z58Var.K.o(false);
                 return;
-            default:
-                sxa sxaVar = (sxa) kp7Var;
-                ay4 ay4Var = (ay4) obj3;
-                String str = (String) obj2;
-                ((l11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    dwa dwaVar = sxaVar.M2;
-                    if (dwaVar != null) {
-                        if (ay4Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        dwaVar.a(this.b, this.c, z);
-                    }
-                    if (ay4Var != null) {
-                        hm.c3(new sx4(ay4Var, (byte) 3));
-                        sxaVar.O0 = true;
-                    }
-                    sxaVar.dismiss();
-                    return;
-                }
-                return;
+            }
+            return;
+        }
+        g68 g68Var = z58Var.q0;
+        if (this.f3) {
+            nzaVar = g68Var.c;
+        } else {
+            nzaVar = g68Var.b;
+        }
+        if (nzaVar != null && z58Var.b()) {
+            nzaVar.a();
         }
     }
 }

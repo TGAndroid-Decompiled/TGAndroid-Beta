@@ -1,126 +1,83 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class s98 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final Activity c;
-    public final aa8 d;
+public final class s98 extends jpa {
+    public int g0;
+    public boolean h0;
+    public final u98 i0;
 
-    public s98(aa8 aa8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = aa8Var;
-        this.c = activity2;
-        this.a = new RectF();
+    public s98(u98 u98Var, Context context) {
+        super(context, null);
+        this.i0 = u98Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        aa8 aa8Var = this.d;
-        Paint paint = aa8Var.u1;
-        int i = aa8Var.v1 - aa8Var.t0;
-        int L = hm.L(30.0f) + getMeasuredHeight() + aa8Var.t0;
-        float L2 = hm.L(12.0f);
-        int i2 = aa8Var.t0;
-        if (i + i2 < L2) {
-            f = 1.0f - Math.min(1.0f, ((L2 - i) - i2) / L2);
-        } else {
-            f = 1.0f;
-        }
-        int i3 = hm.m;
-        int i4 = i + i3;
-        aa8Var.s0.setBounds(0, i4, getMeasuredWidth(), L - i3);
-        aa8Var.s0.draw(canvas);
-        if (f != 1.0f) {
-            paint.setColor(brb.v0(brb.h5, aa8Var.J0));
-            int i5 = aa8Var.t0 + i4;
-            RectF rectF = this.a;
-            rectF.set(aa8Var.u0, aa8Var.t0 + i4, getMeasuredWidth() - aa8Var.u0, hm.L(24.0f) + i5);
-            float f2 = L2 * f;
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-        }
-        int v0 = brb.v0(brb.h5, aa8Var.J0);
-        paint.setColor(Color.argb((int) (aa8Var.o1.getAlpha() * 255.0f), (int) (Color.red(v0) * 0.8f), (int) (Color.green(v0) * 0.8f), (int) (Color.blue(v0) * 0.8f)));
-        canvas.drawRect(aa8Var.u0, 0.0f, getMeasuredWidth() - aa8Var.u0, hm.m, paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            aa8 aa8Var = this.d;
-            if (aa8Var.v1 != 0 && motionEvent.getY() < aa8Var.v1 && aa8Var.o1.getAlpha() == 0.0f) {
-                aa8Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        aa8 aa8Var = this.d;
-        aa8Var.t1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        aa8Var.t1 = false;
-        aa8Var.F0(false);
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s98.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        s98 s98Var;
         int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        aa8 aa8Var = this.d;
-        t98 t98Var = aa8Var.m1;
-        int i4 = aa8Var.u0;
-        setPadding(i4, hm.m, i4, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) aa8Var.p1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int L = hm.L(80.0f);
-        tk3 tk3Var = aa8Var.l1;
-        int i5 = ((aa8) tk3Var.b).y1;
-        for (int i6 = 0; i6 < i5; i6++) {
-            ViewGroup y = tk3Var.y(this.c, i6);
-            y.measure(i, 0);
-            L += y.getMeasuredHeight();
-        }
-        if (L < paddingTop) {
-            i3 = paddingTop - L;
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = gl.M(20.0f);
+        int i4 = 0;
+        u98 u98Var = this.i0;
+        if (M >= 0) {
+            if (!gl.E) {
+                size2 -= u98Var.N.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+            }
         } else {
-            i3 = paddingTop / 5;
+            this.h0 = true;
+            u98Var.N.j();
+            this.h0 = false;
         }
-        if (t98Var.getPaddingTop() != i3) {
-            t98Var.getPaddingTop();
-            t98Var.setPadding(0, i3, 0, 0);
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                su3 su3Var = u98Var.N;
+                if (su3Var != null && su3Var.l(childAt)) {
+                    if (!gl.E && !gl.P1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (gl.P1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (gl.P1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(f), this.getPaddingTop() + (size2 - gl.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - gl.m), 1073741824));
+                    }
+                } else {
+                    s98Var = this;
+                    i3 = i;
+                    s98Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = s98Var;
+                    i = i3;
+                }
+            }
+            s98Var = this;
+            i3 = i;
+            i4++;
+            this = s98Var;
+            i = i3;
         }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.J && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
     }
 
     @Override
     public final void requestLayout() {
-        if (this.b) {
+        if (this.h0) {
             return;
         }
         super.requestLayout();

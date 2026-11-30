@@ -1,54 +1,63 @@
 package defpackage;
-public final class hj6 implements Runnable {
-    public final byte a;
-    public final qj6 b;
+public final class hj6 extends vp4 {
+    public final byte f;
 
-    public hj6(qj6 qj6Var, byte b) {
-        this.a = b;
-        this.b = qj6Var;
+    public hj6(qub qubVar, byte b) {
+        super(qubVar);
+        this.f = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qj6 qj6Var = this.b;
-        switch (b) {
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
             case 0:
-                oj6 oj6Var = qj6Var.a;
-                rj6 rj6Var = qj6Var.h0;
-                oj6 oj6Var2 = qj6Var.b;
-                if (oj6Var2 != null) {
-                    if (rj6Var.d0) {
-                        oj6Var.clearFocus();
-                        oj6Var2.clearFocus();
-                    } else if (oj6Var.length() != 0) {
-                        oj6Var2.requestFocus();
-                        if (!qj6Var.U) {
-                            oj6Var2.setSelection(oj6Var2.length());
-                        }
-                        rj6Var.M1(oj6Var2);
-                    } else {
-                        oj6Var.requestFocus();
-                        rj6Var.M1(oj6Var);
-                    }
+                qub qubVar = this.e;
+                int e = qubVar.e(i, i2, z);
+                if (e == -1) {
+                    return qubVar.a(z);
                 }
-                if (rj6Var.G == 0) {
-                    qj6Var.s();
-                    return;
-                }
-                return;
-            case 1:
-                qj6Var.postDelayed(new hj6(qj6Var, (byte) 2), 200L);
-                return;
-            case 2:
-                qj6Var.h(null);
-                return;
-            case 3:
-                qj6Var.t(true);
-                return;
+                return e;
             default:
-                qj6Var.h0.M1(qj6Var.b);
-                return;
+                return super.e(i, i2, z);
+        }
+    }
+
+    @Override
+    public final nub f(int i, nub nubVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, nubVar, z);
+                nubVar.f = true;
+                return nubVar;
+            default:
+                return super.f(i, nubVar, z);
+        }
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                qub qubVar = this.e;
+                int k = qubVar.k(i, i2, z);
+                if (k == -1) {
+                    return qubVar.c(z);
+                }
+                return k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override
+    public final pub m(int i, pub pubVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, pubVar, j);
+                pubVar.j = true;
+                return pubVar;
+            default:
+                return super.m(i, pubVar, j);
         }
     }
 }

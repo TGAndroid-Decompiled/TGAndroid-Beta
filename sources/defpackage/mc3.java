@@ -1,13 +1,11 @@
 package defpackage;
-
-import android.text.TextPaint;
 public final class mc3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
 
-    public mc3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    public final synchronized void a() {
+        this.d++;
     }
 }

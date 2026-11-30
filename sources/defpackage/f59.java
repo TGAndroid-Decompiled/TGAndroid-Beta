@@ -1,168 +1,258 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class f59 extends FrameLayout {
-    public final t49 a;
-    public final t49 b;
-    public final hg0 c;
-    public va8 d;
-    public e59 e;
-    public int f;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.util.List;
+public final class f59 extends sf0 {
+    public final Context a;
+    public w73 b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public f59(Activity activity) {
-        super(activity);
-        this.f = 0;
-        setWillNotDraw(false);
-        ?? imageView = new ImageView(activity);
-        this.a = imageView;
-        ?? imageView2 = new ImageView(activity);
-        this.b = imageView2;
-        imageView.f(2131624219, 37, 37, null);
-        imageView2.f(2131624209, 37, 37, null);
-        imageView2.setAlpha(0.0f);
-        addView((View) imageView, dve.c(37.0f, 37));
-        addView((View) imageView2, dve.c(37.0f, 37));
-        hg0 h0 = brb.h0(hm.L(37.0f), 0, co2.p(-1, 76));
-        this.c = h0;
-        h0.setCallback(this);
-        setClickable(true);
+    public f59(Context context) {
+        super(false);
+        this.a = context.getApplicationContext();
+    }
+
+    @Deprecated
+    public static Uri buildRawResourceUri(int i) {
+        return Uri.parse("rawresource:///" + i);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        e59 e59Var;
-        int action = motionEvent.getAction();
-        int i2 = 0;
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 3 && (e59Var = this.e) != null) {
-                    f59[] f59VarArr = (f59[]) ((jp0) ((ez7) e59Var).b).d;
-                    int length = f59VarArr.length;
-                    while (i2 < length) {
-                        f59 f59Var = f59VarArr[i2];
-                        t49 t49Var = f59Var.a;
-                        t49 t49Var2 = f59Var.b;
-                        t49Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        t49Var2.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        i2++;
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new t73(null, e, 2000);
                     }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new t73(null, e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new t73(null, e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final Uri getUri() {
+        w73 w73Var = this.b;
+        if (w73Var != null) {
+            return w73Var.a;
+        }
+        return null;
+    }
+
+    @Override
+    public final long open(w73 w73Var) {
+        String host;
+        Resources resourcesForApplication;
+        int parseInt;
+        int i;
+        Resources resources;
+        long j;
+        long min;
+        this.b = w73Var;
+        transferInitializing(w73Var);
+        Uri uri = w73Var.a;
+        long j2 = w73Var.f;
+        long j3 = w73Var.e;
+        Uri normalizeScheme = uri.normalizeScheme();
+        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
+        Context context = this.a;
+        if (equals) {
+            resources = context.getResources();
+            List<String> pathSegments = normalizeScheme.getPathSegments();
+            if (pathSegments.size() == 1) {
+                try {
+                    i = Integer.parseInt(pathSegments.get(0));
+                } catch (NumberFormatException unused) {
+                    throw new t73("Resource identifier must be an integer.", null, 1004);
                 }
             } else {
-                e59 e59Var2 = this.e;
-                if (e59Var2 != null) {
-                    f59[] f59VarArr2 = (f59[]) ((jp0) ((ez7) e59Var2).b).d;
-                    for (int i3 = 0; i3 <= this.f; i3++) {
-                        f59 f59Var2 = f59VarArr2[i3];
-                        t49 t49Var3 = f59Var2.a;
-                        t49 t49Var4 = f59Var2.b;
-                        t49Var3.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        t49Var4.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    }
-                }
-                if (this.d != null) {
-                    int[] iArr = new int[2];
-                    getLocationOnScreen(iArr);
-                    int i4 = iArr[0];
-                    int i5 = iArr[1];
-                    va8 va8Var = this.d;
-                    float width = (getWidth() / 2.0f) + i4;
-                    float height = (getHeight() / 2.0f) + i5;
-                    int i6 = this.f + 1;
-                    jp0 jp0Var = (jp0) va8Var.b;
-                    Activity activity = (Activity) va8Var.c;
-                    if (i6 >= 4) {
-                        ?? imageView = new ImageView(activity);
-                        int L = hm.L(133.0f);
-                        imageView.f(2131624174, 133, 133, null);
-                        int[] iArr2 = new int[2];
-                        jp0Var.getLocationOnScreen(iArr2);
-                        int i7 = iArr2[0];
-                        int i8 = iArr2[1];
-                        jp0Var.addView((View) imageView, dve.c(133.0f, 133));
-                        float f = L / 2.0f;
-                        imageView.setTranslationX((width - i7) - f);
-                        imageView.setTranslationY((height - i8) - f);
-                        imageView.setOnAnimationEndListener(new d59(jp0Var, imageView, (byte) 0));
-                        imageView.d();
-                    }
-                    zmc zmcVar = (zmc) jp0Var.e;
-                    if (zmcVar != null) {
-                        zmcVar.b.M = i6;
-                    }
+                throw new t73("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
+            }
+        } else if (TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
+            String path = normalizeScheme.getPath();
+            path.getClass();
+            if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            if (TextUtils.isEmpty(normalizeScheme.getHost())) {
+                host = context.getPackageName();
+            } else {
+                host = normalizeScheme.getHost();
+            }
+            if (host.equals(context.getPackageName())) {
+                resourcesForApplication = context.getResources();
+            } else {
+                try {
+                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(host);
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new t73("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
                 }
             }
+            if (path.matches("\\d+")) {
+                try {
+                    parseInt = Integer.parseInt(path);
+                } catch (NumberFormatException unused2) {
+                    throw new t73("Resource identifier must be an integer.", null, 1004);
+                }
+            } else {
+                parseInt = resourcesForApplication.getIdentifier(me4.y(host, ":", path), "raw", null);
+                if (parseInt == 0) {
+                    throw new t73("Resource not found.", null, 2005);
+                }
+            }
+            i = parseInt;
+            resources = resourcesForApplication;
         } else {
-            e59 e59Var3 = this.e;
-            if (e59Var3 != null) {
-                f59[] f59VarArr3 = (f59[]) ((jp0) ((ez7) e59Var3).b).d;
-                while (true) {
-                    i = this.f;
-                    if (i2 > i) {
-                        break;
+            throw new t73("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+        }
+        try {
+            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
+            if (openRawResourceFd != null) {
+                this.c = openRawResourceFd;
+                long length = openRawResourceFd.getLength();
+                FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
+                this.d = fileInputStream;
+                int i2 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
+                try {
+                    if (i2 != 0 && j3 > length) {
+                        throw new t73(null, null, 2008);
                     }
-                    f59 f59Var3 = f59VarArr3[i2];
-                    t49 t49Var5 = f59Var3.a;
-                    t49 t49Var6 = f59Var3.b;
-                    t49Var5.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    t49Var6.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    i2++;
-                }
-                for (int i9 = i + 1; i9 < f59VarArr3.length; i9++) {
-                    f59 f59Var4 = f59VarArr3[i9];
-                    t49 t49Var7 = f59Var4.a;
-                    t49 t49Var8 = f59Var4.b;
-                    t49Var7.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    t49Var8.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                    long startOffset = this.c.getStartOffset();
+                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                    if (skip == j3) {
+                        if (i2 == 0) {
+                            FileChannel channel = fileInputStream.getChannel();
+                            if (channel.size() == 0) {
+                                this.e = -1L;
+                                j = -1;
+                            } else {
+                                j = channel.size() - channel.position();
+                                this.e = j;
+                                if (j < 0) {
+                                    throw new t73(null, null, 2008);
+                                }
+                            }
+                        } else {
+                            j = length - skip;
+                            this.e = j;
+                            if (j < 0) {
+                                throw new t73(2008);
+                            }
+                        }
+                        int i3 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+                        if (i3 != 0) {
+                            if (j == -1) {
+                                min = j2;
+                            } else {
+                                min = Math.min(j, j2);
+                            }
+                            this.e = min;
+                        }
+                        this.f = true;
+                        transferStarted(w73Var);
+                        if (i3 != 0) {
+                            return j2;
+                        }
+                        return this.e;
+                    }
+                    throw new t73(null, null, 2008);
+                } catch (e59 e2) {
+                    throw e2;
+                } catch (IOException e3) {
+                    throw new t73(null, e3, 2000);
                 }
             }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        hg0 hg0Var = this.c;
-        if (hg0Var != null) {
-            hg0Var.setState(getDrawableState());
+            throw new t73("Resource is compressed: " + normalizeScheme, null, 2000);
+        } catch (Resources.NotFoundException e4) {
+            throw new t73(null, e4, 2005);
         }
     }
 
     @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        hg0 hg0Var = this.c;
-        if (hg0Var != null) {
-            hg0Var.jumpToCurrentState();
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        hg0 hg0Var = this.c;
-        hg0Var.setBounds(0, 0, width, height);
-        hg0Var.draw(canvas);
-    }
-
-    public void setAllStarsProvider(e59 e59Var) {
-        this.e = e59Var;
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new t73(null, e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = xec.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            long j2 = this.e;
+            if (read == -1) {
+                if (j2 != -1) {
+                    throw new t73("End of stream reached having not read sufficient data.", new EOFException(), 2000);
+                }
+            } else {
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
         }
-        return true;
+        return -1;
     }
 }

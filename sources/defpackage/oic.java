@@ -1,38 +1,23 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class oic implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
+import android.graphics.drawable.Drawable;
+public final class oic extends in2 {
+    public final pic E;
 
-    public oic(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public oic(pic picVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = picVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        pic picVar = this.E;
+        boolean z = picVar.d;
+        float f = picVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

@@ -1,17 +1,43 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class g79 {
-    public ImageReceiver a;
-    public int b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public boolean k;
-    public float l;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class g79 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final e c;
+
+    public g79(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(k4b.c0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                return;
+        }
+    }
+
+    public g79(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
+    }
 }

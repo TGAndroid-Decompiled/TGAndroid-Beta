@@ -1,61 +1,41 @@
 package defpackage;
-public abstract class vy2 extends d2 implements qy2 {
-    public static final uy2 b = new uy2(yk2.b, new ty2((byte) 0));
 
-    public vy2() {
-        super(yk2.b);
-    }
+import android.view.View;
+import android.view.WindowInsets;
+public final class vy2 implements pr4, it7 {
+    public final az2 a;
 
-    public void c(sy2 sy2Var, Runnable runnable) {
-        yc3.d.c(sy2Var, runnable);
-    }
-
-    public boolean d(sy2 sy2Var) {
-        return !(this instanceof sbc);
-    }
-
-    public vy2 e(int i) {
-        tve.a(i);
-        return new k66(this, i);
+    public vy2(az2 az2Var) {
+        this.a = az2Var;
     }
 
     @Override
-    public final qy2 get(ry2 ry2Var) {
-        qy2 qy2Var;
-        ry2Var.getClass();
-        if (ry2Var instanceof uy2) {
-            uy2 uy2Var = (uy2) ry2Var;
-            ry2 ry2Var2 = this.a;
-            if ((ry2Var2 != uy2Var && uy2Var.b != ry2Var2) || (qy2Var = (qy2) uy2Var.a.invoke(this)) == null) {
-                return null;
-            }
-            return qy2Var;
-        } else if (yk2.b != ry2Var) {
-            return null;
+    public final i5d S(View view, i5d i5dVar) {
+        boolean z;
+        WindowInsets g = i5dVar.g();
+        az2 az2Var = this.a;
+        az2Var.q0(g);
+        fm0 fm0Var = az2Var.T1;
+        if (i5dVar.a.f(8).d > 0) {
+            z = true;
         } else {
-            return this;
+            z = false;
         }
+        fm0Var.a(z, true);
+        return i5d.b;
     }
 
     @Override
-    public final sy2 minusKey(ry2 ry2Var) {
-        ry2Var.getClass();
-        if (ry2Var instanceof uy2) {
-            uy2 uy2Var = (uy2) ry2Var;
-            ry2 ry2Var2 = this.a;
-            if (ry2Var2 != uy2Var && uy2Var.b != ry2Var2) {
-                return this;
-            }
-            if (((qy2) uy2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (yk2.b != ry2Var) {
-            return this;
+    public final void a(int i) {
+        int min = Math.min(i, gl.M(144.0f));
+        if (i > 0) {
+            min -= gl.M(8.0f);
         }
-        return z34.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + ta3.a(this);
+        az2 az2Var = this.a;
+        if (az2Var.g2 != min) {
+            az2Var.g2 = min;
+            az2Var.S1.a(min);
+            az2Var.c2.postOnAnimation(new ee2(az2Var, (byte) 18));
+        }
     }
 }

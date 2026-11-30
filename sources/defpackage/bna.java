@@ -1,113 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
 import java.util.Arrays;
+import java.util.Random;
 public final class bna {
-    public final cna a;
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public bna(Context context, ShortcutInfo shortcutInfo) {
-        k98[] k98VarArr;
-        String string;
-        ?? obj = new Object();
-        this.a = obj;
-        obj.a = context;
-        obj.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        obj.d = shortcutInfo.getActivity();
-        obj.e = shortcutInfo.getShortLabel();
-        obj.f = shortcutInfo.getLongLabel();
-        obj.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
+    public bna(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
-        obj.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        yf6 yf6Var = null;
-        if (extras != null && extras.containsKey("extraPersonCount")) {
-            int i = extras.getInt("extraPersonCount");
-            k98VarArr = new k98[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                ?? obj2 = new Object();
-                obj2.a = string2;
-                obj2.b = null;
-                obj2.c = string3;
-                obj2.d = string4;
-                obj2.e = z;
-                obj2.f = z2;
-                k98VarArr[i2] = obj2;
-                i2 = i3;
-            }
-        } else {
-            k98VarArr = 0;
-        }
-        obj.i = k98VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        cna cnaVar = this.a;
-        if (i4 >= 29) {
-            if (shortcutInfo.getLocusId() != null) {
-                LocusId locusId = shortcutInfo.getLocusId();
-                oze.a(locusId, "locusId cannot be null");
-                String id = locusId.getId();
-                if (!TextUtils.isEmpty(id)) {
-                    yf6Var = new yf6(id);
-                } else {
-                    no5.i("id cannot be empty");
-                    throw null;
-                }
-            }
-        } else {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                yf6Var = new yf6(string);
-            }
-        }
-        cnaVar.k = yf6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
     }
 
-    public final cna a() {
-        cna cnaVar = this.a;
-        if (!TextUtils.isEmpty(cnaVar.e)) {
-            Intent[] intentArr = cnaVar.c;
-            if (intentArr != null && intentArr.length != 0) {
-                return cnaVar;
+    public final bna a() {
+        return new bna(new Random(this.a.nextLong()));
+    }
+
+    public final bna b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
             }
-            no5.i("Shortcut must have an intent");
-            return null;
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-        no5.i("Shortcut must have a non-empty label");
-        return null;
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            } else {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            }
+        }
+        return new bna(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
+        }
+        return this.b[i2];
+    }
+
+    public bna() {
+        this(new Random());
+    }
+
+    public bna(Random random) {
+        this(new int[0], random);
     }
 }

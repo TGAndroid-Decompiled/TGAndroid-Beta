@@ -1,54 +1,61 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class alc extends ViewOutlineProvider {
-    public final boolean a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+public final class alc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final mlc b;
 
-    public alc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public alc(mlc mlcVar, byte b) {
+        this.a = b;
+        this.b = mlcVar;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        int i;
-        int i2;
-        int i3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i4 = 0;
-        int i5 = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = i5;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mlc mlcVar = this.b;
+        switch (b) {
+            case 0:
+                mlcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = mlcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (mlcVar.E) {
+                        mlcVar.G(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        View view2 = viewArr[0];
+                        mlcVar.G(view2, (-view2.getMeasuredWidth()) * floatValue);
+                    } else {
+                        mlcVar.G(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        View view3 = viewArr[0];
+                        mlcVar.G(view3, view3.getMeasuredWidth() * floatValue);
+                    }
+                    mlcVar.c = floatValue;
+                    mlcVar.y(true);
+                    clc clcVar = mlcVar.N;
+                    if (clcVar != null) {
+                        clcVar.w.invalidate();
+                        mlcVar.N.w.k1();
+                        mlcVar.N.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                mlcVar.O.onAnimationUpdate(valueAnimator);
+                mlcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mlcVar.N.w.k1();
+                mlcVar.N.invalidate();
+                return;
+            default:
+                mlcVar.getClass();
+                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
         }
-        int i6 = -i;
-        if (this.c) {
-            i2 = 0;
-        } else {
-            i2 = i5;
-        }
-        int i7 = -i2;
-        if (this.d) {
-            i3 = 0;
-        } else {
-            i3 = i5;
-        }
-        int i8 = width + i3;
-        if (!this.e) {
-            i4 = i5;
-        }
-        outline.setRoundRect(i6, i7, i8, height + i4, i5);
     }
 }

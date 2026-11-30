@@ -1,3 +1,5 @@
 package defpackage;
-public final class add extends pj4 {
+
+import java.util.RandomAccess;
+public final class add extends m3 implements RandomAccess {
 }

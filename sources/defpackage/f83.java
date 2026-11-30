@@ -1,115 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
-import java.io.File;
-import java.util.LinkedHashSet;
-public final class f83 extends yib implements ws4 {
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class f83 extends oib implements ft4 {
     public final byte a;
-    public boolean b;
+    public Object b;
     public final Object c;
 
-    public f83(Object obj, fy2 fy2Var, byte b) {
-        super(1, fy2Var);
+    public f83(Object obj, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
         this.a = b;
         this.c = obj;
     }
 
     @Override
-    public final fy2 create(fy2 fy2Var) {
+    public final ix2 create(Object obj, ix2 ix2Var) {
         byte b = this.a;
-        Object obj = this.c;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                return new f83((ima) obj, fy2Var, (byte) 0);
+                f83 f83Var = new f83((w2b) obj2, ix2Var, (byte) 0);
+                f83Var.b = obj;
+                return f83Var;
+            case 1:
+                f83 f83Var2 = new f83((pq2) obj2, ix2Var, (byte) 1);
+                f83Var2.b = obj;
+                return f83Var2;
+            case 2:
+                f83 f83Var3 = new f83((rs4) obj2, ix2Var, (byte) 2);
+                f83Var3.b = obj;
+                return f83Var3;
             default:
-                return new f83((s93) obj, fy2Var, (byte) 1);
+                f83 f83Var4 = new f83((Set) obj2, ix2Var, (byte) 3);
+                f83Var4.b = obj;
+                return f83Var4;
         }
     }
 
     @Override
-    public final Object invoke(Object obj) {
+    public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        icc iccVar = icc.a;
-        fy2 fy2Var = (fy2) obj;
+        xbc xbcVar = xbc.a;
         switch (b) {
             case 0:
-                return ((f83) create(fy2Var)).invokeSuspend(iccVar);
+                return ((f83) create((w2b) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 1:
+                ((f83) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+                return xbcVar;
+            case 2:
+                ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+                return xbcVar;
             default:
-                return ((f83) create(fy2Var)).invokeSuspend(iccVar);
+                return ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
         }
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
+        xbc xbcVar = xbc.a;
+        boolean z = false;
         Object obj2 = this.c;
-        bz2 bz2Var = bz2.a;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                icc iccVar = icc.a;
-                if (z) {
-                    if (z) {
-                        w0f.b(obj);
-                        return iccVar;
-                    }
-                    okb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                k0f.b(obj);
+                w2b w2bVar = (w2b) this.b;
+                if ((w2bVar instanceof t63) && w2bVar.a <= ((w2b) obj2).a) {
+                    z = true;
                 }
-                w0f.b(obj);
-                ima imaVar = (ima) obj2;
-                this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) imaVar.e.getValue()).edit();
-                LinkedHashSet<String> linkedHashSet = imaVar.f;
-                if (linkedHashSet == null) {
-                    edit.clear();
-                } else {
-                    for (String str : linkedHashSet) {
-                        edit.remove(str);
-                    }
-                }
-                if (edit.commit()) {
-                    if (((SharedPreferences) imaVar.e.getValue()).getAll().isEmpty()) {
-                        Context context = imaVar.c;
-                        String str2 = imaVar.d;
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            gma.a(context, str2);
-                        } else {
-                            File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
-                            File file2 = new File(file.getPath() + ".bak");
-                            file.delete();
-                            file2.delete();
+                return Boolean.valueOf(z);
+            case 1:
+                k0f.b(obj);
+                vx2 c = ((dy2) this.b).c();
+                pq2 pq2Var = (pq2) obj2;
+                try {
+                    vtb vtbVar = new vtb();
+                    vtbVar.f = dte.c(dte.b(c), true, vtbVar);
+                    while (true) {
+                        Unsafe unsafe = ex.a;
+                        long j = vtb.h;
+                        int intVolatile = unsafe.getIntVolatile(vtbVar, j);
+                        if (intVolatile != 0) {
+                            if (intVolatile != 2 && intVolatile != 3) {
+                                vtb.n(intVolatile);
+                                throw null;
+                            }
+                        } else if (unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 0)) {
                         }
                     }
-                    if (linkedHashSet != null) {
-                        linkedHashSet.clear();
-                    }
-                    if (iccVar == bz2Var) {
-                        return bz2Var;
-                    }
-                    return iccVar;
+                    pq2Var.invoke();
+                    vtbVar.m();
+                    return xbcVar;
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
-                et3.d("Unable to delete migrated keys from SharedPreferences.");
-                return null;
+            case 2:
+                k0f.b(obj);
+                ((rs4) obj2).invoke((bl7) this.b);
+                return xbcVar;
             default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        w0f.b(obj);
-                        return obj;
+                k0f.b(obj);
+                Set<bm8> keySet = ((bl7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(dm2.c(keySet, 10));
+                for (bm8 bm8Var : keySet) {
+                    arrayList.add(bm8Var.a);
+                }
+                Set<String> set = (Set) obj2;
+                if (set != cma.a) {
+                    if (!set.isEmpty()) {
+                        for (String str : set) {
+                            if (!arrayList.contains(str)) {
+                                z = true;
+                            }
+                        }
                     }
-                    okb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                } else {
+                    z = true;
                 }
-                w0f.b(obj);
-                this.b = true;
-                Object invoke = ((s93) obj2).invoke(this);
-                if (invoke == bz2Var) {
-                    return bz2Var;
-                }
-                return invoke;
+                return Boolean.valueOf(z);
         }
     }
 }

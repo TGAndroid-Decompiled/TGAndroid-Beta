@@ -1,31 +1,40 @@
 package defpackage;
-public final class ii2 implements Runnable {
-    public final byte a;
-    public final ji2 b;
 
-    public ii2(ji2 ji2Var, byte b) {
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class ii2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public ii2(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = ji2Var;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ji2 ji2Var = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                wa waVar = ji2Var.a;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mi2 mi2Var = (mi2) obj2;
+                ki2 ki2Var = (ki2) obj;
+                mi2.b(floatValue, ki2Var);
+                mi2Var.a(floatValue, ki2Var, false);
+                mi2Var.invalidateSelf();
+                return;
+            case 1:
+                k6b k6bVar = (k6b) obj2;
+                k6bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k6bVar.invalidate();
+                ((hx9) obj).invalidate();
                 return;
             default:
-                wa waVar2 = ji2Var.a;
-                if (waVar2 != null) {
-                    waVar2.g3.O(true);
-                    return;
-                }
+                ((mlc) obj2).G((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

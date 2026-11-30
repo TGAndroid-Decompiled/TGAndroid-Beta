@@ -26,8 +26,8 @@ public final class s6 implements View.OnClickListener {
                 } else if (r7Var.s()) {
                     r7Var.e.m();
                     for (int i = 0; i < arrayList.size(); i++) {
-                        if (r7Var.I != null && ((vi4) arrayList.get(i)).h) {
-                            r7Var.I.j((vi4) arrayList.get(i));
+                        if (r7Var.I != null && ((mi4) arrayList.get(i)).h) {
+                            r7Var.I.j((mi4) arrayList.get(i));
                         }
                     }
                     r7Var.n();
@@ -42,7 +42,7 @@ public final class s6 implements View.OnClickListener {
                     }
                 }
                 r7Var.e.requestFocus();
-                hm.E3(r7Var.e);
+                gl.F3(r7Var.e);
                 return;
             case 1:
                 if (r7Var.y()) {
@@ -60,7 +60,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var = r7Var.Q;
                 if (m7Var != null) {
-                    m7Var.j(((Integer) view.getTag()).intValue());
+                    m7Var.g(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
@@ -83,7 +83,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var2 = r7Var.Q;
                 if (m7Var2 != null) {
-                    m7Var2.j(((Integer) view.getTag()).intValue());
+                    m7Var2.g(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
@@ -95,7 +95,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var3 = r7Var.Q;
                 if (m7Var3 != null) {
-                    m7Var3.j(((Integer) view.getTag()).intValue());
+                    m7Var3.g(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;

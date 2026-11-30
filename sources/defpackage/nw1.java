@@ -1,66 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nw1 implements rfc {
-    public final byte a = 0;
-    public final Object b;
-    public final boolean c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public final String g;
-    public final Object h;
-    public final Object i;
-    public final Object j;
+public final class nw1 implements dfc {
+    public final byte a;
+    public final ChatActivityEnterView b;
+    public final long c;
 
-    public nw1(qz1 qz1Var, Object obj, lq6 lq6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = qz1Var;
-        this.b = obj;
-        this.i = lq6Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = z2;
-        this.g = str;
-        this.j = obj2;
+    public nw1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        Object obj2 = this.i;
-        Object obj3 = this.h;
+        long j = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                int i = ChatActivityEnterView.f8;
-                ww1 ww1Var = new ww1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (o67) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.i2(ww1Var)) {
-                    ww1Var.run();
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                int i = ChatActivityEnterView.X7;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
+                if (chatActivityEnterView.c() && num.intValue() == 0) {
+                    ij.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
+                    return;
+                } else {
+                    chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     return;
                 }
-                return;
             default:
-                qz1 qz1Var = (qz1) obj3;
-                ww1 ww1Var2 = new ww1(qz1Var, this.b, (lq6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!qz1Var.a.i2(ww1Var2)) {
-                    ww1Var2.run();
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.X7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 != null) {
+                    chatActivityEnterView2.w0();
+                    return;
+                } else if (chatActivityEnterView2.c() && num3.intValue() == 0) {
+                    ij.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                    return;
+                } else {
+                    chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
                     return;
                 }
-                return;
         }
-    }
-
-    public nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, o67 o67Var, boolean z, int i, int i2, Object obj, boolean z2) {
-        this.h = chatActivityEnterView;
-        this.i = document;
-        this.g = str;
-        this.j = o67Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = obj;
-        this.f = z2;
     }
 }

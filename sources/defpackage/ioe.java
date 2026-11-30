@@ -1,46 +1,47 @@
 package defpackage;
+
+import java.util.Arrays;
 public abstract class ioe {
-    public static jb4 a(long j, int i, long j2, float f, float f2, float f3, float f4, ib4 ib4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 > 0.0f && max < min) {
-            float f6 = f2 - f;
-            if (min - max >= Math.min(f6, f5) / 2.0f) {
-                return new jb4(j, i, j2, max - f, min - f, f6, f5, ib4Var);
-            }
+    public static ch7 a(lb3 lb3Var, boolean z, boolean z2) {
+        uj4 uj4Var;
+        if (!z) {
+            uj4Var = um5.b;
+        } else if (z2) {
+            uj4Var = um5.c;
+        } else {
+            uj4Var = null;
+        }
+        ch7 c0 = new jj3((byte) 12).c0(lb3Var, uj4Var, 0);
+        if (c0 == null || c0.a.length == 0) {
             return null;
         }
-        return null;
+        return c0;
     }
 
-    public static String b(String str, boolean z) {
-        String str2;
-        if (str != null) {
-            if (str.indexOf(58) <= 0) {
-                str2 = "";
-            } else {
-                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
+    public static th2 b(b08 b08Var) {
+        b08Var.O(1);
+        int D = b08Var.D();
+        long j = b08Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
             }
-            String lowerCase = str.toLowerCase();
-            if (!str.startsWith("@") && !str2.equals("tg")) {
-                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
-                    return null;
-                }
-                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
-                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
-                        if (!z) {
-                            return "external";
-                        }
-                        return "in_app";
-                    }
-                    return "iv";
-                }
-                return "iv";
+            long u = b08Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
             }
-            return "in_app";
+            jArr[i2] = u;
+            jArr2[i2] = b08Var.u();
+            b08Var.O(2);
+            i2++;
         }
-        return null;
+        b08Var.O((int) (j - b08Var.b));
+        return new th2(jArr, jArr2, (byte) 29);
     }
 }

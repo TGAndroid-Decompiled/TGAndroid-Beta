@@ -1,100 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class lb5 extends FrameLayout implements tqb {
-    public df0 a;
-    public yoa b;
-    public yoa c;
-    public ImageView d;
-    public rc0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+import android.animation.ValueAnimator;
+public final class lb5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final pb5 b;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        brb.F1(imageView.getDrawable(), i2 & 620756991, true);
+    public lb5(pb5 pb5Var, byte b) {
+        this.a = b;
+        this.b = pb5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float L;
-        int i;
-        if (this.r) {
-            if (nd6.a0) {
-                L = 0.0f;
-            } else {
-                L = hm.L(68.0f);
-            }
-            float f = L;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (nd6.a0) {
-                i = hm.L(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pb5 pb5Var = this.b;
+        switch (b) {
+            case 0:
+                pb5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pb5Var.i();
+                nb5 nb5Var = pb5Var.a;
+                if (nb5Var.getParent() != null) {
+                    pb5Var.n.updateViewLayout(nb5Var, pb5Var.s);
+                    return;
+                }
+                return;
+            default:
+                pb5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nb5 nb5Var2 = pb5Var.a;
+                if (nb5Var2.getParent() != null) {
+                    pb5Var.n.updateViewLayout(nb5Var2, pb5Var.s);
+                    return;
+                }
+                return;
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int w0;
-        try {
-            this.h.setColor(brb.w0(null, brb.Xg, false));
-            if (this.d != null && this.c != null && (w0 = brb.w0(null, this.n, false)) != this.s) {
-                this.s = w0;
-                a(this.n, w0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

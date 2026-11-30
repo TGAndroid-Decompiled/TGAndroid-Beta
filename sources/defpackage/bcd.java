@@ -1,3 +1,39 @@
 package defpackage;
-public final class bcd extends e7d {
+
+import android.os.Bundle;
+public abstract class bcd {
+    public Boolean a;
+    public boolean b;
+    public final hg0 c;
+    public final int d;
+    public final Bundle e;
+    public final hg0 f;
+
+    public bcd(hg0 hg0Var, int i, Bundle bundle) {
+        this.f = hg0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = hg0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
+    }
+
+    public abstract boolean a();
+
+    public abstract void b(ft2 ft2Var);
+
+    public final void c() {
+        d();
+        hg0 hg0Var = this.c;
+        synchronized (hg0Var.q) {
+            hg0Var.q.remove(this);
+        }
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
+    }
 }

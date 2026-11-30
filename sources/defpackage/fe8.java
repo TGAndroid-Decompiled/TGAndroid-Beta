@@ -2,48 +2,44 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 public final class fe8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final View b;
+    public final byte b;
     public final PhotoViewer c;
 
-    public fe8(PhotoViewer photoViewer, View view, byte b) {
+    public fe8(PhotoViewer photoViewer, int i, byte b) {
         this.a = b;
         this.c = photoViewer;
-        this.b = view;
+        this.b = i;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        View view = this.b;
+        byte b2 = this.b;
         PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                hm.d3(new h78(this, view, (byte) 9), 100L);
+                ge8 ge8Var = photoViewer.O1;
+                ge8Var.e.setVisibility(0);
+                FrameLayout frameLayout = ge8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(gl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                t43 t43Var = t43.h;
+                km8.t(translationY, t43Var, 320L);
+                ge8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(t43Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 return;
             default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                jf8 jf8Var = photoViewer.F2;
-                if (jf8Var != null) {
-                    jf8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 return;
         }
     }

@@ -1,48 +1,17 @@
 package defpackage;
-public final class crd implements ksd {
-    public final byte a;
+public final class crd implements us7 {
+    public static final crd a = new Object();
 
-    public crd(int i) {
-        this.a = i;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Class annotationType() {
-        return ksd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ksd) {
-                ksd ksdVar = (ksd) obj;
-                if (this.a == ksdVar.zza() && esd.a.equals(ksdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (esd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + esd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final esd zzb() {
-        return esd.a;
+        throw new ClassCastException();
     }
 }

@@ -16,16 +16,16 @@ public abstract class i5 {
 
     public static boolean a(int i, TLRPC.User user) {
         String p;
-        if (user != null && (p = nec.p(user)) != null) {
+        if (user != null && (p = cec.p(user)) != null) {
             try {
-                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher(ye7.t1(i).m4.h3.f);
+                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher(ce7.s1(i).l4.h3.f);
                 if (matcher.find()) {
                     if (p.equalsIgnoreCase(matcher.group(1))) {
                         return true;
                     }
                 }
             } catch (Exception e) {
-                fd4.g(e, true);
+                yc4.g(e, true);
                 return false;
             }
         }
@@ -33,8 +33,8 @@ public abstract class i5 {
     }
 
     public static void b(int i) {
-        wqb wqbVar;
-        if (!a && aec.t0 == i) {
+        kqb kqbVar;
+        if (!a && pdc.t0 == i) {
             Context context = LaunchActivity.H1;
             if (context == null) {
                 context = a.b;
@@ -44,56 +44,56 @@ public abstract class i5 {
             }
             e S = LaunchActivity.S();
             if (S != null) {
-                wqbVar = S.getResourceProvider();
+                kqbVar = S.getResourceProvider();
             } else {
-                wqbVar = null;
+                kqbVar = null;
             }
-            c(i, wqbVar, context);
+            c(i, kqbVar, context);
         }
     }
 
-    public static void c(int i, wqb wqbVar, Context context) {
+    public static void c(int i, kqb kqbVar, Context context) {
         if (a) {
             return;
         }
-        my0 h = mk9.h(1, wqbVar, context, false);
-        eh7 eh7Var = new eh7(i, context, r5, (byte) 1);
-        LinearLayout j = mk9.j(context, 1);
-        j.setPadding(hm.L(16.0f), hm.L(20.0f), hm.L(16.0f), hm.L(8.0f));
+        nx0 h = ck9.h(1, kqbVar, context, false);
+        ig7 ig7Var = new ig7(i, context, r5, (byte) 1);
+        LinearLayout j = ck9.j(context, 1);
+        j.setPadding(gl.M(16.0f), gl.M(20.0f), gl.M(16.0f), gl.M(8.0f));
         j.setClipChildren(false);
         j.setClipToPadding(false);
         ?? imageView = new ImageView(context);
-        imageView.f(2131624088, hm.L(115.0f), hm.L(115.0f), null);
+        imageView.f(2131624088, gl.M(115.0f), gl.M(115.0f), null);
         imageView.d();
-        j.addView((View) imageView, dve.t(115, 115, 17, 0, 0, 0, 9));
+        j.addView((View) imageView, que.t(115, 115, 17, 0, 0, 0, 9));
         TextView textView = new TextView(context);
-        um8.v(textView, 1, 20.0f);
-        um8.x(textView, brb.G6, wqbVar, null, 2131754691);
+        km8.v(textView, 1, 20.0f);
+        km8.x(textView, pqb.G6, kqbVar, null, 2131754691);
         textView.setGravity(17);
-        j.addView(textView, dve.t(-1, -2, 17, 0, 0, 0, 23));
-        n84 n84Var = new n84(1, wqbVar, context);
-        n84Var.a(2131232074, nd6.M0(2131754702, null), nd6.M0(2131754703, null));
-        j.addView(n84Var, dve.t(-1, -2, 17, 0, 0, 0, 0));
-        n84 n84Var2 = new n84(1, wqbVar, context);
-        n84Var2.a(2131231865, nd6.M0(2131754700, null), nd6.M0(2131754701, null));
-        j.addView(n84Var2, dve.t(-1, -2, 17, 0, 0, 0, 0));
-        n84 n84Var3 = new n84(1, wqbVar, context);
-        n84Var3.a(2131231808, nd6.M0(2131754698, null), hm.N2(nd6.a0(null, null, 2131754699, nd6.f0(ye7.t1(i).m4.g3.f())), -1, 0, new c1(eh7Var, (byte) 2), null));
-        j.addView(n84Var3, dve.t(-1, -2, 17, 0, 0, 0, 0));
-        c61 c61Var = new c61(wqbVar, context, true);
-        c61Var.i(nd6.M0(2131754693, null), false, true);
-        c61Var.setOnClickListener(new k1(eh7Var, (byte) 1));
-        j.addView(c61Var, dve.t(-1, 48, 7, 0, 13, 0, 4));
-        c61 c61Var2 = new c61(wqbVar, context, false);
-        c61Var2.i(nd6.M0(2131754692, null), false, true);
-        c61Var2.setOnClickListener(new g5(r5, (byte) 0));
-        j.addView(c61Var2, dve.t(-1, 48, 7, 0, 0, 0, 0));
+        j.addView(textView, que.t(-1, -2, 17, 0, 0, 0, 23));
+        t74 t74Var = new t74(1, kqbVar, context);
+        t74Var.a(2131232076, sc6.M0(2131754702, null), sc6.M0(2131754703, null));
+        j.addView(t74Var, que.t(-1, -2, 17, 0, 0, 0, 0));
+        t74 t74Var2 = new t74(1, kqbVar, context);
+        t74Var2.a(2131231867, sc6.M0(2131754700, null), sc6.M0(2131754701, null));
+        j.addView(t74Var2, que.t(-1, -2, 17, 0, 0, 0, 0));
+        t74 t74Var3 = new t74(1, kqbVar, context);
+        t74Var3.a(2131231810, sc6.M0(2131754698, null), gl.O2(sc6.a0(null, null, 2131754699, sc6.f0(ce7.s1(i).l4.g3.f())), -1, 0, new c1(ig7Var, (byte) 2), null));
+        j.addView(t74Var3, que.t(-1, -2, 17, 0, 0, 0, 0));
+        d51 d51Var = new d51(kqbVar, context, true);
+        d51Var.i(sc6.M0(2131754693, null), false, true);
+        d51Var.setOnClickListener(new k1(ig7Var, (byte) 1));
+        j.addView(d51Var, que.t(-1, 48, 7, 0, 13, 0, 4));
+        d51 d51Var2 = new d51(kqbVar, context, false);
+        d51Var2.i(sc6.M0(2131754692, null), false, true);
+        d51Var2.setOnClickListener(new g5(r5, (byte) 0));
+        j.addView(d51Var2, que.t(-1, 48, 7, 0, 0, 0, 0));
         h.O = j;
-        my0[] my0VarArr = {h};
+        nx0[] nx0VarArr = {h};
         h.T0 = false;
         h.J();
         a = true;
-        my0VarArr[0].show();
-        my0VarArr[0].setOnDismissListener(new h5((byte) 0));
+        nx0VarArr[0].show();
+        nx0VarArr[0].setOnDismissListener(new h5((byte) 0));
     }
 }

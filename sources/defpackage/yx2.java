@@ -1,47 +1,61 @@
 package defpackage;
-
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class yx2 implements s7e {
-    public final byte a;
-    public Object b;
-    public volatile Object c;
+public abstract class yx2 extends d2 implements tx2 {
+    public static final xx2 b = new xx2(zj2.b, new wx2((byte) 0));
 
     public yx2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
+        super(zj2.b);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (s7e) this.c;
-                if (obj == yk2.f) {
-                    obj = te4.y("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return te4.y("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
+    public void c(vx2 vx2Var, Runnable runnable) {
+        zb3.d.c(vx2Var, runnable);
+    }
+
+    public boolean d(vx2 vx2Var) {
+        return !(this instanceof hbc);
+    }
+
+    public yx2 e(int i) {
+        gve.a(i);
+        return new p56(this, i);
+    }
+
+    @Override
+    public final tx2 get(ux2 ux2Var) {
+        tx2 tx2Var;
+        ux2Var.getClass();
+        if (ux2Var instanceof xx2) {
+            xx2 xx2Var = (xx2) ux2Var;
+            ux2 ux2Var2 = this.a;
+            if ((ux2Var2 != xx2Var && xx2Var.b != ux2Var2) || (tx2Var = (tx2) xx2Var.a.invoke(this)) == null) {
+                return null;
+            }
+            return tx2Var;
+        } else if (zj2.b != ux2Var) {
+            return null;
+        } else {
+            return this;
         }
     }
 
     @Override
-    public final Object zza() {
-        s7e s7eVar = (s7e) this.c;
-        yk2 yk2Var = yk2.f;
-        if (s7eVar != yk2Var) {
-            synchronized (this) {
-                if (((s7e) this.c) != yk2Var) {
-                    Object zza = ((s7e) this.c).zza();
-                    this.b = zza;
-                    this.c = yk2Var;
-                    return zza;
-                }
+    public final vx2 minusKey(ux2 ux2Var) {
+        ux2Var.getClass();
+        if (ux2Var instanceof xx2) {
+            xx2 xx2Var = (xx2) ux2Var;
+            ux2 ux2Var2 = this.a;
+            if (ux2Var2 != xx2Var && xx2Var.b != ux2Var2) {
+                return this;
             }
+            if (((tx2) xx2Var.a.invoke(this)) == null) {
+                return this;
+            }
+        } else if (zj2.b != ux2Var) {
+            return this;
         }
-        return this.b;
+        return d34.a;
     }
 
-    public yx2(byte b) {
-        this.a = b;
+    public String toString() {
+        return getClass().getSimpleName() + '@' + u93.a(this);
     }
 }

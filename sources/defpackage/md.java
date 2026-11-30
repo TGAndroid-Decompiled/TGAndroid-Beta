@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class md {
+
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class md extends AlertDialog$Builder {
+    @Override
+    public final hd a(int i, kqb kqbVar, Context context) {
+        return new nd(i, kqbVar, context);
+    }
 }

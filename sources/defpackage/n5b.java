@@ -1,39 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class n5b extends b81 {
-    @Override
-    public final void e(int i, Object obj, kfc kfcVar) {
-        nh7.a0(i).a.c(new p59(i, (Integer) obj, (f) kfcVar, (byte) 16));
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class n5b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final o5b b;
+
+    public n5b(o5b o5bVar, byte b) {
+        this.a = b;
+        this.b = o5bVar;
     }
 
     @Override
-    public final void f(int i, Object obj, long j, a81 a81Var) {
-        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
-        Integer num = (Integer) obj;
-        if (num.intValue() == 1) {
-            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
-            tL_messages_getEmojiStatusGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
-        } else if (num.intValue() == 2) {
-            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
-            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
-        } else if (num.intValue() == 3) {
-            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
-            tL_messages_getEmojiStickerGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
-        } else {
-            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
-            tL_messages_getEmojiGroups2.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o5b o5bVar = this.b;
+        switch (b) {
+            case 0:
+                o5bVar.s.setVisibility(8);
+                return;
+            case 1:
+                o5bVar.s.setVisibility(8);
+                return;
+            default:
+                o5bVar.s.setVisibility(8);
+                return;
         }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new vd7(a81Var, (byte) 2));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        nh7.a0(i).a.c(new p59(i, (TLRPC.TL_messages_emojiGroups) obj2, (Integer) obj, (byte) 17));
     }
 }

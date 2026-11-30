@@ -1,27 +1,41 @@
 package defpackage;
+public final class w13 implements Runnable {
+    public final byte a;
+    public final a23 b;
+    public final f13 c;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class w13 implements TextWatcher {
-    public final hw2 a;
-    public final u13 b;
-
-    public w13(hw2 hw2Var, u13 u13Var) {
-        this.a = hw2Var;
-        this.b = u13Var;
+    public w13(a23 a23Var, f13 f13Var, byte b) {
+        this.a = b;
+        this.b = a23Var;
+        this.c = f13Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.run();
-        this.b.run();
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        a23 a23Var = this.b;
+        switch (b) {
+            case 0:
+                q23 q23Var = a23Var.f;
+                if (q23Var != null) {
+                    q23Var.B(obj);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            default:
+                q23 q23Var2 = a23Var.f;
+                if (q23Var2 != null) {
+                    if (obj == null) {
+                        obj = new e13("No provider data returned", (byte) 2);
+                    }
+                    q23Var2.B(obj);
+                    return;
+                }
+                us5.e("callback");
+                throw null;
+        }
     }
 }

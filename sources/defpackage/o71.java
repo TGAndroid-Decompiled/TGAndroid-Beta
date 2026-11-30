@@ -1,127 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.HashSet;
-public class o71 extends FrameLayout implements tqb {
-    public final zd a;
-    public final io b;
-    public final io c;
+public final class o71 extends FrameLayout {
+    public final xg2 a;
+    public final FrameLayout b;
+    public final TextView c;
+    public boolean d;
+    public byte e;
+    public final byte f;
+    public final k71 h;
 
-    public o71(Context context) {
+    public o71(k71 k71Var, Context context, byte b) {
         super(context);
-        zd zdVar = new zd((byte) 6, context, this);
-        this.a = zdVar;
-        int i = brb.Fi;
-        zdVar.setBackground(sqb.f(i, 24.0f));
-        zdVar.setImportantForAccessibility(1);
-        s1f.b(zdVar, 0.02f, 1.2f);
-        if (nd6.a0) {
-            TextView textView = new TextView(context);
-            textView.setText(nd6.M0(2131752031, null));
-            textView.setGravity(17);
-            ht2.t(textView, 1, 14.0f);
-            asb.X(textView, brb.Ji, null);
-            zdVar.addView(textView, dve.e(-2, -1, 17));
+        this.f = b;
+        this.h = k71Var;
+        xg2 xg2Var = new xg2(21, null, context);
+        this.a = xg2Var;
+        xg2Var.setDrawBackgroundAsArc(14);
+        xg2Var.b(pqb.i7, pqb.g7, pqb.k7);
+        View view = new View(getContext());
+        view.setOnClickListener(new k1(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        nrb.X(textView, pqb.n6, null);
+        if (sc6.a0) {
+            addView(xg2Var, que.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+            addView(view, que.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, que.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
+            addView(textView, que.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+            return;
         }
-        io ioVar = new io(true, true, true);
-        this.b = ioVar;
-        r53 r53Var = r53.h;
-        ioVar.n(0.25f, 300L, r53Var);
-        ioVar.setCallback(zdVar);
-        ioVar.w(hm.L(14.0f));
-        ioVar.t(nd6.M0(2131752031, null), true, true);
-        ioVar.b = 5;
-        ioVar.x(hm.o());
-        int i2 = brb.Ji;
-        ioVar.u(brb.w0(null, i2, false));
-        io ioVar2 = new io(true, true, true);
-        this.c = ioVar2;
-        ioVar2.n(0.25f, 300L, r53Var);
-        ioVar2.setCallback(zdVar);
-        ioVar2.w(hm.L(14.0f));
-        ioVar2.x(hm.o());
-        ioVar2.u(brb.v(brb.w0(null, i, false), brb.p1(0.7f, brb.w0(null, i2, false))));
-        ioVar2.t("", true, true);
-        zdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
-        addView(zdVar, dve.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
-    }
-
-    public final void a(long j, boolean z) {
-        String M0;
-        String i0;
-        boolean z2;
-        if (z) {
-            M0 = nd6.M0(2131752031, null);
-        } else {
-            M0 = nd6.M0(2131751983, null);
-        }
-        io ioVar = this.b;
-        ioVar.t(M0, true, true);
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i <= 0) {
-            i0 = "";
-        } else {
-            i0 = hm.i0(j, false, false);
-        }
-        io ioVar2 = this.c;
-        ioVar2.t(i0, true, true);
-        if (i <= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        setDisabled(z2);
-        zd zdVar = this.a;
-        zdVar.invalidate();
-        zdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
+        addView(xg2Var, que.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, que.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, que.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
+        addView(textView, que.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.Fi));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDisabled(boolean z) {
-        float f;
-        zd zdVar = this.a;
-        zdVar.animate().cancel();
-        ViewPropertyAnimator animate = zdVar.animate();
-        if (z) {
-            f = 0.65f;
-        } else {
-            f = 1.0f;
-        }
-        animate.alpha(f).start();
-        zdVar.setClickable(!z);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            io ioVar = this.b;
-            if (ioVar != null) {
-                ioVar.u(brb.w0(null, brb.Ji, false));
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            if (sc6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - gl.M(48.0f), getMeasuredHeight() - 1, pqb.j0);
+            } else {
+                canvas.drawLine(getMeasuredWidth() - gl.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, pqb.j0);
             }
-            io ioVar2 = this.c;
-            if (ioVar2 != null) {
-                ioVar2.u(brb.v(brb.w0(null, brb.Fi, false), brb.p1(0.7f, brb.w0(null, brb.Ji, false))));
-            }
-            zd zdVar = this.a;
-            if (zdVar != null) {
-                zdVar.invalidate();
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
         }
     }
 }

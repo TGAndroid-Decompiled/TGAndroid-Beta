@@ -1,39 +1,42 @@
 package defpackage;
+public final class h86 extends y1 {
+    public final f86 a;
+    public boolean b;
+    public int c;
 
-import java.util.ArrayList;
-public final class h86 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+    public h86(f86 f86Var) {
+        this.a = f86Var;
+    }
 
-    public final void a() {
-        String str;
-        if (!this.i) {
-            return;
+    @Override
+    public final boolean b(hk0 hk0Var) {
+        if (!(hk0Var instanceof m86)) {
+            return false;
         }
-        String a = z54.a(this.f);
-        StringBuilder sb = this.h;
-        if (sb != null) {
-            str = z54.a(sb.toString());
-        } else {
-            str = null;
+        if (this.b && this.c == 1) {
+            this.b = false;
         }
-        String str2 = this.e;
-        ?? yk6Var = new yk6();
-        yk6Var.g = str2;
-        yk6Var.h = a;
-        yk6Var.i = str;
-        this.c.add(yk6Var);
-        this.d = null;
-        this.i = false;
-        this.e = null;
-        this.f = null;
-        this.h = null;
+        return true;
+    }
+
+    @Override
+    public final hk0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final zk2 h(wp3 wp3Var) {
+        if (wp3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return zk2.a(wp3Var.b);
     }
 }

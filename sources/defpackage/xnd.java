@@ -1,58 +1,45 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class xnd extends nmd implements Set, j$.util.Set {
-    public transient end b;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xnd {
+    public static final int a = 0;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    static {
+        xnd.class.getClassLoader();
     }
 
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return i2;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public end k() {
-        end endVar = this.b;
-        if (endVar == null) {
-            end n = n();
-            this.b = n;
-            return n;
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return endVar;
+        throw new BadParcelableException(ck9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    public end n() {
-        Object[] array = toArray(nmd.a);
-        smd smdVar = end.b;
-        return end.o(array.length, array);
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
+
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

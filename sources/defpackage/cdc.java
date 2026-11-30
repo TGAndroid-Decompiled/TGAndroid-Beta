@@ -1,127 +1,89 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class cdc extends edc {
-    public final byte b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+public final class cdc extends ViewGroup {
+    public final Paint a;
+    public View b;
+    public boolean c;
 
-    public cdc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public cdc(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        setClipToPadding(false);
     }
 
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (fdc.g) {
-                    return fdc.e(j, obj);
-                }
-                if (((byte) ((fdc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (fdc.g) {
-                    return fdc.e(j, obj);
-                }
-                if (((byte) ((fdc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+    public final boolean a() {
+        View view = this.b;
+        if (view != null && view.getVisibility() == 0) {
+            return true;
         }
-    }
-
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (fdc.g) {
-                    fdc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    fdc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (fdc.g) {
-                    fdc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    fdc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (fdc.g) {
-                    fdc.k(j, obj, b);
-                    return;
-                } else {
-                    fdc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (fdc.g) {
-                    fdc.k(j, obj, b);
-                    return;
-                } else {
-                    fdc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
         return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int paddingBottom = getPaddingBottom();
+        float S1 = gl.S1(0.1f, 0.75f, gl.R0(paddingBottom));
+        int w0 = pqb.w0(null, pqb.Fi, false);
+        int k = en2.k(pqb.p1(S1, pqb.w0(null, pqb.d6, false)), w0);
+        Paint paint = this.a;
+        paint.setColor(w0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
+        paint.setColor(k);
+        canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        boolean a = a();
+        int size = View.MeasureSpec.getSize(i);
+        if (a) {
+            i3 = getPaddingBottom() + gl.M(44.0f);
+        } else {
+            i3 = 0;
+        }
+        setMeasuredDimension(size, i3);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            getChildAt(i4).measure(makeMeasureSpec, makeMeasureSpec2);
+        }
+        if (this.c != a) {
+            this.c = a;
+            WeakHashMap weakHashMap = zjc.a;
+            pjc.c(this);
+        }
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.b = view;
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            getChildAt(i5).setPadding(i, i2, i3, i4);
+        }
     }
 }

@@ -1,41 +1,204 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
-public final class py implements MediaCodec.OnFrameRenderedListener {
-    public final byte a;
-    public final zo6 b;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class py extends hu3 {
+    public final byte f2;
+    public final Object g2;
 
-    public py(ho6 ho6Var, zo6 zo6Var, byte b) {
-        this.a = b;
-        this.b = zo6Var;
+    public py(Context context, kqb kqbVar, Drawable drawable) {
+        super(context, kqbVar);
+        this.f2 = (byte) 0;
+        this.g2 = drawable;
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        zo6 zo6Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.f2) {
             case 0:
-                Handler handler = zo6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    zo6Var.a(j);
-                    return;
-                }
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.g2;
+                drawable.setBounds(0, gl.M(8.0f), gl.M(20.0f), gl.M(28.0f));
+                drawable.draw(canvas);
+                return;
             default:
-                Handler handler2 = zo6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    zo6Var.a(j);
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final int e() {
+        switch (this.f2) {
+            case 1:
+            case 2:
+                return 3;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.f2) {
+            case 3:
+                if (!qj5.b) {
+                    super.invalidate();
                     return;
                 }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.f2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((bk8) this.g2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((bk8) obj).j(z);
+                return;
+            case 3:
+                if (z) {
+                    ((p2a) obj).G.p();
+                    gl.e3(new l3a(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.f2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new no1(this, (byte) 1));
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.f2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && gl.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((bk8) this.g2).m(arrayList)) {
+                        return true;
+                    }
+                }
+                return super.onTextContextMenuItem(i);
+            default:
+                return super.onTextContextMenuItem(i);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.f2;
+        Object obj = this.g2;
+        switch (b) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    ((bk8) obj).l(this);
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+                if (motionEvent.getAction() == 1 && ((p2a) obj).G.t()) {
+                    gl.e3(new l3a(this, (byte) 1), 200L);
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((bk8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback, i);
+        }
+    }
+
+    public py(FrameLayout frameLayout, Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.f2 = b;
+        this.g2 = frameLayout;
+    }
+
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.f2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((bk8) this.g2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
         }
     }
 }

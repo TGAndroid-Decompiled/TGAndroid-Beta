@@ -1,200 +1,104 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public final class kx3 implements vx2 {
-    @Override
-    public final boolean B() {
-        return false;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
+public final class kx3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new Object();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final jx3 c;
+    public boolean d;
+    public final int e;
+
+    public kx3(jx3 jx3Var) {
+        super(jx3Var);
+        float f2;
+        if (gl.P1()) {
+            f2 = 40.0f;
+        } else {
+            f2 = 32.0f;
+        }
+        this.e = gl.M(f2);
+        this.c = jx3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        jx3Var.setFocusableInTouchMode(true);
+        jx3Var.setOnKeyListener(new w6(this, (byte) 3));
+    }
+
+    public final void a(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (this.a != null) {
+            if (view.getWindowToken() != null) {
+                viewTreeObserver = view.getViewTreeObserver();
+            } else {
+                viewTreeObserver = null;
+            }
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
+        }
     }
 
     @Override
-    public final boolean D(TLRPC.Document document) {
-        return false;
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
     }
 
     @Override
-    public final String F(boolean z) {
-        return null;
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 
     @Override
-    public final boolean I() {
-        return false;
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
     }
 
     @Override
-    public final bw5 J(ViewGroup viewGroup) {
-        return null;
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
     }
 
     @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final boolean v() {
-        return true;
-    }
-
-    @Override
-    public final s67 y() {
-        return null;
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void H(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(caa caaVar) {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void t(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void x(String str) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
-    }
-
-    @Override
-    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

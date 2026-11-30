@@ -1,30 +1,30 @@
 package defpackage;
+public final class r64 implements e96, xt2 {
+    public final byte a;
+    public final float b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class r64 extends c4 {
-    public static final Parcelable.Creator<r64> CREATOR = new iod((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof r64) {
-            return fye.a(this.a, ((r64) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public r64(float f, byte b) {
+        this.a = b;
+        this.b = f;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.s(parcel, r);
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        qi8 qi8Var = (qi8) obj;
+        switch (b) {
+            case 1:
+                qi8Var.d(f);
+                return;
+            default:
+                qi8Var.R(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        ((di8) obj).q(this.b);
     }
 }

@@ -1,43 +1,21 @@
 package defpackage;
-public final class ec9 extends wq5 {
-    public final transient oq5 d;
-    public final transient fc9 e;
 
-    public ec9(oq5 oq5Var, fc9 fc9Var) {
-        this.d = oq5Var;
-        this.e = fc9Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ec9 extends c4 {
+    public static final Parcelable.Creator<ec9> CREATOR = new qy6((byte) 17);
+    public final Bundle a;
+    public ps b;
+
+    public ec9(Bundle bundle) {
+        this.a = bundle;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final kq5 h() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final xcc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.b(parcel, 2, this.a);
+        a1f.s(parcel, r);
     }
 }

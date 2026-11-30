@@ -1,20 +1,7 @@
 package defpackage;
-public enum ose implements yed {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
-
-    ose(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+public final class ose extends r7e {
+    public final void c() {
+        b();
+        zse.s((zse) this.b);
     }
 }

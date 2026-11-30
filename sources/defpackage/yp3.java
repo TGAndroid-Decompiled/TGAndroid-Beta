@@ -1,10 +1,5 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-public final class yp3 implements Handler.Callback {
-    @Override
-    public final boolean handleMessage(Message message) {
-        return true;
-    }
+import java.util.RandomAccess;
+public abstract class yp3 extends t3 implements RandomAccess {
 }

@@ -1,38 +1,14 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class by9 implements jy9 {
-    public final nv2 a;
+public interface by9 {
+    boolean C1(int i);
 
-    public by9(nv2 nv2Var) {
-        this.a = nv2Var;
-    }
+    ej6 D0();
 
-    @Override
-    public final boolean C1(int i) {
-        return true;
-    }
+    void X1(ArrayList arrayList);
 
-    @Override
-    public final zj6 D0() {
-        return null;
-    }
+    ej6 Z0();
 
-    @Override
-    public final zj6 a1() {
-        return null;
-    }
-
-    @Override
-    public final void p(int i) {
-        nv2 nv2Var = this.a;
-        nv2Var.f();
-        if (i != 0) {
-            nv2Var.F();
-        }
-    }
-
-    @Override
-    public final void X1(ArrayList arrayList) {
-    }
+    void p(int i);
 }

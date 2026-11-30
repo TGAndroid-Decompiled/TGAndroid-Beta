@@ -1,28 +1,33 @@
 package defpackage;
-public final class d95 implements flc {
-    public final db5 a;
 
-    public d95(db5 db5Var) {
-        this.a = db5Var;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class d95 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final hd b;
+    public final EditTextBoldCursor c;
+    public final Object d;
+
+    public d95(Object obj, hd hdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = hdVar;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final void a(int i) {
-        db5 db5Var = this.a;
-        db5Var.l1.E0.k(i);
-        z85 z85Var = db5Var.t4;
-        z85Var.K = z85Var.M;
-        z85Var.L = z85Var.N;
-        z85Var.O = 0.0f;
-        z85Var.P = 1;
-        z85Var.invalidate();
-    }
-
-    @Override
-    public final void c(int i) {
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        hd hdVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((j95) obj).b.l1(null, hdVar, editTextBoldCursor, true);
+                return;
+            default:
+                ((e95) obj).r1.b.l1(null, hdVar, editTextBoldCursor, true);
+                return;
+        }
     }
 }

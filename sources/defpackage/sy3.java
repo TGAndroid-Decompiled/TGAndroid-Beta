@@ -1,65 +1,104 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-public final class sy3 extends jy3 {
-    public final WeakReference a;
-    public final WeakReference b;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public abstract class sy3 implements ap7 {
+    public final ArrayList a;
+    public ArrayList b;
+    public ArrayList[] c;
+    public final int d;
+    public boolean e = false;
+    public final uy3 f;
 
-    public sy3(TextView textView, ty3 ty3Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(ty3Var);
+    public sy3(uy3 uy3Var, int i, ArrayList arrayList) {
+        this.f = uy3Var;
+        this.d = i;
+        this.a = arrayList == null ? new ArrayList() : arrayList;
     }
 
-    @Override
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
-            for (InputFilter inputFilter2 : filters) {
-                if (inputFilter2 == inputFilter) {
-                    if (textView.isAttachedToWindow()) {
-                        CharSequence text = textView.getText();
-                        my3 a = my3.a();
-                        if (text == null) {
-                            length = 0;
+    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        int i2;
+        ArrayList<Long> arrayList;
+        if (i >= 0) {
+            ArrayList[] arrayListArr = this.c;
+            if (i < arrayListArr.length) {
+                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
+                    arrayListArr[i] = new ArrayList();
+                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                        if (document == null) {
+                            this.c[i].add(null);
                         } else {
-                            a.getClass();
-                            length = text.length();
-                        }
-                        CharSequence e = a.e(0, length, text);
-                        if (text != e) {
-                            int selectionStart = Selection.getSelectionStart(e);
-                            int selectionEnd = Selection.getSelectionEnd(e);
-                            textView.setText(e);
-                            if (e instanceof Spannable) {
-                                Spannable spannable = (Spannable) e;
-                                if (selectionStart >= 0) {
-                                    if (selectionEnd >= 0) {
-                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                        return;
-                                    } else {
-                                        Selection.setSelection(spannable, selectionStart);
-                                        return;
-                                    }
-                                } else if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
+                            ?? obj = new Object();
+                            long j = document.id;
+                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
+                            }
+                            obj.a = tL_messages_stickerSet;
+                            obj.b = document.id;
+                            this.c[i].add(obj);
+                            if (this.f.B1) {
+                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                if (stickerSet != null && !stickerSet.emojis) {
+                                    i2 = 10;
                                 } else {
+                                    i2 = 16;
+                                }
+                                if (this.c[i].size() >= i2) {
                                     return;
                                 }
+                            } else {
+                                continue;
                             }
-                            return;
                         }
-                        return;
                     }
                     return;
                 }
+                arrayListArr[i] = new ArrayList(12);
+                for (int i5 = 0; i5 < 12; i5++) {
+                    this.c[i].add(null);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.StickerSet stickerSet;
+        pr1 pr1Var;
+        if (i == ep7.B0) {
+            for (int i3 = 0; i3 < this.b.size(); i3++) {
+                if (this.b.get(i3) == null) {
+                    ot6 d0 = ot6.d0(this.d);
+                    ArrayList arrayList = this.a;
+                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
+                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
+                        uy3 uy3Var = this.f;
+                        uy3Var.dismiss();
+                        Context context = uy3Var.getContext();
+                        e eVar = uy3Var.m1;
+                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                        e eVar2 = uy3Var.m1;
+                        if (eVar2 instanceof cv1) {
+                            pr1Var = ((cv1) eVar2).a0;
+                        } else {
+                            pr1Var = null;
+                        }
+                        new i7b(context, eVar, inputStickerSet, null, pr1Var, uy3Var.J0).show();
+                        return;
+                    }
+                    this.b.set(i3, n0);
+                    if (n0 != null) {
+                        a(i3, n0);
+                    }
+                }
+            }
+            uy3 uy3Var2 = ((gy3) this).h;
+            uy3Var2.J0();
+            hw hwVar = uy3Var2.q1;
+            if (hwVar != null && hwVar.getAdapter() != null) {
+                hwVar.getAdapter().f();
             }
         }
     }

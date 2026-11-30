@@ -1,43 +1,42 @@
 package defpackage;
 
-import java.util.concurrent.Future;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 public abstract class pqe {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
+    public static mb4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        vye.h(googleSignInOptions);
+        return new e15(context, p40.a, googleSignInOptions, new d15(new rlf((byte) 13), Looper.getMainLooper()));
+    }
+
+    public static Task b(Intent intent) {
+        c25 c25Var;
+        GoogleSignInAccount googleSignInAccount;
+        mh0 mh0Var = vbd.a;
+        Status status = Status.h;
+        if (intent == null) {
+            c25Var = new c25(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
                 }
+                c25Var = new c25(null, status);
+            } else {
+                c25Var = new c25(googleSignInAccount2, Status.e);
             }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
         }
-        okb.g(p2f.a("Future was expected to be done: %s", future));
-        return null;
-    }
-
-    public static xp5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static yp5 c(Object obj) {
-        if (obj == null) {
-            return yp5.b;
+        Status status3 = c25Var.a;
+        if (status3.b() && (googleSignInAccount = c25Var.b) != null) {
+            return Tasks.forResult(googleSignInAccount);
         }
-        return new yp5(obj);
+        return Tasks.forException(ptd.a(status3));
     }
 }

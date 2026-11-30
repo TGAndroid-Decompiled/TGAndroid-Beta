@@ -1,53 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class ve implements Runnable {
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class ve implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final ie b;
-    public final Context c;
+    public final EditText b;
 
-    public ve(ie ieVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = ieVar;
+    public ve(EditText editText, byte b) {
+        this.a = b;
+        this.b = editText;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ie ieVar = this.b;
-        Context context = this.c;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                }
-                m11.u(context, nd6.M0(2131752844, null));
-                return;
-            case 1:
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                }
-                m11.u(context, nd6.M0(2131752844, null));
+                gl.u1(editText);
                 return;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        ieVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                        return;
-                    }
-                }
+                gl.u1(editText);
                 return;
         }
-    }
-
-    public ve(ie ieVar, Context context, byte b) {
-        this.a = b;
-        this.b = ieVar;
-        this.c = context;
     }
 }

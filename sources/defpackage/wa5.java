@@ -1,13 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class wa5 extends lb5 {
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class wa5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessage b;
+
+    public wa5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                return;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                return;
         }
     }
 }

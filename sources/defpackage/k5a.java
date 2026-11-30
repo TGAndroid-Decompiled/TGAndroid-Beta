@@ -1,20 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-public final class k5a extends t5a {
-    public final l5a L;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class k5a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final l5a c;
 
-    public k5a(l5a l5aVar, Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.L = l5aVar;
+    public k5a(l5a l5aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = l5aVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        l5a l5aVar = this.L;
-        l5aVar.k2 = hm.L(78.0f) + measuredHeight;
-        l5aVar.j2.G();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l5a l5aVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    l5aVar.removeView((View) arrayList.get(i));
+                }
+                l5aVar.getClass();
+                l5aVar.h.clear();
+                l5aVar.b = null;
+                l5aVar.c = false;
+                ((m5a) l5aVar.n).b.setAllowDrawCursor(true);
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    l5aVar.removeView((View) arrayList.get(i2));
+                }
+                l5aVar.h.clear();
+                l5aVar.b = null;
+                l5aVar.c = false;
+                ((m5a) l5aVar.n).b.setAllowDrawCursor(true);
+                return;
+        }
     }
 }

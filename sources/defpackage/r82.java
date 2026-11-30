@@ -1,56 +1,46 @@
 package defpackage;
-
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.EditText;
-public final class r82 implements ViewTreeObserver.OnGlobalFocusChangeListener {
+public final class r82 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final z82 b;
 
-    public r82(Object obj, byte b) {
+    public r82(z82 z82Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = z82Var;
     }
 
     @Override
-    public final void onGlobalFocusChanged(View view, View view2) {
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
+        z82 z82Var = this.b;
         switch (b) {
             case 0:
-                ((y82) obj).e0();
+                z82Var.h.requestFocus();
                 return;
             case 1:
-                r87 r87Var = (r87) obj;
-                if (!r87Var.t0 && (view2 instanceof EditText)) {
-                    hm.t1(r87Var.S);
-                    hm.d3(new d87(r87Var, (EditText) view2, (byte) 0), 200L);
-                    return;
-                }
+                z82Var.h.setFocusableInTouchMode(true);
                 return;
             case 2:
-                ((qj9) obj).B0();
+                z82Var.finishFragment();
                 return;
             case 3:
-                hl9 hl9Var = (hl9) obj;
-                if (view2 != null && hl9Var.G(view2) != null) {
-                    z = true;
-                }
-                hl9Var.i3 = z;
-                if (view2 instanceof vi9) {
-                    hl9Var.T3 = (vi9) view2;
+                if (z82Var.Q && !z82Var.P) {
+                    z82Var.P = true;
+                    ep7.e().k(99, 512);
+                    z82Var.c.setVisibility(0);
+                    z82Var.c.setLayerType(2, null);
+                    z82Var.h0(z82Var.R.e);
+                    z82Var.R.a(true, true);
                     return;
                 }
                 return;
+            case 4:
+                n01.u(z82Var.getParentActivity(), "https://t.me/stickers");
+                return;
+            case 5:
+                n01.u(z82Var.getParentActivity(), sc6.M0(2131752373, null));
+                return;
             default:
-                po9 po9Var = (po9) obj;
-                po9Var.z();
-                ro9 ro9Var = po9Var.w;
-                if (ro9Var != null) {
-                    ro9Var.invalidate();
-                    return;
-                }
+                z82Var.c0(false);
                 return;
         }
     }

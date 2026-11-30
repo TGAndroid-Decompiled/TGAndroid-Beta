@@ -1,12 +1,10 @@
 package defpackage;
-
-import java.util.List;
 public interface ihb {
-    int b(long j);
+    ygb j(int i, int i2, byte[] bArr);
 
-    long i(int i);
+    void l(byte[] bArr, int i, int i2, hhb hhbVar, xt2 xt2Var);
 
-    List m(long j);
+    void reset();
 
-    int q();
+    int s();
 }

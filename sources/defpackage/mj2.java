@@ -1,95 +1,116 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class mj2 implements flc {
-    public final byte a;
-    public int b;
-    public final View c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.StateSet;
+import android.view.MotionEvent;
+public final class mj2 extends hn {
+    public final Rect s;
+    public Drawable w;
+    public boolean x;
 
-    public mj2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public mj2(Context context) {
+        super(context, false, false, false);
+        this.s = new Rect();
+    }
+
+    public Rect getClickBounds() {
+        return this.s;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                nu8 nu8Var = (nu8) this.c;
-                ProfileActivity profileActivity = nu8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                nu8Var.a(z);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        hm.d3(new aj8(nu8Var, (byte) 12), 500L);
-                        return;
-                    } else {
-                        nu8Var.c();
-                        return;
-                    }
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.w != null) {
+            Rect bounds = getDrawable().getBounds();
+            Rect rect = this.s;
+            rect.set(bounds);
+            int ceil = (int) Math.ceil(getDrawable().c());
+            if (getDrawable().b == 3) {
+                rect.right = rect.left + ceil;
+            } else if (getDrawable().b == 5) {
+                rect.left = rect.right - ceil;
+            } else if (getDrawable().b == 17) {
+                int i = (rect.left + rect.right) / 2;
+                int i2 = ceil / 2;
+                rect.left = i - i2;
+                rect.right = i + i2;
+            }
+            rect.left -= getPaddingLeft();
+            rect.top -= getPaddingTop();
+            rect.right = getPaddingRight() + rect.right;
+            rect.bottom = getPaddingBottom() + rect.bottom;
+            this.w.setBounds(rect);
+            this.w.draw(canvas);
         }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        o05 o05Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((tv8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
-                return;
-            default:
-                o05Var = ((e) ((nu8) view).n).glassEngine;
-                o05Var.g();
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (motionEvent.getAction() == 0 && contains) {
+            this.x = true;
+            Drawable drawable = this.w;
+            if (drawable != null) {
+                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.w.setState(new int[]{16842919, 16842910});
+            }
+            invalidate();
+            return contains;
         }
-    }
-
-    @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void d() {
-        tv8 tv8Var = (tv8) this.c;
-        if (tv8Var.x0 != null) {
-            int currentItem = tv8Var.getCurrentItem();
-            int k = tv8Var.x0.k(currentItem) + tv8Var.x0.j();
-            if (currentItem != k) {
-                tv8Var.x(k, false);
+        if (motionEvent.getAction() == 1) {
+            if (this.x && contains) {
+                callOnClick();
+            }
+            this.x = false;
+            Drawable drawable2 = this.w;
+            if (drawable2 != null) {
+                drawable2.setState(StateSet.NOTHING);
+                return contains;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x = false;
+            Drawable drawable3 = this.w;
+            if (drawable3 != null) {
+                drawable3.setState(StateSet.NOTHING);
             }
         }
+        return contains;
     }
 
-    private final void e(int i) {
+    @Override
+    public void setBackground(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
     }
 
-    private final void f(int i) {
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.w && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

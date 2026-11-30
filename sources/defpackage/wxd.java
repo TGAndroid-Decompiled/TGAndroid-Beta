@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class wxd {
-    public static final dz5 a(dz5 dz5Var) {
-        dz5Var.getClass();
-        if (dz5Var.d().c()) {
-            return dz5Var;
+public final class wxd implements us7 {
+    public static final wxd a = new Object();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return new hs7(dz5Var);
+        throw new ClassCastException();
     }
 }

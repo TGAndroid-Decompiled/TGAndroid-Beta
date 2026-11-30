@@ -1,6 +1,12 @@
 package defpackage;
+public interface jv9 {
+    int a();
 
-import android.os.Parcelable;
-public interface jv9 extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+    void g();
+
+    int i(vn4 vn4Var, ba3 ba3Var, int i);
+
+    boolean k();
+
+    int o(long j);
 }

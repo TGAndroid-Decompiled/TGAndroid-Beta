@@ -1,32 +1,52 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class ac extends dbc {
-    static {
-        dbc.h(new dbc());
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ac extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+
+    public ac(kqb kqbVar, Context context, boolean z) {
+        super(context);
+        float f;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i = pqb.G6;
+        nrb.s(imageView, i, kqbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, que.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        if (z) {
+            f = 2.0f;
+        } else {
+            f = 9.8f;
+        }
+        addView(linearLayout, que.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        nrb.X(textView, i, kqbVar);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        TextView m = km8.m(linearLayout, textView, que.t(-1, -2, 55, 0, 0, 0, 1), context);
+        this.c = m;
+        nrb.X(m, pqb.z6, kqbVar);
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, que.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
-    public static ebc i(int i, String str, String str2) {
-        ebc K = ebc.K(ac.class);
-        K.k = i;
-        K.m = str;
-        K.n = str2;
-        return K;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
     }
 
-    @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ((bc) view).a(ebcVar.k, ebcVar.m, ebcVar.n);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new bc(wqbVar, context, false);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public void setText(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 }

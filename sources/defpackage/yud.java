@@ -1,7 +1,7 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface yud extends Future {
-    void c(Runnable runnable, Executor executor);
+public final class yud extends wh7 implements tgb {
+    @Override
+    public final j94[] a() {
+        return new j94[]{vv7.c};
+    }
 }

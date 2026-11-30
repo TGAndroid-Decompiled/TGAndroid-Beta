@@ -1,20 +1,28 @@
 package defpackage;
-public final class yj6 implements dz5 {
-    public static final yj6 a = new Object();
-    public static final cp8 b = new cp8("kotlin.Long", bp8.e);
+public final class yj6 {
+    public short a;
 
-    @Override
-    public final void b(c40 c40Var, Object obj) {
-        c40Var.e(((Number) obj).longValue());
-    }
-
-    @Override
-    public final Object c(hof hofVar) {
-        return Long.valueOf(hofVar.g());
-    }
-
-    @Override
-    public final hba d() {
-        return b;
+    public final void a(byte b) {
+        boolean z;
+        int i = 128;
+        do {
+            short s = this.a;
+            boolean z2 = false;
+            if ((32768 & s) == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((b & i) == 0) {
+                z2 = true;
+            }
+            short s2 = (short) (s << 1);
+            if (z ^ z2) {
+                this.a = (short) (s2 ^ 32773);
+            } else {
+                this.a = s2;
+            }
+            i >>>= 1;
+        } while (i != 0);
     }
 }

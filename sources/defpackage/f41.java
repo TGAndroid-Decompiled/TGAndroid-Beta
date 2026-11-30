@@ -1,84 +1,60 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class f41 extends Binder {
-    public final kq5 a;
+import android.content.Context;
+import android.text.Editable;
+public final class f41 extends ju3 {
+    public final byte F;
+    public final h41 G;
 
-    public f41(List list) {
-        this.a = kq5.q(list);
-    }
-
-    public static kq5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof f41) {
-            return ((f41) iBinder).a;
+    public f41(h41 h41Var, Context context, String str, int i, kqb kqbVar, byte b) {
+        super(context, str, false, false, i, kqbVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = h41Var;
+                super(context, str, true, false, i, kqbVar);
+                return;
+            default:
+                this.G = h41Var;
+                return;
         }
-        hq5 p = kq5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        kq5 kq5Var = this.a;
-        int size = kq5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < o61.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) kq5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
+    public final void a(boolean z) {
+        va vaVar;
+        va vaVar2;
+        byte b = this.F;
+        h41 h41Var = this.G;
+        switch (b) {
+            case 0:
+                if (z && (vaVar = h41Var.a) != null) {
+                    vaVar.B0(2);
+                    return;
                 }
-            } else {
-                break;
-            }
+                return;
+            default:
+                if (z && (vaVar2 = h41Var.a) != null) {
+                    vaVar2.B0(3);
+                    return;
+                }
+                return;
         }
-        parcel2.writeInt(i3);
-        return true;
+    }
+
+    @Override
+    public final void b(Editable editable) {
+        byte b = this.F;
+        h41 h41Var = this.G;
+        switch (b) {
+            case 0:
+                h41Var.n.c(h41Var.s.getText().toString(), h41Var.w.getText().toString());
+                h41Var.e0(true);
+                return;
+            default:
+                h41Var.n.c(h41Var.s.getText().toString(), h41Var.w.getText().toString());
+                h41Var.e0(true);
+                return;
+        }
     }
 }

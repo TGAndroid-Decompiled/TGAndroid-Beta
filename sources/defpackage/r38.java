@@ -1,17 +1,16 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Vector;
-public final class r38 {
-    public double a;
-    public Vector b;
-    public int c;
-    public float d;
-    public v11 e;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class r38 extends c4 {
+    public static final Parcelable.Creator<r38> CREATOR = new knf((byte) 16);
+    public PendingIntent a;
 
-    public r38(hj8[] hj8VarArr) {
-        Vector vector = new Vector();
-        this.b = vector;
-        vector.addAll(Arrays.asList(hj8VarArr));
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

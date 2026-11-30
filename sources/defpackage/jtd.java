@@ -1,17 +1,13 @@
 package defpackage;
-public final class jtd implements et7 {
-    public static final jtd a = new Object();
-
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+public abstract class jtd {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

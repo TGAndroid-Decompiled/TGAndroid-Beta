@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class fwd {
-    public void b() {
+public abstract class fwd implements ix0 {
+    @Override
+    public boolean y() {
+        return true;
     }
 
-    public void c(gk0 gk0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public void x() {
     }
 }

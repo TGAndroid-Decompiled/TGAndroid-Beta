@@ -1,18 +1,9 @@
 package defpackage;
 
-import android.content.Context;
-public final class eu1 extends er0 {
-    public final iu1 M;
-
-    public eu1(iu1 iu1Var, Context context, int i, wqb wqbVar) {
-        super(i, wqbVar, context);
-        this.M = iu1Var;
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class eu1 extends y57 {
     @Override
-    public final int getSideMenuWidth() {
-        zv1 zv1Var = this.M.R;
-        int i = zv1.Dd;
-        return zv1Var.o7();
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

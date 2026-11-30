@@ -1,23 +1,53 @@
 package defpackage;
 
-import java.util.List;
-public final class zi0 implements cj0, v09 {
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+public final class zi0 implements Executor {
     public final byte a;
-    public final dj0 b;
+    public final Handler b;
 
-    public zi0(dj0 dj0Var, byte b) {
+    public zi0(byte b) {
         this.a = b;
-        this.b = dj0Var;
+        switch (b) {
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
+            default:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
+        }
     }
 
     @Override
-    public final void a(gj0 gj0Var, List list) {
-        this.b.m(gj0Var, list, null);
-    }
-
-    @Override
-    public final void b(gj0 gj0Var, List list) {
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        this.b.n(gj0Var, list);
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+        }
+    }
+
+    public zi0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

@@ -1,168 +1,109 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import java.nio.ByteBuffer;
-import java.util.List;
-public final class h57 implements tv9 {
-    public final py8 a;
-    public final py8 b;
-    public final pk4 c = new pk4((byte) 3, false);
-    public final ab3 d = new ab3(1, 0);
-    public final LongSparseArray e = new LongSparseArray();
-    public final int f;
-    public byte[] h;
-    public long n;
-    public boolean r;
-    public boolean s;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class h57 extends p44 {
+    public final Paint n;
+    private Path r;
 
-    public h57(py8 py8Var, py8 py8Var2, np4 np4Var) {
-        int i;
-        this.a = py8Var;
-        this.b = py8Var2;
-        int i2 = np4Var.v;
-        if (i2 != -1) {
-            i = i2 + 2;
+    public h57(i57 i57Var, Context context) {
+        super(i57Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    @Override
+    public final int a(float f, float f2) {
+        float M = gl.M(19.5f);
+        float M2 = gl.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float measuredHeight = getMeasuredHeight() - f3;
+        float f4 = (measuredHeight / 2.0f) + M2;
+        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
+            return 1;
+        }
+        float f5 = M2 + measuredWidth;
+        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
+            return 2;
+        }
+        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
+            return 3;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            i = 18;
+            canvas2 = canvas;
         }
-        this.f = i;
-        this.n = -9223372036854775807L;
-    }
-
-    @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void g() {
-        this.a.g();
-        if (!this.r) {
-            this.b.g();
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        return this.a.i();
-    }
-
-    @Override
-    public final int m(long j) {
-        return this.a.m(j);
-    }
-
-    @Override
-    public final int p(pk4 pk4Var, ab3 ab3Var, int i) {
-        byte[] bArr;
-        boolean z;
-        int i2;
-        int i3;
-        int p = this.a.p(pk4Var, ab3Var, i);
-        if (p == -4 && !ab3Var.isEndOfStream() && (i & 4) == 0) {
-            boolean z2 = true;
-            if ((i & 1) == 0 && !this.r) {
-                long j = ab3Var.e;
-                boolean z3 = this.s;
-                byte[] bArr2 = null;
-                LongSparseArray longSparseArray = this.e;
-                if (!z3) {
-                    while (true) {
-                        ab3 ab3Var2 = this.d;
-                        ab3Var2.clear();
-                        py8 py8Var = this.b;
-                        pk4 pk4Var2 = this.c;
-                        int p2 = py8Var.p(pk4Var2, ab3Var2, 0);
-                        if (p2 == -3) {
-                            break;
-                        } else if (p2 != -5) {
-                            if (ab3Var2.isEndOfStream()) {
-                                this.s = z2;
-                                break;
-                            }
-                            long j2 = ab3Var2.e;
-                            long j3 = this.n;
-                            if (j3 != -9223372036854775807L && j2 < j3) {
-                                this.r = z2;
-                                longSparseArray.clear();
-                                this.h = bArr2;
-                            }
-                            this.n = j2;
-                            ByteBuffer byteBuffer = ab3Var2.c;
-                            if (!this.r && byteBuffer != null) {
-                                ab3Var2.d();
-                                np4 np4Var = (np4) pk4Var2.c;
-                                if (np4Var != null) {
-                                    List list = np4Var.w;
-                                    z = z2;
-                                    i2 = 0;
-                                    for (int i4 = 0; i4 < list.size(); i4++) {
-                                        i2 += ((byte[]) list.get(i4)).length;
-                                    }
-                                } else {
-                                    z = z2;
-                                    i2 = 0;
-                                }
-                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
-                                if (np4Var != null) {
-                                    List list2 = np4Var.w;
-                                    i3 = 0;
-                                    for (int i5 = 0; i5 < list2.size(); i5++) {
-                                        byte[] bArr4 = (byte[]) list2.get(i5);
-                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
-                                        i3 += bArr4.length;
-                                    }
-                                } else {
-                                    i3 = 0;
-                                }
-                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
-                                longSparseArray.put(j2, bArr3);
-                                while (longSparseArray.size() > this.f) {
-                                    longSparseArray.removeAt(0);
-                                }
-                            } else {
-                                z = z2;
-                            }
-                            if (j2 > j) {
-                                break;
-                            }
-                            z2 = z;
-                            bArr2 = null;
-                        }
-                    }
-                }
-                long j4 = ab3Var.e;
-                int size = longSparseArray.size() - 1;
-                while (true) {
-                    if (size >= 0) {
-                        if (longSparseArray.keyAt(size) <= j4) {
-                            bArr = (byte[]) longSparseArray.valueAt(size);
-                            break;
-                        }
-                        size--;
-                    } else {
-                        bArr = null;
-                        break;
-                    }
-                }
-                if (bArr != null) {
-                    this.h = bArr;
-                }
-                byte[] bArr5 = this.h;
-                if (bArr5 != null) {
-                    int length = bArr5.length;
-                    ByteBuffer byteBuffer2 = ab3Var.f;
-                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
-                        ab3Var.f.clear();
-                    } else {
-                        ab3Var.f = ByteBuffer.allocate(length);
-                    }
-                    ab3Var.f.put(bArr5);
-                    ab3Var.addFlag(268435456);
-                    return p;
-                }
-            }
-        }
-        return p;
+        float O = gl.O(5.66f);
+        float M = gl.M(2.0f) + O + gl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = gl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

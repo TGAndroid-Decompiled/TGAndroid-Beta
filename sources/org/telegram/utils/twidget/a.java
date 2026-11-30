@@ -21,13 +21,13 @@ public final class a extends b {
             WidgetSandboxNative.conformance(false);
             WidgetSandboxNative.attackScan(false);
             WidgetSandboxNative.limits(null);
-            ExecutorService executorService = e4d.a;
-            synchronized (e4d.class) {
-                file = e4d.b;
+            ExecutorService executorService = t3d.a;
+            synchronized (t3d.class) {
+                file = t3d.b;
                 if (file == null) {
                     AssetManager assets = context.getApplicationContext().getAssets();
                     InputStream open = assets.open("WidgetSandbox/manifest.txt");
-                    String a = e4d.a(open);
+                    String a = t3d.a(open);
                     open.close();
                     byte[] digest = MessageDigest.getInstance("SHA-256").digest(a.getBytes(StandardCharsets.UTF_8));
                     StringBuilder sb = new StringBuilder();
@@ -114,7 +114,7 @@ public final class a extends b {
                         fileOutputStream2.write(1);
                         fileOutputStream2.close();
                     }
-                    e4d.b = file2;
+                    t3d.b = file2;
                     file = file2;
                 }
             }
@@ -122,7 +122,7 @@ public final class a extends b {
             Charset charset = StandardCharsets.UTF_8;
             return WidgetSandboxNative.create(absolutePath.getBytes(charset), str.getBytes(charset), str2.getBytes(charset), f, f2, i, str3.getBytes(charset), str4.getBytes(charset), str5.getBytes(charset), str6.getBytes(charset), z, widgetSandboxBackend);
         }
-        okb.g("libtwidget is missing");
+        wtb.i("libtwidget is missing");
         return 0L;
     }
 }

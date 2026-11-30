@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class n6b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import org.telegram.ui.StickersActivity;
+public final class n6b implements Runnable {
+    public final byte a;
+    public final StickersActivity b;
+
+    public n6b(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - hm.L(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void run() {
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.n0();
+                return;
+            default:
+                stickersActivity.n--;
+                return;
         }
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
     }
 }

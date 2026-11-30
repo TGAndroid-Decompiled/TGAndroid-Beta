@@ -1,31 +1,27 @@
 package defpackage;
+public final class mw4 implements Runnable {
+    public final byte a;
+    public final ow4 b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mw4 implements g3b {
-    public final vfc a;
-    public final TaskCompletionSource b;
-
-    public mw4(vfc vfcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = vfcVar;
-        this.b = taskCompletionSource;
+    public mw4(ow4 ow4Var, byte b) {
+        this.a = b;
+        this.b = ow4Var;
     }
 
     @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(ib0 ib0Var) {
-        if (ib0Var.b == 4 && !this.a.a(ib0Var)) {
-            String str = ib0Var.c;
-            if (str != null) {
-                this.b.setResult(new za0(ib0Var.e, ib0Var.f, str));
-                return true;
-            }
-            w3d.j("Null token");
+    public final void run() {
+        byte b = this.a;
+        ow4 ow4Var = this.b;
+        switch (b) {
+            case 0:
+                ow4Var.E();
+                return;
+            default:
+                dk3 dk3Var = new dk3(me4.j(3, "onlySelect", "dialogsType", true));
+                dk3Var.E2 = new d44(ow4Var, "https://t.me/giftcode/" + ow4Var.h, (byte) 4);
+                ow4Var.e.presentFragment(dk3Var);
+                ((pw4) ow4Var).r.dismiss();
+                return;
         }
-        return false;
     }
 }

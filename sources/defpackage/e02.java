@@ -1,50 +1,49 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class e02 extends HashMap {
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.PopupNotificationActivity;
+public final class e02 implements View.OnTouchListener {
     public final byte a;
-    public final Object b;
-
-    public e02(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
 
     @Override
-    public final Object get(Object obj) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         switch (this.a) {
             case 0:
-                byte b = ((h02) this.b).w;
-                q49 q49Var = (q49) super.get(obj);
-                if (q49Var == null) {
-                    g02 g02Var = (g02) obj;
-                    q49 q49Var2 = new q49(g02Var.c, hm.L(b), hm.L(b));
-                    put(g02Var, q49Var2);
-                    return q49Var2;
-                }
-                return q49Var;
-            default:
-                return super.get(obj);
-        }
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        String lowerCase;
-        switch (this.a) {
             case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                HashMap hashMap = ((rm7) this.b).f;
-                if (str == null) {
-                    lowerCase = str;
-                } else {
-                    lowerCase = str.toLowerCase();
-                }
-                hashMap.put(lowerCase, str2);
-                return (String) super.put(str, str2);
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                break;
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
             default:
-                return super.put(obj, obj2);
+                return true;
+            case 21:
+                int i = PopupNotificationActivity.c0;
+                break;
         }
+        return true;
     }
 }

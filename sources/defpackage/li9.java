@@ -1,43 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class li9 extends View implements tqb {
-    public final wqb a;
-    public final Paint b;
-    public ml0 c;
+import android.text.Editable;
+public interface li9 {
+    boolean F(mi9 mi9Var);
 
-    public li9(Context context, wqb wqbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = wqbVar;
-        updateColors();
-    }
+    void G();
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.wl));
-    }
+    void M(CharSequence charSequence);
 
-    public ml0 getRow() {
-        return this.c;
-    }
+    void Q(Editable editable);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, hm.L(6.0f), getMeasuredWidth(), hm.L(6.0f) + 1, this.b);
-    }
+    void U(mi9 mi9Var);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(6.0f) + 1);
-    }
+    boolean W(boolean z);
 
-    @Override
-    public final void updateColors() {
-        this.b.setColor(brb.v0(brb.wl, this.a));
-    }
+    void e(mi9 mi9Var);
+
+    boolean i();
+
+    void l(int i, int i2);
+
+    void s(mi9 mi9Var, int i, int i2);
+
+    boolean w(mi9 mi9Var);
 }

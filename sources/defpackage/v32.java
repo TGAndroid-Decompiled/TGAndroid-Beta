@@ -1,34 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class v32 implements a42 {
-    public final byte a;
-    public final TLRPC.User b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class v32 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final w32 b;
 
-    public v32(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public v32(w32 w32Var) {
+        this.b = w32Var;
     }
 
     @Override
-    public final String run() {
-        o98 f;
-        StringBuilder sb;
-        String str;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        w32 w32Var = this.b;
         switch (b) {
             case 0:
-                f = o98.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+                ((y32) w32Var.d).V.e();
+                return;
             default:
-                f = o98.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+                pl4 pl4Var = w32Var.b;
+                pl4Var.setAlpha(1.0f);
+                y99.w0(pl4Var);
+                ((y32) w32Var.d).Y.r.removeView(pl4Var);
+                return;
         }
-        return yqb.k(sb, str, f);
+    }
+
+    public v32(w32 w32Var, y99 y99Var) {
+        this.b = w32Var;
     }
 }

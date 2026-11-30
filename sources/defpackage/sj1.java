@@ -1,82 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class sj1 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class sj1 extends s1a {
+    public final a11 g;
+    public final AtomicReferenceArray h;
 
-    public sj1(mx3 mx3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = mx3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public sj1(long j, sj1 sj1Var, a11 a11Var, int i) {
+        super(j, sj1Var, i);
+        this.g = a11Var;
+        this.h = new AtomicReferenceArray(c11.b << 1);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                hm.c3(new q9a((KeyEvent.Callback) ((jk1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
-                return;
-            case 1:
-                hm.c3(new zc7((Object) ((zv1) obj3), (Object) ((cr1) obj), (Object) tLObject, (Object) ((pn1) obj2), this.b, (byte) 7));
-                return;
-            case 2:
-                hm.c3(new q9a((va2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
-                return;
-            case 3:
-                hm.c3(new q9a((p23) obj3, tLObject, (c61) obj, this.b, (HashSet) obj2, tL_error));
-                return;
-            case 4:
-                hm.c3(new zc7((mx3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
-                return;
-            case 5:
-                hm.c3(new zc7((b34) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
-                return;
-            case 6:
-                hm.c3(new zc7((t94) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (ie) obj2, (byte) 13));
-                return;
-            default:
-                hm.c3(new q9a((KeyEvent.Callback) ((sxa) obj3), tL_error, (Object) ((k65) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 12));
-                return;
+    public final int g() {
+        return c11.b;
+    }
+
+    @Override
+    public final void h(int r5, defpackage.vx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj1.h(int, vx2):void");
+    }
+
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
+    }
+
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
+    }
+
+    public final void m(int i, boolean z) {
+        if (z) {
+            a11 a11Var = this.g;
+            a11Var.getClass();
+            a11Var.F((this.d * c11.b) + i);
         }
+        i();
     }
 
-    public sj1(sxa sxaVar, k65 k65Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = sxaVar;
-        this.e = k65Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
     }
 
-    public sj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public sj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    public final void o(int i, px5 px5Var) {
+        this.h.set((i << 1) + 1, px5Var);
     }
 }

@@ -1,5 +1,14 @@
 package defpackage;
 public abstract class imd {
-    public static final Object a = new Object();
-    public static volatile v40 b;
+    public static final Class a;
+
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
+        }
+        a = cls;
+    }
 }

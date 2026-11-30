@@ -1,29 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-public final class t92 extends t63 {
-    public final w92 j2;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class t92 extends y0a {
+    public final ba2 O;
 
-    public t92(w92 w92Var, Context context, wqb wqbVar, int i) {
-        super(i, wqbVar, context);
-        this.j2 = w92Var;
+    public t92(ba2 ba2Var, Context context, u1 u1Var, kqb kqbVar) {
+        super(context, u1Var, kqbVar, false);
+        this.O = ba2Var;
     }
 
     @Override
-    public final void G(int i, int i2) {
-        if (i2 > i) {
-            this.j2.F.y0(0, hm.L(30.0f), null);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.O.M && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final boolean onTextContextMenuItem(int i) {
-        if (i != 2131296496 && i != 16908320) {
-            if (i != 16908322 && i != 16908321) {
-                return super.onTextContextMenuItem(i);
-            }
-            return false;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            return super.onTouchEvent(motionEvent);
         }
-        return this.j2.g0();
+        if (!this.O.M && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = gl.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

@@ -1,10 +1,15 @@
 package defpackage;
+public final class ui0 implements xs7 {
+    public final byte a;
+    public final bj0 b;
 
-import java.math.BigInteger;
-public abstract class ui0 {
-    public static final int a = 0;
+    public ui0(bj0 bj0Var, byte b) {
+        this.a = b;
+        this.b = bj0Var;
+    }
 
-    static {
-        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
+    @Override
+    public final void S0(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ui0.S0(java.lang.Object):void");
     }
 }

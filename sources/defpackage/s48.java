@@ -1,32 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.app.Activity;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
 import org.telegram.ui.p;
-public final class s48 implements h58 {
-    public final p a;
+public final class s48 extends WebView {
+    public final byte a = 1;
+    public final Object b;
 
-    public s48(p pVar) {
-        this.a = pVar;
+    public s48(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                gl.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
     @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.H0(tL_payments_validateRequestedInfo.info);
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                gl.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
     }
 
     @Override
-    public final void b() {
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
     @Override
-    public final void a(TL_account.Password password) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public s48(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

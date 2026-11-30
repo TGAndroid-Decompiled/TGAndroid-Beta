@@ -1,19 +1,20 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
-public final class ss9 extends VoIPService.ProxyVideoSink {
-    public final vs9 a;
+import java.util.ArrayList;
+public final class ss9 implements ut9 {
+    public final us9 a;
 
-    public ss9(vs9 vs9Var) {
-        this.a = vs9Var;
+    public ss9(us9 us9Var) {
+        this.a = us9Var;
     }
 
     @Override
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            hm.c3(new j89(this, (byte) 20));
-        }
+    public final void onRejoinRequested() {
+        gl.d3(new d89(this, (byte) 21));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        gl.d3(new ep9(this, arrayList, (byte) 13));
     }
 }

@@ -1,24 +1,38 @@
 package defpackage;
-public final class k73 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final np4 i;
 
-    public k73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, np4 np4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = np4Var;
+import org.telegram.ui.DataSettingsActivity;
+public final class k73 implements Runnable {
+    public final byte a;
+    public final DataSettingsActivity b;
+
+    public k73(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
+    }
+
+    @Override
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                return;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.q0(r9 == true ? 1 : 0);
+                    return;
+                }
+                return;
+            default:
+                a71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                k73 k73Var = new k73(dataSettingsActivity2, (byte) 1);
+                gl.e3(k73Var, 100L);
+                a71.b0(new g7c(dataSettingsActivity2, k73Var, System.currentTimeMillis(), (byte) 1));
+                return;
+        }
     }
 }

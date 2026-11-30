@@ -1,51 +1,65 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public class a48 extends c4 {
-    public static final Parcelable.Creator<a48> CREATOR = new rpe((byte) 7);
-    public final int a;
-    public final Float b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class a48 implements Runnable {
+    public final byte a;
+    public final p b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public a48(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
-        }
-        hze.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof a48)) {
-            return false;
-        }
-        a48 a48Var = (a48) obj;
-        if (this.a == a48Var.a && fye.a(this.b, a48Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    public a48(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.e(parcel, 3, this.b);
-        m1f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.b0 = password;
+                    if (!TwoStepVerificationActivity.Z(password, false)) {
+                        ij.u0(pVar.getParentActivity(), sc6.M0(2131743467, null), true);
+                        return;
+                    }
+                    TLRPC.PaymentForm paymentForm = pVar.D0;
+                    if (paymentForm != null && pVar.b0.has_password) {
+                        paymentForm.password_missing = false;
+                        paymentForm.can_save_credentials = true;
+                        pVar.P0();
+                    }
+                    TwoStepVerificationActivity.d0(pVar.b0);
+                    p pVar2 = pVar.g0;
+                    if (pVar2 != null) {
+                        pVar2.H0(pVar.b0);
+                    }
+                    if (!pVar.b0.has_password && pVar.e0 == null) {
+                        v38 v38Var = new v38(pVar, (byte) 1);
+                        pVar.e0 = v38Var;
+                        gl.e3(v38Var, 5000L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                pVar.u0(tLObject, tL_error);
+                return;
+            default:
+                pVar.y0(tLObject, tL_error);
+                return;
+        }
     }
 }

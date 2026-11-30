@@ -1,37 +1,59 @@
 package defpackage;
-public final class yn5 extends yk6 {
-    public final byte g;
-    public final String h;
-    public final String i;
 
-    public yn5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class yn5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final ho5 i;
+
+    public yn5(ho5 ho5Var, String str, File file, String str2, int i) {
+        this.i = ho5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.c(new xn5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final void a(ntd ntdVar) {
-        switch (this.g) {
-            case 0:
-                ntdVar.i(this);
-                return;
-            default:
-                ntdVar.s(this);
-                return;
-        }
+    public final java.lang.Object doInBackground(java.lang.Object[] r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
+    public final void onCancelled() {
+        gl.d3(new oc4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
+        gl.d3(new oc4(this.i, this, i, (byte) 4));
     }
 }

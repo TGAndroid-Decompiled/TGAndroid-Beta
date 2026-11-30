@@ -1,38 +1,69 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class zy4 implements rfc {
-    public final byte a;
-    public final e b;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+public final class zy4 extends mdc {
+    public final ly2 c0;
+    public TL_stories.PrepaidGiveaway d0;
 
-    public zy4(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public zy4(Context context) {
+        super(context, 0, 0, false);
+        this.c0 = new ly2(context);
+    }
+
+    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
+        return this.d0;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
-                return;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.S2(l.longValue()), true);
-                        return;
-                    } else {
-                        hm.c3(new qi6((byte) 17));
-                        return;
-                    }
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.T) {
+            if (sc6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(70.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                i = gl.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
         }
+    }
+
+    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.d0 = prepaidGiveaway;
+        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
+        ly2 ly2Var = this.c0;
+        rb0 rb0Var = this.F;
+        if (z) {
+            rb0Var.f(26);
+            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
+            ly2Var.c = valueOf;
+            ly2Var.e = ly2Var.b.measureText(valueOf);
+            ly2Var.invalidateSelf();
+        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+            rb0Var.f(16);
+            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
+            if (i == 12) {
+                rb0Var.h(-31392, -2796986);
+            } else if (i == 6) {
+                rb0Var.h(-10703110, -12481584);
+            } else {
+                rb0Var.h(-6631068, -11945404);
+            }
+            String valueOf2 = String.valueOf(on0.h() * prepaidGiveaway.quantity);
+            ly2Var.c = valueOf2;
+            ly2Var.e = ly2Var.b.measureText(valueOf2);
+            ly2Var.invalidateSelf();
+        }
+        this.b.i(ly2Var);
     }
 }

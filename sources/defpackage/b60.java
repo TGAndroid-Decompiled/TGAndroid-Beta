@@ -1,68 +1,35 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class b60 extends d60 {
-    public static final Parcelable.Creator<b60> CREATOR = new rpe((byte) 18);
-    public final qie a;
-    public final qie b;
-    public final qie c;
-    public final String[] d;
-
-    public b60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        hze.h(bArr);
-        qie o = qie.o(bArr.length, bArr);
-        hze.h(bArr2);
-        qie o2 = qie.o(bArr2.length, bArr2);
-        hze.h(bArr3);
-        qie o3 = qie.o(bArr3.length, bArr3);
-        this.a = o;
-        this.b = o2;
-        this.c = o3;
-        hze.h(strArr);
-        this.d = strArr;
-    }
-
-    public final org.json.JSONObject b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b60.b():org.json.JSONObject");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof b60) {
-            b60 b60Var = (b60) obj;
-            if (fye.a(this.a, b60Var.a) && fye.a(this.b, b60Var.b) && fye.a(this.c, b60Var.c)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c}))});
-    }
-
-    public final String toString() {
-        gq9 gq9Var = new gq9(getClass().getSimpleName(), (byte) 26);
-        uee ueeVar = mfe.d;
-        byte[] p = this.a.p();
-        gq9Var.B(ueeVar.c(p.length, p), "keyHandle");
-        byte[] p2 = this.b.p();
-        gq9Var.B(ueeVar.c(p2.length, p2), "clientDataJSON");
-        byte[] p3 = this.c.p();
-        gq9Var.B(ueeVar.c(p3.length, p3), "attestationObject");
-        gq9Var.B(Arrays.toString(this.d), "transports");
-        return gq9Var.toString();
-    }
+public final class b60 implements us7 {
+    public static final b60 a = new Object();
+    public static final ob4 b = ob4.c("generator");
+    public static final ob4 c = ob4.c("identifier");
+    public static final ob4 d = ob4.c("appQualitySessionId");
+    public static final ob4 e = ob4.c("startedAt");
+    public static final ob4 f = ob4.c("endedAt");
+    public static final ob4 g = ob4.c("crashed");
+    public static final ob4 h = ob4.c("app");
+    public static final ob4 i = ob4.c("user");
+    public static final ob4 j = ob4.c("os");
+    public static final ob4 k = ob4.c("device");
+    public static final ob4 l = ob4.c("events");
+    public static final ob4 m = ob4.c("generatorType");
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.c(parcel, 2, this.a.p());
-        m1f.c(parcel, 3, this.b.p());
-        m1f.c(parcel, 4, this.c.p());
-        m1f.m(parcel, 5, this.d);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        k03 k03Var = (k03) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((n80) k03Var).a);
+        n80 n80Var = (n80) k03Var;
+        vs7Var.a(c, n80Var.b.getBytes(l03.a));
+        vs7Var.a(d, n80Var.c);
+        vs7Var.g(e, n80Var.d);
+        vs7Var.a(f, n80Var.e);
+        vs7Var.d(g, n80Var.f);
+        vs7Var.a(h, n80Var.g);
+        vs7Var.a(i, n80Var.h);
+        vs7Var.a(j, n80Var.i);
+        vs7Var.a(k, n80Var.j);
+        vs7Var.a(l, n80Var.k);
+        vs7Var.e(m, n80Var.l);
     }
 }

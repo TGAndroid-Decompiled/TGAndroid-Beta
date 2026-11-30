@@ -1,333 +1,371 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class slb {
-    public ulb a;
-    public rlb b;
-    public TL_iv.pageTableCell c;
-    public final int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r = -1;
-    public final zlb s;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class slb implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public slb(zlb zlbVar, int i) {
-        this.s = zlbVar;
-        this.d = i;
+    public slb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a(Canvas canvas, View view, boolean z) {
-        boolean z2;
-        boolean z3;
-        int i;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        Paint paint;
-        Paint paint2;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        RectF rectF;
-        int i3;
-        int i4;
-        cpb cpbVar;
-        Canvas canvas2 = canvas;
-        if (this.c != null) {
-            int i5 = this.p + this.k;
-            zlb zlbVar = this.s;
-            int i6 = zlbVar.E;
-            float[] fArr = zlbVar.P;
-            ylb ylbVar = zlbVar.Q;
-            RectF rectF2 = zlbVar.O;
-            boolean z4 = false;
-            if (i5 == i6) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (this.q + this.l == zlbVar.F) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int L = hm.L(8.0f);
-            boolean z5 = this.c.header;
-            if (z5 || (zlbVar.I && this.a.a.b.a % 2 == 0)) {
-                int i7 = this.p;
-                if (i7 == 0 && this.q == 0) {
-                    float f5 = L;
-                    fArr[1] = f5;
-                    fArr[0] = f5;
-                    z4 = true;
-                } else {
-                    fArr[1] = 0.0f;
-                    fArr[0] = 0.0f;
+    @Override
+    public final void onClick(View view) {
+        long j;
+        jm2 jm2Var;
+        long j2 = 0;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                gl.g((CharSequence) this.b);
+                ((h0b) this.c).run();
+                return;
+            case 1:
+                boolean[] zArr = (boolean[]) this.c;
+                ((nx0) this.b).dismiss();
+                if (!zArr[0]) {
+                    ce7.e1().edit().putInt("showchattagsinfo", 0).apply();
+                    zArr[0] = true;
+                    return;
                 }
-                if (z2 && this.q == 0) {
-                    float f6 = L;
-                    fArr[3] = f6;
-                    fArr[2] = f6;
-                    z4 = true;
-                } else {
-                    fArr[3] = 0.0f;
-                    fArr[2] = 0.0f;
-                }
-                if (z2 && z3) {
-                    float f7 = L;
-                    fArr[5] = f7;
-                    fArr[4] = f7;
-                    z4 = true;
-                } else {
-                    fArr[5] = 0.0f;
-                    fArr[4] = 0.0f;
-                }
-                if (i7 == 0 && z3) {
-                    float f8 = L;
-                    fArr[7] = f8;
-                    fArr[6] = f8;
-                    z4 = true;
-                } else {
-                    fArr[7] = 0.0f;
-                    fArr[6] = 0.0f;
-                }
-                if (z4) {
-                    rectF2.set(i7, this.q, i7 + this.k, i + this.l);
-                    path = zlbVar.N;
-                    path.reset();
-                    path2 = zlbVar.N;
-                    path2.addRoundRect(rectF2, fArr, Path.Direction.CW);
-                    if (this.c.header) {
-                        path4 = zlbVar.N;
-                        canvas2.drawPath(path4, ylbVar.getHeaderPaint());
-                    } else {
-                        path3 = zlbVar.N;
-                        canvas2.drawPath(path3, ylbVar.getStripPaint());
+                return;
+            case 2:
+                ntb ntbVar = (ntb) this.b;
+                Context context = (Context) this.c;
+                if (ntbVar.getParentActivity() != null) {
+                    wbd wbdVar = new wbd(ntbVar.getParentActivity(), (kqb) null);
+                    ((nx0) wbdVar.b).w0 = false;
+                    LinearLayout j3 = ck9.j(context, 1);
+                    TextView textView = new TextView(context);
+                    textView.setText(sc6.M0(2131752069, null));
+                    me4.w(textView, pqb.j5, null, 1, 20.0f);
+                    j3.addView(textView, que.t(-1, -2, 51, 22, 12, 22, 4));
+                    textView.setOnTouchListener(new ltb((byte) 0));
+                    ((nx0) wbdVar.b).O = j3;
+                    ArrayList arrayList = new ArrayList();
+                    int size = pqb.F.size();
+                    while (i < size) {
+                        oqb oqbVar = (oqb) pqb.F.get(i);
+                        TLRPC.TL_theme tL_theme = oqbVar.G;
+                        if (tL_theme == null || tL_theme.document != null) {
+                            arrayList.add(oqbVar);
+                        }
+                        i++;
                     }
+                    erb erbVar = new erb(context, ntbVar, arrayList, new ArrayList(), wbdVar);
+                    j3.addView(erbVar, que.k(0.0f, 7.0f, 0.0f, 1.0f, -1, 148));
+                    erbVar.D1(ntbVar.fragmentView.getMeasuredWidth());
+                    ntbVar.showDialog((nx0) wbdVar.b);
+                    return;
+                }
+                return;
+            case 3:
+                ((e3c) this.b).d();
+                cv1 cv1Var = ((es1) this.c).a;
+                n0c d0 = n0c.d0(-cv1Var.l6, 0L);
+                d0.E = cv1Var;
+                cv1Var.presentFragment(d0);
+                return;
+            case 4:
+                s6c s6cVar = (s6c) this.b;
+                s6cVar.f2 = false;
+                s6cVar.T0();
+                ((ccc) this.c).O(true);
+                s6cVar.E0();
+                return;
+            case 5:
+                View.OnClickListener onClickListener = (View.OnClickListener) this.c;
+                ImageView imageView = ((n6c) this.b).s;
+                imageView.animate().rotation(imageView.getRotation() + 180.0f).setDuration(380L).setInterpolator(t43.h).start();
+                if (onClickListener != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
+                return;
+            case 6:
+                cs1 cs1Var = (cs1) this.b;
+                ((m8) this.c).d(true);
+                w6c.a(cs1Var.getContext(), cs1Var.d);
+                return;
+            case 7:
+                d51 d51Var = (d51) this.b;
+                nx0 nx0Var = (nx0) this.c;
+                if (d51Var.J > 0) {
+                    gl.B3(3.0f, d51Var, null);
+                    yw0.APP_ERROR.a();
+                    return;
+                }
+                nx0Var.dismiss();
+                return;
+            case 8:
+                UndoView undoView = (UndoView) this.b;
+                TLRPC.Message message = (TLRPC.Message) this.c;
+                int i2 = UndoView.j0;
+                undoView.d(1, true);
+                TLRPC.TL_payments_getPaymentReceipt tL_payments_getPaymentReceipt = new TLRPC.TL_payments_getPaymentReceipt();
+                tL_payments_getPaymentReceipt.msg_id = message.id;
+                e eVar = undoView.s;
+                tL_payments_getPaymentReceipt.peer = eVar.getMessagesController().m1(message.peer_id);
+                eVar.getConnectionsManager().sendRequest(tL_payments_getPaymentReceipt, new is9(undoView, (byte) 19), 2);
+                return;
+            case 9:
+                adc adcVar = (adc) this.b;
+                File file = (File) this.c;
+                Activity X = gl.X(adcVar.getContext());
+                if (X != null) {
+                    gl.t2(file, "Telegram.apk", "application/vnd.android.package-archive", X, null, false);
+                    adcVar.dismiss();
+                    return;
+                }
+                return;
+            case 10:
+                jec jecVar = (jec) this.b;
+                ArrayList arrayList2 = (ArrayList) this.c;
+                HashSet hashSet = jecVar.b2;
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    Long l = (Long) obj;
+                    l.getClass();
+                    hashSet.remove(l);
+                    jecVar.h2.remove(l);
+                }
+                jecVar.Z0();
+                jecVar.U1.b(true, hashSet, new dec(jecVar, (byte) 5), null);
+                jecVar.h1(true, true);
+                jecVar.a1();
+                return;
+            case 11:
+                final jec jecVar2 = (jec) this.b;
+                final TLRPC.User user = (TLRPC.User) this.c;
+                gv5 I = gv5.I(jecVar2.c, jecVar2.J0, (View) view.getParent());
+                I.b(2131232601, sc6.M0(2131745321, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        TLRPC.User user2 = user;
+                        jec jecVar3 = jecVar2;
+                        switch (b) {
+                            case 0:
+                                if (user2 != null) {
+                                    e eVar2 = jecVar3.r1;
+                                    if (eVar2 == null) {
+                                        e S = LaunchActivity.S();
+                                        ?? obj2 = new Object();
+                                        obj2.a = true;
+                                        if (S != 0) {
+                                            Bundle bundle = new Bundle();
+                                            bundle.putLong("user_id", user2.id);
+                                            S.showAsSheet(new cv1(bundle), obj2);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    bundle2.putLong("user_id", user2.id);
+                                    eVar2.presentFragment(new cv1(bundle2));
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (user2 != null) {
+                                    e eVar3 = jecVar3.r1;
+                                    if (eVar3 == null) {
+                                        e S2 = LaunchActivity.S();
+                                        if (S2 != 0) {
+                                            ?? obj3 = new Object();
+                                            obj3.a = true;
+                                            Bundle bundle3 = new Bundle();
+                                            bundle3.putLong("user_id", user2.id);
+                                            S2.showAsSheet(new ProfileActivity(bundle3, null), obj3);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle4 = new Bundle();
+                                    bundle4.putLong("user_id", user2.id);
+                                    eVar3.presentFragment(new ProfileActivity(bundle4, null));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, false);
+                I.b(2131232274, sc6.M0(2131747505, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        TLRPC.User user2 = user;
+                        jec jecVar3 = jecVar2;
+                        switch (b) {
+                            case 0:
+                                if (user2 != null) {
+                                    e eVar2 = jecVar3.r1;
+                                    if (eVar2 == null) {
+                                        e S = LaunchActivity.S();
+                                        ?? obj2 = new Object();
+                                        obj2.a = true;
+                                        if (S != 0) {
+                                            Bundle bundle = new Bundle();
+                                            bundle.putLong("user_id", user2.id);
+                                            S.showAsSheet(new cv1(bundle), obj2);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    bundle2.putLong("user_id", user2.id);
+                                    eVar2.presentFragment(new cv1(bundle2));
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (user2 != null) {
+                                    e eVar3 = jecVar3.r1;
+                                    if (eVar3 == null) {
+                                        e S2 = LaunchActivity.S();
+                                        if (S2 != 0) {
+                                            ?? obj3 = new Object();
+                                            obj3.a = true;
+                                            Bundle bundle3 = new Bundle();
+                                            bundle3.putLong("user_id", user2.id);
+                                            S2.showAsSheet(new ProfileActivity(bundle3, null), obj3);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle4 = new Bundle();
+                                    bundle4.putLong("user_id", user2.id);
+                                    eVar3.presentFragment(new ProfileActivity(bundle4, null));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, false);
+                I.c0();
+                return;
+            case 12:
+                ((VideoAds) this.b).lambda$show$2((VideoAds.CloseDrawable) this.c, view);
+                return;
+            case 13:
+                ((VideoAds) this.b).lambda$show$18((TLRPC.TL_sponsoredMessage) this.c, view);
+                return;
+            case 14:
+                enc encVar = (enc) this.b;
+                Activity activity = (Activity) this.c;
+                jec jecVar3 = encVar.N;
+                if (jecVar3 != null) {
+                    jecVar3.dismiss();
+                    encVar.N = null;
+                }
+                jec jecVar4 = new jec(activity, encVar.a, new f63());
+                TLRPC.User user2 = encVar.c;
+                if (user2 != null) {
+                    j = user2.id;
                 } else {
-                    int i8 = this.q;
-                    int i9 = this.k;
-                    if (z5) {
-                        canvas2.drawRect(i7, i8, i7 + i9, i8 + this.l, ylbVar.getHeaderPaint());
-                        canvas2 = canvas;
-                    } else {
-                        canvas2 = canvas;
-                        canvas2.drawRect(i7, i8, i7 + i9, this.l + i8, ylbVar.getStripPaint());
+                    j = 0;
+                }
+                TLRPC.User user3 = encVar.d;
+                if (user3 != null) {
+                    j2 = user3.id;
+                }
+                long[] jArr = {j, j2};
+                for (int i3 = 0; i3 < 2; i3++) {
+                    jecVar4.s2.add(Long.valueOf(jArr[i3]));
+                }
+                jecVar4.g1(false, true);
+                jecVar4.t2 = new pp0((byte) 4);
+                encVar.N = jecVar4;
+                jecVar4.show();
+                return;
+            case 15:
+                boolean[] zArr2 = (boolean[]) this.b;
+                boolean z = !zArr2[0];
+                zArr2[0] = z;
+                ((bh2) this.c).c(z, true);
+                return;
+            case 16:
+                wnc wncVar = (wnc) this.b;
+                Context context2 = (Context) this.c;
+                if (context2 instanceof LaunchActivity) {
+                    if (!a.x) {
+                        enc.n((Activity) context2, wncVar.N);
+                        return;
+                    }
+                    Intent intent = new Intent(context2, LaunchActivity.class);
+                    intent.setAction("voip");
+                    context2.startActivity(intent);
+                    return;
+                }
+                return;
+            case 17:
+                nsc nscVar = (nsc) this.b;
+                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.c;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    nscVar.dismiss();
+                    hxc hxcVar = new hxc();
+                    hxcVar.l0(nftitem);
+                    S.presentFragment(hxcVar);
+                    return;
+                }
+                return;
+            case 18:
+                ((yk1) this.b).run();
+                ((um7[]) this.c)[0].dismiss();
+                return;
+            case 19:
+                bh2 bh2Var = (bh2) this.b;
+                TextView textView2 = (TextView) this.c;
+                bh2Var.c(!bh2Var.b(), true);
+                if (!bh2Var.b()) {
+                    i = 8;
+                }
+                textView2.setVisibility(i);
+                return;
+            default:
+                d51 d51Var2 = (d51) this.b;
+                int[] iArr = (int[]) this.c;
+                if (!d51Var2.R && (jm2Var = izc.d) != null) {
+                    d51Var2.setLoading(true);
+                    Context applicationContext = view.getContext().getApplicationContext();
+                    try {
+                        byte[] h = jm2Var.h();
+                        l9d l9dVar = new mb4(applicationContext, d15.c).i;
+                        d8e d8eVar = new d8e(l9dVar, (String) jm2Var.e, "/tg-wear-auth/answer", h);
+                        l9dVar.b.d(0, d8eVar);
+                        mjd.a(d8eVar, og5.f).addOnSuccessListener(new n68(jm2Var, d51Var2, iArr, (byte) 25)).addOnFailureListener(new gzc(d51Var2, (byte) 0));
+                        return;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        d51Var2.setLoading(false);
+                        return;
                     }
                 }
-            }
-            if (z && this.b != null) {
-                canvas2.save();
-                canvas2.translate(b(), c());
-                if (this.r >= 0 && (cpbVar = zlbVar.a) != null) {
-                    cpbVar.Y(canvas2, (bpb) zlbVar.getParent().getParent(), this.r);
-                }
-                this.b.d(canvas2, view);
-                canvas2.restore();
-            }
-            if (zlbVar.H) {
-                Paint linePaint = ylbVar.getLinePaint();
-                Paint linePaint2 = ylbVar.getLinePaint();
-                float strokeWidth = linePaint.getStrokeWidth() / 2.0f;
-                float strokeWidth2 = linePaint2.getStrokeWidth() / 2.0f;
-                int i10 = this.p;
-                int i11 = this.q;
-                int i12 = this.l;
-                if (i10 == 0) {
-                    float f9 = i11;
-                    float f10 = i12 + i11;
-                    if (i11 == 0) {
-                        f9 += L;
-                    }
-                    float f11 = f9;
-                    if (f10 == zlbVar.F) {
-                        f10 -= L;
-                    }
-                    float f12 = i10 + strokeWidth;
-                    canvas2.drawLine(f12, f11, f12, f10, linePaint);
-                    paint = linePaint;
-                    paint2 = linePaint2;
-                } else {
-                    paint = linePaint;
-                    float f13 = i10 - strokeWidth2;
-                    paint2 = linePaint2;
-                    canvas.drawLine(f13, i11, f13, i11 + i12, paint2);
-                }
-                int i13 = this.q;
-                int i14 = this.p;
-                int i15 = this.k;
-                if (i13 == 0) {
-                    float f14 = i14;
-                    float f15 = i15 + i14;
-                    if (i14 == 0) {
-                        f14 += L;
-                    }
-                    float f16 = f14;
-                    if (f15 == zlbVar.E) {
-                        f15 -= L;
-                    }
-                    float f17 = f15;
-                    float f18 = i13 + strokeWidth;
-                    canvas.drawLine(f16, f18, f17, f18, paint);
-                } else {
-                    float f19 = i13 - strokeWidth2;
-                    canvas.drawLine(i14, f19, i15 + i14, f19, paint2);
-                }
-                if (z2 && (i2 = this.q) == 0) {
-                    f = i2 + L;
-                } else {
-                    i2 = this.q;
-                    f = i2 - strokeWidth;
-                }
-                float f20 = f;
-                if (z2 && z3) {
-                    f2 = (i2 + this.l) - L;
-                } else {
-                    f2 = (i2 + this.l) - strokeWidth;
-                }
-                float f21 = (this.p + this.k) - strokeWidth;
-                Paint paint3 = paint;
-                canvas.drawLine(f21, f20, f21, f2, paint3);
-                int i16 = this.p;
-                if (i16 == 0 && z3) {
-                    f3 = i16 + L;
-                } else {
-                    f3 = i16 - strokeWidth;
-                }
-                if (z2 && z3) {
-                    f4 = (i16 + this.k) - L;
-                } else {
-                    f4 = (i16 + this.k) - strokeWidth;
-                }
-                float f22 = (this.q + this.l) - strokeWidth;
-                canvas.drawLine(f3, f22, f4, f22, paint3);
-                int i17 = this.p;
-                if (i17 == 0 && (i4 = this.q) == 0) {
-                    float f23 = i17 + strokeWidth;
-                    float f24 = i4 + strokeWidth;
-                    float f25 = L << 1;
-                    rectF2.set(f23, f24, f23 + f25, f25 + f24);
-                    rectF = rectF2;
-                    canvas.drawArc(rectF, -180.0f, 90.0f, false, paint3);
-                } else {
-                    rectF = rectF2;
-                }
-                if (z2 && (i3 = this.q) == 0) {
-                    float f26 = (this.p + this.k) - strokeWidth;
-                    float f27 = L << 1;
-                    float f28 = i3 + strokeWidth;
-                    rectF.set(f26 - f27, f28, f26, f27 + f28);
-                    canvas.drawArc(rectF, 0.0f, -90.0f, false, paint3);
-                }
-                int i18 = this.p;
-                if (i18 == 0 && z3) {
-                    float f29 = i18 + strokeWidth;
-                    float f30 = (this.q + this.l) - strokeWidth;
-                    float f31 = L << 1;
-                    rectF.set(f29, f30 - f31, f31 + f29, f30);
-                    canvas.drawArc(rectF, 180.0f, -90.0f, false, paint3);
-                }
-                if (z2 && z3) {
-                    float f32 = (this.p + this.k) - strokeWidth;
-                    float f33 = L << 1;
-                    float f34 = (this.q + this.l) - strokeWidth;
-                    rectF.set(f32 - f33, f34 - f33, f32, f34);
-                    canvas.drawArc(rectF, 0.0f, 90.0f, false, paint3);
-                }
-            }
-        }
-    }
-
-    public final int b() {
-        return this.p + this.g;
-    }
-
-    public final int c() {
-        return this.q + this.h;
-    }
-
-    public final void d(int r4, int r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.slb.d(int, int, boolean):void");
-    }
-
-    public final void e(rlb rlbVar) {
-        Layout layout;
-        int min;
-        this.b = rlbVar;
-        if (rlbVar != null) {
-            layout = rlbVar.a();
-        } else {
-            layout = null;
-        }
-        if (layout != null) {
-            this.e = 0;
-            this.i = 0;
-            int lineCount = layout.getLineCount();
-            for (int i = 0; i < lineCount; i++) {
-                float lineLeft = layout.getLineLeft(i);
-                if (i == 0) {
-                    min = (int) Math.ceil(lineLeft);
-                } else {
-                    min = Math.min(this.i, (int) Math.ceil(lineLeft));
-                }
-                this.i = min;
-                this.e = (int) Math.ceil(Math.max(layout.getLineWidth(i), this.e));
-            }
-            this.f = layout.getHeight();
-            return;
-        }
-        this.i = 0;
-        this.e = 0;
-        this.f = 0;
-    }
-
-    public final void f() {
-        int i = -this.i;
-        this.g = i;
-        TL_iv.pageTableCell pagetablecell = this.c;
-        boolean z = pagetablecell.align_right;
-        zlb zlbVar = this.s;
-        if (z) {
-            this.g = ((this.k - this.e) - zlbVar.w) + i;
-        } else if (pagetablecell.align_center) {
-            this.g = Math.round((this.k - this.e) / 2.0f) + i;
-        } else {
-            this.g = i + zlbVar.w;
-        }
-    }
-
-    public final void g() {
-        TL_iv.pageTableCell pagetablecell = this.c;
-        if (pagetablecell.valign_middle) {
-            this.h = (this.l - this.f) / 2;
-            return;
-        }
-        boolean z = pagetablecell.valign_bottom;
-        zlb zlbVar = this.s;
-        if (z) {
-            this.h = (this.l - this.f) - zlbVar.s;
-        } else {
-            this.h = zlbVar.r;
+                return;
         }
     }
 }

@@ -1,33 +1,40 @@
 package defpackage;
-public final class i78 implements Runnable {
-    public final byte a;
-    public final Runnable b;
-    public final long c;
 
-    public i78(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class i78 implements c37 {
+    public final m88 a;
+
+    public i78(m88 m88Var) {
+        this.a = m88Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                hm.r(runnable);
-                hm.d3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            case 1:
-                Runnable runnable2 = this.b;
-                hm.r(runnable2);
-                hm.d3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            default:
-                Runnable runnable3 = this.b;
-                hm.r(runnable3);
-                hm.d3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-        }
+    public final void H0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.L1.y1(i, i2, charSequence, z);
+    }
+
+    @Override
+    public final void T0(String str) {
+        f78 f78Var = this.a.L1;
+        f78Var.Z();
+        f78Var.V0.d(str);
+    }
+
+    @Override
+    public final void m0(TLRPC.TL_document tL_document, String str, Object obj) {
+        m88 m88Var = this.a;
+        ij.X(m88Var.m2, m88Var.l1, 1, new ku0(this, tL_document, str, obj, (byte) 13));
+    }
+
+    @Override
+    public final void s(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        m88 m88Var = this.a;
+        ij.X(m88Var.m2, m88Var.l1, 1, new l32(this, i, botInlineResult, z, (byte) 1));
+    }
+
+    @Override
+    public final Paint.FontMetricsInt w() {
+        return this.a.L1.getEditField().getPaint().getFontMetricsInt();
     }
 }

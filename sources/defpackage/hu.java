@@ -1,29 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.o;
-public final class hu implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final o b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class hu extends s65 {
+    public final mu S;
 
-    public hu(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public hu(mu muVar) {
+        super(true);
+        this.S = muVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * hm.L(51.0f)) + oVar.q0);
-                return;
+    public final boolean x0() {
+        return false;
+    }
+
+    @Override
+    public final boolean z1(int i) {
+        byte b;
+        mu muVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = muVar.s.items;
+        lu luVar = muVar.w;
+        q57 q57Var = (q57) luVar.b.get(arrayList.get((arrayList.size() - i) - 1));
+        if (q57Var.a != q57Var.b && (b = q57Var.c) == q57Var.d && b != 0) {
+            int size = luVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                q57 q57Var2 = (q57) luVar.a.get(i2);
+                if (q57Var2 != q57Var) {
+                    byte b2 = q57Var2.c;
+                    byte b3 = q57Var.c;
+                    if (b2 <= b3 && q57Var2.d >= b3) {
+                        return true;
+                    }
+                }
+            }
         }
+        return false;
     }
 }

@@ -1,208 +1,127 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class we1 extends df1 {
-    public final byte i;
-    public final boolean j;
-    public final boolean k;
-    public List o;
-    public List p;
-    public byte q;
-    public byte r;
-    public boolean s;
-    public boolean t;
-    public byte u;
-    public byte v;
-    public boolean x;
-    public long y;
-    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
-    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
-    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
-    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
-    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
-    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
-    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
-    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    public final n08 h = new n08();
-    public final ArrayList m = new ArrayList();
-    public ve1 n = new ve1(0, 4);
-    public int w = 0;
-    public final long l = 16000000;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class we1 extends FrameLayout {
+    public static final int f = 0;
+    public final s76 a;
+    public final ve1 b;
+    public Integer c;
+    public ValueAnimator d;
+    public final xe1 e;
 
-    public we1(String str, int i) {
-        byte b;
-        if ("application/x-mp4-cea-608".equals(str)) {
-            b = 2;
+    public we1(xe1 xe1Var, Activity activity) {
+        super(activity);
+        int i;
+        this.e = xe1Var;
+        xe1Var.G = this;
+        setPadding(gl.M(18.0f), gl.M(10.0f), gl.M(18.0f), gl.M(17.0f));
+        setClipChildren(false);
+        s76 s76Var = new s76(activity, null);
+        this.a = s76Var;
+        s76Var.setTextSize(1, 15.0f);
+        int i2 = pqb.F6;
+        nrb.X(s76Var, i2, null);
+        if (sc6.a0) {
+            i = 5;
         } else {
-            b = 3;
+            i = 3;
         }
-        this.i = b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        rid.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
-                        this.k = false;
-                        this.j = false;
-                    } else {
-                        this.k = true;
-                        this.j = true;
-                    }
-                } else {
-                    this.k = false;
-                    this.j = true;
-                }
-            } else {
-                this.k = true;
-                this.j = false;
+        s76Var.setGravity(i);
+        int i3 = pqb.J6;
+        nrb.G(s76Var, i3, null);
+        int i4 = pqb.K6;
+        nrb.C(s76Var, i4, null);
+        s76Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
+        ve1 ve1Var = new ve1((byte) 0, activity, this);
+        xe1Var.H = ve1Var;
+        this.b = ve1Var;
+        ve1Var.setTextSize(1, 15.0f);
+        nrb.X(ve1Var, i2, null);
+        ve1Var.setGravity(sc6.a0 ? 5 : 3);
+        nrb.G(ve1Var, i3, null);
+        nrb.C(ve1Var, i4, null);
+        ve1Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
+        addView(s76Var, que.e(-1, -2, 48));
+        addView(ve1Var, que.e(-1, -2, 48));
+        if (xe1Var.y != 0) {
+            String M0 = sc6.M0(2131752911, null);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+            int indexOf = M0.indexOf(42);
+            int lastIndexOf = M0.lastIndexOf(42);
+            if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
+                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
+                spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
+                spannableStringBuilder.setSpan(new xac("https://fragment.com", (hpb) null), indexOf, lastIndexOf - 1, 33);
             }
+            s76Var.setText(spannableStringBuilder);
+            return;
+        }
+        s76Var.setText(gl.T2(sc6.M0(2131743307, null)));
+    }
+
+    public final void a() {
+        int intValue;
+        int i;
+        float f2;
+        ve1 ve1Var = this.b;
+        if (ve1Var.getVisibility() == 0) {
+            ve1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), 1073741824), -2137483649);
+        }
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        Integer num = this.c;
+        if (num == null) {
+            intValue = getMeasuredHeight();
         } else {
-            this.k = false;
-            this.j = false;
+            intValue = num.intValue();
         }
-        l(0);
-        k();
-        this.x = true;
-        this.y = -9223372036854775807L;
-    }
-
-    @Override
-    public final p15 f() {
-        List list = this.o;
-        this.p = list;
-        list.getClass();
-        return new p15(list);
-    }
-
-    @Override
-    public final void flush() {
-        super.flush();
-        this.o = null;
-        this.p = null;
-        l(0);
-        this.r = (byte) 4;
-        this.n.h = (byte) 4;
-        k();
-        this.s = false;
-        this.t = false;
-        this.u = (byte) 0;
-        this.v = (byte) 0;
-        this.w = 0;
-        this.x = true;
-        this.y = -9223372036854775807L;
-    }
-
-    @Override
-    public final void g(defpackage.bf1 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we1.g(bf1):void");
-    }
-
-    @Override
-    public final String getName() {
-        return "Cea608Decoder";
-    }
-
-    @Override
-    public final phb c() {
-        phb phbVar;
-        phb c = super.c();
-        if (c != null) {
-            return c;
+        final int i2 = intValue;
+        int M = gl.M(27.0f);
+        s76 s76Var = this.a;
+        int height = s76Var.getHeight() + M;
+        if (ve1Var.getVisibility() == 0 && !TextUtils.isEmpty(ve1Var.getText())) {
+            i = gl.M(8.0f) + ve1Var.getMeasuredHeight();
+        } else {
+            i = 0;
         }
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.y;
-            if (j2 != -9223372036854775807L && this.e - j2 >= j && (phbVar = (phb) this.b.pollFirst()) != null) {
-                this.o = Collections.EMPTY_LIST;
-                this.y = -9223372036854775807L;
-                p15 f = f();
-                long j3 = this.e;
-                phbVar.timeUs = j3;
-                phbVar.a = f;
-                phbVar.b = j3;
-                return phbVar;
+        final int i3 = height + i;
+        final float translationY = s76Var.getTranslationY();
+        if (ve1Var.getVisibility() == 0 && !TextUtils.isEmpty(ve1Var.getText())) {
+            f2 = gl.M(8.0f) + ve1Var.getMeasuredHeight();
+        } else {
+            f2 = 0.0f;
+        }
+        final float f3 = f2;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                we1 we1Var = we1.this;
+                we1Var.a.setTranslationY(gl.S1(translationY, f3, floatValue));
+                we1Var.c = Integer.valueOf(gl.V1(floatValue, i2, i3));
+                we1Var.requestLayout();
             }
-            return null;
-        }
-        return null;
+        });
+        this.d.setDuration(200L);
+        this.d.setInterpolator(t43.h);
+        this.d.start();
     }
 
     @Override
-    public final boolean i() {
-        if (this.o != this.p) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        Integer num = this.c;
+        if (num != null) {
+            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), 1073741824);
         }
-        return false;
-    }
-
-    public final ArrayList j() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        ArrayList arrayList2 = new ArrayList(size);
-        int i = 2;
-        for (int i2 = 0; i2 < size; i2++) {
-            t53 c = ((ve1) arrayList.get(i2)).c(Integer.MIN_VALUE);
-            arrayList2.add(c);
-            if (c != null) {
-                i = Math.min(i, c.i);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            t53 t53Var = (t53) arrayList2.get(i3);
-            if (t53Var != null) {
-                if (t53Var.i != i) {
-                    t53Var = ((ve1) arrayList.get(i3)).c(i);
-                    t53Var.getClass();
-                }
-                arrayList3.add(t53Var);
-            }
-        }
-        return arrayList3;
-    }
-
-    public final void k() {
-        ve1 ve1Var = this.n;
-        ve1Var.g = this.q;
-        ve1Var.a.clear();
-        ve1Var.b.clear();
-        ve1Var.c.setLength(0);
-        ve1Var.d = 15;
-        ve1Var.e = 0;
-        ve1Var.f = 0;
-        ArrayList arrayList = this.m;
-        arrayList.clear();
-        arrayList.add(this.n);
-    }
-
-    public final void l(int i) {
-        byte b = this.q;
-        if (b != i) {
-            this.q = i;
-            if (i == 3) {
-                int i2 = 0;
-                while (true) {
-                    ArrayList arrayList = this.m;
-                    if (i2 < arrayList.size()) {
-                        ((ve1) arrayList.get(i2)).g = i;
-                        i2++;
-                    } else {
-                        return;
-                    }
-                }
-            } else {
-                k();
-                if (b != 3 && i != 1 && i != 0) {
-                    return;
-                }
-                this.o = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    @Override
-    public final void release() {
+        super.onMeasure(i, i2);
     }
 }

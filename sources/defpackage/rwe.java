@@ -1,52 +1,36 @@
 package defpackage;
-public abstract class rwe {
-    public static Integer a(String str) {
-        if (str != null) {
-            switch (str.hashCode()) {
-                case -1118317585:
-                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
-                        return 3;
-                    }
-                    return null;
-                case -962896020:
-                    if (str.equals("REPEAT_SINGLE")) {
-                        return 2;
-                    }
-                    return null;
-                case 1645938909:
-                    if (str.equals("REPEAT_ALL")) {
-                        return 1;
-                    }
-                    return null;
-                case 1645952171:
-                    if (str.equals("REPEAT_OFF")) {
-                        return 0;
-                    }
-                    return null;
-                default:
-                    return null;
-            }
-        }
-        return null;
-    }
 
-    public static String b(Integer num) {
-        if (num != null) {
-            int intValue = num.intValue();
-            if (intValue != 0) {
-                if (intValue != 1) {
-                    if (intValue != 2) {
-                        if (intValue != 3) {
-                            return null;
-                        }
-                        return "REPEAT_ALL_AND_SHUFFLE";
-                    }
-                    return "REPEAT_SINGLE";
-                }
-                return "REPEAT_ALL";
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class rwe {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((p4c) obj).a.g.t;
+            if (lh7.m(str2)) {
+                return "video/mp4";
             }
-            return "REPEAT_OFF";
+            if (lh7.i(str2)) {
+                z = true;
+            } else if (lh7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        return null;
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

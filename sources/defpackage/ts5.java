@@ -1,15 +1,22 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-public interface ts5 {
-    void G(lq6 lq6Var, qhc qhcVar, boolean z, int i, boolean z2, long j);
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class ts5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final x8c a;
 
-    int getClassGuid();
+    public ts5(x8c x8cVar) {
+        this.a = x8cVar;
+    }
 
-    View getFragmentView();
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
+    }
 
-    Activity getParentActivity();
+    public final String toString() {
+        return this.a.toString();
+    }
 
-    boolean x();
+    @Override
+    public final void run() {
+    }
 }

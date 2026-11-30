@@ -1,69 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.view.Surface;
-public final class oh8 extends Surface {
-    public static int d;
-    public static boolean e;
-    public final boolean a;
-    public final nh8 b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class oh8 extends Drawable {
+    public final Paint a;
+    public final int b;
     public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public oh8(nh8 nh8Var, SurfaceTexture surfaceTexture, boolean z) {
-        super(surfaceTexture);
-        this.b = nh8Var;
-        this.a = z;
+    public oh8(int i) {
+        this.b = gl.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public static int a(Context context) {
-        boolean z;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
-                z = false;
-            } else {
-                z = are.b("EGL_EXT_protected_content");
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
             }
-            if (!z) {
-                return 0;
-            }
-            if (are.b("EGL_KHR_surfaceless_context")) {
-                return 1;
-            }
-            return 2;
-        } catch (zz4 e2) {
-            rid.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
-            return 0;
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
-    }
-
-    public static synchronized boolean b(Context context) {
-        boolean z;
-        synchronized (oh8.class) {
-            z = true;
-            if (!e) {
-                d = a(context);
-                e = true;
-            }
-            if (d == 0) {
-                z = false;
-            }
-        }
-        return z;
     }
 
     @Override
-    public final void release() {
-        super.release();
-        synchronized (this.b) {
-            if (!this.c) {
-                nh8 nh8Var = this.b;
-                nh8Var.b.getClass();
-                nh8Var.b.sendEmptyMessage(2);
-                this.c = true;
-            }
-        }
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oh8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

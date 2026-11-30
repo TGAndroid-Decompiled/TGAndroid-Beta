@@ -1,20 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-public final class dfb extends ok5 {
-    public final lfb a;
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class dfb {
+    public abstract void a(Canvas canvas, float f);
 
-    public dfb(lfb lfbVar, Context context) {
-        super(context);
-        this.a = lfbVar;
-    }
+    public abstract void b(boolean z);
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        c40 c40Var = this.a.G0;
-        if (c40Var != null) {
-            c40Var.m();
-        }
-    }
+    public abstract void c(View view);
 }

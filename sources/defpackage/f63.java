@@ -1,40 +1,54 @@
 package defpackage;
-public final class f63 implements Runnable {
-    public final byte a;
-    public final l63 b;
 
-    public f63(l63 l63Var, byte b) {
-        this.a = b;
-        this.b = l63Var;
+import android.util.SparseIntArray;
+public final class f63 extends g63 {
+    public final byte g;
+
+    public f63() {
+        this.g = (byte) 0;
+        this.b.put(pqb.d6, -14537933);
+        this.b.put(pqb.h5, -14537933);
+        this.b.put(pqb.a7, -13616313);
+        this.b.put(pqb.e7, -14142917);
+        this.b.put(pqb.f7, -8090220);
+        this.b.put(pqb.Ti, -14142917);
+        this.b.put(pqb.G8, -13616313);
+        this.b.put(pqb.H8, -14733761);
+        this.b.put(pqb.F8, -1);
+        this.b.put(pqb.E8, -1);
+        this.b.put(pqb.wj, -231982259);
+        this.b.put(pqb.v6, -11683585);
+        this.b.put(pqb.u6, -10637330);
+        this.b.put(pqb.W6, -12692893);
+        this.b.put(pqb.i7, -15033089);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        l63 l63Var = this.b;
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
         switch (b) {
-            case 0:
-                l63Var.a.invalidate();
+            case 1:
+                sparseIntArray.put(pqb.d7, 352321535);
+                return;
+            case 2:
+                sparseIntArray.append(pqb.h5, -14671840);
+                return;
+            case 3:
+                int i = pqb.a7;
+                int i2 = pqb.h5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(pqb.d7, -15264235);
+                sparseIntArray.put(pqb.Oe, pqb.p1(0.45f, -1));
+                sparseIntArray.put(pqb.i5, 352321535);
+                sparseIntArray.put(pqb.zf, h(i2));
                 return;
             default:
-                su suVar = l63Var.c;
-                if (suVar.getParent() != null) {
-                    if (l63Var.d) {
-                        hm.B2(suVar);
-                    } else {
-                        try {
-                            l63Var.b.removeView(suVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    aj8 aj8Var = l63Var.q;
-                    if (aj8Var != null) {
-                        aj8Var.run();
-                        return;
-                    }
-                    return;
-                }
                 return;
         }
+    }
+
+    public f63(byte b) {
+        this.g = b;
     }
 }

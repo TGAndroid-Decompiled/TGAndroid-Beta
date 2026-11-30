@@ -1,23 +1,16 @@
 package defpackage;
-public abstract class yib extends gy2 implements ut4 {
-    private final int arity;
+public final class yib {
+    public int a;
+    public float b;
+    public float c;
 
-    public yib(int i, fy2 fy2Var) {
-        super(fy2Var);
-        this.arity = i;
+    public yib(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            kb9.a.getClass();
-            return lb9.a(this);
-        }
-        return super.toString();
+    public final Object clone() {
+        return new yib(this.b, this.c, this.a);
     }
 }

@@ -1,9 +1,18 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.PopupWindow;
-public abstract class m96 {
-    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
-        return popupWindow.getMaxAvailableHeight(view, i, z);
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class m96 extends xnb {
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setContentDescription(getTextView().getText());
+        setContentDescription(getTextView().getText());
     }
 }

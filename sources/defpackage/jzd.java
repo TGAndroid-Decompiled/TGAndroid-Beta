@@ -1,18 +1,24 @@
 package defpackage;
 
-import java.io.Closeable;
-public abstract class jzd {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                une.a(th, th2);
-            }
-        }
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class jzd extends c4 {
+    public static final Parcelable.Creator<jzd> CREATOR = new exd((byte) 8);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public jzd(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.k(parcel, 3, this.b, i);
+        a1f.s(parcel, r);
     }
 }

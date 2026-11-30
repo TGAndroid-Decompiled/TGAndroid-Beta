@@ -1,17 +1,15 @@
 package defpackage;
-public final class iqd implements et7 {
-    public static final iqd a = new Object();
-
+public final class iqd {
     static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+        int i = pmd.a;
+        Class cls = imd.a;
+        if (cls != null) {
+            try {
+                pmd pmdVar = (pmd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw new ClassCastException();
+        int i2 = pmd.a;
     }
 }

@@ -1,18 +1,18 @@
 package defpackage;
 
-import java.util.List;
-public interface h94 {
-    h94 a();
+import java.util.HashMap;
+public final class h94 extends xu9 {
+    public final HashMap e = new HashMap();
 
-    int b(i94 i94Var, v21 v21Var);
+    @Override
+    public final uu9 h(Object obj) {
+        return (uu9) this.e.get(obj);
+    }
 
-    boolean c(i94 i94Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(j94 j94Var);
-
-    void release();
+    @Override
+    public final Object i(Object obj) {
+        Object i = super.i(obj);
+        this.e.remove(obj);
+        return i;
+    }
 }

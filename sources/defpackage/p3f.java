@@ -1,15 +1,16 @@
 package defpackage;
 public abstract class p3f {
-    public static final t3f a;
-    public static final t3f b;
-
-    static {
-        t3f t3fVar = null;
-        try {
-            t3fVar = (t3f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static long a(b08 b08Var, int i, int i2) {
+        b08Var.N(i);
+        if (b08Var.a() >= 5) {
+            int m = b08Var.m();
+            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && b08Var.A() >= 7 && b08Var.a() >= 7 && (b08Var.A() & 16) == 16) {
+                byte[] bArr = new byte[6];
+                b08Var.k(0, 6, bArr);
+                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
+            }
+            return -9223372036854775807L;
         }
-        a = t3fVar;
-        b = new Object();
+        return -9223372036854775807L;
     }
 }

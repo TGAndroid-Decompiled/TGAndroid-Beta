@@ -1,17 +1,19 @@
 package defpackage;
-public final class ard implements et7 {
-    public static final ard a = new Object();
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+import java.util.concurrent.Executor;
+public final class ard {
+    public static final ard d = new ard();
+    public final Runnable a;
+    public final Executor b;
+    public ard c;
+
+    public ard() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ard(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

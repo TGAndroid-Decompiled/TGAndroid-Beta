@@ -1,97 +1,80 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ya9 extends r4 {
-    public final byte d = 1;
-    public final Object e;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class ya9 implements Iterator {
+    public int a;
+    public Object b;
+    public final za9 c;
 
     public ya9(za9 za9Var) {
-        this.e = za9Var;
+        this.c = za9Var;
+        this.a = za9Var.b.size();
     }
 
     @Override
-    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        boolean z;
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
-        switch (b) {
-            case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                za9 za9Var = (za9) obj;
-                boolean e = za9Var.e();
-                RecyclerView recyclerView = za9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    return;
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
                 }
-                return;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(hlc.class.getName());
-                hlc hlcVar = (hlc) obj;
-                bx7 bx7Var = hlcVar.e;
-                if (bx7Var != null && bx7Var.b() > 1) {
-                    z = true;
-                } else {
-                    z = false;
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
                 }
-                accessibilityNodeInfo.setScrollable(z);
-                if (hlcVar.canScrollHorizontally(1)) {
-                    v4Var.a(4096);
-                }
-                if (hlcVar.canScrollHorizontally(-1)) {
-                    v4Var.a(8192);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                za9 za9Var = (za9) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                boolean e = za9Var.e();
-                RecyclerView recyclerView = za9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    vi2 vi2Var = recyclerView.getLayoutManager().b.b;
-                }
-                return false;
-            default:
-                hlc hlcVar = (hlc) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                if (i != 4096) {
-                    if (i == 8192 && hlcVar.canScrollHorizontally(-1)) {
-                        hlcVar.setCurrentItem(hlcVar.f - 1);
-                        return true;
+            }
+            if (obj == null) {
+                za9 za9Var = this.c;
+                if (za9Var.a) {
+                    ArrayList arrayList2 = za9Var.b;
+                    ArrayList arrayList3 = za9Var.d;
+                    ArrayList arrayList4 = za9Var.c;
+                    if (za9Var.e) {
+                        za9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
                     }
-                } else if (hlcVar.canScrollHorizontally(1)) {
-                    hlcVar.setCurrentItem(hlcVar.f + 1);
-                    return true;
                 }
-                return false;
+            }
         }
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
+            }
+            return false;
+        }
+        return true;
     }
 
-    public ya9(hlc hlcVar) {
-        this.e = hlcVar;
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        kr5.n();
+        return null;
     }
 }

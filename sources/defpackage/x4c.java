@@ -1,34 +1,18 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class x4c {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class x4c extends ShapeDrawable.ShaderFactory {
+    public final nm5 a;
 
-    public x4c(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    public x4c(nm5 nm5Var) {
+        this.a = nm5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && x4c.class == obj.getClass()) {
-                x4c x4cVar = (x4c) obj;
-                if (this.a == x4cVar.a && this.c == x4cVar.c && this.d == x4cVar.d && Arrays.equals(this.b, x4cVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override
+    public final Shader resize(int i, int i2) {
+        nm5 nm5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, nm5Var.a, nm5Var.b, Shader.TileMode.CLAMP);
     }
 }

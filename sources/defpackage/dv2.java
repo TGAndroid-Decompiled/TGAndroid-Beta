@@ -1,75 +1,152 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.util.SparseArray;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class dv2 extends d6 {
-    public final hv2 a;
+import org.telegram.ui.LaunchActivity;
+public final class dv2 implements RequestDelegate {
+    public final byte a = 1;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Serializable f;
+    public final Object g;
+    public final Serializable h;
+    public final Serializable i;
+    public final Object j;
+    public final Object k;
+    public final Object l;
+    public final Cloneable m;
 
-    public dv2(hv2 hv2Var) {
-        this.a = hv2Var;
+    public dv2(uv2 uv2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
+        this.d = uv2Var;
+        this.e = hashMap;
+        this.j = sparseArray;
+        this.k = zArr;
+        this.f = hashMap2;
+        this.l = tL_contacts_importContacts;
+        this.c = i;
+        this.g = hashMap3;
+        this.b = z;
+        this.h = hashMap4;
+        this.m = arrayList;
+        this.i = hashMap5;
     }
 
     @Override
-    public final void b(int i) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        uv2 uv2Var;
+        int i;
         boolean z;
         int i2;
-        int i3;
-        hv2 hv2Var = this.a;
-        if (i == -1) {
-            hv2Var.finishFragment();
-        } else if (i == 1 && hv2Var.b.getText().length() != 0) {
-            TLRPC.User Y1 = hv2Var.getMessagesController().Y1(Long.valueOf(hv2Var.I));
-            TLRPC.UserFull Z1 = hv2Var.getMessagesController().Z1(hv2Var.I);
-            Y1.first_name = hv2Var.b.getText().toString();
-            Y1.last_name = hv2Var.c.getText().toString();
-            Y1.contact = true;
-            TLRPC.TL_textWithEntities textWithEntities = hv2Var.d.getTextWithEntities();
-            hv2Var.getMessagesController().j4(Y1, false, false);
-            rw2 contactsController = hv2Var.getContactsController();
-            if (hv2Var.L && hv2Var.Y) {
-                z = true;
-            } else {
-                z = false;
-            }
-            contactsController.getClass();
-            TLRPC.TL_contacts_addContact tL_contacts_addContact = new TLRPC.TL_contacts_addContact();
-            tL_contacts_addContact.id = contactsController.getMessagesController().r1(Y1);
-            tL_contacts_addContact.first_name = Y1.first_name;
-            tL_contacts_addContact.last_name = Y1.last_name;
-            String str = Y1.phone;
-            tL_contacts_addContact.phone = str;
-            tL_contacts_addContact.add_phone_privacy_exception = z;
-            if (str == null) {
-                tL_contacts_addContact.phone = "";
-            } else if (str.length() > 0 && !tL_contacts_addContact.phone.startsWith("+")) {
-                tL_contacts_addContact.phone = "+" + tL_contacts_addContact.phone;
-            }
-            if (textWithEntities != null) {
-                tL_contacts_addContact.flags |= 2;
-                tL_contacts_addContact.note = textWithEntities;
-            }
-            contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new qm(contactsController, Y1, (byte) 27), 6);
-            i2 = ((e) hv2Var).currentAccount;
-            ye7.t1(i2).X3.edit().putInt("dialog_bar_vis3" + hv2Var.I, 3).commit();
-            hv2Var.getNotificationCenter().k(2, 1);
-            hv2Var.getNotificationCenter().k(op7.Q0, Long.valueOf(hv2Var.I));
-            if (Z1 != null) {
-                if (textWithEntities != null && textWithEntities.text.length() > 0) {
-                    Z1.flags2 |= 4194304;
-                    Z1.note = textWithEntities;
+        switch (this.a) {
+            case 0:
+                uv2 uv2Var2 = (uv2) this.d;
+                HashMap hashMap = (HashMap) this.e;
+                SparseArray sparseArray = (SparseArray) this.j;
+                boolean[] zArr = (boolean[]) this.k;
+                HashMap hashMap2 = (HashMap) this.f;
+                int i3 = this.c;
+                HashMap hashMap3 = (HashMap) this.g;
+                boolean z2 = this.b;
+                HashMap hashMap4 = (HashMap) this.h;
+                ArrayList arrayList = (ArrayList) this.m;
+                HashMap hashMap5 = (HashMap) this.i;
+                boolean z3 = true;
+                uv2Var2.n0++;
+                if (tL_error == null) {
+                    if (g11.a) {
+                        yc4.b("contacts imported");
+                    }
+                    TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
+                    if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
+                        int i4 = 0;
+                        while (i4 < tL_contacts_importedContacts.retry_contacts.size()) {
+                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i4).longValue()));
+                            i4++;
+                            z3 = z3;
+                        }
+                        z = z3;
+                        i2 = 0;
+                        zArr[0] = z;
+                        if (g11.a) {
+                            yc4.b("result has retry contacts");
+                        }
+                    } else {
+                        z = true;
+                        i2 = 0;
+                    }
+                    for (int i5 = i2; i5 < tL_contacts_importedContacts.popular_invites.size(); i5++) {
+                        TLRPC.TL_popularContact tL_popularContact = tL_contacts_importedContacts.popular_invites.get(i5);
+                        rv2 rv2Var = (rv2) hashMap2.get(sparseArray.get((int) tL_popularContact.client_id));
+                        if (rv2Var != null) {
+                            rv2Var.l = tL_popularContact.importers;
+                        }
+                    }
+                    boolean z4 = z;
+                    uv2Var2.getMessagesStorage().n1(tL_contacts_importedContacts.users, null, z4, z4);
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i6 = i2; i6 < tL_contacts_importedContacts.imported.size(); i6++) {
+                        TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i6).user_id;
+                        arrayList2.add(tL_contact);
+                    }
+                    uv2Var = uv2Var2;
+                    gl.d3(new jv2((byte) 0, 2, arrayList2, uv2Var, tL_contacts_importedContacts.users));
+                    i = i2;
                 } else {
-                    Z1.flags2 &= -4194305;
-                    Z1.note = null;
+                    uv2Var = uv2Var2;
+                    int i7 = 0;
+                    int i8 = 0;
+                    for (TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.l; i8 < tL_contacts_importContacts.contacts.size(); tL_contacts_importContacts = tL_contacts_importContacts) {
+                        hashMap.remove(sparseArray.get((int) tL_contacts_importContacts.contacts.get(i8).client_id));
+                        i8++;
+                        i7 = i7;
+                    }
+                    i = i7;
+                    zArr[i] = true;
+                    if (g11.a) {
+                        ck9.s(tL_error.text, new StringBuilder("import contacts error "));
+                    }
                 }
-                i3 = ((e) hv2Var).currentAccount;
-                nh7.a0(i3).l2(Z1, true);
-                hv2Var.getNotificationCenter().k(op7.E0, Long.valueOf(Z1.id), Z1);
-            }
-            hv2Var.finishFragment();
-            gv2 gv2Var = hv2Var.P;
-            if (gv2Var != null) {
-                gv2Var.a();
-            }
+                if (uv2Var.n0 == i3) {
+                    if (!hashMap.isEmpty()) {
+                        boolean z5 = i;
+                        uv2Var.getMessagesStorage().a1(hashMap, z5, z5);
+                    }
+                    Utilities.d.c(new rr6(uv2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
+                    return;
+                }
+                return;
+            default:
+                int i9 = this.c;
+                Bundle bundle = (Bundle) this.m;
+                String str = LaunchActivity.C1;
+                gl.d3(new l16((LaunchActivity) this.d, (sh5) this.e, tLObject, this.b, (Long) this.f, (m01) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i9, bundle));
+                return;
         }
+    }
+
+    public dv2(LaunchActivity launchActivity, sh5 sh5Var, boolean z, Long l, m01 m01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.d = launchActivity;
+        this.e = sh5Var;
+        this.b = z;
+        this.f = l;
+        this.g = m01Var;
+        this.h = l2;
+        this.i = num;
+        this.j = num2;
+        this.k = bArr;
+        this.l = eVar;
+        this.c = i;
+        this.m = bundle;
     }
 }

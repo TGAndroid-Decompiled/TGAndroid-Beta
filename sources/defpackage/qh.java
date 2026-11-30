@@ -1,47 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-public final class qh implements fe {
-    public final byte a;
-    public final Context b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class qh extends de0 {
+    final Path H;
 
-    public qh(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public qh(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 1:
-                m11.u(context, f21.g);
-                return;
-            case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    return;
-                } catch (Exception unused2) {
-                    return;
-                }
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(gl.M(54.0f), gl.M(53.0f), gl.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public enum lxb extends szb {
+public enum lxb extends izb {
     public lxb() {
-        super("ScriptDataEndTagOpen", 17);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.o()) {
-            cxbVar.d(false);
-            cxbVar.c = szb.I;
-            return;
-        }
-        cxbVar.h("</");
-        cxbVar.c = szb.f;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        izb.b(swbVar, kk1Var, izb.L);
     }
 }

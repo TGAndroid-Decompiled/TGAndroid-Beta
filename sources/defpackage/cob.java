@@ -1,37 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-public final class cob extends n86 {
-    public final byte M;
-    public final dob N;
-
-    public cob(dob dobVar, Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.M = b;
-        this.N = dobVar;
-    }
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class cob extends MetricAffectingSpan {
+    public TextPaint a;
 
     @Override
-    public final int c() {
-        byte b = this.M;
-        dob dobVar = this.N;
-        switch (b) {
-            case 0:
-                return dobVar.a(super.c());
-            default:
-                return dobVar.a(super.c());
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
     }
 
     @Override
-    public final int d(int i) {
-        byte b = this.M;
-        dob dobVar = this.N;
-        switch (b) {
-            case 0:
-                return dobVar.a(i);
-            default:
-                return dobVar.a(i);
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
     }
 }

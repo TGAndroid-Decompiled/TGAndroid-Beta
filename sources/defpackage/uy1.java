@@ -1,16 +1,89 @@
 package defpackage;
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uy1 implements View.OnKeyListener {
-    public final ChatActivityEnterView a;
+public final class uy1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final byte b;
+    public final FrameLayout c;
 
-    public uy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public uy1(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
-    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        int i3 = 0;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.p3 = 0;
+                }
+                chatActivityEnterView.W0 = null;
+                chatActivityEnterView.w2.setTranslationY(0.0f);
+                chatActivityEnterView.w2.setVisibility(8);
+                chatActivityEnterView.z4.e();
+                az1 az1Var = chatActivityEnterView.O3;
+                if (az1Var != null) {
+                    az1Var.o(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                return;
+            case 1:
+                p14 p14Var = (p14) frameLayout;
+                rm8 rm8Var = p14Var.r;
+                if (b2 == 1) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                rm8Var.setVisibility(i);
+                TextView textView = p14Var.h;
+                if (b2 == 2) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                textView.setVisibility(i2);
+                TextView textView2 = p14Var.n;
+                if (b2 != 3) {
+                    i3 = 8;
+                }
+                textView2.setVisibility(i3);
+                return;
+            default:
+                xc5 xc5Var = (xc5) frameLayout;
+                if (!xc5Var.c()) {
+                    xc5Var.b(b2);
+                }
+                xc5Var.e0 = null;
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                p14 p14Var = (p14) this.c;
+                p14Var.r.setVisibility(0);
+                p14Var.h.setVisibility(0);
+                p14Var.n.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

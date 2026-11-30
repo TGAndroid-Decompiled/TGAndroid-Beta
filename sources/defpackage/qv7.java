@@ -1,40 +1,61 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qv7 implements Runnable {
-    public final byte a;
-    public final tv7 b;
+import java.util.Calendar;
+import java.util.Locale;
+public final class qv7 {
+    public int a;
+    public int b;
 
-    public qv7(tv7 tv7Var, byte b) {
-        this.a = b;
-        this.b = tv7Var;
+    public qv7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        tv7 tv7Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = tv7Var.r1;
-                editTextBoldCursor.requestFocus();
-                hm.E3(editTextBoldCursor);
-                return;
-            case 1:
-                eua euaVar = tv7Var.n1;
-                if (euaVar != null) {
-                    euaVar.run();
+    public static String a(int i) {
+        String str;
+        String str2;
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        sc6 D0 = sc6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = sc6.c0;
+                    if (z) {
+                        str = "HH:mm";
+                    } else {
+                        str = "h:mm a";
+                    }
+                    if (z) {
+                        str2 = "HH:mm";
+                    } else {
+                        str2 = "h:mm a";
+                    }
+                    D0.c = sc6.k(str, str2, locale);
                 }
-                tv7Var.dismiss();
-                return;
-            default:
-                int i = tv7Var.a;
-                String str = tv7Var.l1.slug;
-                HashMap hashMap = av7.a;
-                nh7 a0 = nh7.a0(i);
-                a0.a.c(new sa7(a0, str, (byte) 24));
-                return;
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        if (i > 1440) {
+            return sc6.a0(null, null, 2131752721, format);
+        }
+        return format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

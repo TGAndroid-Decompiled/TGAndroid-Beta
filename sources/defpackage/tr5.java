@@ -1,29 +1,37 @@
 package defpackage;
-public final class tr5 implements Runnable {
-    public final byte a;
-    public final wr5 b;
 
-    public tr5(wr5 wr5Var, byte b) {
-        this.a = b;
-        this.b = wr5Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
+public final class tr5 extends de0 {
+    public final he1 H;
+    public final Paint I;
+    public final r J;
+
+    public tr5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new he1();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wr5 wr5Var = this.b;
-        switch (b) {
-            case 0:
-                v11 v11Var = wr5Var.A;
-                if (v11Var != null) {
-                    wr5Var.a.g(v11Var);
-                    wr5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                wr5Var.a(null, true, null);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.J.o0) {
+            return;
         }
+        float min = Math.min(getWidth(), getHeight()) * 0.5f;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.I);
+        rectF.inset(gl.M(1.0f), gl.M(1.0f));
+        int width = getWidth();
+        he1 he1Var = this.H;
+        he1Var.f = width;
+        he1Var.a(min, canvas, rectF, null);
+        invalidate();
     }
 }

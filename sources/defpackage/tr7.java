@@ -1,15 +1,45 @@
 package defpackage;
 
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class tr7 extends hd3 {
-    public final NotificationsCustomSettingsActivity F;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
+public final class tr7 {
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
 
-    public tr7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.F = notificationsCustomSettingsActivity;
-    }
-
-    @Override
-    public final void P(xa9 xa9Var) {
-        this.F.a.invalidate();
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
+        }
+        TLRPC.Document document = this.e;
+        if (document != null) {
+            String str = document.file_name_fixed;
+            String B = tc4.B(document);
+            if (B != null) {
+                String lowerCase = B.toLowerCase();
+                if (!str.endsWith(lowerCase)) {
+                    str = me4.y(str, ".", lowerCase);
+                }
+                File file = new File(gl.E0(), str);
+                if (!file.exists()) {
+                    try {
+                        tc4.H(i);
+                        gl.E(tc4.J(this.e), file);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+                return Uri.fromFile(file);
+            }
+            return null;
+        }
+        return null;
     }
 }

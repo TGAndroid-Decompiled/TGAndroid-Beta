@@ -1,106 +1,111 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class wi7 {
-    public final AtomicInteger b = new AtomicInteger(0);
-    public final AtomicBoolean c = new AtomicBoolean(false);
-    public final bj4 a = new bj4((byte) 13);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class wi7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final lm f;
 
-    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
-        boolean z;
-        if (this.b.get() > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        hze.k(z);
-        if (cancellationToken.isCancellationRequested()) {
-            return Tasks.forCanceled();
-        }
-        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        Executor executor2 = new Executor() {
-            @Override
-            public final void execute(Runnable runnable) {
-                try {
-                    executor.execute(runnable);
-                } catch (RuntimeException e) {
-                    if (cancellationToken.isCancellationRequested()) {
-                        cancellationTokenSource.cancel();
-                    } else {
-                        taskCompletionSource.setException(e);
-                    }
-                    throw e;
-                }
-            }
-        };
-        this.a.L(new Runnable() {
-            @Override
-            public final void run() {
-                Callable callable2 = callable;
-                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
-                wi7 wi7Var = wi7.this;
-                AtomicBoolean atomicBoolean = wi7Var.c;
-                CancellationToken cancellationToken2 = cancellationToken;
-                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
-                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
-                try {
-                    if (isCancellationRequested) {
-                        cancellationTokenSource2.cancel();
-                        return;
-                    }
-                    try {
-                        if (!atomicBoolean.get()) {
-                            wi7Var.b();
-                            atomicBoolean.set(true);
-                        }
-                        if (cancellationToken2.isCancellationRequested()) {
-                            cancellationTokenSource2.cancel();
-                            return;
-                        }
-                        Object call = callable2.call();
-                        if (cancellationToken2.isCancellationRequested()) {
-                            cancellationTokenSource2.cancel();
-                        } else {
-                            taskCompletionSource2.setResult(call);
-                        }
-                    } catch (RuntimeException e) {
-                        throw new oi7("Internal error has occurred when executing ML Kit tasks", e);
-                    }
-                } catch (Exception e2) {
-                    if (cancellationToken2.isCancellationRequested()) {
-                        cancellationTokenSource2.cancel();
-                    } else {
-                        taskCompletionSource2.setException(e2);
-                    }
-                }
-            }
-        }, executor2);
-        return taskCompletionSource.getTask();
+    public wi7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new lm(new vi7(this, (byte) 0), 320L, t43.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(gl.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-gl.O(3.75f), -gl.O(5.4166f));
+        path.lineTo(gl.O(3.75f), 0.0f);
+        path.lineTo(-gl.O(3.75f), gl.O(5.4166f));
+        path.close();
     }
 
-    public abstract void b();
-
-    public abstract void c();
-
-    public final void d(Executor executor) {
-        boolean z;
-        if (this.b.get() > 0) {
-            z = true;
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = gl.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = gl.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = gl.O(10.66f);
+        RectF rectF = gl.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, gl.O(8.33f), gl.O(8.33f), paint);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas.saveLayerAlpha(rectF, 255, 31);
         } else {
-            z = false;
+            canvas.save();
         }
-        hze.k(z);
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.a.L(new ttd(this, taskCompletionSource, (byte) 19), executor);
-        taskCompletionSource.getTask();
+        canvas.save();
+        canvas.translate(gl.O(1.0f) + centerX, centerY - gl.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (i > 0) {
+            if (this.e) {
+                canvas2 = canvas;
+                canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), dp1.e(16.66f, d, centerX - gl.O(8.33f)), dp1.e(16.66f, d, centerY - gl.O(8.33f)), paint2);
+                canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), dp1.e(16.66f, d, centerX - gl.O(8.33f)), dp1.e(16.66f, d, centerY - gl.O(8.33f)), paint);
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint2);
+                canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint);
+            }
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

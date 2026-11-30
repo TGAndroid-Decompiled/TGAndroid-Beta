@@ -1,10 +1,17 @@
 package defpackage;
+public final class kne implements us7 {
+    public static final kne a = new Object();
 
-import android.text.InputFilter;
-public abstract class kne {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)));
+    }
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

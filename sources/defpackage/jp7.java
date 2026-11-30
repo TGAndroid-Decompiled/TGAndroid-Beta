@@ -1,10 +1,9 @@
 package defpackage;
-public final class jp7 {
-    public final int a;
-    public final Object[] b;
 
-    public jp7(int i, Object[] objArr) {
-        this.a = i;
-        this.b = objArr;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
+public abstract class jp7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
     }
 }

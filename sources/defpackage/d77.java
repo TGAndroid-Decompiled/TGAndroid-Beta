@@ -1,33 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-public final class d77 implements Runnable {
-    public final byte a;
-    public final n77 b;
-    public final Context c;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+public final class d77 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    public d77(n77 n77Var, Context context, byte b) {
-        this.a = b;
-        this.b = n77Var;
-        this.c = context;
+    public d77(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Context context = this.c;
-        n77 n77Var = this.b;
-        switch (b) {
-            case 0:
-                n77Var.d0.a(false);
-                hm.c3(new d77(n77Var, context, (byte) 1));
-                return;
-            default:
-                if (hm.C1(context)) {
-                    new jn8(43, n77Var.d0.G, context).show();
-                    return;
-                }
-                return;
+    public final CharSequence a(Context context, kqb kqbVar) {
+        int M;
+        int M2;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && gl.p == this.d) {
+            if (this.b != pqb.v0(i, kqbVar)) {
+                Drawable drawable = this.c;
+                int v0 = pqb.v0(i, kqbVar);
+                this.b = v0;
+                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        } else if (context == null) {
+            return null;
+        } else {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+            this.d = gl.p;
+            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+            this.c = mutate;
+            int v02 = pqb.v0(i, kqbVar);
+            this.b = v02;
+            mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+            int i2 = this.g;
+            if (i2 <= 0) {
+                M = this.c.getIntrinsicWidth();
+            } else {
+                M = gl.M(i2);
+            }
+            int i3 = this.h;
+            if (i3 <= 0) {
+                M2 = this.c.getIntrinsicHeight();
+            } else {
+                M2 = gl.M(i3);
+            }
+            int M3 = gl.M(this.i);
+            this.c.setBounds(0, M3, M, M2 + M3);
+            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+            spannableStringBuilder2.setSpan(new vf3(gl.M(2.0f)), 1, 2, 33);
+            this.a = spannableStringBuilder2;
+            return spannableStringBuilder2;
         }
     }
 }

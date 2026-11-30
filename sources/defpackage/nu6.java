@@ -1,19 +1,20 @@
 package defpackage;
+public final class nu6 {
+    public final byte a;
+    public final int b;
+    public final ip4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
-public final class nu6 extends IOException {
-    public final v83 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
-
-    public nu6(v83 v83Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = v83Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    public nu6(int i, int i2, ip4 ip4Var, int i3, Object obj, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = ip4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

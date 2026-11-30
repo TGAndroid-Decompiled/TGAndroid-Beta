@@ -1,12 +1,11 @@
 package defpackage;
-public final class t2d {
-    public final t53 a;
-    public final long b;
-    public final long c;
 
-    public t2d(t53 t53Var, long j, long j2) {
-        this.a = t53Var;
-        this.b = j;
-        this.c = j2;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface t2d {
+    Bitmap canvasBitmap(int i);
+
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

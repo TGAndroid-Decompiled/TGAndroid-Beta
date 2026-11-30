@@ -1,28 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
+import java.util.ArrayList;
 public final class a8a implements Runnable {
     public final byte a;
-    public final jaa b;
-    public final TL_update.TL_updateNewChannelMessage c;
+    public final eaa b;
+    public final long c;
+    public final ArrayList d;
 
-    public a8a(jaa jaaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+    public a8a(eaa eaaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = jaaVar;
-        this.c = tL_updateNewChannelMessage;
+        this.b = eaaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        jaa jaaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        eaa eaaVar = this.b;
         switch (b) {
             case 0:
-                jaaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                eaaVar.getMessagesController().t3(arrayList, j);
+                return;
+            case 1:
+                eaaVar.getMessagesController().t3(arrayList, j);
                 return;
             default:
-                jaaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                eaaVar.getMessagesController().t3(arrayList, j);
                 return;
         }
     }

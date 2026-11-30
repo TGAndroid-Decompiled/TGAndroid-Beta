@@ -1,12 +1,29 @@
 package defpackage;
-public final class iu9 extends ap6 {
+
+import java.nio.ByteBuffer;
+public final class iu9 extends tf0 {
+    public int d;
+
     @Override
-    public final boolean V0(lo6 lo6Var) {
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = wse.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && iu9.class == obj.getClass() && this.d == ((iu9) obj).d) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final boolean W0(lo6 lo6Var) {
-        return false;
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

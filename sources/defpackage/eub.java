@@ -1,74 +1,48 @@
 package defpackage;
+public final class eub {
+    public static final dub Companion = new Object();
+    public final long a;
+    public final long b;
+    public final long c;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Color;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.View;
-public abstract class eub {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final int[] b = {-16842910};
-    public static final int[] c = {16842908};
-    public static final int[] d = {16842919};
-    public static final int[] e = {16842912};
-    public static final int[] f = new int[0];
-    public static final int[] g = new int[1];
-
-    public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(l49.j);
-        try {
-            if (!obtainStyledAttributes.hasValue(117)) {
-                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
+    public eub(int i, long j, long j2, long j3) {
+        if (1 == (i & 1)) {
+            this.a = j;
+            this.b = (i & 2) == 0 ? j * 1000 : j2;
+            if ((i & 4) == 0) {
+                this.c = j / 1000;
+                return;
+            } else {
+                this.c = j3;
+                return;
             }
-        } finally {
-            obtainStyledAttributes.recycle();
         }
+        tye.a(i, 1, cub.a.d());
+        throw null;
     }
 
-    public static int b(Context context, int i) {
-        ColorStateList d2 = d(context, i);
-        if (d2 != null && d2.isStateful()) {
-            return d2.getColorForState(b, d2.getDefaultColor());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ThreadLocal threadLocal = a;
-        TypedValue typedValue = (TypedValue) threadLocal.get();
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            threadLocal.set(typedValue);
+        if ((obj instanceof eub) && this.a == ((eub) obj).a) {
+            return true;
         }
-        context.getTheme().resolveAttribute(16842803, typedValue, true);
-        float f2 = typedValue.getFloat();
-        int c2 = c(context, i);
-        return co2.p(c2, Math.round(Color.alpha(c2) * f2));
+        return false;
     }
 
-    public static int c(Context context, int i) {
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            return obtainStyledAttributes.getColor(0, 0);
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static ColorStateList d(Context context, int i) {
-        ColorStateList colorStateList;
-        int resourceId;
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = rs.e(context, resourceId)) == null) {
-                colorStateList = obtainStyledAttributes.getColorStateList(0);
-            }
-            return colorStateList;
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public eub(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

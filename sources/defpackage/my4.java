@@ -1,110 +1,183 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class my4 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.tl.TL_stars;
+public final class my4 extends Drawable {
+    public static ty4 F = new ty4();
+    public Integer A;
+    public long B;
+    public Bitmap C;
+    public Paint D;
+    public int E;
+    public final ViewGroup a;
+    public final kqb b;
+    public final Paint c;
+    public final Paint d;
+    public final RectF e;
+    private final Path f;
+    public final boolean g;
+    public TL_stars.starGiftAttributeBackdrop h;
+    public int i;
+    public RadialGradient j;
+    public final Matrix k;
+    public final ly4 l;
+    public int[] m;
+    public LinearGradient n;
+    private final Path o;
+    public final Matrix p;
+    public boolean q;
+    public final Paint r;
+    public final lm s;
+    public float t;
+    public boolean u;
+    public int v;
+    public boolean w;
+    public boolean x;
+    public int y;
+    public int z;
 
-    public my4(KeyEvent.Callback callback, TLObject tLObject, Object obj, TLRPC.TL_error tL_error, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = tLObject;
-        this.d = obj;
-        this.f = tL_error;
-        this.e = tLObject2;
+    public my4(ViewGroup viewGroup, kqb kqbVar, boolean z) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new RectF();
+        this.f = new Path();
+        this.k = new Matrix();
+        this.o = new Path();
+        this.p = new Matrix();
+        Paint paint3 = new Paint(1);
+        this.r = paint3;
+        this.s = new lm(new lm4(this, (byte) 15), 320L, t43.h);
+        this.t = gl.M(11.0f);
+        this.w = true;
+        this.x = false;
+        int i = pqb.d6;
+        this.z = i;
+        this.a = viewGroup;
+        this.b = kqbVar;
+        ly4 ly4Var = new ly4(this, viewGroup, gl.M(28.0f));
+        this.l = ly4Var;
+        viewGroup.addOnAttachStateChangeListener(new wc(this, (byte) 9));
+        if (viewGroup.isAttachedToWindow()) {
+            ly4Var.a();
+        }
+        this.g = z;
+        int v0 = pqb.v0(i, kqbVar);
+        this.y = v0;
+        paint.setColor(v0);
+        a(z);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        paint2.setStyle(style);
     }
 
-    private final void a() {
-        TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants;
-        ye7 ye7Var = (ye7) this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-        TLObject tLObject = (TLObject) this.c;
-        Long l = (Long) this.d;
-        h04 h04Var = (h04) this.e;
-        if (tL_error == null) {
-            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants2 = (TLRPC.TL_channels_channelParticipants) tLObject;
-            ye7Var.k4(tL_channels_channelParticipants2.users, false);
-            ye7Var.d4(tL_channels_channelParticipants2.chats, false);
-            ye7Var.getMessagesStorage().n1(tL_channels_channelParticipants2.users, tL_channels_channelParticipants2.chats, true, true);
-            nh7 messagesStorage = ye7Var.getMessagesStorage();
-            messagesStorage.a.c(new wg7(messagesStorage, l.longValue(), tL_channels_channelParticipants2.participants, (byte) 6));
-            ye7Var.o1.add(l);
+    public final void a(boolean z) {
+        int i;
+        if (z) {
+            i = pqb.v0(pqb.a6, this.b);
+        } else {
+            i = 0;
         }
-        ye7Var.n1.remove(l);
-        if (h04Var != null) {
-            if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
-                tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
-            } else {
-                tL_channels_channelParticipants = null;
-            }
-            h04Var.a(tL_channels_channelParticipants);
+        if (this.u == z && (!z || this.v == i)) {
+            return;
+        }
+        this.u = z;
+        Paint paint = this.c;
+        if (z) {
+            this.v = i;
+            paint.setShadowLayer(gl.M(1.66f), 0.0f, gl.M(0.33f), i);
+            return;
+        }
+        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+    }
+
+    public final void b(android.graphics.Canvas r33, float r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.my4.b(android.graphics.Canvas, float):void");
+    }
+
+    public final void c() {
+        this.a.invalidate();
+        if (getCallback() != null) {
+            getCallback().invalidateDrawable(this);
         }
     }
 
-    private final void b() {
-        long j;
-        nh7 nh7Var = (nh7) this.b;
-        zj6 zj6Var = (zj6) this.f;
-        nh7Var.getMessagesController().k4((ArrayList) this.c, true);
-        nh7Var.getMessagesController().d4((ArrayList) this.d, true);
-        nh7Var.getMessagesController().h4((ArrayList) this.e);
-        for (int i = 0; i < zj6Var.m(); i++) {
-            long j2 = zj6Var.j(i);
-            jh7 jh7Var = (jh7) zj6Var.n(i);
-            if (!nh7Var.getMessagesController().w2(j2) && !nh7Var.u0(8, j2) && !nh7Var.getMessagesController().D2(j2)) {
-                j = j2;
-            } else {
-                ye7 messagesController = nh7Var.getMessagesController();
-                j = j2;
-                nh7 messagesStorage = messagesController.getMessagesStorage();
-                messagesStorage.a.c(new ag2(messagesStorage, j, new cc7(messagesController, j), (byte) 5));
-            }
-            int i2 = jh7Var.a;
-            nh7Var.getMessagesController().s3(j, i2, i2, jh7Var.b, false, 0L, jh7Var.c, true, 0);
+    public final void d(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        if (this.h != stargiftattributebackdrop) {
+            this.j = null;
         }
-    }
-
-    private final void c() {
-        ((nh7) this.b).W1(null, (LongSparseIntArray) this.c, (LongSparseIntArray) this.d, (zj6) this.e, (LongSparseIntArray) this.f);
+        this.h = stargiftattributebackdrop;
+        c();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.my4.run():void");
+    public final void draw(Canvas canvas) {
+        b(canvas, 0.0f);
     }
 
-    public my4(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    public final void e(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.B = 0L;
+        ly4 ly4Var = this.l;
+        if (stargiftattributepattern == null) {
+            ly4Var.g(null, false);
+            return;
+        }
+        ly4Var.i(stargiftattributepattern.document, false);
+        TLRPC.Document document = stargiftattributepattern.document;
+        if (document != null) {
+            this.B = document.id;
+        }
     }
 
-    public my4(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
-        this.e = tLObject2;
-        this.f = tL_error;
+    public final void f(boolean z, boolean z2) {
+        if (this.q == z) {
+            return;
+        }
+        this.q = z;
+        if (!z2) {
+            this.s.a(z);
+        }
+        c();
     }
 
-    public my4(Object obj, TLRPC.TL_error tL_error, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = tL_error;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public final void g(int[] iArr) {
+        if (this.m == iArr) {
+            return;
+        }
+        this.m = iArr;
+        this.n = null;
+        c();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        rect.set(gl.M(3.33f), gl.M(4.0f), gl.M(3.33f), gl.M(4.0f));
+        return true;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class mwe {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class mwe implements us7 {
+    public static final mwe a = new Object();
+
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        throw new ClassCastException();
     }
 }

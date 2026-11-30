@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class vj5 {
+
+import android.os.IInterface;
+public interface vj5 extends IInterface {
 }

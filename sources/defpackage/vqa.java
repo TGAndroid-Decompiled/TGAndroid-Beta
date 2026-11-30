@@ -1,67 +1,69 @@
 package defpackage;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
-public final class vqa {
-    public final SocketFactory a;
-    public final ra b;
-    public final short c;
-    public final int d;
-    public final short e;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class vqa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    public vqa(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = raVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public vqa(Object obj) {
+        this.a = obj;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        ?? obj = new Object();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int length = inetAddressArr.length;
-        int i = 0;
-        ee eeVar = null;
-        short s = 0;
-        int i2 = 0;
-        while (i2 < length) {
-            InetAddress inetAddress = inetAddressArr[i2];
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = s + this.e;
-                ee eeVar2 = new ee(i4, (byte) 17);
-                arrayList.add(new uqa(obj, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, eeVar, eeVar2));
-                eeVar = eeVar2;
-                s = i4;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof pac)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() > 0 && (obj instanceof pac)) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            if (i > i2) {
+                i = 0;
             }
-            i2++;
-            s = s;
+            if (i3 > i4) {
+                i5 = i;
+                i6 = 0;
+                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            }
         }
-        obj.b = arrayList;
-        obj.a = new CountDownLatch(((ArrayList) obj.b).size());
-        ArrayList arrayList2 = (ArrayList) obj.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((uqa) obj2).start();
+        i5 = i;
+        i6 = i3;
+        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+    }
+
+    @Override
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof pac)) {
+            return;
         }
-        ((CountDownLatch) obj.a).await();
-        Socket socket = (Socket) obj.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) obj.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new z1d(44, "No viable interface to connect");
+        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

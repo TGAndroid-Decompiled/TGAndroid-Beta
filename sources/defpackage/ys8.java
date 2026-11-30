@@ -1,20 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class ys8 extends tv8 {
-    public final ProfileActivity t1;
+public final class ys8 extends yd2 {
+    public final boolean[] d1;
+    public final TLRPC.User e1;
+    public final ProfileActivity f1;
 
-    public ys8(ProfileActivity profileActivity, Context context, long j, a aVar, os8 os8Var, xs8 xs8Var, pv8 pv8Var, lv8 lv8Var) {
-        super(context, j, aVar, os8Var, xs8Var, pv8Var, lv8Var);
-        this.t1 = profileActivity;
+    public ys8(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.f1 = profileActivity;
+        this.d1 = zArr;
+        this.e1 = user;
     }
 
     @Override
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.y5 = f;
-        profileActivity.J1();
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            ProfileActivity profileActivity = this.f1;
+            if (e31.a(profileActivity)) {
+                e31.C(this.e1.first_name, profileActivity).j();
+            }
+        }
     }
 }

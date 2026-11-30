@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class c0c extends FrameLayout {
-    public TextView a;
-
-    public void setMessageText(String str) {
-        this.a.setText(str);
+import android.view.View;
+public abstract class c0c {
+    public static void a(View view, CharSequence charSequence) {
+        view.setTooltipText(charSequence);
     }
 }

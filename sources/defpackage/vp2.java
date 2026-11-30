@@ -1,54 +1,34 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class vp2 implements TextWatcher {
-    public final byte a;
-    public final dq2 b;
+import java.io.Serializable;
+public final class vp2 extends aw7 implements Serializable {
+    public final o03 a;
 
-    public vp2(dq2 dq2Var, byte b) {
-        this.a = b;
-        this.b = dq2Var;
+    public vp2(o03 o03Var) {
+        this.a = o03Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        dq2 dq2Var = this.b;
-        switch (b) {
-            case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(dq2Var.L1);
-                dq2Var.L1 = obj;
-                dq2Var.z1.h(0L, dq2Var.o1, 0L, 0L, null, false, obj, isEmpty);
-                return;
-            default:
-                dq2Var.M1 = editable.toString();
-                dq2Var.A1.g3.O(true);
-                return;
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if ((obj instanceof vp2) && this.a == ((vp2) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,96 +1,123 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class s09 implements ValueAnimator.AnimatorUpdateListener {
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.TextureView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.Utilities;
+public final class s09 implements Runnable {
     public final byte a;
-    public final u09 b;
+    public final v09 b;
 
-    public s09(u09 u09Var, byte b) {
+    public s09(v09 v09Var, byte b) {
         this.a = b;
-        this.b = u09Var;
+        this.b = v09Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        boolean z;
+        af0 af0Var;
         byte b = this.a;
-        u09 u09Var = this.b;
+        t09 t09Var = null;
+        v09 v09Var = this.b;
         switch (b) {
             case 0:
-                u09Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3 xg3Var = u09Var.H;
-                if (xg3Var != null) {
-                    xg3Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                u09Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3 xg3Var2 = u09Var.H;
-                if (xg3Var2 != null) {
-                    xg3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                u09Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3 xg3Var3 = u09Var.H;
-                if (xg3Var3 != null) {
-                    xg3Var3.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                u09Var.getClass();
-                u09Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                xg3 xg3Var4 = u09Var.H;
-                if (xg3Var4 != null) {
-                    xg3Var4.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                u09Var.getClass();
-                u09Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u09Var.F = true;
-                xg3 xg3Var5 = u09Var.H;
-                if (xg3Var5 != null) {
-                    xg3Var5.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                u09Var.getClass();
-                u09Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u09Var.F = false;
-                xg3 xg3Var6 = u09Var.H;
-                if (xg3Var6 != null) {
-                    xg3Var6.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                u09Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3 xg3Var7 = u09Var.H;
-                if (xg3Var7 != null) {
-                    xg3Var7.invalidate();
-                }
-                sm0 sm0Var = u09Var.I;
-                if (sm0Var != null) {
-                    sm0Var.invalidate();
+                if (v09Var.a.get() != null && ((odb) v09Var.f) != null && !((AtomicBoolean) v09Var.b).get()) {
+                    TextureView textureView = ((odb) v09Var.f).getTextureView();
+                    if (textureView != null) {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        if (width > 720 || height > 720) {
+                            float f = width;
+                            float f2 = height;
+                            float min = Math.min(720.0f / f, 720.0f / f2);
+                            width = (int) (f * min);
+                            height = (int) (f2 * min);
+                        }
+                        boolean z2 = true;
+                        int max = Math.max(1, width);
+                        int max2 = Math.max(1, height);
+                        Bitmap bitmap = (Bitmap) v09Var.g;
+                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) v09Var.g).getHeight()) {
+                            v09Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                        }
+                        textureView.getBitmap((Bitmap) v09Var.g);
+                        Bitmap bitmap2 = (Bitmap) v09Var.g;
+                        String str = (String) v09Var.e;
+                        if (bitmap2 != null && (af0Var = (af0) v09Var.a.get()) != null && af0Var.b.k()) {
+                            int width2 = bitmap2.getWidth();
+                            int height2 = bitmap2.getHeight();
+                            zm3 zm3Var = new zm3((byte) 4);
+                            int width3 = bitmap2.getWidth();
+                            int height3 = bitmap2.getHeight();
+                            zm3Var.d = bitmap2;
+                            rc0 rc0Var = (rc0) zm3Var.b;
+                            rc0Var.a = width3;
+                            rc0Var.b = height3;
+                            SparseArray h = af0Var.h(zm3Var);
+                            for (int i = 0; i < h.size(); i++) {
+                                ze0 ze0Var = (ze0) h.valueAt(i);
+                                String str2 = ze0Var.b;
+                                Point[] pointArr = ze0Var.e;
+                                if (str2 != null) {
+                                    String trim = str2.trim();
+                                    if (!trim.startsWith(str)) {
+                                        if (!trim.startsWith("https://" + str)) {
+                                            if (!trim.startsWith("http://" + str)) {
+                                            }
+                                        }
+                                    }
+                                    PointF[] pointFArr = new PointF[pointArr.length];
+                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
+                                        Point point = pointArr[i2];
+                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
+                                    }
+                                    t09Var = new t09(trim, pointFArr);
+                                }
+                            }
+                        }
+                        t09 t09Var2 = (t09) v09Var.d;
+                        if (t09Var2 != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (t09Var == null) {
+                            z2 = false;
+                        }
+                        if (z == z2) {
+                            if (t09Var != null && t09Var2 != null) {
+                                PointF[] pointFArr2 = t09Var.b;
+                                PointF[] pointFArr3 = t09Var2.b;
+                                if (TextUtils.equals(t09Var.a, t09Var2.a)) {
+                                    if (pointFArr2 != pointFArr3) {
+                                        if (pointFArr2.length == pointFArr3.length) {
+                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
+                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        v09Var.d = t09Var;
+                        gl.d3(new wp8(v09Var, t09Var, (byte) 24));
+                    }
+                    if (!((AtomicBoolean) v09Var.b).get()) {
+                        Utilities.e.a((s09) v09Var.h);
+                        Utilities.e.d((s09) v09Var.h, v09Var.d());
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                u09Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3 xg3Var8 = u09Var.H;
-                if (xg3Var8 != null) {
-                    xg3Var8.invalidate();
-                }
-                sm0 sm0Var2 = u09Var.I;
-                if (sm0Var2 != null) {
-                    sm0Var2.invalidate();
-                    return;
-                }
+                ((vcb) v09Var.c).a(null);
                 return;
         }
     }

@@ -1,50 +1,81 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public abstract class w39 {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
-    public static final LinearInterpolator b;
-    public static final v39 c;
-    public static final v39 d;
-    public static final v39 e;
-    public static final v39 f;
-    public static final v39 g;
-    public static final v39 h;
-    public static final v39 i;
-    public static final v39 j;
-    public static final v39 k;
-    public static final v39 l;
-    public static final v39 m;
-    public static final v39 n;
-    public static final v39 o;
-    public static final v39 p;
-    public static final v39 q;
-    public static final v39 r;
-    public static final v39 s;
-    public static final v39 t;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class w39 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final lm f;
 
-    static {
-        LinearInterpolator linearInterpolator = new LinearInterpolator();
-        b = linearInterpolator;
-        c = x39.j(new DecelerateInterpolator(), 0, 240, 240, false);
-        d = x39.j(linearInterpolator, 0, 240, 240, false);
-        e = x39.j(new DecelerateInterpolator(), 220, 240, 240, false);
-        f = x39.j(new r53(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
-        g = x39.j(new r53(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
-        h = x39.j(new DecelerateInterpolator(), 0, 150, 560, false);
-        i = x39.j(new DecelerateInterpolator(), 210, 425, 560, false);
-        r53 r53Var = r53.h;
-        j = x39.j(r53Var, 0, 320, 560, false);
-        k = x39.j(r53Var, 40, 320, 560, false);
-        l = x39.j(new DecelerateInterpolator(), 0, 250, 560, false);
-        m = x39.j(r53Var, 0, 460, 560, false);
-        n = x39.j(r53Var, 0, 325, 560, false);
-        o = x39.j(new DecelerateInterpolator(), 150, 250, 560, false);
-        p = x39.j(new DecelerateInterpolator(), 200, 480, 560, false);
-        q = x39.j(r53Var, 60, 320, 560, false);
-        r = x39.j(r53Var, 90, 380, 560, false);
-        s = x39.j(r53Var, 110, 440, 560, false);
-        t = x39.j(new DecelerateInterpolator(), 200, 460, 560, false);
+    public w39(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = 255;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.M(1.0f));
+        this.f = new lm(view, 0L, 350L, t43.h);
+        float O = gl.O(4.66f);
+        float O2 = gl.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float d = this.f.d(this.e);
+        float O = gl.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(gl.S1(-1.0f, 1.0f, d), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(gl.S1(-1.0f, 1.0f, d), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

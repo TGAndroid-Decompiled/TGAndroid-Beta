@@ -1,30 +1,31 @@
 package defpackage;
-public final class bs3 implements sy2 {
-    public final sy2 a;
-    public final Throwable b;
 
-    public bs3(sy2 sy2Var, Throwable th) {
-        this.a = sy2Var;
-        this.b = th;
-    }
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
+public abstract class bs3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    @Override
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return this.a.fold(obj, kt4Var);
-    }
-
-    @Override
-    public final qy2 get(ry2 ry2Var) {
-        return this.a.get(ry2Var);
-    }
-
-    @Override
-    public final sy2 minusKey(ry2 ry2Var) {
-        return this.a.minusKey(ry2Var);
-    }
-
-    @Override
-    public final sy2 plus(sy2 sy2Var) {
-        return this.a.plus(sy2Var);
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
     }
 }

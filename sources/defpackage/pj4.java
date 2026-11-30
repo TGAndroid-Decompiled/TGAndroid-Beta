@@ -1,3 +1,3 @@
 package defpackage;
-public class pj4 extends kj4 {
+public final class pj4 extends v30 {
 }

@@ -1,56 +1,80 @@
 package defpackage;
-public final class ch2 implements kl6, tpa {
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class ch2 extends ReplacementSpan {
     public final byte a;
-    public final dh2 b;
+    public final Object b;
 
-    public ch2(dh2 dh2Var, byte b) {
-        this.a = b;
-        this.b = dh2Var;
+    public ch2(j49 j49Var) {
+        this.a = (byte) 0;
+        this.b = j49Var;
     }
 
     @Override
-    public final boolean a(ll6 ll6Var, boolean z) {
-        hh2 hh2Var = this.b.d;
-        return hh2Var.i0(hh2Var.a.E(((Integer) ll6Var.getTag()).intValue()), !z, ll6Var);
-    }
-
-    @Override
-    public final void l(int i) {
-        byte b = this.a;
-        boolean z = true;
-        dh2 dh2Var = this.b;
-        switch (b) {
-            case 1:
-                hh2 hh2Var = dh2Var.d;
-                if (hh2Var.r != null) {
-                    int i2 = hh2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    hh2Var.p1 = i;
-                    if (z) {
-                        bh2 A0 = hh2Var.A0();
-                        hh2Var.F0();
-                        hh2Var.D0(A0);
-                    }
-                    hh2Var.a.g(hh2Var.P0);
-                    return;
-                }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
+                j49 j49Var = (j49) this.b;
+                int i7 = (int) f;
+                j49Var.setBounds(i7, i6 - gl.M(12.0f), gl.M(24.0f) + i7, gl.M(12.0f) + i6);
+                j49Var.setAlpha(paint.getAlpha());
+                j49Var.draw(canvas);
                 return;
+            case 1:
+            case 2:
+            case 3:
             default:
-                dh2Var.d.s1 = i + 1;
                 return;
         }
     }
 
     @Override
-    public final void n() {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.ascent;
+                    int i4 = (fontMetricsInt2.descent + i3) / 2;
+                    int y = b00.y(12.0f, i4, i3);
+                    fontMetricsInt.top = y;
+                    fontMetricsInt.ascent = y;
+                    int e = uv6.e(12.0f, i4, fontMetricsInt2.descent);
+                    fontMetricsInt.bottom = e;
+                    fontMetricsInt.descent = e;
+                }
+                return gl.M(32.0f);
+            case 1:
+                return ((u47) obj).y;
+            case 2:
+                return (int) ((zj7) obj).i2;
+            case 3:
+                return ((vv3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+            default:
+                return (int) ((jec) obj).n2;
+        }
     }
 
-    private final void b() {
+    public ch2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    private final void c() {
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

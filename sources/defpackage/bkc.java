@@ -1,18 +1,8 @@
 package defpackage;
-
-import android.view.View;
-import android.view.WindowInsets;
 public abstract class bkc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = nkc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+    public static final int a = 0;
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    static {
+        i5d.b.g();
     }
 }

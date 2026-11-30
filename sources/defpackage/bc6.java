@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-public final class bc6 implements Runnable {
-    public final byte a;
-    public final Surface b;
-    public final SurfaceTexture c;
+import j$.util.Objects;
+public final class bc6 {
+    public final long a;
+    public final float b;
+    public final long c;
 
-    public bc6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public bc6(ac6 ac6Var) {
+        this.a = ac6Var.a;
+        this.b = ac6Var.b;
+        this.c = ac6Var.c;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    return;
-                }
-                return;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 3:
-                hm.c3(new bc6(surface, surfaceTexture, (byte) 4));
-                return;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof bc6)) {
+            return false;
+        }
+        bc6 bc6Var = (bc6) obj;
+        if (this.a == bc6Var.a && this.b == bc6Var.b && this.c == bc6Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

@@ -1,14 +1,15 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
-public abstract class hq7 {
-    public static Parcelable a(Person person) {
-        return person;
-    }
+import android.content.ComponentName;
+import java.util.ArrayDeque;
+public final class hq7 {
+    public final ComponentName a;
+    public yl5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+    public hq7(ComponentName componentName) {
+        this.a = componentName;
     }
 }

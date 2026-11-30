@@ -1,59 +1,170 @@
 package defpackage;
 
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class j69 implements rfc {
-    public final byte a;
-    public final x69 b;
+public final class j69 extends da9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final q69 e;
 
-    public j69(x69 x69Var, byte b) {
-        this.a = b;
-        this.b = x69Var;
+    public j69(q69 q69Var) {
+        this.e = q69Var;
+    }
+
+    public static ValueAnimator c(float f, float f2, yt2 yt2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
+        duration.addUpdateListener(new i08(yt2Var, (byte) 29));
+        duration.addListener(new la8(runnable, (byte) 26));
+        duration.start();
+        return duration;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
         float f;
-        byte b = this.a;
-        x69 x69Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = x69Var.d;
-                x69Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof v69)) {
-                    ((v69) view).f(((n69) arrayList.get(S)).c, true);
-                    return;
+        q69 q69Var = this.e;
+        xf2 xf2Var = q69Var.a0;
+        boolean z2 = false;
+        if (xf2Var.K0() != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        float f2 = 0.0f;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f3 = q69Var.r;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.c = c(f3, f, new yt2(this) {
+                public final j69 b;
+
+                {
+                    this.b = this;
                 }
-                return;
-            default:
-                if (view instanceof v69) {
-                    v69 v69Var = (v69) view;
-                    u69 u69Var = v69Var.b;
-                    v69Var.O = false;
-                    float f2 = 1.0f;
-                    u69Var.setAlpha(1.0f);
-                    if (x69Var.O0) {
-                        float f3 = v69Var.J;
-                        if (v69Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        u69Var.setScaleX(f3 * f);
-                        float f4 = v69Var.J;
-                        if (v69Var.x) {
-                            f2 = 0.76f;
-                        }
-                        u69Var.setScaleY(f4 * f2);
-                        return;
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    j69 j69Var = this.b;
+                    Float f4 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            q69 q69Var2 = j69Var.e;
+                            Paint paint = q69Var2.h;
+                            float floatValue = f4.floatValue();
+                            q69Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            q69Var2.invalidate();
+                            return;
+                        default:
+                            q69 q69Var3 = j69Var.e;
+                            Paint paint2 = q69Var3.n;
+                            float floatValue2 = f4.floatValue();
+                            q69Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            q69Var3.invalidate();
+                            return;
                     }
-                    v69Var.c();
-                    return;
                 }
-                return;
+            }, new Runnable(this) {
+                public final j69 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    j69 j69Var = this.b;
+                    switch (b) {
+                        case 0:
+                            j69Var.c = null;
+                            return;
+                        default:
+                            j69Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.a = z;
+        }
+        if (xf2Var.M0() != q69Var.b0.b() - 1) {
+            z2 = true;
+        }
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            float f4 = q69Var.s;
+            if (z2) {
+                f2 = 1.0f;
+            }
+            this.d = c(f4, f2, new yt2(this) {
+                public final j69 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    j69 j69Var = this.b;
+                    Float f42 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            q69 q69Var2 = j69Var.e;
+                            Paint paint = q69Var2.h;
+                            float floatValue = f42.floatValue();
+                            q69Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            q69Var2.invalidate();
+                            return;
+                        default:
+                            q69 q69Var3 = j69Var.e;
+                            Paint paint2 = q69Var3.n;
+                            float floatValue2 = f42.floatValue();
+                            q69Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            q69Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final j69 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    j69 j69Var = this.b;
+                    switch (b) {
+                        case 0:
+                            j69Var.c = null;
+                            return;
+                        default:
+                            j69Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.b = z2;
         }
     }
 }

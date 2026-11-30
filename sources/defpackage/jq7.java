@@ -1,99 +1,81 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
 import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.TextAppearanceSpan;
-import java.util.ArrayList;
-import java.util.Locale;
-public final class jq7 extends kq7 {
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final k98 g;
-    public String h;
-    public Boolean i;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+public final class jq7 {
+    public static String d;
+    public static iq7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public jq7() {
-        ?? obj = new Object();
-        obj.a = "";
-        obj.b = null;
-        obj.c = null;
-        obj.d = null;
-        obj.e = false;
-        obj.f = false;
-        this.g = obj;
+    public jq7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override
-    public final void a(Bundle bundle) {
-        super.a(bundle);
-        k98 k98Var = this.g;
-        bundle.putCharSequence("android.selfDisplayName", k98Var.a);
-        bundle.putBundle("android.messagingStyleUser", k98Var.b());
-        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
-        if (this.h != null && this.i.booleanValue()) {
-            bundle.putCharSequence("android.conversationTitle", this.h);
-        }
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            bundle.putParcelableArray("android.messages", iq7.a(arrayList));
-        }
-        ArrayList arrayList2 = this.f;
-        if (!arrayList2.isEmpty()) {
-            bundle.putParcelableArray("android.messages.historic", iq7.a(arrayList2));
-        }
-        Boolean bool = this.i;
-        if (bool != null) {
-            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
-        }
+    public static jq7 c(Context context) {
+        return new jq7(context);
     }
 
-    @Override
-    public final void b(defpackage.q41 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq7.b(q41):void");
-    }
-
-    @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$MessagingStyle";
-    }
-
-    public final SpannableStringBuilder d(iq7 iq7Var) {
-        ti0 ti0Var;
-        String str = ti0.b;
-        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
-            ti0Var = ti0.e;
-        } else {
-            ti0Var = ti0.d;
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return lh0.a(this.b);
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence charSequence = iq7Var.c.a;
-        int i = -16777216;
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = this.g.a;
-            int i2 = this.a.w;
-            if (i2 != 0) {
-                i = i2;
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
+            fq7 fq7Var = new fq7(this.a.getPackageName(), i, str, notification);
+            synchronized (f) {
+                iq7 iq7Var = g;
+                if (iq7Var == null) {
+                    iq7Var = new iq7(this.a.getApplicationContext());
+                    g = iq7Var;
+                }
+                iq7Var.b.obtainMessage(0, fq7Var).sendToTarget();
             }
+            this.b.cancel(str, i);
+            return;
         }
-        SpannableStringBuilder c = ti0Var.c(charSequence);
-        spannableStringBuilder.append((CharSequence) c);
-        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
-        CharSequence charSequence2 = iq7Var.a;
-        if (charSequence2 == null) {
-            charSequence2 = "";
-        }
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ti0Var.c(charSequence2));
-        return spannableStringBuilder;
-    }
-
-    public jq7(k98 k98Var) {
-        if (!TextUtils.isEmpty(k98Var.a)) {
-            this.g = k98Var;
-        } else {
-            no5.i("User's name must not be empty.");
-            throw null;
-        }
+        this.b.notify(str, i, notification);
     }
 }

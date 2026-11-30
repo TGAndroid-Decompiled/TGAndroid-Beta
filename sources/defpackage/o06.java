@@ -1,32 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class o06 extends nx7 {
-    private Path o3;
-    public final re8 p3;
+import android.view.View;
+import org.telegram.ui.LanguageSelectActivity;
+public final class o06 extends ic3 {
+    public final LanguageSelectActivity F;
 
-    public o06(re8 re8Var, Context context) {
-        super(context);
-        this.p3 = re8Var;
-        this.o3 = new Path();
+    public o06(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        re8 re8Var = this.p3;
-        barView = re8Var.getBarView();
-        RectF rectF = hm.P;
-        rectF.set(hm.U1(re8Var.D1, barView.getLeft() - getLeft(), 0), hm.U1(re8Var.D1, barView.getTop() - getTop(), 0), hm.U1(re8Var.D1, barView.getRight() - getLeft(), getWidth()), hm.U1(re8Var.D1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, hm.L(32.0f), hm.L(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    public final void P(na9 na9Var) {
+        View view;
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        l99 l99Var = languageSelectActivity.b;
+        int i = l99Var.D1;
+        if (i != -1 && (view = l99Var.E1) != null) {
+            l99Var.o1(i, view);
+            l99Var.invalidate();
+        }
     }
 }

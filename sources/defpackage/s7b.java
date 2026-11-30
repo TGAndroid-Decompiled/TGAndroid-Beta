@@ -1,10 +1,10 @@
 package defpackage;
+public final class s7b {
+    public final long a;
+    public final long b;
 
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class s7b extends EditTextBoldCursor {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), 1073741824));
+    public s7b(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

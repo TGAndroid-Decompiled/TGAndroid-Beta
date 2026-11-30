@@ -1,17 +1,20 @@
 package defpackage;
-public final class g6e implements et7 {
-    public static final g6e a = new Object();
 
-    static {
-        yqb.y(yqb.q(ksd.class, new crd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class g6e extends c4 {
+    public static final Parcelable.Creator<g6e> CREATOR = new d6e((byte) 11);
+    public final int a;
+
+    public g6e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.s(parcel, r);
     }
 }

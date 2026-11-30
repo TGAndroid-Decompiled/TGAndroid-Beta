@@ -1,38 +1,30 @@
 package defpackage;
 
+import android.graphics.RuntimeShader;
 import java.util.Arrays;
-public final class qi7 extends qn5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+public final class qi7 {
+    public final RuntimeShader a;
+    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
+    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
 
-    public qi7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public qi7(int i) {
+        pn3.c();
+        this.a = pn3.b(gl.w2(null, i));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qi7.class == obj.getClass()) {
-                qi7 qi7Var = (qi7) obj;
-                if (this.b == qi7Var.b && this.c == qi7Var.c && this.d == qi7Var.d && Arrays.equals(this.e, qi7Var.e) && Arrays.equals(this.f, qi7Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(float[] fArr) {
+        float[] fArr2 = this.b;
+        if (!Arrays.equals(fArr, fArr2)) {
+            System.arraycopy(fArr, 0, fArr2, 0, 4);
+            this.a.setFloatUniform("transformGradient", fArr2);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.e);
-        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+    public final void b(float[] fArr) {
+        float[] fArr2 = this.c;
+        if (!Arrays.equals(fArr, fArr2)) {
+            System.arraycopy(fArr, 0, fArr2, 0, 4);
+            this.a.setFloatUniform("transformPattern", fArr2);
+        }
     }
 }

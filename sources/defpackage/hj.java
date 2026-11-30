@@ -1,7 +1,39 @@
 package defpackage;
-public final class hj extends ns7 {
+
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class hj extends EditTextBoldCursor implements hqb {
+    public boolean N1;
+    public int O1;
+    public kqb P1;
+    public int Q1;
+
+    public final void A(int i, kqb kqbVar) {
+        this.N1 = true;
+        this.O1 = i;
+        this.P1 = kqbVar;
+        int v0 = pqb.v0(i, kqbVar);
+        this.Q1 = v0;
+        setCursorColor(v0);
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return nd6.G(i, "Minutes", new Object[0]);
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.N1) {
+            hashSet.add(Integer.valueOf(this.O1));
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0;
+        try {
+            if (this.N1 && (v0 = pqb.v0(this.O1, this.P1)) != this.Q1) {
+                this.Q1 = v0;
+                setCursorColor(v0);
+            }
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 }

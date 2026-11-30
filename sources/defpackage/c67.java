@@ -1,318 +1,453 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.util.SparseIntArray;
-import android.view.TextureView;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public abstract class c67 extends m54 {
-    public int A0;
-    public int B0;
-    public boolean C0;
-    public boolean D0;
-    public final SparseIntArray E0;
-    public final a67 F0;
-    public s57 G0;
-    public s57 H0;
-    public s57 I0;
-    public s57 J0;
-    public s57 K0;
-    public s57 L0;
-    public s57 M0;
-    public s57 N0;
-    public final u57 s0;
-    public final v57 t0;
-    public final ArrayList u0;
-    public final n67 v0;
-    public boolean w0;
-    public boolean x0;
-    public TextureView y0;
-    public boolean z0;
+public final class c67 {
+    public a67 a;
+    public a67 b;
+    public a67 c;
+    public ru1 d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public final boolean s;
+    public final boolean t;
+    public boolean u;
+    public TLRPC.WebPage v;
+    public URLSpan w;
+    public ms1 x;
 
-    public c67(Context context, PointF pointF, ArrayList arrayList, tm0 tm0Var, boolean z, n10 n10Var) {
-        super(context, pointF);
-        iv4 iv4Var;
-        TLRPC.Message message;
-        TLRPC.Message tL_messageService;
-        Boolean C;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        TLRPC.Peer peer;
-        this.u0 = new ArrayList();
-        this.A0 = 1;
-        this.B0 = 1;
-        this.C0 = true;
-        this.D0 = brb.I.o();
-        this.E0 = new SparseIntArray();
-        cz7 cz7Var = (cz7) this;
-        this.F0 = new a67(cz7Var);
-        setRotation(0.0f);
-        setScale(1.0f);
-        for (int i = 0; i < arrayList.size(); i++) {
-            s67 s67Var = (s67) arrayList.get(i);
-            TLRPC.Message message2 = s67Var.k;
-            int i2 = message2.date;
-            if (message2 instanceof TLRPC.TL_message) {
-                tL_messageService = new TLRPC.TL_message();
-            } else if (message2 instanceof TLRPC.TL_messageService) {
-                tL_messageService = new TLRPC.TL_messageService();
-            } else {
-                message = message2;
-                C = zab.C(s67Var);
-                if (C != null && C.booleanValue() && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
-                    message.from_id = peer;
-                    message.peer_id = peer;
-                    message.flags &= -5;
-                    message.fwd_from = null;
-                }
-                message.voiceTranscriptionOpen = false;
-                int i3 = s67Var.K1;
-                s67 s67Var2 = new s67(i3, message, s67Var.C, ye7.t1(i3).d, ye7.t1(s67Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-                s67Var2.K5();
-                this.u0.add(s67Var2);
-            }
-            tL_messageService.id = message2.id;
-            tL_messageService.from_id = message2.from_id;
-            tL_messageService.peer_id = message2.peer_id;
-            tL_messageService.date = message2.date;
-            tL_messageService.expire_date = message2.expire_date;
-            tL_messageService.action = message2.action;
-            tL_messageService.message = message2.message;
-            tL_messageService.media = message2.media;
-            tL_messageService.flags = message2.flags;
-            tL_messageService.flags2 = message2.flags2;
-            tL_messageService.rich_message = message2.rich_message;
-            tL_messageService.translatedRichMessage = message2.translatedRichMessage;
-            tL_messageService.mentioned = message2.mentioned;
-            tL_messageService.media_unread = message2.media_unread;
-            tL_messageService.out = message2.out;
-            tL_messageService.unread = message2.unread;
-            tL_messageService.entities = message2.entities;
-            tL_messageService.via_bot_name = message2.via_bot_name;
-            tL_messageService.reply_markup = message2.reply_markup;
-            tL_messageService.views = message2.views;
-            tL_messageService.forwards = message2.forwards;
-            tL_messageService.replies = message2.replies;
-            tL_messageService.edit_date = message2.edit_date;
-            tL_messageService.silent = message2.silent;
-            tL_messageService.post = message2.post;
-            tL_messageService.from_scheduled = message2.from_scheduled;
-            tL_messageService.legacy = message2.legacy;
-            tL_messageService.edit_hide = message2.edit_hide;
-            tL_messageService.pinned = message2.pinned;
-            tL_messageService.fwd_from = message2.fwd_from;
-            tL_messageService.via_bot_id = message2.via_bot_id;
-            tL_messageService.reply_to = message2.reply_to;
-            tL_messageService.post_author = message2.post_author;
-            tL_messageService.grouped_id = message2.grouped_id;
-            tL_messageService.reactions = message2.reactions;
-            tL_messageService.restriction_reason = message2.restriction_reason;
-            tL_messageService.ttl_period = message2.ttl_period;
-            tL_messageService.noforwards = message2.noforwards;
-            tL_messageService.invert_media = message2.invert_media;
-            tL_messageService.send_state = message2.send_state;
-            tL_messageService.fwd_msg_id = message2.fwd_msg_id;
-            tL_messageService.attachPath = message2.attachPath;
-            tL_messageService.params = message2.params;
-            tL_messageService.random_id = message2.random_id;
-            tL_messageService.local_id = message2.local_id;
-            tL_messageService.dialog_id = message2.dialog_id;
-            tL_messageService.ttl = message2.ttl;
-            tL_messageService.destroyTime = message2.destroyTime;
-            tL_messageService.destroyTimeMillis = message2.destroyTimeMillis;
-            tL_messageService.layer = message2.layer;
-            tL_messageService.seq_in = message2.seq_in;
-            tL_messageService.seq_out = message2.seq_out;
-            tL_messageService.with_my_score = message2.with_my_score;
-            tL_messageService.replyMessage = message2.replyMessage;
-            tL_messageService.reqId = message2.reqId;
-            tL_messageService.realId = message2.realId;
-            tL_messageService.stickerVerified = message2.stickerVerified;
-            tL_messageService.isThreadMessage = message2.isThreadMessage;
-            tL_messageService.voiceTranscription = message2.voiceTranscription;
-            tL_messageService.voiceTranscriptionOpen = message2.voiceTranscriptionOpen;
-            tL_messageService.voiceTranscriptionRated = message2.voiceTranscriptionRated;
-            tL_messageService.voiceTranscriptionFinal = message2.voiceTranscriptionFinal;
-            tL_messageService.voiceTranscriptionForce = message2.voiceTranscriptionForce;
-            tL_messageService.voiceTranscriptionId = message2.voiceTranscriptionId;
-            tL_messageService.premiumEffectWasPlayed = message2.premiumEffectWasPlayed;
-            tL_messageService.originalLanguage = message2.originalLanguage;
-            tL_messageService.translatedToLanguage = message2.translatedToLanguage;
-            tL_messageService.translatedText = message2.translatedText;
-            tL_messageService.replyStory = message2.replyStory;
-            message = tL_messageService;
-            C = zab.C(s67Var);
-            if (C != null) {
-                message.from_id = peer;
-                message.peer_id = peer;
-                message.flags &= -5;
-                message.fwd_from = null;
-            }
-            message.voiceTranscriptionOpen = false;
-            int i32 = s67Var.K1;
-            s67 s67Var22 = new s67(i32, message, s67Var.C, ye7.t1(i32).d, ye7.t1(s67Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-            s67Var22.K5();
-            this.u0.add(s67Var22);
+    public c67(boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        this.i = z;
+        if (!z && !z2) {
+            z4 = false;
+        } else {
+            z4 = true;
         }
-        this.v0 = null;
-        if (this.u0.size() > 1) {
-            n67 n67Var = new n67();
-            this.v0 = n67Var;
-            n67Var.d.addAll(this.u0);
-            n67Var.a = ((s67) this.u0.get(0)).c1();
-            n67Var.a();
-        }
-        u57 u57Var = new u57(cz7Var, context);
-        this.s0 = u57Var;
-        addView(u57Var, dve.c(-1.0f, -1));
-        v57 v57Var = new v57(cz7Var, context, this.F0);
-        this.t0 = v57Var;
-        v57Var.setAdapter(new y57(cz7Var, context, tm0Var, n10Var, z));
-        z57 z57Var = new z57(cz7Var, (byte) 0);
-        z57Var.O = new as1(cz7Var, (byte) 8);
-        v57Var.setLayoutManager(z57Var);
-        v57Var.i(new bs1((byte) 8));
-        u57Var.addView(v57Var, dve.c(-1.0f, -1));
-        if (n10Var != null && n10Var.g) {
-            gl3 gl3Var = new gl3(cz7Var, (byte) 26);
-            iv4 iv4Var2 = new iv4(cz7Var, (byte) 17);
-            n10Var.b = gl3Var;
-            n10Var.c = iv4Var2;
-            TextureView textureView = (TextureView) n10Var.a;
-            if (textureView != null) {
-                gl3Var.a(textureView);
-            }
-            if (n10Var.d && (iv4Var = (iv4) n10Var.c) != null) {
-                iv4Var.a(Integer.valueOf(n10Var.e), Integer.valueOf(n10Var.f));
-            }
-        }
-        k();
+        this.s = z4;
+        this.t = z3;
     }
 
-    public bd2 getCell() {
-        v57 v57Var = this.t0;
-        if (v57Var != null) {
-            for (int i = 0; i < v57Var.getChildCount(); i++) {
-                if (v57Var.getChildAt(i) instanceof bd2) {
-                    return (bd2) v57Var.getChildAt(i);
-                }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static bd2 q(cz7 cz7Var) {
-        return cz7Var.getCell();
-    }
-
-    @Override
-    public final l54 a() {
-        return new b67(this, getContext());
-    }
-
-    @Override
-    public float getBounceScale() {
-        return 0.02f;
-    }
-
-    @Override
-    public p89 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        return new p89(((getPositionX() * scaleX) - (((getScale() * getMeasuredWidth()) / 2.0f) * scaleX)) - hm.L(35.5f), ((getPositionY() * scaleX) - (((getScale() * getMeasuredHeight()) / 2.0f) * scaleX)) - hm.L(35.5f), (getScale() * getMeasuredWidth() * scaleX) + hm.L(71.0f), (getScale() * getMeasuredHeight() * scaleX) + hm.L(71.0f));
-    }
-
-    @Override
-    public final void k() {
-        setX(getPositionX() - (getMeasuredWidth() / 2.0f));
-        setY(getPositionY() - (getMeasuredHeight() / 2.0f));
-        m();
-        if (this.x0) {
-            s();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c67.onMeasure(int, int):void");
-    }
-
-    public final float r(RectF rectF) {
-        float y;
-        float f;
-        float f2;
-        float L;
-        float f3 = 2.1474836E9f;
-        float f4 = -2.1474836E9f;
-        int i = 0;
-        float f5 = 2.1474836E9f;
-        float f6 = -2.1474836E9f;
-        while (true) {
-            v57 v57Var = this.t0;
-            if (i < v57Var.getChildCount()) {
-                View childAt = v57Var.getChildAt(i);
-                boolean z = childAt instanceof bd2;
-                u57 u57Var = this.s0;
-                if (z) {
-                    bd2 bd2Var = (bd2) childAt;
-                    if (bd2Var.getMessageObject() != null && bd2Var.getMessageObject().g4() && bd2Var.getPhotoImage() != null) {
-                        f = bd2Var.getX() + u57Var.getX() + bd2Var.getPhotoImage().L0;
-                        f2 = bd2Var.getPhotoImage().w() + bd2Var.getX() + u57Var.getX();
-                        L = bd2Var.getY() + u57Var.getY() + bd2Var.getPhotoImage().M0;
-                        y = bd2Var.getPhotoImage().x() + bd2Var.getY() + u57Var.getY();
-                    } else {
-                        float x = childAt.getX() + u57Var.getX() + bd2Var.getBackgroundDrawableLeft() + hm.L(1.0f);
-                        if (this.v0 == null) {
-                            x += hm.L(8.0f);
+    public static boolean a(String str, String str2) {
+        if (str != null) {
+            if (str2 != null) {
+                Uri parse = Uri.parse(str);
+                Uri parse2 = Uri.parse(str2);
+                if (parse != parse2) {
+                    if (parse != null && parse2 != null && parse.getHost() != null && parse.getHost().equalsIgnoreCase(parse2.getHost()) && parse.getPort() == parse2.getPort()) {
+                        String path = parse.getPath();
+                        String str3 = "";
+                        if (path == null) {
+                            path = "";
+                        } else if (!path.endsWith("/")) {
+                            path = path.concat("/");
                         }
-                        float x2 = ((childAt.getX() + u57Var.getX()) + bd2Var.getBackgroundDrawableRight()) - hm.L(1.66f);
-                        float y2 = childAt.getY() + u57Var.getY() + bd2Var.getBackgroundDrawableTop();
-                        y = ((childAt.getY() + u57Var.getY()) + bd2Var.getBackgroundDrawableBottom()) - hm.L(1.0f);
-                        f = x;
-                        f2 = x2;
-                        L = hm.L(2.0f) + y2;
+                        String path2 = parse2.getPath();
+                        if (path2 != null) {
+                            if (path2.endsWith("/")) {
+                                str3 = path2;
+                            } else {
+                                str3 = path2.concat("/");
+                            }
+                        }
+                        if (path.equals(str3)) {
+                            if (parse.getQuery() == null) {
+                                if (parse2.getQuery() != null) {
+                                    return false;
+                                }
+                                return true;
+                            } else if (!parse.getQuery().equals(parse2.getQuery())) {
+                                return false;
+                            } else {
+                                return true;
+                            }
+                        }
+                        return false;
                     }
-                    f3 = Math.min(Math.min(f3, f), f2);
-                    f6 = Math.max(Math.max(f6, f), f2);
-                    f5 = Math.min(Math.min(f5, L), y);
-                    f4 = Math.max(Math.max(f4, L), y);
-                } else if (childAt instanceof dm1) {
-                    dm1 dm1Var = (dm1) childAt;
-                    if (dm1Var.T()) {
-                        float x3 = dm1Var.getX() + u57Var.getX() + dm1Var.getBoundsLeft();
-                        float x4 = dm1Var.getX() + u57Var.getX() + dm1Var.getBoundsRight();
-                        float y3 = dm1Var.getY() + u57Var.getY();
-                        float y4 = dm1Var.getY() + u57Var.getY() + dm1Var.getMeasuredHeight();
-                        f3 = Math.min(Math.min(f3, x3), x4);
-                        f6 = Math.max(Math.max(f6, x3), x4);
-                        f5 = Math.min(Math.min(f5, y3), y4);
-                        f4 = Math.max(Math.max(f4, y3), y4);
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void b(y57 y57Var) {
+        TLRPC.WebPage webPage;
+        this.w = null;
+        if (y57Var != null) {
+            CharSequence charSequence = y57Var.v;
+            if ((charSequence instanceof Spanned) && (webPage = this.v) != null && webPage.url != null) {
+                Spanned spanned = (Spanned) charSequence;
+                URLSpan[] uRLSpanArr = (URLSpan[]) spanned.getSpans(0, spanned.length(), URLSpan.class);
+                for (int i = 0; i < uRLSpanArr.length; i++) {
+                    if (a(uRLSpanArr[i].getURL(), this.v.url)) {
+                        this.w = uRLSpanArr[i];
+                        return;
                     }
                 }
-                i++;
-            } else {
-                rectF.set(f3, f5, f6, f4);
-                return hm.L(rha.U0);
             }
         }
     }
 
-    public final void s() {
-        v57 v57Var = this.t0;
-        v57Var.invalidate();
-        for (int i = 0; i < v57Var.getChildCount(); i++) {
-            v57Var.getChildAt(i).invalidate();
+    public final boolean c() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        a67 a67Var = this.b;
+        if (a67Var == null || (arrayList3 = a67Var.e) == null || arrayList3.isEmpty()) {
+            a67 a67Var2 = this.a;
+            if (a67Var2 == null || (arrayList2 = a67Var2.e) == null || arrayList2.isEmpty()) {
+                a67 a67Var3 = this.c;
+                if (a67Var3 != null && (arrayList = a67Var3.e) != null && !arrayList.isEmpty()) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void d(ArrayList arrayList, long j) {
+        SparseBooleanArray sparseBooleanArray;
+        long j2;
+        long j3;
+        TLRPC.MessageFwdHeader messageFwdHeader;
+        this.g = false;
+        this.h = false;
+        this.i = fg3.B(j);
+        this.j = false;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            for (int i = 0; i < arrayList.size(); i++) {
+                y57 y57Var = (y57) arrayList.get(i);
+                if (!TextUtils.isEmpty(y57Var.z)) {
+                    this.g = true;
+                }
+                if (!this.i && (messageFwdHeader = y57Var.k.fwd_from) != null && messageFwdHeader.from_id == null && !arrayList2.contains(messageFwdHeader.from_name)) {
+                    arrayList2.add(messageFwdHeader.from_name);
+                }
+            }
+            Boolean bool = Boolean.TRUE;
+            a67 a67Var = this.b;
+            if (a67Var != null) {
+                sparseBooleanArray = a67Var.g;
+            } else {
+                sparseBooleanArray = null;
+            }
+            a67 a67Var2 = new a67(this, bool, 0, arrayList, j, sparseBooleanArray);
+            this.b = a67Var2;
+            if (a67Var2.e.isEmpty()) {
+                this.b = null;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                y57 y57Var2 = (y57) arrayList.get(i2);
+                if (y57Var2.p3()) {
+                    j3 = y57Var2.k.from_id.user_id;
+                } else {
+                    TLRPC.Chat M0 = ce7.s1(y57Var2.K1).M0(Long.valueOf(y57Var2.k.peer_id.channel_id));
+                    if (fd2.T(M0) && M0.megagroup && y57Var2.k3()) {
+                        j2 = y57Var2.k.fwd_from.from_id.channel_id;
+                    } else {
+                        j2 = y57Var2.k.peer_id.channel_id;
+                    }
+                    j3 = -j2;
+                }
+                if (!arrayList3.contains(Long.valueOf(j3))) {
+                    arrayList3.add(Long.valueOf(j3));
+                }
+            }
+            if (arrayList2.size() + arrayList3.size() > 1) {
+                this.j = true;
+                return;
+            }
+            return;
+        }
+        this.b = null;
+    }
+
+    public final void e(int i, TLRPC.WebPage webPage, CharSequence charSequence, y57 y57Var, ru1 ru1Var, y57 y57Var2) {
+        boolean z;
+        CharSequence charSequence2;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        TLRPC.WebPage webPage2;
+        boolean z5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Message message;
+        TLRPC.MessageMedia messageMedia2;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        TLRPC.Message message2;
+        int i2;
+        int i3;
+        float f;
+        this.o = false;
+        this.p = false;
+        this.n = true;
+        if (this.v != webPage) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.v = webPage;
+        String str = null;
+        if (TextUtils.isEmpty(charSequence) && this.v == null) {
+            this.c = null;
+        } else {
+            if (charSequence == null) {
+                charSequence2 = "";
+            } else {
+                charSequence2 = charSequence;
+            }
+            a67 a67Var = this.c;
+            if (a67Var != null && !z) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            if (a67Var == null && y57Var2 != null && (message2 = y57Var2.k) != null) {
+                this.r = message2.invert_media;
+                TLRPC.MessageMedia messageMedia3 = message2.media;
+                if (messageMedia3 != null && messageMedia3.force_small_media) {
+                    this.q = true;
+                }
+            }
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            CharSequence[] charSequenceArr = {new SpannableStringBuilder(gl.n1(charSequence2))};
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_message.peer_id = tL_peerUser;
+            tL_peerUser.user_id = pdc.h(i).e();
+            TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
+            tL_message.from_id = tL_peerUser2;
+            tL_peerUser2.user_id = pdc.h(i).e();
+            tL_message.entities = ot6.d0(i).Y(charSequenceArr, true, true);
+            tL_message.message = charSequenceArr[0].toString();
+            tL_message.invert_media = this.r;
+            if (webPage != null) {
+                tL_message.flags |= 512;
+                TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
+                tL_message.media = tL_messageMediaWebPage;
+                tL_messageMediaWebPage.webpage = webPage;
+                boolean z9 = this.q;
+                tL_messageMediaWebPage.force_large_media = !z9;
+                tL_messageMediaWebPage.force_small_media = z9;
+                if (webPage.photo != null) {
+                    z8 = true;
+                } else {
+                    z8 = false;
+                }
+                this.o = z8;
+                this.p = y57.J4(webPage.document);
+            } else {
+                this.o = false;
+            }
+            tL_message.out = true;
+            tL_message.unread = false;
+            if (y57Var != null) {
+                tL_message.replyMessage = y57Var.k;
+                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                tL_message.reply_to = tL_messageReplyHeader;
+                if (ru1Var != null) {
+                    tL_messageReplyHeader.quote_text = ru1Var.i;
+                    int i4 = tL_messageReplyHeader.flags;
+                    tL_messageReplyHeader.flags = i4 | 64;
+                    ArrayList<TLRPC.MessageEntity> arrayList = ru1Var.j;
+                    tL_messageReplyHeader.quote_entities = arrayList;
+                    if (arrayList != null) {
+                        tL_messageReplyHeader.flags = i4 | 192;
+                    }
+                }
+            }
+            Boolean bool = Boolean.TRUE;
+            y57 y57Var3 = new y57(i, tL_message, true, false);
+            a67 a67Var2 = new a67(this, bool, 2, me4.t(y57Var3), y57.B0(y57Var3.k), null);
+            this.c = a67Var2;
+            if (a67Var2.e.isEmpty()) {
+                this.c = null;
+            } else {
+                y57 y57Var4 = (y57) this.c.e.get(0);
+                CharSequence charSequence3 = y57Var4.v;
+                if ((charSequence3 instanceof Spanned) && !TextUtils.isEmpty(charSequence3)) {
+                    CharSequence charSequence4 = y57Var4.v;
+                    URLSpan[] uRLSpanArr = (URLSpan[]) ((Spanned) charSequence4).getSpans(0, charSequence4.length(), URLSpan.class);
+                    if (uRLSpanArr != null && uRLSpanArr.length > 1) {
+                        z7 = false;
+                    } else {
+                        z7 = true;
+                    }
+                    this.n = z7;
+                } else {
+                    CharSequence charSequence5 = y57Var4.z;
+                    if ((charSequence5 instanceof Spanned) && !TextUtils.isEmpty(charSequence5)) {
+                        URLSpan[] uRLSpanArr2 = (URLSpan[]) ((Spanned) y57Var4.v).getSpans(0, y57Var4.z.length(), URLSpan.class);
+                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 1) {
+                            z3 = false;
+                        } else {
+                            z3 = true;
+                        }
+                        this.n = z3;
+                    }
+                }
+                if (!y57Var4.G0 && !y57Var4.N2 && (y57.n1(y57Var4.k) instanceof TLRPC.TL_messageMediaWebPage) && (y57.n1(y57Var4.k).webpage instanceof TLRPC.TL_webPage)) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (z4) {
+                    webPage2 = y57.n1(y57Var4.k).webpage;
+                } else {
+                    webPage2 = null;
+                }
+                if (webPage2 != null) {
+                    str = webPage2.type;
+                }
+                if (z4 && !y57Var4.v3() && webPage2 != null && ((webPage2.photo != null || y57.J4(webPage2.document)) && ((!TextUtils.isEmpty(webPage2.description) || !TextUtils.isEmpty(webPage2.title)) && !y57Var4.q4() && !"telegram_megagroup".equals(str) && !"telegram_background".equals(str) && !"telegram_voicechat".equals(str) && !"telegram_videochat".equals(str) && !"telegram_livestream".equals(str) && !"telegram_user".equals(str) && !"telegram_story".equals(str) && !"telegram_channel_boost".equals(str) && !"telegram_group_boost".equals(str) && !"telegram_chat".equals(str)))) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                this.o = z5;
+                if (z2 && y57Var2 != null && (message = y57Var2.k) != null && (messageMedia2 = message.media) != null) {
+                    if (!messageMedia2.force_small_media && (!y57Var4.A3() || y57Var2.k.media.force_large_media)) {
+                        z6 = false;
+                    } else {
+                        z6 = true;
+                    }
+                    this.q = z6;
+                } else if (z2) {
+                    this.q = y57Var4.A3();
+                }
+                TLRPC.Message message3 = y57Var4.k;
+                if (message3 != null && (messageMedia = message3.media) != null) {
+                    boolean z10 = this.q;
+                    messageMedia.force_large_media = !z10;
+                    messageMedia.force_small_media = z10;
+                }
+            }
+        }
+        ms1 ms1Var = this.x;
+        if (ms1Var != null) {
+            c67 c67Var = ms1Var.d;
+            int i5 = 0;
+            while (true) {
+                View[] viewArr = ms1Var.f.e;
+                if (i5 < viewArr.length) {
+                    View view = viewArr[i5];
+                    if (view != null) {
+                        t67 t67Var = (t67) view;
+                        FrameLayout frameLayout = t67Var.G;
+                        if (t67Var.a == 2) {
+                            y67 y67Var = t67Var.I;
+                            y67 y67Var2 = t67Var.H;
+                            if (c67Var.n && !c67Var.o) {
+                                i2 = 8;
+                            } else {
+                                i2 = 0;
+                            }
+                            frameLayout.setVisibility(i2);
+                            int i6 = 4;
+                            if (c67Var.p) {
+                                i3 = 4;
+                            } else {
+                                i3 = 0;
+                            }
+                            y67Var2.setVisibility(i3);
+                            if (c67Var.p) {
+                                i6 = 0;
+                            }
+                            y67Var.setVisibility(i6);
+                            ViewPropertyAnimator animate = frameLayout.animate();
+                            if (c67Var.o) {
+                                f = 1.0f;
+                            } else {
+                                f = 0.5f;
+                            }
+                            animate.alpha(f).start();
+                            y67Var2.a(c67Var.q, true);
+                            y67Var.a(c67Var.q, true);
+                            t67Var.F.a(!c67Var.r, true);
+                            t67Var.i();
+                        }
+                    }
+                    i5++;
+                } else {
+                    return;
+                }
+            }
         }
     }
 
-    public void setupTheme(defpackage.zab r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c67.setupTheme(zab):void");
+    public final void f(y57 y57Var, t57 t57Var, long j, ru1 ru1Var) {
+        y57 y57Var2;
+        ru1 ru1Var2;
+        boolean z;
+        a67 a67Var;
+        int i;
+        if (!this.i && y57Var != null && (i = y57Var.D) != 10 && i != 11 && i != 22 && i != 21 && i != 18 && i != 25 && i != 16) {
+            y57Var2 = y57Var;
+            ru1Var2 = ru1Var;
+        } else {
+            y57Var2 = null;
+            ru1Var2 = null;
+        }
+        if (y57Var2 != null && (y57Var2.R4() || y57Var2.f4() || y57Var2.D == 30)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.u = z;
+        if (y57Var2 == null && ru1Var2 == null) {
+            this.a = null;
+            this.d = null;
+            return;
+        }
+        if (t57Var != null) {
+            a67Var = new a67(this, null, 1, t57Var.d, j, null);
+            this.a = a67Var;
+        } else {
+            y57 y57Var3 = y57Var2;
+            if (y57Var3 == null) {
+                y57Var3 = ru1Var2.a;
+            }
+            a67Var = new a67(this, null, 1, me4.t(y57Var3), j, null);
+            this.a = a67Var;
+        }
+        if (!a67Var.e.isEmpty()) {
+            this.d = ru1Var2;
+            if (ru1Var2 != null) {
+                this.e = ru1Var2.b;
+                this.f = ru1Var2.c;
+                return;
+            }
+            return;
+        }
+        this.a = null;
     }
 }

@@ -1,36 +1,37 @@
 package defpackage;
-public final class vo5 implements Runnable {
-    public final byte a;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class vo5 extends ye8 {
+    public final ArrayList a;
     public final yo5 b;
 
-    public vo5(yo5 yo5Var, byte b) {
-        this.a = b;
+    public vo5(yo5 yo5Var, ArrayList arrayList) {
         this.b = yo5Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yo5 yo5Var = this.b;
-        switch (b) {
-            case 0:
-                dp5 dp5Var = yo5Var.h;
-                ThreadLocal threadLocal = dp5.I;
-                dp5Var.Q(true);
-                return;
-            case 1:
-                yo5Var.h.u.remove(yo5Var.a.e);
-                hm.c3(new vo5(yo5Var, (byte) 3));
-                return;
-            case 2:
-                dp5 dp5Var2 = yo5Var.h;
-                ThreadLocal threadLocal2 = dp5.I;
-                dp5Var2.Q(true);
-                return;
-            default:
-                ro5 ro5Var = yo5Var.a;
-                op7.f(ro5Var.o).k(144, ro5Var.e, 1);
-                return;
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((rp6) this.a.get(0));
+    }
+
+    @Override
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xo5 xo5Var = this.b.b;
+        if (xo5Var == null) {
+            return null;
         }
+        return xo5Var.getCloseIntoObject();
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

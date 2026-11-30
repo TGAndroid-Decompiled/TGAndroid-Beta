@@ -1,15 +1,17 @@
 package defpackage;
-public final class a7e implements et7 {
+public final class a7e implements us7 {
     public static final a7e a = new Object();
-    public static final vb4 b = new vb4("confidence", b10.n(yqb.o(kgd.class, new dfd(1))));
-    public static final vb4 c = new vb4("languageCode", b10.n(yqb.o(kgd.class, new dfd(2))));
+
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        eue eueVar = (eue) obj;
-        ft7 ft7Var = (ft7) obj2;
-        eueVar.getClass();
-        ft7Var.a(b, null);
-        ft7Var.a(c, eueVar.a);
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,53 +1,98 @@
 package defpackage;
 
-import androidx.datastore.core.NativeSharedCounter;
-public final class bl7 extends yib implements kt4 {
-    public final byte a;
-    public final fl7 b;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class bl7 {
+    public final LinkedHashMap a;
+    public final wj6 b;
 
-    public bl7(fl7 fl7Var, fy2 fy2Var, byte b) {
-        super(2, fy2Var);
-        this.a = b;
-        this.b = fl7Var;
+    public bl7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new wj6(z);
     }
 
-    @Override
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        byte b = this.a;
-        fl7 fl7Var = this.b;
-        switch (b) {
-            case 0:
-                return new bl7(fl7Var, fy2Var, (byte) 0);
-            default:
-                return new bl7(fl7Var, fy2Var, (byte) 1);
+    public final Map a() {
+        oz7 oz7Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = zl6.b(dm2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                oz7Var = new oz7(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                oz7Var = new oz7(entry.getKey(), entry.getValue());
+            }
+            linkedHashMap.put(oz7Var.a, oz7Var.b);
+        }
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (!((AtomicBoolean) this.b.b).get()) {
+            return;
+        }
+        wtb.i("Do mutate preferences once returned to DataStore.");
+    }
+
+    public final void c(bm8 bm8Var, Object obj) {
+        bm8Var.getClass();
+        d(bm8Var, obj);
+    }
+
+    public final void d(bm8 bm8Var, Object obj) {
+        bm8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(bm8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(bm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(bm8Var, unmodifiableSet);
+        } else if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(bm8Var, Arrays.copyOf(bArr, bArr.length));
+        } else {
+            linkedHashMap.put(bm8Var, obj);
         }
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        icc iccVar = icc.a;
-        az2 az2Var = (az2) obj;
-        fy2 fy2Var = (fy2) obj2;
-        switch (b) {
-            case 0:
-                return ((bl7) create(az2Var, fy2Var)).invokeSuspend(iccVar);
-            default:
-                return ((bl7) create(az2Var, fy2Var)).invokeSuspend(iccVar);
-        }
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl7.equals(java.lang.Object):boolean");
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = sha.b;
-        fl7 fl7Var = this.b;
-        w0f.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((sha) fl7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((sha) fl7Var.i.getValue()).a));
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : this.a.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                hashCode = Arrays.hashCode((byte[]) value);
+            } else {
+                hashCode = value.hashCode();
+            }
+            i += hashCode;
         }
+        return i;
+    }
+
+    public final String toString() {
+        return bm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", vd4.d, 24);
+    }
+
+    public bl7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

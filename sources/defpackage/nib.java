@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class nib implements mib, Serializable {
-    public final transient Object a = new Object();
-    public final mib b;
-    public volatile transient boolean c;
-    public transient Object d;
+import org.webrtc.SurfaceTextureHelper;
+public final class nib implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
 
-    public nib(mib mibVar) {
-        this.b = mibVar;
+    public nib(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
     @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                SurfaceTextureHelper.c(surfaceTextureHelper);
+                return;
+            case 1:
+                SurfaceTextureHelper.b(surfaceTextureHelper);
+                return;
+            case 2:
+                SurfaceTextureHelper.a(surfaceTextureHelper);
+                return;
+            default:
+                SurfaceTextureHelper.g(surfaceTextureHelper);
+                return;
         }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
     }
 }

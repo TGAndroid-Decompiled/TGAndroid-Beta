@@ -1,43 +1,290 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ry1 extends aq0 {
-    public boolean s;
-    public final ChatActivityEnterView w;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class ry1 implements ef8 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final rp6 d;
+    public final ty1 e;
 
-    public ry1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.w = chatActivityEnterView;
-        this.a = null;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.f = true;
-        this.b = new b39((byte) 3);
-        fv fvVar = new fv((byte) 1, context, this);
-        this.c = fvVar;
-        fvVar.setOverScrollMode(2);
-        fvVar.setClipToPadding(false);
-        fvVar.setClipToOutline(true);
-        fvVar.j(new y(this, (byte) 8));
-        addView(fvVar);
-        paint.setColor(brb.w0(null, brb.zj, false));
-        jm0 jm0Var = this.r;
-        if (jm0Var != null) {
-            jm0Var.updateColors();
-        }
-        invalidate();
-        setClipChildren(false);
-        this.s = false;
+    public ry1(ty1 ty1Var, Object obj, Object obj2, rp6 rp6Var) {
+        this.e = ty1Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = rp6Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.s) {
-            this.s = true;
-            this.w.y2();
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override
+    public final int D(int i, fhc fhcVar) {
+        return 0;
+    }
+
+    @Override
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int G() {
+        return 0;
+    }
+
+    @Override
+    public final boolean H() {
+        return true;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final y57 V() {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final String c0() {
+        return "";
+    }
+
+    @Override
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public final void e() {
+        mb1 mb1Var;
+        wb1 c0 = PhotoViewer.q0().c0();
+        if (c0 != null && (mb1Var = c0.f) != null) {
+            mu3 mu3Var = mb1Var.a;
+            mu3Var.requestFocus();
+            gl.F3(mu3Var);
         }
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final lo5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 0;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override
+    public final void C() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void A(int i) {
+    }
+
+    @Override
+    public final void X(int i) {
+    }
+
+    @Override
+    public final void Y(cv1 cv1Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void b0(int i) {
+    }
+
+    @Override
+    public final void c(fhc fhcVar) {
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
     }
 }

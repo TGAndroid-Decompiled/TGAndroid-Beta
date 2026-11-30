@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class jnb extends c4 {
-    public static final Parcelable.Creator<jnb> CREATOR = new b9d((byte) 0);
-    public final int a;
-    public List b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jnb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final lnb c;
 
-    public jnb(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public jnb(lnb lnbVar, int i, byte b) {
+        this.a = b;
+        this.c = lnbVar;
+        this.b = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.p(parcel, 2, this.b);
-        m1f.s(parcel, r);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        lnb lnbVar = this.c;
+        switch (b) {
+            case 0:
+                lnbVar.r = 0;
+                lnbVar.setBackgroundColor(i);
+                lnbVar.invalidate();
+                return;
+            default:
+                lnbVar.setBackgroundColor(i);
+                lnbVar.r = 0;
+                lnbVar.invalidate();
+                return;
+        }
     }
 }

@@ -2,57 +2,66 @@ package defpackage;
 
 import android.os.SystemClock;
 import android.view.View;
+import android.view.animation.Interpolator;
 public final class lm {
-    public final View a;
+    public View a;
     public final Runnable b;
-    public int c;
-    public int d;
+    public float c;
+    public float d;
     public boolean e;
-    public final short f;
-    public final r53 g;
-    public boolean h;
-    public long i;
-    public int j;
+    public short f;
+    public long g;
+    public Interpolator h;
+    public boolean i;
+    public long j;
+    public float k;
 
-    public lm(View view, long j, r53 r53Var) {
-        this.f = (short) 200;
-        r53 r53Var2 = r53.f;
+    public lm(float f, View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var = t43.f;
         this.a = view;
+        this.d = f;
+        this.c = f;
         this.f = (int) j;
-        this.g = r53Var;
-        this.e = true;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = false;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
+    public final void a(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
         } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
+            f = 0.0f;
         }
-        if (this.h) {
-            float a = owe.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                r53 r53Var = this.g;
-                if (r53Var == null) {
-                    this.c = co2.f(a, i2, i3);
+        e(true, f);
+    }
+
+    public final float b() {
+        if (!this.i) {
+            return 0.0f;
+        }
+        return bwe.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+    }
+
+    public final float c() {
+        if (this.i) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            float a = bwe.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            if (elapsedRealtime - this.j >= this.f) {
+                Interpolator interpolator = this.h;
+                float f = this.k;
+                float f2 = this.d;
+                if (interpolator == null) {
+                    this.c = gl.S1(f, f2, a);
                 } else {
-                    this.c = co2.f(r53Var.getInterpolation(a), i2, i3);
+                    this.c = gl.S1(f, f2, interpolator.getInterpolation(a));
                 }
             }
             if (a >= 1.0f) {
-                this.h = false;
+                this.i = false;
             } else {
                 View view = this.a;
                 if (view != null) {
@@ -67,28 +76,132 @@ public final class lm {
         return this.c;
     }
 
+    public final float d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(false, f);
+    }
+
+    public final float e(boolean z, float f) {
+        if (!z && this.g > 0 && !this.e) {
+            if (Math.abs(this.d - f) > 1.0E-4f) {
+                this.i = true;
+                this.d = f;
+                this.k = this.c;
+                this.j = SystemClock.elapsedRealtime();
+            }
+        } else {
+            this.d = f;
+            this.c = f;
+            this.i = false;
+            this.e = false;
+        }
+        return c();
+    }
+
+    public final float f(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(z2, f);
+    }
+
+    public lm(long j, long j2, t43 t43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var2 = t43.f;
+        this.a = null;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = t43Var;
+        this.e = true;
+    }
+
     public lm(View view) {
-        this.f = (short) 200;
-        this.g = r53.f;
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = t43.f;
         this.a = view;
         this.e = true;
     }
 
-    public lm(View view, long j, r53 r53Var, int i) {
-        this.f = (short) 200;
-        r53 r53Var2 = r53.f;
+    public lm(long j, View view, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var = t43.f;
+        this.a = view;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public lm(View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var = t43.f;
         this.a = view;
         this.f = (int) j;
-        this.g = r53Var;
+        this.g = j2;
+        this.h = interpolator;
         this.e = true;
     }
 
-    public lm(Runnable runnable, long j, r53 r53Var) {
-        this.f = (short) 200;
-        r53 r53Var2 = r53.f;
+    public lm(Runnable runnable) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = t43.f;
         this.b = runnable;
-        this.f = (int) j;
-        this.g = r53Var;
         this.e = true;
+    }
+
+    public lm(Runnable runnable, long j, t43 t43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var2 = t43.f;
+        this.b = runnable;
+        this.g = j;
+        this.h = t43Var;
+        this.e = true;
+    }
+
+    public lm(Runnable runnable, long j, t43 t43Var, int i) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var2 = t43.f;
+        this.b = runnable;
+        this.f = (short) 0;
+        this.g = j;
+        this.h = t43Var;
+        this.e = true;
+    }
+
+    public lm(long j, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var = t43.f;
+        this.a = null;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public lm(float f, Runnable runnable, long j, long j2, t43 t43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        t43 t43Var2 = t43.f;
+        this.b = runnable;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = t43Var;
+        this.e = false;
     }
 }

@@ -1,47 +1,46 @@
 package defpackage;
+public final class ohd extends qhd {
+    public final transient int h;
+    public final transient int n;
+    public final qhd r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ohd extends c4 {
-    public static final Parcelable.Creator<ohd> CREATOR = new lhd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
-
-    public ohd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ohd)) {
-            return false;
-        }
-        ohd ohdVar = (ohd) obj;
-        if (this.a == ohdVar.a && this.b == ohdVar.b && this.c == ohdVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    public ohd(qhd qhdVar, int i, int i2) {
+        super((byte) 0);
+        this.r = qhdVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        m1f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        m1f.s(parcel, r);
+    public final Object get(int i) {
+        caf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final qhd subList(int i, int i2) {
+        caf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

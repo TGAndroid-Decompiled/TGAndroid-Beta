@@ -1,484 +1,200 @@
 package defpackage;
 
-import android.graphics.Matrix;
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import org.telegram.utils.twidget.p;
-import org.telegram.utils.twidget.z;
-public final class d4d {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public byte H;
-    public int I;
-    public float J;
-    public float K;
-    public int L;
-    public long M;
-    public float N;
-    public float O;
-    public float P;
-    public float Q;
-    public int R;
+import android.text.Layout;
+public final class d4d extends Layout {
     public final c4d a;
-    public final float b;
-    public final Handler c = new Handler(Looper.getMainLooper());
-    public final Paint d;
-    public final Matrix e;
-    public final float[] f;
-    public final float[] g;
-    private final Path h;
-    public final RectF i;
-    public final float[] j;
-    public final b4d k;
-    public final b4d l;
-    public final p m;
-    public final b4d n;
-    public i4d o;
-    public y3d p;
-    public boolean q;
-    public boolean r;
-    public long s;
-    public long t;
-    public float u;
-    public float v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
 
-    public d4d(c4d c4dVar, float f) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = new Matrix();
-        this.f = new float[9];
-        this.g = new float[7];
-        this.h = new Path();
-        this.i = new RectF();
-        this.j = new float[8];
-        this.k = new Runnable(this) {
-            public final d4d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                y3d y3dVar;
-                byte b = r2;
-                d4d d4dVar = this.b;
-                switch (b) {
-                    case 0:
-                        d4dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (d4dVar.w && d4dVar.x) {
-                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
-                            d4dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
-                            i4d d = y3dVar.d();
-                            i4d i4dVar = d4dVar.o;
-                            if (d == i4dVar) {
-                                i4dVar.a.f();
-                                d4dVar.a.f();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.l = new Runnable(this) {
-            public final d4d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                y3d y3dVar;
-                byte b = r2;
-                d4d d4dVar = this.b;
-                switch (b) {
-                    case 0:
-                        d4dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (d4dVar.w && d4dVar.x) {
-                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
-                            d4dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
-                            i4d d = y3dVar.d();
-                            i4d i4dVar = d4dVar.o;
-                            if (d == i4dVar) {
-                                i4dVar.a.f();
-                                d4dVar.a.f();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.m = new Object();
-        this.n = new Runnable(this) {
-            public final d4d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                y3d y3dVar;
-                byte b = r2;
-                d4d d4dVar = this.b;
-                switch (b) {
-                    case 0:
-                        d4dVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (d4dVar.w && d4dVar.x) {
-                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
-                            d4dVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
-                            i4d d = y3dVar.d();
-                            i4d i4dVar = d4dVar.o;
-                            if (d == i4dVar) {
-                                i4dVar.a.f();
-                                d4dVar.a.f();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.L = -1;
+    public d4d(c4d c4dVar) {
+        super(c4dVar.a, e4d.b, Math.max(1, c4dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
         this.a = c4dVar;
-        this.b = f;
-        paint.setTextSize(f * 14.0f);
-        paint.setColor(-8355712);
     }
 
-    public static int k(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        int i3;
-        int metaState = motionEvent.getMetaState();
-        int i4 = 0;
-        if ((metaState & 2) != 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if ((metaState & 4096) != 0) {
-            i2 = 2;
-        } else {
-            i2 = 0;
-        }
-        int i5 = i | i2;
-        if ((65536 & metaState) != 0) {
-            i3 = 4;
-        } else {
-            i3 = 0;
-        }
-        int i6 = i5 | i3;
-        if ((metaState & 1) != 0) {
-            i4 = 8;
-        }
-        return i6 | i4;
+    @Override
+    public final int getBottomPadding() {
+        return 0;
     }
 
-    public final void a(int i) {
-        if (i != -1) {
-            this.L = i;
-            if ((i & 32) != 0 && !this.A) {
-                this.A = true;
-                y3d y3dVar = this.p;
-                float f = this.P;
-                float f2 = this.Q;
-                boolean z = this.E;
-                int i2 = this.I;
-                byte b = this.H;
-                z zVar = y3dVar.e;
-                if (zVar != null) {
-                    zVar.i(3, f, f2, 0, true, z, i2, b);
-                }
-            }
-            int i3 = i & 3;
-            c4d c4dVar = this.a;
-            if (i3 == 2) {
-                h();
-                if (((i >> 6) & 7) == 1 && !this.D) {
-                    this.D = true;
-                    c4dVar.d();
-                }
-            } else if (i3 == 1 && o() && !this.C) {
-                if (this.B) {
-                    c4dVar.b(true);
-                } else {
-                    i();
-                }
-            }
-        }
+    @Override
+    public final int getEllipsisCount(int i) {
+        return 0;
     }
 
-    public final void b(y3d y3dVar) {
-        if (this.p != y3dVar) {
-            r();
-            this.p = y3dVar;
-            if (y3dVar == null) {
-                return;
-            }
-            y3dVar.g = this;
-            y3dVar.l(this.q);
-        }
+    @Override
+    public final int getEllipsisStart(int i) {
+        return 0;
     }
 
-    public final boolean c(android.graphics.Canvas r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d4d.c(android.graphics.Canvas, int):boolean");
-    }
-
-    public final void d() {
-        if (!this.F) {
-            return;
-        }
-        this.F = false;
-        y3d y3dVar = this.p;
-        if (y3dVar != null && !this.r) {
-            float f = this.J;
-            float f2 = this.K;
-            z zVar = y3dVar.e;
-            if (zVar != null) {
-                long j = zVar.v;
-                if (!zVar.A && j != 0) {
-                    zVar.c.e(j, 1, f, f2, 0);
-                }
-            }
-        }
-        this.a.setCursor("auto");
-    }
-
-    public final void e() {
-        b4d b4dVar = this.k;
-        Handler handler = this.c;
-        handler.removeCallbacks(b4dVar);
-        handler.removeCallbacks(this.l);
-        this.w = false;
-        this.x = false;
-    }
-
-    public final void f() {
-        y3d y3dVar;
-        if (this.G) {
-            this.G = false;
-            this.A = true;
-        }
-        if (this.w && !this.A && (y3dVar = this.p) != null) {
-            this.A = true;
-            float f = this.P;
-            float f2 = this.Q;
-            boolean z = this.E;
-            int i = this.I;
-            byte b = this.H;
-            z zVar = y3dVar.e;
-            if (zVar != null) {
-                zVar.i(3, f, f2, 0, true, z, i, b);
-            }
-        }
-    }
-
-    public final void g() {
-        if (this.G) {
-            this.G = false;
-            y3d y3dVar = this.p;
-            if (y3dVar != null) {
-                float f = this.N;
-                float f2 = this.O;
-                boolean z = this.E;
-                int i = this.I;
-                byte b = this.H;
-                z zVar = y3dVar.e;
-                if (zVar != null) {
-                    zVar.i(0, f, f2, 0, true, z, i, b);
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        if (!this.C) {
-            this.C = true;
-            if (this.B) {
-                this.a.b(false);
-            }
-        }
-    }
-
-    public final void i() {
-        if (!this.B && !this.C) {
-            this.B = true;
-            this.a.b(true);
-        }
-    }
-
-    public final float j(float f) {
-        int i;
-        if (nd6.a0 && (i = this.R) > 0) {
-            return (i / this.b) - f;
-        }
-        return f;
-    }
-
-    public final void l(boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        boolean z5;
-        if (this.w && !this.x) {
-            this.c.removeCallbacks(this.k);
-            this.x = true;
-            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
-            boolean z6 = false;
-            if ((b & 2048) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z && !z4) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            this.y = z5;
-            if (z3 && !z4) {
-                z6 = true;
-            }
-            this.z = z6;
-            a(b);
-            if (this.P != this.N || this.Q != this.O) {
-                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
-            }
-            if (!this.y && !this.z && !this.E) {
-                h();
-            } else {
-                i();
-                if ((this.y || this.E) && !this.C) {
-                    this.a.b(true);
-                }
-            }
-            p();
-        }
-    }
-
-    public final void m(MotionEvent motionEvent, boolean z) {
-        y3d y3dVar;
-        z zVar;
-        float f = this.b;
-        int actionMasked = motionEvent.getActionMasked();
-        if (z && actionMasked != 10 && (y3dVar = this.p) != null && !this.r && (zVar = y3dVar.e) != null && zVar.I) {
-            this.F = true;
-            this.J = motionEvent.getX() / f;
-            float y = motionEvent.getY() / f;
-            this.K = y;
-            y3d y3dVar2 = this.p;
-            float f2 = this.J;
-            int k = k(motionEvent);
-            z zVar2 = y3dVar2.e;
-            if (zVar2 != null) {
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0) {
-                    zVar2.c.e(j, 0, f2, y, k);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        d();
-    }
-
-    public final boolean n(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d4d.n(android.view.MotionEvent):boolean");
-    }
-
-    public final boolean o() {
-        int i = this.L;
-        int i2 = (i >> 2) & 7;
-        if ((i & 3) == 1) {
-            if (i2 == 4 || i2 == 5 || i2 == 3) {
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final boolean getLineContainsTab(int i) {
         return false;
     }
 
-    public final void p() {
-        Handler handler = this.c;
-        b4d b4dVar = this.l;
-        handler.removeCallbacks(b4dVar);
-        double c = this.m.c();
-        if (this.w && c >= 0.0d) {
-            handler.postDelayed(b4dVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
-        }
+    @Override
+    public final int getLineCount() {
+        return this.a.g.length;
     }
 
-    public final void q(boolean z) {
-        if (this.q != z) {
-            this.q = z;
-            y3d y3dVar = this.p;
-            if (y3dVar != null && !this.r) {
-                y3dVar.l(z);
+    @Override
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            c4d c4dVar = this.a;
+            float[][] fArr = c4dVar.g;
+            if (i2 < fArr.length) {
+                int i3 = i2 + 1;
+                if (i < c4dVar.e[i3]) {
+                    return i2;
+                }
+                i2 = i3;
+            } else {
+                return fArr.length - 1;
             }
         }
     }
 
-    public final void r() {
-        if (this.p == null) {
-            return;
+    @Override
+    public final float getLineLeft(int i) {
+        float[][] fArr = this.a.g;
+        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
+    }
+
+    @Override
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override
+    public final float getLineRight(int i) {
+        float[][] fArr = this.a.g;
+        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
+        return fArr2[fArr2.length - 1];
+    }
+
+    @Override
+    public final int getLineStart(int i) {
+        c4d c4dVar = this.a;
+        return c4dVar.e[Math.max(0, Math.min(i, c4dVar.g.length))];
+    }
+
+    @Override
+    public final int getLineTop(int i) {
+        c4d c4dVar = this.a;
+        return c4dVar.f[Math.max(0, Math.min(i, c4dVar.g.length))];
+    }
+
+    @Override
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override
+    public final int getOffsetForHorizontal(int i, float f) {
+        float[][] fArr;
+        c4d c4dVar = this.a;
+        int max = Math.max(0, Math.min(i, c4dVar.g.length - 1));
+        float[] fArr2 = c4dVar.g[max];
+        int[] iArr = c4dVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
+                    i3 = i5;
+                }
+            }
         }
-        if (this.r) {
-            this.r = false;
-            this.p = null;
-            return;
+        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(c4dVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
         }
-        f();
-        d();
-        this.p.l(false);
-        y3d y3dVar = this.p;
-        if (y3dVar.g == this) {
-            y3dVar.g = null;
+        return iArr[max] + i3;
+    }
+
+    @Override
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        c4d c4dVar = this.a;
+        float[] fArr = c4dVar.g[lineForOffset];
+        return fArr[Math.max(0, Math.min(i - c4dVar.e[lineForOffset], fArr.length - 1))];
+    }
+
+    @Override
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override
+    public final void getSelectionPath(int i, int i2, Path path) {
+        float lineLeft;
+        float lineRight;
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                if (i3 == lineForOffset) {
+                    lineLeft = getPrimaryHorizontal(i);
+                } else {
+                    lineLeft = getLineLeft(i3);
+                }
+                float f = lineLeft;
+                if (i3 == lineForOffset2) {
+                    lineRight = getPrimaryHorizontal(i2);
+                } else {
+                    lineRight = getLineRight(i3);
+                }
+                float f2 = lineRight;
+                if (f2 > f) {
+                    path2 = path;
+                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
         }
-        this.p = null;
-        this.c.removeCallbacks(this.n);
-        this.o = null;
-        e();
-        this.m.e();
+    }
+
+    @Override
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
     }
 }

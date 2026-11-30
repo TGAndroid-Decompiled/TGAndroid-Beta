@@ -1,62 +1,60 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ik6 extends c4 {
-    public static final Parcelable.Creator<ik6> CREATOR = new c8f((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public gk6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public rub y;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class ik6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final kk6 f;
+
+    public ik6(kk6 kk6Var, int i, boolean z) {
+        this.f = kk6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(gl.O(11.0f));
+        textPaint.setTypeface(gl.o());
+        this.e = Math.max(gl.M(7.333f), textPaint.measureText(valueOf)) + gl.M(10.0f);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 2, this.a);
-        m1f.l(parcel, 3, this.b);
-        m1f.l(parcel, 4, this.c);
-        m1f.l(parcel, 5, this.d);
-        m1f.l(parcel, 6, this.e);
-        m1f.l(parcel, 7, this.f);
-        m1f.l(parcel, 8, this.h);
-        m1f.l(parcel, 9, this.n);
-        m1f.l(parcel, 10, this.r);
-        m1f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        m1f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        m1f.p(parcel, 13, this.x);
-        m1f.k(parcel, 14, this.y, i);
-        m1f.p(parcel, 15, this.E);
-        m1f.l(parcel, 16, this.F);
-        m1f.l(parcel, 17, this.G);
-        m1f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        m1f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        m1f.p(parcel, 20, this.J);
-        m1f.p(parcel, 21, this.K);
-        m1f.p(parcel, 22, this.L);
-        m1f.k(parcel, 23, this.M, i);
-        m1f.s(parcel, r);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float M = f + gl.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
+        float M3 = gl.M(17.333f) / 2.0f;
+        if (this.b) {
+            i6 = pqb.Fi;
+        } else {
+            i6 = pqb.U9;
+        }
+        kk6 kk6Var = this.f;
+        int themedColor = kk6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = kk6Var.getThemedColor(pqb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = gl.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, M2 - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), textPaint);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(gl.M(5.0f) + this.e);
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface mib {
-    Object get();
+public final class mib extends IllegalArgumentException {
 }

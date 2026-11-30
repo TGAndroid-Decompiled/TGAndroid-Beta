@@ -1,26 +1,5 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class i23 extends c4 {
-    public static final Parcelable.Creator<i23> CREATOR = new g41((byte) 12);
-    public final String a;
-    public final Bundle b;
-
-    public i23(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = str;
-        this.b = bundle;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.b(parcel, 2, this.b);
-        m1f.s(parcel, r);
-    }
+import android.widget.LinearLayout;
+public final class i23 extends LinearLayout {
 }

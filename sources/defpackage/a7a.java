@@ -1,10 +1,15 @@
 package defpackage;
-public final class a7a extends wt4 implements kt4 {
-    public static final a7a a = new wt4(2, d7a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+public final class a7a implements zec {
+    public final byte a;
+    public final l7a b;
+
+    public a7a(l7a l7aVar, byte b) {
+        this.a = b;
+        this.b = l7aVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = d7a.a;
-        return new e7a(((Number) obj).longValue(), (e7a) obj2, 0);
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a7a.a(java.lang.Object, java.lang.Object):void");
     }
 }

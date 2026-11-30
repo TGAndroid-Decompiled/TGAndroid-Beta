@@ -1,12 +1,17 @@
 package defpackage;
+public final class mre implements us7 {
+    public static final mre a = new Object();
 
-import java.io.IOException;
-public final class mre extends IOException {
-    public mre(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mre.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
     }
 
-    public mre(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

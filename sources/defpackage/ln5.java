@@ -1,96 +1,88 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ln5 implements wh7 {
-    public final int a;
-    public final String b;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public final class ln5 implements Runnable {
+    public final byte a;
+    public final ho5 b;
     public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
 
-    public ln5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        kze.f(z2);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.ln5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ln5.d(java.util.Map):ln5");
+    public ln5(ho5 ho5Var, String str, byte b) {
+        this.a = b;
+        this.b = ho5Var;
+        this.c = str;
     }
 
     @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final void b(jv6 jv6Var) {
+    public final void run() {
+        byte b = this.a;
         String str = this.c;
-        if (str != null) {
-            jv6Var.H = str;
+        ho5 ho5Var = this.b;
+        switch (b) {
+            case 0:
+                vn5 vn5Var = (vn5) ho5Var.g.get(str);
+                if (vn5Var != null) {
+                    co5 co5Var = vn5Var.t;
+                    if (co5Var != null) {
+                        co5 co5Var2 = new co5(ho5Var, co5Var.a, co5Var.c);
+                        vn5Var.t = co5Var2;
+                        ho5Var.n.add(co5Var2);
+                    }
+                    ho5Var.Q(false);
+                    return;
+                }
+                return;
+            case 1:
+                vn5 vn5Var2 = (vn5) ho5Var.g.get(str);
+                if (vn5Var2 != null) {
+                    un5 un5Var = vn5Var2.s;
+                    if (un5Var != null) {
+                        un5 un5Var2 = new un5(ho5Var, un5Var.a);
+                        vn5Var2.s = un5Var2;
+                        ho5Var.o.add(un5Var2);
+                    }
+                    ho5Var.P(false);
+                    return;
+                }
+                return;
+            case 2:
+                vn5 vn5Var3 = (vn5) ho5Var.g.get(str);
+                if (vn5Var3 != null) {
+                    vn5Var3.c(null, null);
+                    return;
+                }
+                return;
+            case 3:
+                ho5Var.w.remove(str);
+                return;
+            default:
+                String x = ho5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(tc4.A(4), str2);
+                if (!file.exists()) {
+                    io5 g = io5.g(str);
+                    vn5 vn5Var4 = new vn5(ho5Var);
+                    vn5Var4.m = 1;
+                    vn5Var4.d = Utilities.a(str);
+                    vn5Var4.f = null;
+                    vn5Var4.i = g;
+                    vn5Var4.g = x;
+                    vn5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        vn5Var4.l = b2;
+                    }
+                    vn5Var4.e = str2;
+                    ho5Var.g.put(str2, vn5Var4);
+                    vn5Var4.q = new File(tc4.A(4), me4.o(Utilities.a(g.g), "_temp.jpg"));
+                    vn5Var4.p = file;
+                    un5 un5Var3 = new un5(ho5Var, vn5Var4);
+                    vn5Var4.s = un5Var3;
+                    ho5Var.o.add(un5Var3);
+                    ho5Var.P(false);
+                    return;
+                }
+                return;
         }
-        String str2 = this.b;
-        if (str2 != null) {
-            jv6Var.F = str2;
-        }
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ln5.class == obj.getClass()) {
-            ln5 ln5Var = (ln5) obj;
-            if (this.a == ln5Var.a && Objects.equals(this.b, ln5Var.b) && Objects.equals(this.c, ln5Var.c) && Objects.equals(this.d, ln5Var.d) && this.e == ln5Var.e && this.f == ln5Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

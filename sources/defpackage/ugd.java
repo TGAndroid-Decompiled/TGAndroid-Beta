@@ -1,28 +1,4 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class ugd extends ted {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
-
-    public ugd(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        ocf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
-    }
+public abstract class ugd extends r6d implements dhd {
+    public static final int b = 0;
 }

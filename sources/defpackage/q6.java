@@ -10,7 +10,7 @@ public final class q6 {
     public int e;
     public Drawable f;
     public int g;
-    public wqb h;
+    public kqb h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -63,17 +63,17 @@ public final class q6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((rfc) obj).a(this.m);
+                    ((gfc) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(gm1 gm1Var) {
+    public final void b(il1 il1Var) {
         r7 r7Var = this.m;
         if (r7Var != null) {
-            gm1Var.a(r7Var);
+            il1Var.a(r7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -81,7 +81,7 @@ public final class q6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(gm1Var);
+        arrayList.add(il1Var);
     }
 
     public final void c() {

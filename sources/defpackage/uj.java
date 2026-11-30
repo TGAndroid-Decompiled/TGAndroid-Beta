@@ -1,7 +1,22 @@
 package defpackage;
-public final class uj extends ns7 {
-    @Override
-    public final CharSequence d(int i) {
-        return nd6.G(i + 1, "Times", new Object[0]);
-    }
+public interface uj {
+    void i(nu6 nu6Var);
+
+    void j(y93 y93Var);
+
+    void k(b74 b74Var, uy6 uy6Var);
+
+    void n(tj tjVar, int i, long j);
+
+    void onRenderedFirstFrame(tj tjVar);
+
+    void onSeekStarted(tj tjVar);
+
+    void s(xic xicVar);
+
+    void u(n64 n64Var);
+
+    void w(tj tjVar, nu6 nu6Var);
+
+    void y(tj tjVar, int i);
 }

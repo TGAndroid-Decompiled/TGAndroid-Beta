@@ -1,131 +1,223 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class xm8 extends FrameLayout implements cx7 {
-    public final wqb a;
-    public final ArrayList b;
-    public final wm8 c;
-    public final wm8 d;
-    public final wm8 e;
-    public final boolean f;
+public final class xm8 implements ukc {
+    public final byte a;
+    public final Object b;
+    public final KeyEvent.Callback c;
 
-    public xm8(Context context, wqb wqbVar) {
-        super(context);
-        d46[] values;
-        this.b = new ArrayList();
-        this.a = wqbVar;
-        for (d46 d46Var : d46.values()) {
-            if (d46Var.e) {
-                this.b.add(d46Var);
-            }
-            if (this.b.size() == 3) {
+    public xm8(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = obj;
+    }
+
+    @Override
+    public final void a(int i) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                an8 an8Var = (an8) callback;
+                ArrayList arrayList = an8Var.n1;
+                if (((xn8) arrayList.get(i)).a == 0) {
+                    an8Var.H1.setTitle(sc6.M0(2131751306, null));
+                    an8Var.H1.requestLayout();
+                } else if (((xn8) arrayList.get(i)).a == 14) {
+                    an8Var.H1.setTitle(sc6.M0(2131743452, null));
+                    an8Var.H1.requestLayout();
+                } else if (((xn8) arrayList.get(i)).a == 40) {
+                    an8Var.H1.setTitle(sc6.M0(2131750794, null));
+                    an8Var.H1.requestLayout();
+                } else if (((xn8) arrayList.get(i)).a == 28) {
+                    an8Var.H1.setTitle(sc6.M0(2131743897, null));
+                    an8Var.H1.requestLayout();
+                }
+                d();
+                return;
+            default:
+                cfb cfbVar = (cfb) this.b;
+                seb sebVar = (seb) callback;
+                m88 currentPeerView = sebVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    i88 i88Var = sebVar.C0;
+                    teb tebVar = (teb) i88Var;
+                    tebVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+                    sebVar.F();
+                    yeb yebVar = cfbVar.u0;
+                    if (yebVar != null) {
+                        if (i < 3) {
+                            yebVar.f(false);
+                            return;
+                        } else if (i > sebVar.A0.b() - 4) {
+                            cfbVar.u0.f(true);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        int i3;
+        int i4;
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                zw0 zw0Var = (zw0) this.b;
+                zw0Var.b = f;
+                zw0Var.c = i;
+                zw0Var.invalidate();
+                an8 an8Var = (an8) callback;
+                an8Var.A1 = i;
+                if (i2 > 0) {
+                    i3 = i + 1;
+                } else {
+                    i3 = i - 1;
+                }
+                an8Var.B1 = i3;
+                an8Var.C1 = f;
+                d();
+                return;
+            default:
+                seb sebVar = (seb) callback;
+                sebVar.J0 = i;
+                if (i2 > 0) {
+                    i4 = i + 1;
+                } else {
+                    i4 = i - 1;
+                }
+                sebVar.K0 = i4;
+                sebVar.L0 = f;
+                long j = pdc.h(sebVar.z0).n;
+                int i5 = sebVar.J0;
+                if (i5 >= 0 && (sebVar.y0 != null ? sebVar.x0 == j : !(i5 >= sebVar.B0.size() || ((Long) sebVar.B0.get(sebVar.J0)).longValue() != j))) {
+                    ((teb) sebVar.C0).d(1.0f - sebVar.L0);
+                    return;
+                }
+                int i6 = sebVar.K0;
+                if (i6 >= 0 && (sebVar.y0 != null ? sebVar.x0 == j : !(i6 >= sebVar.B0.size() || ((Long) sebVar.B0.get(sebVar.K0)).longValue() != j))) {
+                    ((teb) sebVar.C0).d(sebVar.L0);
+                    return;
+                }
+                ((teb) sebVar.C0).d(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                seb sebVar = (seb) this.c;
+                ((teb) sebVar.C0).d.U();
+                Runnable runnable = sebVar.H0;
+                if (runnable != null && i == 0) {
+                    runnable.run();
+                    sebVar.H0 = null;
+                }
+                sebVar.G0 = i;
+                cfb cfbVar = sebVar.S0;
+                if (cfbVar.o0.G0 == 1) {
+                    gl.r(cfbVar.b1);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void d() {
+        float f;
+        boolean z;
+        boolean z2;
+        byte b;
+        byte b2;
+        an8 an8Var = (an8) this.c;
+        wm8 wm8Var = an8Var.r1;
+        ArrayList arrayList = an8Var.n1;
+        int i = 0;
+        while (true) {
+            f = 0.0f;
+            if (i >= wm8Var.getChildCount()) {
                 break;
             }
+            zm8 zm8Var = (zm8) wm8Var.getChildAt(i);
+            if (!an8Var.v1 || !(zm8Var.f instanceof nm8)) {
+                int i2 = zm8Var.a;
+                sw7 sw7Var = zm8Var.e;
+                if (i2 == an8Var.A1) {
+                    f = (-zm8Var.getMeasuredWidth()) * an8Var.C1;
+                    sw7Var.setOffset(f);
+                } else if (i2 == an8Var.B1) {
+                    f = ((-zm8Var.getMeasuredWidth()) * an8Var.C1) + zm8Var.getMeasuredWidth();
+                    sw7Var.setOffset(f);
+                } else {
+                    sw7Var.setOffset(zm8Var.getMeasuredWidth());
+                }
+            }
+            if (zm8Var.f instanceof nm8) {
+                zm8Var.setTranslationX(-f);
+                zm8Var.b.setTranslationX(f);
+                zm8Var.c.setTranslationX(f);
+            }
+            i++;
         }
-        if (this.b.size() < 3) {
-            fd4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-            return;
+        int i3 = an8Var.A1;
+        if (i3 >= 0 && i3 < arrayList.size() && ((b2 = ((xn8) arrayList.get(an8Var.A1)).a) == 0 || b2 == 14 || b2 == 28)) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.c = a(context, 0);
-        this.d = a(context, 1);
-        this.e = a(context, 2);
-        setClipChildren(false);
+        int i4 = an8Var.B1;
+        if (i4 >= 0 && i4 < arrayList.size() && ((b = ((xn8) arrayList.get(an8Var.B1)).a) == 0 || b == 14 || b == 28)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z) {
+            if (z2) {
+                an8Var.p1 = 1.0f;
+                float f2 = an8Var.C1;
+                if (f2 == 0.0f) {
+                    f = 1.0f;
+                } else {
+                    f = f2;
+                }
+                an8Var.o1 = f;
+                an8Var.q1 = true;
+            } else {
+                f = 1.0f - an8Var.C1;
+                an8Var.o1 = f;
+                an8Var.p1 = f;
+                an8Var.q1 = true;
+            }
+        } else if (z2) {
+            f = an8Var.C1;
+            an8Var.o1 = f;
+            an8Var.p1 = f;
+            an8Var.q1 = false;
+        } else {
+            an8Var.o1 = 0.0f;
+            an8Var.p1 = 0.0f;
+            an8Var.q1 = true;
+        }
+        int i5 = (int) ((1.0f - f) * 255.0f);
+        if (i5 != an8Var.E1) {
+            an8Var.E1 = i5;
+            an8Var.s1.invalidate();
+            gl.d3(new om8(this, (byte) 1));
+        }
     }
 
-    public final wm8 a(Context context, int i) {
-        d46 d46Var = (d46) this.b.get(i);
-        ?? msVar = new ms(context);
-        yxa yxaVar = new yxa(20);
-        msVar.e = yxaVar;
-        Paint paint = new Paint(1);
-        msVar.f = paint;
-        yxaVar.r = (byte) 12;
-        yxaVar.s = (byte) 8;
-        yxaVar.t = (byte) 6;
-        if (i == 1) {
-            yxaVar.N = 1001;
-        }
-        if (i == 0) {
-            yxaVar.N = 1002;
-        }
-        yxaVar.O = this.a;
-        yxaVar.P = brb.Qk;
-        yxaVar.c();
-        paint.setColor(-1);
-        msVar.setLayoutParams(dve.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        msVar.setForeground(d46Var.c);
-        msVar.setBackgroundResource(d46Var.b);
-        msVar.setPadding(hm.L(8.0f));
-        msVar.setBackgroundOuterPadding(hm.L(32.0f));
-        addView(msVar);
-        return msVar;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f) {
-            return;
-        }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int L = hm.L(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = L;
-        layoutParams.width = L;
-        float f = L;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = L;
-        layoutParams2.width = L;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = L;
-        layoutParams3.width = L;
-        layoutParams3.leftMargin = i3;
-    }
-
-    @Override
-    public void setOffset(float f) {
-        if (this.f) {
-            return;
-        }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = r53.i.getInterpolation(abs);
-        int right = getRight();
-        wm8 wm8Var = this.e;
-        wm8Var.setTranslationX(((wm8Var.getWidth() * 1.5f) + (right - wm8Var.getRight()) + hm.L(32.0f)) * interpolation);
-        wm8Var.setTranslationY(hm.L(16.0f) * interpolation);
-        float f2 = 1.0f;
-        float i = Utilities.i(hm.R1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        wm8Var.setScaleX(i);
-        wm8Var.setScaleY(i);
-        int top = getTop();
-        wm8 wm8Var2 = this.c;
-        wm8Var2.setTranslationY((((top - wm8Var2.getTop()) - (wm8Var2.getHeight() * 1.8f)) - hm.L(32.0f)) * abs);
-        wm8Var2.setTranslationX(hm.L(16.0f) * abs);
-        float i2 = Utilities.i(hm.R1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        wm8Var2.setScaleX(i2);
-        wm8Var2.setScaleY(i2);
-        float interpolation2 = r53.g.getInterpolation(abs);
-        int left = getLeft();
-        wm8 wm8Var3 = this.d;
-        wm8Var3.setTranslationX((((left - wm8Var3.getLeft()) - (wm8Var3.getWidth() * 2.5f)) + hm.L(32.0f)) * interpolation2);
-        wm8Var3.setTranslationY(((wm8Var3.getHeight() * 2.5f) + (getBottom() - wm8Var3.getBottom()) + hm.L(32.0f)) * interpolation2);
-        float i3 = Utilities.i(hm.R1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        wm8Var3.setScaleX(i3);
-        wm8Var3.setScaleY(i3);
-        if (abs < 0.4f) {
-            f2 = abs / 0.4f;
-        }
-        wm8Var.h = f2;
-        wm8Var2.h = f2;
-        wm8Var3.h = f2;
+    private final void e(int i) {
     }
 }

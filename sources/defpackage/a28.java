@@ -1,67 +1,54 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.Editable;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class a28 implements Runnable {
-    public final byte a;
-    public final j38 b;
+public final class a28 implements TextWatcher {
+    public boolean a;
+    public final EditTextBoldCursor b;
+    public final String c;
+    public final z28 d;
 
-    public a28(j38 j38Var, byte b) {
-        this.a = b;
-        this.b = j38Var;
+    public a28(z28 z28Var, EditTextBoldCursor editTextBoldCursor, String str) {
+        this.d = z28Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
+        }
+        boolean z = true;
+        this.a = true;
         int i = 0;
-        j38 j38Var = this.b;
-        switch (b) {
-            case 0:
-                ViewGroup[] viewGroupArr = j38Var.a0;
-                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
-                    j38Var.Z[0].requestFocus();
-                    hm.E3(j38Var.Z[0]);
-                    return;
+        while (true) {
+            if (i < editable.length()) {
+                char charAt = editable.charAt(i);
+                if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
+                    break;
                 }
-                return;
-            case 1:
-                j38Var.presentFragment(j38Var.i1, true);
-                j38Var.i1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = j38Var.b0;
-                if (editTextBoldCursorArr != null) {
-                    j38Var.L1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                hm.E3(j38Var.Z[2]);
-                return;
-            case 4:
-                j38Var.A1();
-                return;
-            case 5:
+                i++;
+            } else {
+                z = false;
                 break;
-            default:
-                j38Var.finishFragment();
-                return;
-        }
-        while (i < j38Var.d0.getChildCount()) {
-            View childAt = j38Var.d0.getChildAt(i);
-            if (childAt instanceof i38) {
-                j38Var.d0.removeView(childAt);
-                i--;
             }
-            i++;
         }
-        j38Var.A1();
-        j38Var.r1.clear();
-        j38Var.q1.clear();
-        j38Var.E.values.clear();
-        j38Var.U1();
+        this.a = false;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        if (z) {
+            editTextBoldCursor.setErrorText(sc6.M0(2131747168, null));
+        } else {
+            this.d.O0(editTextBoldCursor, this.c, editable, false);
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

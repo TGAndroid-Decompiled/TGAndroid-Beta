@@ -1,113 +1,125 @@
 package defpackage;
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class uz4 extends my0 {
-    public static final int l1 = 0;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+public final class uz4 extends oqe {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final yz4 g;
 
-    public uz4(Activity activity, e eVar) {
-        super(activity, true);
-        int i;
-        int i2 = 0;
-        this.w0 = false;
-        this.v0 = false;
-        LinearLayout m = ht2.m(activity, 1);
-        this.O = m;
-        ?? imageView = new ImageView(activity);
-        imageView.setAutoRepeat(true);
-        imageView.f(2131624318, 120, 120, null);
-        imageView.d();
-        m.addView((View) imageView, dve.t(160, 160, 49, 17, 30, 17, 0));
-        TextView textView = new TextView(activity);
-        um8.v(textView, 1, 24.0f);
-        um8.x(textView, brb.j5, null, null, 2131749293);
-        m.addView(textView, dve.t(-2, -2, 49, 17, 18, 17, 0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        m.addView(linearLayout, dve.t(-2, -2, 1, 0, 12, 0, 0));
-        int i3 = 0;
-        while (true) {
-            if (i3 < 3) {
-                LinearLayout m2 = ht2.m(activity, i2);
-                if (nd6.a0) {
-                    i = 5;
-                } else {
-                    i = 3;
-                }
-                linearLayout.addView(m2, dve.t(-2, -2, i, 0, 8, 0, 0));
-                ImageView imageView2 = new ImageView(activity);
-                int i4 = brb.r5;
-                asb.s(imageView2, i4, null, PorterDuff.Mode.MULTIPLY);
-                imageView2.setImageResource(2131231628);
-                TextView textView2 = new TextView(activity);
-                int i5 = i2;
-                textView2.setTextSize(1, 15.0f);
-                asb.X(textView2, i4, null);
-                textView2.setGravity((nd6.a0 ? 5 : 3) | 16);
-                textView2.setMaxWidth(hm.L(260.0f));
-                if (i3 != 0) {
-                    if (i3 != 1) {
-                        if (i3 == 2) {
-                            textView2.setText(nd6.M0(2131749295, null));
-                        }
-                    } else {
-                        textView2.setText(nd6.M0(2131749296, null));
-                    }
-                } else {
-                    textView2.setText(nd6.M0(2131749297, null));
-                }
-                if (nd6.a0) {
-                    m2.addView(textView2, dve.o(-2, -2));
-                    m2.addView(imageView2, dve.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-                } else {
-                    m2.addView(imageView2, dve.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                    m2.addView(textView2, dve.o(-2, -2));
-                }
-                i3++;
-                i2 = i5;
-            } else {
-                int i6 = i2;
-                ?? frameLayout = new FrameLayout(activity);
-                View view = new View(activity);
-                frameLayout.a = view;
-                int i7 = brb.Fi;
-                float[] fArr = new float[1];
-                fArr[i6] = 4.0f;
-                view.setBackground(sqb.f(i7, fArr));
-                frameLayout.addView(view, dve.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-                TextView textView3 = new TextView(activity);
-                frameLayout.b = textView3;
-                textView3.setLines(1);
-                textView3.setSingleLine(true);
-                textView3.setGravity(1);
-                textView3.setEllipsize(TextUtils.TruncateAt.END);
-                textView3.setGravity(17);
-                te4.w(textView3, brb.Ji, null, 1, 14.0f);
-                frameLayout.addView(textView3, dve.e(-2, -2, 17));
-                frameLayout.setBackground(null);
-                frameLayout.setText(nd6.M0(2131749294, null));
-                view.setOnClickListener(new ey4(this, activity, eVar, (byte) 2));
-                m.addView((View) frameLayout, dve.t(-1, 50, 51, 0, 29, 0, 0));
-                TextView textView4 = new TextView(activity);
-                textView4.setTextSize(1, 14.0f);
-                um8.x(textView4, brb.n5, null, null, 2131749299);
-                textView4.setGravity(17);
-                m.addView(textView4, dve.t(-2, 48, 49, 17, 0, 17, 16));
-                textView4.setOnClickListener(new jg3(this, (byte) 27));
-                return;
-            }
-        }
+    public uz4(yz4 yz4Var, boolean z) {
+        this.g = yz4Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public abstract void F0();
+    @Override
+    public final void b() {
+        this.e = -1;
+    }
 
-    public void E0() {
+    @Override
+    public final void c(Canvas canvas) {
+        boolean z;
+        float f;
+        Paint paint;
+        Paint paint2;
+        float f2;
+        float f3;
+        yz4 yz4Var = this.g;
+        Rect bounds = yz4Var.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f4 = width;
+        int ceil = (int) Math.ceil(f4 / 5.0f);
+        float f5 = height;
+        int ceil2 = (int) Math.ceil(f5 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = yz4Var.w;
+        } else {
+            z = yz4Var.x;
+        }
+        Paint paint3 = this.c;
+        Paint paint4 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            paint = paint3;
+            paint2 = paint4;
+        } else {
+            int i = yz4Var.y;
+            if (i != 1 && i != 4) {
+                f = f4;
+            } else {
+                f = f5;
+            }
+            if (z2) {
+                zz4 zz4Var = yz4Var.E;
+                zz4Var.getClass();
+                paint2 = paint4;
+                paint = paint3;
+                paint.setShader(yz4Var.l(zz4Var, f, 0.0f, -1, 5));
+                zz4 zz4Var2 = yz4Var.F;
+                zz4Var2.getClass();
+                paint2.setShader(yz4Var.l(zz4Var2, f, 0.0f, yz4Var.I, 5));
+            } else {
+                paint = paint3;
+                paint2 = paint4;
+                zz4 zz4Var3 = yz4Var.G;
+                zz4Var3.getClass();
+                paint2.setShader(yz4Var.l(zz4Var3, f, 0.0f, yz4Var.K, 5));
+            }
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                yz4Var.w = false;
+            } else {
+                yz4Var.x = false;
+            }
+        }
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f6 = ceil;
+        float f7 = ceil2;
+        Paint paint5 = paint;
+        Paint paint6 = paint2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f6, f7, this.b);
+        if (z2) {
+            canvas.drawColor((yz4Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f8 = yz4Var.d;
+            float f9 = bounds.left + f8;
+            float f10 = yz4Var.e;
+            float f11 = bounds.top + f10;
+            canvas.translate(-f9, -f11);
+            yz4Var.f.e(f9, f11, bounds.right + f8, f10 + bounds.bottom, canvas);
+            canvas.restore();
+            f2 = f6;
+            f3 = f7;
+            canvas.drawRect(0.0f, 0.0f, f2, f3, paint5);
+        } else {
+            f2 = f6;
+            f3 = f7;
+        }
+        canvas.drawRect(0.0f, 0.0f, f2, f3, paint6);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
+    }
+
+    @Override
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

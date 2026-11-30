@@ -1,12 +1,22 @@
 package defpackage;
-public final class jm7 {
-    public final int a;
-    public final byte b;
-    public final int c;
 
-    public jm7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
+public final class jm7 extends View.BaseSavedState {
+    public static final Parcelable.Creator<jm7> CREATOR = new qy6((byte) 4);
+    public int a;
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" scrollPosition=");
+        return ck9.l(sb, this.a, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.a);
     }
 }

@@ -1,20 +1,27 @@
 package defpackage;
+public final class si8 extends vp4 {
+    public final pub f;
 
-import android.media.metrics.LogSessionId;
-public final class si8 {
-    public LogSessionId a;
-
-    public si8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public si8(qub qubVar) {
+        super(qubVar);
+        this.f = new pub();
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        kze.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override
+    public final nub f(int i, nub nubVar, boolean z) {
+        qub qubVar = this.e;
+        nub f = qubVar.f(i, nubVar, z);
+        if (qubVar.m(f.c, this.f, 0L).a()) {
+            Object obj = nubVar.a;
+            Object obj2 = nubVar.b;
+            int i2 = nubVar.c;
+            long j = nubVar.d;
+            long j2 = nubVar.e;
+            da daVar = da.c;
+            f.h(obj, obj2, i2, j, j2, true);
+            return f;
+        }
+        f.f = true;
+        return f;
     }
 }

@@ -1,22 +1,29 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-public final class qg9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+import java.io.Serializable;
+public final class qg9 implements Serializable {
+    public final Throwable a;
 
-    public qg9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        int hashCode;
-        this.a = colorStateList;
-        this.b = configuration;
-        if (theme == null) {
-            hashCode = 0;
-        } else {
-            hashCode = theme.hashCode();
+    public qg9(Throwable th) {
+        th.getClass();
+        this.a = th;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qg9) {
+            if (us5.a(this.a, ((qg9) obj).a)) {
+                return true;
+            }
+            return false;
         }
-        this.c = hashCode;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

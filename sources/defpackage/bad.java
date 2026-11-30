@@ -1,14 +1,16 @@
 package defpackage;
-public final class bad {
-    public final fi7 a;
-    public final int b;
-    public final long c;
-    public final int d;
 
-    public bad(fi7 fi7Var, int i, long j, int i2) {
-        this.a = fi7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+import com.google.android.gms.common.api.Scope;
+public abstract class bad {
+    public static final rs5 a;
+    public static final yn b;
+
+    static {
+        ?? obj = new Object();
+        rs5 rs5Var = new rs5((byte) 2);
+        a = rs5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new yn("SignIn.API", rs5Var, obj);
     }
 }

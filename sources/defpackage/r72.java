@@ -1,136 +1,41 @@
 package defpackage;
 
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class r72 implements u24 {
-    public final rfc a;
-    public final f51 b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class r72 implements w42, z12 {
+    public final b82 a;
+    public final s12 b;
 
-    public r72(rfc rfcVar, f51 f51Var) {
-        this.a = rfcVar;
-        this.b = f51Var;
+    public r72(b82 b82Var, s12 s12Var) {
+        this.a = b82Var;
+        this.b = s12Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        s12 s12Var = this.b;
+        if (messageMedia != null && messageMedia.geo != null) {
+            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+            pageblockmap.geo = messageMedia.geo;
+            pageblockmap.zoom = 15;
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+            b82 b82Var = this.a;
+            b82Var.r.Q1(pageblockmap);
+            b82Var.Y(true);
+            s12Var.a(true);
+            return;
+        }
+        s12Var.a(true);
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new vj8(null, document));
+    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.r.Z1((y57) arrayList.get(0));
+        }
         this.b.a(true);
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i) {
-        this.a.a(new vj8(obj, document));
-        this.b.a(true);
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(e9c e9cVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void m(String str) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

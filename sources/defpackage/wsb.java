@@ -1,197 +1,144 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.p;
-public final class wsb implements on2 {
-    public final stb a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class wsb extends View {
+    public enb a;
+    public enb b;
+    public boolean c;
+    public final lm d;
+    public final hf0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final ftb r;
 
-    public wsb(stb stbVar) {
-        this.a = stbVar;
+    public wsb(ftb ftbVar, Context context) {
+        super(context);
+        this.r = ftbVar;
+        this.d = new lm(this, 0L, 350L, t43.h);
+        hf0 Y = pqb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        gl.i(colorMatrix, 0.35f);
+        gl.m2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
+    }
+
+    public final CharSequence a() {
+        enb enbVar = this.a;
+        if (enbVar != null) {
+            return enbVar.i();
+        }
+        return null;
+    }
+
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new enb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new enb(charSequence, 14.0f, gl.o());
     }
 
     @Override
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        stb stbVar = this.a;
-        zqb zqbVar = stbVar.w;
-        if (z) {
-            if (zqbVar.r == null) {
-                stbVar.finishFragment();
-                i2 = ((e) stbVar).currentAccount;
-                ye7.t1(i2).K4(zqbVar.b, zqbVar);
-                op7.e().k(op7.v4, zqbVar.b, zqbVar);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        ftb ftbVar = this.r;
+        vsb vsbVar = ftbVar.z0;
+        gsb gsbVar = ftbVar.a;
+        pqb.s(this, vsbVar, gsbVar);
+        Paint d = gsbVar.d("paintChatActionBackground");
+        ColorFilter colorFilter = d.getColorFilter();
+        d.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, d);
+        d.setColorFilter(colorFilter);
+        if (ftbVar.O1) {
+            float f = ftbVar.p1;
+            if (f > 0.0f) {
+                int o = en2.o(-16777216, (int) (f * 255.0f * ftbVar.q1));
+                Paint paint = this.n;
+                paint.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint);
             }
-            StringBuilder sb = new StringBuilder("https://");
-            i = ((e) stbVar).currentAccount;
-            sb.append(ye7.t1(i).N2);
-            sb.append("/addtheme/");
-            sb.append(zqbVar.r.slug);
-            String sb2 = sb.toString();
-            stbVar.showDialog(new dha(stbVar.getParentActivity(), null, sb2, false, sb2, false, null));
-            return;
         }
-        jk.T(stbVar, 1, null, null);
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d2 = this.d.d(this.c);
+        enb enbVar = this.a;
+        if (enbVar != null) {
+            enbVar.p = getWidth() - gl.M(14.0f);
+            enbVar.c((getWidth() - this.a.j()) / 2.0f, ((gl.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (gl.M(7.0f) * d2), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d2, d2, getWidth() / 2.0f, (getHeight() / 2.0f) + gl.M(11.0f));
+            enb enbVar2 = this.b;
+            enbVar2.p = getWidth() - gl.M(14.0f);
+            float M = 0.0f * gl.M(24.0f);
+            enbVar2.c((getWidth() - this.b.j()) / 2.0f, gl.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, pqb.p1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        hf0 hf0Var = this.e;
+        hf0Var.setBounds(0, 0, width, height2);
+        hf0Var.draw(canvas);
     }
 
     @Override
-    public final void b() {
-        stb stbVar = this.a;
-        if (stbVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(stbVar.getParentActivity());
-            String M0 = nd6.M0(2131751417, null);
-            ie ieVar = alertDialog$Builder.a;
-            ieVar.S = M0;
-            ieVar.U = nd6.M0(2131751418, null);
-            alertDialog$Builder.j(nd6.M0(2131751531, null), new lrb(this, (byte) 1));
-            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-            stbVar.showDialog(ieVar);
-            TextView textView = (TextView) ieVar.c(-1);
-            if (textView != null) {
-                asb.X(textView, brb.q7, stbVar.a);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        hf0 hf0Var = this.e;
+        if (action == 0) {
+            hf0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            hf0Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                hf0Var.setState(StateSet.NOTHING);
             }
+            z = false;
         }
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void c(int i, int i2, boolean z) {
-        stb stbVar = this.a;
-        if (stbVar.b == 2) {
-            stbVar.f1(i, i2, true);
-            return;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        Runnable runnable = stbVar.a0;
-        zqb zqbVar = stbVar.w;
-        if (i2 == -1) {
-            int i3 = stbVar.n;
-            if (i3 == 1 || i3 == 2) {
-                long j = stbVar.K;
-                if (j != 0) {
-                    zqbVar.j = j;
-                } else {
-                    zqbVar.j = 0L;
-                }
-                long j2 = stbVar.L;
-                if (j2 != 0) {
-                    zqbVar.k = j2;
-                } else {
-                    zqbVar.k = 0L;
-                }
-                long j3 = stbVar.M;
-                if (j3 != 0) {
-                    zqbVar.l = j3;
-                } else {
-                    zqbVar.l = 0L;
-                }
-                long j4 = stbVar.N;
-                if (j4 != 0) {
-                    zqbVar.m = j4;
-                } else {
-                    zqbVar.m = 0L;
-                }
-                zqbVar.n = stbVar.Q;
-                if (i3 == 2) {
-                    int C0 = brb.C0(brb.Ee);
-                    int C02 = brb.C0(brb.Fe);
-                    int C03 = brb.C0(brb.Ge);
-                    int C04 = brb.C0(brb.He);
-                    int i4 = (int) zqbVar.k;
-                    int i5 = (int) zqbVar.l;
-                    int i6 = (int) zqbVar.m;
-                    int i7 = (int) zqbVar.j;
-                    p pVar = stbVar.X;
-                    if (i6 != 0) {
-                        C04 = i6;
-                    }
-                    pVar.e(C04, 3);
-                    p pVar2 = stbVar.X;
-                    if (i5 != 0) {
-                        C03 = i5;
-                    }
-                    pVar2.e(C03, 2);
-                    p pVar3 = stbVar.X;
-                    if (i4 != 0) {
-                        C02 = i4;
-                    }
-                    pVar3.e(C02, 1);
-                    p pVar4 = stbVar.X;
-                    if (i7 != 0) {
-                        C0 = i7;
-                    }
-                    pVar4.e(C0, 0);
-                }
-            }
-            int i8 = stbVar.n;
-            if (i8 == 1 || i8 == 3) {
-                int i9 = stbVar.F;
-                if (i9 != 0) {
-                    zqbVar.e = i9;
-                } else {
-                    zqbVar.e = 0;
-                }
-                int i10 = stbVar.G;
-                if (i10 != 0) {
-                    zqbVar.f = i10;
-                } else {
-                    zqbVar.f = 0;
-                }
-                int i11 = stbVar.H;
-                if (i11 != 0) {
-                    zqbVar.g = i11;
-                } else {
-                    zqbVar.g = 0;
-                }
-                int i12 = stbVar.I;
-                if (i12 != 0) {
-                    zqbVar.h = i12;
-                } else {
-                    zqbVar.h = 0;
-                    i12 = 0;
-                }
-                if (i8 == 3) {
-                    stbVar.X.e(i12, 3);
-                    stbVar.X.e(zqbVar.g, 2);
-                    stbVar.X.e(zqbVar.f, 1);
-                    p pVar5 = stbVar.X;
-                    int i13 = zqbVar.e;
-                    if (i13 == 0) {
-                        i13 = zqbVar.c;
-                    }
-                    pVar5.e(i13, 0);
-                }
-            }
-            brb.r1(false, false);
-            stbVar.w0.j1();
-            return;
-        }
-        int i14 = stbVar.Z;
-        if (i14 != -1 && i14 != i2) {
-            runnable.run();
-        }
-        stbVar.Y = i;
-        stbVar.Z = i2;
-        if (z) {
-            runnable.run();
-        } else if (!stbVar.b0) {
-            stbVar.b0 = true;
-            stbVar.fragmentView.postDelayed(runnable, 16L);
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        zqb zqbVar;
-        stb stbVar = this.a;
-        if (stbVar.n == 3) {
-            arb arbVar = stbVar.g0;
-            if (arbVar.T && i == 0 && (zqbVar = (zqb) arbVar.b0.get(brb.n)) != null) {
-                return zqbVar.e;
-            }
-            return 0;
-        }
-        return 0;
+        return true;
     }
 }

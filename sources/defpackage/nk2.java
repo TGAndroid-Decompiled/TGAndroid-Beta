@@ -1,21 +1,25 @@
 package defpackage;
 public final class nk2 {
-    public static final nk2 a;
-    public static final nk2[] b;
-    nk2 EF0;
+    public final String a;
+    public final String b;
 
-    static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new nk2[]{r0, r1};
+    public nk2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static nk2 valueOf(String str) {
-        return (nk2) Enum.valueOf(nk2.class, str);
+    public final boolean equals(Object obj) {
+        if (obj instanceof nk2) {
+            nk2 nk2Var = (nk2) obj;
+            if (this.a.equals(nk2Var.a) && this.b.equals(nk2Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public static nk2[] values() {
-        return (nk2[]) b.clone();
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

@@ -1,62 +1,91 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-public final class r39 extends TextView {
-    public final byte a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class r39 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
 
-    public r39(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public r39(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = pdc.t0;
+    }
+
+    public static String b(ec2 ec2Var) {
+        y57 messageObject = ec2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.x0() + "_" + messageObject.e1();
+    }
+
+    public final boolean a() {
+        for (Map.Entry entry : this.a.entrySet()) {
+            if (!((q39) entry.getValue()).P) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - hm.L(2.5f)) / 2.0f, hm.L(10.0f), hm.L(2.5f), getPaint());
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof q39) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((q39) entry.getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((q39) entry.getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                q39 q39Var = (q39) hashMap.remove((String) obj);
+                if (q39Var != null) {
+                    q39Var.e();
                 }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            }
+            arrayList.clear();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(hm.L(26.0f)), 1073741824));
-                return;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-            case 4:
-                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (Map.Entry entry : this.a.entrySet()) {
+            ((q39) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         }
     }
 }

@@ -1,22 +1,78 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class z88 extends c4 {
-    public static final Parcelable.Creator<z88> CREATOR = new jz6((byte) 8);
-    public final PendingIntent a;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
+public final class z88 {
+    public CharSequence a;
+    public IconCompat b;
+    public String c;
+    public String d;
+    public boolean e;
+    public boolean f;
 
-    public z88(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    public static z88 a(Bundle bundle) {
+        IconCompat iconCompat;
+        Bundle bundle2 = bundle.getBundle("icon");
+        CharSequence charSequence = bundle.getCharSequence("name");
+        if (bundle2 != null) {
+            iconCompat = IconCompat.a(bundle2);
+        } else {
+            iconCompat = null;
+        }
+        String string = bundle.getString("uri");
+        String string2 = bundle.getString("key");
+        boolean z = bundle.getBoolean("isBot");
+        boolean z2 = bundle.getBoolean("isImportant");
+        ?? obj = new Object();
+        obj.a = charSequence;
+        obj.b = iconCompat;
+        obj.c = string;
+        obj.d = string2;
+        obj.e = z;
+        obj.f = z2;
+        return obj;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 1, this.a, i);
-        m1f.s(parcel, r);
+    public final Bundle b() {
+        Bundle bundle;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("name", this.a);
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null) {
+            bundle = iconCompat.l();
+        } else {
+            bundle = null;
+        }
+        bundle2.putBundle("icon", bundle);
+        bundle2.putString("uri", this.c);
+        bundle2.putString("key", this.d);
+        bundle2.putBoolean("isBot", this.e);
+        bundle2.putBoolean("isImportant", this.f);
+        return bundle2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof z88)) {
+            return false;
+        }
+        z88 z88Var = (z88) obj;
+        String str = this.d;
+        String str2 = z88Var.d;
+        if (str == null && str2 == null) {
+            if (!Objects.equals(Objects.toString(this.a), Objects.toString(z88Var.a)) || !Objects.equals(this.c, z88Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(z88Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(z88Var.f))) {
+                return false;
+            }
+            return true;
+        }
+        return Objects.equals(str, str2);
+    }
+
+    public final int hashCode() {
+        String str = this.d;
+        if (str != null) {
+            return str.hashCode();
+        }
+        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

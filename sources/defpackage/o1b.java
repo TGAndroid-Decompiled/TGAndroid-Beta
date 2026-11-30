@@ -1,95 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class o1b extends zxa {
-    public Paint[] r;
-    public final short s;
-    public final byte w;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class o1b extends sac {
+    public static final int b = 0;
 
-    public o1b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    static {
+        sac.h(new sac());
     }
 
-    @Override
-    public final void a() {
-        int i;
-        int f;
-        float f2;
-        int i2;
-        int i3;
-        yxa yxaVar = new yxa(this.s);
-        this.a = yxaVar;
-        yxaVar.N = 105;
-        int i4 = 0;
-        yxaVar.L = false;
-        yxaVar.G = false;
-        yxaVar.J = true;
-        yxaVar.H = true;
-        yxaVar.I = false;
-        yxaVar.m = true;
-        yxaVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            yxaVar.k = hm.L(24.0f);
-        }
-        if (b == 2) {
-            i = 40;
+    public static tac i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        String e;
+        tac K = tac.K(o1b.class);
+        K.d = i;
+        K.A = i2;
+        long j = tL_starsTopupOption.stars;
+        K.C = j;
+        K.m = sc6.H(' ', "StarsCount", (int) j);
+        if (tL_starsTopupOption.loadingStorePrice) {
+            e = null;
         } else {
-            i = 20;
+            e = di0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
         }
-        this.r = new Paint[i];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i4 >= paintArr.length) {
-                break;
-            }
-            paintArr[i4] = new Paint(1);
-            if (b == 2) {
-                if (i4 >= 20) {
-                    f2 = (i4 - 20) / 19.0f;
-                    i2 = -1005568;
-                    i3 = -2062336;
-                } else if (i4 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i4 / 19.0f;
-                    i2 = -10645;
-                    i3 = -20165;
-                }
-                f = co2.f(f2, i2, i3);
-            } else {
-                f = co2.f(i4 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i4++;
-        }
-        yxa yxaVar2 = this.a;
-        yxaVar2.l = new q22(this, (byte) 9);
-        yxaVar2.r = (byte) 17;
-        yxaVar2.s = (byte) 18;
-        yxaVar2.t = (byte) 19;
-        if (b == 2) {
-            yxaVar2.M = true;
-            yxaVar2.r = (byte) 9;
-            yxaVar2.s = (byte) 11;
-            yxaVar2.t = (byte) 13;
-            yxaVar2.o = 1.6f;
-            yxaVar2.x = (short) 1400;
-            yxaVar2.y = (short) 1600;
-            yxaVar2.K = true;
-        }
-        yxaVar2.P = brb.G6;
-        yxaVar2.c();
+        K.n = e;
+        K.H = tL_starsTopupOption;
+        return K;
     }
 
     @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        float f;
+        p1b p1bVar = (p1b) view;
+        int i = tacVar.A;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        hn hnVar = p1bVar.e;
+        TextView textView = p1bVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        p1bVar.n = i;
+        if (!equals) {
+            p1bVar.r.e(true, i);
+        }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (p1bVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                p1bVar.f = spannableString;
+                spannableString.setSpan(new cc6(gl.M(55.0f), hnVar), 0, p1bVar.f.length(), 33);
+            }
+            charSequence2 = p1bVar.f;
+        }
+        hnVar.setText(charSequence2);
+        if (sc6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * gl.M(2.66f)).setDuration(320L).setInterpolator(t43.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * gl.M(2.66f));
+        }
+        p1bVar.h = z;
+        p1bVar.invalidate();
+    }
+
+    @Override
+    public final boolean c(tac tacVar, tac tacVar2) {
+        if (tacVar.A == tacVar2.A && tacVar.d == tacVar2.d && TextUtils.equals(tacVar.n, tacVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new p1b(context, kqbVar);
+    }
+
+    @Override
+    public final boolean e(tac tacVar, tac tacVar2) {
+        if (tacVar.d == tacVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

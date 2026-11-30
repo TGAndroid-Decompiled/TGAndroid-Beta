@@ -1,43 +1,50 @@
 package defpackage;
+public final class xaf extends imf {
+    private static final xaf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-import java.util.Arrays;
-public final class xaf {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public xaf(String str, String str2, boolean z) {
-        hze.f(str);
-        this.a = str;
-        hze.f(str2);
-        this.b = str2;
-        this.c = z;
+    static {
+        xaf xafVar = new xaf();
+        zzb = xafVar;
+        imf.e(xaf.class, xafVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xaf)) {
-            return false;
-        }
-        xaf xafVar = (xaf) obj;
-        if (fye.a(this.a, xafVar.a) && fye.a(this.b, xafVar.b) && fye.a(null, null) && this.c == xafVar.c) {
-            return true;
-        }
-        return false;
+    public static uaf l() {
+        return (uaf) zzb.j();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    public static void m(xaf xafVar, String str) {
+        str.getClass();
+        xafVar.zzd |= 1;
+        xafVar.zze = str;
     }
 
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
+    public static void n(xaf xafVar, String str) {
+        str.getClass();
+        xafVar.zzd |= 2;
+        xafVar.zzf = str;
+    }
+
+    @Override
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new xaf();
+            }
+            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        hze.h(null);
-        throw null;
+        return (byte) 1;
     }
 }

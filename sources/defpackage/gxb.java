@@ -1,43 +1,33 @@
 package defpackage;
-public enum gxb extends szb {
+public enum gxb extends izb {
     public gxb() {
-        super("RCDATAEndTagName", 12);
-    }
-
-    public static void e(cxb cxbVar, il1 il1Var) {
-        cxbVar.h("</".concat(cxbVar.h.toString()));
-        il1Var.q();
-        cxbVar.c = szb.c;
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.o()) {
-            String e = il1Var.e();
-            cxbVar.i.y(e);
-            cxbVar.h.append(e);
+    public final void c(swb swbVar, kk1 kk1Var) {
+        if (kk1Var.j()) {
+            swbVar.l(this);
+            swbVar.c = izb.a;
             return;
         }
-        char d = il1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(cxbVar, il1Var);
-                } else if (cxbVar.n()) {
-                    cxbVar.k();
-                    cxbVar.c = szb.a;
+        char i = kk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    swbVar.h(kk1Var.g('-', '<', 0));
+                    return;
                 } else {
-                    e(cxbVar, il1Var);
+                    swbVar.a(izb.O);
+                    return;
                 }
-            } else if (cxbVar.n()) {
-                cxbVar.c = szb.f0;
-            } else {
-                e(cxbVar, il1Var);
             }
-        } else if (cxbVar.n()) {
-            cxbVar.c = szb.X;
-        } else {
-            e(cxbVar, il1Var);
+            swbVar.f('-');
+            swbVar.a(izb.M);
+            return;
         }
+        swbVar.m(this);
+        kk1Var.a();
+        swbVar.f((char) 65533);
     }
 }

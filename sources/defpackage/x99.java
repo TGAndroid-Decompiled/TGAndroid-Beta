@@ -1,32 +1,18 @@
 package defpackage;
-public final class x99 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class x99 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, ka9 ka9Var) {
+        ((z99) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    public void e(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void f(Canvas canvas, RecyclerView recyclerView) {
     }
 }

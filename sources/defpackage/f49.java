@@ -1,75 +1,61 @@
 package defpackage;
+public final class f49 extends pj6 {
+    public final byte[] c;
+    public final int d;
+    public final int e;
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class f49 extends MetricAffectingSpan implements LineHeightSpan {
-    public g49 a;
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        int i5;
-        int i6;
-        g49 g49Var = this.a;
-        if (g49Var.b) {
-            int i7 = 2;
-            if (g49Var.f) {
-                i5 = 7;
-            } else {
-                i5 = 2;
+    public f49(int i, int i2, int[] iArr) {
+        super(i, i2);
+        int i3 = i * i2;
+        if (iArr.length >= i3) {
+            byte[] bArr = new byte[i3];
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr[i4];
+                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
             }
-            if (i <= g49Var.c) {
-                int i8 = fontMetricsInt.ascent;
-                if (g49Var.n) {
-                    i6 = 2;
-                } else {
-                    i6 = 0;
-                }
-                fontMetricsInt.ascent = i8 - hm.L(i6 + i5);
-                int i9 = fontMetricsInt.top;
-                if (!this.a.n) {
-                    i7 = 0;
-                }
-                fontMetricsInt.top = i9 - hm.L(i7 + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = hm.L(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = hm.L(f) + fontMetricsInt.bottom;
-            }
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float f;
-        if (textPaint == null) {
+            this.c = bArr;
+            this.d = i;
+            this.e = i2;
             return;
         }
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = rha.S0 - 2;
-        }
-        textPaint.setTextSize(hm.L(f));
+        kr5.i("Pixel array length is less than width * height");
+        throw null;
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        float f;
-        float f2;
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = rha.S0 - 2;
+    public final byte[] a() {
+        byte[] bArr = this.c;
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.d;
+        if (i == i3 && i2 == this.e) {
+            return bArr;
         }
-        textPaint.setTextSize(hm.L(f));
-        if (this.a.a) {
-            f2 = 1.1f;
-        } else {
-            f2 = 1.0f;
+        int i4 = i * i2;
+        byte[] bArr2 = new byte[i4];
+        if (i == i3) {
+            System.arraycopy(bArr, 0, bArr2, 0, i4);
+            return bArr2;
         }
-        textPaint.setTextScaleX(f2);
+        int i5 = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
+            i5 += i3;
+        }
+        return bArr2;
+    }
+
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
+            return bArr;
+        }
+        kr5.i(ck9.k(i, "Requested row is outside the image: "));
+        return null;
     }
 }

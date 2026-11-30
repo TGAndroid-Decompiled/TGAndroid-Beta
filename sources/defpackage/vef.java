@@ -1,41 +1,41 @@
 package defpackage;
-public final class vef extends umf {
-    private static final ymf zzb = new Object();
-    private static final vef zzd;
-    private int zze;
-    private boolean zzg;
-    private boolean zzh;
-    private hjf zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zzf = "";
-    private xmf zzk = vmf.d;
+public final class vef {
+    public Object a;
+    public vlf b;
+    public snf c;
+    public boolean d;
 
-    static {
-        vef vefVar = new vef();
-        zzd = vefVar;
-        umf.e(vef.class, vefVar);
+    public final void a(Object obj) {
+        this.d = true;
+        vlf vlfVar = this.b;
+        if (vlfVar != null) {
+            hkf hkfVar = vlfVar.b;
+            hkfVar.getClass();
+            if (obj == null) {
+                obj = mcf.h;
+            }
+            if (mcf.f.d(hkfVar, null, obj)) {
+                mcf.d(hkfVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
     }
 
-    @Override
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new tmf(zzd);
+    public final void finalize() {
+        snf snfVar;
+        vlf vlfVar = this.b;
+        if (vlfVar != null) {
+            hkf hkfVar = vlfVar.b;
+            if (!hkfVar.isDone()) {
+                if (mcf.f.d(hkfVar, null, new mde(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    mcf.d(hkfVar);
                 }
-                return new vef();
             }
-            return new rof(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", vi7.y, "zzh", "zzl", "zzm"});
         }
-        return (byte) 1;
+        if (!this.d && (snfVar = this.c) != null) {
+            snfVar.i(null);
+        }
     }
 }

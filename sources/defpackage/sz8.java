@@ -1,26 +1,27 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class sz8 implements k99, fe {
-    public final ProxyListActivity a;
+import org.telegram.tgnet.tl.TL_stars;
+public final class sz8 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public sz8(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public sz8(Context context, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 21;
+        this.b = context;
+        this.c = starsTransaction;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.P(i);
-            return true;
-        }
-        return false;
+    public final void onClick(android.view.View r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sz8.onClick(android.view.View):void");
     }
 
-    @Override
-    public final void v(ie ieVar, int i) {
-        this.a.f0();
+    public sz8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

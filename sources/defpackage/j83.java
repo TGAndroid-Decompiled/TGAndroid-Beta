@@ -1,38 +1,49 @@
 package defpackage;
 
-import org.telegram.ui.DataSettingsActivity;
-public final class j83 implements Runnable {
+import java.io.File;
+public final class j83 extends oib implements ft4 {
     public final byte a;
-    public final DataSettingsActivity b;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
 
-    public j83(DataSettingsActivity dataSettingsActivity, byte b) {
+    public j83(Object obj, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
         this.a = b;
-        this.b = dataSettingsActivity;
+        this.e = obj;
     }
 
     @Override
-    public final void run() {
-        ?? r9;
+    public final ix2 create(Object obj, ix2 ix2Var) {
         byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                dataSettingsActivity.getMediaDataController().G(true);
-                return;
-            case 1:
-                dataSettingsActivity.X = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
-                    return;
-                }
-                return;
+                j83 j83Var = new j83((x83) obj2, ix2Var, (byte) 0);
+                j83Var.c = obj;
+                return j83Var;
             default:
-                z71.k0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                j83 j83Var = new j83(dataSettingsActivity2, (byte) 1);
-                hm.d3(j83Var, 100L);
-                z71.d0(new q7c(dataSettingsActivity2, j83Var, System.currentTimeMillis(), (byte) 1));
-                return;
+                j83 j83Var2 = new j83((File) obj2, ix2Var, (byte) 1);
+                j83Var2.c = obj;
+                return j83Var2;
         }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        switch (b) {
+            case 0:
+                return ((j83) create((kn4) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            default:
+                return ((j83) create((yq8) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

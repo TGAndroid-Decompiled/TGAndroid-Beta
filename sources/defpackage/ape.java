@@ -1,11 +1,17 @@
 package defpackage;
-public final class ape {
-    public static final s9 a;
+public final class ape implements us7 {
+    public static final ape a = new Object();
 
     static {
-        int i = mqd.r;
-        Object[] objArr = utd.F;
-        new zud("FIDO");
-        a = new s9(Boolean.FALSE);
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

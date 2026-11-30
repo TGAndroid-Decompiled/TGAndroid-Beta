@@ -1,78 +1,112 @@
 package defpackage;
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
-public final class x94 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static Class d;
-    public final ClassLoader a;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
+public final class x94 extends sac {
+    public static final int b = 0;
 
     static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
+        sac.h(new sac());
     }
 
-    public x94(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x94.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
-    }
-
-    public static t1d b(tk3 tk3Var, Object obj, Object obj2) {
-        return new t1d(tk3Var, obj, obj2, c, false, (byte) 6);
-    }
-
-    public static t1d c(tk3 tk3Var, Object obj, Object obj2, Object obj3) {
-        return new t1d(tk3Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
-    }
-
-    public final ia d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+    @Override
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        Drawable drawable;
+        aa4 aa4Var = (aa4) view;
+        y94 y94Var = (y94) tacVar.H;
+        int i = aa4.e;
+        ArrayList arrayList = aa4Var.d;
+        int i2 = 0;
+        if (arrayList != null) {
+            ArrayList arrayList2 = y94Var.a;
+            if (arrayList.equals(arrayList2)) {
+                while (i2 < arrayList2.size()) {
+                    int i3 = i2 + 1;
+                    z94 z94Var = (z94) aa4Var.getChildAt(i3);
+                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
+                    z94Var.a(y94Var.b.contains(Integer.valueOf(i4)), true);
+                    z94Var.setOnClickListener(new w0(y94Var, i4, (byte) 7));
+                    i2 = i3;
+                }
+                return;
+            }
         }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
+        aa4Var.d = new ArrayList(y94Var.a);
+        while (aa4Var.getChildCount() > 1) {
+            aa4Var.removeViewAt(aa4Var.getChildCount() - 1);
         }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        ArrayList arrayList3 = y94Var.a;
+        int size = arrayList3.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = arrayList3.get(i5);
+            i5++;
+            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+            z94 z94Var2 = new z94(aa4Var, aa4Var.getContext());
+            z94Var2.setTextSize(13.0f);
+            z94Var2.setTypeface(gl.o());
+            z94Var2.setIncludeFontPadding(false);
+            z94Var2.setGravity(17);
+            z94Var2.setText(interestCategory.title);
+            z94Var2.setPadding(gl.M(8.0f), 0, gl.M(11.0f), 0);
+            if (interestCategory.emoji_document_id != 0) {
+                tl tlVar = new tl(gl.M(19.0f), z94Var2);
+                z94Var2.a = tlVar;
+                tlVar.y = Integer.valueOf(aa4Var.c);
+                z94Var2.a.j(interestCategory.emoji_document_id, false);
+                drawable = z94Var2.a;
+            } else {
+                String str = interestCategory.emoji;
+                if (str != null) {
+                    drawable = yv3.g(str);
+                    if (drawable == null) {
+                        drawable = yv3.g(interestCategory.emoji.replace("️", ""));
+                    }
+                    if (drawable == null) {
+                        z94Var2.setText(interestCategory.emoji + " " + interestCategory.title);
+                    }
+                } else {
+                    drawable = null;
+                }
+            }
+            if (drawable != null) {
+                drawable.setBounds(0, 0, gl.M(19.0f), gl.M(19.0f));
+                z94Var2.setCompoundDrawablesRelative(drawable, null, null, null);
+                z94Var2.setCompoundDrawablePadding(gl.M(5.0f));
+            }
+            z94Var2.a(y94Var.b.contains(Integer.valueOf(interestCategory.id)), false);
+            g1f.a(z94Var2);
+            z94Var2.setContentDescription(interestCategory.title);
+            z94Var2.setOnClickListener(new se3(y94Var, interestCategory, (byte) 11));
+            aa4Var.addView(z94Var2);
         }
-        Class a2 = a(classLoader, str5);
-        ia iaVar = new ia((byte) 2);
-        iaVar.b = 1;
-        iaVar.c = str;
-        iaVar.e = a;
-        iaVar.g = clsArr;
-        iaVar.h = a2;
-        return iaVar;
     }
 
-    public final tk3 e(ia iaVar) {
-        tk3 tk3Var = new tk3((byte) 12, false);
-        tk3Var.b = iaVar;
-        return tk3Var;
+    @Override
+    public final boolean c(tac tacVar, tac tacVar2) {
+        y94 y94Var = (y94) tacVar.H;
+        y94 y94Var2 = (y94) tacVar2.H;
+        if (y94Var.a.equals(y94Var2.a) && y94Var.b.equals(y94Var2.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new aa4(i, kqbVar, context);
+    }
+
+    @Override
+    public final boolean e(tac tacVar, tac tacVar2) {
+        return true;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,34 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class h8a implements Runnable {
     public final byte a;
-    public final jaa b;
-    public final long c;
-    public final ArrayList d;
+    public final eaa b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public h8a(jaa jaaVar, long j, ArrayList arrayList, byte b) {
+    public h8a(eaa eaaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = jaaVar;
-        this.c = j;
-        this.d = arrayList;
+        this.b = eaaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        jaa jaaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        eaa eaaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                jaaVar.getMessagesController().u3(arrayList, j);
-                return;
-            case 1:
-                jaaVar.getMessagesController().u3(arrayList, j);
+                message.send_state = 2;
+                eaaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                eaaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                eaaVar.h0(i2, z);
                 return;
             default:
-                jaaVar.getMessagesController().u3(arrayList, j);
+                message.send_state = 0;
+                eaaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

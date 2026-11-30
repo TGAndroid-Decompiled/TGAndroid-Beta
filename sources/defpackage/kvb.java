@@ -1,106 +1,128 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.math.RoundingMode;
 public final class kvb {
     public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    private Path m;
-    public final mvb n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    public kvb(mvb mvbVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = mvbVar;
-        this.h = z;
-        Utilities.i.c(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.ivb.run():void");
-            }
-        });
+    public kvb(long j) {
+        g(j);
     }
 
-    public final void a() {
-        this.i = true;
-        Utilities.i.a(new bab(this, (byte) 29));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((jvb) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                fd4.g(e, true);
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
             }
+            this.b = j2 - j;
+            notifyAll();
         }
+        this.c = j;
+        return j + this.b;
     }
 
-    public final void b() {
-        if (!this.k && this.e != null && this.d.size() < this.c) {
-            this.k = true;
-            this.j += this.b;
-            Utilities.i.a(new bab(this, (byte) 29));
-            Utilities.i.c(new bab(this, (byte) 29));
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = xec.a;
+            long b0 = xec.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = xec.a;
+        return a(xec.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = xec.a;
+            long b0 = xec.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= b0) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = xec.a;
+        return a(xec.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return z;
+    }
+
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
+        } else {
+            j2 = -9223372036854775807L;
+        }
+        this.b = j2;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        yye.p(z2);
+        if (f()) {
             return;
         }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.m;
-                    if (path == null) {
-                        path = new Path();
-                        this.m = path;
-                    }
-                    path.rewind();
-                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.m);
-                }
-                canvas.drawBitmap(bitmap, rect, rect2, this.l);
-                bitmap.recycle();
-                bitmap = createBitmap;
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
         }
-        hm.c3(new wbb(this, bitmap, (byte) 13));
     }
 }

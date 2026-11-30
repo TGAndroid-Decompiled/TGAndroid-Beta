@@ -1,32 +1,15 @@
 package defpackage;
+public final class t69 extends o3a {
+    public final v69 e;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class t69 extends ImageReceiver {
-    public final byte K1;
-
-    public t69(View view, byte b) {
-        super(view);
-        this.K1 = b;
+    public t69(v69 v69Var, s69 s69Var) {
+        super(s69Var);
+        this.e = v69Var;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.K1) {
-            case 0:
-                if (drawable instanceof q49) {
-                    ((q49) drawable).I(0, false, true);
-                }
-                return super.h0(drawable, str, i, z, i2);
-            default:
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (h0 && (drawable instanceof q49)) {
-                    q49 q49Var = (q49) drawable;
-                    q49Var.I(0, false, true);
-                    q49Var.stop();
-                }
-                return h0;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public interface qv4 {
-    void a(nv4 nv4Var, int[] iArr);
+
+import android.view.GestureDetector;
+public abstract class qv4 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

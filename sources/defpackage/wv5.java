@@ -1,34 +1,22 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.view.View;
-public final class wv5 implements rfc {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final View d;
+import java.util.regex.Pattern;
+public final class wv5 extends vq5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    public wv5(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    @Override
+    public final dk6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        ?? dk6Var = new dk6();
+        dk6Var.g = ks2.n(2, 2, a);
+        return dk6Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((xv5) view).a(f2, f, (Path) obj);
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                ((dma) view).n(f2, f);
-                return;
-        }
+    public final char c() {
+        return '$';
     }
 }

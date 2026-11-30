@@ -1,20 +1,68 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class uc5 implements RendererCommon.RendererEvents {
-    public final vc5 a;
+import android.content.Context;
+public final class uc5 extends qoa {
+    public float N0;
+    public final int O0;
+    public final xc5 P0;
 
-    public uc5(vc5 vc5Var) {
-        this.a = vc5Var;
+    public uc5(xc5 xc5Var, Context context, int i) {
+        super(context);
+        this.P0 = xc5Var;
+        this.O0 = i;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        hm.c3(new na5(this.a, (byte) 6));
+    public final float getAlpha() {
+        return this.N0;
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        hm.c3(new na5(this.a, (byte) 6));
+    public final void setAlpha(float f) {
+        this.N0 = f;
+        xc5 xc5Var = this.P0;
+        qoa[] qoaVarArr = xc5Var.d;
+        if (this.O0 == 4) {
+            float fullAlpha = qoaVarArr[4].getFullAlpha();
+            if (xc5Var.c()) {
+                float f2 = xc5Var.f0;
+                if (f2 > 0.0f) {
+                    super.setAlpha(1.0f - f2);
+                    return;
+                }
+            }
+            if (fullAlpha > 0.0f) {
+                super.setAlpha(Math.max(f, fullAlpha));
+                return;
+            } else {
+                super.setAlpha(f);
+                return;
+            }
+        }
+        super.setAlpha((1.0f - qoaVarArr[4].getFullAlpha()) * f);
+    }
+
+    @Override
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            qoa[] qoaVarArr = this.P0.d;
+            if (i < qoaVarArr.length) {
+                qoa qoaVar = qoaVarArr[i];
+                qoaVar.setAlpha(qoaVar.getAlpha());
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (this.O0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

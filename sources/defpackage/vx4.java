@@ -1,62 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class vx4 extends rpa {
-    public final ay4 m0;
+public final class vx4 extends sac {
+    public static final int b = 0;
 
-    public vx4(ay4 ay4Var, Context context) {
-        super(context, null);
-        this.m0 = ay4Var;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final boolean O() {
-        return false;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final void T(Drawable drawable) {
-        if (drawable instanceof lj7) {
-            ((lj7) drawable).o();
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        int i;
+        p5a p5aVar = (p5a) view;
+        in2 in2Var = tacVar.l;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        p5aVar.x.setVisibility(8);
+        p5aVar.I = null;
+        p5aVar.J = null;
+        de0 de0Var = p5aVar.c;
+        de0Var.setRoundRadius(gl.M(20.0f));
+        de0Var.setImageDrawable(in2Var);
+        ff0 ff0Var = p5aVar.d;
+        ff0Var.k(charSequence);
+        boolean[] zArr = p5aVar.s;
+        zArr[0] = false;
+        p5aVar.setSubtitle(charSequence2);
+        qoa qoaVar = p5aVar.e;
+        if (zArr[0]) {
+            i = pqb.n5;
+        } else {
+            i = pqb.r5;
         }
-        ay4 ay4Var = this.m0;
-        ay4Var.n1.a = ay4Var.m1.c(drawable);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            ay4 ay4Var = this.m0;
-            f15 f15Var = ay4Var.n1.a;
-            if (f15Var instanceof g15) {
-                ((g15) f15Var).b(getWidth(), getHeight());
-            }
-            ay4Var.n1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-            return false;
+        nrb.W(qoaVar, i, p5aVar.a);
+        xg2 xg2Var = p5aVar.w;
+        if (xg2Var != null) {
+            xg2Var.setAlpha(1.0f);
         }
-        return super.drawChild(canvas, view, j);
+        ff0Var.i(null);
+        p5aVar.setDivider(z);
     }
 
     @Override
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.m0.x1;
-        if (drawable != null) {
-            return drawable;
-        }
-        return super.getNewDrawable();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.m0.E0();
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        p5a p5aVar = new p5a(context, false, false, kqbVar, false);
+        p5aVar.setCellBackgroundVisible(false);
+        return p5aVar;
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface en {
-    void invalidate();
+    void c(CharSequence charSequence);
 }

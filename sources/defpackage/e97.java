@@ -1,37 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e97 {
-    public final ok a;
-    public final long b;
+import org.telegram.messenger.voip.OpusDred;
+public final class e97 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public e97(ok okVar, long j) {
-        this.a = okVar;
-        this.b = j;
+    public e97(boolean[] zArr, Runnable[] runnableArr, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
-    public static e97 a() {
-        return new e97(ok.h(0L, pk.a), 0L);
-    }
-
-    public static e97 b(TLRPC.SuggestedPost suggestedPost) {
-        if (suggestedPost == null) {
-            return a();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
         }
-        return new e97(ok.m(suggestedPost.price), suggestedPost.schedule_date);
-    }
-
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        ok okVar = this.a;
-        if (okVar != null && !okVar.l()) {
-            suggestedPost.price = okVar.q();
-        }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
     }
 }

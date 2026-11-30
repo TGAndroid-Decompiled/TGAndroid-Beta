@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class ywb {
-    public static final zoa b = new zoa(null, 0, 0);
-    public final ywb a;
-
-    public ywb(ywb ywbVar) {
-        this.a = ywbVar;
+public enum ywb extends izb {
+    public ywb() {
+        super("RawtextEndTagOpen", 14);
     }
 
-    public abstract void a(qk0 qk0Var, byte[] bArr);
+    @Override
+    public final void c(swb swbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            swbVar.d(false);
+            swbVar.c = izb.F;
+            return;
+        }
+        swbVar.h("</");
+        swbVar.c = izb.e;
+    }
 }

@@ -1,6 +1,6 @@
 package defpackage;
-public interface hj5 {
-    r08 c(dj5 dj5Var, zi5 zi5Var);
-
-    r08 v();
+public final class hj5 extends ij5 {
+    public final String toString() {
+        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+    }
 }

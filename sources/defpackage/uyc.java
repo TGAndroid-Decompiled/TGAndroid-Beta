@@ -1,56 +1,137 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class uyc implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public tyc n;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class uyc {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public uyc(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    public uyc(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        int i6;
+        int i7;
+        this.a = str;
+        this.b = i | (-16777216);
+        if (i2 == 0) {
+            i6 = 0;
+        } else {
+            i6 = i2 | (-16777216);
+        }
+        this.c = i6;
+        if (i3 == 0) {
+            i7 = 0;
+        } else {
+            i7 = i3 | (-16777216);
+        }
+        this.d = i7;
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float L = hm.L(16.0f) << 1;
-        float f2 = (f + L) / f;
-        float f3 = i2;
-        return Math.max(f2, (L + f3) / f3);
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
+        }
+        sb.append(str);
+        return Utilities.a(sb.toString());
     }
 
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
+    public final String b() {
+        String str;
+        String str2;
+        String str3 = null;
+        int i = this.c;
+        if (i != 0) {
+            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        } else {
+            str = null;
+        }
+        int i2 = this.b;
+        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
+        int i3 = this.d;
+        if (i3 != 0) {
+            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
+        } else {
+            str2 = null;
+        }
+        int i4 = this.e;
+        if (i4 != 0) {
+            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
+        }
+        if (str != null) {
+            if (str2 != null) {
+                if (str3 != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(lowerCase);
+                    sb.append("~");
+                    sb.append(str);
+                    sb.append("~");
+                    sb.append(str2);
+                    lowerCase = b00.k(sb, "~", str3);
                 } else {
-                    sensorManager.unregisterListener(this);
+                    lowerCase = lowerCase + "~" + str + "~" + str2;
+                }
+            } else {
+                String p = me4.p(lowerCase, "-", str);
+                if (this.g != null) {
+                    StringBuilder l = b00.l(p, "&rotation=");
+                    l.append(gl.r1(this.f, true));
+                    lowerCase = l.toString();
+                } else {
+                    StringBuilder l2 = b00.l(p, "?rotation=");
+                    l2.append(gl.r1(this.f, true));
+                    lowerCase = l2.toString();
                 }
             }
         }
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = pdc.t0;
+        if (tL_wallPaper != null) {
+            String str4 = "https://" + ce7.s1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
+            if (this.i) {
+                return str4.concat("&mode=motion");
+            }
+            return str4;
+        }
+        return uv6.o(ce7.s1(i5).N2, "/bg/", lowerCase, new StringBuilder("https://"));
     }
 
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uyc.onSensorChanged(android.hardware.SensorEvent):void");
+    public uyc(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
     }
 
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public uyc(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

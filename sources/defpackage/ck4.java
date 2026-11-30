@@ -1,43 +1,55 @@
 package defpackage;
-
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class ck4 implements OnSuccessListener {
+public final class ck4 extends oib implements ft4 {
     public final byte a;
-    public final FirebaseMessaging b;
+    public byte b;
+    public Object c;
+    public final Object d;
 
-    public ck4(FirebaseMessaging firebaseMessaging, byte b) {
+    public ck4(Object obj, Object obj2, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
         this.a = b;
-        this.b = firebaseMessaging;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        boolean z;
+    public final ix2 create(Object obj, ix2 ix2Var) {
         byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                r3c r3cVar = (r3c) obj;
-                if (firebaseMessaging.f.z() && r3cVar.g.a() != null) {
-                    synchronized (r3cVar) {
-                        z = r3cVar.f;
-                    }
-                    if (!z) {
-                        r3cVar.e(0L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return new ck4((dk4) this.c, (mda) obj2, ix2Var, (byte) 0);
+            case 1:
+                return new ck4((kma) this.c, (bca) obj2, ix2Var, (byte) 1);
             default:
-                dl2 dl2Var = (dl2) obj;
-                if (dl2Var != null) {
-                    bxe.b(dl2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
+                return new ck4((i1d) obj2, ix2Var);
         }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        dy2 dy2Var = (dy2) obj;
+        ix2 ix2Var = (ix2) obj2;
+        switch (b) {
+            case 0:
+                return ((ck4) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+            case 1:
+                return ((ck4) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+            default:
+                return ((ck4) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ck4.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public ck4(i1d i1dVar, ix2 ix2Var) {
+        super(2, ix2Var);
+        this.a = (byte) 2;
+        this.d = i1dVar;
     }
 }

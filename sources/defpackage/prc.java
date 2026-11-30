@@ -1,20 +1,30 @@
 package defpackage;
-public final class prc {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
 
-    public prc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+import android.view.View;
+public final class prc implements Runnable {
+    public final byte a;
+    public final trc b;
+
+    public prc(trc trcVar, byte b) {
+        this.a = b;
+        this.b = trcVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        trc trcVar = this.b;
+        switch (b) {
+            case 0:
+                fl1 fl1Var = trcVar.a;
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                trcVar.p();
+                return;
+        }
     }
 }

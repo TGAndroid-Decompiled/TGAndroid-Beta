@@ -1,23 +1,29 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class xa4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+import java.util.ArrayList;
+public final class xa4 implements Runnable {
+    public final byte a;
+    public final af b;
 
-    public xa4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public xa4(af afVar, byte b) {
+        this.a = b;
+        this.b = afVar;
     }
 
     @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        af afVar = this.b;
+        switch (b) {
+            case 0:
+                ((fb4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
+                return;
+            case 1:
+                ((fb4) afVar.c).a(afVar.b, -3, (ArrayList) afVar.d);
+                return;
+            default:
+                ((fb4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
+                return;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

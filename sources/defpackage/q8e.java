@@ -1,17 +1,18 @@
 package defpackage;
-public final class q8e implements et7 {
-    public static final q8e a = new Object();
+public enum q8e implements pve {
+    REASON_UNKNOWN(0),
+    REASON_MISSING(1),
+    REASON_UPGRADE(2),
+    REASON_INVALID(3);
+    
+    public final byte a;
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
+    q8e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + q8e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

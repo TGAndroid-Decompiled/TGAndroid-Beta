@@ -1,17 +1,22 @@
 package defpackage;
-public final class nqd implements et7 {
-    public static final nqd a = new Object();
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)));
+import java.util.AbstractMap;
+public final class nqd extends lpd {
+    public final tqd r;
+
+    public nqd(tqd tqdVar) {
+        super((byte) 4);
+        this.r = tqdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        brd brdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(brdVar.c.x.get(i), brdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

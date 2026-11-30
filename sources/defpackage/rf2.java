@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class rf2 implements ResultCallback {
-    public final gg2 a;
-    public final uf2 b;
+public final class rf2 implements vd2 {
+    public final TLObject a;
+    public final kg2 b;
 
-    public rf2(uf2 uf2Var, gg2 gg2Var) {
-        this.b = uf2Var;
-        this.a = gg2Var;
+    public rf2(kg2 kg2Var, TLObject tLObject) {
+        this.b = kg2Var;
+        this.a = tLObject;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        gg2 gg2Var = this.a;
-        if (gg2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final void a(TLRPC.User user) {
+        this.b.u0(user);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-        ArrayList d = gg2Var.d(i | 5);
-        uf2 uf2Var = this.b;
-        op7.f(uf2Var.a).d(new hb2(this, d, (byte) 11));
-        uf2Var.U1 = false;
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
     }
 }

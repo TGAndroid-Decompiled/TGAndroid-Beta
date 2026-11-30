@@ -1,23 +1,65 @@
 package defpackage;
-public final class pm5 {
-    public final arb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public lh h;
-    public rv1 i;
-    public rv1 j;
-    public uv1 k;
-    public xv1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
 
-    public pm5(arb arbVar, int i, boolean z, boolean z2) {
-        this.a = arbVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class pm5 extends w1f {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+
+    @Override
+    public final ch7 b(eh7 eh7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
+        }
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new ch7(new rm5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = gud.c(group);
+                c2.getClass();
+                if (!c2.equals("streamurl")) {
+                    if (c2.equals("streamtitle")) {
+                        str2 = group2;
+                    }
+                } else {
+                    str3 = group2;
+                }
+            }
+        }
+        return new ch7(new rm5(bArr, str2, str3));
     }
 }

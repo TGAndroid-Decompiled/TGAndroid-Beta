@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class pxc implements ym3, fe {
-    public final rxc a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class pxc extends sac {
+    public static final int b = 0;
 
-    public pxc(rxc rxcVar) {
-        this.a = rxcVar;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void a(zj6 zj6Var, ArrayList arrayList) {
-        rxc rxcVar = this.a;
-        ArrayList arrayList2 = rxcVar.s;
-        if (!rxcVar.r) {
-            arrayList2.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                zm3 zm3Var = (zm3) obj;
-                TLObject tLObject = zm3Var.a;
-                if ((tLObject instanceof TLRPC.User) && rxc.e0((TLRPC.User) tLObject)) {
-                    arrayList2.add((TLRPC.User) zm3Var.a);
-                }
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        qxc qxcVar = (qxc) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) tacVar.H;
+        qxcVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                qxcVar.b.q(io5.p(g0d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
             }
-            wa waVar = rxcVar.a;
-            if (waVar != null) {
-                waVar.g3.O(true);
-            }
+            qxcVar.c.setText(tonconnectsession.manifest.name);
+            qxcVar.d.setText(gl.K0(tonconnectsession.manifest.url, false));
         }
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
-        rxc rxcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            rxcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new qxc(context, kqbVar);
     }
 }

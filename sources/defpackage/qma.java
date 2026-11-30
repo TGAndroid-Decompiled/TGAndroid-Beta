@@ -1,22 +1,16 @@
 package defpackage;
-public final class qma {
-    public static final qma a;
-    public static final qma b;
-    public static final qma[] c;
 
-    static {
-        ?? r0 = new Enum("GENERAL", 0);
-        a = r0;
-        ?? r1 = new Enum("FALLBACK", 1);
-        b = r1;
-        c = new qma[]{r0, r1};
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class qma extends c4 {
+    public static final Parcelable.Creator<qma> CREATOR = new jcd((byte) 22);
+    public ArrayList a;
 
-    public static qma valueOf(String str) {
-        return (qma) Enum.valueOf(qma.class, str);
-    }
-
-    public static qma[] values() {
-        return (qma[]) c.clone();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.n(parcel, 1, this.a);
+        a1f.s(parcel, r);
     }
 }

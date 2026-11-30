@@ -1,104 +1,125 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class klf extends AbstractList implements cnf {
-    public boolean a;
+import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Locale;
+public class klf implements Iterable, Serializable {
+    public static final klf c = new klf(rmf.b);
+    public int a = 0;
+    public final byte[] b;
 
-    public klf(boolean z) {
-        this.a = z;
+    static {
+        int i = alf.a;
     }
 
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    public klf(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
+        }
+        bv3.g(ck9.k(i, "End index: 47 >= "));
     }
 
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof klf) && j() == ((klf) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof klf) {
+                        klf klfVar = (klf) obj;
+                        int i = this.a;
+                        int i2 = klfVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= klfVar.j()) {
+                                if (j <= klfVar.j()) {
+                                    byte[] bArr = klfVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                kr5.i(b00.h(j, klfVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            m6d.b(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
             }
+            return false;
         }
         return true;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        w3d.b();
+    public byte h(int i) {
+        return this.b[i];
     }
 
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            Charset charset = rmf.a;
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
         }
         return i;
     }
 
-    @Override
-    public abstract Object remove(int i);
+    public byte i(int i) {
+        return this.b[i];
+    }
 
     @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
+    public final Iterator iterator() {
+        return new l51(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = zcf.a(this);
+        } else {
+            k(j());
+            byte[] bArr = this.b;
+            klf klfVar = new klf(bArr);
+            k(bArr.length);
+            concat = zcf.a(klfVar).concat("...");
         }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return b00.k(sb, concat, "\">");
     }
 }

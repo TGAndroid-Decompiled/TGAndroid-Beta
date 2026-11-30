@@ -1,165 +1,147 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class vsb extends FrameLayout {
-    public final byte a;
-    public final kp7 b;
-    public final Object c;
+import android.graphics.drawable.GradientDrawable;
+public final class vsb extends de0 {
+    public Drawable H;
+    public final boolean I;
+    public float J;
+    public float K;
+    public final ftb L;
 
-    public vsb(stb stbVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = stbVar;
-                super(context);
-                this.c = new int[2];
-                return;
-            default:
-                this.b = stbVar;
-                this.c = new Paint();
-                return;
-        }
+    public vsb(ftb ftbVar, Activity activity) {
+        super(activity);
+        this.L = ftbVar;
+        this.I = true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 3:
-                ytc ytcVar = (ytc) this.b;
-                if (view == ytcVar.v0 && ytcVar.G) {
-                    int save = canvas.save();
-                    canvas.concat(ytcVar.J);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restoreToCount(save);
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 1:
-                super.invalidate();
-                k7 k7Var = ((stb) this.b).v0;
-                if (k7Var != null) {
-                    k7Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 3:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((dc) this.c);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 3:
-                getViewTreeObserver().removeOnPreDrawListener((dc) this.c);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
+    public Drawable getBackground() {
+        return this.H;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        kp7 kp7Var = this.b;
-        switch (b) {
-            case 0:
-                int intrinsicHeight = brb.i3.getIntrinsicHeight();
-                brb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                brb.i3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((stb) kp7Var).getThemedColor(brb.Je));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                return;
-            case 1:
-                int[] iArr = (int[]) obj;
-                stb stbVar = (stb) kp7Var;
-                if (!hm.D) {
-                    getLocationInWindow(iArr);
-                    float translationY = stbVar.u0.getTranslationY();
-                    int i = iArr[1];
-                    if (translationY != i) {
-                        stbVar.u0.setTranslationY(-i);
-                        stbVar.v0.invalidate();
+        this.J = 0.0f;
+        this.K = 0.0f;
+        boolean z = this.I;
+        ftb ftbVar = this.L;
+        if (z) {
+            Drawable drawable = this.H;
+            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof pi7)) {
+                if (drawable instanceof BitmapDrawable) {
+                    if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                        canvas.save();
+                        float f = 2.0f / gl.p;
+                        canvas.scale(f, f);
+                        this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                        this.H.draw(canvas);
+                        canvas.restore();
+                    } else {
+                        int measuredHeight = getMeasuredHeight();
+                        float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
+                        int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * ftbVar.A1);
+                        int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * ftbVar.A1);
+                        int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                        int i = (measuredHeight - ceil2) / 2;
+                        this.K = i;
+                        this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                        this.H.draw(canvas);
                     }
-                    if (SystemClock.elapsedRealtime() < stbVar.R) {
-                        invalidate();
-                        return;
-                    }
-                    return;
                 }
-                return;
-            case 2:
-                canvas.save();
-                goc gocVar = ((hoc) kp7Var).b;
-                canvas.scale(gocVar.getScaleX(), gocVar.getScaleY(), gocVar.getPivotX() + gocVar.getLeft(), gocVar.getPivotY() + gocVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(gocVar.getLeft() - hm.L(2.0f), gocVar.getTop() - hm.L(2.0f), hm.L(2.0f) + gocVar.getRight(), hm.L(2.0f) + gocVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+            } else {
+                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                this.H.draw(canvas);
+            }
+        }
+        if (ftbVar.c2) {
+            if (!ftbVar.c.isFinished() && ftbVar.c.computeScrollOffset()) {
+                if (ftbVar.c.getStartX() < ftbVar.Y1 && ftbVar.c.getStartX() > 0) {
+                    ftbVar.Z1 = ftbVar.c.getCurrX();
+                }
+                ftbVar.W0();
+                invalidate();
+            }
+            canvas.save();
+            float f2 = -ftbVar.Z1;
+            this.J = f2;
+            canvas.translate(f2, 0.0f);
+            super.onDraw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if (ftbVar.O1) {
+            float f3 = ftbVar.p1;
+            if (f3 > 0.0f) {
+                canvas.drawColor(en2.o(-16777216, (int) (f3 * 255.0f * ftbVar.q1)));
+            }
         }
     }
 
-    public vsb(ytc ytcVar, Context context) {
-        super(context);
-        this.a = (byte) 3;
-        this.b = ytcVar;
-        this.c = new dc(this, (byte) 9);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ftb ftbVar = this.L;
+        kyc kycVar = ftbVar.x1;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        kycVar.getClass();
+        float a = kyc.a(measuredWidth, measuredHeight);
+        ftbVar.A1 = a;
+        if (ftbVar.G1) {
+            setScaleX(a);
+            setScaleY(ftbVar.A1);
+        }
+        if (ftbVar.b == 2) {
+            getMeasuredWidth();
+            getMeasuredHeight();
+        }
+        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
+        if (ftbVar.d2 != measuredWidth2) {
+            ftbVar.c2 = false;
+            Bitmap bitmap = ftbVar.E1;
+            if (bitmap != null) {
+                int measuredHeight2 = (int) ((getMeasuredHeight() / ftbVar.E1.getHeight()) * bitmap.getWidth());
+                if (measuredHeight2 - getMeasuredWidth() > 100) {
+                    ftbVar.c2 = true;
+                    ftbVar.b2 = (int) ((ftbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
+                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
+                    ftbVar.Z1 = measuredWidth3;
+                    ftbVar.a2 = measuredWidth3;
+                    ftbVar.Y1 = measuredWidth3 * 2.0f;
+                    u(measuredHeight2, getMeasuredHeight());
+                    this.w = true;
+                    ftbVar.W0();
+                }
+            }
+            if (!ftbVar.c2) {
+                u(-1, -1);
+                this.w = false;
+            }
+        }
+        ftbVar.d2 = measuredWidth2;
     }
 
-    public vsb(hoc hocVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 2;
-        this.b = hocVar;
-        this.c = drawable;
+    @Override
+    public void setBackground(Drawable drawable) {
+        this.H = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.H != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,83 +1,106 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-public abstract class e41 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.a;
+public final class e41 extends ImageView {
+    public final byte a;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i6 = 0;
-        while (true) {
-            int i7 = i6 / 8;
-            if (bArr.length <= i7) {
-                i3 = -1;
-            } else {
-                if (bArr.length - 1 == i7) {
-                    i = 0;
-                } else {
-                    i = bArr[i7 + 1];
-                }
-                int i8 = (i6 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 != 1) {
-                        if (i8 != 2) {
-                            if (i8 != 3) {
-                                i3 = 0;
-                            } else {
-                                i2 = bArr[i7];
-                            }
-                        } else {
-                            i4 = (bArr[i7] << 2) & 60;
-                            i5 = (i >> 6) & 3;
-                        }
-                    } else {
-                        i4 = (bArr[i7] << 4) & 48;
-                        i5 = (i >> 4) & 15;
-                    }
-                    i3 = i4 | i5;
-                } else {
-                    i2 = bArr[i7] >> 2;
-                }
-                i3 = i2 & 63;
-            }
-            if (i3 < 0) {
-                break;
-            }
-            sb.append((char) a[i3]);
-            i6 += 6;
-        }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
+    public e41(su3 su3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
     }
 
-    public static bc9 b(gt4 gt4Var, ArrayList arrayList) {
-        hq5 p = kq5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(gt4Var.apply(bundle));
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        return p.f();
     }
 
-    public static ArrayList c(Collection collection, gt4 gt4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        for (Object obj : collection) {
-            arrayList.add((Bundle) gt4Var.apply(obj));
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        return arrayList;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                return;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+        }
+    }
+
+    public e41(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

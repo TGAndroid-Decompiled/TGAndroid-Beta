@@ -1,22 +1,24 @@
 package defpackage;
+public final class y4b implements Runnable {
+    public final byte a;
+    public final z4b b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class y4b extends BasePendingResult {
-    public final byte o;
-
-    public y4b(x9d x9dVar, byte b) {
-        super(x9dVar);
-        this.o = b;
+    public y4b(z4b z4bVar, byte b) {
+        this.a = b;
+        this.b = z4bVar;
     }
 
     @Override
-    public final ch9 d(Status status) {
-        switch (this.o) {
+    public final void run() {
+        byte b = this.a;
+        z4b z4bVar = this.b;
+        switch (b) {
             case 0:
-                return status;
+                z4bVar.b();
+                return;
             default:
-                return new xkd(status, (byte) 0);
+                z4bVar.b();
+                return;
         }
     }
 }

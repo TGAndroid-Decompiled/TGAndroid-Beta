@@ -1,10 +1,7 @@
 package defpackage;
-public final class sjf {
-    public static final sjf c = new Object();
-    public volatile Thread a;
-    public volatile sjf b;
 
-    public sjf() {
-        ujf.f.d(this, Thread.currentThread());
-    }
+import java.io.Closeable;
+import java.util.HashMap;
+public abstract class sjf implements Closeable {
+    public static final HashMap a = new HashMap();
 }

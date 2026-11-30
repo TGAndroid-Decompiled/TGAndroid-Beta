@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.view.View;
-public abstract class fkc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class fkc {
+    public final og5 a = new og5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                mqb.w(autoCloseable);
+            } catch (Exception e) {
+                wtb.m(e);
+            }
+        }
     }
 }

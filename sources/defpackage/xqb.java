@@ -1,59 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class xqb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+public final class xqb implements Runnable {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public xqb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float L = hm.L(f);
-        float L2 = hm.L(f2);
-        float L3 = hm.L(f3);
-        float L4 = hm.L(f4);
-        float[] fArr = {L, L, L2, L2, L3, L3, L4, L4};
+    public xqb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = hm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void run() {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.i1(new yqb(themeActivity, (byte) 0), 700, true);
+                return;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(pqb.x, pqb.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                gl.d3(new pbb(themeActivity, str, (byte) 9));
+                return;
         }
-        canvas.drawPath(this.a, brb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public xqb(float f, float f2) {
-        this.b = r0;
-        float L = hm.L(f);
-        float L2 = hm.L(f2);
-        float[] fArr = {L, L, L, L, L2, L2, L2, L2};
     }
 }

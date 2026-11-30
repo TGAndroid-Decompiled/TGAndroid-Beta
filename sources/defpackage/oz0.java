@@ -1,26 +1,33 @@
 package defpackage;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
-public final class oz0 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+import java.util.LinkedHashMap;
+public final class oz0 {
+    public final long a;
+    public int b;
+    public mz0 c;
+    public mz0 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    public oz0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    public oz0(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            ou9.h("Reflection failed for method ", method, e2);
-            return null;
+    public final boolean a() {
+        if (this.h != null) {
+            for (wz0 wz0Var : this.k.values()) {
+                if (wz0Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
         }
+        return false;
     }
 }

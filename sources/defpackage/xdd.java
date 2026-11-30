@@ -1,55 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class xdd extends c4 {
-    public static final Parcelable.Creator<xdd> CREATOR = new vcd((byte) 12);
-    public final int a;
+import java.util.ListIterator;
+public final class xdd extends mcc implements ListIterator {
     public final int b;
-    public final long c;
-    public final long d;
+    public int c;
+    public final qed d;
 
-    public xdd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public xdd(qed qedVar, int i) {
+        super((byte) 5);
+        int size = qedVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = qedVar;
+            return;
+        }
+        bv3.g(sbf.c(i, size, "index"));
+        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xdd) {
-            xdd xddVar = (xdd) obj;
-            if (this.a == xddVar.a && this.b == xddVar.b && this.c == xddVar.c && this.d == xddVar.d) {
-                return true;
-            }
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder p = ht2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        m1f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        m1f.s(parcel, r);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

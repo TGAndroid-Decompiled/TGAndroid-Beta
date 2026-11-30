@@ -1,481 +1,235 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import android.text.style.URLSpan;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class m77 implements vc2 {
-    public final js a;
+public final class m77 extends FrameLayout {
+    public final byte a;
+    public final x77 b;
 
-    public m77(js jsVar) {
-        this.a = jsVar;
+    public m77(x77 x77Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = x77Var;
     }
 
     @Override
-    public final boolean A1(hn hnVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean E(bd2 bd2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override
-    public final boolean G0(bd2 bd2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final og8 J1() {
-        return null;
-    }
-
-    @Override
-    public final boolean K() {
-        return true;
-    }
-
-    @Override
-    public final void L(bd2 bd2Var, CharacterStyle characterStyle, boolean z) {
-        n77 n77Var = (n77) this.a.d;
-        if (n77Var.a == 2 && n77Var.d0.d.w != characterStyle && bd2Var.getMessageObject() != null && (characterStyle instanceof URLSpan)) {
-            URLSpan uRLSpan = (URLSpan) characterStyle;
-            String url = uRLSpan.getURL();
-            t77 t77Var = n77Var.d0;
-            w67 w67Var = t77Var.d;
-            w67Var.w = uRLSpan;
-            w67Var.v = null;
-            zv1 zv1Var = t77Var.c;
-            if (zv1Var != null && url != null) {
-                zv1Var.ub(url, true);
-            }
-            n77Var.h(bd2Var);
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        byte b = this.a;
+        x77 x77Var = this.b;
+        switch (b) {
+            case 0:
+                super.dispatchDraw(canvas);
+                n77 n77Var = x77Var.a0;
+                n77Var.e(canvas);
+                ArrayList arrayList = n77Var.G;
+                boolean z = true;
+                float f = -1.0f;
+                if (!arrayList.isEmpty()) {
+                    bw3 bw3Var = (bw3) b00.g(1, arrayList);
+                    ImageReceiver imageReceiver = bw3Var.r;
+                    io5 io5Var = imageReceiver.g0;
+                    if (io5Var == null) {
+                        io5Var = imageReceiver.P;
+                    }
+                    if (io5Var == null) {
+                        io5Var = imageReceiver.X;
+                    }
+                    if (io5Var != null) {
+                        String str = bw3Var.s;
+                        if (str == null) {
+                            TLRPC.Document document = io5Var.i;
+                            if (document != null) {
+                                str = tc4.s("tgs", document);
+                                bw3Var.s = str;
+                            } else {
+                                str = tc4.s("tgs", io5Var.f);
+                                bw3Var.s = str;
+                            }
+                        }
+                        if (str != null) {
+                            Float s = ho5.z().s(bw3Var.s);
+                            if (s == null) {
+                                s = Float.valueOf(1.0f);
+                            }
+                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
+                        }
+                    }
+                }
+                if (f != -2.0f) {
+                    x77Var.X.h((f < 0.0f || f >= 1.0f) ? false : false);
+                }
+                if (!n77Var.G.isEmpty()) {
+                    invalidate();
+                    return;
+                }
+                return;
+            default:
+                if (x77Var.E > 0.0f && x77Var.h != null) {
+                    x77Var.n.reset();
+                    float width = getWidth() / x77Var.e.getWidth();
+                    x77Var.n.postScale(width, width);
+                    x77Var.f.setLocalMatrix(x77Var.n);
+                    x77Var.h.setAlpha((int) (x77Var.E * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), x77Var.h);
+                } else {
+                    canvas2 = canvas;
+                }
+                super.dispatchDraw(canvas2);
+                return;
         }
     }
 
     @Override
-    public final boolean L1(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final String M0(bd2 bd2Var) {
-        return null;
-    }
-
-    @Override
-    public final int N() {
-        return 0;
-    }
-
-    @Override
-    public final int P(bd2 bd2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean P0(bd2 bd2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final boolean R1(s67 s67Var) {
-        return true;
-    }
-
-    @Override
-    public final iw1 S() {
-        return null;
-    }
-
-    @Override
-    public final boolean V1(bd2 bd2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final boolean W1(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final CharacterStyle a0(bd2 bd2Var) {
-        n77 n77Var = (n77) this.a.d;
-        if (n77Var.a == 2) {
-            w67 w67Var = n77Var.d0.d;
-            if (!w67Var.n) {
-                return w67Var.w;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean b() {
-        n77 n77Var = (n77) this.a.d;
-        if (n77Var.a == 2) {
-            w67 w67Var = n77Var.d0.d;
-            if (!w67Var.n && !w67Var.i) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean c0() {
-        return b();
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean j1(s67 s67Var) {
-        return bq1.a(s67Var);
-    }
-
-    @Override
-    public final boolean j2(bd2 bd2Var, s67 s67Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean k0(bd2 bd2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean k1(bd2 bd2Var, int i) {
-        n77 n77Var = (n77) this.a.d;
-        if (n77Var.a == 2 && i == 1) {
-            w67 w67Var = n77Var.d0.d;
-            if (!w67Var.n) {
-                TLRPC.WebPage webPage = w67Var.v;
-                if (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) {
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 1:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.onBackPressed();
                     return true;
                 }
-                return false;
-            }
-            return false;
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
         }
-        return false;
     }
 
     @Override
-    public final dpb l2() {
-        return ((n77) this.a.d).e;
-    }
-
-    @Override
-    public final boolean o0(bd2 bd2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final boolean s0(bd2 bd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final String t(long j) {
-        return null;
-    }
-
-    @Override
-    public final void u1(bd2 bd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m11.u(bd2Var.getContext(), str);
-    }
-
-    @Override
-    public final boolean w0(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final void Q0() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void k2() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void r0() {
-    }
-
-    @Override
-    public final void z1() {
-    }
-
-    @Override
-    public final void A(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void C0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void G(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void G1(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void I1(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void J0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void N0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void N1(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void O(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void Q(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void T(s67 s67Var) {
-    }
-
-    @Override
-    public final void T0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void X0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void Y(int i) {
-    }
-
-    @Override
-    public final void Z0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void d0(s67 s67Var) {
-    }
-
-    @Override
-    public final void e2(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void g0(String str) {
-    }
-
-    @Override
-    public final void h1(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void j0(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void k(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void m2(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void n1(p67 p67Var) {
-    }
-
-    @Override
-    public final void v1(bd2 bd2Var) {
-    }
-
-    @Override
-    public final void A0(bd2 bd2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void K1(String str, String str2) {
-    }
-
-    @Override
-    public final void M1(bd2 bd2Var, z58 z58Var) {
-    }
-
-    @Override
-    public final void U(bd2 bd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void U1(bd2 bd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void h0(bd2 bd2Var, int i) {
-    }
-
-    @Override
-    public final void l0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void l1(bd2 bd2Var, boolean z) {
-    }
-
-    @Override
-    public final void q1(bd2 bd2Var, int i) {
-    }
-
-    @Override
-    public final void u0(bd2 bd2Var, long j) {
-    }
-
-    @Override
-    public final void y1(bd2 bd2Var, ir0 ir0Var) {
-    }
-
-    @Override
-    public final void F(bd2 bd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void F1(bd2 bd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void K0(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void a2(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void f1(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void h2(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void n0(bd2 bd2Var, int i, int i2) {
-    }
-
-    @Override
-    public final void r1(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void u(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void W(bd2 bd2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override
-    public final void m(bd2 bd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override
-    public final void q0(bd2 bd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void z(bd2 bd2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void H(bd2 bd2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void U0(bd2 bd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override
-    public final void b1(bd2 bd2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void T1(bd2 bd2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void t1(s67 s67Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        float f;
+        int measuredHeight;
+        o77 o77Var;
+        int height;
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                x77 x77Var = this.b;
+                if (!x77Var.g0 || x77Var.h0) {
+                    ArrayList arrayList = x77Var.N;
+                    t77 t77Var = x77Var.K;
+                    if (x77Var.F.getWidth() > 0) {
+                        int[] iArr = new int[2];
+                        x77Var.b(iArr);
+                        x77Var.X.setScaleX(x77Var.W.getScaleX());
+                        x77Var.X.setScaleY(x77Var.W.getScaleY());
+                        int[] iArr2 = x77Var.r0;
+                        iArr2[0] = iArr[0];
+                        iArr2[1] = iArr[1];
+                        int measuredHeight2 = t77Var.getMeasuredHeight() - x77Var.X.getHeight();
+                        if (x77Var.e0 != null) {
+                            i5 = gl.M(320.0f);
+                        } else {
+                            i5 = 0;
+                        }
+                        int i6 = measuredHeight2 + i5;
+                        int M = gl.M(8.0f) + x77Var.d.b;
+                        if (arrayList.isEmpty()) {
+                            f = -6.0f;
+                        } else {
+                            f = 48.0f;
+                        }
+                        int M2 = gl.M(f);
+                        ViewGroup viewGroup = x77Var.Z;
+                        if (viewGroup == null) {
+                            measuredHeight = 0;
+                        } else {
+                            measuredHeight = viewGroup.getMeasuredHeight();
+                        }
+                        int i7 = M2 + measuredHeight;
+                        int measuredHeight3 = (x77Var.G.getMeasuredHeight() - gl.M(8.0f)) - x77Var.d.d;
+                        if (iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = measuredHeight3 - i7;
+                        }
+                        if (iArr[1] - i6 < M) {
+                            iArr[1] = M + i6;
+                        }
+                        if (x77Var.W.getHeight() + iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = (measuredHeight3 - i7) - x77Var.W.getHeight();
+                        }
+                        x77Var.X.setX(gl.M(6.0f) + (iArr[0] - (o77Var.getWidth() - x77Var.X.l())));
+                        x77Var.X.setY(iArr[1]);
+                        if (x77Var.p0) {
+                            iArr[0] = iArr[0] - (x77Var.Y - x77Var.W.l());
+                        }
+                        t77Var.setX((gl.M(7.0f) + iArr[0]) - t77Var.getMeasuredWidth());
+                        if (x77Var.g0) {
+                            km8.t(t77Var.animate().translationY(((x77Var.X.getHeight() + iArr[1]) - t77Var.getMeasuredHeight()) - t77Var.getTop()), ib2.V, 250L);
+                        } else {
+                            t77Var.setY((x77Var.X.getHeight() + iArr[1]) - t77Var.getMeasuredHeight());
+                        }
+                        ViewGroup viewGroup2 = x77Var.Z;
+                        if (viewGroup2 != null) {
+                            viewGroup2.setX((gl.M(7.0f) + iArr[0]) - x77Var.Z.getMeasuredWidth());
+                            ViewGroup viewGroup3 = x77Var.Z;
+                            int i8 = iArr[1];
+                            if (arrayList.isEmpty()) {
+                                height = -gl.M(6.0f);
+                            } else {
+                                height = x77Var.X.getHeight();
+                            }
+                            viewGroup3.setY(i8 + height);
+                        }
+                        FrameLayout frameLayout = x77Var.d0;
+                        if (frameLayout != null) {
+                            frameLayout.setX(b00.d(6.0f, (x77Var.X.l() + iArr[0]) - x77Var.d0.getMeasuredWidth(), 0));
+                            RectF rectF = x77Var.l0;
+                            if (rectF != null) {
+                                FrameLayout frameLayout2 = x77Var.d0;
+                                float max = Math.max(x77Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
+                                x77Var.c0 = max;
+                                frameLayout2.setY(max);
+                                p77 p77Var = x77Var.e0;
+                                if (p77Var != null) {
+                                    p77Var.setY(Math.max(x77Var.d.b, (x77Var.l0.top - gl.M(24.0f)) - x77Var.e0.getMeasuredHeight()));
+                                }
+                            } else {
+                                float height2 = (x77Var.X.getHeight() + iArr[1]) - t77Var.getMeasuredHeight();
+                                FrameLayout frameLayout3 = x77Var.d0;
+                                float max2 = Math.max(x77Var.d.b, height2 - frameLayout3.getMeasuredHeight()) + gl.M(24.0f);
+                                x77Var.c0 = max2;
+                                frameLayout3.setY(max2);
+                                p77 p77Var2 = x77Var.e0;
+                                if (p77Var2 != null) {
+                                    p77Var2.setY(Math.max(0.0f, (height2 - p77Var2.getMeasuredHeight()) - x77Var.c0));
+                                }
+                            }
+                        }
+                    }
+                    x77Var.g0 = true;
+                    return;
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                x77 x77Var = this.b;
+                uk0.c(x77Var.j0, x77Var.F);
+                ViewGroup viewGroup = x77Var.Z;
+                if (viewGroup != null) {
+                    viewGroup.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
     }
 }

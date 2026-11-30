@@ -1,66 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import j$.util.function.Predicate$CC;
-import java.util.Map;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hi implements Predicate {
-    public final byte a;
-    public final long b;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
+public final class hi extends LinearLayout {
+    public boolean a;
+    public final cs7 b;
+    public final cs7 c;
+    public final cs7 d;
 
-    public hi(byte b, long j) {
-        this.a = b;
-        this.b = j;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public hi(Context context, cs7 cs7Var, cs7 cs7Var2, cs7 cs7Var3) {
+        super(context);
+        this.b = cs7Var;
+        this.c = cs7Var2;
+        this.d = cs7Var3;
+        this.a = false;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                TLObject tLObject = (TLObject) obj;
-                if (tLObject instanceof TLRPC.User) {
-                    if (((TLRPC.User) tLObject).id != j) {
-                        return true;
-                    }
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    return true ^ de2.N((TLRPC.Chat) tLObject);
-                }
-                return false;
-            case 1:
-                if (((TLRPC.User) obj).id == j) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (((TLRPC.User) obj).id == j) {
-                    return true;
-                }
-                return false;
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!((View) entry.getKey()).isAttachedToWindow() || !((View) entry.getKey()).isShown() || ((View) entry.getKey()).getWindowVisibility() != 0 || j - ((Long) entry.getValue()).longValue() > 300) {
-                    return true;
-                }
-                return false;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        this.a = true;
+        Point point = gl.q;
+        if (point.x > point.y) {
+            i3 = 3;
+        } else {
+            i3 = 5;
         }
+        cs7 cs7Var = this.b;
+        cs7Var.setItemCount(i3);
+        cs7 cs7Var2 = this.c;
+        cs7Var2.setItemCount(i3);
+        cs7 cs7Var3 = this.d;
+        cs7Var3.setItemCount(i3);
+        cs7Var.getLayoutParams().height = gl.M(42.0f) * i3;
+        cs7Var2.getLayoutParams().height = gl.M(42.0f) * i3;
+        cs7Var3.getLayoutParams().height = gl.M(42.0f) * i3;
+        this.a = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

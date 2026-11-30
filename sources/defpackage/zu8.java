@@ -1,110 +1,146 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.Period;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 public final class zu8 {
     public final int a;
     public boolean b;
-    public bv8 c;
-    public final boolean[] g;
-    public boolean i;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
     public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
     public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
 
-    public zu8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = cv8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            iu6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new e88(this, hashSet, arrayList, (byte) 3));
-        }
-        String str = cv8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        iu6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new i45(this, str, (byte) 23));
-    }
-
-    public static zu8 c(int i, TLRPC.UserFull userFull, zu8 zu8Var) {
-        int i2;
-        TL_account.TL_birthday tL_birthday;
-        if (ga6.e(2) && pk0.d(userFull)) {
-            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (zu8Var != null) {
-                if (zu8Var.a == i2) {
-                    return zu8Var;
-                }
-                zu8Var.b(false);
-            }
-            return new zu8(i, i2);
-        } else if (zu8Var != null) {
-            zu8Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
+    public zu8(int i) {
+        this.a = i;
     }
 
     public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull != null && (userFull.flags2 & 64) != 0) {
+            long j = userFull.personal_channel_id;
+            int i = userFull.personal_channel_message;
+            if (this.c || this.b) {
+                if (this.f == j && this.g == i) {
+                    return;
                 }
+                this.c = false;
                 arrayList.clear();
             }
+            int i2 = this.e + 1;
+            this.e = i2;
+            this.b = true;
+            this.f = j;
+            this.g = i;
+            int i3 = this.a;
+            long e = pdc.h(i3).e();
+            rg7 a0 = rg7.a0(i3);
+            a0.a.c(new xe7(this, i, a0, j, e, i2));
+            return;
+        }
+        this.e++;
+        this.c = true;
+        arrayList.clear();
+        a();
+    }
+
+    public final void c(TLObject tLObject, rg7 rg7Var, long j, int i, ArrayList arrayList) {
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int i2 = this.a;
+            ce7.s1(i2).j4(messages_messages.users, false);
+            ce7.s1(i2).c4(messages_messages.chats, false);
+            rg7Var.n1(messages_messages.users, messages_messages.chats, true, true);
+            rg7Var.i1(3, 0, 0, -j, 0L, messages_messages, false);
+            if (i == this.e && !messages_messages.messages.isEmpty()) {
+                ArrayList arrayList2 = this.d;
+                arrayList2.clear();
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 10)));
+                TLRPC.Message message = (TLRPC.Message) b00.g(1, messages_messages.messages);
+                long j2 = message.grouped_id;
+                if (j2 != 0) {
+                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Message message2 = arrayList3.get(i3);
+                        i3++;
+                        TLRPC.Message message3 = message2;
+                        if (message3.grouped_id == j2) {
+                            arrayList2.add(new y57(i2, message3, false, true));
+                        }
+                    }
+                } else {
+                    arrayList2.add(new y57(i2, message, false, true));
+                }
+                if (!arrayList2.isEmpty()) {
+                    a();
+                }
+            }
+        } else if (i != this.e) {
+        } else {
+            a();
         }
     }
 
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
+    public final void d(int i, int i2, long j, rg7 rg7Var, ArrayList arrayList) {
+        if (i != this.e) {
             return;
         }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((bv8) arrayList.get(i)).K();
-                i++;
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new y57(i3, message2, false, true));
+                    }
+                }
             } else {
-                arrayList.clear();
+                arrayList2.add(new y57(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
                 return;
             }
         }
+        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+        tL_channels_getMessages.channel = ce7.s1(i3).h1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tL_channels_getMessages.id.add(Integer.valueOf(i6));
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new sc7(this, rg7Var, j, i, arrayList));
     }
 }

@@ -1,16 +1,23 @@
 package defpackage;
-public final class l1e extends k33 {
-    public final ni7 b;
 
-    public l1e(ni7 ni7Var) {
-        super((byte) 4);
-        this.b = ni7Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class l1e extends c4 {
+    public static final Parcelable.Creator<l1e> CREATOR = new exd((byte) 20);
+    public final int a;
+    public final String b;
+
+    public l1e(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final Object a(Object obj) {
-        rmf b = zmf.b();
-        ni7 ni7Var = this.b;
-        return new vue(ni7Var, (ehb) obj, b, new nmb(ni7Var.b(), (byte) 23));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.l(parcel, 3, this.b);
+        a1f.s(parcel, r);
     }
 }

@@ -1,31 +1,27 @@
 package defpackage;
-public final class yy2 {
-    public static final yy2 a;
-    public static final yy2 b;
-    public static final yy2 c;
-    public static final yy2 d;
-    public static final yy2 e;
-    public static final yy2[] f;
 
-    static {
-        ?? r0 = new Enum("CPU_ACQUIRED", 0);
-        a = r0;
-        ?? r1 = new Enum("BLOCKING", 1);
-        b = r1;
-        ?? r3 = new Enum("PARKING", 2);
-        c = r3;
-        ?? r5 = new Enum("DORMANT", 3);
-        d = r5;
-        ?? r7 = new Enum("TERMINATED", 4);
-        e = r7;
-        f = new yy2[]{r0, r1, r3, r5, r7};
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
+public final class yy2 extends x99 {
+    public final k25 a = new k25(2);
+    public final kqb b;
+    public final az2 c;
+
+    public yy2(az2 az2Var, kqb kqbVar) {
+        this.c = az2Var;
+        this.b = kqbVar;
     }
 
-    public static yy2 valueOf(String str) {
-        return (yy2) Enum.valueOf(yy2.class, str);
-    }
-
-    public static yy2[] values() {
-        return (yy2[]) f.clone();
+    @Override
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        az2 az2Var = this.c;
+        int max = Math.max(0, gl.M(80.0f) + ((int) az2Var.b2.getTranslationY()) + ((int) az2Var.S1.f));
+        int v0 = pqb.v0(pqb.h5, this.b);
+        k25 k25Var = this.a;
+        k25Var.b(v0);
+        k25Var.setBounds(0, max, recyclerView.getWidth(), gl.M(8.0f) + max);
+        k25Var.draw(canvas);
+        az2Var.Z0();
+        az2Var.a1();
     }
 }

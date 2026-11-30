@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public abstract class oy6 {
-    public static MediaRouter.VolumeCallback a(my6 my6Var) {
-        return new ny6(my6Var);
+import android.content.Context;
+import android.media.session.MediaSession;
+public final class oy6 extends my6 {
+    @Override
+    public final MediaSession a(Context context, String str) {
+        return xk1.e(context, str);
     }
 }

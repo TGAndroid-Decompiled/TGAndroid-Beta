@@ -1,39 +1,36 @@
 package defpackage;
-public final class xq3 implements jz8 {
-    public static final Object c = new Object();
-    public volatile jz8 a;
-    public volatile Object b;
+public final class xq3 implements tq3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final yq3 d;
 
-    public static jz8 a(jz8 jz8Var) {
-        if (jz8Var instanceof xq3) {
-            return jz8Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = jz8Var;
-        return obj;
+    public xq3(yq3 yq3Var, String str) {
+        this.d = yq3Var;
+        this.c = str;
     }
 
     @Override
-    public final Object mo4get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo4get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override
+    public final void B(boolean z) {
+    }
+
+    @Override
+    public final void M(String str) {
+    }
+
+    @Override
+    public final void l(long j, long j2) {
     }
 }

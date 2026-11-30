@@ -1,27 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class h4d implements lp4 {
-    public final Context a;
-
-    public h4d(Context context) {
-        this.a = context;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
+public abstract class h4d {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    @Override
-    public final void a() {
-        x xVar = x.v;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.c(new xg1(this.a, (byte) 29));
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

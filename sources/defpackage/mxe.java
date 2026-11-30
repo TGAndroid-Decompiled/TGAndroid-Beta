@@ -1,14 +1,17 @@
 package defpackage;
+public final class mxe implements us7 {
+    public static final mxe a = new Object();
 
-import java.math.RoundingMode;
-public abstract class mxe {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = ifc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return -2147483647;
+        throw new ClassCastException();
     }
 }

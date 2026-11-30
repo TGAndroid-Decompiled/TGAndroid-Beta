@@ -1,17 +1,20 @@
 package defpackage;
-public final class pge implements et7 {
-    public static final pge a = new Object();
-
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class pge {
+    public static final void a(vx2 vx2Var, Throwable th) {
+        try {
+            dk dkVar = (dk) vx2Var.get(og5.b);
+            if (dkVar != null) {
+                dkVar.c(th);
+            } else {
+                jge.a(vx2Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                hne.a(runtimeException, th);
+                th = runtimeException;
+            }
+            jge.a(vx2Var, th);
         }
-        throw new ClassCastException();
     }
 }

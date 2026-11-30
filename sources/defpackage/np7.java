@@ -1,39 +1,34 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class np7 implements kp7 {
-    public final op7 a;
-    public final WeakReference b;
-    public final int c;
-
-    public np7(op7 op7Var, kp7 kp7Var) {
-        this.a = op7Var;
-        this.b = new WeakReference(kp7Var);
-        this.c = System.identityHashCode(kp7Var);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        kp7 kp7Var = (kp7) this.b.get();
-        if (kp7Var != null) {
-            kp7Var.didReceivedNotification(i, i2, objArr);
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class np7 {
+    public static Notification.BubbleMetadata a(pp7 pp7Var) {
+        PendingIntent pendingIntent;
+        boolean z;
+        if (pp7Var == null || (pendingIntent = pp7Var.a) == null) {
+            return null;
+        }
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = pp7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(gse.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
+        boolean z2 = true;
+        if ((pp7Var.d & 1) != 0) {
+            z = true;
         } else {
-            this.a.n(this, i);
+            z = false;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        kp7 kp7Var;
-        if (this != obj) {
-            if ((obj instanceof np7) && (kp7Var = (kp7) this.b.get()) != null && kp7Var == ((np7) obj).b.get()) {
-                return true;
-            }
-            return false;
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((pp7Var.d & 2) == 0) {
+            z2 = false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
+        int i = pp7Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
+        }
+        return suppressNotification.build();
     }
 }

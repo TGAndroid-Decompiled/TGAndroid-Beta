@@ -1,211 +1,99 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class rr3 {
-    public final int[] a;
-    public final long[] b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public int h;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.UUID;
+public final class rr3 implements Comparator, Parcelable {
+    public static final Parcelable.Creator<rr3> CREATOR = new h31((byte) 15);
+    public final qr3[] a;
+    public int b;
+    public final String c;
+    public final int d;
 
-    public rr3(String str, String str2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        String[] split;
-        boolean z4;
-        boolean z5;
-        int[] iArr = new int[4];
-        this.a = iArr;
-        long[] jArr = new long[4];
-        this.b = jArr;
-        String[] split2 = str.split("_");
-        if (split2.length >= 11) {
-            iArr[0] = Utilities.z(split2[0]).intValue();
-            iArr[1] = Utilities.z(split2[1]).intValue();
-            iArr[2] = Utilities.z(split2[2]).intValue();
-            iArr[3] = Utilities.z(split2[3]).intValue();
-            jArr[0] = Utilities.z(split2[4]).intValue();
-            jArr[1] = Utilities.z(split2[5]).intValue();
-            jArr[2] = Utilities.z(split2[6]).intValue();
-            jArr[3] = Utilities.z(split2[7]).intValue();
-            if (Utilities.z(split2[8]).intValue() == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.c = z;
-            if (Utilities.z(split2[9]).intValue() == 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.d = z2;
-            if (Utilities.z(split2[10]).intValue() == 1) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            this.g = z3;
-            if (split2.length >= 12) {
-                if (Utilities.z(split2[11]).intValue() == 1) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                this.f = z5;
-                split = null;
-            } else {
-                split = str2.split("_");
-                if (Utilities.z(split[11]).intValue() == 1) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                this.f = z4;
-            }
-            if (split2.length >= 13) {
-                this.h = Utilities.z(split2[12]).intValue();
-            } else {
-                split = split == null ? str2.split("_") : split;
-                this.h = Utilities.z(split[12]).intValue();
-            }
-            if (split2.length >= 14) {
-                this.e = Utilities.z(split2[13]).intValue() == 1;
-            } else {
-                this.e = Utilities.z((split == null ? str2.split("_") : split)[13]).intValue() == 1;
-            }
-        }
+    public rr3(Parcel parcel) {
+        this.c = parcel.readString();
+        qr3[] qr3VarArr = (qr3[]) parcel.createTypedArray(qr3.CREATOR);
+        String str = xec.a;
+        this.a = qr3VarArr;
+        this.d = qr3VarArr.length;
     }
 
-    public final boolean a(rr3 rr3Var) {
-        int[] iArr = this.a;
-        int i = iArr[0];
-        int[] iArr2 = rr3Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            long[] jArr = this.b;
-            long j = jArr[0];
-            long[] jArr2 = rr3Var.b;
-            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == rr3Var.c && this.d == rr3Var.d && this.h == rr3Var.h && this.e == rr3Var.e) {
+    public final rr3 a(String str) {
+        if (Objects.equals(this.c, str)) {
+            return this;
+        }
+        return new rr3(str, false, this.a);
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        qr3 qr3Var = (qr3) obj;
+        qr3 qr3Var2 = (qr3) obj2;
+        UUID uuid = p51.b;
+        if (uuid.equals(qr3Var.b)) {
+            if (uuid.equals(qr3Var2.b)) {
+                return 0;
+            }
+            return 1;
+        }
+        return qr3Var.b.compareTo(qr3Var2.b);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && rr3.class == obj.getClass()) {
+            rr3 rr3Var = (rr3) obj;
+            if (Objects.equals(this.c, rr3Var.c) && Arrays.equals(this.a, rr3Var.a)) {
                 return true;
             }
         }
         return false;
     }
 
-    public final boolean b() {
-        int i = 0;
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                return false;
-            }
-            if (iArr[i] != 0) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    public final void c(rr3 rr3Var) {
-        int[] iArr = rr3Var.a;
-        int[] iArr2 = this.a;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
-        long[] jArr = rr3Var.b;
-        long[] jArr2 = this.b;
-        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
-        this.c = rr3Var.c;
-        this.d = rr3Var.d;
-        this.f = rr3Var.f;
-        this.h = rr3Var.h;
-        this.e = rr3Var.e;
-    }
-
-    public final void d(TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings) {
-        this.d = tL_autoDownloadSettings.audio_preload_next;
-        this.c = tL_autoDownloadSettings.video_preload_large;
-        this.f = tL_autoDownloadSettings.phonecalls_less_data;
-        this.h = tL_autoDownloadSettings.video_upload_maxbitrate;
-        long[] jArr = this.b;
-        int i = 0;
-        jArr[0] = Math.max(512000, tL_autoDownloadSettings.photo_size_max);
-        jArr[1] = Math.max(512000L, tL_autoDownloadSettings.video_size_max);
-        jArr[2] = Math.max(512000L, tL_autoDownloadSettings.file_size_max);
-        while (true) {
-            int[] iArr = this.a;
-            if (i < iArr.length) {
-                if (tL_autoDownloadSettings.photo_size_max != 0 && !tL_autoDownloadSettings.disabled) {
-                    iArr[i] = iArr[i] | 1;
-                } else {
-                    iArr[i] = iArr[i] & (-2);
-                }
-                if (tL_autoDownloadSettings.video_size_max != 0 && !tL_autoDownloadSettings.disabled) {
-                    iArr[i] = iArr[i] | 4;
-                } else {
-                    iArr[i] = iArr[i] & (-5);
-                }
-                if (tL_autoDownloadSettings.file_size_max != 0 && !tL_autoDownloadSettings.disabled) {
-                    iArr[i] = iArr[i] | 8;
-                } else {
-                    iArr[i] = iArr[i] & (-9);
-                }
-                i++;
+    public final int hashCode() {
+        int hashCode;
+        int i = this.b;
+        if (i == 0) {
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
             } else {
-                this.e = true;
-                return;
+                hashCode = str.hashCode();
             }
+            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
+            this.b = hashCode2;
+            return hashCode2;
         }
+        return i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        sb.append("_");
-        sb.append(iArr[1]);
-        sb.append("_");
-        sb.append(iArr[2]);
-        sb.append("_");
-        sb.append(iArr[3]);
-        sb.append("_");
-        long[] jArr = this.b;
-        sb.append(jArr[0]);
-        sb.append("_");
-        sb.append(jArr[1]);
-        sb.append("_");
-        sb.append(jArr[2]);
-        sb.append("_");
-        sb.append(jArr[3]);
-        sb.append("_");
-        sb.append(this.c ? 1 : 0);
-        sb.append("_");
-        sb.append(this.d ? 1 : 0);
-        sb.append("_");
-        sb.append(this.g ? 1 : 0);
-        sb.append("_");
-        sb.append(this.f ? 1 : 0);
-        sb.append("_");
-        sb.append(this.h);
-        sb.append("_");
-        sb.append(this.e ? 1 : 0);
-        return sb.toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.c);
+        parcel.writeTypedArray(this.a, 0);
     }
 
-    public rr3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
-        int[] iArr2 = new int[4];
-        this.a = iArr2;
-        this.b = r2;
-        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
-        long[] jArr = {j, j2, j3, 524288};
-        this.c = z;
-        this.d = z2;
-        this.f = z4;
-        this.h = i;
-        this.g = z3;
-        this.e = z5;
+    public rr3(String str, boolean z, qr3... qr3VarArr) {
+        this.c = str;
+        qr3VarArr = z ? (qr3[]) qr3VarArr.clone() : qr3VarArr;
+        this.a = qr3VarArr;
+        this.d = qr3VarArr.length;
+        Arrays.sort(qr3VarArr, this);
+    }
+
+    public rr3(String str, ArrayList arrayList) {
+        this(str, false, (qr3[]) arrayList.toArray(new qr3[0]));
     }
 }

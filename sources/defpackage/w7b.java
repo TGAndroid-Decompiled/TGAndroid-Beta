@@ -1,381 +1,196 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class w7b extends t99 {
-    public int E;
-    public ImageView M;
-    public TextView N;
-    public int O;
-    public int P;
-    public int Q;
-    public boolean R;
-    public String S;
-    public final wqb U;
-    public final Context d;
-    public final r8c e;
-    public final TLRPC.StickerSetCovered[] f;
-    public final LongSparseArray h;
-    public final LongSparseArray n;
-    public final int c = aec.t0;
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseIntArray x = new SparseIntArray();
-    public final SparseArray y = new SparseArray();
-    public final ArrayList F = new ArrayList();
-    public final ArrayList G = new ArrayList();
-    public final HashMap H = new HashMap();
-    public final HashMap I = new HashMap();
-    public final HashMap J = new HashMap();
-    public final ArrayList K = new ArrayList();
-    public final SparseArray L = new SparseArray();
-    public final v7b T = new v7b(this);
+public final class w7b implements RequestDelegate {
+    public final byte a;
+    public final s8b b;
 
-    public w7b(Context context, r8c r8cVar, TLRPC.StickerSetCovered[] stickerSetCoveredArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, wqb wqbVar) {
-        this.d = context;
-        this.e = r8cVar;
-        this.f = stickerSetCoveredArr;
-        this.h = longSparseArray;
-        this.n = longSparseArray2;
-        this.U = wqbVar;
+    public w7b(s8b s8bVar, byte b) {
+        this.a = b;
+        this.b = s8bVar;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return false;
-    }
-
-    public final void E(defpackage.ka4 r13, int r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w7b.E(ka4, int, boolean):void");
-    }
-
-    public final void F(org.telegram.tgnet.TLRPC.StickerSetCovered r8, defpackage.ka4 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w7b.F(org.telegram.tgnet.TLRPC$StickerSetCovered, ka4):void");
-    }
-
-    @Override
-    public final int b() {
-        return Math.max(1, this.E + 1);
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0 && this.E == 0) {
-            return 5;
-        }
-        if (i == b() - 1) {
-            return 4;
-        }
-        Object obj = this.s.get(i);
-        if (obj == null) {
-            return 1;
-        }
-        if (obj instanceof TLRPC.Document) {
-            return 0;
-        }
-        if (obj instanceof TLRPC.StickerSetCovered) {
-            return 3;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void f() {
-        r8c r8cVar;
-        int i;
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i2;
-        ArrayList<TLRPC.Document> arrayList3;
-        ArrayList arrayList4;
-        TLRPC.StickerSetCovered stickerSetCovered;
-        SparseArray sparseArray2 = this.r;
-        sparseArray2.clear();
-        SparseIntArray sparseIntArray = this.x;
-        sparseIntArray.clear();
-        SparseArray sparseArray3 = this.s;
-        sparseArray3.clear();
-        SparseArray sparseArray4 = this.L;
-        sparseArray4.clear();
-        SparseArray sparseArray5 = this.y;
-        sparseArray5.clear();
-        this.E = 0;
-        ArrayList arrayList5 = this.F;
-        int size = arrayList5.size();
-        ArrayList arrayList6 = this.G;
-        int size2 = arrayList6.size();
-        ArrayList arrayList7 = this.K;
-        int i3 = !arrayList7.isEmpty();
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < size + size2 + i3) {
-            SparseArray sparseArray6 = this.w;
-            r8c r8cVar2 = this.e;
-            if (i4 < size2) {
-                r8cVar = r8cVar2;
-                ?? r6 = (TLRPC.TL_messages_stickerSet) arrayList6.get(i4);
-                i = size;
-                arrayList3 = r6.documents;
-                sparseArray = sparseArray5;
-                arrayList = arrayList6;
-                arrayList2 = arrayList7;
-                i2 = i3;
-                stickerSetCovered = r6;
-            } else {
-                r8cVar = r8cVar2;
-                i = size;
-                int i6 = i4 - size2;
-                if (i6 < i3) {
-                    int size3 = arrayList7.size();
-                    String str = "";
-                    arrayList = arrayList6;
-                    i2 = i3;
-                    int i7 = 0;
-                    int i8 = 0;
-                    while (i7 < size3) {
-                        int i9 = size3;
-                        ArrayList arrayList8 = (ArrayList) arrayList7.get(i7);
-                        int i10 = i7;
-                        String str2 = (String) this.J.get(arrayList8);
-                        if (str2 != null && !str.equals(str2)) {
-                            sparseArray5.put(this.E + i8, str2);
-                            str = str2;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final s8b s8bVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        boolean z = true;
+                        TLObject tLObject2 = tLObject;
+                        s8b s8bVar2 = s8bVar;
+                        switch (b2) {
+                            case 0:
+                                HashSet hashSet = s8bVar2.L;
+                                int i = s8bVar2.a;
+                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
+                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
+                                    ce7.s1(i).j4(tL_contacts_blocked.users, false);
+                                    ce7.s1(i).c4(tL_contacts_blocked.chats, false);
+                                    hashSet.clear();
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
+                                        i2++;
+                                        hashSet.add(Long.valueOf(fg3.n(tL_peerBlocked.peer_id)));
+                                    }
+                                    s8bVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
+                                    s8bVar2.O = true;
+                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
+                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
+                                    ce7.s1(i).j4(tL_contacts_blockedSlice.users, false);
+                                    ce7.s1(i).c4(tL_contacts_blockedSlice.chats, false);
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
+                                    int size2 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (i3 < size2) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
+                                        i3++;
+                                        hashSet.add(Long.valueOf(fg3.n(tL_peerBlocked2.peer_id)));
+                                    }
+                                    s8bVar2.N = tL_contacts_blockedSlice.count;
+                                    if (hashSet.size() < s8bVar2.N) {
+                                        z = false;
+                                    }
+                                    s8bVar2.O = z;
+                                } else {
+                                    return;
+                                }
+                                ep7.f(i).k(199, new Object[0]);
+                                s8bVar2.P = false;
+                                s8bVar2.Q = System.currentTimeMillis();
+                                return;
+                            default:
+                                int i4 = s8bVar2.a;
+                                ArrayList arrayList3 = s8bVar2.T;
+                                arrayList3.clear();
+                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
+                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
+                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
+                                    ce7.s1(i4).c4(arrayList4, false);
+                                    int size3 = arrayList4.size();
+                                    int i5 = 0;
+                                    while (i5 < size3) {
+                                        TLRPC.Chat chat = arrayList4.get(i5);
+                                        i5++;
+                                        arrayList3.add(ce7.l1(chat));
+                                    }
+                                }
+                                s8bVar2.U = false;
+                                s8bVar2.V = true;
+                                ep7.f(i4).k(201, new Object[0]);
+                                return;
                         }
-                        int size4 = arrayList8.size();
-                        SparseArray sparseArray7 = sparseArray5;
-                        int i11 = 0;
-                        while (i11 < size4) {
-                            String str3 = str;
-                            int i12 = this.E + i8;
-                            int i13 = size4;
-                            int a = (i8 / r8cVar.a()) + i5;
-                            int i14 = i11;
-                            TLRPC.Document document = (TLRPC.Document) arrayList8.get(i11);
-                            sparseArray3.put(i12, document);
-                            ArrayList arrayList9 = arrayList7;
-                            int i15 = i8;
-                            TLRPC.TL_messages_stickerSet p0 = iu6.d0(this.c).p0(iu6.r0(document));
-                            if (p0 != null) {
-                                sparseArray6.put(i12, p0);
-                            }
-                            sparseIntArray.put(i12, a);
-                            i8 = i15 + 1;
-                            i11 = i14 + 1;
-                            str = str3;
-                            size4 = i13;
-                            arrayList7 = arrayList9;
+                    }
+                });
+                return;
+            case 1:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        boolean z = true;
+                        TLObject tLObject2 = tLObject;
+                        s8b s8bVar2 = s8bVar;
+                        switch (b2) {
+                            case 0:
+                                HashSet hashSet = s8bVar2.L;
+                                int i = s8bVar2.a;
+                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
+                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
+                                    ce7.s1(i).j4(tL_contacts_blocked.users, false);
+                                    ce7.s1(i).c4(tL_contacts_blocked.chats, false);
+                                    hashSet.clear();
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
+                                        i2++;
+                                        hashSet.add(Long.valueOf(fg3.n(tL_peerBlocked.peer_id)));
+                                    }
+                                    s8bVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
+                                    s8bVar2.O = true;
+                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
+                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
+                                    ce7.s1(i).j4(tL_contacts_blockedSlice.users, false);
+                                    ce7.s1(i).c4(tL_contacts_blockedSlice.chats, false);
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
+                                    int size2 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (i3 < size2) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
+                                        i3++;
+                                        hashSet.add(Long.valueOf(fg3.n(tL_peerBlocked2.peer_id)));
+                                    }
+                                    s8bVar2.N = tL_contacts_blockedSlice.count;
+                                    if (hashSet.size() < s8bVar2.N) {
+                                        z = false;
+                                    }
+                                    s8bVar2.O = z;
+                                } else {
+                                    return;
+                                }
+                                ep7.f(i).k(199, new Object[0]);
+                                s8bVar2.P = false;
+                                s8bVar2.Q = System.currentTimeMillis();
+                                return;
+                            default:
+                                int i4 = s8bVar2.a;
+                                ArrayList arrayList3 = s8bVar2.T;
+                                arrayList3.clear();
+                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
+                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
+                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
+                                    ce7.s1(i4).c4(arrayList4, false);
+                                    int size3 = arrayList4.size();
+                                    int i5 = 0;
+                                    while (i5 < size3) {
+                                        TLRPC.Chat chat = arrayList4.get(i5);
+                                        i5++;
+                                        arrayList3.add(ce7.l1(chat));
+                                    }
+                                }
+                                s8bVar2.U = false;
+                                s8bVar2.V = true;
+                                ep7.f(i4).k(201, new Object[0]);
+                                return;
                         }
-                        i7 = i10 + 1;
-                        size3 = i9;
-                        sparseArray5 = sparseArray7;
                     }
-                    sparseArray = sparseArray5;
-                    arrayList2 = arrayList7;
-                    int ceil = (int) Math.ceil(i8 / r8cVar.a());
-                    for (int i16 = 0; i16 < ceil; i16++) {
-                        sparseArray2.put(i5 + i16, Integer.valueOf(i8));
-                    }
-                    this.E = (r8cVar.a() * ceil) + this.E;
-                    i5 += ceil;
-                    arrayList4 = arrayList5;
-                    i4++;
-                    size = i;
-                    arrayList6 = arrayList;
-                    i3 = i2;
-                    sparseArray5 = sparseArray;
-                    arrayList5 = arrayList4;
-                    arrayList7 = arrayList2;
-                } else {
-                    sparseArray = sparseArray5;
-                    arrayList = arrayList6;
-                    arrayList2 = arrayList7;
-                    i2 = i3;
-                    TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList5.get(i6 - i2);
-                    arrayList3 = stickerSetCovered2.covers;
-                    stickerSetCovered = stickerSetCovered2;
-                }
-            }
-            if (!arrayList3.isEmpty()) {
-                int ceil2 = (int) Math.ceil(arrayList3.size() / r8cVar.a());
-                sparseArray3.put(this.E, stickerSetCovered);
-                if (i4 >= size2 && (stickerSetCovered instanceof TLRPC.StickerSetCovered)) {
-                    sparseArray4.put(this.E, stickerSetCovered);
-                }
-                sparseIntArray.put(this.E, i5);
-                int size5 = arrayList3.size();
-                int i17 = 0;
-                while (i17 < size5) {
-                    int i18 = i17 + 1;
-                    int i19 = ceil2;
-                    int i20 = this.E + i18;
-                    int a2 = i17 / r8cVar.a();
-                    ArrayList arrayList10 = arrayList5;
-                    sparseArray3.put(i20, arrayList3.get(i17));
-                    sparseArray6.put(i20, stickerSetCovered);
-                    sparseIntArray.put(i20, a2 + i5 + 1);
-                    if (i4 >= size2 && (stickerSetCovered instanceof TLRPC.StickerSetCovered)) {
-                        sparseArray4.put(i20, stickerSetCovered);
-                    }
-                    i17 = i18;
-                    ceil2 = i19;
-                    arrayList5 = arrayList10;
-                }
-                int i21 = ceil2;
-                arrayList4 = arrayList5;
-                int i22 = i21 + 1;
-                for (int i23 = 0; i23 < i22; i23++) {
-                    sparseArray2.put(i5 + i23, stickerSetCovered);
-                }
-                this.E = (r8cVar.a() * i21) + 1 + this.E;
-                i5 += i22;
-                i4++;
-                size = i;
-                arrayList6 = arrayList;
-                i3 = i2;
-                sparseArray5 = sparseArray;
-                arrayList5 = arrayList4;
-                arrayList7 = arrayList2;
-            }
-            arrayList4 = arrayList5;
-            i4++;
-            size = i;
-            arrayList6 = arrayList;
-            i3 = i2;
-            sparseArray5 = sparseArray;
-            arrayList5 = arrayList4;
-            arrayList7 = arrayList2;
-        }
-        super.f();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        int i2;
-        int i3 = xa9Var.f;
-        View view = xa9Var.a;
-        SparseArray sparseArray = this.s;
-        if (i3 != 0) {
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 == 3) {
-                        E((ka4) view, i, false);
-                        return;
-                    }
-                    return;
-                }
-                q6b q6bVar = (q6b) view;
-                Object obj = sparseArray.get(i);
-                if (obj instanceof TLRPC.TL_messages_stickerSet) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                    if (!TextUtils.isEmpty(this.S) && this.H.containsKey(tL_messages_stickerSet)) {
-                        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                        if (stickerSet != null) {
-                            q6bVar.a(0, stickerSet.title);
-                        }
-                        q6bVar.c(this.S.length(), tL_messages_stickerSet.set.short_name);
-                        return;
-                    }
-                    Integer num = (Integer) this.I.get(tL_messages_stickerSet);
-                    TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
-                    if (stickerSet2 != null && num != null) {
-                        String str = stickerSet2.title;
-                        int intValue = num.intValue();
-                        if (!TextUtils.isEmpty(this.S)) {
-                            i2 = this.S.length();
-                        } else {
-                            i2 = 0;
-                        }
-                        q6bVar.b(str, 0, null, intValue, i2);
-                    }
-                    q6bVar.c(0, null);
+                });
+                return;
+            case 2:
+                s8bVar.getClass();
+                gl.d3(new v7b(s8bVar, (byte) 1));
+                return;
+            case 3:
+                s8bVar.getClass();
+                if (tL_error == null) {
+                    gl.d3(new v7b(s8bVar, (byte) 1));
                     return;
                 }
                 return;
-            }
-            ((y34) view).setHeight(0);
-            return;
-        }
-        ((t5b) view).d((TLRPC.Document) sparseArray.get(i), null, this.w.get(i), (String) this.y.get(i), false, false);
-    }
-
-    @Override
-    public final void w(xa9 xa9Var, int i, List list) {
-        if (list.contains(0) && xa9Var.f == 3) {
-            E((ka4) xa9Var.a, i, true);
-        } else {
-            t(xa9Var, i);
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View view;
-        wqb wqbVar = this.U;
-        Context context = this.d;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            view = null;
-                            if (i == 5) {
-                                LinearLayout linearLayout = new LinearLayout(context);
-                                linearLayout.setOrientation(1);
-                                linearLayout.setGravity(17);
-                                ImageView imageView = new ImageView(context);
-                                this.M = imageView;
-                                imageView.setScaleType(ImageView.ScaleType.CENTER);
-                                this.M.setImageResource(2131232785);
-                                ImageView imageView2 = this.M;
-                                int i2 = brb.Df;
-                                asb.s(imageView2, i2, wqbVar, PorterDuff.Mode.MULTIPLY);
-                                linearLayout.addView(this.M, dve.o(-2, -2));
-                                linearLayout.addView(new Space(context), dve.o(-1, 15));
-                                TextView textView = new TextView(context);
-                                this.N = textView;
-                                textView.setText(nd6.M0(2131747848, null));
-                                this.N.setTextSize(1, 16.0f);
-                                asb.X(this.N, i2, wqbVar);
-                                linearLayout.addView(this.N, dve.o(-2, -2));
-                                linearLayout.setMinimumHeight(hm.L(112.0f));
-                                linearLayout.setLayoutParams(dve.c(-1.0f, -1));
-                                view = linearLayout;
-                            }
-                        } else {
-                            view = new View(context);
-                        }
-                    } else {
-                        ka4 ka4Var = new ka4(17, this.U, this.d, true, true);
-                        ka4Var.setAddOnClickListener(new ama(this, (byte) 13));
-                        view = ka4Var;
-                    }
-                } else {
-                    view = new q6b(this.d, false, true, this.U, false);
+            case 4:
+                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                if (updates != null) {
+                    ce7.s1(s8bVar.a).X3(updates.updates, updates.users, updates.chats, false, updates.date);
+                    gl.d3(new v7b(s8bVar, (byte) 0));
+                    return;
                 }
-            } else {
-                view = new y34(context);
-            }
-        } else {
-            k34 k34Var = new k34(context, false, wqbVar, (byte) 2);
-            k34Var.getImageView().m0(3);
-            view = k34Var;
+                return;
+            default:
+                gl.d3(new dva(s8bVar, tLObject, tL_error, (byte) 14));
+                return;
         }
-        return new xa9(view);
     }
 }

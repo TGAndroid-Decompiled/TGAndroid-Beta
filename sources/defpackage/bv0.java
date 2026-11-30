@@ -1,68 +1,68 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.ui.LaunchActivity;
-public final class bv0 implements Runnable {
+import android.webkit.PermissionRequest;
+public final class bv0 implements yt2 {
     public final byte a;
-    public final qw0 b;
+    public final kv0 b;
+    public final PermissionRequest c;
+    public final String d;
 
-    public bv0(qw0 qw0Var, byte b) {
+    public bv0(kv0 kv0Var, PermissionRequest permissionRequest, String str, byte b) {
         this.a = b;
-        this.b = qw0Var;
+        this.b = kv0Var;
+        this.c = permissionRequest;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        boolean z = false;
-        qw0 qw0Var = this.b;
+        String str = this.d;
+        PermissionRequest permissionRequest = this.c;
+        kv0 kv0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                uv0 uv0Var = qw0Var.c;
-                if (uv0Var != null) {
-                    uv0Var.b();
-                }
-                LaunchActivity.K();
-                return;
-            case 1:
-                if (qw0Var.T) {
-                    qw0Var.T = false;
-                    uv0 uv0Var2 = qw0Var.c;
-                    if (uv0Var2 != null) {
-                        uv0Var2.t(false);
+                if (kv0Var.a != null) {
+                    kv0Var.a = null;
+                    if (bool.booleanValue()) {
+                        bv0 bv0Var = new bv0(kv0Var, permissionRequest, str, (byte) 2);
+                        boolean z = rv0.R0;
+                        kv0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, bv0Var);
+                        return;
                     }
-                }
-                qw0Var.a();
-                qw0Var.O = false;
-                qw0Var.Q = 0L;
-                qw0Var.U = false;
-                mw0 mw0Var = qw0Var.a;
-                if (mw0Var != null) {
-                    mw0Var.onResume();
-                    qw0Var.a.reload();
+                    permissionRequest.deny();
                     return;
                 }
                 return;
-            default:
-                ow0 ow0Var = qw0Var.K0;
-                tr0 tr0Var = qw0Var.l0;
-                tr0Var.getClass();
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    jSONObject.put("available", tr0Var.c());
-                    if (tr0Var.c()) {
-                        jSONObject.put("access_requested", tr0Var.d);
-                        if (tr0Var.d) {
-                            if (tr0Var.e && tr0Var.a()) {
-                                z = true;
-                            }
-                            jSONObject.put("access_granted", z);
-                        }
+            case 1:
+                if (kv0Var.a != null) {
+                    kv0Var.a = null;
+                    if (bool.booleanValue()) {
+                        bv0 bv0Var2 = new bv0(kv0Var, permissionRequest, str, (byte) 3);
+                        boolean z2 = rv0.R0;
+                        kv0Var.e.R.R(new String[]{"android.permission.CAMERA"}, bv0Var2);
+                        return;
                     }
-                } catch (Exception e) {
-                    fd4.g(e, true);
+                    permissionRequest.deny();
+                    return;
                 }
-                qw0Var.u(ow0Var, "location_checked", jSONObject);
+                return;
+            case 2:
+                if (bool.booleanValue()) {
+                    permissionRequest.grant(new String[]{str});
+                    kv0Var.e.R.U = true;
+                    return;
+                }
+                permissionRequest.deny();
+                return;
+            default:
+                if (bool.booleanValue()) {
+                    permissionRequest.grant(new String[]{str});
+                    kv0Var.e.R.U = true;
+                    return;
+                }
+                permissionRequest.deny();
                 return;
         }
     }

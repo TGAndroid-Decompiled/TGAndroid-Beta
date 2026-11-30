@@ -1,17 +1,54 @@
 package defpackage;
-public final class fnd implements et7 {
-    public static final fnd a = new Object();
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
+import java.util.Iterator;
+import java.util.Map;
+public final class fnd extends qkd {
+    public final transient ved h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public fnd(ved vedVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = vedVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        dkd dkdVar = this.f;
+        if (dkdVar == null) {
+            dkdVar = new and(this);
+            this.f = dkdVar;
+        }
+        return dkdVar.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        dkd dkdVar = this.f;
+        if (dkdVar == null) {
+            dkdVar = new and(this);
+            this.f = dkdVar;
+        }
+        return dkdVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

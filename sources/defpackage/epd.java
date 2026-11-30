@@ -1,40 +1,46 @@
 package defpackage;
+public final class epd extends lpd {
+    public final transient int r;
+    public final transient int s;
+    public final lpd w;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class epd implements OnCompleteListener, Runnable {
-    public static final tb9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public hvd b;
-    public Task c;
-
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            hvd hvdVar = this.b;
-            if (hvdVar != null) {
-                Task task = this.c;
-                int i = hvd.d;
-                hvdVar.a(task);
-            }
-        }
+    public epd(lpd lpdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = lpdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final Object get(int i) {
+        a8f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final void run() {
-        e.delete(this.a);
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final lpd subList(int i, int i2) {
+        a8f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

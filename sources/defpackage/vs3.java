@@ -1,12 +1,10 @@
 package defpackage;
-public interface vs3 {
-    void I(int i, s17 s17Var);
+public final class vs3 {
+    public final int a;
+    public final int b;
 
-    void N(int i, s17 s17Var, yk2 yk2Var);
-
-    void i(int i, s17 s17Var, Exception exc);
-
-    void n(int i, s17 s17Var, int i2);
-
-    void y(int i, s17 s17Var);
+    public vs3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

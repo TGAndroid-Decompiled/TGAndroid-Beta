@@ -1,4 +1,4 @@
 package defpackage;
 public interface az8 {
-    int a();
+    Object mo24get();
 }

@@ -1,232 +1,254 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public final class er1 extends AnimatorListenerAdapter {
-    public final byte a;
-    public int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class er1 extends da9 {
+    public boolean b;
+    public final cv1 d;
+    public float a = 0.0f;
+    public final int c = gl.M(100.0f);
 
-    public er1(fc2 fc2Var, xa9 xa9Var, int i, View view) {
-        this.a = (byte) 1;
-        this.e = fc2Var;
-        this.c = xa9Var;
-        this.b = i;
-        this.d = view;
+    public er1(cv1 cv1Var) {
+        this.d = cv1Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                if (this.b != 0) {
-                    ((View) this.d).setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final void a(RecyclerView recyclerView, int i) {
+        cv1 cv1Var = this.d;
+        if (i == 0) {
+            ec2 ec2Var = cv1Var.E2;
+            if (ec2Var != null) {
+                cv1Var.pc(ec2Var, -1, cv1Var.F2, cv1Var.G2);
+                cv1Var.E2 = null;
+            }
+            cv1Var.y3 = false;
+            cv1Var.z3 = false;
+            cv1Var.A3 = false;
+            cv1Var.B3 = false;
+            cv1Var.E7(true);
+            cv1Var.F7(true);
+            if (kha.o() == 0) {
+                int i2 = cv1.Bd;
+                ep7.e().k(ep7.k1, 512);
+            }
+            ep7.e().k(ep7.m1, new Object[0]);
+            cv1Var.A0.setOverScrollMode(0);
+            cv1Var.v9.U();
+            cv1Var.Fd(false);
+            cv1Var.Qa = false;
+            return;
+        }
+        jh5 jh5Var = cv1Var.N1;
+        if (jh5Var != null && jh5Var.W) {
+            jh5Var.f(true);
+        }
+        hn hnVar = cv1Var.l3;
+        if (hnVar != null && hnVar.getVisibility() == 0 && cv1Var.X7()) {
+            gl.u1(cv1Var.getParentActivity().getCurrentFocus());
+        }
+        cv1Var.xb = 0;
+        cv1Var.yb = Integer.MIN_VALUE;
+        if (i == 2) {
+            cv1Var.R4 = true;
+            cv1Var.A3 = true;
+        } else if (i == 1) {
+            cv1Var.E2 = null;
+            cv1Var.R4 = true;
+            cv1Var.y3 = true;
+            cv1Var.z3 = true;
+            cv1Var.B3 = true;
+            cv1Var.A3 = true;
+        }
+        if (kha.o() == 0) {
+            int i3 = cv1.Bd;
+            ep7.e().k(ep7.j1, 512);
+        }
+        ep7.e().k(ep7.l1, new Object[0]);
+        fe2 fe2Var = cv1Var.wa;
+        if (fe2Var != null && fe2Var.d()) {
+            cv1Var.wa.setHiddenByScroll(true);
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = (zv1) obj;
-                zv1Var.g6 = true;
-                ((e) zv1Var).fragmentBeginToShow = true;
-                zv1Var.ta = null;
-                hm.d3(new zo1(this, (byte) 4), 32L);
-                super.onAnimationEnd(animator);
-                zv1Var.m1.invalidate();
-                zv1Var.m1.setSkipBackgroundDrawing(false);
-                zv1Var.qa = false;
-                zv1 zv1Var2 = (zv1) obj2;
-                zv1Var2.sa = 0.0f;
-                zv1Var2.fragmentView.invalidate();
-                zv1Var2.A0.invalidate();
-                zv1Var2.ra = null;
-                zv1Var.fragmentView.setAlpha(1.0f);
-                ((Runnable) obj3).run();
-                zv1Var.p1.setTranslationY(0.0f);
-                zv1Var2.p1.setTranslationY(0.0f);
-                zv1Var2.p1.getAvatarImageView().setTranslationY(0.0f);
-                zv1Var.p1.getAvatarImageView().setScaleX(1.0f);
-                zv1Var.p1.getAvatarImageView().setScaleY(1.0f);
-                zv1Var.p1.getAvatarImageView().setAlpha(1.0f);
-                zv1Var2.p1.getAvatarImageView().setScaleX(1.0f);
-                zv1Var2.p1.getAvatarImageView().setScaleY(1.0f);
-                zv1Var2.p1.getAvatarImageView().setAlpha(1.0f);
-                v02 v02Var = zv1Var2.b1;
-                if (v02Var != null) {
-                    v02Var.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 1:
-                animator.removeAllListeners();
-                fc2 fc2Var = (fc2) obj3;
-                xa9 xa9Var = (xa9) obj2;
-                fc2Var.W(xa9Var.a);
-                View view = xa9Var.a;
-                if (view instanceof bd2) {
-                    bd2 bd2Var = (bd2) view;
-                    if (bd2Var.Bb) {
-                        bd2Var.Bb = false;
-                        bd2Var.setVisibility(0);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        cv1 cv1Var = this.d;
+        cv1Var.A0.invalidate();
+        if (i2 < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        int K0 = cv1Var.C0.K0();
+        vy6 vy6Var = null;
+        if (((i2 != 0 && cv1Var.Qa && recyclerView.getScrollState() == 2) || recyclerView.getScrollState() == 1) && cv1Var.b5 != 0) {
+            if (this.b && !cv1Var.c5) {
+                if (!cv1Var.A0.W1 && K0 != -1) {
+                    int M0 = cv1Var.C0.M0();
+                    y57 y57Var = null;
+                    while (true) {
+                        if (M0 >= K0) {
+                            View m = cv1Var.C0.m(M0);
+                            if (m instanceof ec2) {
+                                y57Var = ((ec2) m).getMessageObject();
+                            } else if (m instanceof fl1) {
+                                y57Var = ((fl1) m).getMessageObject();
+                            }
+                            if (y57Var != null && cv1Var.b5 == y57Var.e1()) {
+                                z4 = true;
+                                break;
+                            }
+                            M0--;
+                        } else {
+                            z4 = false;
+                            break;
+                        }
                     }
-                    n67 currentMessagesGroup = bd2Var.getCurrentMessagesGroup();
-                    if (currentMessagesGroup != null) {
-                        m67 m67Var = currentMessagesGroup.m;
-                        m67Var.n = 1.0f;
-                        m67Var.h = 0.0f;
-                        m67Var.f = 0.0f;
-                        m67Var.g = 0.0f;
-                        m67Var.e = 0.0f;
-                        m67Var.j = false;
+                    if (!z4 && y57Var != null && y57Var.e1() < cv1Var.b5) {
+                        cv1Var.b5 = 0;
                     }
                 }
-                if (fc2Var.z.remove(xa9Var)) {
-                    fc2Var.v(xa9Var);
-                    fc2Var.G();
-                    return;
-                }
-                return;
-            case 2:
-                rx4 rx4Var = (rx4) obj3;
-                rx4Var.d0 = null;
-                LinearLayout linearLayout = (LinearLayout) obj2;
-                rx4Var.f.removeView(linearLayout);
-                linearLayout.setTranslationX(0.0f);
-                linearLayout.setAlpha(1.0f);
-                LinearLayout linearLayout2 = (LinearLayout) obj;
-                linearLayout2.setTranslationX(0.0f);
-                linearLayout2.setTranslationY(0.0f);
-                linearLayout2.setAlpha(1.0f);
-                rx4Var.h.scrollTo(0, this.b);
-                rx4Var.E.set(rx4Var.f0);
-                rx4Var.requestLayout();
-                rx4Var.invalidate();
-                return;
-            case 3:
-                t06 t06Var = (t06) obj3;
-                t06Var.W0 = t06Var.X0;
-                t06Var.X0 = -1;
-                t06Var.V0.invalidate();
-                ViewGroup viewGroup = (ViewGroup) obj2;
-                if (viewGroup != null && ((ViewGroup) obj) != null) {
-                    viewGroup.setVisibility(8);
-                }
-                if (animator == t06Var.Z0) {
-                    t06Var.Z0 = null;
-                    return;
-                }
-                return;
-            default:
-                mz7 mz7Var = (mz7) obj3;
-                mz7Var.O0 = mz7Var.P0;
-                mz7Var.P0 = -1;
-                mz7Var.M0.invalidate();
-                ViewGroup viewGroup2 = (ViewGroup) obj2;
-                if (viewGroup2 != null && ((ViewGroup) obj) != null) {
-                    viewGroup2.setVisibility(8);
-                }
-                if (animator == mz7Var.R0) {
-                    mz7Var.R0 = null;
-                    return;
-                }
-                return;
+            } else {
+                cv1Var.b5 = 0;
+            }
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        ViewGroup viewGroup;
-        ViewGroup viewGroup2;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationStart(animator);
-                i = ((e) ((zv1) obj3)).currentAccount;
-                this.b = op7.f(i).p(null, this.b, true);
-                return;
-            case 1:
-                return;
-            case 2:
-            default:
-                super.onAnimationStart(animator);
-                return;
-            case 3:
-                t06 t06Var = (t06) obj2;
-                pz7 pz7Var = t06Var.b1;
-                if (((ViewGroup) obj) != null && (viewGroup = (ViewGroup) obj3) != null) {
-                    viewGroup.setVisibility(0);
-                }
-                if (this.b == 2) {
-                    t06Var.setTextWeightRange(t06Var.I0);
-                    return;
-                }
-                v11 currentBrush = t06Var.M0.getCurrentBrush();
-                if (!(currentBrush instanceof p11) && !(currentBrush instanceof r11)) {
-                    pz7Var.b(0.05f, 1.0f);
-                    return;
-                } else {
-                    pz7Var.b(0.4f, 1.75f);
-                    return;
-                }
-            case 4:
-                mz7 mz7Var = (mz7) obj2;
-                pz7 pz7Var2 = mz7Var.T0;
-                if (((ViewGroup) obj) != null && (viewGroup2 = (ViewGroup) obj3) != null) {
-                    viewGroup2.setVisibility(0);
-                }
-                if (this.b == 2) {
-                    mz7Var.setTextWeightRange(mz7Var.z0);
-                    return;
-                }
-                v11 currentBrush2 = mz7Var.E0.getCurrentBrush();
-                if (!(currentBrush2 instanceof p11) && !(currentBrush2 instanceof r11)) {
-                    pz7Var2.b(0.05f, 1.0f);
-                    return;
-                } else {
-                    pz7Var2.b(0.4f, 1.75f);
-                    return;
-                }
+        if (recyclerView.getScrollState() == 1) {
+            cv1Var.c5 = false;
+            if (!cv1Var.R4 && i2 != 0) {
+                cv1Var.R4 = true;
+            }
         }
-    }
-
-    public er1(FrameLayout frameLayout, ViewGroup viewGroup, ViewGroup viewGroup2, int i, byte b) {
-        this.a = b;
-        this.e = frameLayout;
-        this.c = viewGroup;
-        this.d = viewGroup2;
-        this.b = i;
-    }
-
-    public er1(zv1 zv1Var, zv1 zv1Var2, Runnable runnable) {
-        this.a = (byte) 0;
-        this.d = zv1Var;
-        this.c = zv1Var2;
-        this.e = runnable;
-    }
-
-    private final void a(Animator animator) {
+        if (i2 != 0) {
+            cv1Var.m1.getClass();
+            cv1Var.G7(true);
+            if (cv1Var.y3 && !cv1Var.u3) {
+                if (cv1Var.d8 != Integer.MAX_VALUE) {
+                    cv1Var.cb();
+                    cv1Var.Fd(false);
+                }
+                cv1Var.gc(true);
+            }
+        }
+        if (cv1Var.R7() && i2 != 0 && cv1Var.z3 && !cv1Var.u3) {
+            if (cv1Var.d8 != Integer.MAX_VALUE) {
+                cv1Var.cb();
+                cv1Var.Fd(false);
+            }
+            cv1Var.hc(true);
+        }
+        cv1Var.l5(true);
+        if (K0 != -1) {
+            cv1Var.D0.b();
+            if (K0 == 0 && cv1Var.W6[0]) {
+                if (i2 >= 0) {
+                    cv1Var.E9 = false;
+                    cv1Var.cd();
+                }
+            } else {
+                vy6[] vy6VarArr = cv1Var.y1.e;
+                if (1 < vy6VarArr.length) {
+                    vy6Var = vy6VarArr[1];
+                }
+                if (vy6Var != null && ((fm0) vy6Var.c).f) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                int i3 = this.c;
+                if (i2 > 0) {
+                    if (!z3) {
+                        float f = this.a + i2;
+                        this.a = f;
+                        if (f > i3) {
+                            this.a = 0.0f;
+                            cv1Var.E9 = true;
+                            cv1Var.cd();
+                            cv1Var.z1 = true;
+                        }
+                    }
+                } else if (cv1Var.z1 && z3) {
+                    float f2 = this.a + i2;
+                    this.a = f2;
+                    if (f2 < (-i3)) {
+                        cv1Var.E9 = false;
+                        cv1Var.cd();
+                        this.a = 0.0f;
+                    }
+                }
+            }
+        }
+        cv1Var.P7();
+        cv1Var.v9.F();
+        ArrayList arrayList = cv1Var.Va.G;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            if (!((bw3) arrayList.get(i4)).c) {
+                ((bw3) arrayList.get(i4)).b -= i2;
+            }
+        }
+        a79 a79Var = a79.B;
+        if (a79Var != null) {
+            a79Var.r -= i2;
+            if (i2 != 0) {
+                a79Var.u = true;
+            }
+        }
+        cv1Var.t5(false);
+        jh5 jh5Var = cv1Var.M1;
+        if (jh5Var != null) {
+            if (jh5Var.W) {
+                jh5Var.f(true);
+            } else if (!cv1Var.Lc) {
+                cv1Var.Kc = System.currentTimeMillis();
+                gl.r(new bp1(cv1Var, (byte) 5));
+                gl.e3(new bp1(cv1Var, (byte) 5), 2000L);
+            }
+        }
+        at1 at1Var = cv1Var.Q1;
+        if (at1Var != null && at1Var.W) {
+            at1Var.f(true);
+        }
+        jh5 jh5Var2 = cv1Var.O1;
+        if (jh5Var2 != null && jh5Var2.W) {
+            jh5Var2.f(true);
+        } else {
+            gl.r(new bp1(cv1Var, (byte) 6));
+            gl.e3(new bp1(cv1Var, (byte) 6), 2000L);
+        }
+        jh5 jh5Var3 = cv1Var.P1;
+        if (jh5Var3 != null) {
+            jh5Var3.f(true);
+        }
+        pr1 pr1Var = cv1Var.a0;
+        if (pr1Var != null) {
+            pr1Var.M0();
+        }
+        zxa zxaVar = cv1Var.md;
+        if (zxaVar != null) {
+            zxaVar.invalidate();
+        }
+        lv1 lv1Var = cv1Var.Gc;
+        if (lv1Var != null && lv1Var.b > 0) {
+            int childCount = lv1Var.a.getChildCount();
+            for (int i5 = 0; i5 < childCount; i5++) {
+                View childAt = lv1Var.a.getChildAt(i5);
+                if (childAt instanceof ec2) {
+                    z2 = lv1Var.a(((ec2) childAt).getMessageObject());
+                } else if (childAt instanceof fl1) {
+                    z2 = lv1Var.a(((fl1) childAt).getMessageObject());
+                } else {
+                    z2 = false;
+                }
+                if (z2) {
+                    return;
+                }
+            }
+            lv1Var.b(0, 0L);
+        }
     }
 }

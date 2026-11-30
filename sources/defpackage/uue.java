@@ -1,3 +1,5 @@
 package defpackage;
-public final class uue extends e7d {
+
+import java.util.RandomAccess;
+public abstract class uue extends cme implements m3f, RandomAccess {
 }

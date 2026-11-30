@@ -1,26 +1,32 @@
 package defpackage;
-public final class udd extends inf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public udd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class udd implements SuccessContinuation, cpe, OnFailureListener {
+    public static final udd a = new Object();
+
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
     @Override
-    public final Object get(int i) {
-        abf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = es9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
+        }
+        return Tasks.forResult(bundle);
     }
 }

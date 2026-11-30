@@ -1,325 +1,177 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.os.Handler;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class ge1 extends n47 implements View.OnKeyListener, PopupWindow.OnDismissListener {
-    public View E;
-    public View F;
-    public int G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public int K;
-    public boolean M;
-    public w47 N;
-    public ViewTreeObserver O;
-    public o47 P;
-    public boolean Q;
-    public final Context b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final Handler f;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final uq r = new uq(this, (byte) 2);
-    public final xd s = new xd(this, (byte) 5);
-    public final tp9 w = new tp9(this, (byte) 15);
-    public int x = 0;
-    public int y = 0;
-    public boolean L = false;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class ge1 extends Drawable {
+    public final byte a;
+    public float b;
+    public final Drawable c;
+    public final Object d;
 
-    public ge1(Context context, View view, int i, boolean z) {
-        this.b = context;
-        this.E = view;
-        this.d = i;
-        this.e = z;
-        WeakHashMap weakHashMap = lkc.a;
-        this.G = view.getLayoutDirection() != 1 ? 1 : 0;
-        Resources resources = context.getResources();
-        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
-        this.f = new Handler();
+    public ge1(Context context, int i) {
+        this.a = (byte) 2;
+        this.b = 0.75f;
+        this.c = b00.e(context, 2131231179);
+        enb enbVar = new enb(String.valueOf(i), 8.0f, gl.o1("fonts/num.otf"));
+        this.d = enbVar;
+        enbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final boolean a() {
-        ArrayList arrayList = this.n;
-        if (arrayList.size() <= 0 || !((fe1) arrayList.get(0)).a.P.isShowing()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean b(ahb ahbVar) {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            fe1 fe1Var = (fe1) obj;
-            if (ahbVar == fe1Var.b) {
-                fe1Var.a.c.requestFocus();
-                return true;
-            }
-        }
-        if (!ahbVar.hasVisibleItems()) {
-            return false;
-        }
-        l(ahbVar);
-        w47 w47Var = this.N;
-        if (w47Var != null) {
-            w47Var.x0(ahbVar);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final dt3 d() {
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return ((fe1) b10.g(1, arrayList)).a.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        if (size > 0) {
-            fe1[] fe1VarArr = (fe1[]) arrayList.toArray(new fe1[size]);
-            for (int i = size - 1; i >= 0; i--) {
-                fe1 fe1Var = fe1VarArr[i];
-                if (fe1Var.a.P.isShowing()) {
-                    fe1Var.a.dismiss();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void f(d47 d47Var, boolean z) {
-        int i;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 < size) {
-                if (d47Var == ((fe1) arrayList.get(i2)).b) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            int i3 = i2 + 1;
-            if (i3 < arrayList.size()) {
-                ((fe1) arrayList.get(i3)).b.c(false);
-            }
-            fe1 fe1Var = (fe1) arrayList.remove(i2);
-            d47 d47Var2 = fe1Var.b;
-            v47 v47Var = fe1Var.a;
-            nq nqVar = v47Var.P;
-            d47Var2.r(this);
-            if (this.Q) {
-                r47.b(nqVar, null);
-                nqVar.setAnimationStyle(0);
-            }
-            v47Var.dismiss();
-            int size2 = arrayList.size();
-            if (size2 > 0) {
-                this.G = ((fe1) arrayList.get(size2 - 1)).c;
-            } else {
-                View view = this.E;
-                WeakHashMap weakHashMap = lkc.a;
-                if (view.getLayoutDirection() == 1) {
-                    i = 0;
-                } else {
-                    i = 1;
-                }
-                this.G = i;
-            }
-            if (size2 == 0) {
-                dismiss();
-                w47 w47Var = this.N;
-                if (w47Var != null) {
-                    w47Var.f(d47Var, true);
-                }
-                ViewTreeObserver viewTreeObserver = this.O;
-                if (viewTreeObserver != null) {
-                    if (viewTreeObserver.isAlive()) {
-                        this.O.removeGlobalOnLayoutListener(this.r);
+    public final void draw(Canvas canvas) {
+        float min;
+        byte b = this.a;
+        Drawable drawable = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                he1 he1Var = (he1) obj;
+                int i = he1Var.e;
+                Matrix matrix = he1Var.i;
+                he1Var.f = getBounds().width();
+                RectF rectF = gl.P;
+                rectF.set(getBounds());
+                he1Var.a(this.b, canvas, rectF, null);
+                wib wibVar = (wib) drawable;
+                if (wibVar != null) {
+                    wibVar.c = he1Var.a;
+                    int i2 = he1Var.f;
+                    float f = (((i << 1) + i2) * he1Var.g) - i;
+                    int i3 = (int) (i2 * 0.5f);
+                    int width = getBounds().width();
+                    int height = getBounds().height();
+                    float f2 = width / wibVar.e;
+                    float f3 = height / wibVar.f;
+                    if (wibVar.s) {
+                        min = Math.max(f2, f3);
+                    } else {
+                        min = Math.min(f2, f3);
                     }
-                    this.O = null;
+                    matrix.reset();
+                    matrix.setScale(1.0f / min, 0.0f, i / 2.0f, 0.0f);
+                    matrix.setTranslate((f - wibVar.getBounds().left) - (i / min), 0.0f);
+                    he1Var.b.setLocalMatrix(matrix);
+                    int i4 = i3 / 2;
+                    wibVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
+                    wibVar.draw(canvas);
                 }
-                this.F.removeOnAttachStateChangeListener(this.s);
-                this.P.onDismiss();
-            } else if (z) {
-                ((fe1) arrayList.get(0)).b.c(false);
-            }
+                he1Var.o.invalidate();
+                return;
+            case 1:
+                float f4 = this.b;
+                canvas.drawRoundRect(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, f4, f4, (Paint) obj);
+                lr3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), gl.M(36.0f), gl.M(36.0f), 17);
+                drawable.draw(canvas);
+                return;
+            default:
+                Rect bounds = getBounds();
+                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+                drawable.setBounds(bounds);
+                drawable.draw(canvas);
+                ((enb) obj).c(bounds.centerX() - (((enb) obj).c / 2.0f), gl.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
+                canvas.restore();
+                return;
         }
     }
 
     @Override
-    public final void g() {
-        if (!a()) {
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            boolean z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u((d47) obj);
-            }
-            arrayList.clear();
-            View view = this.E;
-            this.F = view;
-            if (view != null) {
-                if (this.O == null) {
-                    z = true;
-                }
-                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                this.O = viewTreeObserver;
-                if (z) {
-                    viewTreeObserver.addOnGlobalLayoutListener(this.r);
-                }
-                this.F.addOnAttachStateChangeListener(this.s);
-            }
+    public final int getAlpha() {
+        switch (this.a) {
+            case 2:
+                return this.c.getAlpha();
+            default:
+                return super.getAlpha();
         }
     }
 
     @Override
-    public final void h(w47 w47Var) {
-        this.N = w47Var;
-    }
-
-    @Override
-    public final void j() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ListAdapter adapter = ((fe1) obj).a.c.getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-            }
-            ((a47) adapter).notifyDataSetChanged();
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return (int) (this.c.getIntrinsicHeight() * this.b);
+            default:
+                return super.getIntrinsicHeight();
         }
     }
 
     @Override
-    public final void l(d47 d47Var) {
-        d47Var.b(this, this.b);
-        if (a()) {
-            u(d47Var);
-        } else {
-            this.h.add(d47Var);
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return (int) (this.c.getIntrinsicWidth() * this.b);
+            default:
+                return super.getIntrinsicWidth();
         }
     }
 
     @Override
-    public final void n(View view) {
-        if (this.E != view) {
-            this.E = view;
-            int i = this.x;
-            WeakHashMap weakHashMap = lkc.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return -3;
+            default:
+                return -2;
         }
     }
 
     @Override
-    public final void o(boolean z) {
-        this.L = z;
-    }
-
-    @Override
-    public final void onDismiss() {
-        fe1 fe1Var;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                fe1Var = (fe1) arrayList.get(i);
-                if (!fe1Var.a.P.isShowing()) {
-                    break;
-                }
-                i++;
-            } else {
-                fe1Var = null;
-                break;
-            }
-        }
-        if (fe1Var != null) {
-            fe1Var.b.c(false);
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                he1 he1Var = (he1) this.d;
+                he1Var.a.setAlpha(i);
+                he1Var.c.setAlpha(i);
+                return;
+            case 1:
+                return;
+            default:
+                this.c.setAlpha(i);
+                return;
         }
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void p(int i) {
-        if (this.x != i) {
-            this.x = i;
-            View view = this.E;
-            WeakHashMap weakHashMap = lkc.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                this.c.setColorFilter(colorFilter);
+                return;
         }
     }
 
-    @Override
-    public final void q(int i) {
-        this.H = true;
-        this.J = i;
+    private final void a(int i) {
     }
 
-    @Override
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.P = (o47) onDismissListener;
+    private final void b(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final void s(boolean z) {
-        this.M = z;
+    private final void c(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final void t(int i) {
-        this.I = true;
-        this.K = i;
+    public ge1(he1 he1Var, wib wibVar) {
+        this.a = (byte) 0;
+        this.d = he1Var;
+        this.c = wibVar;
     }
 
-    public final void u(defpackage.d47 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge1.u(d47):void");
+    public ge1(Context context, float f) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.c = context.getResources().getDrawable(2131232156);
+        paint.setColor(pqb.p1(0.1552f, -16777216));
+        this.b = f;
     }
 }

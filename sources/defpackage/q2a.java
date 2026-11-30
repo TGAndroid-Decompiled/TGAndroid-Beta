@@ -1,38 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class q2a implements rfc {
+import android.content.Context;
+import android.view.View;
+public final class q2a extends View {
     public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
+    public final Integer b;
 
-    public q2a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+    public q2a(Context context, Integer num, byte b) {
+        super(context);
         this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+        this.b = num;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
+        Integer num = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
                 }
-                runnable.run();
                 return;
             default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
                 }
-                runnable.run();
                 return;
         }
     }

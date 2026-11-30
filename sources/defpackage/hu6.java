@@ -1,7 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.net.Uri;
 public final class hu6 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+    public Uri a;
+    public String b;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

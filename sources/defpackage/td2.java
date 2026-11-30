@@ -1,14 +1,8 @@
 package defpackage;
-public interface td2 {
-    void dismiss();
 
-    void l();
-
-    void m();
-
-    void n();
-
-    void r();
-
-    void t(int i);
+import android.content.DialogInterface;
+public final class td2 implements DialogInterface.OnClickListener {
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+    }
 }

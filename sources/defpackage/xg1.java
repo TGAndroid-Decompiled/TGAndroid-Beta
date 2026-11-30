@@ -1,148 +1,79 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
 public final class xg1 implements Runnable {
-    public final byte a;
-    public final Context b;
+    public final byte a = 0;
+    public final TLObject b;
+    public final TLRPC.TL_error c;
+    public final gfc d;
 
-    public xg1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public xg1(wza wzaVar, TLObject tLObject, TLRPC.TL_error tL_error, gfc gfcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = gfcVar;
     }
 
     @Override
     public final void run() {
-        Handler handler;
+        String str;
         byte b = this.a;
-        Context context = this.b;
+        gfc gfcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                m11.u(context, nd6.M0(2131752449, null));
-                return;
-            case 1:
-                brb.J(context, false);
-                return;
-            case 2:
-                new qf5(context).show();
-                return;
-            case 3:
-                mc5.k(context);
-                return;
-            case 4:
-                m11.u(context, nd6.M0(2131744591, null));
-                return;
-            case 5:
-                Activity W = hm.W(context);
-                if (W == null) {
-                    W = LaunchActivity.H1;
-                }
-                if (W != null && !W.isFinishing()) {
-                    W.moveTaskToBack(true);
+                if (tLObject != null) {
+                    gfcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     return;
                 }
-                return;
-            case 6:
-                if (Build.VERSION.SDK_INT >= 28) {
-                    handler = ex8.a(Looper.getMainLooper());
+                e Q = LaunchActivity.Q();
+                if (tL_error != null && Q != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                        String M0 = sc6.M0(2131689472, null);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = M0;
+                        HashMap hashMap = new HashMap();
+                        int i = pqb.L5;
+                        hashMap.put("info1", Integer.valueOf(pqb.w0(null, i, false)));
+                        hashMap.put("info2", Integer.valueOf(pqb.w0(null, i, false)));
+                        alertDialog$Builder.l(2131624110, 52, pqb.w0(null, i, false), hashMap);
+                        hdVar.X = true;
+                        hdVar.S = sc6.M0(2131752291, null);
+                        hdVar.U = sc6.M0(2131752407, null);
+                        b00.u(null, 2131751998, alertDialog$Builder, null);
+                    }
                 } else {
-                    handler = new Handler(Looper.getMainLooper());
+                    e31.Y().g0(tL_error, false);
                 }
-                handler.postDelayed(new xg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                return;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new xg1(context, (byte) 8));
-                return;
-            case 8:
-                dkd.b(context, new lc((byte) 1), dkd.a, false);
-                return;
-            case 9:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 10:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 11:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 12:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 13:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 14:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 15:
-                new qf5(context).show();
-                return;
-            case 16:
-                m11.u(context, nd6.M0(2131744591, null));
-                return;
-            case 17:
-                m11.u(context, nd6.M0(2131744591, null));
-                return;
-            case 18:
-                m11.u(context, nd6.M0(2131747429, null));
-                return;
-            case 19:
-                m11.u(context, nd6.M0(2131744644, null));
-                return;
-            case 20:
-                m11.u(context, nd6.M0(2131744591, null));
-                return;
-            case 21:
-                m11.u(context, nd6.M0(2131744669, null));
-                return;
-            case 22:
-                Activity W2 = hm.W(context);
-                if (W2 instanceof LaunchActivity) {
-                    ((LaunchActivity) W2).t0(new PremiumPreviewFragment(0, j66.m1(10)));
-                    return;
-                }
-                return;
-            case 23:
-                Activity W3 = hm.W(context);
-                if (W3 instanceof LaunchActivity) {
-                    ((LaunchActivity) W3).t0(new PremiumPreviewFragment(0, j66.m1(9)));
-                    return;
-                }
-                return;
-            case 24:
-                new qf5(context).show();
-                return;
-            case 25:
-                m11.w(context, nd6.M0(2131743817, null), false);
-                return;
-            case 26:
-                m11.w(context, nd6.M0(2131743817, null), false);
-                return;
-            case 27:
-                new auc(context.getApplicationContext(), 2131232836, 46, new kd((byte) 10));
-                return;
-            case 28:
-                m11.u(context, nd6.M0(2131742542, null));
+                gfcVar.a(null);
                 return;
             default:
-                z.d(context);
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    if (tL_error == null) {
+                        str = "NO_PAYMENT_FORM";
+                    } else {
+                        str = tL_error.text;
+                    }
+                    wza.c(str);
+                    gfcVar.a(null);
+                    return;
+                }
+                gfcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                 return;
         }
     }
 
-    public xg1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public xg1(TLObject tLObject, gfc gfcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = gfcVar;
+        this.c = tL_error;
     }
 }

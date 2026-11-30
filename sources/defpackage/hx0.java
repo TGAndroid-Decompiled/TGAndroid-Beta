@@ -1,139 +1,203 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Iterator;
-public final class hx0 implements yt3 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class hx0 extends FrameLayout {
+    public final fm a;
+    public final ImageView b;
+    public final ImageView c;
+    public final byte d;
+    public boolean e;
+    public boolean f;
 
-    public hx0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hx0(int i, kqb kqbVar, Context context) {
+        super(context);
+        int i2;
+        int i3;
+        this.f = false;
+        this.d = i;
+        if (i != 4) {
+            setBackgroundDrawable(pqb.K0(kqbVar, false));
+        }
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        nrb.s(imageView, pqb.J5, kqbVar, PorterDuff.Mode.MULTIPLY);
+        if (sc6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(imageView, que.e(56, 48, i2 | 16));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        nrb.s(imageView2, pqb.h7, kqbVar, PorterDuff.Mode.SRC_IN);
+        if (sc6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        addView(imageView2, que.e(56, 48, i3 | 16));
+        fm fmVar = new fm(context);
+        this.a = fmVar;
+        fmVar.setLines(1);
+        fmVar.setSingleLine(true);
+        fmVar.setGravity(1);
+        fmVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (i != 0 && i != 4) {
+            if (i == 1) {
+                fmVar.setGravity(17);
+                nrb.X(fmVar, pqb.j5, kqbVar);
+                fmVar.setTextSize(1, 14.0f);
+                fmVar.setTypeface(gl.o());
+                addView(fmVar, que.c(-1.0f, -1));
+                return;
+            } else if (i == 2) {
+                fmVar.setGravity(17);
+                nrb.X(fmVar, pqb.Ji, kqbVar);
+                fmVar.setTextSize(1, 14.0f);
+                fmVar.setTypeface(gl.o());
+                fmVar.setBackground(gqb.e(pqb.v0(pqb.Fi, kqbVar), 6.0f));
+                addView(fmVar, que.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                return;
+            } else {
+                return;
+            }
+        }
+        nrb.X(fmVar, pqb.j5, kqbVar);
+        fmVar.setTextSize(1, 16.0f);
+        addView(fmVar, que.e(-2, -2, (sc6.a0 ? 5 : 3) | 16));
+    }
+
+    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
+        float f;
+        float f2;
+        int M;
+        int i2;
+        float f3;
+        fm fmVar = this.a;
+        fmVar.setText(charSequence);
+        float f4 = 16.0f;
+        float f5 = 21.0f;
+        ImageView imageView = this.b;
+        if (i == 0 && drawable == null) {
+            imageView.setVisibility(4);
+            if (z) {
+                f3 = 21.0f;
+            } else {
+                f3 = 16.0f;
+            }
+            int M2 = gl.M(f3);
+            if (z) {
+                f4 = 21.0f;
+            }
+            fmVar.setPadding(M2, 0, gl.M(f4), 0);
+            return;
+        }
+        if (drawable != null) {
+            imageView.setImageDrawable(drawable);
+        } else {
+            imageView.setImageResource(i);
+        }
+        imageView.setVisibility(0);
+        boolean z2 = sc6.a0;
+        if (z) {
+            if (z2) {
+                f2 = 21.0f;
+            } else {
+                f2 = 72.0f;
+            }
+            int M3 = gl.M(f2);
+            if (sc6.a0) {
+                f5 = 72.0f;
+            }
+            fmVar.setPadding(M3, 0, gl.M(f5), 0);
+            if (sc6.a0) {
+                M = 0;
+            } else {
+                M = gl.M(5.0f);
+            }
+            if (sc6.a0) {
+                i2 = gl.M(5.0f);
+            } else {
+                i2 = 5;
+            }
+            imageView.setPadding(M, 0, i2, 0);
+            return;
+        }
+        if (z2) {
+            f = 16.0f;
+        } else {
+            f = 72.0f;
+        }
+        int M4 = gl.M(f);
+        if (sc6.a0) {
+            f4 = 72.0f;
+        }
+        fmVar.setPadding(M4, 0, gl.M(f4), 0);
+        imageView.setPadding(0, 0, 0, 0);
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public fm getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void a(qsa qsaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qo) obj).e();
-                return;
-            case 1:
-                v31 v31Var = (v31) obj;
-                if (v31Var.d == qsaVar) {
-                    v31Var.d = null;
-                    return;
-                }
-                return;
-            case 2:
-                k21 k21Var = (k21) obj;
-                if (!z) {
-                    k21Var.run();
-                    return;
-                }
-                return;
-            case 3:
-                nb1 nb1Var = (nb1) obj;
-                qsa qsaVar2 = nb1Var.F;
-                if (qsaVar2 != null) {
-                    qsaVar2.d();
-                    nb1Var.F = null;
-                    return;
-                }
-                return;
-            case 4:
-                i52 i52Var = (i52) obj;
-                i52Var.m0 = null;
-                i52Var.n0 = 1.0f;
-                i52Var.m0();
-                return;
-            case 5:
-                po7 po7Var = (po7) obj;
-                po7Var.a = f;
-                qo7 qo7Var = po7Var.d;
-                po7 po7Var2 = qo7Var.U;
-                if (!qo7Var.h) {
-                    qo7Var.y0();
-                    if (!po7Var2.b()) {
-                        Iterator it = qo7Var.V.values().iterator();
-                        while (it.hasNext()) {
-                            po7 po7Var3 = (po7) it.next();
-                            if (po7Var3.b()) {
-                                z2 = true;
-                            } else if (po7Var3.b == po7Var2.b) {
-                                it.remove();
-                            }
-                        }
-                        for (po7 po7Var4 : qo7Var.W.values()) {
-                            z2 |= po7Var4.b();
-                        }
-                        if (!z2) {
-                            Arrays.fill(qo7Var.X, (Object) null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 6:
-                f58 f58Var = (f58) obj;
-                if (qsaVar == f58Var.c) {
-                    f58Var.c = null;
-                    return;
-                }
-                return;
-            case 7:
-                ((df8) obj).E();
-                return;
-            case 8:
-                uaa uaaVar = (uaa) obj;
-                uaaVar.q = false;
-                uaaVar.dismiss();
-                return;
-            case 9:
-                vaa vaaVar = (vaa) obj;
-                vaaVar.s = false;
-                vaaVar.r = false;
-                if (!z) {
-                    qsaVar.d();
-                }
-                if (qsaVar == vaaVar.f) {
-                    vaaVar.f = null;
-                    return;
-                }
-                return;
-            case 10:
-                dha dhaVar = (dha) obj;
-                dhaVar.z1.setVisibility(8);
-                dhaVar.u2.setVisibility(8);
-                bha bhaVar = dhaVar.G1;
-                bhaVar.f = null;
-                bhaVar.f();
-                dhaVar.w2 = null;
-                dhaVar.H2 = false;
-                return;
-            case 11:
-                dha dhaVar2 = ((lga) obj).d;
-                dhaVar2.A1.setVisibility(8);
-                dhaVar2.B1.setVisibility(8);
-                dhaVar2.t2.setVisibility(8);
-                dhaVar2.w2 = null;
-                return;
-            case 12:
-                ((hha) obj).c.setTag(2131296665, null);
-                return;
-            case 13:
-                ((evc) obj).f(z, f);
-                return;
-            default:
-                jxc jxcVar = (jxc) obj;
-                jxcVar.b0 = null;
-                jxcVar.c0 = 1.0f;
-                jxcVar.G0();
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f) {
+            accessibilityNodeInfo.setSelected(true);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.d;
+        if (b == 2) {
+            i3 = 80;
+        } else {
+            i3 = 48;
+        }
+        if (b == 0) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(i3), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        this.e = z;
+        if (z) {
+            i = 2131231009;
+        } else {
+            i = 0;
+        }
+        this.c.setImageResource(i);
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setIconColor(int i) {
+        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

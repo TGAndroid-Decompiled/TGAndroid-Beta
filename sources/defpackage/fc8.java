@@ -1,103 +1,117 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
 import org.telegram.ui.PhotoViewer;
-public final class fc8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
+import org.telegram.ui.z;
+public final class fc8 implements gj, ed, mz7, no5, it7 {
+    public final PhotoViewer a;
 
-    public fc8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public fc8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float R1 = hm.R1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float R12 = hm.R1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float R13 = hm.R1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = R1;
-                cropAreaView.q0 = R12;
-                cropAreaView.r0 = R13;
-                cropAreaView.invalidate();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.D2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                re8 re8Var = photoViewer.M1;
-                if (re8Var != null) {
-                    re8Var.T0.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.e9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.e9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                re8 re8Var2 = photoViewer.M1;
-                if (re8Var2 != null && Math.abs(floatValue - re8Var2.N1) > 0.1f) {
-                    re8Var2.N1 = floatValue;
-                    re8Var2.x0(re8Var2.y0, re8Var2.z0, re8Var2.A0, re8Var2.D0, re8Var2.E0);
-                }
-                photoViewer.f0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.e9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public final i5d S(View view, i5d i5dVar) {
+        Drawable[] drawableArr = PhotoViewer.d9;
+        PhotoViewer photoViewer = this.a;
+        yb8 yb8Var = photoViewer.u4;
+        Rect rect = photoViewer.t2;
+        Rect rect2 = new Rect(rect);
+        lr5 I0 = gl.I0(i5dVar, false);
+        int i = i5dVar.a.f(647).d;
+        int i2 = I0.a;
+        int i3 = I0.b;
+        int i4 = I0.c;
+        rect.set(i2, i3, i4, i);
+        if (!rect2.equals(rect)) {
+            byte b = photoViewer.m4;
+            if (b == 1 || b == 3) {
+                ClippingImageView clippingImageView = photoViewer.i0;
+                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
+                photoViewer.j4[0][2] = photoViewer.i0.getTranslationX();
+            }
+            z zVar = photoViewer.h0;
+            if (zVar != null) {
+                zVar.requestLayout();
+            }
         }
+        View view2 = photoViewer.k0;
+        if (view2 != null) {
+            photoViewer.l0 = rect.bottom;
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+            int i5 = photoViewer.l0;
+            marginLayoutParams.height = i5;
+            marginLayoutParams.bottomMargin = (-i5) / 2;
+            photoViewer.k0.setLayoutParams(marginLayoutParams);
+        }
+        photoViewer.f0.setPadding(i2, 0, i4, 0);
+        if (photoViewer.G != null) {
+            gl.r(yb8Var);
+            if (photoViewer.e && photoViewer.m4 == 0) {
+                gl.e3(yb8Var, 200L);
+            }
+        }
+        return i5d.b;
+    }
+
+    @Override
+    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ef8 ef8Var;
+        int i;
+        Bitmap n;
+        boolean z4;
+        int i2;
+        Drawable[] drawableArr = PhotoViewer.d9;
+        PhotoViewer photoViewer = this.a;
+        if (imageReceiver == photoViewer.B4 && z && !z2) {
+            if (!photoViewer.s1 && ((photoViewer.t4 == 1 || (i2 = photoViewer.d2) == 1 || i2 == 11) && photoViewer.D1 != null && (n = imageReceiver.n()) != null)) {
+                ia8 ia8Var = photoViewer.D1;
+                int i3 = imageReceiver.V;
+                int i4 = photoViewer.d2;
+                if (i4 != 1 && i4 != 11) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                ia8Var.b(n, i3, z4, true, photoViewer.E1, null, null);
+            }
+            if (photoViewer.x4.getVisibility() == 0) {
+                photoViewer.f0.requestLayout();
+            }
+            photoViewer.M();
+        }
+        if (imageReceiver == photoViewer.B4 && z && (ef8Var = photoViewer.d) != null && ef8Var.J() && !photoViewer.j5 && (i = photoViewer.d2) != 1 && i != 11) {
+            if (!photoViewer.S5) {
+                photoViewer.T5 = true;
+            } else {
+                photoViewer.W1();
+            }
+        }
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        Drawable[] drawableArr = PhotoViewer.d9;
+        this.a.o2(0);
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        Drawable[] drawableArr = PhotoViewer.d9;
+        this.a.F1(z, i, i2, false, false, false);
+    }
+
+    @Override
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void z(int i, Drawable drawable) {
     }
 }

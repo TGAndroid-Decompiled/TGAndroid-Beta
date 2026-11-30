@@ -1,82 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class iea extends dbc {
-    static {
-        dbc.h(new dbc());
-    }
+import java.util.concurrent.atomic.AtomicReference;
+public final class iea extends oib implements ft4 {
+    public final byte a;
+    public boolean b;
+    public final kea c;
 
-    public static ebc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        ebc K = ebc.K(iea.class);
-        K.d = i;
-        K.k = i4;
-        K.m = charSequence;
-        K.n = charSequence2;
-        K.o = charSequence3;
-        K.C = (i3 << 32) | (i2 & 4294967295L);
-        return K;
+    public iea(kea keaVar, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
+        this.a = b;
+        this.c = keaVar;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = ebcVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        jea jeaVar = (jea) view;
-        int i4 = ebcVar.k;
-        CharSequence charSequence = ebcVar.m;
-        CharSequence charSequence2 = ebcVar.n;
-        CharSequence charSequence3 = ebcVar.o;
-        TextView textView = jeaVar.e;
-        TextView textView2 = jeaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        byte b = this.a;
+        kea keaVar = this.c;
+        switch (b) {
+            case 0:
+                return new iea(keaVar, ix2Var, (byte) 0);
+            default:
+                return new iea(keaVar, ix2Var, (byte) 1);
         }
-        jeaVar.n = z2;
-        FrameLayout frameLayout = jeaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = hm.L(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = hm.L(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        jeaVar.b.b(i2, i3);
-        jeaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        jeaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        jeaVar.setValue(charSequence3);
-        jeaVar.updateColors();
     }
 
     @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new jea(context, wqbVar);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        dy2 dy2Var = (dy2) obj;
+        ix2 ix2Var = (ix2) obj2;
+        switch (b) {
+            case 0:
+                return ((iea) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+            default:
+                return ((iea) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        kea keaVar = this.c;
+        ey2 ey2Var = ey2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        k0f.b(obj);
+                    } else {
+                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    k0f.b(obj);
+                    jn4 data = keaVar.b.getData();
+                    final AtomicReference atomicReference = keaVar.c;
+                    kn4 kn4Var = new kn4() {
+                        @Override
+                        public final Object c(Object obj2, ix2 ix2Var) {
+                            atomicReference.set((yba) obj2);
+                            return xbc.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof kn4) && (obj2 instanceof hea)) {
+                                return new fa(atomicReference).equals(new fa(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            int i;
+                            AtomicReference atomicReference2 = atomicReference;
+                            if (atomicReference2 != null) {
+                                i = atomicReference2.hashCode();
+                            } else {
+                                i = 0;
+                            }
+                            return ((((((((((AtomicReference.class.hashCode() + (i * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.k(kn4Var, this) == ey2Var) {
+                        return ey2Var;
+                    }
+                }
+                return xbc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        k0f.b(obj);
+                        return obj;
+                    }
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                k0f.b(obj);
+                jn4 data2 = keaVar.b.getData();
+                this.b = true;
+                Object a = npe.a(data2, this);
+                if (a == ey2Var) {
+                    return ey2Var;
+                }
+                return a;
+        }
     }
 }

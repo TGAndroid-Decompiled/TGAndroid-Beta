@@ -1,75 +1,17 @@
 package defpackage;
+public final class eee implements us7 {
+    public static final eee a = new Object();
 
-import android.content.Context;
-import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-public final class eee extends wi7 {
-    public ThickLanguageIdentifier d;
-    public final Context e;
-    public final vbd f;
-
-    public eee(Context context, vbd vbdVar) {
-        this.e = context;
-        this.f = vbdVar;
-        vbdVar.getClass();
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void b() {
-        hze.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
-        if (this.d == null) {
-            this.f.getClass();
-            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
-            this.d = thickLanguageIdentifier;
-            thickLanguageIdentifier.b();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void c() {
-        hze.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
-        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        if (thickLanguageIdentifier != null) {
-            thickLanguageIdentifier.c();
-            this.d = null;
-        }
-    }
-
-    public final String e(String str) {
-        String str2;
-        if (this.d == null) {
-            b();
-        }
-        if (!str.isEmpty()) {
-            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-            hze.h(thickLanguageIdentifier);
-            ArrayList a = thickLanguageIdentifier.a(str);
-            int size = a.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = a.get(i);
-                    i++;
-                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
-                    if (!"unknown".equals(identifiedLanguage.a)) {
-                        str2 = identifiedLanguage.a;
-                        break;
-                    }
-                } else {
-                    str2 = "";
-                    break;
-                }
-            }
-            if (str2.isEmpty()) {
-                return "und";
-            }
-            if ("iw".equals(str2)) {
-                return "he";
-            }
-            return str2;
-        }
-        return "und";
+        throw new ClassCastException();
     }
 }

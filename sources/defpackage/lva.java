@@ -3,28 +3,102 @@ package defpackage;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 public final class lva implements RequestDelegate {
     public final byte a;
-    public final sxa b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final kxa b;
 
-    public lva(sxa sxaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public lva(kxa kxaVar, byte b) {
         this.a = b;
-        this.b = sxaVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = kxaVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final kxa kxaVar = this.b;
+        switch (b) {
             case 0:
-                hm.c3(new rva(this.b, tLObject, this.c, this.d, tL_error));
+                kxaVar.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        kxa kxaVar2 = kxaVar;
+                        switch (b2) {
+                            case 0:
+                                vta vtaVar = kxaVar2.s3;
+                                kxaVar2.p3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    ce7.s1(kxaVar2.a).j4(paymentForm.users, false);
+                                    kxaVar2.q3 = paymentForm;
+                                    gl.r(vtaVar);
+                                    gl.d3(vtaVar);
+                                    return;
+                                }
+                                w21 Z = kxaVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                kxaVar2.p3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    ce7.s1(kxaVar2.a).j4(paymentForm2.users, false);
+                                    kxaVar2.q3 = paymentForm2;
+                                    kxaVar2.f2();
+                                    return;
+                                }
+                                w21 Z2 = kxaVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                hm.c3(new rva(this.b, tL_error, this.c, tLObject, this.d));
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        kxa kxaVar2 = kxaVar;
+                        switch (b2) {
+                            case 0:
+                                vta vtaVar = kxaVar2.s3;
+                                kxaVar2.p3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    ce7.s1(kxaVar2.a).j4(paymentForm.users, false);
+                                    kxaVar2.q3 = paymentForm;
+                                    gl.r(vtaVar);
+                                    gl.d3(vtaVar);
+                                    return;
+                                }
+                                w21 Z = kxaVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                kxaVar2.p3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    ce7.s1(kxaVar2.a).j4(paymentForm2.users, false);
+                                    kxaVar2.q3 = paymentForm2;
+                                    kxaVar2.f2();
+                                    return;
+                                }
+                                w21 Z2 = kxaVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

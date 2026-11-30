@@ -1,32 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class xhd implements Runnable {
-    public final byte a;
-    public final tid b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class xhd extends c4 {
+    public static final Parcelable.Creator<xhd> CREATOR = new zgd((byte) 7);
+    public final String a;
 
-    public xhd(tid tidVar, byte b) {
-        this.a = b;
-        this.b = tidVar;
+    public xhd(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xhd)) {
+            return false;
+        }
+        return txe.a(this.a, ((xhd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tid tidVar = this.b;
-        switch (b) {
-            case 0:
-                ufb ufbVar = tidVar.e;
-                iy6 iy6Var = (iy6) ufbVar.c;
-                if (iy6Var == null) {
-                    iy6Var = iy6.d((Context) ufbVar.b);
-                    ufbVar.c = iy6Var;
-                }
-                iy6Var.h(tidVar);
-                return;
-            default:
-                tidVar.n();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.s(parcel, r);
     }
 }

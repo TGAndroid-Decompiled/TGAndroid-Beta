@@ -1,100 +1,117 @@
 package defpackage;
-public final class t1a {
-    public static final t1a c;
-    public static final t1a d;
-    public static final t1a e;
-    public static final t1a f;
-    public final long a;
-    public final long b;
 
-    static {
-        t1a t1aVar = new t1a(0L, 0L);
-        c = t1aVar;
-        d = new t1a(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new t1a(Long.MAX_VALUE, 0L);
-        new t1a(0L, Long.MAX_VALUE);
-        f = t1aVar;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+public abstract class t1a extends y1a {
+    public final long d;
+    public final long e;
+    public final ArrayList f;
+    public final long g;
+    public final long h;
+    public final long i;
+
+    public t1a(v49 v49Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
+        super(v49Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+        this.f = arrayList;
+        this.i = j5;
+        this.g = j6;
+        this.h = j7;
     }
 
-    public t1a(long j, long j2) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
+    public final long c(long j, long j2) {
+        long e = e(j);
+        if (e != -1) {
+            return e;
         }
-        kze.f(z);
-        kze.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
+        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
     }
 
-    public final long a(long j, long j2, long j3) {
-        boolean z;
-        boolean z2;
-        long j4;
-        boolean z3;
-        long j5 = this.a;
-        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
-        long j6 = this.b;
-        if (i == 0 && j6 == 0) {
-            return j;
-        }
-        String str = ifc.a;
-        long j7 = j - j5;
-        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
-        boolean z4 = true;
-        if (i2 >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j7) >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z | z2) {
-            j4 = j7;
-        } else {
-            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
-        }
-        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
-            j4 = Long.MIN_VALUE;
-        }
-        long a = ifc.a(j, j6);
-        if (j4 <= j2 && j2 <= a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j4 > j3 || j3 > a) {
-            z4 = false;
-        }
-        if (z3) {
-            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
+    public final long d(long j, long j2) {
+        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
+        long j3 = this.d;
+        if (i == 0) {
+            long j4 = this.g;
+            if (j4 != -9223372036854775807L) {
+                return Math.max(j3, g((j2 - this.h) - j4, j));
             }
-        } else if (!z4) {
-            return j4;
         }
         return j3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public abstract long e(long j);
+
+    public final long f(long j, long j2) {
+        long j3 = this.b;
+        long j4 = this.d;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return (((w1a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
         }
-        if (obj != null && t1a.class == obj.getClass()) {
-            t1a t1aVar = (t1a) obj;
-            if (this.a == t1aVar.a && this.b == t1aVar.b) {
-                return true;
-            }
+        long e = e(j2);
+        if (e != -1 && j == (j4 + e) - 1) {
+            return j2 - h(j);
         }
-        return false;
+        return (this.e * 1000000) / j3;
     }
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+    public final long g(long j, long j2) {
+        long e = e(j2);
+        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
+        long j3 = this.d;
+        if (i != 0) {
+            if (this.f == null) {
+                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
+                if (j4 >= j3) {
+                    if (e == -1) {
+                        return j4;
+                    }
+                    return Math.min(j4, (j3 + e) - 1);
+                }
+            } else {
+                long j5 = (e + j3) - 1;
+                long j6 = j3;
+                while (j6 <= j5) {
+                    long j7 = ((j5 - j6) / 2) + j6;
+                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
+                    if (i2 < 0) {
+                        j6 = j7 + 1;
+                    } else if (i2 > 0) {
+                        j5 = j7 - 1;
+                    } else {
+                        return j7;
+                    }
+                }
+                if (j6 == j3) {
+                    return j6;
+                }
+                return j5;
+            }
+        }
+        return j3;
+    }
+
+    public final long h(long j) {
+        long j2;
+        ArrayList arrayList = this.f;
+        long j3 = j - this.d;
+        if (arrayList != null) {
+            j2 = ((w1a) arrayList.get((int) j3)).a - this.c;
+        } else {
+            j2 = j3 * this.e;
+        }
+        long j4 = j2;
+        String str = xec.a;
+        return xec.b0(j4, 1000000L, this.b, RoundingMode.DOWN);
+    }
+
+    public abstract v49 i(ce9 ce9Var, long j);
+
+    public boolean j() {
+        if (this.f != null) {
+            return true;
+        }
+        return false;
     }
 }

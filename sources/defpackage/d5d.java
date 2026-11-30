@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public abstract class d5d {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+import android.view.View;
+import android.view.WindowInsets;
+public class d5d extends c5d {
+    public static final i5d r;
 
-    public d5d(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = i5d.h(null, windowInsets);
     }
 
-    public long a() {
-        return this.d;
+    public d5d(i5d i5dVar, WindowInsets windowInsets) {
+        super(i5dVar, windowInsets);
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
-        }
-        return f;
+    @Override
+    public lr5 f(int i) {
+        return lr5.c(this.c.getInsets(g5d.a(i)));
     }
 
-    public int c() {
-        return this.a;
+    @Override
+    public lr5 g(int i) {
+        return lr5.c(this.c.getInsetsIgnoringVisibility(g5d.a(i)));
     }
 
-    public void d(float f) {
-        this.b = f;
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(g5d.a(i));
+    }
+
+    @Override
+    public final void d(View view) {
     }
 }

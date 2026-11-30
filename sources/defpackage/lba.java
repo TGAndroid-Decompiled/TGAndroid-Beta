@@ -1,10 +1,18 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public interface lba {
-    Object e();
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class lba implements View.OnClickListener {
+    public final TLRPC.TL_authorization a;
+    public final sba b;
 
-    void n(Object obj, rbc rbcVar);
+    public lba(sba sbaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = sbaVar;
+        this.a = tL_authorization;
+    }
 
-    Object p(FileInputStream fileInputStream);
+    @Override
+    public final void onClick(View view) {
+        this.b.E0(this.a.country);
+    }
 }

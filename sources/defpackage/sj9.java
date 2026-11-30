@@ -1,28 +1,30 @@
 package defpackage;
+public final class sj9 implements Runnable {
+    public final byte a;
+    public final xk9 b;
+    public final w99 c;
 
-import java.util.ArrayList;
-public final class sj9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final n27 h;
-    public final ArrayList i;
-    public final ArrayList j;
+    public sj9(xk9 xk9Var, w99 w99Var, byte b) {
+        this.a = b;
+        this.b = xk9Var;
+        this.c = w99Var;
+    }
 
-    public sj9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, n27 n27Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = n27Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        w99 w99Var = this.c;
+        xk9 xk9Var = this.b;
+        switch (b) {
+            case 0:
+                xk9Var.setItemAnimator(w99Var);
+                return;
+            case 1:
+                xk9Var.setItemAnimator(w99Var);
+                return;
+            default:
+                xk9Var.setItemAnimator(w99Var);
+                return;
+        }
     }
 }

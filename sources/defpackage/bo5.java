@@ -1,28 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class bo5 extends c4 {
-    public static final Parcelable.Creator<bo5> CREATOR = new q6e((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class bo5 implements Runnable {
+    public final byte a;
+    public final co5 b;
+    public final long c;
+    public final long d;
 
-    public bo5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public bo5(co5 co5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = co5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m1f.s(parcel, r);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                co5 co5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = co5Var.h.u;
+                String str = co5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                gl.d3(new bo5(co5Var, j, j2, (byte) 1));
+                return;
+            default:
+                vn5 vn5Var = this.b.a;
+                ep7.f(vn5Var.o).k(142, vn5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
+        }
     }
 }

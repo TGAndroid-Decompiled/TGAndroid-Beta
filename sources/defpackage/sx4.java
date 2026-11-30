@@ -1,43 +1,27 @@
 package defpackage;
-public final class sx4 implements Runnable {
-    public final byte a;
-    public final ay4 b;
 
-    public sx4(ay4 ay4Var, byte b) {
-        this.a = b;
-        this.b = ay4Var;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class sx4 extends sac {
+    public static final int b = 0;
+
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ay4 ay4Var = this.b;
-        switch (b) {
-            case 0:
-                d6d d6dVar = ay4Var.q1;
-                db2 db2Var = ay4Var.p1;
-                if (db2Var != null) {
-                    db2Var.d();
-                }
-                yx4 yx4Var = ay4Var.B1;
-                if (yx4Var != null) {
-                    yx4Var.setTranslationY(-d6dVar.d());
-                }
-                jo joVar = ay4Var.v1;
-                if (joVar != null) {
-                    joVar.setTranslationY(-d6dVar.d());
-                }
-                ay4Var.E0();
-                return;
-            case 1:
-                ay4Var.B1.performClick();
-                return;
-            case 2:
-                ay4Var.r1.r1();
-                return;
-            default:
-                ay4Var.dismiss();
-                return;
-        }
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        p5a p5aVar = (p5a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) tacVar.H;
+        p5aVar.h(chat.participants_count, chat);
+        p5aVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        p5a p5aVar = new p5a(context, false, false, kqbVar, false);
+        p5aVar.setCellBackgroundVisible(false);
+        return p5aVar;
     }
 }

@@ -1,40 +1,50 @@
 package defpackage;
+public abstract class hqd implements Cloneable {
+    public final jqd a;
+    public jqd b;
+    public boolean c = false;
 
-import java.util.Iterator;
-public final class hqd extends xnd {
-    public final transient qqd c;
-    public final transient kqd d;
-
-    public hqd(qqd qqdVar, kqd kqdVar) {
-        this.c = qqdVar;
-        this.d = kqdVar;
+    public hqd(jqd jqdVar) {
+        this.a = jqdVar;
+        this.b = (jqd) jqdVar.a(4);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public final void a(jqd jqdVar) {
+        b();
+        jqd jqdVar2 = this.b;
+        g1e g1eVar = g1e.c;
+        g1eVar.getClass();
+        g1eVar.a(jqdVar2.getClass()).d(jqdVar2, jqdVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            jqd jqdVar = (jqd) this.b.a(4);
+            jqd jqdVar2 = this.b;
+            g1e g1eVar = g1e.c;
+            g1eVar.getClass();
+            g1eVar.a(jqdVar.getClass()).d(jqdVar, jqdVar2);
+            this.b = jqdVar;
+            this.c = false;
         }
-        return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
+    public final jqd c() {
+        boolean z = this.c;
+        jqd jqdVar = this.b;
+        if (z) {
+            return jqdVar;
+        }
+        g1e g1eVar = g1e.c;
+        g1eVar.getClass();
+        g1eVar.a(jqdVar.getClass()).b(jqdVar);
+        this.c = true;
+        return this.b;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final end k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+    public final Object clone() {
+        hqd hqdVar = (hqd) this.a.a(5);
+        hqdVar.a(c());
+        return hqdVar;
     }
 }

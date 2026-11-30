@@ -1,44 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class qm1 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class qm1 implements Runnable {
     public final byte a;
-    public final zv1 b;
+    public final boolean[] b;
 
-    public qm1(zv1 zv1Var, byte b) {
+    public qm1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = zv1Var;
+        this.b = zArr;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        zv1 zv1Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                zv1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Uc();
+                zArr[0] = true;
                 return;
             case 1:
-                zv1Var.cb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.O7();
+                xm3[] xm3VarArr = DictationAsr.a;
+                zArr[0] = true;
                 return;
             case 2:
-                zv1Var.cb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.O7();
+                xm3[] xm3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
                 return;
             case 3:
-                zv1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Uc();
+                zArr[0] = true;
                 return;
-            default:
-                zv1Var.b9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nu1 nu1Var = zv1Var.m1;
-                if (nu1Var != null) {
-                    nu1Var.invalidate();
-                    zv1Var.A0.invalidate();
+            case 4:
+                zArr[0] = true;
+                return;
+            case 5:
+                zArr[0] = true;
+                return;
+            case 6:
+                zArr[0] = true;
+                return;
+            case 7:
+                zArr[0] = true;
+                return;
+            case 8:
+                if (!zArr[0]) {
+                    SharedPreferences e1 = ce7.e1();
+                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
                     return;
                 }
+                return;
+            default:
+                zArr[0] = true;
                 return;
         }
     }

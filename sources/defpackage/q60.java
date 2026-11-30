@@ -1,17 +1,19 @@
 package defpackage;
-public final class q60 implements et7 {
+public final class q60 implements us7 {
     public static final q60 a = new Object();
-    public static final vb4 b = vb4.c("arch");
-    public static final vb4 c = vb4.c("libraryName");
-    public static final vb4 d = vb4.c("buildId");
+    public static final ob4 b = ob4.c("platform");
+    public static final ob4 c = ob4.c("version");
+    public static final ob4 d = ob4.c("buildVersion");
+    public static final ob4 e = ob4.c("jailbroken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        g03 g03Var = (g03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((g90) g03Var).a);
-        g90 g90Var = (g90) g03Var;
-        ft7Var.a(c, g90Var.b);
-        ft7Var.a(d, g90Var.c);
+        i03 i03Var = (i03) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.e(b, ((m90) i03Var).a);
+        m90 m90Var = (m90) i03Var;
+        vs7Var.a(c, m90Var.b);
+        vs7Var.a(d, m90Var.c);
+        vs7Var.d(e, m90Var.d);
     }
 }

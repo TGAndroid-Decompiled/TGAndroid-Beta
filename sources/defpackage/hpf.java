@@ -1,94 +1,56 @@
 package defpackage;
-public abstract class hpf {
-    public static final njd a;
 
-    static {
-        if (fpf.e && fpf.d) {
-            int i = mlf.a;
-        }
-        a = new njd((byte) 4);
+import java.util.HashSet;
+import java.util.Iterator;
+public final class hpf {
+    public final od1 a;
+
+    public hpf(od1 od1Var) {
+        this.a = od1Var;
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    no5.f();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).a();
         }
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hpf.b(java.lang.String, byte[], int, int):int");
+    public final void b(int i) {
+        od1 od1Var = this.a;
+        od1.g(od1Var, i);
+        od1Var.d(i);
+        Iterator it = new HashSet(od1Var.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).b(i);
+        }
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).c();
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new gpf(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).d();
         }
-        if (i2 >= length) {
-            return i2;
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).e();
         }
-        w3d.i(i2 + 4294967296L);
-        return 0;
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).f();
+        }
     }
 }

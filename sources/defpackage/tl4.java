@@ -1,11 +1,8 @@
 package defpackage;
+public final class tl4 {
+    public float a;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class tl4 extends ImageView implements ul4 {
-    @Override
-    public void setInvert(float f) {
-        setColorFilter(new PorterDuffColorFilter(co2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+    public tl4(float f) {
+        this.a = f;
     }
 }

@@ -1,149 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class whc {
-    public final ap6 a;
-    public final bic b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public vjb k = vjb.a;
+import java.nio.ByteBuffer;
+public final class whc extends xc3 {
+    public final bic d;
 
-    public whc(Context context, ap6 ap6Var, long j) {
-        this.a = ap6Var;
-        this.c = (int) j;
-        this.b = new bic(context);
+    public whc(bic bicVar, Context context) {
+        super(context);
+        this.d = bicVar;
     }
 
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.rz0 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.whc.a(long, long, long, long, boolean, boolean, long, long, rz0):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
+    @Override
+    public final sa3 b(Context context) {
+        c30 c30Var = new c30(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.e = new float[0];
+        obj2.b = (byte) 3;
+        obj2.d = new float[513];
+        obj2.a = new float[1024];
+        obj2.c = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.h = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = (int[]) obj2.h;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
-            this.h = -9223372036854775807L;
-            return false;
+            i2 <<= 1;
+            i >>= 1;
         }
-    }
-
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
+        obj2.f = new float[1024];
+        obj2.g = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            ((float[]) obj2.f)[i4] = (float) Math.sin(d);
+            ((float[]) obj2.g)[i4] = (float) Math.cos(d);
         }
-        this.h = j;
-    }
-
-    public final void d() {
-        yhc yhcVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = ifc.T(SystemClock.elapsedRealtime());
-        bic bicVar = this.b;
-        bicVar.d = true;
-        bicVar.b();
-        if (!bicVar.b) {
-            DisplayManager displayManager = (DisplayManager) bicVar.a.getSystemService("display");
-            yhc yhcVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        yhcVar = new aic(choreographer, displayManager);
-                    } else {
-                        yhcVar = new yhc(choreographer, displayManager);
-                    }
-                    yhcVar2 = yhcVar;
-                } catch (RuntimeException e) {
-                    rid.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            bicVar.c = yhcVar2;
-            bicVar.b = true;
-        }
-        yhc yhcVar3 = bicVar.c;
-        if (yhcVar3 != null) {
-            yhcVar3.a();
-        }
-        bicVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    okb.c();
-                    return;
-                }
-            } else {
-                this.e = 0;
-            }
-        } else {
-            this.e = 1;
-        }
-        this.b.b();
-    }
-
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.l = z;
-        this.m = false;
-        bic bicVar = this.b;
-        if (bicVar.e != surface) {
-            bicVar.a();
-            bicVar.e = surface;
-            bicVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        kze.f(z);
-        if (f == this.j) {
-            return;
-        }
-        this.j = f;
-        bic bicVar = this.b;
-        bicVar.h = f;
-        bicVar.c(false);
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        c30Var.d = new vy6(new p20[]{new pmb(obj)});
+        return c30Var.b();
     }
 }

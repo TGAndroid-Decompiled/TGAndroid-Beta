@@ -1,6 +1,6 @@
 package defpackage;
-public final class vk1 {
-    public static final vk1 c = new vk1();
-    public final lt a = new lt();
-    public int b;
+public interface vk1 {
+    void a(float f, float f2, boolean z);
+
+    void invalidate();
 }

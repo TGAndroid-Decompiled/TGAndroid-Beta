@@ -1,131 +1,50 @@
 package defpackage;
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-public abstract class vrd extends mqd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient vrd w;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vrd extends r6d {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public vrd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static ytd E(Comparator comparator) {
-        if (ctd.b != comparator) {
-            dod dodVar = xpd.n;
-            return new ytd(otd.w, comparator);
+    public vrd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                return;
+            default:
+                this.c = taskCompletionSource;
+                return;
         }
-        return ytd.y;
     }
 
     @Override
-    public final vrd descendingSet() {
-        ytd ytdVar = this.w;
-        if (ytdVar == null) {
-            ytd ytdVar2 = (ytd) this;
-            Comparator reverseOrder = Collections.reverseOrder(ytdVar2.s);
-            if (ytdVar2.isEmpty()) {
-                ytdVar = E(reverseOrder);
-            } else {
-                ytdVar = new ytd(ytdVar2.x.y(), reverseOrder);
-            }
-            this.w = ytdVar;
-            ytdVar.w = this;
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                fod.b(parcel);
+                u2f.a((Status) fod.a(parcel, Status.CREATOR), (Location) fod.a(parcel, Location.CREATOR), taskCompletionSource);
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                te6 te6Var = (te6) fod.a(parcel, te6.CREATOR);
+                fod.b(parcel);
+                Status status = te6Var.a;
+                ?? obj = new Object();
+                obj.a = te6Var;
+                u2f.a(status, obj, taskCompletionSource);
+                return true;
         }
-        return ytdVar;
-    }
-
-    @Override
-    public final ytd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) <= 0) {
-            ytd ytdVar = (ytd) this;
-            ytd H = ytdVar.H(ytdVar.G(obj, z), ytdVar.x.size());
-            return H.H(0, H.F(obj2, z2));
-        }
-        vr8.c();
-        return null;
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    @Override
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(0, ytdVar.F(obj, false));
-    }
-
-    @Override
-    public abstract Object last();
-
-    @Override
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(ytdVar.G(obj, true), ytdVar.x.size());
-    }
-
-    @Override
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(0, ytdVar.F(obj, z));
-    }
-
-    @Override
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(ytdVar.G(obj, z), ytdVar.x.size());
     }
 }

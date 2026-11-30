@@ -1,153 +1,118 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class yl7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final fp0 d;
-    public boolean e;
-    public ValueAnimator f;
-    public boolean h;
-    public float n;
-    public ValueAnimator r;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
+public abstract class yl7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public hh2 c;
 
-    public yl7(Context context, cm0 cm0Var) {
-        super(context);
-        s1f.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        tgb tgbVar = new tgb();
-        tgbVar.a = cm0Var;
-        tgbVar.a();
-        tgbVar.g.setColor(-14670806);
-        tgbVar.invalidateSelf();
-        tgbVar.f = hm.L(1.0f);
-        frameLayout.setBackground(tgbVar);
-        addView(frameLayout, dve.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(brb.K(hm.L(40.0f), -13522392));
-        frameLayout.addView(view, dve.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        fp0 fp0Var = new fp0(context);
-        this.d = fp0Var;
-        addView(fp0Var, dve.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, dve.e(40, 40, 17));
-        b(false, false);
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(yl7.class.getName());
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        if (this.e == z && z2) {
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
+        }
+    }
+
+    public static wl7 b(int i, String str, String str2) {
+        String str3;
+        byte[] bArr;
+        sl7 sl7Var = new sl7(str);
+        if (str2 == null) {
+            return new wl7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str4 = "US-ASCII";
+        String str5 = sl7Var.b;
+        if (str5 == null) {
+            str3 = "US-ASCII";
+        } else {
+            str3 = str5;
+        }
+        try {
+            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
+                sl7Var = new sl7(str + "; charset=UTF-8");
+            }
+            String str6 = sl7Var.b;
+            if (str6 != null) {
+                str4 = str6;
+            }
+            bArr = str2.getBytes(str4);
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new wl7(i, sl7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else if (obj instanceof ServerSocket) {
+                    ((ServerSocket) obj).close();
+                } else {
+                    throw new IllegalArgumentException("Unknown object to close");
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+            }
+        }
+    }
+
+    public static boolean f(wl7 wl7Var) {
+        String str = wl7Var.b;
+        if (str != null) {
+            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public abstract wl7 d(ul7 ul7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        p6 p6Var = new p6(this);
+        Thread thread = new Thread(p6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!p6Var.b && ((IOException) p6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) p6Var.c;
+        if (iOException == null) {
             return;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        float f = 1.0f;
-        fp0 fp0Var = this.d;
-        if (!z2) {
-            if (z) {
-                f = 0.0f;
-            }
-            fp0Var.setAlpha(f);
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            fp0Var.setVisibility(i);
-        } else {
-            fp0Var.setVisibility(0);
-            float alpha = fp0Var.getAlpha();
-            if (z) {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new xl7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(r53.h);
-            this.f.start();
-        }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        boolean z3;
-        this.h = z;
-        int i = 2131232437;
-        ImageView imageView = this.c;
-        if (!z2) {
-            if (z) {
-                i = 2131232433;
-            }
-            hm.L3(imageView, i);
-        } else {
-            if (z) {
-                i = 2131232433;
-            }
-            imageView.setImageResource(i);
-        }
-        if (!z && this.e) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        c(z3, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.n = f;
-            View view = this.b;
-            view.setAlpha(1.0f - f);
-            view.setScaleX(1.0f - this.n);
-            view.setScaleY(1.0f - this.n);
-            this.c.setColorFilter(new PorterDuffColorFilter(co2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-            return;
-        }
-        float f2 = this.n;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new xl7(this, (byte) 1));
-        this.r.setInterpolator(r53.h);
-        this.r.setDuration(420L);
-        this.r.start();
+        throw iOException;
     }
 }

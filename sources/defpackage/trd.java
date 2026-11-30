@@ -1,87 +1,74 @@
 package defpackage;
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-public final class trd extends y8f {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+import java.util.List;
+import java.util.Map;
+public abstract class trd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
+    }
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
             }
-            try {
-                c = unsafe.objectFieldOffset(asd.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(asd.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(asd.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(urd.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(urd.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                okb.i(e2);
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
             }
-        } catch (PrivilegedActionException e3) {
-            okb.h("Could not initialize intrinsics", e3.getCause());
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                gqe gqeVar = gqe.c;
+                sb.append(waf.a(new gqe(((String) obj).getBytes(uve.a))));
+                sb.append('\"');
+            } else if (obj instanceof gqe) {
+                sb.append(": \"");
+                sb.append(waf.a((gqe) obj));
+                sb.append('\"');
+            } else if (obj instanceof bve) {
+                sb.append(" {");
+                c((bve) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj.toString());
+            }
         }
     }
 
-    @Override
-    public final mrd a(twd twdVar) {
-        mrd mrdVar;
-        mrd mrdVar2 = mrd.d;
-        do {
-            mrdVar = twdVar.b;
-            if (mrdVar2 == mrdVar) {
-                break;
-            }
-        } while (!e(twdVar, mrdVar, mrdVar2));
-        return mrdVar;
-    }
-
-    @Override
-    public final urd b(twd twdVar) {
-        urd urdVar;
-        urd urdVar2 = urd.c;
-        do {
-            urdVar = twdVar.c;
-            if (urdVar2 == urdVar) {
-                break;
-            }
-        } while (!g(twdVar, urdVar, urdVar2));
-        return urdVar;
-    }
-
-    @Override
-    public final void c(urd urdVar, urd urdVar2) {
-        a.putObject(urdVar, f, urdVar2);
-    }
-
-    @Override
-    public final void d(urd urdVar, Thread thread) {
-        a.putObject(urdVar, e, thread);
-    }
-
-    @Override
-    public final boolean e(twd twdVar, mrd mrdVar, mrd mrdVar2) {
-        return c9f.a(a, twdVar, b, mrdVar, mrdVar2);
-    }
-
-    @Override
-    public final boolean f(asd asdVar, Object obj, Object obj2) {
-        return c9f.a(a, asdVar, d, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(asd asdVar, urd urdVar, urd urdVar2) {
-        return c9f.a(a, asdVar, c, urdVar, urdVar2);
+    public static void c(defpackage.bve r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.trd.c(bve, java.lang.StringBuilder, int):void");
     }
 }

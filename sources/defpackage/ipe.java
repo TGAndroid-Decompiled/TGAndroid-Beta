@@ -1,17 +1,10 @@
 package defpackage;
-public final class ipe implements et7 {
-    public static final ipe a = new Object();
+public final class ipe extends r6d {
+    public final oje b;
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ipe(oje ojeVar) {
+        super((byte) 5, false);
+        this.b = ojeVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

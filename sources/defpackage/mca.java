@@ -1,63 +1,41 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.Locale;
+import java.util.UUID;
 public final class mca {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public final iub a;
+    public final mfc b;
 
-    static {
-        String str = ifc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public mca(iub iubVar, mfc mfcVar) {
+        iubVar.getClass();
+        mfcVar.getClass();
+        this.a = iubVar;
+        this.b = mfcVar;
     }
 
-    public mca(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public final fca a(fca fcaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = cgb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (fcaVar != null && (str2 = fcaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
-        kze.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
+        if (fcaVar != null) {
+            i = fcaVar.c + 1;
+        } else {
+            i = 0;
         }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mca)) {
-            return false;
-        }
-        mca mcaVar = (mca) obj;
-        if (this.a == mcaVar.a && Objects.equals(this.b, mcaVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public mca(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+        int i2 = i;
+        this.a.getClass();
+        return new fca(iub.a().b, lowerCase, str, i2);
     }
 }

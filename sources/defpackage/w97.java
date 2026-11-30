@@ -1,17 +1,35 @@
 package defpackage;
-public final class w97 implements Runnable {
-    public final byte a;
-    public final ye7 b;
-    public final long c;
 
-    public w97(ye7 ye7Var, long j, byte b) {
-        this.a = b;
-        this.b = ye7Var;
+import org.telegram.tgnet.RequestDelegate;
+public final class w97 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+
+    public w97(uza uzaVar, ce7 ce7Var, long j) {
+        this.a = (byte) 18;
+        this.d = uzaVar;
+        this.b = ce7Var;
         this.c = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w97.run():void");
+    public final void run(org.telegram.tgnet.TLObject r25, org.telegram.tgnet.TLRPC.TL_error r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w97.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public w97(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+    }
+
+    public w97(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
     }
 }

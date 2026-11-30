@@ -1,9 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public final class dz4 extends hd3 {
-    @Override
-    public final float A(View view) {
-        return 0.3f;
+public final class dz4 extends Exception {
+    public dz4(String str, rb9 rb9Var) {
+        super(str);
+        op5.q(rb9Var);
     }
 }

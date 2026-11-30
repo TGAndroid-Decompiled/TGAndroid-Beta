@@ -1,22 +1,59 @@
 package defpackage;
-public enum uxb extends szb {
+public enum uxb extends izb {
     public uxb() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("AttributeName", 34);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.o()) {
-            cxbVar.d(false);
-            xwb xwbVar = cxbVar.i;
-            char i = il1Var.i();
-            xwbVar.getClass();
-            xwbVar.y(String.valueOf(i));
-            cxbVar.h.append(il1Var.i());
-            cxbVar.a(szb.Q);
+    public final void c(swb swbVar, kk1 kk1Var) {
+        String h = kk1Var.h(izb.H0);
+        nwb nwbVar = swbVar.i;
+        String str = nwbVar.g;
+        if (str != null) {
+            h = str.concat(h);
+        }
+        nwbVar.g = h;
+        char d = kk1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        dxb dxbVar = izb.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        swbVar.c = izb.a0;
+                                        return;
+                                    case '>':
+                                        swbVar.k();
+                                        swbVar.c = dxbVar;
+                                        return;
+                                    default:
+                                        swbVar.i.u(d);
+                                        return;
+                                }
+                            }
+                        } else {
+                            swbVar.l(this);
+                            swbVar.c = dxbVar;
+                            return;
+                        }
+                    } else {
+                        swbVar.c = izb.f0;
+                        return;
+                    }
+                }
+                swbVar.m(this);
+                swbVar.i.u(d);
+                return;
+            }
+            swbVar.c = izb.Z;
             return;
         }
-        cxbVar.h("</");
-        cxbVar.c = szb.L;
+        swbVar.m(this);
+        swbVar.i.u((char) 65533);
     }
 }

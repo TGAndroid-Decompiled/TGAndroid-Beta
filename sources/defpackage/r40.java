@@ -1,48 +1,71 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class r40 {
-    public final np4 a;
-    public final gq5 b;
-    public final cvb c;
-    public final s17 d;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class r40 extends BiometricPrompt$AuthenticationCallback {
+    public final u40 a;
 
-    public r40(nba nbaVar) {
-        this.a = (np4) nbaVar.a;
-        this.b = (gq5) nbaVar.b;
-        this.c = (cvb) nbaVar.c;
-        this.d = (s17) nbaVar.d;
+    public r40(u40 u40Var) {
+        this.a = u40Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof r40) {
-                r40 r40Var = (r40) obj;
-                if (this.a.equals(r40Var.a) && Objects.equals(this.b, r40Var.b) && this.c.equals(r40Var.c) && Objects.equals(this.d, r40Var.d)) {
-                    return true;
-                }
-                return false;
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((kj0) this.a).a;
+        if (weakReference.get() != null && ((mj0) weakReference.get()).l) {
+            mj0 mj0Var = (mj0) weakReference.get();
+            al7 al7Var = mj0Var.s;
+            if (al7Var == null) {
+                al7Var = new al7();
+                mj0Var.s = al7Var;
             }
-            return false;
+            mj0.f(al7Var, Boolean.TRUE);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 961;
-        int i = 0;
-        gq5 gq5Var = this.b;
-        if (gq5Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = gq5Var.hashCode();
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        hj0 hj0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = r43.d(cryptoObject);
+            if (d != null) {
+                hj0Var = new hj0(d);
+            } else {
+                Signature f = r43.f(cryptoObject);
+                if (f != null) {
+                    hj0Var = new hj0(f);
+                } else {
+                    Mac e = r43.e(cryptoObject);
+                    if (e != null) {
+                        hj0Var = new hj0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = s43.b(cryptoObject)) != null) {
+                        hj0Var = new hj0(b);
+                    }
+                }
+            }
         }
-        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
-        s17 s17Var = this.d;
-        if (s17Var != null) {
-            i = s17Var.hashCode();
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = t40.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
         }
-        return hashCode3 + i;
+        this.a.b(new gj0(hj0Var, i2));
+    }
+
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
     }
 }

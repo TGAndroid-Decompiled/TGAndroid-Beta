@@ -1,18 +1,66 @@
 package defpackage;
-public interface dz0 {
-    void a(boolean z);
 
-    void b(boolean z);
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public abstract class dz0 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final cz0 d;
 
-    xy0 c();
+    public dz0(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, que.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        cz0 cz0Var = new cz0(context, true, null, (byte) 0);
+        this.d = cz0Var;
+        cz0Var.setReportChanges(true);
+        cz0Var.setDelegate(new wj6(this, (byte) 12));
+        cz0Var.setImportantForAccessibility(2);
+        addView(cz0Var, que.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, que.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(2131232083);
+        imageView2.setImageResource(2131232082);
+        this.a = (byte) 48;
+    }
 
-    ez0 mo21d();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = pqb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        nrb.s(this.b, i, null, mode);
+        nrb.s(this.c, i, null, mode);
+    }
 
-    int e(int i);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
 
-    boolean h();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.a), 1073741824));
+    }
 
-    boolean k(sy0 sy0Var);
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
+        }
+        return true;
+    }
 
-    void release();
+    public void setProgress(float f) {
+        this.d.setProgress(f);
+    }
 }

@@ -1,131 +1,163 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class qhd extends old {
-    public final byte r;
-    public final nc9 s;
-    public final Object t;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public abstract class qhd extends ngd implements List, RandomAccess {
+    public static final ahd f = new ahd(ild.r, 0);
 
-    public qhd(nc9 nc9Var, int[] iArr) {
-        super(nc9Var, true);
-        this.r = (byte) 0;
-        this.s = nc9Var;
-        this.t = iArr;
+    public static ild m(int i, Object[] objArr) {
+        if (i == 0) {
+            return ild.r;
+        }
+        return new ild(i, objArr);
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        Object obj = this.t;
-        nc9 nc9Var = this.s;
-        switch (b) {
-            case 0:
-                ahd ahdVar = nc9Var.c;
-                hhd o = o();
-                int[] iArr = (int[]) obj;
-                ahdVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = ahdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put("type", "QUEUE_GET_ITEMS");
-                    jSONObject.put("mediaSessionId", ahdVar.p());
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i : iArr) {
-                        jSONArray.put(i);
-                    }
-                    jSONObject.put("itemIds", jSONArray);
-                } catch (JSONException unused) {
-                }
-                ahdVar.n(l, jSONObject.toString());
-                ahdVar.s.a(l, o);
-                return;
-            case 1:
-                ahd ahdVar2 = nc9Var.c;
-                hhd o2 = o();
-                iv6 iv6Var = (iv6) obj;
-                ahdVar2.getClass();
-                MediaInfo mediaInfo = iv6Var.a;
-                bw6 bw6Var = iv6Var.b;
-                if (mediaInfo == null && bw6Var == null) {
-                    no5.i("MediaInfo and MediaQueueData should not be both null");
-                    return;
-                }
-                long[] jArr = iv6Var.f;
-                JSONObject jSONObject2 = new JSONObject();
-                try {
-                    MediaInfo mediaInfo2 = iv6Var.a;
-                    if (mediaInfo2 != null) {
-                        jSONObject2.put("media", mediaInfo2.b());
-                    }
-                    if (bw6Var != null) {
-                        jSONObject2.put("queueData", bw6Var.b());
-                    }
-                    jSONObject2.putOpt("autoplay", iv6Var.c);
-                    long j = iv6Var.d;
-                    if (j != -1) {
-                        Pattern pattern = re1.a;
-                        jSONObject2.put("currentTime", j / 1000.0d);
-                    }
-                    jSONObject2.put("playbackRate", iv6Var.e);
-                    jSONObject2.putOpt("credentials", iv6Var.r);
-                    jSONObject2.putOpt("credentialsType", iv6Var.s);
-                    jSONObject2.putOpt("atvCredentials", iv6Var.w);
-                    jSONObject2.putOpt("atvCredentialsType", iv6Var.x);
-                    if (jArr != null) {
-                        JSONArray jSONArray2 = new JSONArray();
-                        for (int i2 = 0; i2 < jArr.length; i2++) {
-                            jSONArray2.put(i2, jArr[i2]);
-                        }
-                        jSONObject2.put("activeTrackIds", jSONArray2);
-                    }
-                    jSONObject2.putOpt("customData", iv6Var.n);
-                    jSONObject2.put("requestId", iv6Var.y);
-                } catch (JSONException e) {
-                    hg6 hg6Var = iv6.E;
-                    Log.e(hg6Var.a, hg6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
-                    jSONObject2 = new JSONObject();
-                }
-                long l2 = ahdVar2.l();
-                try {
-                    jSONObject2.put("requestId", l2);
-                    jSONObject2.put("type", "LOAD");
-                } catch (JSONException unused2) {
-                }
-                ahdVar2.n(l2, jSONObject2.toString());
-                ahdVar2.j.a(l2, o2);
-                return;
-            default:
-                ahd ahdVar3 = nc9Var.c;
-                hhd o3 = o();
-                ahdVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = ahdVar3.l();
-                long j2 = ((py6) obj).a;
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put("type", "SEEK");
-                    jSONObject3.put("mediaSessionId", ahdVar3.p());
-                    Pattern pattern2 = re1.a;
-                    jSONObject3.put("currentTime", j2 / 1000.0d);
-                } catch (JSONException unused3) {
-                }
-                ahdVar3.n(l3, jSONObject3.toString());
-                ahdVar3.g = Long.valueOf(j2);
-                ahdVar3.m.a(l3, new nmb(ahdVar3, o3, (byte) 10));
-                return;
-        }
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public qhd(nc9 nc9Var, Object obj, byte b) {
-        super(nc9Var, false);
-        this.r = b;
-        this.s = nc9Var;
-        this.t = obj;
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (c9f.a(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    ahd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!c9f.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public qhd subList(int i, int i2) {
+        caf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return ild.r;
+        }
+        return new ohd(this, i, i3);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final ahd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return f;
+            }
+            return new ahd(this, i);
+        }
+        bv3.g(caf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

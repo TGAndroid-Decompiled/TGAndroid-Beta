@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.view.View;
 import java.io.Serializable;
-public final class sl8 implements fe, pfc {
-    public final byte a;
-    public final ul8 b;
+import java.util.List;
+public final class sl8 implements rl8, Serializable {
+    public final List a;
 
-    public sl8(ul8 ul8Var, byte b) {
-        this.a = b;
-        this.b = ul8Var;
+    public sl8(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((ebc) obj).d == 1) {
-            xnb xnbVar = (xnb) view;
-            boolean z = !xnbVar.e.h;
-            ul8 ul8Var = this.b;
-            ul8Var.n = z;
-            xnbVar.setChecked(z);
-            ul8Var.d.g3.O(true);
-            ul8Var.Z(true);
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i < list.size()) {
+                if (!((rl8) list.get(i)).apply(obj)) {
+                    return false;
+                }
+                i++;
+            } else {
+                return true;
+            }
         }
     }
 
-    @Override
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        ul8 ul8Var = this.b;
-        switch (b) {
-            case 0:
-                ul8Var.d0();
-                return;
-            default:
-                ul8Var.finishFragment();
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof sl8) {
+            return this.a.equals(((sl8) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

@@ -1,61 +1,76 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class co5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.net.HttpURLConnection;
+import org.telegram.messenger.Utilities;
+public final class co5 extends AsyncTask {
+    public final vn5 a;
+    public RandomAccessFile b;
+    public long c;
+    public long d;
+    public boolean e;
+    public final String f;
+    public HttpURLConnection g;
+    public final ho5 h;
 
-    public co5(float f, int i, String str, String str2) {
-        int i2 = eke.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
+    public co5(ho5 ho5Var, vn5 vn5Var, String str) {
+        this.h = ho5Var;
+        this.e = true;
+        this.a = vn5Var;
+        this.c = 0L;
+        this.f = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.d;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
         }
-        if (!(obj instanceof co5)) {
-            return false;
-        }
-        co5 co5Var = (co5) obj;
-        if (fye.a(this.a, co5Var.a) && Float.compare(this.b, co5Var.b) == 0 && this.c == co5Var.c && fye.a(this.d, co5Var.d)) {
-            return true;
-        }
-        return false;
+        this.d = elapsedRealtime;
+        Utilities.d.c(new bo5(this, j, j2, (byte) 0));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.co5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public final String toString() {
-        dvd dvdVar = new dvd(co5.class.getSimpleName(), (byte) 0);
-        gq9 gq9Var = new gq9((byte) 27, false);
-        ((gq9) dvdVar.d).d = gq9Var;
-        dvdVar.d = gq9Var;
-        gq9Var.c = this.a;
-        gq9Var.b = "text";
-        String valueOf = String.valueOf(this.b);
-        gq9 gq9Var2 = new gq9((byte) 27, false);
-        ((gq9) dvdVar.d).d = gq9Var2;
-        dvdVar.d = gq9Var2;
-        gq9Var2.c = valueOf;
-        gq9Var2.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        gq9 gq9Var3 = new gq9((byte) 27, false);
-        ((gq9) dvdVar.d).d = gq9Var3;
-        gq9Var3.c = valueOf2;
-        gq9Var3.b = "index";
-        gq9 gq9Var4 = new gq9((byte) 27, false);
-        gq9Var3.d = gq9Var4;
-        dvdVar.d = gq9Var4;
-        gq9Var4.c = this.d;
-        gq9Var4.b = "mid";
-        return dvdVar.toString();
+    @Override
+    public final void onCancelled() {
+        this.h.s.d(new zn5(this, (byte) 0), this.a.a ? 1L : 0L);
+        Utilities.d.c(new zn5(this, (byte) 1));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Boolean bool = (Boolean) obj;
+        if (!bool.booleanValue() && this.e) {
+            ho5 ho5Var = this.h;
+            String str = this.a.e;
+            ThreadLocal threadLocal = ho5.I;
+            ho5Var.s.c(new ln5(ho5Var, str, (byte) 0));
+        } else {
+            ho5 ho5Var2 = this.h;
+            vn5 vn5Var = this.a;
+            String str2 = vn5Var.e;
+            File file = vn5Var.p;
+            ThreadLocal threadLocal2 = ho5.I;
+            ho5Var2.s.c(new jv2((byte) 1, 0, file, ho5Var2, str2));
+        }
+        Utilities.d.c(new ao5(this, bool, (byte) 0));
+        this.h.s.d(new zn5(this, (byte) 2), this.a.a ? 1L : 0L);
+    }
+
+    public co5(ho5 ho5Var, vn5 vn5Var, long j) {
+        this.h = ho5Var;
+        this.e = true;
+        this.a = vn5Var;
+        this.c = j;
     }
 }

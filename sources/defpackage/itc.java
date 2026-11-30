@@ -1,12 +1,24 @@
 package defpackage;
+public final class itc implements Runnable {
+    public final byte a;
+    public final jtc b;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class itc {
-    public final TL_wallet.nftItem a;
-    public final ytc b;
+    public itc(jtc jtcVar, byte b) {
+        this.a = b;
+        this.b = jtcVar;
+    }
 
-    public itc(ytc ytcVar, TL_wallet.nftItem nftitem) {
-        this.b = ytcVar;
-        this.a = nftitem;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jtc jtcVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new itc(jtcVar, (byte) 1));
+                return;
+            default:
+                jtcVar.a();
+                return;
+        }
     }
 }

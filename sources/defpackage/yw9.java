@@ -1,20 +1,21 @@
 package defpackage;
-public interface yw9 {
-    bw4 a();
 
-    void b(Object obj, Object obj2);
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+public final class yw9 implements zw9 {
+    public final ScrollFeedbackProvider a;
 
-    void c(Object obj);
+    public yw9(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
 
-    boolean d(Object obj);
+    @Override
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
 
-    boolean e(bw4 bw4Var, bw4 bw4Var2);
-
-    int f(bw4 bw4Var);
-
-    void g(Object obj, jcd jcdVar);
-
-    int h(bw4 bw4Var);
-
-    void i(Object obj, cg0 cg0Var, y84 y84Var);
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
+    }
 }

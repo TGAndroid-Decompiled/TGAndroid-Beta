@@ -1,44 +1,55 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class k92 extends LinearLayout {
-    public final wqb a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class k92 extends hnb {
+    public final byte a0 = 0;
 
-    public k92(android.app.Activity r24, android.view.View r25, int r26, defpackage.wqb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k92.<init>(android.app.Activity, android.view.View, int, wqb):void");
+    public k92(cu8 cu8Var, Context context, kqb kqbVar) {
+        super(18, kqbVar, context, false, false);
     }
 
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
+    @Override
+    public final int e(int i) {
+        switch (this.a0) {
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                return i;
+            default:
+                return i;
         }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 < arrayList2.size()) {
-                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(brb.v0(brb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
-                i2++;
-            } else {
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.a0) {
+            case 0:
+                if (sc6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = gl.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (sc6.a0) {
+                    i = gl.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
                 return;
-            }
+            default:
+                super.onDraw(canvas);
+                return;
         }
+    }
+
+    public k92(Context context) {
+        super(context);
     }
 }

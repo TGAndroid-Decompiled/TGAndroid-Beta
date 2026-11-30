@@ -1,48 +1,32 @@
 package defpackage;
 
-import java.util.List;
-public final class x53 implements ihb {
-    public static final d61 c = new d61(new p41((byte) 3), vm7.b);
-    public final kq5 a;
-    public final long[] b;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class x53 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public x53(defpackage.bc9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x53.<init>(bc9):void");
+    static {
+        String str = xec.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override
-    public final int b(long j) {
-        int b = ifc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
-        return -1;
-    }
-
-    @Override
-    public final long i(int i) {
-        boolean z;
-        if (i < this.a.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        kze.f(z);
-        return this.b[i];
-    }
-
-    @Override
-    public final List m(long j) {
-        int f = ifc.f(this.b, j, false);
-        if (f == -1) {
-            iq5 iq5Var = kq5.b;
-            return bc9.e;
-        }
-        return (kq5) this.a.get(f);
-    }
-
-    @Override
-    public final int q() {
-        return this.a.size();
+        return bundle2;
     }
 }

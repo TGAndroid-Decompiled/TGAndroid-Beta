@@ -1,49 +1,22 @@
 package defpackage;
-public final class fk7 implements wh7 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public fk7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.io.FileOutputStream;
+public final class fk7 extends jx2 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final pde d;
+    public int e;
+
+    public fk7(pde pdeVar, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = pdeVar;
     }
 
     @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fk7)) {
-            return false;
-        }
-        fk7 fk7Var = (fk7) obj;
-        if (this.a == fk7Var.a && this.b == fk7Var.b && this.c == fk7Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = dwe.b(this.b);
-        return dwe.b(this.c) + ((b + ((dwe.b(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    @Override
-    public final void b(jv6 jv6Var) {
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.h(null, this);
     }
 }

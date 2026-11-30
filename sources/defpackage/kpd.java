@@ -1,58 +1,38 @@
 package defpackage;
-public final class kpd extends xpd {
-    public final transient xpd r;
+public abstract class kpd {
+    public static final int[] a;
+    public static final int[] b;
 
-    public kpd(xpd xpdVar) {
-        super((byte) 4);
-        this.r = xpdVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        xpd xpdVar = this.r;
-        m8f.a(i, xpdVar.size());
-        return xpdVar.get((xpdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        xpd xpdVar = this.r;
-        int lastIndexOf = xpdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    static {
+        int[] iArr = new int[usd.values().length];
+        b = iArr;
+        try {
+            iArr[usd.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return (xpdVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        xpd xpdVar = this.r;
-        int indexOf = xpdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+        try {
+            b[usd.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return (xpdVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final xpd y() {
-        return this.r;
-    }
-
-    @Override
-    public final xpd subList(int i, int i2) {
-        xpd xpdVar = this.r;
-        m8f.b(i, i2, xpdVar.size());
-        return xpdVar.subList(xpdVar.size() - i2, xpdVar.size() - i).y();
+        try {
+            int[] iArr2 = b;
+            usd usdVar = usd.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[km8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

@@ -1,76 +1,98 @@
 package defpackage;
 
-import android.accounts.Account;
 import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
-public final class wdd extends w15 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class wdd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final uq9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile fdd e = null;
 
-    public wdd(int i, c25 c25Var, d25 d25Var, q0c q0cVar, Context context, Looper looper) {
-        super(4, c25Var, d25Var, q0cVar, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
-    }
-
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+    public wdd(uq9 uq9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) uq9Var.b) != null) {
+            this.a = uq9Var;
+            String valueOf = String.valueOf((String) uq9Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) uq9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
         }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
+        kr5.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        if (queryLocalInterface instanceof vkf) {
-            return (vkf) queryLocalInterface;
+    }
+
+    public static Object c(wfd wfdVar) {
+        try {
+            return wfdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return wfdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
         }
-        return new vkf(iBinder);
     }
 
-    @Override
-    public final da4[] f() {
-        return fsd.b;
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (gye.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
     }
 
-    @Override
-    public final int i() {
-        return 12600000;
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wdd.a():java.lang.Object");
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
-    }
+    public abstract Object d(String str);
 }

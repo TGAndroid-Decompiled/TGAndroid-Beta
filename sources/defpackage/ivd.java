@@ -1,39 +1,18 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ivd implements Parcelable {
-    public static final Parcelable.Creator<ivd> CREATOR = new lhd((byte) 17);
-    public final Messenger a;
-
-    public ivd(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((ivd) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
+import android.util.Base64;
+public abstract class ivd {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        return false;
+        return Base64.decode(str, 11);
     }
 
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return Base64.encodeToString(bArr, 11);
     }
 }

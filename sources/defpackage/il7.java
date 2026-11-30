@@ -1,22 +1,61 @@
 package defpackage;
 
-import android.os.FileObserver;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class il7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
+import java.util.Arrays;
+public final class il7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public il7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public il7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[131];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    @Override
-    public final void onEvent(int i, String str) {
-        for (ws4 ws4Var : this.a) {
-            ws4Var.invoke(str);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.b) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.d;
+        int length = bArr2.length;
+        int i4 = this.e + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.d = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.e, i3);
+        this.e += i3;
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        boolean z = true;
+        yye.p(!this.b);
+        if (i != this.a) {
+            z = false;
+        }
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
         }
     }
 }

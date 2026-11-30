@@ -1,26 +1,48 @@
 package defpackage;
+public final class vmd extends dkd {
+    public static final vmd r = new vmd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class vmd implements Serializable {
-    public final Object a;
-
-    public vmd(Object obj) {
-        this.a = obj;
+    public vmd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof vmd) {
-            return i8f.a(this.a, ((vmd) obj).a);
-        }
-        return false;
+    @Override
+    public final Object get(int i) {
+        acf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final String toString() {
-        return te4.y("Suppliers.ofInstance(", this.a.toString(), ")");
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

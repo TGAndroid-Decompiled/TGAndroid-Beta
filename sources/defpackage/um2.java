@@ -1,10 +1,7 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class um2 extends CharacterStyle {
+public final class um2 extends mlc {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+    public final int I() {
+        return 0;
     }
 }

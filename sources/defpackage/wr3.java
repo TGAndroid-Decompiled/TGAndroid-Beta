@@ -1,63 +1,55 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-public abstract class wr3 {
-    public static double a;
-    public static long b;
-    public static final int[] c = new int[0];
-    public static final long[] d = new long[0];
-    public static final Object[] e = new Object[0];
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class wr3 {
+    public final int a;
+    public final z07 b;
+    public final CopyOnWriteArrayList c;
 
-    public static final int a(int i, int i2, int[] iArr) {
-        iArr.getClass();
-        int i3 = i - 1;
-        int i4 = 0;
-        while (i4 <= i3) {
-            int i5 = (i4 + i3) >>> 1;
-            int i6 = iArr[i5];
-            if (i6 < i2) {
-                i4 = i5 + 1;
-            } else if (i6 > i2) {
-                i3 = i5 - 1;
-            } else {
-                return i5;
-            }
-        }
-        return ~i4;
+    public wr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, z07 z07Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = z07Var;
     }
 
-    public static final int b(long[] jArr, int i, long j) {
-        jArr.getClass();
-        int i2 = i - 1;
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) >>> 1;
-            int i5 = (jArr[i4] > j ? 1 : (jArr[i4] == j ? 0 : -1));
-            if (i5 < 0) {
-                i3 = i4 + 1;
-            } else if (i5 > 0) {
-                i2 = i4 - 1;
-            } else {
-                return i4;
-            }
-        }
-        return ~i3;
-    }
-
-    public static synchronized long c() {
-        synchronized (wr3.class) {
-            if (b != 0 && SystemClock.elapsedRealtime() - b <= 60000) {
-                return (long) a;
-            }
-            return tb3.d(a.b).b();
+    public final void a(zj2 zj2Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            vr3 vr3Var = (vr3) it.next();
+            xec.X(vr3Var.a, new lv2(this, vr3Var.b, zj2Var, (byte) 16));
         }
     }
 
-    public static boolean d() {
-        if (c() >= 3000000) {
-            return true;
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            vr3 vr3Var = (vr3) it.next();
+            xec.X(vr3Var.a, new ur3(this, vr3Var.b, (byte) 1));
         }
-        return false;
+    }
+
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            vr3 vr3Var = (vr3) it.next();
+            xec.X(vr3Var.a, new oc4(this, vr3Var.b, i, (byte) 2));
+        }
+    }
+
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            vr3 vr3Var = (vr3) it.next();
+            xec.X(vr3Var.a, new lv2(this, vr3Var.b, exc, (byte) 15));
+        }
+    }
+
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            vr3 vr3Var = (vr3) it.next();
+            xec.X(vr3Var.a, new ur3(this, vr3Var.b, (byte) 0));
+        }
     }
 }

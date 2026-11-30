@@ -1,147 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.app.Activity;
+import android.content.SharedPreferences;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class ys extends FrameLayout implements kp7 {
-    public final int a;
-    public final n86 b;
-    public final Runnable c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ys implements View.OnLongClickListener {
+    public final byte a;
+    public final Object b;
 
-    public ys(Context context, int i, wqb wqbVar, Runnable runnable, ke3 ke3Var) {
-        super(context);
-        int i2;
-        this.a = i;
-        this.c = runnable;
-        rw2.r(i).B();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, dve.e(-1, -2, 17));
-        ImageView imageView = new ImageView(context);
-        int L = hm.L(80.0f);
-        int i3 = brb.K7;
-        ShapeDrawable K = brb.K(L, brb.v0(i3, wqbVar));
-        wrb M = asb.M(i3);
-        imageView.setBackground(K);
-        asb.j(imageView, K, M, null, wqbVar);
-        imageView.setImageResource(2131231606);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (ke3Var != null) {
-            i2 = 14;
-        } else {
-            i2 = 0;
-        }
-        linearLayout.addView(imageView, dve.t(80, 80, 49, 0, i2, 0, 14));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        asb.X(textView, brb.j5, wqbVar);
-        textView.setTypeface(hm.o());
-        textView.setGravity(1);
-        textView.setText(nd6.M0(2131754128, null));
-        linearLayout.addView(textView, dve.t(-1, -2, 1, 32, 0, 32, 9));
-        n86 n86Var = new n86(context, null);
-        this.b = n86Var;
-        n86Var.setTextSize(1, 14.0f);
-        asb.X(n86Var, brb.z6, wqbVar);
-        n86Var.setGravity(1);
-        b();
-        linearLayout.addView(n86Var, dve.t(-1, -2, 1, 32, 0, 32, 25));
-        linearLayout.addView(a(2131232058, nd6.N0("ArchiveHintSection1"), nd6.N0("ArchiveHintSection1Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(2131232059, nd6.N0("ArchiveHintSection2"), nd6.N0("ArchiveHintSection2Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(2131232061, nd6.N0("ArchiveHintSection3"), nd6.N0("ArchiveHintSection3Info"), wqbVar), dve.t(-1, -2, 7, 32, 0, 32, 16));
-        if (ke3Var != null) {
-            c61 i4 = yqb.i(24, wqbVar, context, true);
-            i4.i(nd6.N0("GotIt"), false, true);
-            i4.setOnClickListener(new k1(ke3Var, (byte) 10));
-            linearLayout.addView(i4, dve.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-        }
+    public ys(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final FrameLayout a(int i, String str, String str2, wqb wqbVar) {
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        ImageView imageView = new ImageView(getContext());
-        int i2 = brb.j5;
-        asb.s(imageView, i2, wqbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, dve.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(getContext());
-        asb.X(textView, i2, wqbVar);
-        textView.setTypeface(hm.o());
-        textView.setTextSize(0, hm.L(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(getContext());
-        asb.X(textView2, brb.z6, wqbVar);
-        textView2.setTextSize(0, hm.L(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, dve.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, dve.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
-    }
-
-    public final void b() {
-        boolean z;
-        String str;
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = rw2.r(this.a).Y;
-        if (globalPrivacySettings != null) {
-            z = globalPrivacySettings.keep_archived_unmuted;
-        } else {
-            z = true;
+    private final boolean a(View view) {
+        int measuredHeight;
+        cv1 cv1Var;
+        final xga xgaVar = (xga) this.b;
+        mi3 mi3Var = xgaVar.o1;
+        boolean z = xgaVar.c2;
+        Activity activity = xgaVar.b2;
+        if (activity == null) {
+            return false;
         }
+        LinearLayout linearLayout = new LinearLayout(xgaVar.getContext());
+        linearLayout.setOrientation(1);
+        if (xgaVar.I1 != null) {
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, xgaVar.J0);
+            if (z) {
+                nrb.h(pqb.Wg, xgaVar.J0, actionBarPopupWindow$ActionBarPopupWindowLayout);
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new gga(xgaVar, (byte) 0));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new sfa(xgaVar, (byte) 2));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
+            final a8 a8Var = new a8(1, xgaVar.J0, xgaVar.getContext(), true, false);
+            if (z) {
+                a8Var.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, que.o(-1, 48));
+            a8Var.j(sc6.M0(2131745051, null), 0, null);
+            xgaVar.D2 = true;
+            a8Var.setChecked(true);
+            final a8 a8Var2 = new a8(1, xgaVar.J0, xgaVar.getContext(), false, true);
+            if (z) {
+                a8Var2.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var2, que.o(-1, 48));
+            a8Var2.j(sc6.M0(2131749054, null), 0, null);
+            a8Var2.setChecked(!xgaVar.D2);
+            a8Var.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view2) {
+                    byte b = r4;
+                    a8 a8Var3 = a8Var2;
+                    a8 a8Var4 = a8Var;
+                    xga xgaVar2 = xgaVar;
+                    switch (b) {
+                        case 0:
+                            xgaVar2.D2 = true;
+                            a8Var4.setChecked(true);
+                            a8Var3.setChecked(!xgaVar2.D2);
+                            return;
+                        default:
+                            xgaVar2.D2 = false;
+                            a8Var4.setChecked(false);
+                            a8Var3.setChecked(!xgaVar2.D2);
+                            return;
+                    }
+                }
+            });
+            a8Var2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view2) {
+                    byte b = r4;
+                    a8 a8Var3 = a8Var2;
+                    a8 a8Var4 = a8Var;
+                    xga xgaVar2 = xgaVar;
+                    switch (b) {
+                        case 0:
+                            xgaVar2.D2 = true;
+                            a8Var4.setChecked(true);
+                            a8Var3.setChecked(!xgaVar2.D2);
+                            return;
+                        default:
+                            xgaVar2.D2 = false;
+                            a8Var4.setChecked(false);
+                            a8Var3.setChecked(!xgaVar2.D2);
+                            return;
+                    }
+                }
+            });
+            xga.R0(actionBarPopupWindow$ActionBarPopupWindowLayout, pqb.I5, xgaVar.J0);
+            linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, que.k(0.0f, 0.0f, 0.0f, -8.0f, -1, -2));
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, xgaVar.J0);
         if (z) {
-            str = "ArchiveHintSubtitle";
+            nrb.h(pqb.Wg, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setOnTouchListener(new gga(xgaVar, (byte) 1));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setDispatchKeyEventListener(new sfa(xgaVar, (byte) 3));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setShownFromBottom(false);
+        a8 a8Var3 = new a8(0, xgaVar.J0, xgaVar.getContext(), true, true);
+        if (z) {
+            a8Var3.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+            a8Var3.setIconColor(pqb.v0(pqb.H6, xgaVar.J0));
+        }
+        a8Var3.j(sc6.M0(2131745303, null), 2131231515, null);
+        a8Var3.setMinimumWidth(gl.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var3, que.o(-1, 48));
+        a8Var3.setOnClickListener(new rfa(xgaVar, (byte) 2));
+        a8 a8Var4 = new a8(0, xgaVar.J0, xgaVar.getContext(), true, true);
+        if (z) {
+            a8Var4.setTextColor(pqb.v0(pqb.eh, xgaVar.J0));
+            a8Var4.setIconColor(pqb.v0(pqb.H6, xgaVar.J0));
+        }
+        a8Var4.j(sc6.M0(2131745321, null), 2131232366, null);
+        a8Var4.setMinimumWidth(gl.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var4, que.o(-1, 48));
+        a8Var4.setOnClickListener(new rfa(xgaVar, (byte) 3));
+        xga.R0(actionBarPopupWindow$ActionBarPopupWindowLayout2, pqb.I5, xgaVar.J0);
+        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, que.o(-1, -2));
+        m8 m8Var = new m8(linearLayout, -2, -2);
+        xgaVar.E2 = m8Var;
+        m8Var.b = false;
+        m8Var.setAnimationStyle(2131755193);
+        xgaVar.E2.setOutsideTouchable(true);
+        xgaVar.E2.setClippingEnabled(true);
+        xgaVar.E2.setInputMethodMode(2);
+        xgaVar.E2.setSoftInputMode(0);
+        xgaVar.E2.getContentView().setFocusableInTouchMode(true);
+        boolean z2 = kha.a;
+        SharedPreferences.Editor edit = ce7.e1().edit();
+        edit.putInt("scheduledOrNoSoundHintShows", 3);
+        edit.apply();
+        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE));
+        xgaVar.E2.setFocusable(true);
+        int[] iArr = new int[2];
+        mi3Var.getLocationInWindow(iArr);
+        if (xgaVar.d && (cv1Var = xgaVar.a2) != null && cv1Var.m1.getMeasuredHeight() > gl.M(58.0f)) {
+            measuredHeight = mi3Var.getMeasuredHeight() + iArr[1];
         } else {
-            str = "ArchiveHintSubtitleUnmutedMove";
+            measuredHeight = (iArr[1] - linearLayout.getMeasuredHeight()) - gl.M(2.0f);
         }
-        String N0 = nd6.N0(str);
-        int i = brb.Xc;
-        SpannableStringBuilder N2 = hm.N2(N0, i, 0, this.c, null);
-        SpannableString spannableString = new SpannableString(">");
-        Drawable mutate = getContext().getResources().getDrawable(2131232065).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        do2 do2Var = new do2(0, mutate);
-        do2Var.a(i);
-        do2Var.c(hm.L(18.0f));
-        do2Var.F = hm.L(11.0f);
-        do2Var.r = -hm.L(5.0f);
-        spannableString.setSpan(do2Var, 0, spannableString.length(), 33);
-        this.b.setText(hm.G2(N2, spannableString, ">"));
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.k0) {
-            b();
+        xgaVar.E2.showAtLocation(mi3Var, 51, gl.M(8.0f) + ((mi3Var.getMeasuredWidth() + iArr[0]) - linearLayout.getMeasuredWidth()), measuredHeight);
+        xgaVar.E2.b();
+        try {
+            mi3Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
+        return true;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        op7.f(this.a).b(this, op7.k0);
-        b();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        op7.f(this.a).n(this, op7.k0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(400.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+    public final boolean onLongClick(android.view.View r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys.onLongClick(android.view.View):boolean");
     }
 }

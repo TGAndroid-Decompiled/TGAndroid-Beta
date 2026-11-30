@@ -1,10 +1,16 @@
 package defpackage;
-public final class yj2 extends Exception {
-    public yj2(java.lang.String r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj2.<init>(java.lang.String, java.lang.String):void");
+
+import java.util.regex.Pattern;
+public final class yj2 extends vq5 {
+    public static final Pattern e = lm6.n;
+
+    @Override
+    public final defpackage.dk6 b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj2.b():dk6");
     }
 
-    public yj2(String str) {
-        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    @Override
+    public final char c() {
+        return ']';
     }
 }

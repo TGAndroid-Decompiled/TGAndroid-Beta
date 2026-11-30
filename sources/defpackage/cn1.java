@@ -1,88 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
+import android.os.Bundle;
 import java.util.ArrayList;
-public final class cn1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final long d;
-    public final kp7 e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class cn1 implements xj8, xj3 {
+    public final boolean a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public cn1(zv1 zv1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = zv1Var;
-        this.d = j;
-        this.b = z;
-        this.c = z2;
+    public cn1(cv1 cv1Var, boolean z, y57 y57Var, int i) {
+        this.c = cv1Var;
+        this.a = z;
+        this.d = y57Var;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        ArrayList arrayList;
-        byte b = this.a;
-        int i = 2131751847;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        kp7 kp7Var = this.e;
-        switch (b) {
-            case 0:
-                ((zv1) kp7Var).d9(j, z2, z);
-                return;
-            case 1:
-                dp2 dp2Var = (dp2) kp7Var;
-                String M0 = nd6.M0(2131751848, null);
-                if (z2) {
-                    i = 2131751850;
-                } else if (z) {
-                    i = 2131751849;
-                }
-                jk.s0(dp2Var, M0, nd6.M0(i, null), nd6.M0(2131746016, null), true, new xo2(dp2Var, j, (byte) 0));
-                return;
-            case 2:
-                dq2 dq2Var = (dq2) kp7Var;
-                Context context = dq2Var.getContext();
-                wqb wqbVar = dq2Var.J0;
-                String M02 = nd6.M0(2131751848, null);
-                if (z2) {
-                    i = 2131751850;
-                } else if (z) {
-                    i = 2131751849;
-                }
-                ie M = jk.M(context, wqbVar, M02, nd6.M0(i, null), nd6.M0(2131746016, null), new ju(dq2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.c(-1);
-                if (textView != null) {
-                    asb.X(textView, brb.q7, null);
-                    return;
-                }
-                return;
-            default:
-                ye7 ye7Var = (ye7) kp7Var;
-                if (z2) {
-                    arrayList = ye7Var.m0;
-                } else {
-                    arrayList = ye7Var.l0;
-                }
-                if (z) {
-                    if (!arrayList.contains(Long.valueOf(j))) {
-                        arrayList.add(Long.valueOf(j));
-                        return;
-                    }
-                    return;
-                }
-                arrayList.remove(Long.valueOf(j));
-                return;
-        }
+    public final boolean E() {
+        return false;
     }
 
-    public cn1(kp7 kp7Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = kp7Var;
-        this.b = z;
-        this.c = z2;
-        this.d = j;
+    @Override
+    public final void a(TLRPC.MessageMedia messageMedia) {
+        int i;
+        cv1 cv1Var = (cv1) this.c;
+        y57 y57Var = (y57) this.d;
+        if (this.a) {
+            TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
+            tL_messages_appendTodoList.peer = cv1Var.getMessagesController().j1(y57.B0(y57Var.k));
+            tL_messages_appendTodoList.msg_id = y57Var.e1();
+            if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
+                int i2 = 0;
+                int i3 = 0;
+                while (true) {
+                    i = this.b;
+                    if (i2 >= i) {
+                        break;
+                    }
+                    i3 = Math.max(i3, tL_messageMediaToDo.todo.list.get(i2).id);
+                    i2++;
+                }
+                while (i < tL_messageMediaToDo.todo.list.size()) {
+                    TLRPC.TodoItem todoItem = tL_messageMediaToDo.todo.list.get(i);
+                    if (todoItem.id <= i3) {
+                        todoItem.id = i3 + 1;
+                    }
+                    tL_messages_appendTodoList.list.add(todoItem);
+                    i3 = Math.max(i3, todoItem.id);
+                    i++;
+                }
+                TLRPC.MessageMedia messageMedia2 = y57Var.k.media;
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
+                    tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
+                }
+            }
+            y57Var.k.media = messageMedia;
+            cv1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
+            return;
+        }
+        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+            TLRPC.MessageMedia messageMedia3 = y57Var.k.media;
+            if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
+                ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
+            }
+        }
+        y57Var.k.media = messageMedia;
+        cv1Var.getSendMessagesHelper().s(y57Var, null, null, null, null, null, null, null, false, false, null);
+    }
+
+    @Override
+    public final boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar) {
+        LaunchActivity launchActivity = (LaunchActivity) this.c;
+        String str = (String) this.d;
+        String str2 = LaunchActivity.C1;
+        long j = ((qg7) arrayList.get(0)).a;
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("scrollToTopOnResume", true);
+        bundle.putBoolean("hasUrl", this.a);
+        if (fg3.B(j)) {
+            bundle.putInt("enc_id", (int) (4294967295L & j));
+        } else if (fg3.D(j)) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        int i3 = this.b;
+        if (!ce7.s1(i3).C(bundle, dk3Var, null, null)) {
+            return true;
+        }
+        ep7.f(i3).k(ep7.s, new Object[0]);
+        ot6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        vl5 N = launchActivity.N();
+        ((ActionBarLayout) N).U(new cv1(bundle), true, false);
+        return true;
+    }
+
+    @Override
+    public final boolean s(dk3 dk3Var) {
+        return false;
+    }
+
+    public cn1(LaunchActivity launchActivity, boolean z, int i, String str) {
+        this.c = launchActivity;
+        this.a = z;
+        this.b = i;
+        this.d = str;
     }
 }

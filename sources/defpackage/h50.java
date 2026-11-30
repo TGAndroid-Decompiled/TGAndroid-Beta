@@ -1,19 +1,10 @@
 package defpackage;
-
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class h50 implements Executor {
-    public final byte a;
-    public final Handler b;
-
-    public h50(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
+public final class h50 implements us7 {
+    public static final h50 a = new Object();
+    public static final ob4 b = ob4.c("logRequest");
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    public final void a(Object obj, Object obj2) {
+        ((vs7) obj2).a(b, ((y70) ((bh0) obj)).a);
     }
 }

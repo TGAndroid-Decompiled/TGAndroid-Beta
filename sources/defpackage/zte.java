@@ -1,53 +1,33 @@
 package defpackage;
+public final class zte extends p9e {
+    private static final zte zzb;
+    private int zzd;
+    private int zze;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class zte extends c4 {
-    public static final Parcelable.Creator<zte> CREATOR = new q6e((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public zte(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zte.class == obj.getClass()) {
-            zte zteVar = (zte) obj;
-            if (this.b == zteVar.b && this.c == zteVar.c && ((str2 = this.a) == (str = zteVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return b10.k(ht2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    static {
+        ?? p9eVar = new p9e();
+        zzb = p9eVar;
+        p9e.k(zte.class, p9eVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m1f.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new r7e(zzb);
+                }
+                return new p9e();
+            }
+            return new iie(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", lyd.g});
+        }
+        return (byte) 1;
     }
 }

@@ -1,33 +1,83 @@
 package defpackage;
-public abstract class rh0 implements eo6 {
-    public final long a;
-    public final long b;
-    public long c;
 
-    public rh0(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j - 1;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class rh0 extends View {
+    public Bitmap a;
+    public Bitmap b;
+    public Paint c;
+    public byte d;
+    public int e;
+    public qh0 f;
 
-    public final void b() {
-        long j = this.c;
-        if (j >= this.a && j <= this.b) {
-            return;
-        }
-        no5.n();
+    public int getRating() {
+        return this.e;
     }
 
     @Override
-    public final boolean next() {
-        boolean z;
-        long j = this.c + 1;
-        this.c = j;
-        if (j > this.b) {
-            z = true;
-        } else {
-            z = false;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        Bitmap bitmap;
+        Paint paint = this.c;
+        for (int i2 = 0; i2 < this.d; i2++) {
+            if (i2 < this.e) {
+                i = pqb.m5;
+            } else {
+                i = pqb.t5;
+            }
+            paint.setColor(pqb.w0(null, i, false));
+            if (i2 < this.e) {
+                bitmap = this.a;
+            } else {
+                bitmap = this.b;
+            }
+            canvas.drawBitmap(bitmap, gl.M(48.0f) * i2, 0.0f, paint);
         }
-        return !z;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        setMeasuredDimension(ck9.y(16.0f, b - 1, gl.M(32.0f) * b), gl.M(32.0f));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        int i2;
+        float M = gl.M(-8.0f);
+        boolean z = false;
+        for (int i3 = 0; i3 < this.d; i3++) {
+            if (motionEvent.getX() > M && motionEvent.getX() < gl.M(48.0f) + M && this.e != (i = i3 + 1)) {
+                this.e = i;
+                qh0 qh0Var = this.f;
+                if (qh0Var != null) {
+                    View view = ((em0) qh0Var).a;
+                    if (i > 0) {
+                        z = true;
+                    }
+                    view.setEnabled(z);
+                    TextView textView = (TextView) view;
+                    if (i < 4) {
+                        i2 = 2131747973;
+                    } else {
+                        i2 = 2131745360;
+                    }
+                    textView.setText(sc6.M0(i2, null).toUpperCase());
+                }
+                invalidate();
+                return true;
+            }
+            M += gl.M(48.0f);
+        }
+        return true;
+    }
+
+    public void setOnRatingChangeListener(qh0 qh0Var) {
+        this.f = qh0Var;
     }
 }

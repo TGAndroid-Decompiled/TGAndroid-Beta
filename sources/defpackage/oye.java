@@ -1,37 +1,16 @@
 package defpackage;
-public final class oye extends dae {
-    private static final oye zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? daeVar = new dae();
-        zzb = daeVar;
-        dae.k(oye.class, daeVar);
-    }
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+public abstract class oye {
+    public static ng8 a;
 
-    public static oye n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new f8e(zzb);
-                }
-                return new dae();
-            }
-            return new vie(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", yyd.i});
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
         }
-        return (byte) 1;
+        return true;
     }
 }

@@ -1,16 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class bf4 extends FrameLayout {
-    public osa a;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bf4 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public osa getSubtitleTextView() {
-        return this.a;
+    public bf4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new l(editTextBoldCursor, (byte) 1));
+                return;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                return;
+            case 2:
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
+                return;
+            default:
+                gl.d3(new l(editTextBoldCursor, (byte) 7));
+                return;
+        }
     }
 }

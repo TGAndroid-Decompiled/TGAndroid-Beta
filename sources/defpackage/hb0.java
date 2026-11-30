@@ -1,29 +1,61 @@
 package defpackage;
-public final class hb0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
 
-    public final ib0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new ib0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class hb0 extends y3a {
+    public boolean f2;
+    public final ob0 g2;
+
+    public hb0(ob0 ob0Var, ob0 ob0Var2, Activity activity, int i) {
+        super(ob0Var2, activity, false, null, 4, true, null, 16, i);
+        this.g2 = ob0Var;
+        this.f2 = true;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        TLRPC.TL_emojiList tL_emojiList;
+        boolean z;
+        long j;
+        int i2;
+        boolean z2 = this.S;
+        ob0 ob0Var = this.g2;
+        if (z2) {
+            i2 = ((e) ob0Var).currentAccount;
+            tL_emojiList = ot6.d0(i2).M1;
+        } else {
+            i = ((e) ob0Var).currentAccount;
+            tL_emojiList = ot6.d0(i).N1;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        long j2 = 0;
+        if (tL_emojiList != null) {
+            if (document != null) {
+                j = document.id;
+            } else if (l != null) {
+                j = l.longValue();
+            } else {
+                j = 0;
+            }
+            z = tL_emojiList.document_id.contains(Long.valueOf(j));
+        } else {
+            z = false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
+        if (l != null) {
+            j2 = l.longValue();
         }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
+        ob0Var.k0(z, j2, document);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.b.r(null);
         }
-        okb.g(ht2.o("Missing required properties:", sb));
-        return null;
     }
 }

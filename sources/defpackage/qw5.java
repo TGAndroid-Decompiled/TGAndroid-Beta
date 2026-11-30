@@ -1,55 +1,22 @@
 package defpackage;
-public final class qw5 extends y1 {
-    public final pw5 a = new yk6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
-
-    public qw5(int i) {
-        this.c = i;
-    }
+public final class qw5 extends rt4 implements ht4 {
+    public static final qw5 a = new rt4(3, tw5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override
-    public final hl0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final xl2 h(tq3 tq3Var) {
-        int i;
-        int i2 = tq3Var.e;
-        String str = tq3Var.a;
-        int length = str.length();
-        if (tq3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        tw5 tw5Var = (tw5) obj;
+        if (obj2 == null) {
+            int i = tw5.c;
+            do {
+                v = tw5Var.v();
+                if (!(v instanceof gq5)) {
+                    throw null;
                 }
-            }
-            int i4 = this.c;
-            if (i == i4 && qye.b(' ', str, i2 + i4, length) == length) {
-                return new xl2(-1, -1, true);
-            }
+            } while (tw5Var.K(v) < 0);
+            dte.c(tw5Var, true, new nw5(tw5Var));
+            throw null;
         }
-        return xl2.a(tq3Var.b);
+        throw new ClassCastException();
     }
 }

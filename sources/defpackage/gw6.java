@@ -1,57 +1,51 @@
 package defpackage;
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-public final class gw6 extends MediaRouter2$RouteCallback {
-    public final byte a;
-    public final iw6 b;
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class gw6 extends cg3 {
+    public boolean B0 = false;
+    public dp C0;
+    public hx6 D0;
 
-    public gw6(iw6 iw6Var, byte b) {
-        this.a = b;
-        this.b = iw6Var;
-    }
-
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesAdded(list);
-                return;
+    public gw6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesChanged(list);
-                return;
+    @Override
+    public final void I() {
+        super.I();
+        dp dpVar = this.C0;
+        if (dpVar != null && !this.B0) {
+            ((fw6) dpVar).i(false);
         }
     }
 
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesRemoved(list);
-                return;
+    @Override
+    public final Dialog P() {
+        if (this.B0) {
+            ax6 ax6Var = new ax6(n());
+            this.C0 = ax6Var;
+            ax6Var.i(this.D0);
+        } else {
+            this.C0 = new fw6(n());
         }
+        return this.C0;
     }
 
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesUpdated(list);
-                return;
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dp dpVar = this.C0;
+        if (dpVar != null) {
+            if (this.B0) {
+                ((ax6) dpVar).j();
+            } else {
+                ((fw6) dpVar).s();
+            }
         }
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class ejd extends e7d {
+
+import android.os.Parcelable;
+public abstract class ejd implements Parcelable.Creator {
 }

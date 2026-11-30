@@ -1,47 +1,101 @@
 package defpackage;
 
-import android.view.View;
-public final class lk9 implements Runnable {
-    public final byte a;
-    public final hl9 b;
-    public final ml0 c;
+import java.util.ArrayList;
+public final class lk9 extends qob {
+    public final vk9 F0;
+    public final xk9 G0;
 
-    public lk9(hl9 hl9Var, ml0 ml0Var, byte b) {
-        this.a = b;
-        this.b = hl9Var;
-        this.c = ml0Var;
+    public lk9(xk9 xk9Var, vk9 vk9Var) {
+        this.G0 = xk9Var;
+        this.F0 = vk9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ml0 ml0Var = this.c;
-        hl9 hl9Var = this.b;
-        switch (b) {
-            case 0:
-                View E1 = hl9Var.E1(ml0Var);
-                if (E1 instanceof cp9) {
-                    cp9 cp9Var = (cp9) E1;
-                    cp9Var.A();
-                    cp9Var.getEditText().setSelection(0);
-                    return;
-                }
-                return;
-            case 1:
-                hl9Var.b3(ml0Var);
-                return;
-            case 2:
-                hl9Var.b3(ml0Var);
-                return;
-            case 3:
-                hl9Var.c3(ml0Var);
-                return;
-            case 4:
-                hl9Var.b3(ml0Var);
-                return;
-            default:
-                hl9Var.b3(ml0Var);
-                return;
+    public final boolean B() {
+        xk9 xk9Var = this.G0;
+        CharSequence q = xk9Var.v3.q();
+        if (q != null && q.length() != 0) {
+            xk9Var.i5(q);
+            return true;
         }
+        return true;
+    }
+
+    @Override
+    public final void C() {
+        xk9 xk9Var = this.G0;
+        CharSequence q = xk9Var.v3.q();
+        if (q != null && q.length() > 0) {
+            xk9Var.i5(q);
+        }
+        xk9Var.D2();
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.f();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.f4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.Y4();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        xk9 xk9Var = this.G0;
+        xk9Var.A3 = true;
+        xk9Var.B3 = f;
+        xk9Var.C3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        xk9 xk9Var = this.G0;
+        lk9 lk9Var = xk9Var.v3;
+        ArrayList arrayList = xk9Var.t3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && lk9Var.w() && lk9Var.p0 == 0 && lk9Var.q0 == 0 && lk9Var.r0 <= 0 && lk9Var.s0 == (size = arrayList.size() - 1)) {
+            mk0 mk0Var = (mk0) arrayList.get(size);
+            if (so9.n(mk0Var.b)) {
+                str = uo9.l(so9.h(mk0Var.b));
+            } else {
+                str = "";
+            }
+            int i = !str.isEmpty();
+            if (lk9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = so9.y(mk0Var.b).length();
+                }
+                if (lk9Var.u0 >= length) {
+                    z = true;
+                }
+            }
+        }
+        return !z;
+    }
+
+    @Override
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

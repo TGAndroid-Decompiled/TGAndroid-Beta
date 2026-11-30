@@ -1,93 +1,47 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class mgc extends pgc {
-    public kq d;
-    public float e;
-    public kq f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mgc extends c4 {
+    public static final Parcelable.Creator<mgc> CREATOR = new qy6((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    @Override
-    public final boolean a() {
-        if (!this.f.n() && !this.d.n()) {
+    public mgc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mgc)) {
             return false;
         }
-        return true;
+        mgc mgcVar = (mgc) obj;
+        if (this.a == mgcVar.a && us5.a(this.b, mgcVar.b) && this.c == mgcVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ks2.j(this.a * 31, 31, this.b) + this.c;
     }
 
     @Override
-    public final boolean b(int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mgc.b(int[]):boolean");
-    }
-
-    public float getFillAlpha() {
-        return this.h;
-    }
-
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        a1f.l(parcel, 2, this.b);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        a1f.s(parcel, r);
     }
 }

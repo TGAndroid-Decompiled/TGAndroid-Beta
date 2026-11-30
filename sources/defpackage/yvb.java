@@ -1,174 +1,148 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import j$.time.Instant;
-import j$.time.ZoneId;
-import j$.time.format.TextStyle;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class yvb {
-    public static volatile yvb[] e = new yvb[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class yvb extends FrameLayout {
+    public final byte a;
+    public final bwb b;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
-        }
+    public yvb(bwb bwbVar, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = bwbVar;
     }
 
-    public yvb(int i) {
-        this.a = i;
-    }
-
-    public static yvb b(int i) {
-        yvb yvbVar;
-        yvb yvbVar2 = e[i];
-        if (yvbVar2 == null) {
-            synchronized (f[i]) {
-                yvbVar = e[i];
-                if (yvbVar == null) {
-                    yvb[] yvbVarArr = e;
-                    yvb yvbVar3 = new yvb(i);
-                    yvbVarArr[i] = yvbVar3;
-                    yvbVar = yvbVar3;
-                }
-            }
-            return yvbVar;
-        }
-        return yvbVar2;
-    }
-
-    public static String e(TLRPC.TL_timezone tL_timezone, boolean z) {
-        if (tL_timezone == null) {
-            return null;
-        }
-        String str = tL_timezone.name;
-        if (z) {
-            return str + ", " + f(tL_timezone);
-        }
-        return str;
-    }
-
-    public static String f(TLRPC.TL_timezone tL_timezone) {
-        String str;
-        String str2;
-        int i = tL_timezone.utc_offset;
-        if (i == 0) {
-            return "GMT";
-        }
-        if (i < 0) {
-            str = "-";
-        } else {
-            str = "+";
-        }
-        String concat = "GMT".concat(str);
-        int abs = Math.abs(tL_timezone.utc_offset) / 60;
-        int i2 = abs / 60;
-        int i3 = abs % 60;
-        StringBuilder sb = new StringBuilder(concat);
-        String str3 = "";
-        if (i2 >= 10) {
-            str2 = "";
-        } else {
-            str2 = "0";
-        }
-        sb.append(str2);
-        sb.append(i2);
-        StringBuilder sb2 = new StringBuilder(sb.toString().concat(":"));
-        if (i3 < 10) {
-            str3 = "0";
-        }
-        sb2.append(str3);
-        sb2.append(i3);
-        return sb2.toString();
-    }
-
-    public final TLRPC.TL_timezone a(String str) {
-        if (str != null) {
-            g();
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i < arrayList.size()) {
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(i);
-                    if (TextUtils.equals(tL_timezone.id, str)) {
-                        return tL_timezone;
-                    }
-                    i++;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        ec2 ec2Var;
+        switch (this.a) {
+            case 0:
+                bwb bwbVar = this.b;
+                if (bwbVar.y > 0.0f && bwbVar.w != null) {
+                    bwbVar.x.reset();
+                    float width = getWidth() / bwbVar.r.getWidth();
+                    bwbVar.x.postScale(width, width);
+                    bwbVar.s.setLocalMatrix(bwbVar.x);
+                    bwbVar.w.setAlpha((int) (bwbVar.y * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), bwbVar.w);
                 } else {
-                    return null;
+                    canvas2 = canvas;
                 }
-            }
-        } else {
-            return null;
+                if (bwbVar.O && (ec2Var = bwbVar.L) != null) {
+                    ec2Var.c6 = bwbVar.P;
+                    ec2Var.invalidate();
+                    bwbVar.O = false;
+                }
+                super.dispatchDraw(canvas2);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    public final java.lang.String c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yvb.c():java.lang.String");
+    @Override
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.b(true);
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
     }
 
-    public final String d(String str, boolean z) {
-        String str2;
-        TLRPC.TL_timezone a = a(str);
-        if (a != null) {
-            return e(a, z);
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                bwb bwbVar = this.b;
+                if (view != bwbVar.K && view != bwbVar.J) {
+                    return super.drawChild(canvas, view, j);
+                }
+                canvas.save();
+                canvas.clipRect(0.0f, gl.S1(bwbVar.M, 0.0f, bwbVar.y), getWidth(), gl.S1(bwbVar.N, getHeight(), bwbVar.y));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        ZoneId of = ZoneId.of(str);
-        String str3 = "";
-        if (of == null) {
-            return "";
-        }
-        if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, nd6.D0().y);
-            str2 = "GMT";
-            if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
-                str2 = "GMT".concat(displayName);
-            }
-        } else {
-            str2 = null;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(of.getId().replace("/", ", ").replace("_", " "));
-        if (str2 != null) {
-            str3 = ", ".concat(str2);
-        }
-        sb.append(str3);
-        return sb.toString();
     }
 
-    public final void g() {
-        if (!this.b && !this.c) {
-            this.b = true;
-            int i = this.a;
-            SharedPreferences sharedPreferences = ye7.t1(i).Y3;
-            TLRPC.help_timezonesList help_timezoneslist = null;
-            String string = sharedPreferences.getString("timezones", null);
-            int i2 = 0;
-            if (string != null) {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                help_timezoneslist = TLRPC.help_timezonesList.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            }
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            if (help_timezoneslist != null) {
-                arrayList.addAll(help_timezoneslist.timezones);
-            }
-            op7.f(i).k(op7.s3, new Object[0]);
-            TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
-            if (help_timezoneslist != null) {
-                i2 = help_timezoneslist.hash;
-            }
-            tL_help_getTimezonesList.hash = i2;
-            ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new dva(this, sharedPreferences, (byte) 16));
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                this.b.d();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 2:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                bwb bwbVar = this.b;
+                bwbVar.e();
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    ViewGroup viewGroup = bwbVar.T;
+                    if (childAt == viewGroup) {
+                        float f = bwbVar.U;
+                        if (f > 0.0f) {
+                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    ViewGroup viewGroup2 = bwbVar.R;
+                    if (childAt == viewGroup2) {
+                        float f2 = bwbVar.S;
+                        if (f2 > 0.0f) {
+                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    q69 q69Var = bwbVar.Q;
+                    if (childAt == q69Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(q69Var.getTotalWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    }
+                }
+                setMeasuredDimension(size, size2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                bwb bwbVar = this.b;
+                uk0.c(bwbVar.F, bwbVar.b);
+                bwbVar.G.d();
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
         }
     }
 }

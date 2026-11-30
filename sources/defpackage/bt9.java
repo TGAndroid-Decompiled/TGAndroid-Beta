@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.view.Surface;
-public final class bt9 implements ju9 {
-    public final ct9 a;
-    public final ju9 b;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class bt9 implements ed, it7 {
+    public final ot9 a;
 
-    public bt9(ct9 ct9Var, ju9 ju9Var) {
-        this.a = ct9Var;
-        this.b = ju9Var;
+    public bt9(ot9 ot9Var) {
+        this.a = ot9Var;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            hm.c3(new j89(this, (byte) 23));
+    public final i5d S(View view, i5d i5dVar) {
+        lr5 g = i5dVar.a.g(647);
+        ot9 ot9Var = this.a;
+        ot9Var.R = g;
+        ot9Var.f.requestLayout();
+        return i5d.b;
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        this.b.a(i, i2);
-    }
-
-    @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
+        this.a.dismiss();
+        ep7.e().k(ep7.v2, new Object[0]);
     }
 }

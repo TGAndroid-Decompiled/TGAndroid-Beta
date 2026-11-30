@@ -1,106 +1,50 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class ez8 extends t3 implements RandomAccess {
-    public static final ez8 d = new ez8(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class ez8 extends LinearLayout {
+    public boolean a;
+    public final hz8 b;
 
-    public ez8(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
+    public ez8(hz8 hz8Var, Activity activity) {
+        super(activity);
+        this.b = hz8Var;
+        this.a = false;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[ow6.y(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        hz8 hz8Var = this.b;
+        cs7 cs7Var = hz8Var.I;
+        cs7 cs7Var2 = hz8Var.H;
+        this.a = true;
+        Point point = gl.q;
+        if (point.x > point.y) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        cs7Var2.setItemCount(i3);
+        cs7Var.setItemCount(i3);
+        cs7Var2.getLayoutParams().height = gl.M(54.0f) * i3;
+        cs7Var.getLayoutParams().height = gl.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        hz8Var.O = size;
+        if (size != 0) {
+            hz8Var.c(false);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.a) {
             return;
         }
-        no5.g(this.c, mk9.m(i, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        no5.g(this.c, mk9.m(i, "Index:", ", Size:"));
-    }
-
-    public final ez8 j(int i) {
-        if (i >= this.c) {
-            return new ez8(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        vr8.c();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        super.requestLayout();
     }
 }

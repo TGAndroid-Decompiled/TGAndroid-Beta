@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class aj4 implements Comparator, Serializable {
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((zi4) obj).c, ((zi4) obj2).c);
+import android.content.Context;
+import android.content.pm.PackageInfo;
+public final class aj4 {
+    public final Context a;
+
+    public final PackageInfo a(int i, String str) {
+        return this.a.getPackageManager().getPackageInfo(str, i);
     }
 }

@@ -1,42 +1,36 @@
 package defpackage;
-public enum yyb extends szb {
+public enum yyb extends izb {
     public yyb() {
-        super("DoctypeName", 52);
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        twb twbVar = cxbVar.m;
-        if (il1Var.o()) {
-            twbVar.e.append(il1Var.e());
-            return;
-        }
-        char d = il1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                nxb nxbVar = szb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            twbVar.e.append(d);
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    dxb dxbVar = izb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.m(this);
+                            swbVar.c = izb.D0;
                             return;
                         }
-                    } else {
-                        cxbVar.l(this);
-                        cxbVar.j();
-                        cxbVar.c = nxbVar;
+                        swbVar.l(this);
+                        swbVar.j();
+                        swbVar.c = dxbVar;
                         return;
                     }
-                } else {
-                    cxbVar.j();
-                    cxbVar.c = nxbVar;
+                    swbVar.m(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
+                swbVar.c = izb.B0;
+                return;
             }
-            cxbVar.c = szb.r0;
-            return;
+            swbVar.c = izb.A0;
         }
-        cxbVar.m(this);
-        twbVar.e.append((char) 65533);
     }
 }

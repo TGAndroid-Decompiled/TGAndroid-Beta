@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class va9 {
+
+import java.io.Serializable;
+public final class va9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

@@ -1,37 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class jpf extends skf {
-    public final transient zpf h;
-    public final transient spf n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class jpf extends c4 {
+    public static final Parcelable.Creator<jpf> CREATOR = new jcd((byte) 7);
+    public final boolean a;
 
-    public jpf(zpf zpfVar, spf spfVar) {
-        super((byte) 2);
-        this.h = zpfVar;
-        this.n = spfVar;
+    public jpf(boolean z) {
+        this.a = z;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jpf) || this.a != ((jpf) obj).a) {
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

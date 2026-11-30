@@ -1,36 +1,27 @@
 package defpackage;
-public enum bzb extends szb {
+public enum bzb extends izb {
     public bzb() {
-        super("BeforeDoctypePublicIdentifier", 55);
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
         if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nxb nxbVar = szb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            cxbVar.m(this);
-                            cxbVar.c = szb.D0;
-                            return;
-                        }
-                        cxbVar.l(this);
-                        cxbVar.j();
-                        cxbVar.c = nxbVar;
-                        return;
-                    }
-                    cxbVar.m(this);
-                    cxbVar.j();
-                    cxbVar.c = nxbVar;
+            dxb dxbVar = izb.a;
+            if (d != '>') {
+                if (d != 65535) {
+                    swbVar.m(this);
+                    swbVar.c = izb.D0;
                     return;
                 }
-                cxbVar.c = szb.v0;
+                swbVar.l(this);
+                swbVar.j();
+                swbVar.c = dxbVar;
                 return;
             }
-            cxbVar.c = szb.u0;
+            swbVar.j();
+            swbVar.c = dxbVar;
         }
     }
 }

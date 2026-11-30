@@ -1,14 +1,40 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-public final class ux0 extends e32 {
+import android.content.DialogInterface;
+public final class ux0 implements DialogInterface.OnDismissListener {
+    public final byte a = 1;
+    public final gfc b;
+    public final boolean[] c;
+
+    public ux0(gfc gfcVar, boolean[] zArr) {
+        this.b = gfcVar;
+        this.c = zArr;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1() && !hm.E && !hm.N1()) {
-            Point point = hm.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        gfc gfcVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    gfcVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    gfcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
         }
-        super.onMeasure(i, i2);
+    }
+
+    public ux0(boolean[] zArr, gfc gfcVar) {
+        this.c = zArr;
+        this.b = gfcVar;
     }
 }

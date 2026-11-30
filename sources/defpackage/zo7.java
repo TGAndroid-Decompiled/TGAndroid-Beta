@@ -1,11 +1,10 @@
 package defpackage;
-
-import android.graphics.Path;
-import android.graphics.RectF;
 public final class zo7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    public final int a;
+    public final Object[] b;
+
+    public zo7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
+    }
 }

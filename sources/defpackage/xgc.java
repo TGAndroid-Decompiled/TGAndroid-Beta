@@ -1,47 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xgc extends c4 {
-    public static final Parcelable.Creator<xgc> CREATOR = new jz6((byte) 23);
-    public final int a;
-    public final String b;
-    public final int c;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class xgc implements Runnable {
+    public final byte a = 0;
+    public final VideoCapturerDevice b;
+    public final long c;
+    public final int d;
 
-    public xgc(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xgc)) {
-            return false;
-        }
-        xgc xgcVar = (xgc) obj;
-        if (this.a == xgcVar.a && pt5.a(this.b, xgcVar.b) && this.c == xgcVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ht2.j(this.a * 31, 31, this.b) + this.c;
+    public xgc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.l(parcel, 2, this.b);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m1f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                return;
+            default:
+                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                return;
+        }
+    }
+
+    public xgc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

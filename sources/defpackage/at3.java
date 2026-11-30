@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.widget.AbsListView;
-public abstract class at3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
-    }
-
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
-    }
+public interface at3 {
+    void a(hsa hsaVar, float f, float f2);
 }

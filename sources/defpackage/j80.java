@@ -1,17 +1,41 @@
 package defpackage;
-public final class j80 implements et7 {
-    public static final j80 a = new Object();
 
-    static {
-        vb4.c("messagingClientEventExtension");
+import java.util.Arrays;
+public final class j80 extends nz2 {
+    public final String a;
+    public final byte[] b;
+
+    public j80(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof nz2) {
+                nz2 nz2Var = (nz2) obj;
+                j80 j80Var = (j80) nz2Var;
+                if (this.a.equals(j80Var.a)) {
+                    if (nz2Var instanceof j80) {
+                        j80Var = (j80) nz2Var;
+                    }
+                    if (Arrays.equals(this.b, j80Var.b)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

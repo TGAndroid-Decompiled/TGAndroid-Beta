@@ -1,25 +1,27 @@
 package defpackage;
-public final class x11 {
-    public static final x11 a;
-    public static final x11 b;
-    public static final x11 c;
-    public static final x11[] d;
+public final class x11 implements at3 {
+    public final byte a;
+    public final a21 b;
+    public final yt2 c;
 
-    static {
-        ?? r0 = new Enum("SUSPEND", 0);
-        a = r0;
-        ?? r1 = new Enum("DROP_OLDEST", 1);
-        b = r1;
-        ?? r3 = new Enum("DROP_LATEST", 2);
-        c = r3;
-        d = new x11[]{r0, r1, r3};
+    public x11(yt2 yt2Var, a21 a21Var, byte b) {
+        this.a = b;
+        this.c = yt2Var;
+        this.b = a21Var;
     }
 
-    public static x11 valueOf(String str) {
-        return (x11) Enum.valueOf(x11.class, str);
-    }
-
-    public static x11[] values() {
-        return (x11[]) d.clone();
+    @Override
+    public final void a(hsa hsaVar, float f, float f2) {
+        byte b = this.a;
+        a21 a21Var = this.b;
+        yt2 yt2Var = this.c;
+        switch (b) {
+            case 0:
+                ((gw) yt2Var).accept(Float.valueOf(a21Var.getTranslationY()));
+                return;
+            default:
+                ((d52) yt2Var).accept(Float.valueOf(a21Var.getTranslationY()));
+                return;
+        }
     }
 }

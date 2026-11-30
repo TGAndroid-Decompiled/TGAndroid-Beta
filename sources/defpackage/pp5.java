@@ -1,138 +1,75 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import android.widget.TextView;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-import org.telegram.ui.g0;
-public final class pp5 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class pp5 extends ig0 implements Serializable {
+    public final transient wb9 e;
+    public final transient int f;
 
-    public pp5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public pp5(wb9 wb9Var, int i) {
+        this.e = wb9Var;
+        this.f = i;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e eVar;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        int i2 = 1;
-        switch (b) {
-            case 0:
-                up5 up5Var = (up5) obj3;
-                Runnable runnable = (Runnable) obj;
-                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue != 2) {
-                            if (intValue != 3) {
-                                if (intValue == 4 && (eVar = up5Var.a) != null && eVar.getParentActivity() != null) {
-                                    try {
-                                        if (up5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                                            up5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
-                                            return;
-                                        }
-                                        Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
-                                        File s0 = hm.s0(false);
-                                        if (s0 != null) {
-                                            if (Build.VERSION.SDK_INT >= 24) {
-                                                Activity parentActivity = up5Var.a.getParentActivity();
-                                                a.d();
-                                                intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", s0));
-                                                intent.addFlags(2);
-                                                intent.addFlags(1);
-                                            } else {
-                                                intent.putExtra("output", Uri.fromFile(s0));
-                                            }
-                                            intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
-                                            intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
-                                            intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
-                                            intent.putExtra("android.intent.extra.durationLimit", 10);
-                                            up5Var.f = s0.getAbsolutePath();
-                                        }
-                                        up5Var.a.startActivityForResult(intent, 15);
-                                        return;
-                                    } catch (Exception e) {
-                                        fd4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                return;
-                            }
-                            runnable.run();
-                            return;
-                        }
-                        up5Var.q();
-                        return;
-                    }
-                    up5Var.m();
-                    return;
-                }
-                up5Var.l();
-                return;
-            default:
-                f0 f0Var = (f0) obj3;
-                zqb zqbVar = (zqb) obj2;
-                g0 g0Var = (g0) obj;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if (i == 0) {
-                        if (i == 1) {
-                            i2 = 2;
-                        }
-                        jk.T(themeActivity, i2, zqbVar.b, zqbVar);
-                        return;
-                    } else if (i == 1) {
-                        if (zqbVar.r == null) {
-                            themeActivity.getMessagesController().K4(zqbVar.b, zqbVar);
-                            op7.e().k(273, zqbVar.b, zqbVar);
-                            return;
-                        }
-                        String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + zqbVar.r.slug;
-                        themeActivity.showDialog(new dha(themeActivity.getParentActivity(), null, str, false, str, false, null));
-                        return;
-                    } else if (i == 2) {
-                        themeActivity.presentFragment(new aub(zqbVar.b, zqbVar, false));
-                        return;
-                    } else if (i == 3 && themeActivity.getParentActivity() != null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        String M0 = nd6.M0(2131751417, "DeleteThemeTitle");
-                        ie ieVar = alertDialog$Builder.a;
-                        ieVar.S = M0;
-                        ieVar.U = nd6.M0(2131751418, "DeleteThemeAlert");
-                        alertDialog$Builder.j(nd6.M0(2131751531, "Delete"), new w68(f0Var, g0Var, zqbVar, (byte) 17));
-                        alertDialog$Builder.g(nd6.M0(2131752538, "Cancel"), null);
-                        themeActivity.showDialog(ieVar);
-                        TextView textView = (TextView) ieVar.c(-1);
-                        if (textView != null) {
-                            asb.X(textView, brb.q7, null);
-                            return;
-                        }
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final Collection e() {
+        return new up5(this);
+    }
+
+    @Override
+    public final Collection g() {
+        return (ip5) super.g();
+    }
+
+    @Override
+    public final Iterator h() {
+        return new tp5(this);
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        op5 op5Var = (op5) this.e.get(obj);
+        if (op5Var == null) {
+            mp5 mp5Var = op5.b;
+            return rb9.e;
+        }
+        return op5Var;
+    }
+
+    @Override
+    public final Set j() {
+        wb9 wb9Var = this.e;
+        aq5 aq5Var = wb9Var.b;
+        if (aq5Var == null) {
+            ub9 d = wb9Var.d();
+            wb9Var.b = d;
+            return d;
+        }
+        return aq5Var;
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public sp5 a() {
+        return this.e;
     }
 }

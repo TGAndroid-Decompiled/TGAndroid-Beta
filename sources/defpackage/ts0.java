@@ -1,131 +1,198 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import org.json.JSONObject;
-public final class ts0 implements SensorEventListener {
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ts0 implements View.OnFocusChangeListener {
     public final byte a;
-    public long b;
-    public float[] c;
-    public final xs0 d;
+    public final Object b;
 
-    public ts0(xs0 xs0Var, byte b) {
+    public ts0(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onFocusChange(View view, boolean z) {
+        h87 h87Var;
+        s6a s6aVar;
+        byte b = this.a;
+        float f = 0.0f;
+        Object obj = this.b;
         switch (b) {
+            case 0:
+                ws0 ws0Var = ((at0) obj).W;
+                if (z) {
+                    f = 1.0f;
+                }
+                ws0Var.b(f, f, true);
+                return;
             case 1:
-                this.d = xs0Var;
-                this.c = new float[3];
-                return;
-            default:
-                this.d = xs0Var;
-                return;
-        }
-    }
-
-    public final void c() {
-        byte b = this.a;
-        xs0 xs0Var = this.d;
-        switch (b) {
-            case 0:
-                if (xs0Var.k != null && this.c != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("x", -this.c[0]);
-                        jSONObject.put("y", -this.c[1]);
-                        jSONObject.put("z", -this.c[2]);
-                        mw0 mw0Var = xs0Var.k;
-                        mw0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
+                ws0 ws0Var2 = ((kj1) obj).K0;
+                if (z) {
+                    f = 1.0f;
                 }
+                ws0Var2.b(f, f, true);
                 return;
-            default:
-                float[] fArr = this.c;
-                if (xs0Var.k != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("x", fArr[0]);
-                        jSONObject2.put("y", fArr[1]);
-                        jSONObject2.put("z", fArr[2]);
-                        mw0 mw0Var2 = xs0Var.k;
-                        mw0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
-                    } catch (Exception unused2) {
-                    }
-                    fArr[0] = 0.0f;
-                    fArr[1] = 0.0f;
-                    fArr[2] = 0.0f;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor = ((zm2) obj).c;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
+                    editTextBoldCursor.setText("0");
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        byte b = this.a;
-        xs0 xs0Var = this.d;
-        switch (b) {
-            case 0:
-                f00 f00Var = xs0Var.m;
-                if (f00Var != null) {
-                    hm.r(f00Var);
-                    xs0Var.m = null;
-                }
-                if (!xs0Var.l && xs0Var.k != null) {
-                    long currentTimeMillis = System.currentTimeMillis() - this.b;
-                    this.c = sensorEvent.values;
-                    long j = xs0Var.c;
-                    if (currentTimeMillis < j) {
-                        f00 f00Var2 = new f00(this, (byte) 27);
-                        xs0Var.m = f00Var2;
-                        hm.d3(f00Var2, j - currentTimeMillis);
-                        return;
-                    }
-                    c();
+            case 3:
+                EditTextBoldCursor editTextBoldCursor2 = ((an2) obj).d;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
+                    editTextBoldCursor2.setText("0");
                     return;
                 }
+                return;
+            case 4:
+                w82 w82Var = (w82) obj;
+                if (z) {
+                    w82Var.K(true);
+                    Runnable runnable = w82Var.h2;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                w82Var.J();
+                return;
+            case 5:
+                dk3 dk3Var = (dk3) obj;
+                if (z) {
+                    dk3Var.Z.b(true);
+                    return;
+                }
+                return;
+            case 6:
+                vi6 vi6Var = ((ig6) obj).a0;
+                if (z) {
+                    vi6Var.c.setEditText((EditText) view);
+                    vi6Var.c.setDispatchBackWhenEmpty(true);
+                    return;
+                }
+                return;
+            case 7:
+                hw7 hw7Var = (hw7) obj;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var.b(f, f, true);
+                return;
+            case 8:
+                hw7 hw7Var2 = ((qg6) obj).y;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var2.b(f, f, true);
+                return;
+            case 9:
+                hw7 hw7Var3 = ((xg6) obj).b;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var3.b(f, f, true);
+                return;
+            case 10:
+                vi6 vi6Var2 = ((ah6) obj).E;
+                if (z) {
+                    vi6Var2.c.setEditText((EditText) view);
+                    vi6Var2.c.setDispatchBackWhenEmpty(true);
+                    return;
+                }
+                return;
+            case 11:
+                hw7 hw7Var4 = ((kh6) obj).a;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var4.b(f, f, true);
+                return;
+            case 12:
+                vi6 vi6Var3 = ((yh6) obj).v0;
+                if (z) {
+                    vi6Var3.c.setEditText((EditText) view);
+                    vi6Var3.c.setDispatchBackWhenEmpty(true);
+                    return;
+                }
+                return;
+            case 13:
+                hw7 hw7Var5 = ((ui6) obj).e;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var5.b(f, f, true);
+                return;
+            case 14:
+                ((h87) obj).o1.c(z, !TextUtils.isEmpty(h87Var.p1.getText()));
+                return;
+            case 15:
+                zn7 zn7Var = (zn7) obj;
+                if (z && zn7Var.y != null) {
+                    zn7Var.O0(true);
+                    zn7Var.y.setCloseButtonVisible(true);
+                    if (!zn7Var.y.r.isFocused()) {
+                        zn7Var.y.r.requestFocus();
+                    }
+                    gl.F3(zn7Var.y.r);
+                    return;
+                }
+                return;
+            case 16:
+                hw7 hw7Var6 = ((PasscodeActivity) obj).f;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var6.b(f, f, true);
+                return;
+            case 17:
+                ((so9) obj).o(z);
+                return;
+            case 18:
+                ((s6a) obj).l1.c(z, !TextUtils.isEmpty(s6aVar.m1.getText()));
+                return;
+            case 19:
+                xnb xnbVar = ((ntb) obj).d;
+                if (z) {
+                    xnbVar.setText(gl.T2(sc6.M0(2131743829, null)));
+                    return;
+                } else {
+                    xnbVar.setText(gl.T2(sc6.M0(2131743830, null)));
+                    return;
+                }
+            case 20:
+                hw7 hw7Var7 = ((TwoStepVerificationActivity) obj).w;
+                if (z) {
+                    f = 1.0f;
+                }
+                hw7Var7.b(f, f, true);
                 return;
             default:
-                f00 f00Var3 = xs0Var.o;
-                if (f00Var3 != null) {
-                    hm.r(f00Var3);
-                    xs0Var.o = null;
-                }
-                if (!xs0Var.l && xs0Var.k != null) {
-                    float[] fArr = this.c;
-                    float f = fArr[0];
-                    float[] fArr2 = sensorEvent.values;
-                    fArr[0] = f + fArr2[0];
-                    fArr[1] = fArr[1] + fArr2[1];
-                    fArr[2] = fArr[2] + fArr2[2];
-                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
-                    long j2 = xs0Var.e;
-                    if (currentTimeMillis2 < j2) {
-                        f00 f00Var4 = new f00(this, (byte) 28);
-                        xs0Var.o = f00Var4;
-                        hm.d3(f00Var4, j2 - currentTimeMillis2);
-                        return;
+                uxc uxcVar = (uxc) obj;
+                if (z) {
+                    uxcVar.setError(false);
+                    uxcVar.e();
+                    String lowerCase = uxcVar.a.getText().toString().trim().toLowerCase();
+                    if (lowerCase.isEmpty()) {
+                        uxcVar.a();
+                    } else {
+                        uxcVar.f(lowerCase);
                     }
-                    c();
-                    return;
+                } else {
+                    uxcVar.a();
+                    if (!uxcVar.w && !uxcVar.b()) {
+                        uxcVar.setError(true);
+                    }
                 }
+                uxcVar.d();
                 return;
         }
-    }
-
-    private final void a(Sensor sensor, int i) {
-    }
-
-    private final void b(Sensor sensor, int i) {
     }
 }

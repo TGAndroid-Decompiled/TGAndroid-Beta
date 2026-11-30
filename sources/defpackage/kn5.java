@@ -1,65 +1,35 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class kn5 extends i2f {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+import java.util.Arrays;
+public final class kn5 {
+    public static final kn5 b;
+    public final float a;
 
-    @Override
-    public final yh7 b(ai7 ai7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
+    static {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new kn5(obj);
+    }
+
+    public kn5(tl4 tl4Var) {
+        this.a = tl4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new yh7(new mn5(bArr, null, null));
+        if (!(obj instanceof kn5)) {
+            return false;
         }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = wud.c(group);
-                c2.getClass();
-                if (!c2.equals("streamurl")) {
-                    if (c2.equals("streamtitle")) {
-                        str2 = group2;
-                    }
-                } else {
-                    str3 = group2;
-                }
-            }
+        kn5 kn5Var = (kn5) obj;
+        if (kn5.class.equals(kn5.class) && Float.compare(this.a, kn5Var.a) == 0 && txe.a(null, null)) {
+            return true;
         }
-        return new yh7(new mn5(bArr, str2, str3));
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{kn5.class, Float.valueOf(this.a), null});
     }
 }

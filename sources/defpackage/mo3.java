@@ -1,19 +1,759 @@
 package defpackage;
 
-import android.graphics.RuntimeShader;
-public abstract class mo3 {
-    public static RuntimeShader a() {
-        return new RuntimeShader("uniform float2 uSize;\nuniform float2 uOrigin;\nuniform float uRadius;\nuniform float uTime;\nuniform float uIntensity;\nuniform float uSweep;\nuniform float uDark;\nuniform float uHalo;\nuniform float uDp;\nuniform float uLevel;\nuniform float uPulse;\nuniform float uPulseAng;\nuniform float3 uL0;\nuniform float3 uL1;\nuniform float3 uL2;\nuniform float3 uLHi;\nuniform float uHaloW;\nuniform float uHaloS;\nuniform float uLift;\nuniform float uRimW;\nuniform float uRimB;\nuniform float3 uRim;\nuniform float uThin;\nuniform float uNStroke;\nuniform float uNGlow;\nuniform float uNSat;\nuniform float uHue;\nfloat3 hueShift(float3 c, float h) {\n  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn;\n  if (d < 0.0001) return c;\n  float hh = mx == c.r ? (c.g - c.b) / d : (mx == c.g ? 2.0 + (c.b - c.r) / d : 4.0 + (c.r - c.g) / d);\n  hh = fract(hh / 6.0 + h);\n  float3 k = clamp(abs(fract(hh + float3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\n  return mx * mix(float3(1.0), k, d / mx);\n}\nfloat sdRound(float2 p, float2 b, float r) {\n  float2 q = abs(p) - b + r;\n  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\nfloat hotAt(float a, float t) {\n  float h = 0.5 + 0.5 * sin(a * 2.0 + t * 1.15) * sin(a * 3.0 - t * 0.73 + 1.7);\n  h = smoothstep(0.15, 1.0, h);\n  return clamp(h * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n}\nhalf4 main(float2 fc) {\n  float2 hs = uSize * 0.5;\n  float2 c = uOrigin + hs;\n  float2 p = fc - c;\n  float d = sdRound(p, hs, uRadius);\n  float t = uTime;\n  float2 uv = (fc - uOrigin) / max(uSize.y, 1.0);\n  float ang = atan(p.y / max(hs.y, 1.0), p.x / max(hs.x, 1.0));\n  float hot = 0.5 + 0.5 * sin(ang * 2.0 + t * 1.15) * sin(ang * 3.0 - t * 0.73 + 1.7);\n  hot = smoothstep(0.15, 1.0, hot);\n  hot = clamp(hot * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n  float3 cA = mix(uL0, float3(0.12, 0.40, 1.0), uDark);\n  float3 cB = mix(uL1, float3(0.22, 0.86, 1.0), uDark);\n  float3 cC = mix(uL2, float3(0.43, 0.33, 1.0), uDark);\n  float tc = t * uDark;\n  float3 col = mix(cA, cB, 0.5 + 0.5 * sin(ang * 1.0 + tc * 0.9));\n  col = mix(col, cC, 0.5 + 0.5 * sin(ang * 2.0 - tc * 0.6 + uv.x * 1.3));\n  float dO = max(d, 0.0), dI = min(d, 0.0);\n  float aO = 0.0; float3 cO = col;\n  {\n    float hw = mix(uHaloW, 1.0, uDark), hsx = mix(uHaloS, 1.0, uDark);\n    float wav = 1.0 + (1.0 - uDark) * 0.40 * sin(ang * 3.0 + t * 1.3) * sin(ang * 2.0 - t * 0.8 + 1.1);\n    float halo = exp(-dO / (uHalo * mix(0.22, 0.36, uDark) * hw * wav)) * (mix(0.58, 0.22, uDark) + mix(0.42, 0.78, uDark) * hot);\n    halo *= 1.0 - smoothstep(uHalo * 0.7 * hw, uHalo * hw, dO);\n    aO = clamp(halo * mix(1.0 + 0.35 * uLevel, 0.85, uDark) * hsx, 0.0, 1.0);\n    float lift = (1.0 - uDark) * 0.5 * uLift * exp(-dO / (uHalo * 0.32 * hw)) * (1.0 - smoothstep(uHalo * 0.8 * hw, uHalo * 1.1 * hw, dO));\n    cO = (cO * aO + float3(1.0) * lift * (1.0 - aO)) / max(aO + lift * (1.0 - aO), 0.0001);\n    aO = aO + lift * (1.0 - aO);\n    float qb = dO / (0.6 * uDp);\n    float bline = (1.0 - uDark) * exp(-qb * qb) * 0.26;\n    float3 bc = mix(col, uRim, 0.5) * 0.72;\n    cO = (cO * aO + bc * bline) / max(aO + bline, 0.0001);\n    aO = min(1.0, aO + bline);\n    aO *= mix(1.0, uNGlow, uDark);\n  }\n  float aI = 0.0; float3 cI = col;\n  {\n    float mI = smoothstep(0.0, 9.0 * uDp, -dI) * uDark * 0.55;\n    if (mI > 0.0) {\n      float wy = smoothstep(-0.35 * hs.y, 0.35 * hs.y, p.y);\n      float aN = atan(-1.0, p.x / max(hs.x, 1.0)), aS = atan(1.0, p.x / max(hs.x, 1.0));\n      float hb = mix(hotAt(aN, t), hotAt(aS, t), wy);\n      float3 cN = mix(mix(cA, cB, 0.5 + 0.5 * sin(aN + tc * 0.9)), cC, 0.5 + 0.5 * sin(aN * 2.0 - tc * 0.6 + uv.x * 1.3));\n      float3 cS = mix(mix(cA, cB, 0.5 + 0.5 * sin(aS + tc * 0.9)), cC, 0.5 + 0.5 * sin(aS * 2.0 - tc * 0.6 + uv.x * 1.3));\n      hot = mix(hot, hb, mI);\n      col = mix(col, mix(cN, cS, wy), mI);\n    }\n  }\n  {\n    float rim = exp(dI / (mix(0.9 * uRimW, 1.4, uDark) * uDp)) * (mix(0.62, 0.45, uDark) + mix(0.38, 0.55, uDark) * hot) * mix(uRimB, 1.0, uDark);\n    float band = (exp(dI / (11.0 * uDp)) + exp(-(2.0 * hs.y + dI) / (11.0 * uDp))) * (0.25 + 0.75 * hot);\n    float n = sin(uv.x * 3.1 + t * 0.8 + sin(uv.y * 4.0 - t * 0.5) * 1.2) * sin(uv.y * 5.0 - t * 0.6 + sin(uv.x * 2.3 + t * 0.4) * 1.4);\n    n = 0.5 + 0.5 * n; n = n * n;\n    float inner = n * mix(0.0, 0.20, uDark) * (0.7 + 0.5 * uLevel);\n    float rim2 = exp(dI / (mix(1.8, 2.2, uDark) * uDp)) * (0.5 + 0.5 * hot);\n    float thinK = 1.0 - 0.45 * uThin * uDark;\n    aI = rim * mix(0.22, 0.95, uDark) * mix(1.0, uNStroke, uDark) + rim2 * mix(0.02, 0.0, uDark) + (band * mix(0.0, 0.42, uDark) * mix(1.0, uNGlow, uDark) + inner) * thinK;\n    cI = mix(col, mix(uLHi, float3(0.86, 0.95, 1.0), uDark), clamp(rim, 0.0, 1.0) * mix(0.12, 0.55, uDark));\n    cI = mix(cI, uRim, (1.0 - uDark) * clamp(rim * 1.2, 0.0, 1.0) * 0.85);\n    float wf = (1.0 - uDark) * 0.55 * (1.0 - clamp(rim * 1.3 + rim2 * 0.6, 0.0, 1.0));\n    cI = (cI * aI + float3(1.0) * wf) / max(aI + wf, 0.0001);\n    aI += wf;\n    float ql = (dI + 1.4 * uDp) / (0.6 * uDp);\n    float hl = (1.0 - uDark) * exp(-ql * ql) * 0.6;\n    float3 hlc = mix(uLHi, float3(1.0), 0.35);\n    cI = (cI * aI + hlc * hl) / max(aI + hl, 0.0001);\n    aI = min(1.0, aI + hl);\n  }\n  float kx = smoothstep(-0.7 * uDp, 0.7 * uDp, d);\n  float a = mix(aI, aO, kx);\n  float3 outc = (cI * aI * (1.0 - kx) + cO * aO * kx) / max(a, 0.0001);\n  if (uPulse >= 0.0) {\n    float head = uPulseAng + uPulse * 3.77;\n    float da = abs(mod(ang - head + 3.14159, 6.28318) - 3.14159);\n    float seg = exp(-da * da / 0.8) * sin(uPulse * 3.14159);\n    float edge = exp(-abs(d) / (1.6 * uDp));\n    float pa = seg * edge * 0.38;\n    outc = mix(outc, mix(uLHi, float3(0.80, 0.93, 1.0), uDark), clamp(pa / max(a + pa, 0.0001), 0.0, 1.0));\n    a += pa;\n  }\n  if (uSweep >= 0.0) {\n    float x = (fc.x - uOrigin.x) / max(uSize.x, 1.0);\n    float pos = mix(-0.35, 1.35, uSweep);\n    float k = (x - pos + (fc.y - c.y) / max(uSize.x, 1.0) * 0.9) / 0.15;\n    float core = exp(-k * k * 1.6);\n    float body = exp(-k * k * 0.22);\n    float trail = k < 0.0 ? exp(k * 0.32) * (1.0 - exp(-k * k * 0.5)) : 0.0;\n    float inside = 1.0 - smoothstep(-1.0, 1.0, d);\n    float near = exp(-max(d, 0.0) / (uHalo * 0.3));\n    float m = inside * mix(0.22, 1.0, uDark) + 0.6 * near * (1.0 - inside);\n    float3 cBand = mix(uL0, float3(0.18, 0.55, 1.0), uDark);\n    float3 cCore = mix(uLHi, float3(0.62, 0.95, 1.0), uDark);\n    float3 cTrail = mix(uL2, float3(0.42, 0.30, 0.95), uDark);\n    float aB = body * 0.30 * m, aC = core * mix(0.30, 0.34, uDark) * m, aT = trail * mix(0.20, 0.26, uDark) * m;\n    float sa = aB + aC + aT;\n    float3 sc = (cBand * aB + cCore * aC + cTrail * aT) / max(sa, 0.0001);\n    outc = mix(outc, sc, clamp(sa / max(a + sa, 0.0001), 0.0, 1.0));\n    a += sa;\n  }\n  if (uDark > 0.5 && uHue != 0.0) outc = hueShift(clamp(outc, 0.0, 1.0), uHue);\n  if (uDark > 0.5 && uNSat != 1.0) { float lu = dot(outc, float3(0.299, 0.587, 0.114)); outc = clamp(mix(float3(lu), outc, uNSat), 0.0, 1.0); }\n  a = clamp(a * uIntensity, 0.0, 1.0);\n  return half4(half3(outc * a), half(a));\n}\n");
+import android.content.Context;
+import android.media.AudioRecord;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+public final class mo3 {
+    public static final int[] F = {1000, 2000, 5000, 10000};
+    public static final String[][] G = {new String[]{"hey guys how are you", "Hey guys, how are you?"}, new String[]{"what do you think about this new feature | I recorded it this morning on my way to the office", "!I recorded it this morning on my way to the office."}, new String[]{"~", ""}, new String[]{"I think dictation looks really nice now and the text keeps every word even when I pause for a while", "I think dictation looks really nice now, and the text keeps every word even when I pause for a while."}, new String[]{"let's test it a bit more | then ship it to everyone this week if nobody finds a problem", "!Then ship it to everyone this week if nobody finds a problem."}};
+    public final ko3 A;
+    public long B;
+    public final ko3 C;
+    public long D;
+    public long E;
+    public final Context a;
+    public final long b;
+    public final lo3 c;
+    public final boolean d;
+    public final Handler e = new Handler(Looper.getMainLooper());
+    public final so3 f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public ArrayList j;
+    public cn3 k;
+    public zm3 l;
+    public boolean m;
+    public an3 n;
+    public String o;
+    public int p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public int v;
+    public cn3 w;
+    public String x;
+    public int y;
+    public int z;
+
+    public mo3(Context context, int i, long j, boolean z, lo3 lo3Var) {
+        so3 so3Var = new so3();
+        this.f = so3Var;
+        this.j = new ArrayList();
+        this.o = "";
+        this.A = new ko3(this, (byte) 0);
+        this.C = new ko3(this, (byte) 1);
+        this.a = context.getApplicationContext();
+        this.b = j;
+        this.d = z;
+        this.c = lo3Var;
+        so3Var.g = new ma3((byte) 21);
     }
 
-    public static RuntimeShader b(String str) {
-        return new RuntimeShader(str);
+    public final String a() {
+        String[] strArr = DictationLid.d;
+        zm3 zm3Var = this.l;
+        xm3[] xm3VarArr = DictationAsr.a;
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        ArrayList arrayList = (ArrayList) zm3Var.d;
+        if (arrayList != null) {
+            linkedHashSet.addAll(arrayList);
+        }
+        if (strArr != null) {
+            for (String str : strArr) {
+                if (!linkedHashSet.contains(str) && DictationAsr.M(str, zm3Var, false, false) != null) {
+                    linkedHashSet.add(str);
+                }
+            }
+        }
+        return TextUtils.join(",", linkedHashSet);
     }
 
-    public static void c() {
+    public final void b(Runnable runnable, long j) {
+        this.E += j;
+        this.e.postAtTime(new fe3(this, runnable, (byte) 21), SystemClock.uptimeMillis() + this.E);
     }
 
-    public static RuntimeShader d() {
-        return new RuntimeShader("uniform shader content;\nuniform shader alphaMask;\nuniform shader overlay;\nuniform float4 background_color_premultiplied;\nuniform float2 shader_offset;\nhalf4 main(float2 coord) {\n    half4 source = content.eval(coord);\n    half4 background = half4(background_color_premultiplied);\n    half4 base = source + background * (1.0 - source.a);\n    float2 shaderCoord = coord + shader_offset;\n    base *= alphaMask.eval(shaderCoord).a;\n    half4 top = overlay.eval(shaderCoord);\n    return top + base * (1.0 - top.a);\n}");
+    public final void c() {
+        this.h = true;
+        this.e.removeCallbacksAndMessages(null);
+        an3 an3Var = this.n;
+        if (an3Var != null) {
+            an3Var.l = true;
+        }
+        cn3 cn3Var = this.k;
+        if (cn3Var != null) {
+            cn3Var.d();
+            this.k = null;
+        }
+    }
+
+    public final void d(String str) {
+        String m;
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.e.removeCallbacksAndMessages(null);
+        an3 an3Var = this.n;
+        if (an3Var != null) {
+            an3Var.l = true;
+        }
+        cn3 cn3Var = this.k;
+        if (cn3Var != null) {
+            cn3Var.d();
+            this.k = null;
+        }
+        if (this.m) {
+            m = this.o;
+        } else {
+            m = this.f.m();
+        }
+        StringBuilder p = km8.p("finish error=", str, " sessions=");
+        p.append(this.i);
+        p.append(" chars=");
+        p.append(m.length());
+        Log.d("Dictation", p.toString());
+        this.c.a(m, str);
+    }
+
+    public final void e() {
+        an3 an3Var = this.n;
+        if (an3Var == null) {
+            cn3 cn3Var = this.k;
+            if (cn3Var != null) {
+                cn3Var.d();
+                return;
+            }
+            return;
+        }
+        an3Var.o = new do3(this, (byte) 2);
+        an3Var.k = true;
+    }
+
+    public final void f(int i, String str) {
+        String str2;
+        boolean z;
+        if (!this.h) {
+            so3 so3Var = this.f;
+            boolean g = so3Var.g(i);
+            StringBuilder m = ck9.m(i, "session ", " final ");
+            m.append(so3.b(str));
+            if (g) {
+                str2 = "";
+            } else {
+                str2 = " (stale)";
+            }
+            ks2.x(m, str2, "Dictation");
+            if (g) {
+                if (!so3Var.g(i)) {
+                    StringBuilder m2 = ck9.m(i, "session ", " STALE final ignored (current ");
+                    m2.append(so3Var.e);
+                    m2.append(", open ");
+                    m2.append(so3Var.f);
+                    m2.append("): ");
+                    m2.append(so3.b(str));
+                    so3Var.i(m2.toString());
+                    z = false;
+                } else {
+                    String m3 = so3Var.m();
+                    String trim = str.trim();
+                    if (!trim.isEmpty()) {
+                        ArrayList n = so3.n(trim);
+                        ArrayList n2 = so3.n(so3Var.b);
+                        if (!n2.isEmpty() && so3.l(n, n2, Math.min(3, n2.size()))) {
+                            so3Var.b = "";
+                            so3Var.c = trim;
+                        } else {
+                            so3Var.a(trim, so3Var.d);
+                        }
+                    }
+                    so3Var.c("final");
+                    z = !m3.equals(so3Var.m());
+                }
+                if (z) {
+                    this.c.f(so3Var.m());
+                }
+                if (this.g) {
+                    d(null);
+                }
+            }
+        }
+    }
+
+    public final void g(int i, String str) {
+        if (!this.h) {
+            so3 so3Var = this.f;
+            boolean z = false;
+            if (!so3Var.g(i)) {
+                StringBuilder m = ck9.m(i, "session ", " STALE partial ignored (current ");
+                m.append(so3Var.e);
+                m.append(", open ");
+                m.append(so3Var.f);
+                m.append("): ");
+                m.append(so3.b(str));
+                so3Var.i(m.toString());
+            } else {
+                String m2 = so3Var.m();
+                String trim = str.trim();
+                if (!str.isEmpty() && Character.isWhitespace(str.charAt(0))) {
+                    z = true;
+                }
+                so3Var.a(trim, z);
+                z = !m2.equals(so3Var.m());
+            }
+            if (z && !this.g) {
+                this.c.f(so3Var.m());
+            }
+        }
+    }
+
+    public final void h() {
+        int state;
+        AudioRecord audioRecord;
+        if (!this.d && this.k == null && !this.h) {
+            cn3 cn3Var = this.w;
+            if (cn3Var != null) {
+                this.k = cn3Var;
+                cn3Var.g = new ho3(this, (byte) 0);
+                this.l = DictationAsr.X(sn3.c(this.a, this.b));
+                return;
+            }
+            zm3 X = DictationAsr.X(sn3.c(this.a, this.b));
+            this.l = X;
+            if (X != null) {
+                cn3 cn3Var2 = new cn3();
+                this.k = cn3Var2;
+                ho3 ho3Var = new ho3(this, (byte) 1);
+                try {
+                    AudioRecord audioRecord2 = new AudioRecord(6, 16000, 16, 2, Math.max(AudioRecord.getMinBufferSize(16000, 16, 2), 12800));
+                    cn3Var2.e = audioRecord2;
+                    state = audioRecord2.getState();
+                    audioRecord = cn3Var2.e;
+                } catch (Exception e) {
+                    Log.e("Dictation", "audio capture", e);
+                    AudioRecord audioRecord3 = cn3Var2.e;
+                    if (audioRecord3 != null) {
+                        audioRecord3.release();
+                    }
+                    cn3Var2.e = null;
+                }
+                if (state != 1) {
+                    audioRecord.release();
+                    cn3Var2.e = null;
+                    Log.d("Dictation", "own audio capture unavailable");
+                    this.k = null;
+                    return;
+                }
+                audioRecord.startRecording();
+                Thread thread = new Thread(new fe3(cn3Var2, ho3Var, (byte) 16), "DictationAudio");
+                cn3Var2.f = thread;
+                thread.start();
+            }
+        }
+    }
+
+    public final void i(final zm3 zm3Var) {
+        final int i = this.p + 1;
+        this.p = i;
+        this.l = zm3Var;
+        DictationAsr.k0((xm3) zm3Var.b, false, new ym3() {
+            @Override
+            public final void a(boolean z) {
+                mo3 mo3Var = mo3.this;
+                int i2 = i;
+                zm3 zm3Var2 = zm3Var;
+                if (!mo3Var.h && i2 == mo3Var.p) {
+                    if (!z) {
+                        mo3Var.d("speech model download failed");
+                        return;
+                    }
+                    an3 an3Var = mo3Var.n;
+                    if (an3Var != null) {
+                        an3Var.l = true;
+                    }
+                    an3 an3Var2 = new an3(mo3Var.k, zm3Var2, new af(mo3Var, i2, zm3Var2, (byte) 4));
+                    mo3Var.n = an3Var2;
+                    new Thread(new ih3(an3Var2, (byte) 15), "DictationAsr").start();
+                    if (mo3Var.g) {
+                        mo3Var.e();
+                    }
+                }
+            }
+        });
+    }
+
+    public final void j(String str) {
+        xm3 N;
+        if (!this.h && this.m && this.k != null && (N = DictationAsr.N(str)) != null) {
+            this.q = false;
+            this.e.removeCallbacks(this.A);
+            k(str);
+            i(new zm3(N, str, this.j, (byte) 0));
+        }
+    }
+
+    public final void k(String str) {
+        boolean equals;
+        if (str != null) {
+            String str2 = this.x;
+            HashMap hashMap = sn3.a;
+            if (str2 == null) {
+                equals = false;
+            } else {
+                equals = Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
+            }
+            if (!equals) {
+                this.x = str;
+                this.c.i(str);
+            }
+        }
+    }
+
+    public final void l() {
+        String str;
+        String str2;
+        zm3 zm3Var;
+        zm3 zm3Var2;
+        xm3 M;
+        long j;
+        byte b;
+        String[] strArr;
+        long j2;
+        String str3;
+        byte b2;
+        StringBuilder sb = new StringBuilder("start ");
+        boolean z = this.d;
+        if (z) {
+            str = "SIMULATED";
+        } else {
+            str = "real";
+        }
+        sb.append(str);
+        sb.append(" sdk=");
+        sb.append(Build.VERSION.SDK_INT);
+        sb.append(" locale=");
+        sb.append(Locale.getDefault());
+        char c = ' ';
+        if (this.k != null) {
+            str2 = " (captured " + (this.k.c() / 32) + " ms already)";
+        } else {
+            str2 = "";
+        }
+        ks2.x(sb, str2, "Dictation");
+        final byte b3 = 0;
+        Handler handler = this.e;
+        final byte b4 = 1;
+        if (z) {
+            this.D = SystemClock.elapsedRealtime();
+            long j3 = 0;
+            this.E = 0L;
+            handler.post(this.C);
+            b(new jc((byte) 10), 500L);
+            int i = 0;
+            while (i < 5) {
+                final int i2 = i + 1;
+                String[] strArr2 = G[i];
+                String str4 = strArr2[b3];
+                final String str5 = strArr2[b4];
+                if (i == 0) {
+                    j = j3;
+                } else {
+                    j = 140;
+                }
+                b(new Runnable(this) {
+                    public final mo3 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b5 = b3;
+                        String str6 = "";
+                        boolean z2 = true;
+                        int i3 = i2;
+                        mo3 mo3Var = this.b;
+                        switch (b5) {
+                            case 0:
+                                mo3Var.i = i3;
+                                so3 so3Var = mo3Var.f;
+                                if (so3Var.f) {
+                                    so3Var.c("superseded");
+                                }
+                                so3Var.e = i3;
+                                so3Var.f = true;
+                                so3Var.b = "";
+                                so3Var.c = "";
+                                so3Var.d = false;
+                                so3Var.i("session " + i3 + " begin");
+                                Log.d("Dictation", "session " + i3 + " start (simulated)");
+                                return;
+                            default:
+                                so3 so3Var2 = mo3Var.f;
+                                if (!mo3Var.h) {
+                                    if (!so3Var2.g(i3) && i3 != mo3Var.i) {
+                                        z2 = false;
+                                    }
+                                    StringBuilder m = ck9.m(i3, "session ", " no match");
+                                    if (!z2) {
+                                        str6 = " (stale, ignored)";
+                                    }
+                                    ks2.x(m, str6, "Dictation");
+                                    if (z2) {
+                                        so3Var2.f(i3, "no match");
+                                        mo3Var.c.f(so3Var2.m());
+                                        if (mo3Var.g) {
+                                            mo3Var.d(null);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, j);
+                if (i == 2) {
+                    b(new do3(this, (byte) 3), 60L);
+                }
+                if (str4.equals("~")) {
+                    b(new Runnable(this) {
+                        public final mo3 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run() {
+                            byte b5 = b4;
+                            String str6 = "";
+                            boolean z2 = true;
+                            int i3 = i2;
+                            mo3 mo3Var = this.b;
+                            switch (b5) {
+                                case 0:
+                                    mo3Var.i = i3;
+                                    so3 so3Var = mo3Var.f;
+                                    if (so3Var.f) {
+                                        so3Var.c("superseded");
+                                    }
+                                    so3Var.e = i3;
+                                    so3Var.f = true;
+                                    so3Var.b = "";
+                                    so3Var.c = "";
+                                    so3Var.d = false;
+                                    so3Var.i("session " + i3 + " begin");
+                                    Log.d("Dictation", "session " + i3 + " start (simulated)");
+                                    return;
+                                default:
+                                    so3 so3Var2 = mo3Var.f;
+                                    if (!mo3Var.h) {
+                                        if (!so3Var2.g(i3) && i3 != mo3Var.i) {
+                                            z2 = false;
+                                        }
+                                        StringBuilder m = ck9.m(i3, "session ", " no match");
+                                        if (!z2) {
+                                            str6 = " (stale, ignored)";
+                                        }
+                                        ks2.x(m, str6, "Dictation");
+                                        if (z2) {
+                                            so3Var2.f(i3, "no match");
+                                            mo3Var.c.f(so3Var2.m());
+                                            if (mo3Var.g) {
+                                                mo3Var.d(null);
+                                                return;
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    }, 5000L);
+                    b = b4;
+                } else {
+                    String[] split = str4.split(" \\| ");
+                    int length = split.length;
+                    int i3 = b3;
+                    while (i3 < length) {
+                        String[] split2 = split[i3].split(" ");
+                        StringBuilder sb2 = new StringBuilder();
+                        int i4 = b3;
+                        while (i4 < split2.length) {
+                            if (i4 > 0) {
+                                sb2.append(c);
+                            }
+                            sb2.append(split2[i4]);
+                            final String sb3 = sb2.toString();
+                            if (i == 3) {
+                                if (split2[i4].equals("now")) {
+                                    b2 = 300;
+                                } else if (split2[i4].equals("text")) {
+                                    b2 = 800;
+                                } else if (split2[i4].equals("word")) {
+                                    b2 = 1100;
+                                } else if (split2[i4].equals("pause")) {
+                                    b2 = 1500;
+                                } else {
+                                    b2 = b3;
+                                }
+                                strArr = split2;
+                                j2 = b2;
+                            } else {
+                                strArr = split2;
+                                j2 = 0;
+                            }
+                            int i5 = i;
+                            long length2 = (strArr[i4].length() * 24) + j2 + 170 + ((long) (Math.random() * 60.0d));
+                            if (!strArr[i4].equals("feature") && !strArr[i4].equals("office")) {
+                                b(new Runnable(this) {
+                                    public final mo3 b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void run() {
+                                        byte b5 = r4;
+                                        String str6 = sb3;
+                                        int i6 = i2;
+                                        mo3 mo3Var = this.b;
+                                        switch (b5) {
+                                            case 0:
+                                                mo3Var.f(i6, str6);
+                                                return;
+                                            case 1:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            case 2:
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            default:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                        }
+                                    }
+                                }, length2);
+                            } else {
+                                String substring = sb3.substring(0, sb3.length() - strArr[i4].length());
+                                if (strArr[i4].equals("feature")) {
+                                    str3 = "feet";
+                                } else {
+                                    str3 = "offers";
+                                }
+                                final String concat = substring.concat(str3);
+                                b(new Runnable(this) {
+                                    public final mo3 b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void run() {
+                                        byte b5 = r4;
+                                        String str6 = concat;
+                                        int i6 = i2;
+                                        mo3 mo3Var = this.b;
+                                        switch (b5) {
+                                            case 0:
+                                                mo3Var.f(i6, str6);
+                                                return;
+                                            case 1:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            case 2:
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            default:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                        }
+                                    }
+                                }, length2);
+                                b(new Runnable(this) {
+                                    public final mo3 b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void run() {
+                                        byte b5 = r4;
+                                        String str6 = sb3;
+                                        int i6 = i2;
+                                        mo3 mo3Var = this.b;
+                                        switch (b5) {
+                                            case 0:
+                                                mo3Var.f(i6, str6);
+                                                return;
+                                            case 1:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            case 2:
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                            default:
+                                                mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                                mo3Var.g(i6, str6);
+                                                return;
+                                        }
+                                    }
+                                }, 180L);
+                            }
+                            i4++;
+                            split2 = strArr;
+                            i = i5;
+                            b3 = 0;
+                            c = ' ';
+                        }
+                        b(new jc((byte) 10), 650L);
+                        i3++;
+                        i = i;
+                        b3 = 0;
+                        c = ' ';
+                    }
+                    b = 1;
+                    if (str5.startsWith("!")) {
+                        str5 = str5.substring(1);
+                    }
+                    b(new Runnable(this) {
+                        public final mo3 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run() {
+                            byte b5 = r4;
+                            String str6 = str5;
+                            int i6 = i2;
+                            mo3 mo3Var = this.b;
+                            switch (b5) {
+                                case 0:
+                                    mo3Var.f(i6, str6);
+                                    return;
+                                case 1:
+                                    mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                    mo3Var.g(i6, str6);
+                                    return;
+                                case 2:
+                                    mo3Var.g(i6, str6);
+                                    return;
+                                default:
+                                    mo3Var.B = SystemClock.elapsedRealtime() + 400;
+                                    mo3Var.g(i6, str6);
+                                    return;
+                            }
+                        }
+                    }, 900L);
+                }
+                i = i2;
+                b4 = b;
+                b3 = 0;
+                c = ' ';
+                j3 = 0;
+            }
+            b(new do3(this, b4), 1300L);
+            return;
+        }
+        if (this.k == null) {
+            h();
+        }
+        long j4 = this.b;
+        Context context = this.a;
+        this.j = sn3.c(context, j4);
+        if (this.l == null) {
+            d("speech recognition unavailable");
+        } else if (this.k == null) {
+            d("microphone error");
+        } else {
+            this.m = true;
+            boolean y = DictationAsr.y();
+            this.q = y;
+            if (y) {
+                ExecutorService executorService = DictationLid.a;
+                if (DictationAsr.y()) {
+                    DictationLid.a(context);
+                }
+                String string = ce7.e1().getString("tinylid_lang", null);
+                if (string != null && (M = DictationAsr.M(string, (zm3Var2 = this.l), false, false)) != null) {
+                    zm3Var = new zm3(M, string, (ArrayList) zm3Var2.d, (byte) 0);
+                } else {
+                    zm3Var = null;
+                }
+                if (zm3Var != null) {
+                    this.l = zm3Var;
+                }
+                handler.postDelayed(this.A, 700L);
+            } else {
+                k(this.l.t());
+            }
+            StringBuilder sb4 = new StringBuilder("tinyasr route: ");
+            sb4.append(this.l);
+            sb4.append(" (candidates ");
+            sb4.append(this.j);
+            sb4.append(", last sure ");
+            ExecutorService executorService2 = DictationLid.a;
+            sb4.append(ce7.e1().getString("tinylid_lang", null));
+            sb4.append(")");
+            Log.d("Dictation", sb4.toString());
+            i(this.l);
+        }
+    }
+
+    public final void m() {
+        cn3 cn3Var;
+        if (this.h) {
+            return;
+        }
+        this.g = true;
+        Log.d("Dictation", "stop requested (session " + this.i + ")");
+        if (this.d) {
+            Handler handler = this.e;
+            handler.removeCallbacksAndMessages(null);
+            this.f.f(this.i, "stop");
+            this.c.f(this.f.m());
+            handler.postDelayed(new do3(this, (byte) 0), 350L);
+        } else if (this.m) {
+            if (this.q && !this.s && !this.t && DictationLid.c != 0 && (cn3Var = this.k) != null) {
+                this.t = true;
+                int i = this.p;
+                cn3Var.d();
+                cn3 cn3Var2 = this.k;
+                DictationLid.i(500, new vg(this, i, (byte) 7), a(), cn3Var2.b(0, cn3Var2.c()));
+                return;
+            }
+            e();
+        } else {
+            d(null);
+        }
     }
 }

@@ -1,57 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qg3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final xg3 b;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+public final class qg3 extends in2 {
+    public int E;
+    public final Drawable F;
+    public final Drawable G;
+    public final ri3 H;
 
-    public qg3(xg3 xg3Var, byte b) {
-        this.a = b;
-        this.b = xg3Var;
+    public qg3(ri3 ri3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = ri3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void draw(Canvas canvas) {
         int i;
         int i2;
-        byte b = this.a;
-        xg3 xg3Var = this.b;
-        switch (b) {
-            case 0:
-                xg3Var.W3 = 1.0f;
-                xg3Var.Z3 = null;
-                xg3Var.a4 = null;
-                xg3Var.b4 = null;
-                xg3Var.invalidate();
-                return;
-            case 1:
-                xg3Var.X3 = 1.0f;
-                xg3Var.invalidate();
-                return;
-            default:
-                boolean z = xg3Var.T2;
-                if (xg3Var.R2) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                int i3 = (z ? 1 : 0) + i;
-                if (xg3Var.S2) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                int i4 = i3 + i2;
-                int i5 = xg3Var.w4;
-                if (i5 != i4) {
-                    xg3Var.I(i5, i4);
-                } else {
-                    xg3Var.A4 = false;
-                    xg3Var.y4 = i5;
-                }
-                xg3Var.invalidate();
-                return;
+        ri3 ri3Var = this.H;
+        int i3 = ri3Var.b;
+        if (i3 == 0) {
+            i = pqb.s8;
+        } else {
+            i = pqb.M8;
         }
+        int f = ri3Var.f(i);
+        if (this.E != f) {
+            this.E = f;
+            if (i3 == 0) {
+                i2 = pqb.A8;
+            } else {
+                i2 = pqb.P8;
+            }
+            int f2 = en2.f(0.1f, ri3Var.f(i2), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+        }
+        super.draw(canvas);
     }
 }

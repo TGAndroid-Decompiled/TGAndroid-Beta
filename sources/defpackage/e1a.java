@@ -1,6 +1,10 @@
 package defpackage;
 public interface e1a {
-    void b(n08 n08Var);
+    CharSequence getContentDescription();
 
-    void c(wvb wvbVar, j94 j94Var, m9c m9cVar);
+    int i0();
+
+    void o(boolean z, float f);
+
+    void x();
 }

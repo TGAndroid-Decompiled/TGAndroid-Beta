@@ -1,4 +1,4 @@
 package defpackage;
 public interface pd0 {
-    int getType();
+    void a(boolean z);
 }

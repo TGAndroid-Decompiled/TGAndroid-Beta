@@ -1,15 +1,56 @@
 package defpackage;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 public abstract class zkd {
-    public static final in0 a = new in0("experimental_settings_allowed", true);
-    public static final in0 b = new in0("audio_recorder_v2_enabled", true);
-    public static final p54 c = new p54("audio_recorder_noise_suppression", e40.a);
-    public static final p54 d = new p54("round_video_output_resolution", zr9.P480);
-    public static final p54 e = new p54("round_video_camera_resolution", vr9.a);
-    public static final p54 f = new p54("round_video_frame_rate", wr9.FPS_30);
-    public static final ft5 g = new Object();
-    public static final in0 h = new in0("round_video_composition", true);
-    public static final p54 i = new p54("round_video_last_camera", ur9.a);
-    public static final p54 j = new p54("header_done_button_style", goa.a);
-    public static final p54 k = new p54("header_done_button_shape", foa.b);
-    public static final in0 l = new in0("mtproto_rust_engine", false);
+    public static final Object a = new Object();
+    public static jrc b;
+
+    public static void a(Context context) {
+        if (b == null) {
+            jrc jrcVar = new jrc(context);
+            b = jrcVar;
+            synchronized (jrcVar.a) {
+                jrcVar.g = true;
+            }
+        }
+    }
+
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
+        }
+    }
+
+    public static void c(Context context, b6d b6dVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            b6dVar.b(intent).addOnCompleteListener(new lvb(intent, (byte) 15));
+        }
+    }
+
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
+    }
 }

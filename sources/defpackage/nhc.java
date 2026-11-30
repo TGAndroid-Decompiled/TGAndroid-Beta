@@ -1,33 +1,27 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class nhc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public ohc b;
-    public byte c;
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
+public abstract class nhc implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
+
+    public nhc(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
+    }
+
+    public abstract void a();
+
+    public abstract void b();
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public final void onDisplayAdded(int i) {
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
-        }
+    public final void onDisplayRemoved(int i) {
     }
 }

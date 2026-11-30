@@ -1,79 +1,47 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
 import android.widget.FrameLayout;
-public final class a91 extends FrameLayout {
-    public final byte a;
-    public int b;
-    public final kp7 c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class a91 extends FragmentContextView {
+    public final byte X0 = 1;
+    public final e Y0;
 
-    public a91(kp7 kp7Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.c = kp7Var;
-        this.b = -1;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        kp7 kp7Var = this.c;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
-                if (this.b != measuredWidth) {
-                    this.b = measuredWidth;
-                    ((m91) kp7Var).M.f();
-                    return;
-                }
-                return;
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                int i5 = i4 - i2;
-                int i6 = this.b;
-                if (i6 != -1 && Math.abs(i6 - i5) > hm.L(20.0f)) {
-                    we2 we2Var = (we2) kp7Var;
-                    we2Var.b.A0(we2Var.W - 1);
-                }
-                this.b = i5;
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                Point point = hm.q;
-                int i7 = point.x + point.y;
-                int i8 = this.b;
-                if (i8 > 0 && i8 != i7) {
-                    setVisibility(8);
-                    mc5 mc5Var = (mc5) kp7Var;
-                    mc5Var.y = false;
-                    mc5Var.a();
-                }
-                this.b = i7;
-                return;
-        }
+    public a91(k2c k2cVar, Context context, k2c k2cVar2) {
+        super(context, k2cVar2, null, false, null);
+        this.Y0 = k2cVar;
     }
 
     @Override
     public final void setVisibility(int i) {
-        switch (this.a) {
-            case 2:
-                super.setVisibility(i);
-                if (i == 8) {
-                    this.b = -1;
-                    return;
+        byte b = this.X0;
+        boolean z = false;
+        e eVar = this.Y0;
+        switch (b) {
+            case 0:
+                k91 k91Var = (k91) eVar;
+                gk3 gk3Var = k91Var.I;
+                FrameLayout frameLayout = k91Var.J;
+                if (i == 0) {
+                    z = true;
                 }
+                gk3Var.j(frameLayout, z, true);
                 return;
             default:
-                super.setVisibility(i);
+                k2c k2cVar = (k2c) eVar;
+                gk3 gk3Var2 = k2cVar.V0;
+                FrameLayout frameLayout2 = k2cVar.G0;
+                if (i == 0) {
+                    z = true;
+                }
+                gk3Var2.j(frameLayout2, z, true);
                 return;
         }
     }
 
-    public a91(m91 m91Var, Context context) {
-        super(context);
-        this.a = (byte) 0;
-        this.c = m91Var;
+    public a91(k91 k91Var, Context context, k91 k91Var2, y81 y81Var, kqb kqbVar) {
+        super(context, k91Var2, y81Var, false, kqbVar);
+        this.Y0 = k91Var;
     }
 }

@@ -1,205 +1,133 @@
 package defpackage;
+public final class qo8 implements Runnable {
+    public final byte a;
+    public final ro8 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-public abstract class qo8 extends u99 implements kp7, cx7 {
-    public final ArrayList f3;
-    public final v66 g3;
-    public boolean h3;
-    public boolean i3;
-    public final int j3;
-    public boolean k3;
-    public boolean l3;
-    public final pk7 m3;
-    public final r53 n3;
-    public final ArrayList o3;
-    public final jo7 p3;
-    public View q3;
-    public boolean r3;
-    public int s3;
-    public int t3;
-    public boolean u3;
-    public boolean v3;
-
-    public qo8(Context context, int i) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.f3 = arrayList;
-        this.h3 = true;
-        this.i3 = true;
-        dn8 dn8Var = (dn8) this;
-        this.m3 = new pk7(dn8Var, (byte) 9);
-        this.n3 = new r53(0.0f, 0.5f, 0.5f, 1.0f);
-        this.o3 = new ArrayList();
-        this.p3 = new jo7((byte) 8);
-        this.t3 = -1;
-        this.j3 = i;
-        v66 v66Var = new v66();
-        this.g3 = v66Var;
-        setLayoutManager(v66Var);
-        setAdapter(new no8(dn8Var));
-        setClipChildren(false);
-        setOnScrollListener(new ur7(dn8Var, (byte) 5));
-        setOnItemClickListener(new mh4(dn8Var, (byte) 24));
-        iu6.d0(i).q1();
-        arrayList.clear();
-        arrayList.addAll(iu6.d0(i).C0);
-        getAdapter().f();
-        invalidate();
-    }
-
-    public final void B1(View view, boolean z) {
-        boolean z2;
-        if (view != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.k3 = z2;
-        for (int i = 0; i < getChildCount(); i++) {
-            po8 po8Var = (po8) getChildAt(i);
-            if (po8Var == view) {
-                po8Var.a(true, true, z);
-            } else {
-                po8Var.a(!this.k3, false, z);
-            }
-        }
-    }
-
-    public final void C1() {
-        if (!this.v3) {
-            return;
-        }
-        pk7 pk7Var = this.m3;
-        hm.r(pk7Var);
-        hm.d3(pk7Var, 2700L);
+    public qo8(ro8 ro8Var, byte b) {
+        this.a = b;
+        this.b = ro8Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.o5) {
-            ArrayList arrayList = this.f3;
-            arrayList.clear();
-            arrayList.addAll(iu6.d0(this.j3).C0);
-            getAdapter().f();
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.u3) {
-            ArrayList arrayList = this.o3;
-            arrayList.clear();
-            for (int i = 0; i < getChildCount(); i++) {
-                po8 po8Var = (po8) getChildAt(i);
-                float measuredHeight = ((po8Var.getMeasuredHeight() + po8Var.getTop()) + (po8Var.getMeasuredHeight() >> 1)) / (po8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
-                if (measuredHeight > 1.0f) {
-                    measuredHeight = 2.0f - measuredHeight;
-                }
-                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
-                po8Var.a = i2;
-                po8Var.b.setTranslationX((1.0f - this.n3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
-                arrayList.add(po8Var);
-            }
-            Collections.sort(arrayList, this.p3);
-            if ((this.i3 || this.r3) && arrayList.size() > 0 && !this.f3.isEmpty()) {
-                View view = (View) b10.g(1, arrayList);
-                this.q3 = view;
-                B1(view, !this.i3);
-                this.i3 = false;
-                this.r3 = false;
-            } else if (this.q3 != b10.g(1, arrayList)) {
-                this.q3 = (View) b10.g(1, arrayList);
-                if (this.l3) {
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                canvas.save();
-                canvas.translate(((po8) arrayList.get(i3)).getX(), ((po8) arrayList.get(i3)).getY());
-                ((po8) arrayList.get(i3)).draw(canvas);
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return true;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        op7.f(this.j3).b(this, op7.o5);
-        C1();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        op7.f(this.j3).n(this, op7.o5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.h3 && !this.f3.isEmpty() && getChildCount() > 0) {
-            this.h3 = false;
-            hm.c3(new aj8(this, (byte) 5));
-        }
-        int i5 = this.t3;
-        if (i5 > 0) {
-            xa9 L = L(i5);
-            if (L != null) {
-                B1(L.a, false);
-            }
-            this.t3 = -1;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
-            this.s3 = View.MeasureSpec.getSize(i);
-        } else {
-            this.s3 = View.MeasureSpec.getSize(i2);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setAutoPlayEnabled(boolean z) {
-        if (this.v3 != z) {
-            this.v3 = z;
-            if (z) {
-                C1();
-                this.r3 = true;
-                invalidate();
-                return;
-            }
-            hm.r(this.m3);
-            B1(null, true);
-        }
-    }
-
-    public void setOffset(float f) {
+    public final void run() {
         boolean z;
-        if (Math.abs(f / getMeasuredWidth()) < 1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.u3 != z) {
-            this.u3 = z;
-            invalidate();
+        byte b = this.a;
+        boolean z2 = true;
+        ro8 ro8Var = this.b;
+        switch (b) {
+            case 0:
+                ro8Var.r();
+                return;
+            case 1:
+                ro8Var.m(0L);
+                return;
+            case 2:
+                qo8 qo8Var = ro8Var.L;
+                bic bicVar = ro8Var.e;
+                if (bicVar != null && ro8Var.G != null) {
+                    long S = bicVar.S();
+                    if (ro8Var.getDuration() > 1) {
+                        float duration = ((float) S) / ((float) ro8Var.getDuration());
+                        if (!ro8Var.G.n1) {
+                            rab rabVar = ro8Var.d;
+                            if ((duration < rabVar.Z || duration > rabVar.a0) && System.currentTimeMillis() - ro8Var.K > 500) {
+                                ro8Var.K = System.currentTimeMillis();
+                                bic bicVar2 = ro8Var.e;
+                                S = ro8Var.d.Z * ((float) ro8Var.getDuration());
+                                bicVar2.p0(S, false);
+                                ro8Var.w(true);
+                                ro8Var.y(true);
+                                ro8Var.G.setProgress(ro8Var.e.S());
+                            }
+                        }
+                        if (S < ro8Var.J) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        ro8Var.w(z);
+                        if (S >= ro8Var.J) {
+                            z2 = false;
+                        }
+                        ro8Var.y(z2);
+                        ro8Var.G.setProgress(ro8Var.e.S());
+                    } else {
+                        ro8Var.G.setProgress(ro8Var.e.S());
+                    }
+                    if (ro8Var.e.c0()) {
+                        gl.r(qo8Var);
+                        gl.e3(qo8Var, 1000.0f / gl.r);
+                    }
+                    ro8Var.J = S;
+                    return;
+                }
+                return;
+            case 3:
+                qo8 qo8Var2 = ro8Var.M;
+                if (ro8Var.E != null && ro8Var.e == null && ro8Var.y == null && ro8Var.G != null && !ro8Var.i()) {
+                    long S2 = ro8Var.E.S();
+                    rab rabVar2 = ro8Var.d;
+                    if (rabVar2 != null) {
+                        float f = (float) S2;
+                        float f2 = rabVar2.E;
+                        float f3 = (float) rabVar2.C;
+                        if ((f < f2 * f3 || f > rabVar2.F * f3) && System.currentTimeMillis() - ro8Var.K > 500) {
+                            ro8Var.K = System.currentTimeMillis();
+                            bic bicVar3 = ro8Var.E;
+                            rab rabVar3 = ro8Var.d;
+                            S2 = rabVar3.E * ((float) rabVar3.C);
+                            bicVar3.p0(S2, false);
+                        }
+                    }
+                    ro8Var.G.setProgress(S2);
+                    if (ro8Var.E.c0()) {
+                        gl.r(qo8Var2);
+                        gl.e3(qo8Var2, 1000.0f / gl.r);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                qo8 qo8Var3 = ro8Var.N;
+                if (ro8Var.y != null && ro8Var.e == null && !ro8Var.i() && ro8Var.G != null) {
+                    long S3 = ro8Var.y.S();
+                    rab rabVar4 = ro8Var.d;
+                    if (rabVar4 != null) {
+                        float f4 = (float) S3;
+                        float f5 = rabVar4.s0;
+                        float f6 = (float) rabVar4.q0;
+                        if ((f4 < f5 * f6 || f4 > rabVar4.t0 * f6) && System.currentTimeMillis() - ro8Var.K > 500) {
+                            ro8Var.K = System.currentTimeMillis();
+                            bic bicVar4 = ro8Var.y;
+                            rab rabVar5 = ro8Var.d;
+                            S3 = rabVar5.s0 * ((float) rabVar5.q0);
+                            bicVar4.p0(S3, false);
+                            ro8Var.w(true);
+                        }
+                    }
+                    ro8Var.G.setProgress(S3);
+                    if (ro8Var.y.c0()) {
+                        gl.r(qo8Var3);
+                        gl.e3(qo8Var3, 1000.0f / gl.r);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                bhc bhcVar = ro8Var.n;
+                if (bhcVar != null) {
+                    og4 og4Var = bhcVar.b;
+                    if (og4Var != null) {
+                        og4Var.postRunnable(new mg4(og4Var, (byte) 0));
+                    }
+                    bhcVar.a = null;
+                    ro8Var.removeView(ro8Var.n);
+                    ro8Var.n = null;
+                    return;
+                }
+                return;
         }
     }
 }

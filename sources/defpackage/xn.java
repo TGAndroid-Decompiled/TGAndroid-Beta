@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-public final class xn implements TimeInterpolator {
-    public int[] a;
-    public int b;
-    public int c;
+import android.window.BackEvent;
+public final class xn {
+    public static final xn a = new Object();
 
-    @Override
-    public final float getInterpolation(float f) {
-        float f2;
-        int i = (int) ((f * this.c) + 0.5f);
-        int i2 = this.b;
-        int[] iArr = this.a;
-        int i3 = 0;
-        while (true) {
-            if (i3 < i2) {
-                int i4 = iArr[i3];
-                if (i >= i4) {
-                    i -= i4;
-                    i3++;
-                } else {
-                    f2 = i / this.c;
-                    break;
-                }
-            } else {
-                f2 = 0.0f;
-                break;
-            }
-        }
-        return (i3 / i2) + f2;
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
+    }
+
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
+    }
+
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
+    }
+
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
+    }
+
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

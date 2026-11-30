@@ -1,20 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class u04 implements View.OnFocusChangeListener {
-    public final t34 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class u04 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final x24 c;
 
-    public u04(t34 t34Var) {
-        this.a = t34Var;
+    public u04(x24 x24Var, boolean z, byte b) {
+        this.a = b;
+        this.c = x24Var;
+        this.b = z;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] F0 = hm.F0();
-            t34 t34Var = this.a;
-            t34Var.X0 = F0;
-            iu6.d0(t34Var.d1).O(t34Var.X0, false);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        x24 x24Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    x24Var.y.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    x24Var.E.setVisibility(4);
+                    return;
+                }
+                return;
         }
     }
 }

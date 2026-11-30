@@ -1,79 +1,124 @@
 package defpackage;
 
 import android.content.Context;
-public class po0 extends ig0 {
-    public static final int w = 0;
-    public byte s;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+public final class po0 extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final kqb c;
+    public final enb d;
+    public final enb e;
+    public final Drawable f;
+    public final Drawable g;
+    public int h;
+    public int i;
+    public final Paint j;
+    public int k;
 
-    public po0(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.d.setTypeface(hm.o());
+    public po0(int i, kqb kqbVar, Context context) {
+        Paint paint = new Paint(1);
+        this.j = paint;
+        this.b = i;
+        this.c = kqbVar;
+        enb enbVar = new enb(sc6.M0(2131753053, null), 14.0f, gl.o());
+        this.d = enbVar;
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        enbVar.a();
+        enb enbVar2 = new enb("", 13.0f, null);
+        this.e = enbVar2;
+        enbVar2.l(4);
+        enbVar2.a();
+        this.f = context.getResources().getDrawable(2131231182).mutate();
+        Drawable e = b00.e(context, 2131230874);
+        this.g = e;
+        e.setAlpha(153);
+        paint.setColor(-16777216);
+        paint.setAlpha(30);
     }
 
     @Override
-    public final boolean b() {
-        return !(this instanceof qo0);
-    }
-
-    @Override
-    public void d() {
+    public final void draw(Canvas canvas) {
         int i;
         int i2;
-        float f;
-        float f2;
-        int i3;
-        float f3;
-        float f4;
-        int i4 = 3;
-        if (nd6.a0) {
-            i = 5;
+        boolean b1;
+        kqb kqbVar = this.c;
+        if (pqb.g1(kqbVar)) {
+            int v0 = pqb.v0(pqb.Fa, kqbVar);
+            i = pqb.v0(pqb.Ga, kqbVar);
+            i2 = v0;
         } else {
-            i = 3;
+            i = -1;
+            i2 = -1;
         }
-        this.c.setLayoutParams(dve.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = nd6.a0;
-        if (z) {
-            i2 = 5;
+        int i3 = this.k;
+        Drawable drawable = this.g;
+        Drawable drawable2 = this.f;
+        if (i3 != i || drawable2.getColorFilter() == null) {
+            this.k = i;
+            int i4 = this.k;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
+        }
+        Paint U0 = pqb.U0("paintChatActionBackground", kqbVar);
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), U0);
+        if (kqbVar != null) {
+            b1 = kqbVar.g();
         } else {
-            i2 = 3;
+            b1 = pqb.b1();
         }
-        int i5 = i2 | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 109.0f;
+        if (b1) {
+            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), pqb.U0("paintChatActionBackgroundDarken", kqbVar));
         }
-        if (z) {
-            f2 = 109.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(dve.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
-        boolean z2 = nd6.a0;
-        if (z2) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i6 = i3 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 109.0f;
-        }
-        if (z2) {
-            f4 = 109.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(dve.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
-        if (nd6.a0) {
-            i4 = 5;
-        }
-        this.f.setLayoutParams(dve.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+        canvas.save();
+        canvas.translate(0.0f, rectF.top + gl.M(17.0f));
+        canvas.drawCircle(rectF.centerX(), gl.M(35.0f), gl.M(35.0f), this.j);
+        int centerX = (int) (rectF.centerX() - gl.M(20.0f));
+        int M = gl.M(15.0f);
+        drawable2.setBounds(centerX, M, gl.M(40.0f) + centerX, gl.M(40.0f) + M);
+        drawable2.draw(canvas);
+        canvas.translate(0.0f, gl.M(70.0f));
+        canvas.translate(0.0f, gl.M(14.0f));
+        float centerX2 = rectF.centerX();
+        enb enbVar = this.d;
+        this.d.c(centerX2 - (enbVar.j() / 2.0f), enbVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, enbVar.h());
+        canvas.translate(0.0f, gl.M(4.0f));
+        float centerX3 = rectF.centerX();
+        enb enbVar2 = this.e;
+        this.e.c(centerX3 - (enbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, enbVar2.h());
+        canvas.translate(0.0f, gl.M(2.0f));
+        drawable.setBounds((int) (rectF.centerX() - gl.M(10.0f)), 0, (int) (rectF.centerX() + gl.M(10.0f)), gl.M(20.0f));
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public int getSelectedType() {
-        return this.s;
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.set(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

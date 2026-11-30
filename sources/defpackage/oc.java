@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class oc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final sc b;
+import android.content.DialogInterface;
+import android.view.View;
+import android.widget.AdapterView;
+public final class oc implements AdapterView.OnItemClickListener {
+    public final sc a;
+    public final pc b;
 
-    public oc(sc scVar, byte b) {
-        this.a = b;
-        this.b = scVar;
+    public oc(pc pcVar, sc scVar) {
+        this.b = pcVar;
+        this.a = scVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sc scVar = this.b;
-        switch (b) {
-            case 0:
-                scVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scVar.invalidate();
-                return;
-            case 1:
-                scVar.f(valueAnimator);
-                return;
-            case 2:
-                scVar.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            default:
-                scVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        pc pcVar = this.b;
+        DialogInterface.OnClickListener onClickListener = pcVar.j;
+        sc scVar = this.a;
+        onClickListener.onClick(scVar.b, i);
+        if (!pcVar.l) {
+            scVar.b.dismiss();
         }
     }
 }

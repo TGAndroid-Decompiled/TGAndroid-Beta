@@ -1,36 +1,83 @@
 package defpackage;
-public final class haf extends umf {
-    private static final ymf zzb = new Object();
-    private static final haf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private xmf zzh = vmf.d;
 
-    static {
-        haf hafVar = new haf();
-        zzd = hafVar;
-        umf.e(haf.class, hafVar);
+import java.util.ListIterator;
+public final class haf extends mcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final tef d;
+
+    public haf(tef tefVar, int i) {
+        super((byte) 3);
+        int size = tefVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = tefVar;
+            return;
+        }
+        bv3.g(g9f.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new tmf(zzd);
-                }
-                return new haf();
-            }
-            return new rof(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", i7f.E});
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

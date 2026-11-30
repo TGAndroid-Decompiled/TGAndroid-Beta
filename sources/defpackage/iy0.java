@@ -1,61 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class iy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ky0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+public final class iy0 extends om7 {
+    public final boolean m0;
+    public final oy0 n0;
 
-    public iy0(ky0 ky0Var, byte b) {
-        this.a = b;
-        this.b = ky0Var;
+    public iy0(oy0 oy0Var, Context context, boolean z, boolean z2) {
+        super(context);
+        this.n0 = oy0Var;
+        this.m0 = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        ky0 ky0Var = this.b;
-        switch (b) {
-            case 0:
-                my0 my0Var = ky0Var.H;
-                my0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                my0Var.f0();
-                my0Var.o0(my0Var.b.getTranslationY());
-                ky0Var.invalidate();
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ky0Var.E = floatValue;
-                my0 my0Var2 = ky0Var.H;
-                my0Var2.b.setTranslationX(floatValue);
-                my0Var2.c.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ky0Var.E = floatValue2;
-                my0 my0Var3 = ky0Var.H;
-                my0Var3.b.setTranslationX(floatValue2);
-                my0Var3.c.invalidate();
-                return;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                my0 my0Var4 = ky0Var.H;
-                id idVar = my0Var4.Z;
-                if (my0Var4.p0) {
-                    i = (int) (my0Var4.q0 * floatValue3);
-                } else {
-                    i = 0;
-                }
-                idVar.setAlpha(i);
-                return;
-            default:
-                my0 my0Var5 = ky0Var.H;
-                dy0 dy0Var = my0Var5.c;
-                if (dy0Var != null) {
-                    dy0Var.invalidate();
-                }
-                my0Var5.f0();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        oy0 oy0Var = this.n0;
+        oy0Var.S0(canvas, this);
+        super.dispatchDraw(canvas);
+        oy0Var.R0(canvas, this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            oy0 oy0Var = this.n0;
+            if (y < oy0Var.s0.getBounds().top) {
+                oy0Var.dismiss();
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        oy0 oy0Var = this.n0;
+        oy0Var.q1 = size;
+        oy0Var.O0(i, i2);
+        if (this.m0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(oy0Var.q1, 1073741824);
+        }
+        super.onMeasure(i, i2);
     }
 }

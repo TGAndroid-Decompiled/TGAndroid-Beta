@@ -1,19 +1,9 @@
 package defpackage;
-public final class eed extends hfd {
-    public final transient Object[] e;
+public final class eed extends Exception {
+    public final ft2 a;
 
-    public eed(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eed.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public eed(ft2 ft2Var) {
+        vye.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", ft2Var.b());
+        this.a = ft2Var;
     }
 }

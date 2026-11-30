@@ -1,66 +1,47 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
-public final class tr2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final vr2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class tr2 extends aw7 implements Serializable {
+    public final Comparator[] a;
 
-    public tr2(vr2 vr2Var) {
-        this.d = vr2Var;
+    public tr2(e51 e51Var, e51 e51Var2) {
+        this.a = new Comparator[]{e51Var, e51Var2};
     }
 
-    public final void a(View view) {
-        if (!this.c) {
-            this.c = true;
-            view.getViewTreeObserver().addOnDrawListener(this);
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (this.c) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                decorView.invalidate();
-                return;
-            } else {
-                decorView.postInvalidate();
-                return;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        decorView.postOnAnimation(new rd2(this, (byte) 12));
+        if (obj instanceof tr2) {
+            return Arrays.equals(this.a, ((tr2) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-            this.b = null;
-            ry ryVar = this.d.s;
-            synchronized (ryVar.c) {
-                z = ryVar.b;
-            }
-            if (z) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-            }
-        } else if (SystemClock.uptimeMillis() > this.a) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
     }
 
-    @Override
-    public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
+    public final String toString() {
+        return b00.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

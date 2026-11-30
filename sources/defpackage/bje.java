@@ -1,20 +1,17 @@
 package defpackage;
-public interface bje {
-    void a(Object obj, byte[] bArr, int i, int i2, on6 on6Var);
+public final class bje implements us7 {
+    public static final bje a = new Object();
 
-    boolean b(dae daeVar, dae daeVar2);
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
 
-    int c(dae daeVar);
-
-    boolean d(Object obj);
-
-    void e(Object obj, ha9 ha9Var);
-
-    int f(dae daeVar);
-
-    dae zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

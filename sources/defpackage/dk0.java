@@ -1,8 +1,10 @@
 package defpackage;
+public final class dk0 {
+    public final int a;
+    public int b;
+    public int c;
 
-import android.hardware.biometrics.BiometricManager;
-public abstract class dk0 {
-    public static int a(BiometricManager biometricManager, int i) {
-        return biometricManager.canAuthenticate(i);
+    public dk0(int i) {
+        this.a = i;
     }
 }

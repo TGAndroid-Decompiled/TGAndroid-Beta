@@ -1,15 +1,22 @@
 package defpackage;
-public final class uj0 implements ht7 {
-    public final byte a;
-    public final bk0 b;
 
-    public uj0(bk0 bk0Var, byte b) {
-        this.a = b;
-        this.b = bk0Var;
+import android.graphics.Bitmap;
+public final class uj0 extends da3 {
+    public Bitmap a;
+    public final wj0 b;
+
+    public uj0(wj0 wj0Var) {
+        this.b = wj0Var;
     }
 
     @Override
-    public final void d1(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj0.d1(java.lang.Object):void");
+    public final void clear() {
+        this.a = null;
+        super.clear();
+    }
+
+    @Override
+    public final void release() {
+        this.b.o(this);
     }
 }

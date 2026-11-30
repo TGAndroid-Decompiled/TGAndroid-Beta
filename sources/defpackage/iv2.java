@@ -1,36 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.ContactsActivity;
-public final class iv2 implements hh7 {
+import java.util.ArrayList;
+public final class iv2 implements Runnable {
     public final byte a;
-    public final ContactsActivity b;
+    public final uv2 b;
+    public final ArrayList c;
 
-    public iv2(ContactsActivity contactsActivity, byte b) {
+    public iv2(uv2 uv2Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = contactsActivity;
+        this.b = uv2Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                contactsActivity.Y = z;
-                if (i != 0) {
-                    contactsActivity.c0(false);
-                    return;
-                }
-                return;
-            default:
-                contactsActivity.j0(i);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv2.run():void");
     }
 }

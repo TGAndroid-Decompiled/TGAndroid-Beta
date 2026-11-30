@@ -1,31 +1,44 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
-public final class z68 implements NativeLifecycleLock.NativePointerCallable {
+import org.telegram.tgnet.tl.TL_stories;
+public final class z68 implements gfc {
     public final byte a;
-    public final long b;
-    public final String c;
+    public final m88 b;
 
-    public z68(long j, String str, byte b) {
+    public z68(m88 m88Var, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = str;
+        this.b = m88Var;
     }
 
     @Override
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                m88Var.getClass();
+                m88Var.u3 = ((Long) obj).longValue();
+                f78 f78Var = m88Var.L1;
+                if (f78Var != null) {
+                    f78Var.P(true);
+                    m88Var.L1.K2();
+                }
+                m88Var.h0(true);
+                return;
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    cfb cfbVar = m88Var.t0;
+                    if (cfbVar != null) {
+                        cfbVar.k1 = false;
+                        cfbVar.U();
+                        return;
+                    }
+                    return;
+                }
+                m88Var.s3 = tL_premium_boostsStatus;
+                ce7.s1(m88Var.m2).G0().b(m88Var.l1, tL_premium_boostsStatus, new s45(m88Var, tL_premium_boostsStatus, (byte) 18));
+                return;
         }
     }
 }

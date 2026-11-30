@@ -1,131 +1,150 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
-public final class tf1 extends n86 {
-    public final byte M;
-    public final Object N;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class tf1 implements cl1 {
+    public final vf1 a;
 
-    public tf1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
+    public tf1(vf1 vf1Var) {
+        this.a = vf1Var;
     }
 
     @Override
-    public final int a() {
-        switch (this.M) {
-            case 4:
-                return ((UndoView) this.N).a;
-            default:
-                return super.a();
+    public final void I(long j) {
+        yf1 yf1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            if (ce7.s1(yf1.l0(yf1Var)).C(bundle, yf1Var, null, null)) {
+                yf1Var.presentFragment(new cv1(bundle), true);
+            }
+        } else if (j != pdc.h(yf1.m0(yf1Var)).e()) {
+            Bundle k = uv6.k(j, "user_id");
+            yf1Var.I0(k, j);
+            ProfileActivity profileActivity = new ProfileActivity(k, null);
+            profileActivity.x3(0);
+            yf1Var.presentFragment(profileActivity);
         }
     }
 
     @Override
-    public final int c() {
-        switch (this.M) {
-            case 3:
-                Integer num = ((job) this.N).d;
-                if (num != null) {
-                    return num.intValue();
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i0(fl1 fl1Var, float f, float f2) {
+        yf1 yf1Var = this.a.n;
+        int i = yf1.R0;
+        return yf1Var.L0(fl1Var, 0.0f, 0.0f);
+    }
+
+    @Override
+    public final void o(fl1 fl1Var) {
+        yf1 yf1Var = this.a.n;
+        y57 messageObject = fl1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            yh1 yh1Var = new yh1(a());
+            yh1Var.m0 = yf1Var;
+            yf1Var.presentFragment(yh1Var);
+            return;
+        }
+        PhotoViewer.q0().T1(null, yf1Var, null);
+        TLRPC.PhotoSize x = tc4.x(messageObject.p0, 640, false, null, false);
+        if (x != null) {
+            PhotoViewer.q0().k1(x.location, io5.i(x, messageObject.k.action.photo), yf1Var.D0);
+            return;
+        }
+        PhotoViewer.q0().l1(messageObject, null, 0L, 0L, 0L, yf1Var.D0);
+    }
+
+    @Override
+    public final e w() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        yf1 yf1Var = this.a.n;
+        if (yf1Var.C0) {
+            return;
+        }
+        if (yf1Var.A0.containsKey(tL_chatInviteExported.link)) {
+            obj = yf1Var.A0.get(tL_chatInviteExported.link);
+        } else {
+            obj = null;
+        }
+        if (obj == null) {
+            TLRPC.TL_messages_getExportedChatInvite tL_messages_getExportedChatInvite = new TLRPC.TL_messages_getExportedChatInvite();
+            tL_messages_getExportedChatInvite.peer = yf1Var.getMessagesController().j1(-yf1Var.f.id);
+            tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+            yf1Var.C0 = true;
+            final boolean[] zArr = new boolean[1];
+            hd hdVar = new hd(3, null, yf1Var.getParentActivity());
+            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    tf1.this.a.n.C0 = false;
+                    zArr[0] = true;
                 }
-                return super.c();
-            default:
-                return super.c();
+            });
+            hdVar.q(300L);
+            yf1Var.getConnectionsManager().bindRequestToGuid(yf1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new au0(this, tL_chatInviteExported, zArr, hdVar, (byte) 2)), yf1.n0(yf1Var));
+        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+            yf1Var.d1((TLRPC.TL_messages_exportedChatInvite) obj, yf1Var.B0);
+        } else {
+            ks2.v(null, 2131748659, e31.b0(yf1Var), 2131624080, 36);
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((ai2) obj).f();
-                return;
-            case 3:
-                job jobVar = (job) obj;
-                jobVar.b();
-                super.onDraw(canvas);
-                jobVar.a();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final void J(fl1 fl1Var) {
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        String str;
-        byte b = this.M;
-        Object obj = this.N;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = hm.S2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new kp4(brb.p7, ((uf1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    bbc[] bbcVarArr = (bbc[]) charSequence.getSpans(0, charSequence.length(), bbc.class);
-                    while (i < bbcVarArr.length) {
-                        charSequence.setSpan(new a41(this, (byte) 1), charSequence.getSpanStart(bbcVarArr[i]), charSequence.getSpanEnd(bbcVarArr[i]), 33);
-                        charSequence.removeSpan(bbcVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 1:
-                gj1 gj1Var = (gj1) obj;
-                if (charSequence != 0) {
-                    charSequence = hm.S2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new kp4(brb.p7, gj1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    bbc[] bbcVarArr2 = (bbc[]) charSequence.getSpans(0, charSequence.length(), bbc.class);
-                    EditTextBoldCursor editTextBoldCursor = gj1Var.y;
-                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
-                        str = gj1Var.y.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    while (i < bbcVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(bbcVarArr2[i]), charSequence.getSpanEnd(bbcVarArr2[i]), 33);
-                        charSequence.removeSpan(bbcVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 2:
-                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
+    public final void X(fl1 fl1Var) {
     }
 
-    public tf1(job jobVar, Context context, k86 k86Var, wqb wqbVar) {
-        super(context, k86Var, wqbVar);
-        this.M = (byte) 3;
-        this.N = jobVar;
+    @Override
+    public final void j(fl1 fl1Var) {
     }
 
-    public tf1(UndoView undoView, Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.M = (byte) 4;
-        this.N = undoView;
+    @Override
+    public final void B(fl1 fl1Var, int i) {
+    }
+
+    @Override
+    public final void k(fl1 fl1Var, String str) {
+    }
+
+    @Override
+    public final void f0(fl1 fl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void n(fl1 fl1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void y(fl1 fl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

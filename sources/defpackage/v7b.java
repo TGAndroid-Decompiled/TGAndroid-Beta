@@ -1,27 +1,27 @@
 package defpackage;
 public final class v7b implements Runnable {
-    public final w7b a;
+    public final byte a;
+    public final s8b b;
 
-    public v7b(w7b w7bVar) {
-        this.a = w7bVar;
-    }
-
-    public final void a() {
-        w7b w7bVar = this.a;
-        if (w7bVar.R) {
-            return;
-        }
-        w7bVar.R = true;
-        w7bVar.J.clear();
-        w7bVar.K.clear();
-        w7bVar.G.clear();
-        w7bVar.F.clear();
-        w7bVar.H.clear();
-        w7bVar.I.clear();
+    public v7b(s8b s8bVar, byte b) {
+        this.a = b;
+        this.b = s8bVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v7b.run():void");
+        byte b = this.a;
+        s8b s8bVar = this.b;
+        switch (b) {
+            case 0:
+                s8bVar.s = true;
+                s8bVar.l.edit().putBoolean("read_loaded", true).apply();
+                return;
+            case 1:
+            default:
+                s8bVar.R = false;
+                s8bVar.S = null;
+                return;
+        }
     }
 }

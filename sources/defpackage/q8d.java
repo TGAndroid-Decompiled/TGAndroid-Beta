@@ -1,47 +1,29 @@
 package defpackage;
+public final class q8d extends e9d {
+    public final byte b = 0;
+    public final Object c;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class q8d {
-    public final String a;
-
-    public q8d(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
+    public q8d(r8d r8dVar, r8d r8dVar2) {
+        super(r8dVar2);
+        this.c = r8dVar;
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = te4.q(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return te4.y(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+    @Override
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((r8d) obj).F0(1);
+                return;
+            default:
+                ((fg0) obj).a(new ft2(16, null, null));
+                return;
         }
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    public q8d(u8d u8dVar, d9d d9dVar, fg0 fg0Var) {
+        super(d9dVar);
+        this.c = fg0Var;
     }
 }

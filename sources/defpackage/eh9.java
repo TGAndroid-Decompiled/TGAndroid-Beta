@@ -1,32 +1,33 @@
 package defpackage;
-public abstract class eh9 {
-    public final float a;
-    public final float b;
 
-    public eh9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class eh9 implements TextWatcher {
+    public final fh9 a;
+
+    public eh9(fh9 fh9Var) {
+        this.a = fh9Var;
     }
 
-    public static float a(eh9 eh9Var, eh9 eh9Var2) {
-        return nwe.a(eh9Var.a, eh9Var.b, eh9Var2.a, eh9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof eh9) {
-            eh9 eh9Var = (eh9) obj;
-            if (this.a == eh9Var.a && this.b == eh9Var.b) {
-                return true;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        fh9 fh9Var = this.a;
+        if (fh9Var.d2 != null) {
+            fh9Var.d2 = null;
+            fh9Var.a2.i(sc6.M0(2131754044, null), true, true);
+            ccc cccVar = fh9Var.U1;
+            if (cccVar != null) {
+                cccVar.O(true);
             }
         }
-        return false;
+        fh9Var.Z0();
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

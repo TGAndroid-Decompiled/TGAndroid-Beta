@@ -1,30 +1,17 @@
 package defpackage;
-public final class gsd extends xcc {
-    public static final Object c = new Object();
-    public Object b;
+public final class gsd implements us7 {
+    public static final gsd a = new Object();
 
-    public gsd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        no5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

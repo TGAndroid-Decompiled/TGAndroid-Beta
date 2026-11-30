@@ -1,70 +1,73 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class gz8 implements r44 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class gz8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+    public final hz8 b;
 
-    public gz8(byte b) {
+    public gz8(hz8 hz8Var, byte b) {
         this.a = b;
+        this.b = hz8Var;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        hz8 hz8Var = this.b;
         switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
+            case 1:
+                AnimatorSet animatorSet = hz8Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    hz8Var.s = null;
+                    hz8Var.getClass();
+                    return;
+                }
                 return;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
+            case 2:
+                AnimatorSet animatorSet2 = hz8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    hz8Var.s = null;
+                    return;
+                }
                 return;
             default:
-                this.b = new HashMap();
-                this.c = new HashMap();
+                super.onAnimationCancel(animator);
                 return;
         }
     }
 
     @Override
-    public final r44 a(Class cls, et7 et7Var) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
+        hz8 hz8Var = this.b;
         switch (b) {
+            case 0:
+                AnimatorSet animatorSet = hz8Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    hz8Var.h = null;
+                }
+                ep7.e().k(100, 512);
+                return;
             case 1:
-                hashMap2.put(cls, et7Var);
-                hashMap.remove(cls);
-                return this;
-            case 2:
-                hashMap2.put(cls, et7Var);
-                hashMap.remove(cls);
-                return this;
+                AnimatorSet animatorSet2 = hz8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    hz8Var.s = null;
+                    if (hz8Var.x) {
+                        hz8Var.setLayerType(0, null);
+                    }
+                }
+                ep7.e().k(100, 512);
+                return;
             default:
-                hashMap2.put(cls, et7Var);
-                hashMap.remove(cls);
-                return this;
+                AnimatorSet animatorSet3 = hz8Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    hz8Var.s = null;
+                    gl.d3(new om8(this, (byte) 19));
+                }
+                ep7.e().k(100, 512);
+                return;
         }
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        fz8 fz8Var = new fz8(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        et7 et7Var = (et7) hashMap2.get(obj.getClass());
-        if (et7Var != null) {
-            et7Var.a(obj, fz8Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
-    }
-
-    public gz8(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
     }
 }

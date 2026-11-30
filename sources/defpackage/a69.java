@@ -1,52 +1,196 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.LinearLayout;
-public final class a69 extends LinearLayout {
-    public boolean a;
+import android.view.ViewGroup;
+import j$.util.Objects;
+public final class a69 extends q44 {
+    public boolean A0;
+    public float B0;
+    public cpa s0;
+    public rcb t0;
+    public rcb u0;
+    public x59 v0;
+    public x59 w0;
+    public e79 x0;
+    public lm y0;
+    public lm z0;
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        cpa cpaVar = this.s0;
+        int padding = getPadding();
+        float e = this.z0.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.u0 = null;
+        }
+        canvas.save();
+        float f = this.B0;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        rcb rcbVar = this.u0;
+        if (rcbVar != null) {
+            rcbVar.e = (int) ((1.0f - e) * 255.0f);
+            rcbVar.setBounds(padding, padding, ((int) cpaVar.a) - padding, ((int) cpaVar.b) - padding);
+            this.u0.draw(canvas);
+        }
+        rcb rcbVar2 = this.t0;
+        rcbVar2.e = (int) (e * 255.0f);
+        rcbVar2.setBounds(padding, padding, ((int) cpaVar.a) - padding, ((int) cpaVar.b) - padding);
+        this.t0.draw(canvas);
+        Rect rect = gl.Q;
+        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
+        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
+        float e2 = this.y0.e(false, 1.0f);
+        this.v0.c(rect);
+        this.w0.c(rect);
+        x59 x59Var = this.v0;
+        if (this.t0.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        x59Var.d(i);
+        if (e2 == 1.0f) {
+            this.v0.a(canvas);
+        } else {
+            canvas.save();
+            float f2 = 1.0f - e2;
+            canvas.scale(f2, f2, rect.centerX(), rect.top);
+            x59 x59Var2 = this.w0;
+            x59Var2.h = f2;
+            x59Var2.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
+            x59 x59Var3 = this.v0;
+            x59Var3.h = e2;
+            x59Var3.a(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    public e79 getCurrentReaction() {
+        return this.x0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.8f;
+    }
+
+    @Override
+    public float getMinScale() {
+        return 0.5f;
+    }
+
+    public int getPadding() {
+        return (int) ((this.s0.b - gl.M(84.0f)) / 2.0f);
+    }
+
+    @Override
+    public i89 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.4f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new i89((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    @Override
+    public final void k() {
+        cpa cpaVar = this.s0;
+        setX(getPositionX() - (cpaVar.a / 2.0f));
+        setY(getPositionY() - (cpaVar.b / 2.0f));
+        m();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0.b(true);
+        this.w0.b(true);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0.b(false);
+        this.w0.b(false);
+    }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        w59 w59Var = null;
-        if (!this.a) {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof e69) {
-                    w59Var = ((e69) getChildAt(i4)).e;
-                    if (w59Var.getAdapter().b() == w59Var.getChildCount()) {
-                        int childCount = w59Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            w59Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), 0), i2);
-                            if (w59Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = w59Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += hm.L(16.0f);
-                    }
-                }
-            }
+        cpa cpaVar = this.s0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) cpaVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) cpaVar.b, 1073741824));
+    }
+
+    public final void q(boolean z) {
+        rcb rcbVar = this.t0;
+        if (!z) {
+            rcbVar.a();
         } else {
-            i3 = 0;
-        }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < hm.L(240.0f)) {
-            size = hm.L(240.0f);
-        }
-        if (size > hm.L(280.0f)) {
-            size = hm.L(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (w59Var != null) {
-            for (int i6 = 0; i6 < w59Var.getChildCount(); i6++) {
-                w59Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+            this.u0 = rcbVar;
+            rcb rcbVar2 = new rcb(this);
+            this.t0 = rcbVar2;
+            if (this.u0.a != 1) {
+                rcbVar2.a();
             }
+            this.t0.b(this.A0, false);
+            this.t0.c(getScaleX());
+            this.z0.e(true, 0.0f);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+        invalidate();
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.A0;
+        this.A0 = z2;
+        if (!z) {
+            this.t0.b(z2, z);
+            return;
+        }
+        boolean[] zArr = {false};
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new kk(this, zArr, (byte) 23));
+        ofFloat.addListener(new xf8(this, zArr, (byte) 5));
+        ofFloat.setInterpolator(t43.g);
+        ofFloat.setDuration(350L);
+        ofFloat.start();
+    }
+
+    public final void s(e79 e79Var, boolean z) {
+        if (Objects.equals(this.x0, e79Var)) {
+            return;
+        }
+        if (!z) {
+            this.x0 = e79Var;
+            this.v0.e(e79Var);
+            invalidate();
+            return;
+        }
+        this.x0 = e79Var;
+        this.w0.e(e79Var);
+        x59 x59Var = this.v0;
+        this.v0 = this.w0;
+        this.w0 = x59Var;
+        this.y0.e(true, 0.0f);
+        invalidate();
+    }
+
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            super.setScaleX(f);
+            this.t0.c(f);
+            invalidate();
+        }
     }
 }

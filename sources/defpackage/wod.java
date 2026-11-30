@@ -1,8 +1,16 @@
 package defpackage;
-public abstract class wod {
-    public static final int a = 0;
 
-    static {
-        wod.class.getClassLoader();
+import android.os.IBinder;
+import android.os.IInterface;
+public final class wod implements o0e, IInterface {
+    public final IBinder a;
+
+    public wod(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

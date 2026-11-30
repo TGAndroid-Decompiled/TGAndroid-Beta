@@ -1,67 +1,13 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
 public abstract class a5f {
-    public static jp4 e(jp4[] jp4VarArr, int i) {
-        int i2;
+    public static byte a(long j) {
         boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
+        if ((j >> 8) == 0) {
             z = true;
         } else {
             z = false;
         }
-        jp4 jp4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (jp4 jp4Var2 : jp4VarArr) {
-            int abs = Math.abs(jp4Var2.c - i2) << 1;
-            if (jp4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
-            }
-            int i5 = abs + i3;
-            if (jp4Var == null || i4 > i5) {
-                jp4Var = jp4Var2;
-                i4 = i5;
-            }
-        }
-        return jp4Var;
-    }
-
-    public abstract Typeface a(Context context, fp4 fp4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, jp4[] jp4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = d5f.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
-        }
-        try {
-            if (d5f.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+        yye.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

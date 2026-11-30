@@ -1,63 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class woa extends fa9 {
-    public boolean m;
-    public boolean n;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class woa implements ns5 {
+    public final hl7 a = new hl7();
+    public final wbd b = new wbd((byte) 7);
+    public final t29 c = new t29(new oib(2, null), (byte) 6);
 
-    public woa() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    public woa(String str) {
     }
 
     @Override
-    public boolean a(xa9 xa9Var, b39 b39Var, b39 b39Var2) {
-        int i;
-        int i2;
-        if (b39Var != null && ((i = b39Var.b) != (i2 = b39Var2.b) || b39Var.c != b39Var2.c || this.n)) {
-            return r(xa9Var, b39Var, i, b39Var.c, i2, b39Var2.c);
-        }
-        p(xa9Var);
-        return true;
+    public final Object a(w83 w83Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
     }
 
-    public abstract void p(xa9 xa9Var);
-
-    public abstract boolean q(xa9 xa9Var, xa9 xa9Var2, b39 b39Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(xa9 xa9Var, b39 b39Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(xa9 xa9Var, b39 b39Var);
-
-    public boolean t(xa9 xa9Var) {
-        if (this.m && !xa9Var.h()) {
-            return false;
-        }
-        return true;
+    @Override
+    public final Object b(ix2 ix2Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
     }
 
-    public final void u(xa9 xa9Var) {
-        w(xa9Var);
-        d(xa9Var);
+    @Override
+    public final java.lang.Object c(defpackage.rs4 r7, defpackage.ix2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.woa.c(rs4, ix2):java.lang.Object");
     }
 
-    public final void v(xa9 xa9Var) {
-        x(xa9Var);
-        d(xa9Var);
+    @Override
+    public final jn4 d() {
+        return this.c;
     }
 
-    public abstract void y();
-
-    public void w(xa9 xa9Var) {
-    }
-
-    public void x(xa9 xa9Var) {
+    @Override
+    public final java.lang.Object e(defpackage.ft4 r6, defpackage.ix2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.woa.e(ft4, ix2):java.lang.Object");
     }
 }

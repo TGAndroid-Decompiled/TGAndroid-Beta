@@ -1,359 +1,89 @@
 package defpackage;
+public final class zj6 {
+    public static final int[][] h = {new int[]{11025, -1, 22050, 44100}, new int[]{12000, -1, 24000, 48000}, new int[]{8000, -1, 16000, 32000}, new int[]{-1, -1, -1, -1}};
+    public static final int[][] i = {new int[]{0, 0, 0, 0, 0}, new int[]{32000, 32000, 32000, 32000, 8000}, new int[]{64000, 48000, 40000, 48000, 16000}, new int[]{96000, 56000, 48000, 56000, 24000}, new int[]{128000, 64000, 56000, 64000, 32000}, new int[]{160000, 80000, 64000, 80000, 40000}, new int[]{192000, 96000, 80000, 96000, 48000}, new int[]{224000, 112000, 96000, 112000, 56000}, new int[]{256000, 128000, 112000, 128000, 64000}, new int[]{288000, 160000, 128000, 144000, 80000}, new int[]{320000, 192000, 160000, 160000, 96000}, new int[]{352000, 224000, 192000, 176000, 112000}, new int[]{384000, 256000, 224000, 192000, 128000}, new int[]{416000, 320000, 256000, 224000, 144000}, new int[]{448000, 384000, 320000, 256000, 160000}, new int[]{-1, -1, -1, -1, -1}};
+    public static final int[][] j = {new int[]{-1, 4, 4, 3}, new int[]{-1, -1, -1, -1}, new int[]{-1, 4, 4, 3}, new int[]{-1, 2, 1, 0}};
+    public static final int[][] k = {new int[]{-1, 72, 144, 12}, new int[]{-1, -1, -1, -1}, new int[]{-1, 72, 144, 12}, new int[]{-1, 144, 144, 12}};
+    public static final int[] l = {-1, 1, 1, 4};
+    public static final int[][] m = {new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{9, -1, 9, 17}};
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
 
-import java.util.Arrays;
-public final class zj6 implements Cloneable {
-    public boolean a;
-    public long[] b;
-    public Object[] c;
-    public int d;
-
-    public zj6(int i) {
-        if (i == 0) {
-            this.b = wr3.d;
-            this.c = wr3.e;
-            return;
-        }
-        int i2 = i << 3;
-        int i3 = 4;
-        while (true) {
-            if (i3 >= 32) {
-                break;
-            }
-            int i4 = (1 << i3) - 12;
-            if (i2 <= i4) {
-                i2 = i4;
-                break;
-            }
-            i3++;
-        }
-        int i5 = i2 / 8;
-        this.b = new long[i5];
-        this.c = new Object[i5];
-    }
-
-    public final void a(long j, Long l) {
-        int i = this.d;
-        if (i != 0 && j <= this.b[i - 1]) {
-            k(j, l);
-            return;
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i >= jArr.length) {
-                Object[] objArr = this.c;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object obj = objArr[i3];
-                    if (obj != sid.a) {
-                        if (i3 != i2) {
-                            jArr[i2] = jArr[i3];
-                            objArr[i2] = obj;
-                            objArr[i3] = null;
+    public zj6(int i2, int i3, int i4) {
+        int i5 = (i2 >> 3) & 3;
+        this.a = i5;
+        if (i5 != 1) {
+            int i6 = (i2 >> 1) & 3;
+            this.b = i6;
+            if (i6 != 0) {
+                int i7 = (i3 >> 4) & 15;
+                this.d = i7;
+                if (i7 != 15) {
+                    if (i7 != 0) {
+                        int i8 = (i3 >> 2) & 3;
+                        this.c = i8;
+                        if (i8 != 3) {
+                            int i9 = (i4 >> 6) & 3;
+                            this.e = i9;
+                            this.f = (i3 >> 1) & 1;
+                            int i10 = i2 & 1;
+                            this.g = i10;
+                            int i11 = i10 != 0 ? 4 : 6;
+                            i11 = i6 == 1 ? i11 + m[i9][i5] : i11;
+                            if (b() >= i11) {
+                                return;
+                            }
+                            throw new Exception(ck9.k(i11, "Frame size must be at least "));
                         }
-                        i2++;
+                        throw new Exception("Reserved frequency");
                     }
+                    throw new Exception("Free bitrate");
                 }
-                this.a = false;
-                this.d = i2;
-                i = i2;
+                throw new Exception("Reserved bitrate");
             }
+            throw new Exception("Reserved layer");
         }
-        if (i >= this.b.length) {
-            int i4 = (i + 1) << 3;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 8;
-            this.b = Arrays.copyOf(this.b, i7);
-            this.c = Arrays.copyOf(this.c, i7);
-        }
-        this.b[i] = j;
-        this.c[i] = l;
-        this.d = i + 1;
+        throw new Exception("Reserved version");
     }
 
-    public final void b() {
-        int i = this.d;
-        Object[] objArr = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = null;
+    public final int a() {
+        return i[this.d][j[this.a][this.b]];
+    }
+
+    public final int b() {
+        int[][] iArr = k;
+        int i2 = this.a;
+        int[] iArr2 = iArr[i2];
+        int i3 = this.b;
+        return (((a() * iArr2[i3]) / h[this.c][i2]) + this.f) * l[i3];
+    }
+
+    public final long c(long j2) {
+        int i2;
+        if (this.b == 3) {
+            i2 = 384;
+        } else {
+            i2 = 1152;
         }
-        this.d = 0;
-        this.a = false;
+        int b = b();
+        int[] iArr = h[this.c];
+        int i3 = this.a;
+        long j3 = ((i2 * j2) * 1000) / (iArr[i3] * b);
+        if (i3 != 3 && this.e == 3) {
+            return j3 / 2;
+        }
+        return j3;
     }
 
-    public final zj6 clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        zj6 zj6Var = (zj6) clone;
-        zj6Var.b = (long[]) this.b.clone();
-        zj6Var.c = (Object[]) this.c.clone();
-        return zj6Var;
-    }
-
-    public final boolean d(long j) {
-        if (h(j) >= 0) {
+    public final boolean d(zj6 zj6Var) {
+        if (this.b == zj6Var.b && this.a == zj6Var.a && this.c == zj6Var.c && this.e == zj6Var.e) {
             return true;
         }
         return false;
-    }
-
-    public final void e(long j) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = sid.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final Object f(long j) {
-        Object obj;
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0 && (obj = this.c[b]) != sid.a) {
-            return obj;
-        }
-        return null;
-    }
-
-    public final Object g(long j, Object obj) {
-        Object obj2;
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0 && (obj2 = this.c[b]) != sid.a) {
-            return obj2;
-        }
-        return obj;
-    }
-
-    public final int h(long j) {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != sid.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return wr3.b(this.b, this.d, j);
-    }
-
-    public final boolean i() {
-        if (m() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final long j(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != sid.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.b[i];
-        }
-        vpa.c(mk9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return 0L;
-    }
-
-    public final void k(long j, Object obj) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            this.c[b] = obj;
-            return;
-        }
-        int i = ~b;
-        int i2 = this.d;
-        Object obj2 = sid.a;
-        if (i < i2) {
-            Object[] objArr = this.c;
-            if (objArr[i] == obj2) {
-                this.b[i] = j;
-                objArr[i] = obj;
-                return;
-            }
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i2 >= jArr.length) {
-                Object[] objArr2 = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj3 = objArr2[i4];
-                    if (obj3 != obj2) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr2[i3] = obj3;
-                            objArr2[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-                i = ~wr3.b(this.b, i3, j);
-            }
-        }
-        int i5 = this.d;
-        if (i5 >= this.b.length) {
-            int i6 = (i5 + 1) << 3;
-            int i7 = 4;
-            while (true) {
-                if (i7 >= 32) {
-                    break;
-                }
-                int i8 = (1 << i7) - 12;
-                if (i6 <= i8) {
-                    i6 = i8;
-                    break;
-                }
-                i7++;
-            }
-            int i9 = i6 / 8;
-            this.b = Arrays.copyOf(this.b, i9);
-            this.c = Arrays.copyOf(this.c, i9);
-        }
-        int i10 = this.d - i;
-        if (i10 != 0) {
-            long[] jArr2 = this.b;
-            int i11 = i + 1;
-            jArr2.getClass();
-            System.arraycopy(jArr2, i, jArr2, i11, i10);
-            Object[] objArr3 = this.c;
-            tt.c(i11, i, this.d, objArr3, objArr3);
-        }
-        this.b[i] = j;
-        this.c[i] = obj;
-        this.d++;
-    }
-
-    public final void l(long j) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = sid.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final int m() {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != sid.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return this.d;
-    }
-
-    public final Object n(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != sid.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.c[i];
-        }
-        vpa.c(mk9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final String toString() {
-        if (m() <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.d * 28);
-        sb.append('{');
-        int i = this.d;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            sb.append(j(i2));
-            sb.append('=');
-            Object n = n(i2);
-            if (n != sb) {
-                sb.append(n);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public zj6() {
-        this(10);
     }
 }

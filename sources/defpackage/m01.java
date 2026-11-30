@@ -1,22 +1,33 @@
 package defpackage;
-public interface m01 {
-    void a(float f);
+public class m01 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
 
-    void b(t01 t01Var);
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
+        c(z);
+    }
 
-    void c(String str);
+    public void b() {
+        c(false);
+    }
 
-    void d(long j);
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 
-    void e(d01 d01Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    wh i(q01 q01Var, p01 p01Var);
-
-    l01 j(Runnable runnable, long j);
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
+    }
 }

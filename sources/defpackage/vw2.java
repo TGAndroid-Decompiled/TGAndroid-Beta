@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.accounts.OperationCanceledException;
-import android.content.AbstractThreadedSyncAdapter;
-import android.content.ContentProviderClient;
-import android.content.SyncResult;
-import android.os.Bundle;
-import org.telegram.messenger.ContactsSyncAdapterService;
-public final class vw2 extends AbstractThreadedSyncAdapter {
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class vw2 extends m8 {
+    public final ww2 o;
+
+    public vw2(ww2 ww2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = ww2Var;
+    }
+
     @Override
-    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
-        try {
-            vw2 vw2Var = ContactsSyncAdapterService.a;
-            if (f21.a) {
-                fd4.b("performSync: " + account.toString());
-            }
-        } catch (OperationCanceledException e) {
-            fd4.g(e, true);
+    public final void dismiss() {
+        d(true);
+        ax2 ax2Var = this.o.a;
+        ax2Var.k = null;
+        ax2Var.K = false;
+        if (ax2Var.R) {
+            ax2Var.b();
         }
     }
 }

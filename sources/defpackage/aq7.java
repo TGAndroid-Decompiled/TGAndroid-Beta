@@ -1,24 +1,29 @@
 package defpackage;
 
-import android.media.AudioAttributes;
+import android.os.Bundle;
 public abstract class aq7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+    public rp7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
+
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
+    public abstract void b(r31 r31Var);
 
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    public String c() {
+        return null;
     }
 }

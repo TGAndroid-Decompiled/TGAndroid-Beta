@@ -1,137 +1,57 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ezc {
-    public String a;
+import java.math.RoundingMode;
+public final class ezc implements k1a {
+    public final qq9 a;
     public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public ezc(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        int i6;
-        int i7;
-        this.a = str;
-        this.b = i | (-16777216);
-        if (i2 == 0) {
-            i6 = 0;
-        } else {
-            i6 = i2 | (-16777216);
-        }
-        this.c = i6;
-        if (i3 == 0) {
-            i7 = 0;
-        } else {
-            i7 = i3 | (-16777216);
-        }
-        this.d = i7;
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    public ezc(qq9 qq9Var, int i, long j, long j2) {
+        this.a = qq9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / qq9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
-        }
-        sb.append(str);
-        return Utilities.a(sb.toString());
+    @Override
+    public final boolean c() {
+        return true;
     }
 
-    public final String b() {
-        String str;
-        String str2;
-        String str3 = null;
-        int i = this.c;
-        if (i != 0) {
-            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
-        } else {
-            str = null;
-        }
-        int i2 = this.b;
-        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
-        int i3 = this.d;
-        if (i3 != 0) {
-            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
-        } else {
-            str2 = null;
-        }
-        int i4 = this.e;
-        if (i4 != 0) {
-            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
-        }
-        if (str != null) {
-            if (str2 != null) {
-                if (str3 != null) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(lowerCase);
-                    sb.append("~");
-                    sb.append(str);
-                    sb.append("~");
-                    sb.append(str2);
-                    lowerCase = b10.k(sb, "~", str3);
-                } else {
-                    lowerCase = lowerCase + "~" + str + "~" + str2;
-                }
-            } else {
-                String p = te4.p(lowerCase, "-", str);
-                if (this.g != null) {
-                    StringBuilder l = b10.l(p, "&rotation=");
-                    l.append(hm.q1(this.f, true));
-                    lowerCase = l.toString();
-                } else {
-                    StringBuilder l2 = b10.l(p, "?rotation=");
-                    l2.append(hm.q1(this.f, true));
-                    lowerCase = l2.toString();
-                }
-            }
-        }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = aec.t0;
-        if (tL_wallPaper != null) {
-            String str4 = "https://" + ye7.t1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
-            if (this.i) {
-                return str4.concat("&mode=motion");
-            }
-            return str4;
-        }
-        return ow6.o(ye7.t1(i5).N2, "/bg/", lowerCase, new StringBuilder("https://"));
+    @Override
+    public final boolean d() {
+        return false;
     }
 
-    public ezc(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
+    @Override
+    public final j1a e(long j) {
+        qq9 qq9Var = this.a;
+        long j2 = (qq9Var.b * j) / (this.b * 1000000);
+        long j3 = this.d - 1;
+        long j4 = xec.j(j2, 0L, j3);
+        int i = qq9Var.c;
+        long j5 = this.c;
+        long i2 = i(j4);
+        m1a m1aVar = new m1a(i2, (i * j4) + j5);
+        if (i2 < j && j4 != j3) {
+            long j6 = j4 + 1;
+            return new j1a(m1aVar, new m1a(i(j6), (i * j6) + j5));
+        }
+        return new j1a(m1aVar, m1aVar);
     }
 
-    public ezc(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+    @Override
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = this.a.b;
+        String str = xec.a;
+        return xec.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

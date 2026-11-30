@@ -1,37 +1,48 @@
 package defpackage;
+public final class d33 implements Runnable {
+    public final byte a;
+    public final e33 b;
+    public final f13 c;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-public final class d33 extends dbc {
-    public static final int b = 0;
-
-    static {
-        dbc.h(new dbc());
+    public d33(e33 e33Var, f13 f13Var, byte b) {
+        this.a = b;
+        this.b = e33Var;
+        this.c = f13Var;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        dob dobVar = (dob) view;
-        dobVar.c(ebcVar.m, ebcVar.o, !ebcVar.j);
-        osa osaVar = dobVar.a;
-        if (ebcVar.m instanceof SpannableStringBuilder) {
-            osaVar.setTextSize(1, 13.0f);
-            osaVar.setTranslationY(hm.L(2.0f));
-            osaVar.setTypeface(hm.n1("fonts/rmono.ttf"));
+    public final void run() {
+        byte b = this.a;
+        f13 f13Var = this.c;
+        e33 e33Var = this.b;
+        switch (b) {
+            case 0:
+                q23 q23Var = e33Var.f;
+                if (q23Var != null) {
+                    q23Var.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            case 1:
+                q23 q23Var2 = e33Var.f;
+                if (q23Var2 != null) {
+                    q23Var2.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            default:
+                q23 q23Var3 = e33Var.f;
+                if (q23Var3 != null) {
+                    q23Var3.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
         }
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        dob dobVar = new dob(wqbVar, context, true);
-        asb.h(brb.d6, wqbVar, dobVar);
-        Drawable mutate = context.getDrawable(2131232109).mutate();
-        asb.x(dobVar, mutate, brb.L6, wqbVar, PorterDuff.Mode.MULTIPLY);
-        dobVar.setImage(mutate);
-        dobVar.setImageClickListener(new tc1(this, context, dobVar));
-        return dobVar;
     }
 }

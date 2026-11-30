@@ -1,16 +1,14 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
+import android.text.TextPaint;
 public final class ilc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float g;
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public ilc(e eVar) {
-        this.a = eVar;
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(jh5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

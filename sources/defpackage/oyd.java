@@ -1,24 +1,17 @@
 package defpackage;
+public final class oyd implements us7 {
+    public static final oyd a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class oyd extends c4 {
-    public static final Parcelable.Creator<oyd> CREATOR = new rxd((byte) 2);
-    public final int a;
-    public final ArrayList b;
-
-    public oyd(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.p(parcel, 3, this.b);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

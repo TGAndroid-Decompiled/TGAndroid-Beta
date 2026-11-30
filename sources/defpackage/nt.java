@@ -1,93 +1,52 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class nt implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.o;
+public final class nt implements RequestDelegate {
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final Object d;
     public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public nt(qt qtVar, byte b) {
-        this(qtVar.c);
-        this.d = b;
+    public nt(m01 m01Var, hd[] hdVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = m01Var;
+        this.e = hdVarArr;
+        this.b = i;
+        this.f = uri;
+        this.g = context;
+        this.c = z;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
         switch (b) {
-            case 1:
-                this.e = qtVar;
-                this(qtVar.c);
+            case 0:
+                gl.d3(new dt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (y57) obj2, this.c, (String) obj));
                 return;
             default:
-                this.e = qtVar;
+                gl.d3(new dt((m01) obj4, (hd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((qt) obj).f(i);
-                    break;
-                case 1:
-                    f = ((qt) obj).i(i);
-                    break;
-                default:
-                    f = ((st) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
-        }
-        no5.n();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((qt) obj).g(i);
-                    break;
-                case 1:
-                    ((qt) obj).g(i);
-                    break;
-                default:
-                    ((st) obj).h(i);
-                    break;
-            }
-            this.a--;
-            this.c = false;
-            return;
-        }
-        okb.g("Call next() before removing an element.");
-    }
-
-    public nt(st stVar) {
-        this(stVar.c);
-        this.d = (byte) 2;
-        this.e = stVar;
-    }
-
-    public nt(int i) {
-        this.a = i;
+    public nt(o oVar, int i, TLRPC.WebPage webPage, y57 y57Var, boolean z, String str) {
+        this.d = oVar;
+        this.b = i;
+        this.e = webPage;
+        this.f = y57Var;
+        this.c = z;
+        this.g = str;
     }
 }

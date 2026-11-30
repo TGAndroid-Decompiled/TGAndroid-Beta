@@ -1,34 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
-public final class j63 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l63 b;
+import java.util.ArrayList;
+public final class j63 {
+    public final ip4 a;
+    public final op5 b;
+    public final y1a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    public j63(l63 l63Var, byte b) {
-        this.a = b;
-        this.b = l63Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l63 l63Var = this.b;
-        switch (b) {
-            case 0:
-                l63Var.f();
-                return;
-            default:
-                l63Var.a(false);
-                l63Var.j = 0.0f;
-                x69 x69Var = l63Var.n;
-                x69Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                x69Var.setSkipDraw(false);
-                l63Var.c.setVisibility(8);
-                l63Var.f();
-                return;
-        }
+    public j63(ip4 ip4Var, ArrayList arrayList, y1a y1aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = ip4Var;
+        this.b = op5.q(arrayList);
+        this.c = y1aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

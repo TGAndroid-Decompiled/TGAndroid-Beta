@@ -1,53 +1,20 @@
 package defpackage;
-
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
 public interface xg4 {
-    ByteBuffer d();
+    void a(float f);
 
-    boolean g();
+    boolean b();
 
-    float getBlurAngle();
+    void e();
 
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
+    boolean g(ah4 ah4Var);
 
     boolean i();
+
+    void l(int i);
+
+    void p(int i, int i2);
+
+    int q(int i);
+
+    void s(yg4 yg4Var, boolean z);
 }

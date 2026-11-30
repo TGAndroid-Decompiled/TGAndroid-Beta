@@ -1,79 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class bz7 extends zv1 {
-    public final kfc Md;
-    public final mz7 Nd;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class bz7 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public boolean b;
+    public float c;
+    public final dz7 d;
 
-    public bz7(mz7 mz7Var, kfc kfcVar) {
-        super(null);
-        this.Nd = mz7Var;
-        this.Md = kfcVar;
+    public bz7(dz7 dz7Var) {
+        this.d = dz7Var;
     }
 
     @Override
-    public final boolean Y7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
-            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
-            long j2 = tL_messageMediaVenue.query_id;
-            if (j2 != -1 && j2 != -2) {
-                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
-                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
-                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
-                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
-            } else {
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
-                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
-                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
-                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
-                if (tL_geoPointAddress != null) {
-                    tL_mediaAreaGeoPoint3.flags |= 1;
+    public final boolean onDown(MotionEvent motionEvent) {
+        float f;
+        dz7 dz7Var = this.d;
+        boolean contains = dz7Var.e.contains(motionEvent.getX(), motionEvent.getY());
+        if (dz7Var.f != contains) {
+            dz7Var.f = contains;
+            dz7Var.invalidate();
+            if (contains) {
+                cz7 cz7Var = dz7Var.L;
+                if (cz7Var != null) {
+                    f = cz7Var.get();
+                } else {
+                    f = dz7Var.I.c;
                 }
-                Utilities.e.c(new vn7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 15));
-                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
+                this.a = f;
+                this.b = false;
             }
-            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
-        } else {
-            return;
         }
-        this.Md.a(messageMedia, tL_mediaAreaGeoPoint2);
+        return dz7Var.f;
     }
 
     @Override
-    public final Activity getParentActivity() {
-        return hm.W(this.Nd.getContext());
-    }
-
-    @Override
-    public final wqb getResourceProvider() {
-        return this.Nd.w1;
-    }
-
-    @Override
-    public final TLRPC.User i() {
-        return aec.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        dz7 dz7Var = this.d;
+        if (dz7Var.f) {
+            if (!this.b) {
+                this.c = motionEvent.getY() - motionEvent2.getY();
+                this.b = true;
+            }
+            float f3 = this.a;
+            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / dz7Var.e.height();
+            float f4 = dz7Var.H;
+            float f5 = dz7Var.G;
+            float a = bwe.a(me4.A(f4, f5, y, f3), f5, f4);
+            cz7 cz7Var = dz7Var.L;
+            if (cz7Var != null) {
+                cz7Var.G(a);
+            } else {
+                dz7Var.I.c = a;
+            }
+            dz7Var.x.e(true, a);
+            Runnable runnable = dz7Var.J;
+            if (runnable != null) {
+                runnable.run();
+            }
+            dz7Var.invalidate();
+        }
+        return dz7Var.f;
     }
 }

@@ -1,46 +1,51 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class zv9 extends ka {
-    public final bw9 c;
-    public final String d;
+import android.os.Bundle;
+import java.util.Map;
+public final class zv9 implements dw9 {
+    public final oo a;
+    public boolean b;
+    public Bundle c;
+    public final jjb d;
 
-    public zv9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    public zv9(oo ooVar, jkc jkcVar) {
+        ooVar.getClass();
+        this.a = ooVar;
+        this.d = new jjb(new wd4(jkcVar, (byte) 3));
     }
 
-    public final boolean equals(Object obj) {
-        bw9 bw9Var;
-        if (this == obj) {
-            return true;
+    public final void a() {
+        if (!this.b) {
+            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+            Bundle bundle = new Bundle();
+            Bundle bundle2 = this.c;
+            if (bundle2 != null) {
+                bundle.putAll(bundle2);
+            }
+            if (c != null) {
+                bundle.putAll(c);
+            }
+            this.c = bundle;
+            this.b = true;
+            aw9 aw9Var = (aw9) this.d.getValue();
         }
-        if (obj == null || zv9.class != obj.getClass()) {
-            return false;
-        }
-        zv9 zv9Var = (zv9) obj;
-        if (this.a != zv9Var.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, zv9Var.d);
-        }
-        bw9 bw9Var2 = this.c;
-        if (bw9Var2 == null || (bw9Var = zv9Var.c) == null || bw9Var2.d == bw9Var.d) {
-            return true;
-        }
-        return false;
     }
 
-    public zv9(bw9 bw9Var) {
-        super(2, false);
-        this.c = bw9Var;
-    }
-
-    public zv9(int i) {
-        super(i, false);
-        this.c = null;
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((aw9) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((xv9) entry.getValue()).e.c();
+            if (!us5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
     }
 }

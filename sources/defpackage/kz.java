@@ -1,33 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class kz implements View.OnClickListener {
-    public final byte a;
-    public final Context b;
-    public final wqb c;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class kz extends FrameLayout {
+    public final float a;
 
-    public kz(Context context, wqb wqbVar, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = wqbVar;
+    public kz(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                new y1b(this.b, this.c).show();
-                return;
-            case 1:
-                new y1b(this.b, this.c).show();
-                return;
-            case 2:
-                new y1b(this.b, this.c).show();
-                return;
-            default:
-                new y1b(this.b, this.c).show();
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

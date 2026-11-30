@@ -1,36 +1,15 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class vs1 implements Runnable {
-    public final byte a;
-    public final zv1 b;
+import org.telegram.tgnet.TLRPC;
+public final class vs1 extends ye8 {
+    public final cv1 a;
 
-    public vs1(zv1 zv1Var, byte b) {
-        this.a = b;
-        this.b = zv1Var;
+    public vs1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
     @Override
-    public final void run() {
-        v02 v02Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = zv1Var.ta;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    zv1Var.ta.start();
-                    return;
-                }
-                return;
-            default:
-                if (zv1Var.d3 == this && (v02Var = zv1Var.b1) != null && (frameLayout = zv1Var.c3) != null) {
-                    v02Var.j(frameLayout, false, true);
-                    return;
-                }
-                return;
-        }
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(y57Var, fileLocation, i, z, false);
     }
 }

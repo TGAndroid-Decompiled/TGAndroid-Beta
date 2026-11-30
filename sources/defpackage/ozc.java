@@ -1,57 +1,88 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class ozc implements s1a {
-    public final ar9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ozc implements Runnable {
+    public final ce7 a;
+    public final TLRPC.User[] b;
+    public final double c;
+    public final double d;
+    public final int[] e;
+    public final ConnectionsManager f;
+    public final k52 h;
+    public final String n;
 
-    public ozc(ar9 ar9Var, int i, long j, long j2) {
-        this.a = ar9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / ar9Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public ozc(ce7 ce7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, k52 k52Var, String str) {
+        this.a = ce7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
+        this.e = iArr;
+        this.f = connectionsManager;
+        this.h = k52Var;
+        this.n = str;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final r1a e(long j) {
-        ar9 ar9Var = this.a;
-        long j2 = (ar9Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long j4 = ifc.j(j2, 0L, j3);
-        int i = ar9Var.c;
-        long j5 = this.c;
-        long i2 = i(j4);
-        u1a u1aVar = new u1a(i2, (i * j4) + j5);
-        if (i2 < j && j4 != j3) {
-            long j6 = j4 + 1;
-            return new r1a(u1aVar, new u1a(i(j6), (i * j6) + j5));
-        }
-        return new r1a(u1aVar, u1aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = ifc.a;
-        return ifc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final k52 k52Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final k52 k52Var2 = k52Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        k52 k52Var3 = k52Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    ?? tLObject3 = new TLObject();
+                                    tLObject3.a = d3;
+                                    tLObject3.b = d4;
+                                    tLObject3.c = str3;
+                                    tLObject3.d = parseFloat;
+                                    rzc.a = str2;
+                                    rzc.b = tLObject3;
+                                    k52Var3.a(tLObject3);
+                                    return;
+                                } catch (Exception unused) {
+                                    k52Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        k52Var3.a(null);
+                    }
+                });
+            }
+        });
     }
 }

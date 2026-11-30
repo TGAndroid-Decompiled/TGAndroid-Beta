@@ -1,25 +1,64 @@
 package defpackage;
-public final class vr9 {
-    public static final vr9 a;
-    public static final vr9 b;
-    public static final vr9 c;
-    public static final vr9[] d;
 
-    static {
-        ?? r0 = new Enum("HIGH", 0);
-        a = r0;
-        ?? r1 = new Enum("MEDIUM", 1);
-        b = r1;
-        ?? r3 = new Enum("LOW", 2);
-        c = r3;
-        d = new vr9[]{r0, r1, r3};
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class vr9 extends Drawable {
+    public static Paint c;
+    public final byte a;
+    public Paint b;
+
+    public vr9(byte b) {
+        this.a = b;
     }
 
-    public static vr9 valueOf(String str) {
-        return (vr9) Enum.valueOf(vr9.class, str);
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - gl.M(1.0f), (getBounds().width() - gl.M(8.0f)) / 2.0f, this.b);
+                return;
+            default:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
+                return;
+        }
     }
 
-    public static vr9[] values() {
-        return (vr9[]) d.clone();
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

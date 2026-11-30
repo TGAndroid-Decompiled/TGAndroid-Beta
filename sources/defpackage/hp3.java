@@ -1,51 +1,15 @@
 package defpackage;
-
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
 public final class hp3 implements Runnable {
-    public final byte a;
-    public final jp3 b;
+    public final boolean a;
+    public final wn5 b;
 
-    public hp3(jp3 jp3Var, byte b) {
-        this.a = b;
-        this.b = jp3Var;
+    public hp3(int i, wn5 wn5Var) {
+        this.a = i;
+        this.b = wn5Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                jp3 jp3Var = this.b;
-                if (!jp3Var.h && !jp3Var.g) {
-                    jp3Var.e.postDelayed(this, 700L);
-                    if (!jp3Var.r && DictationLid.c != 0) {
-                        int c = jp3Var.k.c();
-                        if (c - jp3Var.u >= 16000) {
-                            jp3Var.u = c;
-                            jp3Var.r = true;
-                            byte[] b = jp3Var.k.b(0, c);
-                            DictationLid.a.execute(new ye3(b, new ox1(this, b, (byte) 15), (byte) 21));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                jp3 jp3Var2 = this.b;
-                if (!jp3Var2.h) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - jp3Var2.D;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < jp3Var2.B) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
-                    }
-                    jp3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    jp3Var2.e.postDelayed(this, 50L);
-                    return;
-                }
-                return;
-        }
+        this.b.run();
     }
 }

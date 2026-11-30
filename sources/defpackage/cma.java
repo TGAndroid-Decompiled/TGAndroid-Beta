@@ -1,3 +1,6 @@
 package defpackage;
-public interface cma {
+
+import java.util.LinkedHashSet;
+public abstract class cma {
+    public static final LinkedHashSet a = new LinkedHashSet();
 }

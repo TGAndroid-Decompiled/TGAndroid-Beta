@@ -1,31 +1,34 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class c2a extends b2a {
-    public final ArrayList j;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class c2a implements ed, p89 {
+    public final y3a a;
 
-    public c2a(c59 c59Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(c59Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public c2a(y3a y3aVar) {
+        this.a = y3aVar;
     }
 
     @Override
-    public final g2a a() {
-        return new c2a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    public final void f() {
+        this.a.l();
     }
 
     @Override
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override
-    public final c59 i(me9 me9Var, long j) {
-        return (c59) this.j.get((int) (j - this.d));
-    }
-
-    @Override
-    public final boolean j() {
-        return true;
+    public final void w(hd hdVar, int i) {
+        y3a y3aVar = this.a;
+        int i2 = y3aVar.W;
+        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
+        ot6 d0 = ot6.d0(i2);
+        ArrayList[] arrayListArr = d0.F0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        d0.E0[0] = 0;
+        d0.getMessagesStorage().a.c(new mq6(d0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        y3aVar.B(false, true, true);
     }
 }

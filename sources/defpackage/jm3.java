@@ -1,165 +1,285 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.opengl.GLSurfaceView;
+import android.os.Build;
+import android.view.Choreographer;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.SurfaceHolder;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public abstract class jm3 extends LinearLayout implements kp7 {
-    public final int a;
-    public final df0 b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
+import android.view.ViewParent;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+public abstract class jm3 extends GLSurfaceView implements Choreographer.FrameCallback {
+    public static final int L = 0;
+    public volatile boolean E;
+    public volatile int F;
+    public long G;
+    public volatile int H;
+    public final ArrayList I;
+    public float J;
+    public float K;
+    public final vt4 a;
+    public final GestureDetector b;
+    public sxa c;
+    public ValueAnimator d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public volatile boolean r;
+    public boolean s;
+    public Runnable w;
+    public volatile float x;
+    public volatile boolean y;
 
     public jm3(Context context) {
         super(context);
-        this.a = aec.t0;
-        setOrientation(1);
-        asb.h(brb.a7, null, this);
-        ?? linearLayout = new LinearLayout(context);
-        linearLayout.a = new Path();
-        Paint paint = new Paint(1);
-        linearLayout.b = paint;
-        paint.setColor(brb.w0(null, brb.d6, false));
-        paint.setShadowLayer(hm.L(1.33f), 0.0f, hm.L(0.33f), 503316480);
-        linearLayout.setWillNotDraw(false);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(hm.L(32.0f), hm.L(16.0f), hm.L(32.0f), hm.L(32.0f));
-        df0 df0Var = new df0(context);
-        this.b = df0Var;
-        final hl3 hl3Var = (hl3) this;
-        df0Var.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                hl3 hl3Var2 = hl3Var;
-                switch (b) {
-                    case 0:
-                        hl3Var2.b.getImageReceiver().w0(false);
-                        return;
-                    default:
-                        hl3Var2.f.L();
-                        return;
-                }
-            }
-        });
-        a();
-        linearLayout.addView(df0Var, dve.r(130, 130, 49));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 18.0f);
-        asb.X(textView, brb.G6, null);
-        textView.setTypeface(hm.o());
-        linearLayout.addView(textView, dve.t(-1, -2, 49, 0, 6, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 14.0f);
-        asb.X(textView2, brb.y6, null);
-        linearLayout.addView(textView2, dve.t(-1, -2, 49, 0, 7, 0, 0));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setGravity(17);
-        textView3.setBackground(sqb.f(brb.Fi, 8.0f));
-        textView3.setTextSize(1, 14.0f);
-        asb.X(textView3, brb.Ji, null);
-        textView3.setTypeface(hm.o());
-        textView3.setPadding(hm.L(14.0f), hm.L(14.0f), hm.L(14.0f), hm.L(14.0f));
-        textView3.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                hl3 hl3Var2 = hl3Var;
-                switch (b) {
-                    case 0:
-                        hl3Var2.b.getImageReceiver().w0(false);
-                        return;
-                    default:
-                        hl3Var2.f.L();
-                        return;
-                }
-            }
-        });
-        linearLayout.addView(textView3, dve.t(-1, -2, 49, 0, 18, 0, 0));
-        addView((View) linearLayout, dve.o(-1, -2));
-        set(null);
+        this.f = true;
+        this.x = 1.0f;
+        this.I = new ArrayList();
+        this.J = 1.0f;
+        this.K = 1.0f;
+        setEGLContextClientVersion(3);
+        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
+        getHolder().setFormat(-3);
+        setZOrderOnTop(true);
+        this.a = new vt4(context, 1, 4);
+        setRenderer(new hm3(this));
+        setRenderMode(0);
+        this.b = new GestureDetector(context, new im3(this, (byte) 0));
     }
 
     public final void a() {
-        TLRPC.Document document;
-        int i = this.a;
-        TLRPC.TL_messages_stickerSet q0 = iu6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = iu6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        boolean z = true;
-        if (tL_messages_stickerSet != null && 1 < tL_messages_stickerSet.documents.size()) {
-            document = tL_messages_stickerSet.documents.get(1);
-        } else {
-            document = null;
-        }
-        df0 df0Var = this.b;
-        if (document != null) {
-            gjb d = sq3.d(document.thumbs, brb.a7, 0.2f, false);
-            if (d != null) {
-                d.e = 512;
-                d.f = 512;
-            }
-            this.b.o(ep5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
-            df0Var.getImageReceiver().M(2);
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator == null) {
             return;
         }
-        iu6 d0 = iu6.d0(i);
-        if (tL_messages_stickerSet != null) {
-            z = false;
+        valueAnimator.removeAllListeners();
+        this.d.cancel();
+        this.d = null;
+    }
+
+    public final void b(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = new ArrayList();
+        synchronized (this.I) {
+            int size = arrayList.size();
+            i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                Runnable runnable = (Runnable) obj;
+                if (this.I.remove(runnable)) {
+                    arrayList2.add(runnable);
+                }
+            }
         }
-        d0.e1("tg_placeholders_android", false, z);
-        df0Var.getImageReceiver().f();
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
+        }
+    }
+
+    public final void c() {
+        a();
+        vt4 vt4Var = this.a;
+        float f = vt4Var.d;
+        float f2 = vt4Var.i;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+        this.d = ofFloat;
+        ofFloat.setDuration(600L);
+        this.d.setInterpolator(new OvershootInterpolator());
+        this.d.addUpdateListener(new jy1(this, f, f2, (byte) 1));
+        this.d.addListener(new ln2(this, (byte) 12));
+        this.d.start();
+        sxa sxaVar = this.c;
+        if (sxaVar != null) {
+            sxaVar.b(Math.abs(f + f2));
+        }
+    }
+
+    public final void d(int i) {
+        if (this.e && i == this.F) {
+            fm3 fm3Var = new fm3(this, i, (byte) 0);
+            if (Build.VERSION.SDK_INT >= 29 && isHardwareAccelerated()) {
+                getViewTreeObserver().registerFrameCommitCallback(fm3Var);
+                getRootView().invalidate();
+                return;
+            }
+            postOnAnimation(fm3Var);
+        }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
-            a();
+    public final void doFrame(long j) {
+        float f;
+        if (this.e && !this.f && !this.r) {
+            if (Build.VERSION.SDK_INT < 34) {
+                f = getAlpha();
+            } else {
+                f = 1.0f;
+            }
+            for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
+                f *= ((View) parent).getAlpha();
+            }
+            this.x = f;
+            long j2 = this.G;
+            if (j2 != 0) {
+                if (j >= j2) {
+                    if (j - j2 <= 16666666) {
+                        j = j2;
+                        this.G = j + 16666666;
+                        requestRender();
+                    }
+                }
+                Choreographer.getInstance().postFrameCallback(this);
+            }
+            this.G = j;
+            this.G = j + 16666666;
+            requestRender();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+
+    public final void e() {
+        if (this.e && !this.f && this.h && !this.n && this.d == null) {
+            float f = this.a.d;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
+            this.d = ofFloat;
+            ofFloat.setDuration(10540L);
+            this.d.setRepeatCount(-1);
+            this.d.setInterpolator(new LinearInterpolator());
+            this.d.addUpdateListener(new dz1(this, (byte) 18));
+            this.d.start();
+        }
+    }
+
+    public final void f() {
+        if (this.K == 1.0f) {
+            getHolder().setSizeFromLayout();
+        } else if (getWidth() > 0 && getHeight() > 0) {
+            getHolder().setFixedSize(Math.round(getWidth() * this.K), Math.round(getHeight() * this.K));
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        op7.f(this.a).b(this, op7.y0);
+        this.e = true;
+        setPaused(this.f);
     }
 
     @Override
     public final void onDetachedFromWindow() {
+        ArrayList arrayList;
+        this.e = false;
+        this.s = false;
+        this.H++;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.G = 0L;
+        a();
         super.onDetachedFromWindow();
-        op7.f(this.a).n(this, op7.y0);
+        synchronized (this.I) {
+            arrayList = new ArrayList(this.I);
+        }
+        b(arrayList);
     }
 
-    public void set(TLRPC.RequestPeerType requestPeerType) {
-        boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        TextView textView3 = this.e;
-        if (z) {
-            textView.setText(nd6.M0(2131747843, null));
-            textView2.setText(nd6.M0(2131747842, null));
-            textView3.setVisibility(0);
-            textView3.setText(nd6.M0(2131751685, null));
-        } else if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
-            textView.setText(nd6.M0(2131747841, null));
-            textView2.setText(nd6.M0(2131747840, null));
-            textView3.setVisibility(0);
-            textView3.setText(nd6.M0(2131751679, null));
-        } else {
-            textView.setText(nd6.M0(2131747839, null));
-            textView2.setText(nd6.M0(2131747838, null));
-            textView3.setVisibility(8);
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.K > 1.0f) {
+            f();
         }
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            this.n = false;
+            c();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+        }
+        return this.b.onTouchEvent(motionEvent);
+    }
+
+    public void setIdleAnimationEnabled(boolean z) {
+        this.h = z;
+        if (z) {
+            e();
+        } else {
+            a();
+        }
+    }
+
+    public void setPaused(boolean z) {
+        this.f = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.G = 0L;
+        if (z) {
+            a();
+        } else if (this.e && !this.r) {
+            e();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+
+    public void setRenderScale(float f) {
+        float max = Math.max(1.0f, Math.min(this.K, f));
+        if (this.J == max) {
+            return;
+        }
+        this.J = max;
+        this.a.h = max / this.K;
+    }
+
+    public void setStarParticlesView(sxa sxaVar) {
+        this.c = sxaVar;
+    }
+
+    @Override
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        this.F++;
+        this.E = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceCreated(surfaceHolder);
+    }
+
+    @Override
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        ArrayList arrayList;
+        this.F++;
+        this.E = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceDestroyed(surfaceHolder);
+        synchronized (this.I) {
+            arrayList = new ArrayList(this.I);
+        }
+        b(arrayList);
+    }
+
+    @Override
+    public final void surfaceRedrawNeededAsync(SurfaceHolder surfaceHolder, Runnable runnable) {
+        ArrayList arrayList;
+        synchronized (this.I) {
+            this.I.add(new mt2(runnable, (byte) 1));
+            arrayList = new ArrayList(this.I);
+        }
+        super.surfaceRedrawNeededAsync(surfaceHolder, new fe3(this, arrayList, (byte) 12));
     }
 }

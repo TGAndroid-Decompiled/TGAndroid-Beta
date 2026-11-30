@@ -1,12 +1,15 @@
 package defpackage;
+public final class m2d implements Comparable {
+    public final int a;
+    public final i2d b;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-public interface m2d {
-    String[] O0();
+    public m2d(int i, i2d i2dVar) {
+        this.a = i;
+        this.b = i2dVar;
+    }
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((m2d) obj).a);
+    }
 }

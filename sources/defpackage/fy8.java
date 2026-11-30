@@ -1,123 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class fy8 extends FrameLayout {
-    public final hy8 a;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class fy8 implements sb6 {
+    public final iy8 E;
+    public final Uri b;
+    public final p4b c;
+    public final vy6 d;
+    public final iy8 e;
+    public final xr2 f;
+    public volatile boolean n;
+    public long s;
+    public o4c x;
+    public boolean y;
+    public final w11 h = new Object();
+    public boolean r = true;
+    public final long a = nb6.h.getAndIncrement();
+    public w73 w = b(0, null);
 
-    public fy8(hy8 hy8Var, Context context) {
-        super(context);
-        this.a = hy8Var;
+    public fy8(iy8 iy8Var, Uri uri, q73 q73Var, vy6 vy6Var, iy8 iy8Var2, xr2 xr2Var) {
+        this.E = iy8Var;
+        this.b = uri;
+        this.c = new p4b(q73Var);
+        this.d = vy6Var;
+        this.e = iy8Var2;
+        this.f = xr2Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        hy8 hy8Var = this.a;
-        wn3 wn3Var = hy8Var.M;
-        RectF rectF = hy8Var.N;
-        RectF rectF2 = hy8Var.O;
-        kuc kucVar = hy8Var.r;
-        if (view == kucVar && hy8Var.K > 0.0f) {
-            rectF2.set(0.0f, 0.0f, kucVar.getWidth(), kucVar.getHeight());
-            kucVar.getMatrix().mapRect(rectF2);
-            rectF2.offset(kucVar.getLeft(), kucVar.getTop());
-            rectF2.inset(-hm.L(4.0f), -hm.L(4.0f));
-            float L = hm.L(28.0f);
-            if (rectF2.top < hy8Var.K + L && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
-                int saveLayer = canvas.saveLayer(rectF2, null);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, hy8Var.K));
-                if (rectF.height() > 0.0f) {
-                    canvas.drawRect(rectF, wn3Var.w(1.0f, 1));
+    public final void a() {
+        i73 i73Var;
+        n84 n84Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                w73 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
                 }
-                float f = rectF2.left;
-                float f2 = hy8Var.K;
-                rectF.set(f, f2, rectF2.right, L + f2);
-                wn3Var.r(canvas, rectF, 1, 1.0f);
-                canvas.restoreToCount(saveLayer);
-                return drawChild;
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
+                }
+                if (open != -1) {
+                    open += j;
+                    iy8 iy8Var = this.E;
+                    iy8Var.I.post(new cy8(iy8Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = qm5.d(this.c.a.getResponseHeaders());
+                p4b p4bVar = this.c;
+                qm5 qm5Var = this.E.K;
+                if (qm5Var != null && (i = qm5Var.f) != -1) {
+                    i73Var = new om5(p4bVar, i, this);
+                    o4c y = this.E.y(new hy8(0, true));
+                    this.x = y;
+                    y.g(iy8.m0);
+                } else {
+                    i73Var = p4bVar;
+                }
+                this.d.X(i73Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (n84Var = (n84) this.d.c) != null) {
+                    n84 a = n84Var.a();
+                    if (a instanceof aj7) {
+                        ((aj7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    vy6 vy6Var = this.d;
+                    long j3 = this.s;
+                    n84 n84Var2 = (n84) vy6Var.c;
+                    n84Var2.getClass();
+                    n84Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        xr2 xr2Var = this.f;
+                        synchronized (xr2Var) {
+                            while (!xr2Var.b) {
+                                xr2Var.a.getClass();
+                                xr2Var.wait();
+                            }
+                        }
+                        vy6 vy6Var2 = this.d;
+                        w11 w11Var = this.h;
+                        n84 n84Var3 = (n84) vy6Var2.c;
+                        n84Var3.getClass();
+                        lb3 lb3Var = (lb3) vy6Var2.d;
+                        lb3Var.getClass();
+                        i2 = n84Var3.b(lb3Var, w11Var);
+                        long N = this.d.N();
+                        if (N > this.E.s + j) {
+                            this.f.d();
+                            iy8 iy8Var2 = this.E;
+                            iy8Var2.I.post(iy8Var2.H);
+                            j = N;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.N() != -1) {
+                    this.h.a = this.d.N();
+                }
+                ije.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.N() != -1) {
+                    this.h.a = this.d.N();
+                }
+                ije.a(this.c);
             }
         }
-        return super.drawChild(canvas, view, j);
+    }
+
+    public final w73 b(long j, String str) {
+        Map map = iy8.l0;
+        if (str != null && !str.startsWith("W/")) {
+            kp kpVar = new kp(4);
+            kpVar.y(map.entrySet());
+            kpVar.x("If-Range", str);
+            map = kpVar.e();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        yye.l(uri, "The uri must be set.");
+        return new w73(uri, 1, null, map, j, -1L, str2, 6);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        hy8 hy8Var = this.a;
-        TextView textView = hy8Var.x;
-        xt8 xt8Var = hy8Var.w;
-        kuc kucVar = hy8Var.r;
-        getLocationOnScreen(hy8Var.W);
-        int i7 = hy8Var.I.a;
-        int width = getWidth();
-        gs5 gs5Var = hy8Var.I;
-        int g = um8.g(width - gs5Var.a, gs5Var.c, 2, i7);
-        int height = (getHeight() - hy8Var.I.d) - hm.L(16.0f);
-        if (hy8Var.c()) {
-            i5 = xt8Var.getMeasuredHeight();
-        } else {
-            i5 = 0;
-        }
-        int i8 = height - i5;
-        xt8Var.layout(g - (xt8Var.getMeasuredWidth() / 2), i8, ((xt8Var.getMeasuredWidth() + 1) / 2) + g, xt8Var.getMeasuredHeight() + i8);
-        int L = hm.L(36.0f) + Math.max(hy8Var.I.b, hm.m);
-        textView.layout(g - (textView.getMeasuredWidth() / 2), L, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + L);
-        hy8Var.d();
-        int L2 = hm.L(24.0f) + Math.max(hy8Var.I.b, hm.m);
-        if (textView.getVisibility() == 0) {
-            i6 = textView.getMeasuredHeight() + hm.L(12.0f);
-        } else {
-            i6 = 0;
-        }
-        int i9 = i6 + L2;
-        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - hm.L(24.0f)) - kucVar.getMeasuredHeight()), (getHeight() - kucVar.getMeasuredHeight()) / 2));
-        int measuredWidth = g - (kucVar.getMeasuredWidth() / 2);
-        kucVar.layout(measuredWidth, max, kucVar.getMeasuredWidth() + measuredWidth, kucVar.getMeasuredHeight() + max);
-        hy8Var.s.layout(0, 0, getWidth(), getHeight());
-        hy8Var.n.layout(0, 0, getWidth(), getHeight());
-        ul0.c(hy8Var.F, this);
-        hy8Var.e();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        hy8 hy8Var = this.a;
-        kuc kucVar = hy8Var.r;
-        gs5 gs5Var = hy8Var.I;
-        int max = Math.max(1, (size - gs5Var.a) - gs5Var.c);
-        hy8Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - hm.L(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hm.L(60.0f), 1073741824));
-        TextView textView = hy8Var.x;
-        float f = 48.0f;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - hm.L(48.0f)), Integer.MIN_VALUE), 0);
-        int min = Math.min(hm.L(420.0f), Math.max(1, max - hm.L(24.0f)));
-        int max2 = (size2 - Math.max(hy8Var.I.b, hm.m)) - hy8Var.I.d;
-        if (hy8Var.c()) {
-            f = 120.0f;
-        }
-        int L = max2 - hm.L(f);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + hm.L(12.0f);
-        } else {
-            i3 = 0;
-        }
-        int max3 = Math.max(1, L - i3);
-        kucVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
-        if (kucVar.getMeasuredHeight() > max3) {
-            int paddingRight = kucVar.getPaddingRight() + kucVar.getPaddingLeft();
-            int paddingBottom = kucVar.getPaddingBottom() + kucVar.getPaddingTop();
-            kucVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, kucVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
-        }
-        hy8Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        hy8Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+    public final void c() {
+        this.n = true;
     }
 }

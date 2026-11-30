@@ -1,37 +1,19 @@
 package defpackage;
+public final class sdd extends ved {
+    public final transient Object[] e;
 
-import java.util.Iterator;
-public final class sdd extends ipf {
-    public final transient eed h;
-    public final transient udd n;
-
-    public sdd(eed eedVar, udd uddVar) {
-        super((byte) 3);
-        this.h = eedVar;
-        this.n = uddVar;
+    public sdd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sdd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        this.h.getClass();
         return 1;
     }
 }

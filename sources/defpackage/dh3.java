@@ -1,90 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class dh3 extends jg0 {
-    public StaticLayout E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public int I;
-    public TLRPC.RecentMeUrl f;
-    public ImageReceiver h;
-    public rc0 n;
-    public int r;
-    public StaticLayout s;
-    public int w;
-    public int x;
-    public int y;
+import android.animation.ValueAnimator;
+public final class dh3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final dk3 b;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.I();
+    public dh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.H) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), brb.t0);
-        } else {
-            canvas2 = canvas;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                dk3Var.S4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                dk3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                dk3Var.W4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        if (this.s != null) {
-            canvas2.save();
-            canvas2.translate(this.r, hm.L(13.0f));
-            this.s.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.E != null) {
-            canvas2.save();
-            canvas2.translate(this.y, this.x);
-            try {
-                this.E.draw(canvas2);
-            } catch (Exception e) {
-                fd4.g(e, true);
-            }
-            canvas2.restore();
-        }
-        if (this.F) {
-            jg0.s(this.w, hm.L(16.5f), brb.e1);
-            jg0.s(this.w, hm.L(16.5f), brb.i1);
-            brb.e1.draw(canvas2);
-            brb.i1.draw(canvas2);
-        }
-        this.h.h(canvas2, null);
-    }
-
-    @Override
-    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh3.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.H != z) {
-            invalidate();
-        }
-        this.H = z;
-    }
-
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.f = recentMeUrl;
-        requestLayout();
     }
 }

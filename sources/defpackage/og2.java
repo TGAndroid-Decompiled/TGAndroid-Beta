@@ -1,30 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class og2 implements te2 {
-    public final TLObject a;
-    public final hh2 b;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
+public final class og2 implements Runnable {
+    public final byte a;
+    public final vg2 b;
 
-    public og2(hh2 hh2Var, TLObject tLObject) {
-        this.b = hh2Var;
-        this.a = tLObject;
+    public og2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void run() {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                TL_account.TL_businessBotRights tL_businessBotRights = vg2Var.K;
+                tL_businessBotRights.manage_stories = !tL_businessBotRights.manage_stories;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                return;
+            case 1:
+                TL_account.TL_businessBotRights tL_businessBotRights2 = vg2Var.K;
+                tL_businessBotRights2.transfer_stars = true;
+                tL_businessBotRights2.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights2.change_gift_settings = true;
+                tL_businessBotRights2.sell_gifts = true;
+                tL_businessBotRights2.view_gifts = true;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                return;
+            case 2:
+                TL_account.TL_businessBotRights tL_businessBotRights3 = vg2Var.K;
+                tL_businessBotRights3.edit_username = true;
+                tL_businessBotRights3.edit_profile_photo = true;
+                tL_businessBotRights3.edit_bio = true;
+                tL_businessBotRights3.edit_name = true;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                return;
+            case 3:
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                return;
+            default:
+                String obj = vg2Var.f.getText().toString();
+                String str = vg2Var.E;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    vg2Var.y = false;
+                    if (TextUtils.isEmpty(obj)) {
+                        vg2Var.E = null;
+                        vg2Var.d.b();
+                        vg2Var.c.g3.O(true);
+                        return;
+                    }
+                    cy9 cy9Var = vg2Var.d;
+                    vg2Var.E = obj;
+                    int i = vg2Var.F;
+                    vg2Var.F = i + 1;
+                    cy9Var.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                    return;
+                }
+                return;
         }
     }
 }

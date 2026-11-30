@@ -1,156 +1,52 @@
 package defpackage;
+public final class ze5 {
+    public final o4c a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-import android.graphics.Path;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ze5 implements qr3 {
-    public final boolean E;
-    public boolean F;
-    public TLRPC.MessageExtendedMedia G;
-    public String H;
-    public final RadialProgress2 I;
-    public int J;
-    public final int K;
-    public final int L;
-    public int M;
-    public qnb N;
-    public boolean O;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public final bd2 e;
-    public final ImageReceiver f;
-    public boolean h;
-    public final int n;
-    public final int r;
-    public final float[] s = new float[8];
-    public final Path w = new Path();
-    public String x;
-    public final boolean y;
+    public ze5(o4c o4cVar) {
+        this.a = o4cVar;
+    }
 
-    public ze5(bd2 bd2Var, s67 s67Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
-        int i3;
+    public final void a(int i, int i2, byte[] bArr) {
+        boolean z;
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 < i2) {
+                if (((bArr[i4] & 192) >> 6) == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.d = z;
+                this.c = false;
+                return;
+            }
+            this.f = (i2 - i) + i3;
+        }
+    }
+
+    public final void b(int i, long j, boolean z) {
         boolean z2;
-        this.J = 4;
-        this.L = 0;
-        this.M = 0;
-        this.e = bd2Var;
-        this.y = z;
-        this.E = false;
-        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
-            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && s67.J4(messageMedia.document)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = (int) Math.max(1L, Math.round(s67.H0(messageMedia.document)));
-            this.L = i3;
-        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
-            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
-            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = tL_messageExtendedMediaPreview.video_duration;
-            this.L = i3;
+        if (this.h != -9223372036854775807L) {
+            z2 = true;
         } else {
-            i3 = 0;
             z2 = false;
         }
-        if (z2) {
-            this.M = i3;
-            this.N = new qnb(hm.g0(i3, true, false), 12.0f, null);
+        yye.p(z2);
+        if (this.e == 182 && z && this.b) {
+            boolean z3 = this.d;
+            long j2 = this.h;
+            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
         }
-        ImageReceiver imageReceiver = new ImageReceiver(bd2Var);
-        this.f = imageReceiver;
-        imageReceiver.p1 = null;
-        this.n = i;
-        this.r = i2;
-        this.K = sr3.q(bd2Var.a6).k();
-        c(messageExtendedMedia, s67Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(bd2Var, bd2Var.getResourcesProvider());
-        this.I = radialProgress2;
-        int a = a();
-        this.J = a;
-        radialProgress2.setIcon(a, false, false);
-    }
-
-    public final int a() {
-        if (this.E && !this.F) {
-            return 0;
+        if (this.e != 179) {
+            this.g = j;
         }
-        return 4;
-    }
-
-    public final void b(int i) {
-        if (i != this.J) {
-            this.J = i;
-            this.I.setIcon(i, true, true);
-        }
-    }
-
-    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.s67 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, s67):void");
-    }
-
-    @Override
-    public final int getObserverTag() {
-        return this.K;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.G.downloadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void l(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.G.uploadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else if (this.y) {
-            a = 6;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void A(boolean z) {
-    }
-
-    @Override
-    public final void N(String str) {
     }
 }

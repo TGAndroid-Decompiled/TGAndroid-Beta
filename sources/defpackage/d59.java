@@ -1,27 +1,44 @@
 package defpackage;
-public final class d59 implements Runnable {
-    public final byte a;
-    public final jp0 b;
-    public final t49 c;
+public final class d59 {
+    public final gv4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public d59(jp0 jp0Var, t49 t49Var, byte b) {
-        this.a = b;
-        this.b = jp0Var;
-        this.c = t49Var;
+    public d59(gv4 gv4Var, String str, Object[] objArr) {
+        this.a = gv4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        t49 t49Var = this.c;
-        jp0 jp0Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new d59(jp0Var, t49Var, (byte) 1));
-                return;
-            default:
-                jp0Var.removeView(t49Var);
-                return;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

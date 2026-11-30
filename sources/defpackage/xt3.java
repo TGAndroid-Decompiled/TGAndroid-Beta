@@ -1,57 +1,57 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-public final class xt3 extends zl4 {
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
+public final class xt3 implements View.OnFocusChangeListener {
     public final byte a;
+    public final KeyEvent.Callback b;
 
-    @Override
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((View) obj).getAlpha();
-            case 1:
-                return ((View) obj).getTranslationX();
-            case 2:
-                return ((View) obj).getTranslationY();
-            case 3:
-                return ((View) obj).getScaleX();
-            case 4:
-                return ((View) obj).getScaleY();
-            case 5:
-                return ((View) obj).getRotation();
-            case 6:
-                return ((View) obj).getRotationX();
-            default:
-                return ((View) obj).getRotationY();
-        }
+    public xt3(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        switch (this.a) {
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
             case 0:
-                ((View) obj).setAlpha(f);
+                yt3 yt3Var = (yt3) callback;
+                yt3Var.n = z;
+                if (yt3Var.h) {
+                    yt3Var.c();
+                    return;
+                }
                 return;
             case 1:
-                ((View) obj).setTranslationX(f);
+                ju3 ju3Var = (ju3) callback;
+                ju3Var.s = z;
+                if (ju3Var.n) {
+                    ju3Var.c();
+                }
+                ju3Var.a(z);
                 return;
             case 2:
-                ((View) obj).setTranslationY(f);
-                return;
-            case 3:
-                ((View) obj).setScaleX(f);
-                return;
-            case 4:
-                ((View) obj).setScaleY(f);
-                return;
-            case 5:
-                ((View) obj).setRotation(f);
-                return;
-            case 6:
-                ((View) obj).setRotationX(f);
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    return;
+                }
                 return;
             default:
-                ((View) obj).setRotationY(f);
+                if (z) {
+                    c4a c4aVar = (c4a) callback;
+                    c4aVar.d2 = true;
+                    c66 c66Var = new c66(c4aVar.getContext(), 2);
+                    c66Var.a = 1;
+                    c66Var.p = (a.getCurrentActionBarHeight() + gl.m) - gl.M(1.0f);
+                    ((a66) c4aVar.n1.getLayoutManager()).v0(c66Var);
+                    return;
+                }
                 return;
         }
     }

@@ -1,184 +1,91 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.view.ScaleGestureDetector;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.Crop.CropAreaView;
-public final class t43 implements ScaleGestureDetector.OnScaleGestureListener {
-    public final byte a;
-    public final Object b;
+import android.graphics.PointF;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
+public final class t43 implements Interpolator {
+    public static final t43 f = new t43(0.25d, 0.1d, 0.25d, 1.0d);
+    public static final t43 g = new t43(0.0d, 0.0d, 0.58d, 1.0d);
+    public static final t43 h = new t43(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final t43 i = new t43(0.42d, 0.0d, 1.0d, 1.0d);
+    public static final t43 j = new t43(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final t43 k = new t43(0.34d, 1.56d, 0.64d, 1.0d);
+    public static final PathInterpolator l;
+    public final PointF a;
+    public final PointF b;
+    public final PointF c;
+    public final PointF d;
+    public final PointF e;
 
-    public t43(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        new PathInterpolator(fye.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
+        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
+        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
     }
 
-    public final void b() {
-        float f;
-        an4 an4Var = (an4) this.b;
-        WindowManager.LayoutParams layoutParams = an4Var.f;
-        int i = (int) (an4Var.i() * an4Var.C);
-        layoutParams.width = i;
-        an4Var.A = i;
-        ug8 ug8Var = an4Var.b;
-        int T = ug8Var.T();
-        int o0 = ug8Var.o0();
-        if (T > 0 && o0 > 0) {
-            f = o0 / T;
-        } else {
-            f = 0.5625f;
-        }
-        int j = (int) (((int) (an4.j(f) * f)) * an4Var.C);
-        layoutParams.height = j;
-        an4Var.B = j;
-        an4Var.v();
-        an4Var.a.b.d();
-    }
-
-    @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        int i;
-        float f;
-        int i2;
-        float n;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                float scaleFactor = scaleGestureDetector.getScaleFactor();
-                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
-                    return false;
-                }
-                i53 i53Var = ((u43) obj).b;
-                float focusX = scaleGestureDetector.getFocusX();
-                float focusY = scaleGestureDetector.getFocusY();
-                CropAreaView cropAreaView = i53Var.a;
-                ImageView imageView = i53Var.b;
-                if (i53Var.G) {
-                    return true;
-                }
-                float f2 = i53Var.M.e;
-                if (f2 * scaleFactor > 30.0f) {
-                    scaleFactor = 30.0f / f2;
-                }
-                if (!i53Var.r) {
-                    i = hm.m;
-                } else {
-                    i = 0;
-                }
-                i53Var.M.f(scaleFactor, i53Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), i53Var.M.a() * (te4.x((imageView.getHeight() - i53Var.E) - i, i53Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
-                i53Var.r(false);
-                return true;
-            default:
-                an4 an4Var = (an4) obj;
-                an4Var.C = owe.a(scaleGestureDetector.getScaleFactor() * an4Var.C, 0.75f, an4Var.D);
-                an4Var.A = (int) (an4Var.i() * an4Var.C);
-                ug8 ug8Var = an4Var.b;
-                int T = ug8Var.T();
-                int o0 = ug8Var.o0();
-                if (T > 0 && o0 > 0) {
-                    f = o0 / T;
-                } else {
-                    f = 0.5625f;
-                }
-                an4Var.B = (int) (((int) (an4.j(f) * f)) * an4Var.C);
-                hm.c3(new qi4(this, (byte) 4));
-                if (scaleGestureDetector.getFocusX() >= hm.q.x / 2.0f) {
-                    n = (i2 - an4Var.A) - an4.n();
-                } else {
-                    n = an4.n();
-                }
-                qsa qsaVar = an4Var.G;
-                if (!qsaVar.f) {
-                    qsaVar.b = an4Var.E;
-                    qsaVar.c = true;
-                    qsaVar.m.i = n;
-                } else {
-                    qsaVar.m.i = n;
-                }
-                qsaVar.h();
-                float focusY2 = scaleGestureDetector.getFocusY();
-                float f3 = an4Var.B;
-                float e = an4.e(focusY2 - (f3 / 2.0f), f3);
-                qsa qsaVar2 = an4Var.H;
-                if (!qsaVar2.f) {
-                    qsaVar2.b = an4Var.F;
-                    qsaVar2.c = true;
-                    qsaVar2.m.i = e;
-                } else {
-                    qsaVar2.m.i = e;
-                }
-                qsaVar2.h();
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        float f;
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                an4 an4Var = (an4) this.b;
-                WindowManager.LayoutParams layoutParams = an4Var.f;
-                ug8 ug8Var = an4Var.b;
-                if (an4Var.u) {
-                    an4Var.u = false;
-                    an4Var.R = false;
-                    ug8Var.S();
-                    hm.r(an4Var.T);
-                }
-                an4Var.v = true;
-                layoutParams.width = (int) (an4Var.i() * an4Var.D);
-                int T = ug8Var.T();
-                int o0 = ug8Var.o0();
-                if (T > 0 && o0 > 0) {
-                    f = o0 / T;
-                } else {
-                    f = 0.5625f;
-                }
-                layoutParams.height = (int) (((int) (an4.j(f) * f)) * an4Var.D);
-                an4Var.v();
-                break;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        switch (this.a) {
-            case 0:
+    public t43(float f2, float f3, float f4, float f5) {
+        PointF pointF = new PointF(f2, f3);
+        PointF pointF2 = new PointF(f4, f5);
+        this.c = new PointF();
+        this.d = new PointF();
+        this.e = new PointF();
+        float f6 = pointF.x;
+        if (f6 >= 0.0f && f6 <= 1.0f) {
+            float f7 = pointF2.x;
+            if (f7 >= 0.0f && f7 <= 1.0f) {
+                this.a = pointF;
+                this.b = pointF2;
                 return;
-            default:
-                an4 an4Var = (an4) this.b;
-                ci4 K = ci4.K(an4Var.d);
-                ((SharedPreferences) K.b).edit().putFloat("scale_factor", an4Var.C).apply();
-                if (!an4Var.G.f && !an4Var.H.f) {
-                    b();
-                    return;
-                }
-                ArrayList arrayList = new ArrayList();
-                wm4 wm4Var = new wm4(this, arrayList);
-                qsa qsaVar = an4Var.G;
-                if (!qsaVar.f) {
-                    arrayList.add(qsaVar);
-                } else {
-                    qsaVar.a(wm4Var);
-                }
-                qsa qsaVar2 = an4Var.H;
-                if (!qsaVar2.f) {
-                    arrayList.add(qsaVar2);
-                    return;
-                } else {
-                    qsaVar2.a(wm4Var);
-                    return;
-                }
+            }
+            kr5.i("endX value must be in the range [0, 1]");
+            throw null;
         }
+        kr5.i("startX value must be in the range [0, 1]");
+        throw null;
     }
 
-    private final void a(ScaleGestureDetector scaleGestureDetector) {
+    @Override
+    public final float getInterpolation(float f2) {
+        PointF pointF;
+        PointF pointF2;
+        PointF pointF3;
+        PointF pointF4;
+        PointF pointF5;
+        int i2 = 1;
+        float f3 = f2;
+        while (true) {
+            pointF = this.b;
+            pointF2 = this.a;
+            pointF3 = this.c;
+            pointF4 = this.d;
+            pointF5 = this.e;
+            if (i2 >= 14) {
+                break;
+            }
+            float f4 = pointF2.x * 3.0f;
+            pointF5.x = f4;
+            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
+            pointF4.x = f5;
+            float f6 = (1.0f - pointF5.x) - f5;
+            pointF3.x = f6;
+            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
+            if (Math.abs(f7) < 0.001d) {
+                break;
+            }
+            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
+            i2++;
+        }
+        float f8 = pointF2.y * 3.0f;
+        pointF5.y = f8;
+        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
+        pointF4.y = f9;
+        float f10 = (1.0f - pointF5.y) - f9;
+        pointF3.y = f10;
+        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
+    }
+
+    public t43(double d, double d2, double d3, double d4) {
+        this((float) d, (float) d2, (float) d3, (float) d4);
     }
 }

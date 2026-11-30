@@ -1,100 +1,92 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class i71 implements rfc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+public final class i71 extends elc {
+    public m8 a;
+    public final Context b;
+    public final sz4 c;
+    public final e d;
+    public final ina e;
+    public final x71 f;
 
-    public i71(int i, c1 c1Var, pd7 pd7Var) {
-        this.a = (byte) 6;
-        this.b = i;
-        this.c = c1Var;
-        this.d = pd7Var;
+    public i71(x71 x71Var, Context context, sz4 sz4Var, e eVar, ina inaVar) {
+        this.f = x71Var;
+        this.b = context;
+        this.c = sz4Var;
+        this.d = eVar;
+        this.e = inaVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                ((p) this.c).a(Float.valueOf((owe.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
-                return;
-            case 1:
-                e eVar = (e) this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.d;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                eVar.showDialog(new qo2(eVar.getContext(), chat, -chat2.id, new fq2(eVar, this.b, chat2, chat, (byte) 0)));
-                return;
-            case 2:
-                so4 so4Var = (so4) this.c;
-                int i = this.b;
-                so4Var.v2 = ((Boolean) obj).booleanValue();
-                so4Var.dismiss();
-                ((rfc) this.d).a(Integer.valueOf(i));
-                return;
-            case 3:
-                uw8 uw8Var = (uw8) this.c;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = uw8Var.a;
-                uza uzaVar = uw8Var.e;
-                uzaVar.a(i2, arrayList);
-                ((qw8) this.d).f(true);
-                uw8Var.f(true);
-                uw8Var.o();
-                TL_stars.TL_starGiftCollection c = uzaVar.c(i2);
-                if (c != null) {
-                    if (arrayList.size() > 1) {
-                        v31 R = d41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), hm.S2(nd6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
-                        R.s = false;
-                        R.j();
-                        return;
-                    } else if (arrayList.size() == 1) {
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        v31 R2 = d41.b0(eVar2).R(savedStarGift.gift.getDocument(), hm.S2(nd6.a0(null, null, 2131750322, sxa.u1(savedStarGift.gift), c.title)));
-                        R2.s = false;
-                        R2.j();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                hm.c3(new v56((TLRPC.UserFull) obj, (yu0) this.c, this.b, (TLRPC.User) this.d, (byte) 27));
-                return;
-            case 5:
-                Utilities.i.c(new o97((h6b) this.c, this.b, (List) obj, new ArrayList(), (nc8) this.d, (byte) 28));
-                return;
-            case 6:
-                hm.c3(new yha(this.b, (c1) this.c, (SparseIntArray) obj, (pd7) this.d, (byte) 9));
-                return;
-            default:
-                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
-                ((Runnable) this.d).run();
-                return;
+    public final void b(View view, int i, int i2) {
+        x71 x71Var = this.f;
+        l99 a = x71Var.a(view);
+        ArrayList arrayList = x71Var.f;
+        a.setAdapter(((v71) arrayList.get(i)).c);
+        if (((v71) arrayList.get(i)).b != 1 && ((v71) arrayList.get(i)).b != 4) {
+            view.getContext();
+            a.setLayoutManager(new a66());
+        } else {
+            view.getContext();
+            a.setLayoutManager(new r65(3));
+        }
+        a.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
+        view.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
+        if (this.e != null) {
+            ((p99) x71Var.n).M(view);
         }
     }
 
-    public i71(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override
+    public final View d(int i) {
+        Context context = this.b;
+        l99 l99Var = new l99(context, null);
+        sz4 sz4Var = this.c;
+        if (sz4Var != null) {
+            sz4Var.b(l99Var);
+        }
+        ic3 ic3Var = (ic3) l99Var.getItemAnimator();
+        ic3Var.C = false;
+        ic3Var.m = false;
+        l99Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && sz4Var != null) {
+            l99Var.setSections(false);
+        }
+        l99Var.setCaptureSectionsDecoratorAllowed(true);
+        x71 x71Var = this.f;
+        if (i == 1) {
+            l99Var.setPadding(gl.M(2.0f), 0, 0, x71Var.w);
+        } else {
+            l99Var.setPadding(0, 0, 0, x71Var.w);
+        }
+        l99Var.setOnItemClickListener(new h71(this, l99Var));
+        l99Var.setOnItemLongClickListener(new he(this, l99Var, this.d, (byte) 9));
+        if (this.e == null) {
+            return l99Var;
+        }
+        return new w71(l99Var, context);
     }
 
-    public i71(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    @Override
+    public final int e() {
+        return this.f.f.size();
+    }
+
+    @Override
+    public final int f(int i) {
+        return ((v71) this.f.f.get(i)).b;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        return ((v71) this.f.f.get(i)).a;
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((v71) this.f.f.get(i)).b;
     }
 }

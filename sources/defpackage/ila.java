@@ -1,113 +1,100 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-public final class ila extends t99 {
-    public final Context c;
-    public final int d;
-    public final wqb e;
-    public final gla f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public eja r;
-    public final zla s;
+import java.util.HashSet;
+public abstract class ila extends mka {
+    public final HashSet k3;
+    public final ArrayList l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public TextPaint o3;
+    public StaticLayout p3;
+    public float q3;
+    public float r3;
+    public zdc s3;
+    public int t3;
+    public final ArrayList u3;
 
-    public ila(zla zlaVar, Context context, int i, wqb wqbVar) {
-        this.s = zlaVar;
-        this.c = context;
-        this.d = i;
-        this.e = wqbVar;
-        this.f = new gla(this, i, wqbVar);
-        E();
+    public ila(Context context) {
+        super(context, null);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
+    }
+
+    public abstract boolean D1();
+
+    public boolean E1() {
+        return true;
+    }
+
+    public boolean F1() {
+        return true;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return false;
+    public void dispatchDraw(android.graphics.Canvas r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ila.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList c = this.s.w1[8].c();
-        int i = 0;
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            s67 s67Var = (s67) c.get(i2);
-            if (s67Var.X != i) {
-                int i3 = s67Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = nd6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                s67 s67Var2 = new s67(this.d, tL_message, false, false);
-                s67Var2.D = 10;
-                s67Var2.U = 1;
-                s67Var2.l0 = true;
-                arrayList.add(s67Var2);
-                i = s67Var.X;
-            }
-            arrayList.add(s67Var);
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        t89 movingAdapter = getMovingAdapter();
+        if (F1() && getAdapter() == movingAdapter && D1() && (view instanceof vla)) {
+            return true;
         }
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override
-    public final int b() {
-        return this.n.size();
+    public int getAnimateToColumnsCount() {
+        return 3;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ((s67) arrayList.get(i)).U;
-            }
-            return 0;
-        }
+    public float getChangeColumnsProgress() {
+        return 0.0f;
+    }
+
+    public int getColumnsCount() {
+        return 3;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    public t89 getMovingAdapter() {
+        return null;
+    }
+
+    public int getPinchCenterPosition() {
         return 0;
     }
 
-    @Override
-    public final void f() {
-        E();
-        super.f();
+    public t89 getSupportingAdapter() {
+        return null;
     }
 
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                s67 s67Var = (s67) arrayList.get(i);
-                int i2 = xa9Var.f;
-                View view = xa9Var.a;
-                if (i2 == 0) {
-                    ((bd2) view).z3(s67Var, null, false, false, false, false);
-                } else {
-                    ((dm1) view).setMessageObject(s67Var);
-                }
-            }
-        }
+    public mka getSupportingListView() {
+        return null;
     }
 
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            hla hlaVar = new hla(this.c, this.d, false, null, this.e);
-            hlaVar.setDelegate(this.f);
-            return new xa9(hlaVar);
-        }
-        return new xa9(new dm1(this.e, this.c, false));
+    public void C1(vla vlaVar) {
+    }
+
+    public ila(Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
     }
 }

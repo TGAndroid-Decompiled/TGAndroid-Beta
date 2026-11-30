@@ -1,142 +1,246 @@
 package defpackage;
-public final class qe3 extends se3 implements Comparable {
-    public final boolean E;
-    public final boolean e;
-    public final boolean f;
-    public final boolean h;
-    public final boolean n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
 
-    public qe3(int i, u4c u4cVar, int i2, pe3 pe3Var, int i3, String str, String str2) {
-        super(i, u4cVar, i2);
-        boolean z;
-        boolean z2;
-        bc9 bc9Var;
-        int i4;
-        int i5;
-        int bitCount;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6 = false;
-        this.f = ow6.c(i3, false);
-        int i6 = this.d.e;
-        int i7 = pe3Var.C;
-        bc9 bc9Var2 = pe3Var.y;
-        int i8 = i6 & (~i7);
-        if ((i8 & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if ((i8 & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.n = z2;
-        if (str2 != null) {
-            bc9Var = kq5.u(str2);
-        } else if (bc9Var2.isEmpty()) {
-            bc9Var = kq5.u("");
-        } else {
-            bc9Var = bc9Var2;
-        }
-        int i9 = 0;
-        while (true) {
-            if (i9 < bc9Var.d) {
-                i4 = ue3.g(this.d, (String) bc9Var.get(i9), pe3Var.D);
-                if (i4 > 0) {
-                    break;
-                }
-                i9++;
-            } else {
-                i4 = 0;
-                i9 = Integer.MAX_VALUE;
-                break;
-            }
-        }
-        this.r = i9;
-        this.s = i4;
-        if (str2 != null) {
-            i5 = 1088;
-        } else {
-            i5 = pe3Var.A;
-        }
-        int i10 = this.d.f;
-        jw7 jw7Var = ue3.l;
-        if (i10 != 0 && i10 == i5) {
-            bitCount = Integer.MAX_VALUE;
-        } else {
-            bitCount = Integer.bitCount(i10 & i5);
-        }
-        this.w = bitCount;
-        np4 np4Var = this.d;
-        if ((np4Var.f & 1088) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.E = z3;
-        int f = ue3.f(np4Var, pe3Var.z);
-        this.x = f;
-        if (ue3.h(str) == null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        int g = ue3.g(this.d, str, z4);
-        this.y = g;
-        if (i4 <= 0 && ((!bc9Var2.isEmpty() || bitCount <= 0) && ((!bc9Var2.isEmpty() || f == Integer.MAX_VALUE) && !this.h && ((!this.n || g <= 0) && !pe3Var.x)))) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (ow6.c(i3, pe3Var.B0) && z5) {
-            z6 = true;
-        }
-        this.e = z6;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class qe3 implements jfc, a99, mg7 {
+    public final byte a;
+    public final ve3 b;
+
+    public qe3(ve3 ve3Var, byte b) {
+        this.a = b;
+        this.b = ve3Var;
     }
 
     @Override
-    public final int a() {
-        return this.e ? 1 : 0;
-    }
-
-    @Override
-    public final boolean b(se3 se3Var) {
-        qe3 qe3Var = (qe3) se3Var;
+    public final boolean C(View view) {
         return false;
     }
 
     @Override
-    public final int compareTo(qe3 qe3Var) {
-        vq2 c = vq2.a.c(this.f, qe3Var.f);
-        Integer valueOf = Integer.valueOf(this.r);
-        Integer valueOf2 = Integer.valueOf(qe3Var.r);
-        vm7 vm7Var = vm7.b;
-        vm7 vm7Var2 = vm7.c;
-        vq2 b = c.b(valueOf, valueOf2, vm7Var2);
-        int i = qe3Var.s;
-        int i2 = this.s;
-        vq2 a = b.a(i2, i);
-        int i3 = qe3Var.w;
-        int i4 = this.w;
-        vq2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(qe3Var.x), vm7Var2).c(this.h, qe3Var.h);
-        Boolean valueOf3 = Boolean.valueOf(this.n);
-        Boolean valueOf4 = Boolean.valueOf(qe3Var.n);
-        if (i2 != 0) {
-            vm7Var = vm7Var2;
+    public final void b(int r18, org.telegram.tgnet.TLObject r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe3.b(int, org.telegram.tgnet.TLObject):void");
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, View view) {
+        boolean z;
+        boolean[] zArr;
+        ve3 ve3Var = this.b;
+        tac G = ve3Var.S1.G(i - 1);
+        if (G != null) {
+            ue3 ue3Var = ve3Var.f2;
+            ue3 ue3Var2 = ve3Var.e2;
+            ue3 ue3Var3 = ve3Var.d2;
+            ue3 ue3Var4 = ve3Var.g2;
+            TLRPC.TL_chatBannedRights tL_chatBannedRights = ve3Var.r2;
+            int i2 = G.d;
+            if (i2 == 103) {
+                boolean z2 = !ve3Var.k2;
+                ve3Var.k2 = z2;
+                ((knb) view).setChecked(z2);
+                return;
+            }
+            int i3 = G.a;
+            if (i3 == 37) {
+                int i4 = i2 >>> 24;
+                int i5 = 16777215 & i2;
+                if (i4 == 0) {
+                    ue3Var3.g(i5);
+                } else if (i4 == 1) {
+                    ue3Var2.g(i5);
+                    ve3Var.c1();
+                } else if (i2 == 3) {
+                    ue3Var.g(i5);
+                    ve3Var.c1();
+                } else if (i4 == 2) {
+                    ue3Var4.g(i5);
+                }
+            } else if (i3 != 36 && i3 != 35) {
+                if (i3 == 39) {
+                    if (G.u) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ve3Var.getContext());
+                        String M0 = sc6.M0(2131743366, null);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = M0;
+                        hdVar.U = sc6.M0(2131743365, null);
+                        alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                        hdVar.show();
+                        return;
+                    }
+                    if (i2 == 2) {
+                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
+                        ve3Var.d1();
+                    } else if (i2 == 3) {
+                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
+                        ve3Var.d1();
+                    } else if (i2 == 4) {
+                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
+                        ve3Var.d1();
+                    } else if (i2 == 5) {
+                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
+                        ve3Var.d1();
+                    } else if (i2 == 0) {
+                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
+                        ve3Var.d1();
+                    }
+                    ve3Var.S1.O(true);
+                } else if (i3 == 40) {
+                    ve3Var.t2 = !ve3Var.t2;
+                    ve3Var.T0();
+                    ve3Var.S1.O(true);
+                    ve3Var.E0();
+                } else if (i2 == 100) {
+                    ve3Var.w2 = false;
+                    boolean z3 = !ve3Var.x2;
+                    ve3Var.x2 = z3;
+                    ve3Var.y2 = z3;
+                    ve3Var.T0();
+                    ve3Var.S1.O(true);
+                    ve3Var.E0();
+                    ve3Var.c1();
+                } else if (i3 == 38) {
+                    boolean z4 = ve3Var.b2;
+                    ve3Var.b2 = !z4;
+                    if (!z4) {
+                        zArr = ve3Var.i2;
+                    } else {
+                        zArr = ve3Var.h2;
+                    }
+                    if (ue3Var4.g != 0) {
+                        ue3Var4.e = zArr;
+                        ue3Var4.h();
+                        ue3Var4.i();
+                    }
+                    ve3Var.S1.O(true);
+                    ve3Var.d1();
+                }
+            } else if (i2 == 0) {
+                ue3Var3.f();
+            } else if (i2 == 1) {
+                ue3Var2.f();
+                ve3Var.c1();
+            } else if (i2 == 3) {
+                ue3Var.f();
+                ve3Var.c1();
+            } else if (i2 == 2) {
+                ue3Var4.f();
+            } else if (i3 == 35) {
+                if (G.u) {
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(ve3Var.getContext());
+                    String M02 = sc6.M0(2131743366, null);
+                    hd hdVar2 = alertDialog$Builder2.a;
+                    hdVar2.S = M02;
+                    hdVar2.U = sc6.M0(2131743365, null);
+                    alertDialog$Builder2.j(sc6.M0(2131747550, null), null);
+                    hdVar2.show();
+                    return;
+                }
+                if (i2 == 6) {
+                    z = true;
+                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
+                    ve3Var.d1();
+                } else {
+                    z = true;
+                    if (i2 == 7) {
+                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
+                        ve3Var.d1();
+                    } else if (i2 == 9) {
+                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
+                        ve3Var.d1();
+                    } else if (i2 == 8) {
+                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
+                        ve3Var.d1();
+                    } else if (i2 == 11) {
+                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
+                        ve3Var.d1();
+                    } else if (i2 == 10) {
+                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
+                        ve3Var.d1();
+                    } else if (i2 == 15) {
+                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
+                        ve3Var.d1();
+                    } else {
+                        if (i2 == 12) {
+                            boolean z5 = !tL_chatBannedRights.send_stickers;
+                            tL_chatBannedRights.send_inline = z5;
+                            tL_chatBannedRights.send_gifs = z5;
+                            tL_chatBannedRights.send_games = z5;
+                            tL_chatBannedRights.send_stickers = z5;
+                            ve3Var.d1();
+                        } else if (i2 == 14) {
+                            if (!tL_chatBannedRights.send_plain && !ve3Var.q2.send_plain) {
+                                tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
+                                ve3Var.d1();
+                            } else {
+                                int i6 = 0;
+                                while (true) {
+                                    if (i6 >= ve3Var.S1.E.size()) {
+                                        break;
+                                    }
+                                    tac G2 = ve3Var.S1.G(i6);
+                                    if (G2.a == 39 && G2.d == 0) {
+                                        na9 L = ve3Var.n1.L(i6 + 1);
+                                        if (L != null) {
+                                            View view2 = L.a;
+                                            float f3 = -ve3Var.A2;
+                                            ve3Var.A2 = f3;
+                                            gl.B3(f3, view2, null);
+                                        }
+                                    } else {
+                                        i6++;
+                                    }
+                                }
+                                yw0.APP_ERROR.a();
+                                return;
+                            }
+                        } else if (i2 == 13) {
+                            z = true;
+                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
+                            ve3Var.d1();
+                        } else {
+                            z = true;
+                            if (i2 == 101) {
+                                ve3Var.x2 = !ve3Var.x2;
+                                ve3Var.c1();
+                            } else if (i2 == 102) {
+                                ve3Var.y2 = !ve3Var.y2;
+                                ve3Var.Y0();
+                            }
+                        }
+                        z = true;
+                    }
+                }
+                ve3Var.S1.O(z);
+            }
         }
-        vq2 a2 = c2.b(valueOf3, valueOf4, vm7Var).a(this.y, qe3Var.y);
-        if (i4 == 0) {
-            a2 = a2.d(this.E, qe3Var.E);
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        ve3 ve3Var = this.b;
+        switch (b) {
+            case 5:
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.presentFragment(cv1.ga(j));
+                }
+                ve3Var.dismiss();
+                return;
+            default:
+                e Q2 = LaunchActivity.Q();
+                if (Q2 != null) {
+                    Q2.presentFragment(cv1.ga(j));
+                }
+                ve3Var.dismiss();
+                return;
         }
-        return a2.e();
+    }
+
+    @Override
+    public final void u(View view, float f, float f2) {
     }
 }

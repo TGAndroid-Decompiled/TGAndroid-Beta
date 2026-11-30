@@ -1,15 +1,76 @@
 package defpackage;
-public final class afd {
-    public static final afd a;
-    public static final afd[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new afd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import java.util.Map;
+public final class afd extends n3 {
+    public final Object b;
+    public int c;
+    public final up2 d;
+
+    public afd(up2 up2Var, int i) {
+        super((byte) 2, false);
+        this.d = up2Var;
+        Object[] objArr = up2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public static afd[] values() {
-        return (afd[]) b.clone();
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        up2 up2Var = this.d;
+        if (i != -1 && i < up2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = up2Var.d;
+            objArr.getClass();
+            if (c9f.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = up2.w;
+        this.c = up2Var.s(obj);
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        up2 up2Var = this.d;
+        Map m = up2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = up2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        up2 up2Var = this.d;
+        Map m = up2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            up2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = up2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

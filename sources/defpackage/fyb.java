@@ -1,59 +1,38 @@
 package defpackage;
-public enum fyb extends szb {
+public enum fyb extends izb {
     public fyb() {
-        super("AfterAttributeName", 35);
+        super("CommentStart", 44);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        eyb eybVar = szb.Y;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char d = kk1Var.d();
+        hyb hybVar = izb.k0;
         if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        nxb nxbVar = szb.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                        break;
-                                    case '=':
-                                        cxbVar.c = szb.a0;
-                                        return;
-                                    case '>':
-                                        cxbVar.k();
-                                        cxbVar.c = nxbVar;
-                                        return;
-                                    default:
-                                        cxbVar.i.A();
-                                        il1Var.q();
-                                        cxbVar.c = eybVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            cxbVar.l(this);
-                            cxbVar.c = nxbVar;
-                            return;
-                        }
-                    } else {
-                        cxbVar.c = szb.f0;
+            if (d != '-') {
+                dxb dxbVar = izb.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        iwbVar.e.append(d);
+                        swbVar.c = hybVar;
                         return;
                     }
+                    swbVar.l(this);
+                    swbVar.i();
+                    swbVar.c = dxbVar;
+                    return;
                 }
-                cxbVar.m(this);
-                cxbVar.i.A();
-                cxbVar.i.u(d);
-                cxbVar.c = eybVar;
+                swbVar.m(this);
+                swbVar.i();
+                swbVar.c = dxbVar;
                 return;
             }
+            swbVar.c = izb.j0;
             return;
         }
-        cxbVar.m(this);
-        cxbVar.i.u((char) 65533);
-        cxbVar.c = eybVar;
+        swbVar.m(this);
+        iwbVar.e.append((char) 65533);
+        swbVar.c = hybVar;
     }
 }

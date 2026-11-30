@@ -1,17 +1,44 @@
 package defpackage;
-public final class ete implements et7 {
-    public static final ete a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+public abstract class ete {
+    public static final void a(u4c u4cVar, String str) {
+        u4cVar.l(u4cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        String str;
+        int length;
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            String str2 = ".....";
+            if (i == -1) {
+                if (charSequence.length() - 60 > 0) {
+                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
+                }
+            } else {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                if (i2 > 0) {
+                    str = ".....";
+                } else {
+                    str = "";
+                }
+                if (i3 >= charSequence.length()) {
+                    str2 = "";
+                }
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length2 = charSequence.length();
+                if (i3 > length2) {
+                    i3 = length2;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
         }
-        throw new ClassCastException();
+        return charSequence;
     }
 }

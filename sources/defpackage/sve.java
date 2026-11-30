@@ -1,20 +1,17 @@
 package defpackage;
+public final class sve implements us7 {
+    public static final sve a = new Object();
 
-import android.content.Context;
-public abstract class sve {
-    public static lr2 a(String str, String str2) {
-        ab0 ab0Var = new ab0(str, str2);
-        kr2 b = lr2.b(ab0.class);
-        b.e = true;
-        b.f = new jr2(ab0Var, (byte) 1);
-        return b.b();
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
     }
 
-    public static lr2 b(String str, et3 et3Var) {
-        kr2 b = lr2.b(ab0.class);
-        b.e = true;
-        b.a(zf3.b(Context.class));
-        b.f = new z44(str, et3Var, (byte) 16);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

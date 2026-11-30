@@ -1,217 +1,178 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class in2 {
-    public static final in2 h = new in2(1, 2, 3, null, -1, -1);
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final int a;
-    public final int b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public class in2 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public final Drawable b;
     public final int c;
-    public final byte[] d;
-    public final int e;
-    public final int f;
-    public int g;
+    public final int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    static {
-        String str = ifc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
+    public in2(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.a = drawable;
+        this.b = drawable2;
+        this.c = i;
+        this.d = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 
-    public in2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = bArr;
-        this.e = i5;
-        this.f = i6;
-    }
-
-    public static String a(int i2) {
-        if (i2 != -1) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    return mk9.k(i2, "Undefined color range ");
+    @Override
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.y, 0.0f);
+        if (this.r) {
+            Rect bounds = getBounds();
+            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
+        }
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.draw(canvas);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 != null) {
+            boolean z = this.x;
+            int i = this.d;
+            int i2 = this.c;
+            if (z) {
+                Rect bounds2 = getBounds();
+                if (i2 != 0) {
+                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
+                } else {
+                    drawable2.setBounds(bounds2);
                 }
-                return "Limited range";
+            } else if (this.e != 0) {
+                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
+                int centerY = getBounds().centerY();
+                int i3 = this.f;
+                int i4 = (centerY - (i3 / 2)) + i + this.w;
+                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
+            } else {
+                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
+                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
+                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
             }
-            return "Full range";
+            drawable2.draw(canvas);
         }
-        return "Unset color range";
+        canvas.restore();
     }
 
-    public static String b(int i2) {
-        if (i2 != -1) {
-            if (i2 != 6) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        return mk9.k(i2, "Undefined color space ");
-                    }
-                    return "BT601";
-                }
-                return "BT709";
-            }
-            return "BT2020";
-        }
-        return "Unset color space";
+    @Override
+    public final Drawable.ConstantState getConstantState() {
+        return this.b.getConstantState();
     }
 
-    public static String c(int i2) {
-        if (i2 != -1) {
-            if (i2 != 10) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        if (i2 != 3) {
-                            if (i2 != 6) {
-                                if (i2 != 7) {
-                                    return mk9.k(i2, "Undefined color transfer ");
-                                }
-                                return "HLG";
-                            }
-                            return "ST2084 PQ";
-                        }
-                        return "SDR SMPTE 170M";
-                    }
-                    return "sRGB";
-                }
-                return "Linear";
-            }
-            return "Gamma 2.2";
+    @Override
+    public final int getIntrinsicHeight() {
+        int i = this.n;
+        if (i != 0) {
+            return i;
         }
-        return "Unset color transfer";
+        return this.a.getIntrinsicHeight();
     }
 
-    public static boolean e(in2 in2Var) {
-        if (in2Var == null) {
-            return true;
+    @Override
+    public final int getIntrinsicWidth() {
+        int i = this.h;
+        if (i != 0) {
+            return i;
         }
-        int i2 = in2Var.a;
-        if (i2 == -1 || i2 == 1 || i2 == 2) {
-            int i3 = in2Var.b;
-            if (i3 == -1 || i3 == 2) {
-                int i4 = in2Var.c;
-                if ((i4 == -1 || i4 == 3) && in2Var.d == null) {
-                    int i5 = in2Var.f;
-                    if (i5 == -1 || i5 == 8) {
-                        int i6 = in2Var.e;
-                        if (i6 == -1 || i6 == 8) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
+        return this.a.getIntrinsicWidth();
     }
 
-    public static int f(int i2) {
-        if (i2 == 1) {
-            return 1;
+    @Override
+    public final int getMinimumHeight() {
+        int i = this.n;
+        if (i != 0) {
+            return i;
         }
-        if (i2 == 9) {
-            return 6;
-        }
-        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
-            return -1;
-        }
-        return 2;
+        return this.a.getMinimumHeight();
     }
 
-    public static int g(int i2) {
-        if (i2 != 1) {
-            if (i2 != 4) {
-                if (i2 != 13) {
-                    if (i2 == 16) {
-                        return 6;
-                    }
-                    if (i2 == 18) {
-                        return 7;
-                    }
-                    if (i2 != 6 && i2 != 7) {
-                        return -1;
-                    }
-                    return 3;
-                }
-                return 2;
-            }
-            return 10;
+    @Override
+    public final int getMinimumWidth() {
+        int i = this.h;
+        if (i != 0) {
+            return i;
         }
-        return 3;
+        return this.a.getMinimumWidth();
     }
 
-    public final boolean d() {
-        if (this.a != -1 && this.b != -1 && this.c != -1) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && in2.class == obj.getClass()) {
-            in2 in2Var = (in2) obj;
-            if (this.a == in2Var.a && this.b == in2Var.b && this.c == in2Var.c && Arrays.equals(this.d, in2Var.d) && this.e == in2Var.e && this.f == in2Var.f) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final int[] getState() {
+        return this.b.getState();
     }
 
-    public final int hashCode() {
-        int i2 = this.g;
-        if (i2 == 0) {
-            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
-            this.g = hashCode;
-            return hashCode;
-        }
-        return i2;
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
-    public final String toString() {
-        boolean z;
-        String str;
-        StringBuilder sb = new StringBuilder("ColorInfo(");
-        sb.append(b(this.a));
-        sb.append(", ");
-        sb.append(a(this.b));
-        sb.append(", ");
-        sb.append(c(this.c));
-        sb.append(", ");
-        if (this.d != null) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final boolean isStateful() {
+        return this.b.isStateful();
+    }
+
+    @Override
+    public final void jumpToCurrentState() {
+        this.b.jumpToCurrentState();
+    }
+
+    @Override
+    public final boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final boolean setState(int[] iArr) {
+        this.b.setState(iArr);
+        return true;
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    public in2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
         }
-        sb.append(z);
-        sb.append(", ");
-        String str2 = "NA";
-        int i2 = this.e;
-        if (i2 == -1) {
-            str = "NA";
-        } else {
-            str = bq1.n(i2, "bit Luma");
-        }
-        sb.append(str);
-        sb.append(", ");
-        int i3 = this.f;
-        if (i3 != -1) {
-            str2 = bq1.n(i3, "bit Chroma");
-        }
-        return b10.k(sb, str2, ")");
     }
 }

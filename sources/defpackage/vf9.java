@@ -1,58 +1,46 @@
 package defpackage;
+public final class vf9 implements ap7 {
+    public final int a;
+    public final nza b;
+    public final of9 c;
+    public tf9 d;
+    public boolean e;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vf9 extends dbc {
-    public static final int b = 0;
+    public vf9(int i, long j) {
+        this.a = i;
+        nza nzaVar = new nza(i, 0L, false);
+        this.b = nzaVar;
+        nzaVar.p = j;
+        of9 of9Var = new of9(i, j, new sj7(this, (byte) 28));
+        of9Var.y = true;
+        this.c = of9Var;
+    }
 
-    static {
-        dbc.h(new dbc());
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        ep7.f(this.a).b(this, ep7.I3);
+        this.b.a();
+        this.c.o(false);
+        this.e = true;
+    }
+
+    public final void b() {
+        if (!this.e) {
+            return;
+        }
+        ep7.f(this.a).n(this, ep7.I3);
+        this.b.f();
+        this.c.i();
+        this.e = false;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        wf9 wf9Var = (wf9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) ebcVar.H;
-        int i = ebcVar.A;
-        String str = (String) ebcVar.m;
-        boolean z2 = ebcVar.e;
-        wqb wqbVar = wf9Var.P;
-        t49 t49Var = wf9Var.c;
-        uf9 uf9Var = wf9Var.b0;
-        if (uf9Var == null || wf9Var.a0 != stargiftattributepattern.document.id) {
-            wf9Var.a0 = stargiftattributepattern.document.id;
-            if (uf9Var != null) {
-                uf9Var.o(t49Var);
-            }
-            ?? wmVar = new wm(3, wf9Var.W, stargiftattributepattern.document);
-            wf9Var.b0 = wmVar;
-            asb.x(wf9Var, wmVar, brb.E8, wqbVar, PorterDuff.Mode.SRC_IN);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        tf9 tf9Var;
+        if (i == ep7.I3 && objArr[1] == this.b && (tf9Var = this.d) != null) {
+            tf9Var.run();
         }
-        if (t49Var.isAttachedToWindow()) {
-            wf9Var.b0.b(t49Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = hm.u1(spannableStringBuilder, str, wqbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new bbc(hm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        wf9Var.j(spannableStringBuilder, 0, wf9Var.b0);
-        wf9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new wf9(i, wqbVar, context);
     }
 }

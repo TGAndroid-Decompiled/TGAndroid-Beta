@@ -1,30 +1,36 @@
 package defpackage;
-public final class q01 {
-    public final byte a = 1;
-    public int b;
-    public long c;
-    public int d;
-
-    public q01(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
+public final class q01 extends w01 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return mk9.l(sb, this.d, "}");
-            default:
-                return super.toString();
+    @Override
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624129;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
         }
-    }
-
-    public q01() {
+        return "blitWithMaskBlurer";
     }
 }

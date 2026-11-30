@@ -1,95 +1,127 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class rxa extends View implements tqb {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class rxa {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public kqb O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public hfc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / gl.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = pqb.Lk;
+    public int S = 0;
 
-    public rxa(Context context, TLObject tLObject, TLObject tLObject2) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        zrb zrbVar = asb.a;
-        rc0 rc0Var = new rc0((wqb) null);
-        rc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.q0(hm.L(30.0f));
-        imageReceiver.U(tLObject, rc0Var, null);
-        rc0 rc0Var2 = new rc0((wqb) null);
-        rc0Var2.k(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.q0(hm.L(30.0f));
-        imageReceiver2.U(tLObject2, rc0Var2, null);
-        paint.setColor(brb.w0(null, brb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(hm.L(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -hm.L(8.0f));
-        path.lineTo(hm.L(6.166f), 0.0f);
-        path.lineTo(0.0f, hm.L(8.0f));
+    public rxa(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxa.a():void");
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        kqb kqbVar = this.O;
+        if (i == 100) {
+            return en2.o(pqb.v0(i2, kqbVar), 200);
+        }
+        return pqb.v0(i2, kqbVar);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (hm.L(156.0f) / 2);
-        float height = (getHeight() / 2) - hm.L(30.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(width, height, hm.L(60.0f), hm.L(60.0f));
-        imageReceiver.h(canvas, null);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (hm.L(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.i0(hm.L(96.0f) + width, height, hm.L(60.0f), hm.L(60.0f));
-        imageReceiver2.h(canvas, null);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(100.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.d.setColor(brb.w0(null, brb.E6, false));
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public final void c() {
+        a();
+        boolean z = this.G;
+        short s = this.p;
+        if (z) {
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
+        }
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new qxa(this));
+            }
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
+    }
+
+    public final void e(android.graphics.Canvas r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxa.e(android.graphics.Canvas, float):void");
+    }
+
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((qxa) arrayList.get(i)).b(currentTimeMillis);
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void g() {
+        int v0 = pqb.v0(this.P, this.O);
+        if (this.z != v0) {
+            this.z = v0;
+            a();
+        }
     }
 }

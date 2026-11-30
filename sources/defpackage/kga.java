@@ -1,39 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kga implements ym3 {
-    public final dha a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class kga extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final xga c;
 
-    public kga(dha dhaVar) {
-        this.a = dhaVar;
+    public kga(xga xgaVar) {
+        this.c = xgaVar;
     }
 
     @Override
-    public final void a(zj6 zj6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((zm3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !de2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        dha dhaVar = this.a;
-        dhaVar.z2 = arrayList;
-        for (int i2 = 0; i2 < dhaVar.z2.size(); i2++) {
-            zm3 zm3Var = (zm3) dhaVar.z2.get(i2);
-            TLObject tLObject2 = zm3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                ye7.t1(dhaVar.a).j4((TLRPC.User) zm3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                ye7.t1(dhaVar.a).b4((TLRPC.Chat) zm3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                ye7.t1(dhaVar.a).g4((TLRPC.EncryptedChat) zm3Var.a, true);
-            }
-        }
-        dhaVar.H1.f();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = gl.M(25.0f);
+        xga xgaVar = this.c;
+        float min = Math.min(bounds.top, xgaVar.r1 - xgaVar.l1.getY());
+        int v0 = pqb.v0(pqb.h5, xgaVar.J0);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

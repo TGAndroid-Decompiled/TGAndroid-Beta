@@ -1,4 +1,3 @@
 package defpackage;
-public interface xbf {
-    void a(ry ryVar);
+public final class xbf extends hmf {
 }

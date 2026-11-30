@@ -1,61 +1,37 @@
 package defpackage;
+public final class hi9 implements Runnable {
+    public final byte a;
+    public final mi9 b;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hi9 implements mpb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final ji9 d;
-
-    public hi9(ji9 ji9Var, Layout layout, int i, int i2) {
-        this.d = ji9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public hi9(mi9 mi9Var, byte b) {
+        this.a = b;
+        this.b = mi9Var;
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        ml0 ml0Var = this.d.f;
-        if (ml0Var != null) {
-            TL_iv.PageBlock pageBlock = ml0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                return ep9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
-            }
-            return "";
+    public final void run() {
+        byte b = this.a;
+        mi9 mi9Var = this.b;
+        switch (b) {
+            case 0:
+                ll9 ll9Var = mi9Var.M2;
+                if (ll9Var != null && mi9Var.g2 != null) {
+                    mi9Var.N2 = true;
+                    ll9Var.b().a.m(false);
+                    try {
+                        mi9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((wj9) mi9Var.g2).a(mi9Var, mi9Var.M2, true);
+                    return;
+                }
+                return;
+            case 1:
+                mi9Var.K();
+                return;
+            default:
+                mi9Var.P();
+                return;
         }
-        return "";
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
     }
 }

@@ -1,16 +1,47 @@
 package defpackage;
-public final class r01 {
-    public long a;
-    public long b;
-    public int c;
-    public int d;
-    public Object e;
+public final class r01 extends w01 {
+    @Override
+    public final float a() {
+        return 0.3f;
+    }
 
-    public r01(t01 t01Var, long j, int i) {
-        this.a = t01Var.a;
-        this.b = j;
-        this.c = i;
-        this.d = t01Var.e;
-        this.e = t01Var;
+    @Override
+    public final int b() {
+        return -10742;
+    }
+
+    @Override
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624131;
+    }
+
+    @Override
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232528;
     }
 }

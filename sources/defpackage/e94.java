@@ -1,38 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class e94 extends rpa {
-    public final byte m0;
-
-    public e94(Context context, qm5 qm5Var, byte b) {
-        super(context, qm5Var);
-        this.m0 = b;
-    }
+import java.util.Random;
+public final class e94 extends ThreadLocal {
+    public final byte a;
 
     @Override
-    public final boolean O() {
-        switch (this.m0) {
+    public final Object initialValue() {
+        switch (this.a) {
             case 0:
+                return new Random();
             case 1:
-                return false;
-            default:
-                return super.O();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.m0) {
+                ?? obj = new Object();
+                obj.a = new byte[4096];
+                return obj;
             case 2:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                return;
+                return Long.valueOf(System.currentTimeMillis() - 1000);
             case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                return;
+                return Boolean.FALSE;
             default:
-                super.onMeasure(i, i2);
-                return;
+                return 0L;
         }
     }
 }

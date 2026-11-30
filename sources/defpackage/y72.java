@@ -1,67 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.text.Editable;
 import java.util.ArrayList;
-public final class y72 extends lk8 {
-    public final int G;
-    public final s30 H;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class y72 implements q12 {
+    public final s12 a;
+    public final b82 b;
 
-    public y72(s30 s30Var, Context context, int i, wqb wqbVar, int i2) {
-        super(context, i, null, wqbVar);
-        this.H = s30Var;
-        this.G = i2;
+    public y72(b82 b82Var, s12 s12Var) {
+        this.b = b82Var;
+        this.a = s12Var;
     }
 
     @Override
-    public final void h(pz pzVar, ActionMode actionMode) {
-        d82 d82Var = (d82) this.H.e;
-        if (!d82Var.n && this.G == 11 && pzVar.isFocused() && pzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                zv1.E6(menu, ((zv1) d82Var.b.Z1).h, false, true, true, true);
+    public final boolean E0() {
+        return false;
+    }
+
+    @Override
+    public final void O0(vq0 vq0Var) {
+        ep7.f(this.b.n).d(vq0Var);
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        xk9 xk9Var = this.b.r;
+        s12 s12Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            mk0 mk0Var = xk9Var.j4;
+            xk9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof rp6) {
+                    if (mk0Var != null) {
+                        xk9Var.S1(mk0Var, (rp6) obj);
+                    } else {
+                        xk9Var.d2((rp6) obj);
+                    }
+                } else {
+                    i4++;
+                }
             }
         }
+        xk9Var.j4 = null;
+        s12Var.a(true);
     }
 
     @Override
-    public final void j(boolean z) {
-        ((d82) this.H.e).b0(this, z);
+    public final void R() {
     }
 
     @Override
-    public final void k(lk8 lk8Var) {
-        ((d82) this.H.e).c0(lk8Var);
+    public final void V() {
     }
 
     @Override
-    public final void l(pz pzVar) {
-        ((d82) this.H.e).b.d1(pzVar, true);
+    public final void e0(Object obj) {
     }
 
     @Override
-    public final boolean m(ArrayList arrayList) {
-        d82 d82Var = (d82) this.H.e;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        pz pzVar = this.d;
-        pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < d82Var.K) {
-            for (int length = d82Var.L.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = d82Var.L;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            d82Var.L[i] = (CharSequence) arrayList.remove(0);
-            d82Var.N++;
-            i++;
-        }
-        d82Var.n0();
-        d82Var.l0 = (d82Var.u0 + i) - 1;
-        d82Var.s.setItemAnimator(d82Var.w);
-        d82Var.r.f();
-        return true;
+    public final void i0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

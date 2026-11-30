@@ -1,26 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wm4 implements yt3 {
-    public final ArrayList a;
-    public final t43 b;
+import android.view.View;
+public final class wm4 implements View.OnClickListener {
+    public final byte a;
+    public final gn4 b;
 
-    public wm4(t43 t43Var, ArrayList arrayList) {
-        this.b = t43Var;
-        this.a = arrayList;
+    public wm4(gn4 gn4Var, byte b) {
+        this.a = b;
+        this.b = gn4Var;
     }
 
     @Override
-    public final void a(qsa qsaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = qsaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(qsaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    public final void onClick(View view) {
+        byte b = this.a;
+        gn4 gn4Var = this.b;
+        switch (b) {
+            case 0:
+                gn4Var.f();
+                return;
+            case 1:
+                gn4Var.f();
+                return;
+            default:
+                gn4Var.f();
+                return;
         }
     }
 }

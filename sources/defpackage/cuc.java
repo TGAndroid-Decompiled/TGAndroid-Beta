@@ -1,112 +1,114 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
-public final class cuc extends View {
-    public boolean a;
-    public final euc b;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class cuc implements SensorEventListener {
+    public static cuc H;
+    public float E;
+    public float F;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final buc G = new buc(this);
 
-    public cuc(euc eucVar, Context context) {
-        super(context);
-        this.b = eucVar;
+    public cuc(Context context) {
+        Sensor defaultSensor;
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        if (sensorManager == null) {
+            defaultSensor = null;
+        } else {
+            defaultSensor = sensorManager.getDefaultSensor(15);
+        }
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
+    }
+
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
+        }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.G);
+        this.F = 0.0f;
+        this.E = 0.0f;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f4 = 336.0f;
-        float f5 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        euc eucVar = this.b;
-        auc aucVar = eucVar.b;
-        int i = 0;
-        if (aucVar != null) {
-            if (!eucVar.a && this.a) {
-                z = true;
-            } else {
-                z = false;
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = 129;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = 130;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
             }
-            aucVar.g(canvas, z);
         }
-        auc aucVar2 = eucVar.b;
-        if (aucVar2 != null && !eucVar.a) {
-            aucVar2.f(canvas);
-        }
-        auc aucVar3 = eucVar.b;
-        if (aucVar3 != null) {
-            RectF rectF = aucVar3.g;
-            Paint paint = aucVar3.d;
-            double radians = Math.toRadians((aucVar3.T * 3.6d) - (aucVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f6 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f6 = 0.66f;
-                } else if (i != 1) {
-                    f6 = 0.92f;
-                }
-                if (i == 0) {
-                    f = 0.4f;
-                } else if (i == 1) {
-                    f = 0.24f;
-                } else {
-                    f = 0.1f;
-                }
-                float f7 = f4;
-                float f8 = f5;
-                int rgb = Color.rgb(Math.round(Color.red(aucVar3.g0) * f6), Math.round(Color.green(aucVar3.g0) * f6), Math.round(Color.blue(aucVar3.g0) * f6));
-                int f9 = co2.f(0.45f, aucVar3.g0, aucVar3.h0);
-                int f10 = co2.f(f, aucVar3.h0, -1);
-                float f11 = cos * abs;
-                float f12 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                if (i == 0) {
-                    f2 = 0.3f;
-                } else if (i == 1) {
-                    f2 = 0.88f;
-                } else {
-                    f2 = 1.47f;
-                }
-                if (i == 0) {
-                    f3 = 0.6f;
-                } else if (i == 1) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.43f;
-                }
-                paint.setStrokeWidth(f3);
-                rectF.set(f2, f2, f7 - f2, f8 - f2);
-                float f13 = 25.2f - f2;
-                canvas.drawRoundRect(rectF, f13, f13, paint);
-                i++;
-                f4 = f7;
-                f5 = f8;
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
+            if (!this.s) {
+                this.w = fArr4[1];
+                this.x = fArr4[2];
+                this.s = true;
             }
-            float c = auc.c(((float) Math.sin(Math.toRadians(aucVar3.T))) * 1.7f);
-            float c2 = auc.c((-((float) Math.sin(Math.toRadians(aucVar3.T)))) * 1.7f);
-            int f14 = co2.f(0.38f, aucVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{auc.a(c2 * 0.8f, f14), auc.a(c2 * 0.38f, f14), auc.a(0.0f, f14), auc.a(0.0f, f14), auc.a(0.38f * c, f14), auc.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
+            float w = uv6.w((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float w2 = uv6.w((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float f = this.E;
+            this.E = me4.A(w, f, 0.12f, f);
+            float f2 = this.F;
+            this.F = me4.A(w2, f2, 0.12f, f2);
+            for (View view : this.e.keySet()) {
+                view.invalidate();
+            }
         }
-        canvas.restoreToCount(save);
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

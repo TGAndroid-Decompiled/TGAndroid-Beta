@@ -1,4 +1,4 @@
 package defpackage;
-public interface p5f {
-    void a(ry ryVar);
+public abstract class p5f {
+    public static volatile mqc a;
 }

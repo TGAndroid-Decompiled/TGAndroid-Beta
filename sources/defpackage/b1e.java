@@ -1,14 +1,17 @@
 package defpackage;
+public final class b1e implements us7 {
+    public static final b1e a = new Object();
 
-import android.os.IInterface;
-public interface b1e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
 
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(um5 um5Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

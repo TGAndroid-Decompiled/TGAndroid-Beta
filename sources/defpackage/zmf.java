@@ -1,25 +1,21 @@
 package defpackage;
-public abstract class zmf {
-    public static x6f a;
 
-    public static synchronized rmf a(fmf fmfVar) {
-        rmf rmfVar;
-        synchronized (zmf.class) {
-            x6f x6fVar = a;
-            if (x6fVar == null) {
-                x6fVar = new x6f((byte) 4);
-                a = x6fVar;
-            }
-            rmfVar = (rmf) x6fVar.c(fmfVar);
-        }
-        return rmfVar;
-    }
+import java.io.Serializable;
+public enum zmf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(klf.class, klf.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    public static synchronized rmf b() {
-        rmf a2;
-        synchronized (zmf.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+    zmf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

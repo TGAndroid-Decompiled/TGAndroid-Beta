@@ -1,103 +1,59 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class uh1 implements RequestDelegate {
-    public final byte a;
-    public final rfc b;
+public final class uh1 extends k99 {
+    public final int c;
+    public final kqb d;
+    public final wh1 e;
 
-    public uh1(rfc rfcVar, byte b) {
-        this.a = b;
-        this.b = rfcVar;
+    public uh1(wh1 wh1Var, int i, kqb kqbVar) {
+        this.e = wh1Var;
+        this.c = i;
+        this.d = kqbVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.ChannelParticipant channelParticipant;
-        byte b = this.a;
-        final rfc rfcVar = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new vh1(tLObject, rfcVar, tL_error));
-                return;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_channels_channelParticipant) {
-                    channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject).participant;
-                } else {
-                    channelParticipant = null;
-                }
-                rfcVar.a(channelParticipant);
-                return;
-            case 2:
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        boolean z;
-                        byte b2 = r3;
-                        rfc rfcVar2 = rfcVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    rfcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    return;
-                                } else {
-                                    rfcVar2.a(0L);
-                                    return;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    iu6.d0(aec.t0).M1(tL_messages_stickerSet, true);
-                                    if (!iu6.d0(aec.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        iu6.d0(aec.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                rfcVar2.a(Boolean.valueOf(z));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        boolean z;
-                        byte b2 = r3;
-                        rfc rfcVar2 = rfcVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    rfcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    return;
-                                } else {
-                                    rfcVar2.a(0L);
-                                    return;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    iu6.d0(aec.t0).M1(tL_messages_stickerSet, true);
-                                    if (!iu6.d0(aec.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        iu6.d0(aec.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                rfcVar2.a(Boolean.valueOf(z));
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final boolean D(na9 na9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.na9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh1.t(na9, int):void");
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new na9(new ptb(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(na9 na9Var) {
+        TLRPC.WallPaper wallPaper;
+        wh1 wh1Var = this.e;
+        ArrayList arrayList = wh1Var.c;
+        int b = na9Var.b();
+        View view = na9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            we2 we2Var = (we2) arrayList.get(b);
+            ptb ptbVar = (ptb) view;
+            ptbVar.h(we2Var.d, false);
+            if (we2Var.a.b) {
+                wallPaper = null;
+            } else {
+                wallPaper = wh1Var.w;
+            }
+            ptbVar.setFallbackWallpaper(wallPaper);
         }
     }
 }

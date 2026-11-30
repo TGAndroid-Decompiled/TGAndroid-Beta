@@ -1,37 +1,24 @@
 package defpackage;
+public final class qb1 extends gn {
+    public final byte e0;
+    public final rb1 f0;
 
-import org.telegram.messenger.camera.CameraView;
-public final class qb1 implements Runnable {
-    public final byte a;
-    public final CameraView.CameraGLThread b;
-
-    public qb1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    public qb1(rb1 rb1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = rb1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        rb1 rb1Var = this.f0;
         switch (b) {
             case 0:
-                CameraView.CameraGLThread.g(cameraGLThread);
-                return;
-            case 1:
-                CameraView.CameraGLThread.e(cameraGLThread);
-                return;
-            case 2:
-                CameraView.CameraGLThread.f(cameraGLThread);
-                return;
-            case 3:
-                CameraView.CameraGLThread.d(cameraGLThread);
-                return;
-            case 4:
-                CameraView.CameraGLThread.a(cameraGLThread);
+                rb1Var.invalidateSelf();
                 return;
             default:
-                CameraView.CameraGLThread.b(cameraGLThread);
+                rb1Var.invalidateSelf();
                 return;
         }
     }

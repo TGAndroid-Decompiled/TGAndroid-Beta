@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class wmd {
-    public static final da4[] a = {new da4("app_client", 4), new da4("carrier_auth", 1), new da4("wear3_oem_companion", 1), new da4("wear_consent", 2), new da4("wear_consent_recordoptin", 1), new da4("wear_consent_supervised", 1), new da4("wear_fast_pair_account_key_sync", 1), new da4("wear_get_related_configs", 1), new da4("wear_get_node_id", 1), new da4("wear_retry_connection", 1), new da4("wear_set_cloud_sync_setting_by_node", 1), new da4("wear_update_config", 1), new da4("wear_update_connection_retry_strategy", 1), new da4("wearable_services", 1)};
+public final class wmd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
+
+    public wmd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(uv6.o(String.valueOf(obj), "=", String.valueOf(this.c), mqb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    }
 }

@@ -1,29 +1,35 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class k27 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final AudioTrack c;
+import java.util.ArrayList;
+public final class k27 implements lt6, dx2 {
+    public final v27 a;
 
-    public k27(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = audioTrack;
+    public k27(v27 v27Var) {
+        this.a = v27Var;
     }
 
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                return MediaStream.d(mediaStream, audioTrack, j);
-            default:
-                return MediaStream.g(mediaStream, audioTrack, j);
+    public final void c(String str, ArrayList arrayList) {
+        boolean z;
+        v27 v27Var = this.a;
+        v27Var.O = arrayList;
+        v27Var.J = null;
+        v27Var.B0 = null;
+        v27Var.y = null;
+        v27Var.E = null;
+        v27Var.K = null;
+        v27Var.R = null;
+        v27Var.N = null;
+        v27Var.L = null;
+        v27Var.Q = null;
+        v27Var.f();
+        a37 a37Var = v27Var.W;
+        ArrayList arrayList2 = v27Var.O;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            z = true;
+        } else {
+            z = false;
         }
+        a37Var.a(z);
     }
 }

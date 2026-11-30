@@ -1,3 +1,12 @@
 package defpackage;
-public abstract class wd1 {
+public final class wd1 {
+    public final int a;
+    public final boolean b;
+    public int c;
+
+    public wd1(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

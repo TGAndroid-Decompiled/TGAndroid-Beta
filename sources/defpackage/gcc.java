@@ -1,54 +1,42 @@
 package defpackage;
+public final class gcc extends ic3 {
+    public final hcc F;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class gcc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
-
-    public gcc(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
-        } else {
-            i = 0;
-        }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            no5.i("Product type cannot be empty.");
-            throw null;
-        }
+    public gcc(hcc hccVar) {
+        this.F = hccVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void M() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
         }
-        if (!(obj instanceof gcc)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((gcc) obj).a);
+        hccVar.I1();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void O() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
+        }
+        hccVar.I1();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return mk9.l(sb, this.d, "}");
+    @Override
+    public final void P(na9 na9Var) {
+        hcc hccVar = this.F;
+        hccVar.invalidate();
+        hccVar.I1();
+    }
+
+    @Override
+    public final void Q() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
+        }
+        hccVar.I1();
     }
 }

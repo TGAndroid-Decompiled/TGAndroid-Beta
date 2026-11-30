@@ -1,24 +1,30 @@
 package defpackage;
-public final class uea {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final sn5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
 
-    public uea(String str, String str2, String str3, String str4, sn5 sn5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = sn5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+import org.telegram.tgnet.TLRPC;
+public final class uea implements gfc {
+    public final byte a;
+    public final yt0 b;
+    public final TLRPC.Document c;
+
+    public uea(yt0 yt0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = yt0Var;
+        this.c = document;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        yt0 yt0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                yt0Var.a(str, document);
+                return;
+            default:
+                yt0Var.a(str, document);
+                return;
+        }
     }
 }

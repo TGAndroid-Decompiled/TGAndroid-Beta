@@ -1,48 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.utils.twidget.z;
-public final class jl2 implements Runnable {
-    public final byte a = 1;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class jl2 {
+    public static ArrayList f;
+    public final String a;
     public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    public jl2(sl2 sl2Var, long j, pl2 pl2Var, int i, boolean z, do4 do4Var) {
-        this.e = sl2Var;
-        this.c = j;
-        this.f = pl2Var;
+    public jl2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
         this.b = i;
-        this.d = z;
-        this.h = do4Var;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new il2(this, i4, i3));
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl2.run():void");
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new jl2("./."));
+            f.add(new jl2(".."));
+            f.add(new jl2("../."));
+            f.add(new jl2("./.."));
+            f.add(new jl2("././."));
+            f.add(new jl2("..."));
+            f.add(new jl2("../.."));
+            f.add(new jl2("./../.."));
+            f.add(new jl2("../../."));
+            f.add(new jl2("../../.."));
+            boolean z = g11.a;
+        }
+        return f;
     }
 
-    public jl2(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((jl2) obj).e.size());
+        }
+        return i;
     }
 
-    public jl2(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
+    public final boolean equals(Object obj) {
+        if (obj instanceof jl2) {
+            return TextUtils.equals(this.a, ((jl2) obj).a);
+        }
+        return false;
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

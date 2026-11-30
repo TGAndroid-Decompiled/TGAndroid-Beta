@@ -1,124 +1,94 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class mu8 extends View implements pv8 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+import android.graphics.drawable.Drawable;
+public final class mu8 extends Drawable {
+    public final gn a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final mj1 f;
+    public fl1 g;
 
-    public mu8(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mu8.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
+    public mu8(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new mj1(this);
+        gn gnVar = new gn(false, false, false);
+        this.a = gnVar;
+        gnVar.setCallback(new in(this, (byte) 7));
+        gnVar.t(str, true, true);
+        gnVar.w(gl.M(11.0f));
+        gnVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.e7;
-        this.Q.h4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
-        }
-        invalidate();
-    }
-
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float S1 = hm.S1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - S1) * 250.0f) / f);
-            } else {
-                valueAnimator.setDuration((250.0f * S1) / f);
-            }
-            fArr[0] = S1;
-            if (!z) {
-                f3 = 0.0f;
-            }
-            fArr[1] = f3;
-            valueAnimator.start();
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mu8.onDraw(android.graphics.Canvas):void");
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
+        }
+        RectF rectF = gl.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        gn gnVar = this.a;
+        gnVar.u(i);
+        gnVar.C = (int) (f * 255.0f);
+        gnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        gnVar.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (hm.L(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, hm.L(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.e7;
-        this.f.setBounds(0, ((i2 - this.Q.Y1()) - hm.L(72.0f)) - hm.L(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(17.33f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + gl.M(11.0f));
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

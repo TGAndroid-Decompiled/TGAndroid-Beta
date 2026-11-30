@@ -1,14 +1,20 @@
 package defpackage;
+public final class l2f implements us7 {
+    public static final l2f a = new Object();
+    public static final ob4 b = new ob4("inferenceCommonLogEvent", b00.n(mqb.p(upd.class, new pnd(1))));
+    public static final ob4 c = new ob4("imageInfo", b00.n(mqb.p(upd.class, new pnd(2))));
+    public static final ob4 d = new ob4("subjectSegmenterOptions", b00.n(mqb.p(upd.class, new pnd(3))));
+    public static final ob4 e = new ob4("subjectInfos", b00.n(mqb.p(upd.class, new pnd(4))));
+    public static final ob4 f = new ob4("qualityScores", b00.n(mqb.p(upd.class, new pnd(5))));
 
-import android.text.Spannable;
-public abstract class l2f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        wif wifVar = (wif) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, wifVar.a);
+        vs7Var.a(c, wifVar.b);
+        vs7Var.a(d, wifVar.c);
+        vs7Var.a(e, wifVar.d);
+        vs7Var.a(f, wifVar.e);
     }
 }

@@ -1,43 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class g8d extends t7d {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    y7d.b(parcel);
-                    b((Bundle) y7d.a(parcel));
-                    return true;
-                }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                y7d.b(parcel);
-                d((Bundle) y7d.a(parcel));
-                return true;
-            }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            y7d.b(parcel);
-            c((Bundle) y7d.a(parcel));
-            return true;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        y7d.b(parcel);
-        e((Bundle) y7d.a(parcel));
-        return true;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class g8d implements Runnable {
+    private final TaskCompletionSource a;
+
+    public g8d() {
+        this.a = null;
     }
 
-    public abstract void b(Bundle bundle);
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
 
-    public abstract void c(Bundle bundle);
+    public abstract void b();
 
-    public abstract void d(Bundle bundle);
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
 
-    public abstract void e(Bundle bundle);
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public g8d(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
 }

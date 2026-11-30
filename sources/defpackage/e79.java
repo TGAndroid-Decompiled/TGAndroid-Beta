@@ -1,62 +1,147 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class e79 extends FrameLayout {
-    public final e a;
-    public final View b;
-    public final boolean c;
-    public final s67 d;
-    public final zv1 e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final float r;
-    public final float s;
-    public final float w;
-    public final l79 x;
-    public final h79 y;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class e79 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public e79(h79 h79Var, Context context, e eVar, View view, boolean z, s67 s67Var, zv1 zv1Var, int i, int i2, boolean z2, float f, float f2, float f3, l79 l79Var) {
-        super(context);
-        this.y = h79Var;
-        this.a = eVar;
-        this.b = view;
-        this.c = z;
-        this.d = s67Var;
-        this.e = zv1Var;
-        this.f = i;
-        this.h = i2;
-        this.n = z2;
-        this.r = f;
-        this.s = f2;
-        this.w = f3;
-        this.x = l79Var;
+    public static e79 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        ?? obj = new Object();
+        if (str.startsWith("animated_")) {
+            try {
+                long parseLong = Long.parseLong(str.substring(9));
+                obj.g = parseLong;
+                obj.h = parseLong;
+                return obj;
+            } catch (Exception unused) {
+                obj.f = str;
+                obj.h = str.hashCode();
+                return obj;
+            }
+        }
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e79.dispatchDraw(android.graphics.Canvas):void");
+    public static e79 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        ?? obj = new Object();
+        String str = tL_availableReaction.reaction;
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onAttachedToWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((g79) arrayList.get(i)).a.I();
+    public static e79 d(TLRPC.Reaction reaction) {
+        ?? obj = new Object();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            obj.a = true;
+            return obj;
+        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            obj.f = str;
+            obj.h = str.hashCode();
+            return obj;
+        } else {
+            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+                obj.g = j;
+                obj.h = j;
+            }
+            return obj;
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onDetachedFromWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((g79) arrayList.get(i)).a.K();
+    public static e79 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        ?? obj = new Object();
+        boolean z = true;
+        obj.b = true;
+        long j = tL_availableEffect.id;
+        obj.c = j;
+        if (tL_availableEffect.effect_animation_id != 0) {
+            z = false;
         }
+        obj.e = z;
+        obj.g = tL_availableEffect.effect_sticker_id;
+        obj.h = j;
+        obj.d = tL_availableEffect.premium_required;
+        obj.f = tL_availableEffect.emoticon;
+        return obj;
+    }
+
+    public final e79 a() {
+        String V;
+        long j = this.g;
+        if (j != 0 && (V = y57.V(vl.e(pdc.t0, j), null, null)) != null) {
+            return b(V);
+        }
+        return this;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && e79.class == obj.getClass()) {
+            e79 e79Var = (e79) obj;
+            if (this.g == e79Var.g && Objects.equals(this.f, e79Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
+        }
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
+            return false;
+        }
+        return true;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = vl.e(pdc.t0, j)) != null) {
+            return y57.V(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return b00.k(sb, this.f, "}");
     }
 }

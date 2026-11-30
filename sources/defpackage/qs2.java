@@ -1,47 +1,24 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Comparator;
-public final class qs2 extends jw7 implements Serializable {
-    public final Comparator[] a;
+import java.util.Set;
+public final class qs2 extends es2 {
+    public Object d;
 
-    public qs2(d61 d61Var, d61 d61Var2) {
-        this.a = new Comparator[]{d61Var, d61Var2};
+    public final rs2 u(ss2 ss2Var) {
+        rs2 rs2Var = new rs2(s(), (Set) this.d, this.a);
+        q(ss2Var, rs2Var);
+        return rs2Var;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
-            }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
-        }
+    public final ts2 v(ss2 ss2Var) {
+        ts2 ts2Var = new ts2(this.a, s(), (String) this.d);
+        q(ss2Var, ts2Var);
+        return ts2Var;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof qs2) {
-            return Arrays.equals(this.a, ((qs2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return b10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
+    public final us2 w(ss2 ss2Var) {
+        us2 us2Var = new us2(s(), (Set) this.d, this.a);
+        q(ss2Var, us2Var);
+        return us2Var;
     }
 }

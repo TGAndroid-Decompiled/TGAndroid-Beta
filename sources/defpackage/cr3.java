@@ -1,45 +1,67 @@
 package defpackage;
-public final class cr3 implements dz5 {
-    public static final cr3 a = new Object();
-    public static final cp8 b = new cp8("kotlin.Double", bp8.c);
 
-    @Override
-    public final void b(c40 c40Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        wk1 wk1Var = (wk1) ((n41) c40Var.b).c;
-        if (c40Var.a) {
-            c40Var.k(String.valueOf(doubleValue));
-        } else {
-            wk1Var.c(String.valueOf(doubleValue));
-        }
-        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
-            return;
-        }
-        Double valueOf = Double.valueOf(doubleValue);
-        String wk1Var2 = wk1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) rte.b(-1, wk1Var2)));
-    }
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+public final class cr3 {
+    public final br3 b;
+    public final br3 c;
+    public long e;
+    public final RenderNode a = xk1.k();
+    public final Rect d = new Rect();
 
-    @Override
-    public final Object c(hof hofVar) {
-        e5c e5cVar = (e5c) hofVar.d;
-        String k = e5cVar.k();
-        try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
+    public cr3(dr3 dr3Var) {
+        boolean z = dr3Var.a;
+        boolean z2 = dr3Var.c;
+        if (z) {
+            if (z2) {
+                br3 br3Var = new br3(dr3Var, "glass", 0, true);
+                this.c = br3Var;
+                br3Var.e = (byte) 4;
+                br3Var.f = (byte) 4;
+                br3Var.d(gl.O(6.0f), yz.m());
+            } else {
+                br3 br3Var2 = new br3(dr3Var, "glass", 1, true);
+                this.c = br3Var2;
+                br3Var2.e = (byte) 4;
+                br3Var2.f = (byte) 4;
+                br3Var2.c(gl.O(6.0f));
+                br3Var2.e(yz.m());
             }
-            Double valueOf = Double.valueOf(parseDouble);
-            e5c.m(e5cVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            e5c.m(e5cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
+            br3 br3Var3 = new br3(dr3Var, "blur", 0, false);
+            this.b = br3Var3;
+            br3Var3.e = (byte) 8;
+            br3Var3.f = (byte) 8;
+            br3Var3.c(gl.O(38.34f));
+        } else if (z2) {
+            br3 br3Var4 = new br3(dr3Var, "blur", 0, false);
+            this.b = br3Var4;
+            byte b = dr3Var.b ? (byte) 16 : (byte) 8;
+            br3Var4.e = b;
+            br3Var4.f = b;
+            br3Var4.d(gl.O(40.0f), yz.m());
+            this.c = null;
+        } else {
+            br3 br3Var5 = new br3(dr3Var, "blur", 1, false);
+            this.b = br3Var5;
+            br3Var5.e = (byte) 8;
+            br3Var5.f = (byte) 8;
+            br3Var5.c(gl.O(40.0f));
+            br3Var5.e(yz.m());
+            this.c = null;
         }
     }
 
-    @Override
-    public final hba d() {
-        return b;
+    public final void a(RectF rectF) {
+        float f = rectF.left;
+        int round = Math.round(f - (f % 16.0f));
+        Rect rect = this.d;
+        rect.left = round;
+        float f2 = rectF.top;
+        rect.top = Math.round(f2 - (f2 % 16.0f));
+        float f3 = rectF.right;
+        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
+        float f4 = rectF.bottom;
+        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
     }
 }

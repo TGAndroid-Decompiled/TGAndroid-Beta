@@ -1,3 +1,3 @@
 package defpackage;
-public final class bcf extends tmf {
+public final class bcf extends hmf {
 }

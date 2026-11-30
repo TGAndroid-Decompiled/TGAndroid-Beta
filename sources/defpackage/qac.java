@@ -1,126 +1,53 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class qac extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final rac d;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class qac extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public qac(rac racVar, Context context) {
-        super(context);
-        this.d = racVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+    public qac() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
-        boolean z;
-        boolean z2;
-        Integer num;
-        float f;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        rac racVar = this.d;
-        TextView textView = racVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = racVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) racVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (racVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                TextView textView2 = racVar.c;
-                if (z) {
-                    num = null;
-                } else {
-                    num = 1;
-                }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = racVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    racVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                racVar.L = animatorSet2;
-                b91 b91Var = racVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b91Var, property, fArr);
-                aVar2 = ((e) racVar).actionBar;
-                yoa titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                racVar.L.setDuration(150L);
-                racVar.L.addListener(new ocb(this, (byte) 12));
-                racVar.L.start();
-            }
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = pqb.w0(null, i, false);
         }
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
     @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
         }
-        super.requestChildFocus(view, view2);
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
+    public qac(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
     }
 
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = hm.L(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
-        }
+    public qac(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

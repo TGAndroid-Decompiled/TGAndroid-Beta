@@ -1,90 +1,85 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class y1b extends nz0 implements kp7 {
-    public final FrameLayout S1;
-    public ncc T1;
-    public boolean U1;
+import org.telegram.ui.Wallet.c;
+public final class y1b extends FrameLayout implements ap7 {
+    public final hcc a;
+    public final kqb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final x1b h;
+    public b5c n;
+    public String r;
 
-    public y1b(Context context, wqb wqbVar) {
-        super(context, null, false, false, wqbVar);
-        u99 u99Var = this.n1;
-        int i = this.u0;
-        u99Var.setPadding(i, 0, i, 0);
-        this.n1.setOnItemClickListener(new u59(this, (byte) 15));
-        hd3 hd3Var = new hd3();
-        hd3Var.m = false;
-        hd3Var.C = false;
-        hd3Var.o(r53.h);
-        hd3Var.n(350L);
-        this.n1.setItemAnimator(hd3Var);
-        int i2 = brb.d6;
-        u0(i2);
-        L(i2);
-        this.o1.setTitle(nd6.M0(2131744776, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.S1 = frameLayout;
-        n86 n86Var = new n86(context, wqbVar);
-        frameLayout.setPadding(0, hm.L(11.0f), 0, hm.L(11.0f));
-        n86Var.setTextSize(1, 12.0f);
-        asb.X(n86Var, brb.B6, wqbVar);
-        asb.G(n86Var, brb.Xc, wqbVar);
-        n86Var.setText(hm.N2(nd6.M0(2131744592, null), -1, 0, new mma(this, (byte) 17), null));
-        n86Var.setGravity(17);
-        n86Var.setMaxWidth(ei5.a(n86Var.getText(), n86Var.getPaint()));
-        frameLayout.addView(n86Var, dve.e(-2, -1, 17));
-        asb.h(brb.h5, wqbVar, frameLayout);
-        this.b.addView(new xk4(getContext()), dve.c(-1.0f, -1));
-        ncc nccVar = this.T1;
-        if (nccVar != null) {
-            nccVar.O(false);
-        }
-    }
-
-    @Override
-    public final void H() {
-        super.H();
-        op7.f(this.a).n(this, op7.w3);
-        op7.f(this.a).n(this, op7.z3);
-    }
-
-    @Override
-    public final t99 H0(u99 u99Var) {
-        ncc nccVar = new ncc(this.n1, getContext(), this.a, 0, true, new tl8(this, (byte) 27), this.J0);
-        this.T1 = nccVar;
-        nccVar.r = false;
-        return nccVar;
-    }
-
-    @Override
-    public final CharSequence K0() {
-        return nd6.M0(2131744776, null);
+    public y1b(Context context, boolean z, long j, int i, int i2, int i3, kqb kqbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = kqbVar;
+        this.h = new x1b(i2, i, j, z);
+        hcc hccVar = new hcc(context, i2, i3, true, new jl8(this, (byte) 28), new qia(this, (byte) 11), null, kqbVar);
+        this.a = hccVar;
+        addView(hccVar, que.c(-1.0f, -1));
+        hccVar.setOnScrollListener(new cb8(this, (byte) 28));
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ncc nccVar;
-        if ((i == op7.w3 || i == op7.z3) && (nccVar = this.T1) != null) {
-            nccVar.O(true);
+        int i3 = ep7.B3;
+        hcc hccVar = this.a;
+        if (i == i3) {
+            hccVar.g3.O(true);
+            if (hccVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < hccVar.getChildCount(); i4++) {
+                    if (!(hccVar.getChildAt(i4) instanceof pl4)) {
+                    }
+                }
+                return;
+            }
+            this.h.run();
+        } else if (i == ep7.F3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                hccVar.g3.O(true);
+            }
+        } else if (i == ep7.d4 && this.n != null && !TextUtils.equals(this.r, c.C(this.c).x())) {
+            hccVar.g3.O(true);
         }
     }
 
     @Override
-    public final void show() {
-        ns1 ns1Var;
-        long j = e0b.v(this.a, false).m().amount;
-        e Q = LaunchActivity.Q();
-        if (Q instanceof zv1) {
-            zv1 zv1Var = (zv1) Q;
-            if (zv1Var.Y7() && (ns1Var = zv1Var.a0) != null) {
-                ns1Var.U();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            ep7.f(i2).b(this, ep7.F3);
+        } else {
+            ep7.f(i2).b(this, ep7.B3);
+            if (this.e) {
+                ep7.f(i2).b(this, ep7.d4);
             }
         }
-        super.show();
-        op7.f(this.a).b(this, op7.w3);
-        op7.f(this.a).b(this, op7.z3);
+        this.a.g3.O(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            ep7.f(i2).n(this, ep7.F3);
+            return;
+        }
+        ep7.f(i2).n(this, ep7.B3);
+        if (this.e) {
+            ep7.f(i2).n(this, ep7.d4);
+        }
     }
 }

@@ -1,24 +1,20 @@
 package defpackage;
-public final class ek2 implements tpa {
-    public final ck2 a;
-    public final gk2 b;
 
-    public ek2(gk2 gk2Var, ck2 ck2Var) {
-        this.b = gk2Var;
-        this.a = ck2Var;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ek2 extends c4 {
+    public static final Parcelable.Creator<ek2> CREATOR = new jcd((byte) 1);
+    public final Intent a;
+
+    public ek2(Intent intent) {
+        this.a = intent;
     }
 
     @Override
-    public final void l(int i) {
-        gk2 gk2Var = this.b;
-        gk2Var.t1 = i;
-        gk2Var.F0(true);
-    }
-
-    @Override
-    public final void n() {
-        int measuredHeight = this.b.n1.getMeasuredHeight();
-        ck2 ck2Var = this.a;
-        ck2Var.z(0 - ck2Var.getScrollX(), measuredHeight - ck2Var.getScrollY(), false);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

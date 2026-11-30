@@ -1,113 +1,150 @@
 package defpackage;
 
 import android.content.Context;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestTimeDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class msc implements Runnable {
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class msc extends FrameLayout {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final otc b;
 
-    public msc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public msc(otc otcVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = otcVar;
     }
 
     @Override
-    public final void run() {
-        fyc g;
-        Object putIfAbsent;
-        String str;
-        TLRPC.TL_wallPaper tL_wallPaper;
-        TLRPC.Document document;
+    public final void dispatchSetPressed(boolean z) {
         switch (this.a) {
             case 0:
-                boolean[] zArr = (boolean[]) this.c;
-                a8 a8Var = (a8) this.d;
-                gwa gwaVar = (gwa) this.e;
-                z53 z53Var = ((c) this.b).h;
-                if (z53Var.f() != null && !zArr[0]) {
-                    a8Var.setSubtext(z53Var.i());
-                    gwaVar.run();
-                    zArr[0] = true;
-                    return;
-                }
-                return;
-            case 1:
-                ((WalletEngine2) this.b).lambda$signMessage$13((kfc) this.c, (String) this.d, (String) this.e);
-                return;
-            case 2:
-                ((WalletEngine2) this.b).lambda$decryptTransactionComment$48((String) this.c, (byte[]) this.d, (kfc) this.e);
-                return;
-            case 3:
-                ((WalletEngine2) this.b).lambda$prepareRotateKey$38((byte[]) this.c, (String) this.d, (ofc) this.e);
-                return;
-            case 4:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.b, (kfc) this.c, (TL_wallet.walletTransaction) this.d, (String) this.e);
-                return;
-            case 5:
-                qyc qycVar = (qyc) this.b;
-                jk5 jk5Var = (jk5) this.d;
-                pyc pycVar = (pyc) this.e;
-                ConcurrentHashMap concurrentHashMap = syc.a;
-                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals((String) this.c)) {
-                    g = syc.c();
-                } else {
-                    String a = jk5Var.a();
-                    ConcurrentHashMap concurrentHashMap2 = syc.a;
-                    Object obj = concurrentHashMap2.get(a);
-                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
-                        obj = putIfAbsent;
-                    }
-                    synchronized (obj) {
-                        g = syc.g(syc.b(jk5Var));
-                    }
-                }
-                hm.c3(new oyc(qycVar, g, pycVar));
-                return;
-            case 6:
-                qyc qycVar2 = (qyc) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                pyc pycVar2 = (pyc) this.d;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
-                    pycVar2.e = document;
-                    pycVar2.f = tL_wallPaper;
-                    qycVar2.c(pycVar2);
-                    return;
-                }
-                if (tL_error != null) {
-                    String str2 = pycVar2.b;
-                    boolean isTestBackend = ConnectionsManager.getInstance(qycVar2.a).isTestBackend();
-                    Context context = a.b;
-                    if (isTestBackend) {
-                        str = "wallpaper_patterns_test";
-                    } else {
-                        str = "wallpaper_patterns";
-                    }
-                    context.getSharedPreferences(str, 0).edit().putLong(b10.i("rejected_", str2), System.currentTimeMillis()).apply();
-                }
-                qycVar2.a(pycVar2, null);
                 return;
             default:
-                t1d t1dVar = (t1d) this.b;
-                ((ArrayDeque) t1dVar.b).addLast(new s1d((uh2) this.c, (yz8) this.d, (RequestTimeDelegate) this.e));
-                t1dVar.L();
+                super.dispatchSetPressed(z);
                 return;
         }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        int i2;
+        int i3;
+        switch (this.a) {
+            case 0:
+                otc otcVar = this.b;
+                if (otcVar.q0) {
+                    va vaVar = otcVar.a;
+                    if (vaVar != null) {
+                        i3 = vaVar.getPaddingTop();
+                    } else {
+                        i3 = 0;
+                    }
+                    i = -i3;
+                } else {
+                    i = 0;
+                }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                va vaVar2 = otcVar.a;
+                if (vaVar2 != null) {
+                    i2 = vaVar2.getPaddingBottom();
+                } else {
+                    i2 = 0;
+                }
+                canvas.clipRect(0, i, width, i2 + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    return;
+                }
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                otc otcVar = this.b;
+                kr1 kr1Var = otcVar.s0;
+                va vaVar = otcVar.a;
+                if (vaVar != null) {
+                    i5 = vaVar.getPaddingTop();
+                } else {
+                    i5 = 0;
+                }
+                int i7 = -i5;
+                int i8 = i3 - i;
+                int i9 = i4 - i2;
+                va vaVar2 = otcVar.a;
+                if (vaVar2 != null) {
+                    i6 = vaVar2.getPaddingBottom();
+                } else {
+                    i6 = 0;
+                }
+                kr1Var.layout(0, i7, i8, i6 + i9);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        otc otcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                int i4 = 0;
+                otcVar.c1(0);
+                otcVar.c1(1);
+                kr1 kr1Var = otcVar.s0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                va vaVar = otcVar.a;
+                if (vaVar != null) {
+                    i3 = vaVar.getPaddingTop();
+                } else {
+                    i3 = 0;
+                }
+                int i5 = i3 + size2;
+                va vaVar2 = otcVar.a;
+                if (vaVar2 != null) {
+                    i4 = vaVar2.getPaddingBottom();
+                }
+                kr1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4 + i5, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(otcVar.T.c(gl.M(4.0f))));
+                return;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

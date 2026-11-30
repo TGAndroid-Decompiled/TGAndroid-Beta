@@ -1,14 +1,8 @@
 package defpackage;
+public interface ukc {
+    void a(int i);
 
-import java.util.LinkedHashMap;
-public final class ukc {
-    public final LinkedHashMap a = new LinkedHashMap();
+    void b(float f, int i, int i2);
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (qkc qkcVar : linkedHashMap.values()) {
-            qkcVar.a();
-        }
-        linkedHashMap.clear();
-    }
+    void c(int i);
 }

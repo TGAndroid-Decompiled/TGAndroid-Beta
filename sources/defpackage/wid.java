@@ -1,5 +1,10 @@
 package defpackage;
-public abstract class wid {
-    public static final cj7 a = new cj7(null, null, null);
-    public static cj7 b;
+
+import java.io.Closeable;
+public final class wid implements Closeable {
+    public static final wid a = new Object();
+
+    @Override
+    public final void close() {
+    }
 }

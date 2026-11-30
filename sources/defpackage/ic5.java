@@ -1,34 +1,74 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ic5 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ic5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final mc5 b;
+    public final hb5 b;
+    public final kc5 c;
 
-    public ic5(mc5 mc5Var, byte b) {
+    public ic5(kc5 kc5Var, hb5 hb5Var, byte b) {
         this.a = b;
-        this.b = mc5Var;
+        this.c = kc5Var;
+        this.b = hb5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
+        float f;
         byte b = this.a;
-        mc5 mc5Var = this.b;
+        kc5 kc5Var = this.c;
+        hb5 hb5Var = this.b;
         switch (b) {
             case 0:
-                mc5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mc5Var.i();
-                kc5 kc5Var = mc5Var.a;
-                if (kc5Var.getParent() != null) {
-                    mc5Var.n.updateViewLayout(kc5Var, mc5Var.s);
+                kc5Var.O0 = null;
+                hb5Var.F = false;
+                hb5 hb5Var2 = kc5Var.F;
+                if (hb5Var2 != null) {
+                    if (hb5Var2.getParent() != null) {
+                        kc5Var.removeView(kc5Var.F);
+                        kc5Var.F.e();
+                    }
+                    kc5Var.F = null;
+                    return;
+                }
+                return;
+            case 1:
+                kc5Var.y.e();
+                kc5Var.r = null;
+                hb5Var.r = false;
+                if (!kc5Var.b) {
+                    kc5Var.d();
+                    kc5Var.E = null;
+                    kc5Var.d = 0L;
+                }
+                if (kc5Var.b) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                kc5Var.c = f;
+                kc5Var.j();
+                kc5Var.g(false);
+                if (!kc5Var.b) {
+                    kc5Var.l0.setVisibility(8);
+                    kc5Var.m0.setVisibility(8);
+                    kc5Var.f0.setVisibility(8);
+                    kc5Var.g0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (hb5Var.getParent() != null) {
+                    kc5Var.removeView(hb5Var);
+                    hb5Var.e();
                     return;
                 }
                 return;
             default:
-                mc5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kc5 kc5Var2 = mc5Var.a;
-                if (kc5Var2.getParent() != null) {
-                    mc5Var.n.updateViewLayout(kc5Var2, mc5Var.s);
+                if (hb5Var.getParent() != null) {
+                    kc5Var.removeView(hb5Var);
+                    hb5Var.e();
                     return;
                 }
                 return;

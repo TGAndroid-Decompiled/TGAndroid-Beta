@@ -1,69 +1,145 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseBooleanArray;
-import java.util.ArrayList;
-public final class u67 {
-    public final Boolean a;
-    public final byte b;
-    public final long c;
-    public final ArrayList e;
-    public final SparseBooleanArray g;
-    public final boolean i;
-    public final boolean j;
-    public final w67 k;
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class u67 extends Drawable {
+    public final byte a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public u67(defpackage.w67 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u67.<init>(w67, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
+    public u67(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = new Paint(1);
+                Paint paint = new Paint(1);
+                this.d = paint;
+                this.e = new Matrix();
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                return;
+        }
     }
 
-    public final u67 a(ArrayList arrayList) {
-        ArrayList arrayList2 = this.e;
-        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList2.size(); i++) {
-                s67 s67Var = (s67) arrayList2.get(i);
-                if (s67Var != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= arrayList.size()) {
-                            break;
+    public final void b(int i, int i2) {
+        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        j49 j49Var;
+        switch (this.a) {
+            case 0:
+                j49 j49Var2 = (j49) this.d;
+                j49 j49Var3 = (j49) this.c;
+                Rect rect = gl.Q;
+                rect.set(getBounds().centerX() - gl.M(12.0f), getBounds().centerY() - gl.M(12.0f), gl.M(12.0f) + getBounds().centerX(), gl.M(12.0f) + getBounds().centerY());
+                if (((j49) this.e).v()) {
+                    j49 j49Var4 = (j49) this.e;
+                    boolean z = this.b;
+                    if (z) {
+                        j49Var = j49Var3;
+                    } else {
+                        j49Var = j49Var2;
+                    }
+                    if (j49Var4 != j49Var) {
+                        if (z) {
+                            j49Var2 = j49Var3;
                         }
-                        s67 s67Var2 = (s67) arrayList.get(i2);
-                        if (s67Var2 != null && s67Var.e1() == s67Var2.e1() && s67.B0(s67Var.k) == s67.B0(s67Var2.k)) {
-                            arrayList2.set(i, s67Var2);
-                            z = true;
-                            break;
-                        }
-                        i2++;
+                        this.e = j49Var2;
+                        j49Var2.H(j49Var2.e[0] - 1);
                     }
                 }
-            }
-            if (z) {
-                return new u67(this.k, this.a, this.b, arrayList2, this.c, null);
-            }
-            return null;
+                ((j49) this.e).setBounds(rect);
+                ((j49) this.e).draw(canvas);
+                return;
+            default:
+                Paint paint = (Paint) this.d;
+                float M = gl.M(10.0f);
+                RectF rectF = gl.P;
+                rectF.set(getBounds());
+                Matrix matrix = (Matrix) this.e;
+                matrix.reset();
+                matrix.postTranslate(rectF.left, rectF.top);
+                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
+                if (this.b) {
+                    float M2 = gl.M(1.0f);
+                    paint.setStrokeWidth(M2);
+                    matrix.reset();
+                    matrix.postTranslate(rectF.left, rectF.top);
+                    float f = M2 / 2.0f;
+                    rectF.inset(f, f);
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                    return;
+                }
+                return;
         }
-        return null;
     }
 
-    public final void b(ArrayList arrayList) {
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                s67 s67Var = (s67) arrayList2.get(i);
-                if (this.g.get(s67Var.e1(), false)) {
-                    arrayList.add(s67Var);
-                }
-                i++;
-            } else {
-                return;
-            }
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return gl.M(24.0f);
+            default:
+                return super.getIntrinsicHeight();
         }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return gl.M(24.0f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((j49) this.c).setAlpha(i);
+                ((j49) this.d).setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((j49) this.c).setColorFilter(colorFilter);
+                ((j49) this.d).setColorFilter(colorFilter);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

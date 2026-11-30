@@ -1,72 +1,177 @@
 package defpackage;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public abstract class yl2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class yl2 extends FrameLayout implements hqb {
+    public final kqb a;
+    public final de0 b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public Drawable h;
+    public ShapeDrawable n;
+    public int r;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
-        }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = ifc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+    public yl2(Context context, kqb kqbVar) {
+        super(context);
+        this.a = kqbVar;
+        setWillNotDraw(false);
+        de0 de0Var = new de0(context);
+        this.b = de0Var;
+        de0Var.setRoundRadius(gl.M(8.0f));
+        addView(de0Var, que.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        addView(linearLayout, que.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
+        linearLayout.addView(textView, que.o(-1, 20));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setIncludeFontPadding(false);
+        textView2.setGravity(16);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, que.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        updateColors();
     }
 
-    public static Pair b(np4 np4Var) {
-        boolean z;
-        xl2 d2 = d(np4Var);
-        if (d2 != null && (z = d2.c)) {
-            kze.p(z);
-            Integer valueOf = Integer.valueOf(d2.a);
-            kze.p(z);
-            return new Pair(valueOf, Integer.valueOf(d2.b));
+    public static String b(TL_wallet.nftItem nftitem, String str) {
+        ArrayList<TL_wallet.nftAttribute> arrayList = nftitem.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_wallet.nftAttribute nftattribute = arrayList.get(i);
+            i++;
+            TL_wallet.nftAttribute nftattribute2 = nftattribute;
+            if (TextUtils.equals(nftattribute2.trait_type, str)) {
+                return nftattribute2.value;
+            }
         }
         return null;
     }
 
-    public static defpackage.xl2 c(java.lang.String r12, java.lang.String[] r13, defpackage.in2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl2.c(java.lang.String, java.lang.String[], in2):xl2");
+    public static io5 c(TL_wallet.nftItem nftitem, boolean z) {
+        TLRPC.WebDocument webDocument;
+        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
+            webDocument = nftitem.image_small;
+        }
+        if (webDocument == null) {
+            return null;
+        }
+        return io5.p(g0d.c(webDocument));
     }
 
-    public static defpackage.xl2 d(defpackage.np4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl2.d(np4):xl2");
+    public void setGrid(boolean z) {
+        FrameLayout.LayoutParams d;
+        float f;
+        int i;
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (z) {
+            d = que.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+        } else {
+            d = que.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+        }
+        de0 de0Var = this.b;
+        de0Var.setLayoutParams(d);
+        if (z) {
+            f = 11.0f;
+        } else {
+            f = 8.0f;
+        }
+        de0Var.setRoundRadius(gl.M(f));
+        View view = (View) this.c.getParent();
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
     }
 
-    public static boolean e(np4 np4Var) {
-        if (Objects.equals(np4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : np4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                        }
-                    }
-                    return true;
-                }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.G6));
+        hashSet.add(Integer.valueOf(pqb.z6));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        int v0;
+        super.onDraw(canvas);
+        if (this.h != null && this.n != null && (v0 = pqb.v0(pqb.y6, this.a)) != this.r) {
+            this.r = v0;
+            this.h.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            pqb.A1(pqb.p1(0.1f, v0), this.n);
+            de0 de0Var = this.b;
+            if (de0Var != null) {
+                de0Var.invalidate();
             }
         }
-        return false;
+        if (this.e) {
+            if (sc6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(71.0f);
+            }
+            float f = M;
+            float height = getHeight() - 1;
+            int width = getWidth();
+            if (sc6.a0) {
+                i = gl.M(71.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, height, width - i, getHeight(), pqb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.f) {
+            f = 112.0f;
+        } else {
+            f = 58.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        setBackgroundColor(0);
+        int i = pqb.G6;
+        kqb kqbVar = this.a;
+        this.c.setTextColor(pqb.v0(i, kqbVar));
+        this.d.setTextColor(pqb.v0(pqb.z6, kqbVar));
     }
 }

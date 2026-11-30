@@ -1,49 +1,46 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class it2 extends bt2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
+public final class it2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
 
-    public final void u() {
-        this.h = 25;
+    public it2(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final jt2 v(pt2 pt2Var) {
-        boolean z;
-        gt9 gt9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            gt9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r(z, Integer.valueOf(i));
-            gt9Var = new gt9(this.d);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
+                return;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 5:
+                String[] strArr = MediaController.W1;
+                ep7.f(i2).k(157, Integer.valueOf(i));
+                return;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
         }
-        jt2 jt2Var = new jt2(s(), gt9Var, this.f, this.g, this.h, this.a);
-        q(pt2Var, jt2Var);
-        return jt2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
-        }
-        no5.i(b10.h(i, i2, "range ", ".."));
     }
 }

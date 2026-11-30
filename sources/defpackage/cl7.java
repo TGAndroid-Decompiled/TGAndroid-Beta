@@ -1,61 +1,36 @@
 package defpackage;
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-public final class cl7 extends x06 implements us4 {
-    public final byte b;
-    public final fl7 c;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class cl7 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final dl7 b;
 
-    public cl7(fl7 fl7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = fl7Var;
+    public cl7(dl7 dl7Var, byte b) {
+        this.a = b;
+        this.b = dl7Var;
     }
 
     @Override
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        fl7 fl7Var = this.c;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dl7 dl7Var = this.b;
         switch (b) {
             case 0:
-                System.loadLibrary("datastore_shared_counter");
-                String str = fl7Var.e;
-                File file = new File(fl7Var.b.getAbsolutePath() + str);
-                fl7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = sha.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
-                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                            if (nativeCreateSharedCounter >= 0) {
-                                sha shaVar = new sha(nativeCreateSharedCounter);
-                                parcelFileDescriptor.close();
-                                return shaVar;
-                            }
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        throw new IOException("Failed to truncate counter file");
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
+                dl7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
             default:
-                String str2 = fl7Var.d;
-                File file2 = new File(fl7Var.b.getAbsolutePath() + str2);
-                fl7.f(file2);
-                return file2;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dl7Var.n = floatValue;
+                View view = dl7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - dl7Var.n);
+                view.setScaleY(1.0f - dl7Var.n);
+                dl7Var.c.setColorFilter(new PorterDuffColorFilter(en2.f(dl7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                dl7Var.a.invalidate();
+                return;
         }
     }
 }

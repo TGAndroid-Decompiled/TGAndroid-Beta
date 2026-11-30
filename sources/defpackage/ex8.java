@@ -1,9 +1,6 @@
 package defpackage;
+public interface ex8 {
+    void i(qr7 qr7Var);
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class ex8 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
-    }
+    void l();
 }

@@ -1,32 +1,41 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hi0 extends c4 {
-    public static final Parcelable.Creator<hi0> CREATOR = new b9d((byte) 22);
-    public final boolean a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hi0 extends TLObject {
+    public int a;
+    public long b;
+    public TLRPC.InputStorePaymentPurpose c;
 
-    public hi0(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hi0) || this.a != ((hi0) obj).a) {
-            return false;
+    public static hi0 a(int i, SerializedData serializedData) {
+        TLObject tLObject;
+        if (i != 495638674) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+        return (hi0) TLObject.TLdeserialize(hi0.class, tLObject, serializedData, i, true);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m1f.s(parcel, r);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
+        }
     }
 }

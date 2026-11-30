@@ -1,11 +1,17 @@
 package defpackage;
-public final class lrd {
-    public static final lrd b = new lrd(new krd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final lrd c = new lrd(new krd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class lrd implements us7 {
+    public static final lrd a = new Object();
 
-    public lrd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

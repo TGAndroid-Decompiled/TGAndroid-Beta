@@ -1,43 +1,74 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class h2d extends ep {
-    public final Pattern d;
+public final class h2d {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final b08 a = new b08();
+    public final StringBuilder b = new StringBuilder();
 
-    public h2d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public static String a(b08 b08Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = b08Var.b;
+        int i2 = b08Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) b08Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
+        }
+        b08Var.O(i - b08Var.b);
+        return sb.toString();
     }
 
-    @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = g2d.a;
-            if (i >= 26) {
-                packageInfo = ks5.c();
-            } else {
-                try {
-                    packageInfo = g2d.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
+    public static String b(b08 b08Var, StringBuilder sb) {
+        c(b08Var);
+        if (b08Var.a() == 0) {
+            return null;
+        }
+        String a = a(b08Var, sb);
+        if (!a.isEmpty()) {
+            return a;
+        }
+        return String.valueOf((char) b08Var.A());
+    }
+
+    public static void c(b08 b08Var) {
+        while (true) {
+            for (boolean z = true; b08Var.a() > 0 && z; z = false) {
+                int i = b08Var.b;
+                byte[] bArr = b08Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = b08Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            b08Var.O(i2 - b08Var.b);
+                        }
+                    }
+                } else {
+                    b08Var.O(1);
                 }
             }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
+            return;
         }
-        return b;
     }
 }

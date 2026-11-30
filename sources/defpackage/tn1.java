@@ -1,56 +1,46 @@
 package defpackage;
-public final class tn1 implements uu2 {
-    public final byte a;
-    public final zv1 b;
 
-    public tn1(zv1 zv1Var, byte b) {
+import android.view.View;
+public final class tn1 implements View.OnLongClickListener {
+    public final byte a;
+    public final cv1 b;
+
+    public tn1(cv1 cv1Var, byte b) {
         this.a = b;
-        this.b = zv1Var;
+        this.b = cv1Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
+    public final boolean onLongClick(View view) {
+        y57 y57Var;
+        y57 y57Var2;
+        byte b = this.a;
+        cv1 cv1Var = this.b;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                zv1 zv1Var = this.b;
-                if (intValue == 0) {
-                    zv1Var.A1 = 0;
-                    zv1Var.kd(true);
-                    zv1Var.getMessagesController().C3(zv1Var.l6, zv1Var.c());
-                    return;
-                }
-                zv1Var.kd(true);
-                zv1Var.J(num.intValue(), 0, 0, 0, false, true);
-                return;
+                return cv1Var.M9();
             case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                zv1 zv1Var2 = this.b;
-                if (intValue2 == 0) {
-                    zv1Var2.B1 = 0;
-                    zv1Var2.jd(true);
-                    zv1Var2.getMessagesController().B3(zv1Var2.l6, zv1Var2.c());
-                    return;
+                cv1 cv1Var2 = this.b;
+                byte b2 = cv1Var2.ec;
+                if (b2 == 1 && (y57Var2 = cv1Var2.H5) != null) {
+                    cv1Var2.I(y57Var2.e1(), 0, 0, 0, true, true);
+                    return true;
+                } else if (cv1Var2.x5 == null || b2 != 2 || (y57Var = cv1Var2.F5) == null) {
+                    return false;
+                } else {
+                    cv1Var2.I(y57Var.e1(), 0, 0, 0, true, true);
+                    return true;
                 }
-                int i = zv1Var2.B1 - 1;
-                zv1Var2.B1 = i;
-                if (i <= 0) {
-                    zv1Var2.getMessagesController().B3(zv1Var2.l6, zv1Var2.c());
-                }
-                zv1Var2.jd(true);
-                zv1Var2.J(num2.intValue(), 0, 0, 0, false, true);
-                return;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                zv1 zv1Var3 = this.b;
-                zv1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    zv1Var3.N6();
-                    return;
+                y57 y57Var3 = cv1Var.v5;
+                if (y57Var3 == null) {
+                    return false;
                 }
-                return;
+                if (!gl.g(y57Var3.T0)) {
+                    return true;
+                }
+                new e31(p11.a(cv1Var.getParentActivity()), cv1Var.Ca).k(false).j();
+                return true;
         }
     }
 }

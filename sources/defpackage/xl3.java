@@ -1,39 +1,17 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xl3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zl3 b;
+import android.content.Context;
+public final class xl3 extends xf3 {
+    public final byte b5;
 
-    public xl3(zl3 zl3Var, byte b) {
-        this.a = b;
-        this.b = zl3Var;
+    public xl3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.b5 = b;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zl3 zl3Var = this.b;
-        switch (b) {
-            case 0:
-                zl3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zl3Var.requestLayout();
-                uu2 uu2Var = zl3Var.c;
-                if (uu2Var != null) {
-                    uu2Var.accept(Float.valueOf(zl3Var.a));
-                    return;
-                }
-                return;
-            default:
-                zl3Var.getClass();
-                zl3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zl3Var.requestLayout();
-                uu2 uu2Var2 = zl3Var.c;
-                if (uu2Var2 != null) {
-                    uu2Var2.accept(Float.valueOf(zl3Var.a));
-                    return;
-                }
-                return;
-        }
+    public final boolean Y() {
+        byte b = this.b5;
+        return false;
     }
 }

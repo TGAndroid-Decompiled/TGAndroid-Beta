@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class xtd {
-    public boolean a() {
-        return false;
+public final class xtd implements us7 {
+    public static final xtd a = new Object();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
     }
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

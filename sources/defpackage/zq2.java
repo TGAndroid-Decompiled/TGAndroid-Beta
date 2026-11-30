@@ -1,20 +1,16 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-public abstract class zq2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
-    }
+import java.util.Set;
+public interface zq2 {
+    Object a(Class cls);
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
-    }
+    Set c(q29 q29Var);
 
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
-    }
+    bz8 d(Class cls);
+
+    wv7 e(q29 q29Var);
+
+    bz8 f(q29 q29Var);
+
+    Object g(q29 q29Var);
 }

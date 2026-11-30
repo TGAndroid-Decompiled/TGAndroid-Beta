@@ -1,32 +1,30 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class f19 {
-    public static final f19[] f = new f19[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+import android.graphics.Canvas;
+public final class f19 extends l99 {
+    public ez2 f3;
+    public s19 g3;
 
-    public f19(int i) {
-        this.a = i;
-        String string = ye7.t1(i).Y3.getString("qrBackdrops", null);
-        if (!TextUtils.isEmpty(string)) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-                }
-                serializedData.cleanup();
-            } catch (Exception e) {
-                fd4.g(e, true);
-            }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        ez2 ez2Var = this.f3;
+        if (ez2Var != null) {
+            ez2Var.accept(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        s19 s19Var = this.g3;
+        if (s19Var != null) {
+            s19Var.accept(canvas2);
+            canvas2.restoreToCount(i);
         }
     }
 }

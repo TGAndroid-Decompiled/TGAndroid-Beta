@@ -1,89 +1,83 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public abstract class i3b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+public final class i3b extends mlc {
+    public boolean W;
+    public final k4b a0;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        if (alignmentArr.length >= 5) {
-            return alignmentArr[4];
-        }
-        return Layout.Alignment.ALIGN_OPPOSITE;
+    public i3b(k4b k4bVar, Activity activity) {
+        super(activity, null);
+        this.a0 = k4bVar;
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        int offsetForHorizontal;
-        TextUtils.TruncateAt truncateAt2;
-        SpannableStringBuilder spannableStringBuilder = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(spannableStringBuilder, "\n") - 1;
-                if (indexOf > 0) {
-                    spannableStringBuilder = SpannableStringBuilder.valueOf(spannableStringBuilder.subSequence(0, indexOf)).append((CharSequence) "…");
-                }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
-            }
-        } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    } else if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    } else {
-                        i4++;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            k4b k4bVar = this.a0;
+            if (k4bVar.k0 != null) {
+                View currentView = getCurrentView();
+                kj1 kj1Var = k4bVar.k0;
+                if (currentView == kj1Var) {
+                    boolean H = kj1Var.H(motionEvent.getX() - k4bVar.k0.getX(), motionEvent.getY() - k4bVar.k0.getY());
+                    kj1Var.Q0 = H;
+                    if (H && kj1Var.a1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.W = z;
                     }
                 }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                if (lineLeft != 0.0f) {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineLeft);
-                } else {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineWidth);
-                }
-                if (lineWidth < i2 - hm.L(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder2.append((CharSequence) "…");
-                StaticLayout.Builder includePad = StaticLayout.Builder.obtain(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false);
-                if (((hn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), hn.class)).length > 0) {
-                    truncateAt2 = null;
-                } else {
-                    truncateAt2 = truncateAt;
-                }
-                return includePad.setEllipsize(truncateAt2).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
             }
+            z = false;
+            this.W = z;
         }
-        fd4.g(e, z2);
-        return null;
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
+            }
+            this.W = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.W = false;
+            }
+            throw th;
+        }
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && C(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void v() {
+        k4b k4bVar = this.a0;
+        k4bVar.n0(k4bVar.i0.getCurrentPosition(), true);
+        k4bVar.o0(false, 0.0f);
+    }
+
+    @Override
+    public final void x(boolean z) {
+        k4b k4bVar = this.a0;
+        float positionAnimated = k4bVar.i0.getPositionAnimated();
+        k4bVar.o0(!z, positionAnimated);
+        if (!z) {
+            k4bVar.n0(Math.round(positionAnimated), true);
+        }
     }
 }

@@ -1,44 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ukf extends c4 {
-    public static final Parcelable.Creator<ukf> CREATOR = new wnf((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+import android.content.Context;
+import j$.util.Objects;
+public final class ukf {
+    public static final lgd b = lgd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    public static ukf b(wn3 wn3Var) {
-        ?? obj = new Object();
-        rd0 rd0Var = (rd0) wn3Var.b;
-        obj.a = rd0Var.a;
-        obj.b = rd0Var.b;
-        obj.e = rd0Var.c;
-        obj.c = 0;
-        obj.d = 0L;
-        return obj;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        m1f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        m1f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        m1f.s(parcel, r);
+    public ukf(Context context, xla xlaVar) {
+        context.getPackageName();
+        rn2.a(context);
+        synchronized (rlf.class) {
+            if (rlf.b == null) {
+                rlf.b = new rlf((byte) 0);
+            }
+        }
+        this.a = "common";
+        wj6.v();
+        wj6.G(new bi7(this, (byte) 8));
+        wj6.v();
+        Objects.requireNonNull(xlaVar);
+        wj6.G(new w4f(xlaVar, (byte) 3));
+        lgd lgdVar = b;
+        if (lgdVar.containsKey("common")) {
+            ft3.d(context, (String) lgdVar.get("common"), false);
+        }
     }
 }

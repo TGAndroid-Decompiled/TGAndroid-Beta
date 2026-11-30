@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class qx3 extends FrameLayout {
-    public df0 a;
-    public int b;
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class qx3 implements j46 {
+    public final c46 a;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.max(hm.L(170.0f), (hm.q.y * 0.34999996f) - hm.L(142.0f)), 1073741824));
+    public qx3(EmojiCompatInitializer emojiCompatInitializer, c46 c46Var) {
+        this.a = c46Var;
     }
 }

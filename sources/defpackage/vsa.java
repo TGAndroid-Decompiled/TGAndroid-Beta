@@ -1,45 +1,98 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class vsa {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class vsa extends pf0 {
+    public final Matrix E1;
+    public final float[] F1;
+    Path G1;
+    public boolean[] H1;
+    public float[] I1;
 
-    static {
-        String str = ifc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public vsa(Context context) {
+        super(context, null);
+        this.E1 = new Matrix();
+        this.F1 = new float[2];
+        this.G1 = new Path();
+        this.x0 = true;
+        this.y0 = true;
+        this.e = false;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                rid.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+    @Override
+    public wsa h(pk1 pk1Var) {
+        return new wsa(pk1Var);
+    }
+
+    public final int M(float f, float f2) {
+        RectF rectF = this.I0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + gl.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
             }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
+            if (f2 >= centerY) {
+                return 1;
+            }
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsa.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsa.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (tk1) arrayList.get(i2));
+                p(canvas, (tk1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.q5c r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsa.q(q5c):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

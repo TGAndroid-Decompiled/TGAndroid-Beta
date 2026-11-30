@@ -1,17 +1,13 @@
 package defpackage;
-public final class ize implements et7 {
-    public static final ize a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import android.content.Context;
+import android.content.SharedPreferences;
+public abstract class ize {
+    public static SharedPreferences a(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
         }
-        throw new ClassCastException();
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
     }
 }

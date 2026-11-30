@@ -1,12 +1,17 @@
 package defpackage;
-public final class q4f {
-    public final lze a;
-    public final k5f b;
-    public final tye c;
+public final class q4f implements us7 {
+    public static final q4f a = new Object();
 
-    public q4f(dvd dvdVar) {
-        this.a = (lze) dvdVar.b;
-        this.b = (k5f) dvdVar.c;
-        this.c = (tye) dvdVar.d;
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,7 +1,551 @@
 package defpackage;
-public final class jl0 extends hl0 {
+
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.HashSet;
+public class jl0 extends hz4 implements hqb {
+    private static Path i0 = new Path();
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public float I;
+    public float K;
+    public int L;
+    public int M;
+    public e05 P;
+    public e05 Q;
+    public boolean R;
+    public final il0 S;
+    public dl0 T;
+    public boolean U;
+    public float V;
+    public float W;
+    public float X;
+    public boolean Y;
+    public int Z;
+    public zvd a0;
+    public boolean b0;
+    public j05 c0;
+    public boolean d0;
+    public final gl0 e0;
+    public final j05 f;
+    public el0 f0;
+    public fl0 g0;
+    public final j05 h;
+    public hl0 h0;
+    public final j05 n;
+    public j05 r;
+    public bl0 w;
+    public int x;
+    public int y;
+    public boolean s = true;
+    public float J = -1.0f;
+    public int N = nrb.b;
+    public final h05 O = new h05();
+
+    public jl0(j05 j05Var, j05 j05Var2, j05 j05Var3) {
+        il0 il0Var = new il0();
+        this.S = il0Var;
+        this.X = 1.0f;
+        this.Z = sz4.G;
+        this.b0 = true;
+        this.e0 = new gl0(this);
+        this.f = j05Var;
+        this.h = j05Var2;
+        this.n = j05Var3;
+        i05 i05Var = this.b;
+        if (!i05Var.a) {
+            j05Var = j05Var3;
+        } else if (!this.Y || !i05Var.b || Build.VERSION.SDK_INT < 33) {
+            j05Var = j05Var2;
+        }
+        this.r = j05Var;
+        il0Var.i = gl.O(1.0f);
+        il0Var.j = gl.O(0.6666667f);
+        this.V = gl.O(1.0f);
+        this.W = gl.O(0.33333334f);
+    }
+
+    public static void l(Outline outline, Rect rect, float[] fArr) {
+        if (yze.a(fArr)) {
+            outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
+            return;
+        }
+        Path path = i0;
+        if (path == null) {
+            i0 = new Path();
+        } else {
+            path.rewind();
+        }
+        i0.addRoundRect(rect.left, rect.top, rect.right, rect.bottom, fArr, Path.Direction.CW);
+        outline.setConvexPath(i0);
+    }
+
+    public static j05 w(j05 j05Var) {
+        while (j05Var instanceof p05) {
+            j05Var = ((p05) j05Var).a;
+        }
+        return j05Var;
+    }
+
     @Override
-    public final void a(ntd ntdVar) {
-        ntdVar.a(this);
+    public final void a() {
+        zvd p = p();
+        hl0 hl0Var = this.h0;
+        if (p == hl0Var && hl0Var != null) {
+            hl0Var.e();
+        }
+    }
+
+    @Override
+    public final void b(Rect rect) {
+        rect.set(this.S.m);
+    }
+
+    @Override
+    public final int c() {
+        return this.L;
+    }
+
+    @Override
+    public final int d() {
+        return this.M;
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        j05 j05Var;
+        int i = nrb.b;
+        if (this.N != i) {
+            this.N = i;
+            try {
+                updateColors();
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+        int i2 = sz4.G;
+        if (this.Z != i2) {
+            this.Z = i2;
+            i05 f = sz4.f();
+            if (!Objects.equals(this.b, f)) {
+                this.b = f;
+                g(f);
+            }
+        }
+        il0 il0Var = this.S;
+        if (!il0Var.m.isEmpty()) {
+            zvd p = p();
+            j05 j05Var2 = this.r;
+            if (p == this.h0 && !canvas.isHardwareAccelerated()) {
+                j05 w = w(w(this.r));
+                if (Build.VERSION.SDK_INT >= 29 && (w instanceof o05) && (j05Var = ((o05) w).a) != null) {
+                    w = w(j05Var);
+                }
+                j05Var2 = w;
+                p = k(j05Var2);
+            }
+            p.b(canvas, j05Var2);
+            float f2 = this.c / 255.0f;
+            Rect rect = il0Var.m;
+            boolean e2 = il0Var.e();
+            h05 h05Var = this.O;
+            if (e2) {
+                Path path = il0Var.k;
+                long j = il0Var.x;
+                float f3 = rect.left;
+                float f4 = rect.top;
+                float f5 = rect.right;
+                float f6 = rect.bottom;
+                e05 n = n();
+                h05Var.getClass();
+                float f7 = f6 - f4;
+                if (f5 - f3 >= 1.0f && f7 >= 1.0f && f2 > 0.0f) {
+                    if (n.a()) {
+                        h05Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+                    }
+                    if (n.a > 0.05f) {
+                        int i3 = n.b;
+                        if ((i3 >>> 24) != 0) {
+                            h05Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
+                        }
+                    }
+                    if (n.c > 0.05f) {
+                        int i4 = n.d;
+                        if ((i4 >>> 24) != 0) {
+                            h05Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+                        }
+                    }
+                    if (n.k > 0.05f) {
+                        int i5 = n.l;
+                        if ((i5 >>> 24) != 0) {
+                            h05Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            h05Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, il0Var.b, n(), f2);
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        zvd p = p();
+        hl0 hl0Var = this.h0;
+        if (p == hl0Var && hl0Var != null && !hl0Var.c()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void f(int i) {
+        hl0 hl0Var = this.h0;
+        if (hl0Var != null) {
+            hl0Var.f(i / 255.0f);
+        }
+    }
+
+    @Override
+    public final void g(i05 i05Var) {
+        this.b0 = true;
+        updateColors();
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        il0 il0Var = this.S;
+        boolean e = il0Var.e();
+        float[] fArr = il0Var.b;
+        if (e) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                outline.setPath(il0Var.k);
+                return;
+            }
+            RectF rectF = il0Var.s;
+            outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, fArr[0]);
+            return;
+        }
+        l(outline, il0Var.m, fArr);
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        il0 il0Var = this.S;
+        int i = il0Var.d;
+        rect.set(i, i, i, i);
+        return il0Var.e;
+    }
+
+    @Override
+    public final void h() {
+        hl0 hl0Var = this.h0;
+        if (hl0Var != null) {
+            hl0Var.h = true;
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        zvd p = p();
+        hl0 hl0Var = this.h0;
+        if (p == hl0Var && hl0Var != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final zvd k(j05 j05Var) {
+        j05 w = w(j05Var);
+        if (Color.alpha(this.y) != 255 && !(w instanceof l05)) {
+            if (w instanceof k05) {
+                el0 el0Var = this.f0;
+                if (el0Var == null) {
+                    el0 el0Var2 = new el0(this);
+                    this.f0 = el0Var2;
+                    return el0Var2;
+                }
+                return el0Var;
+            }
+            fl0 fl0Var = this.g0;
+            if (fl0Var == null) {
+                fl0 fl0Var2 = new fl0(this);
+                this.g0 = fl0Var2;
+                return fl0Var2;
+            }
+            return fl0Var;
+        }
+        return this.e0;
+    }
+
+    public final Path m() {
+        return this.S.k;
+    }
+
+    public final e05 n() {
+        e05 e05Var;
+        e05 e05Var2 = this.P;
+        if (e05Var2 != null) {
+            return e05Var2;
+        }
+        e05 e05Var3 = this.Q;
+        if (e05Var3 == null) {
+            boolean z = this.R;
+            il0 il0Var = this.S;
+            if (z) {
+                float f = il0Var.i;
+                int i = this.E;
+                e05Var = new e05(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + il0Var.j) / 2.0f, en2.f(0.5f, i, this.F));
+            } else {
+                e05Var = new e05(il0Var.i, this.E, il0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
+            }
+            this.Q = e05Var;
+            return e05Var;
+        }
+        return e05Var3;
+    }
+
+    public final void o() {
+        hl0 hl0Var = this.h0;
+        if (hl0Var != null) {
+            hl0Var.d();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        il0 il0Var = this.S;
+        il0Var.a.set(rect);
+        il0Var.a();
+        o();
+    }
+
+    public final zvd p() {
+        boolean z;
+        hl0 hl0Var;
+        j05 j05Var;
+        boolean z2 = true;
+        if (this.b0) {
+            i05 i05Var = this.b;
+            if (!i05Var.a) {
+                j05Var = this.n;
+            } else if (this.Y && i05Var.b && Build.VERSION.SDK_INT >= 33) {
+                j05Var = this.f;
+            } else {
+                j05Var = this.h;
+            }
+            if (this.r != j05Var) {
+                this.r = j05Var;
+                hl0 hl0Var2 = this.h0;
+                if (hl0Var2 != null) {
+                    hl0Var2.h = true;
+                }
+            }
+        }
+        j05 w = w(this.r);
+        if (Color.alpha(this.y) == 255) {
+            z = true;
+        } else {
+            z = false;
+        }
+        zvd zvdVar = this.a0;
+        if (zvdVar != null && !this.b0 && this.c0 == w && this.d0 == z) {
+            return zvdVar;
+        }
+        this.b0 = false;
+        this.c0 = w;
+        this.d0 = z;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && (this.r instanceof kl0) && !(w instanceof l05) && !(w instanceof k05)) {
+            hl0 hl0Var3 = this.h0;
+            hl0Var = hl0Var3;
+            if (hl0Var3 == null) {
+                hl0 hl0Var4 = new hl0(this);
+                hl0Var4.g(this.s);
+                hl0Var4.f(this.c / 255.0f);
+                hl0Var4.d();
+                this.h0 = hl0Var4;
+                hl0Var = hl0Var4;
+            }
+        } else {
+            hl0Var = k(w);
+        }
+        hl0 hl0Var5 = this.h0;
+        if (hl0Var5 != null) {
+            if (hl0Var != hl0Var5 || !this.Y || !this.b.b || i < 33) {
+                z2 = false;
+            }
+            hl0Var5.h(z2);
+        }
+        zvd zvdVar2 = this.a0;
+        if (zvdVar2 != hl0Var && zvdVar2 != null) {
+            zvdVar2.a();
+        }
+        this.a0 = hl0Var;
+        return hl0Var;
+    }
+
+    public final void q(bl0 bl0Var) {
+        this.w = bl0Var;
+        if (this.J < 0.0f) {
+            this.J = this.V;
+            this.K = this.W;
+        }
+        updateColors();
+        if (bl0Var instanceof ol0) {
+            ol0 ol0Var = (ol0) bl0Var;
+            float f = ol0Var.f;
+            float f2 = ol0Var.h;
+            il0 il0Var = this.S;
+            il0Var.i = f;
+            il0Var.j = f2;
+            this.Q = null;
+            float c = ol0Var.c();
+            float b = ol0Var.b();
+            this.V = c;
+            this.W = b;
+        }
+    }
+
+    public final void r(int i) {
+        il0 il0Var = this.S;
+        if (il0Var.d != i) {
+            il0Var.d = i;
+            il0Var.a();
+            o();
+        }
+    }
+
+    public final void s(float f) {
+        il0 il0Var = this.S;
+        Arrays.fill(il0Var.b, f);
+        Arrays.fill(il0Var.c, f);
+        il0Var.a();
+        o();
+    }
+
+    public final void t(float f, float f2, float f3, float f4) {
+        il0 il0Var = this.S;
+        float[] fArr = il0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        fArr[5] = f3;
+        fArr[4] = f3;
+        fArr[7] = f4;
+        fArr[6] = f4;
+        il0Var.a();
+        o();
+    }
+
+    public final void u(float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        il0 il0Var = this.S;
+        float[] fArr = il0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        float f6 = 0.0f;
+        if (z) {
+            f5 = 0.0f;
+        } else {
+            f5 = f3;
+        }
+        fArr[5] = f5;
+        fArr[4] = f5;
+        if (!z) {
+            f6 = f4;
+        }
+        fArr[7] = f6;
+        fArr[6] = f6;
+        float[] fArr2 = il0Var.c;
+        fArr2[1] = f;
+        fArr2[0] = f;
+        fArr2[3] = f2;
+        fArr2[2] = f2;
+        fArr2[5] = f3;
+        fArr2[4] = f3;
+        fArr2[7] = f4;
+        fArr2[6] = f4;
+        il0Var.a();
+        o();
+    }
+
+    @Override
+    public final void updateColors() {
+        this.N = nrb.b;
+        bl0 bl0Var = this.w;
+        if (bl0Var != null) {
+            if (bl0Var instanceof cl0) {
+                ((cl0) bl0Var).d();
+            }
+            this.y = this.w.Q1();
+            this.x = this.w.x1();
+            this.E = this.w.X();
+            this.F = this.w.x0();
+            this.G = this.w.o1();
+            this.H = this.w.m0();
+            this.I = this.w.m1();
+            bl0 bl0Var2 = this.w;
+            if (bl0Var2 instanceof ol0) {
+                ol0 ol0Var = (ol0) bl0Var2;
+                float c = ol0Var.c();
+                float b = ol0Var.b();
+                this.V = c;
+                this.W = b;
+            } else if (bl0Var2.D0() >= 0.0f) {
+                float D0 = this.w.D0();
+                float B0 = this.w.B0();
+                this.V = D0;
+                this.W = B0;
+            } else {
+                float f = this.J;
+                if (f >= 0.0f) {
+                    float f2 = this.K;
+                    this.V = f;
+                    this.W = f2;
+                }
+            }
+            this.Q = null;
+            hl0 hl0Var = this.h0;
+            if (hl0Var != null) {
+                hl0Var.h = true;
+            }
+        }
+    }
+
+    public final void v(int i) {
+        this.S.f = i;
+        o();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

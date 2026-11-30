@@ -1,28 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class mjb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import android.os.Message;
+import java.util.ArrayList;
+public final class mjb {
+    public Message a;
 
-    public mjb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = njb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
-        }
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

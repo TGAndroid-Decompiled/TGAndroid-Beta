@@ -1,188 +1,231 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class zh4 extends p99 {
-    public final Context r;
-    public final byte s;
-    public final fi4 w;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class zh4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public zh4(fi4 fi4Var, Context context, int i) {
-        this.w = fi4Var;
-        this.r = context;
-        this.s = i;
+    public zh4(gv5 gv5Var, RectF rectF) {
+        this.a = (byte) 16;
+        this.b = gv5Var;
     }
 
     @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(u99 u99Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        fi4 fi4Var = this.w;
-        ArrayList arrayList = fi4Var.n;
-        int i2 = 1;
-        if (i >= arrayList.size()) {
-            return 1;
-        }
-        int size = ((ArrayList) fi4Var.r.get(arrayList.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
-        }
-        return size + i2;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        if (i >= this.w.n.size()) {
-            return 2;
-        }
-        if (i != 0 && i2 == 0) {
-            return 0;
-        }
-        byte b = this.s;
-        if (b != 2 && b != 4) {
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final int R() {
-        fi4 fi4Var = this.w;
-        ArrayList arrayList = fi4Var.n;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !fi4Var.O) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        fi4 fi4Var = this.w;
-        ArrayList arrayList = fi4Var.n;
-        if (view == null) {
-            view = new h75(this.r, null);
-            view.setBackgroundColor(brb.w0(null, brb.e7, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            h75 h75Var = (h75) view;
-            h75Var.setText(nd6.e0(((s67) ((ArrayList) fi4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, xa9 xa9Var) {
-        if (i != 0 && i2 == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void W(int i, int i2, xa9 xa9Var) {
-        boolean z;
-        boolean z2;
-        fi4 fi4Var = this.w;
-        ArrayList arrayList = fi4Var.n;
-        int i3 = xa9Var.f;
-        View view = xa9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) fi4Var.r.get((String) arrayList.get(i));
-            int i4 = xa9Var.f;
-            boolean z3 = false;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 == 3) {
-                        if (i != 0) {
-                            i2--;
-                        }
-                        pha phaVar = (pha) view;
-                        s67 s67Var = (s67) arrayList2.get(i2);
-                        if (phaVar.getMessage() != null && phaVar.getMessage().e1() == s67Var.e1()) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && fi4Var.N)) {
-                            z3 = true;
-                        }
-                        phaVar.f(s67Var, z3);
-                        phaVar.getViewTreeObserver().addOnPreDrawListener(new t42(this, phaVar, s67Var, z2, (byte) 3));
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        float f2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bi4 bi4Var = (bi4) obj;
+                bi4Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = bi4Var.c;
+                imageView.setAlpha(floatValue);
+                float f3 = (floatValue * 0.5f) + 0.5f;
+                imageView.setScaleX(f3);
+                imageView.setScaleY(f3);
+                View view = bi4Var.f;
+                float f4 = 1.0f - floatValue;
+                view.setAlpha(f4);
+                float f5 = (f4 * 0.5f) + 0.5f;
+                view.setScaleX(f5);
+                view.setScaleY(f5);
+                return;
+            case 1:
+                nl4 nl4Var = (nl4) obj;
+                nl4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nl4Var.i();
+                return;
+            case 2:
+                ol4 ol4Var = (ol4) obj;
+                ol4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ol4Var.invalidate();
+                return;
+            case 3:
+                ((um4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                ((xu4) obj).l1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 5:
+                ha5 ha5Var = (ha5) obj;
+                ha5Var.O2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ha5Var.K1(true);
+                ha5Var.o1.invalidate();
+                ha5Var.J1.invalidate();
+                return;
+            case 6:
+                u95 u95Var = (u95) obj;
+                u95Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u95Var.a.invalidate();
+                return;
+            case 7:
+                x95 x95Var = (x95) obj;
+                x95Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ha5 ha5Var2 = x95Var.L;
+                ha5Var2.J1.invalidate();
+                ha5Var2.T3.invalidate();
+                ha5Var2.b.invalidate();
+                ha5Var2.G1();
+                return;
+            case 8:
+                pb5 pb5Var = (pb5) obj;
+                nb5 nb5Var = pb5Var.a;
+                if (!pb5Var.H) {
+                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    pb5Var.d0 = floatValue2;
+                    pb5Var.W.setPinnedProgress(floatValue2);
+                    nb5Var.setScaleX(1.0f - (pb5Var.d0 * 0.6f));
+                    nb5Var.setScaleY(1.0f - (pb5Var.d0 * 0.6f));
+                    if (pb5Var.Y) {
+                        pb5Var.j();
                         return;
                     }
                     return;
                 }
-                if (i != 0) {
-                    i2--;
-                }
-                tha thaVar = (tha) view;
-                s67 s67Var2 = (s67) arrayList2.get(i2);
-                if (thaVar.getMessage() != null && thaVar.getMessage().e1() == s67Var2.e1()) {
-                    z = false;
-                    z3 = true;
-                } else {
-                    z = false;
-                }
-                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && fi4Var.N)) {
-                    z = true;
-                }
-                thaVar.c(s67Var2, z);
-                thaVar.getViewTreeObserver().addOnPreDrawListener(new t42(this, thaVar, s67Var2, z3, (byte) 2));
                 return;
-            }
-            ((h75) view).setText(nd6.e0(((s67) arrayList2.get(0)).k.date, false));
+            case 9:
+                xb5 xb5Var = (xb5) obj;
+                xb5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xb5Var.d();
+                return;
+            case 10:
+                zd5 zd5Var = (zd5) obj;
+                de0 de0Var = zd5Var.a;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (zd5Var.I) {
+                    f = 1.0f - (0.18f * floatValue3);
+                } else {
+                    f = 0.82f + (0.18f * floatValue3);
+                }
+                de0Var.setScaleX(f);
+                de0Var.setScaleY(f);
+                if (!zd5Var.I) {
+                    floatValue3 = 1.0f - floatValue3;
+                }
+                zd5Var.J = floatValue3;
+                zd5Var.invalidate();
+                return;
+            case 11:
+                jh5 jh5Var = (jh5) obj;
+                jh5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                jh5Var.invalidate();
+                return;
+            case 12:
+                zo5 zo5Var = (zo5) obj;
+                zo5Var.getClass();
+                zo5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 13:
+                lu5 lu5Var = (lu5) obj;
+                lu5Var.b2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lu5Var.b.invalidate();
+                return;
+            case 14:
+                lu5 lu5Var2 = ((ku5) obj).e;
+                lu5Var2.e2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                lu5Var2.b.invalidate();
+                return;
+            case 15:
+                ((cv5) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 16:
+                gv5 gv5Var = (gv5) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cv5 cv5Var = gv5Var.C;
+                if (cv5Var != null) {
+                    cv5Var.setProgress(floatValue4);
+                }
+                gv5Var.y(floatValue4);
+                return;
+            case 17:
+                ox5 ox5Var = (ox5) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ox5Var.s = floatValue5;
+                ox5Var.d(floatValue5);
+                return;
+            case 18:
+                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
+                int i = LimitPreviewView.p0;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue6 < 0.5f) {
+                    f2 = (floatValue6 / 0.5f) * (-7.0f);
+                } else {
+                    f2 = (1.0f - ((floatValue6 - 0.5f) / 0.5f)) * (-7.0f);
+                }
+                limitPreviewView.c0 = f2;
+                return;
+            case 19:
+                y96 y96Var = (y96) obj;
+                y96Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y96Var.invalidateSelf();
+                return;
+            case 20:
+                a78 a78Var = (a78) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a78Var.c.setAlpha(floatValue7);
+                a78Var.a.setAlpha(gl.S1(0.0f, 0.5f, floatValue7));
+                a78Var.invalidate();
+                return;
+            case 21:
+                ((sa6) obj).invalidate();
+                return;
+            case 22:
+                la6 la6Var = (la6) obj;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = la6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (gl.S1(la6Var.f, 1.0f, floatValue8) * 255.0f));
+                    la6Var.h.invalidate();
+                    return;
+                }
+                return;
+            case 23:
+                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                la6 la6Var2 = (la6) ((yd5) obj).b;
+                Drawable drawable2 = la6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (gl.S1(1.0f, la6Var2.f, floatValue9) * 255.0f));
+                    la6Var2.h.invalidate();
+                    return;
+                }
+                return;
+            case 24:
+                ((yd6) obj).t0();
+                return;
+            case 25:
+                ((ge8) obj).L.f0.invalidate();
+                return;
+            case 26:
+                ((wk7) obj).invalidate();
+                return;
+            case 27:
+                mq7 mq7Var = (mq7) obj;
+                mq7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mq7Var.invalidate();
+                return;
+            case 28:
+                xw7 xw7Var = (xw7) obj;
+                xw7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xw7Var.invalidate();
+                return;
+            default:
+                mx7 mx7Var = (mx7) obj;
+                mx7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mx7Var.invalidate();
+                return;
         }
     }
 
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        FrameLayout h75Var;
-        FrameLayout frameLayout;
-        Context context = this.r;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    frameLayout = new yh4(this, context);
-                } else {
-                    xl4 xl4Var = new xl4(context, null);
-                    byte b = this.s;
-                    if (b != 2 && b != 4) {
-                        xl4Var.setViewType(3);
-                    } else {
-                        xl4Var.setViewType(4);
-                    }
-                    xl4Var.setIsSingleCell(true);
-                    frameLayout = xl4Var;
-                }
-                return ow6.h(frameLayout, frameLayout, -1, -2);
-            }
-            h75Var = new tha(2, null, context);
-        } else {
-            h75Var = new h75(context, null);
-        }
-        frameLayout = h75Var;
-        return ow6.h(frameLayout, frameLayout, -1, -2);
+    public zh4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

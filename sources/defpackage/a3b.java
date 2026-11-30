@@ -1,10 +1,6 @@
 package defpackage;
+public interface a3b {
+    boolean a(Exception exc);
 
-import java.util.HashSet;
-public final class a3b {
-    public static final HashSet a = new HashSet();
-
-    public a3b() {
-        a.add(this);
-    }
+    boolean b(ia0 ia0Var);
 }

@@ -1,20 +1,28 @@
 package defpackage;
-public final class i85 extends yp {
-    public final db5 c;
+public final class i85 implements ukc {
+    public final ha5 a;
 
-    public i85(db5 db5Var) {
-        this.c = db5Var;
+    public i85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 
     @Override
-    public final int i(int i) {
-        int size = this.c.g4.e.size();
-        if (size > 1 && size != 2) {
-            if (size != 3 || i == 0 || i == 1) {
-                return 3;
-            }
-            return 6;
-        }
-        return 6;
+    public final void a(int i) {
+        ha5 ha5Var = this.a;
+        ha5Var.l1.E0.k(i);
+        e85 e85Var = ha5Var.t4;
+        e85Var.K = e85Var.M;
+        e85Var.L = e85Var.N;
+        e85Var.O = 0.0f;
+        e85Var.P = 1;
+        e85Var.invalidate();
+    }
+
+    @Override
+    public final void c(int i) {
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
     }
 }

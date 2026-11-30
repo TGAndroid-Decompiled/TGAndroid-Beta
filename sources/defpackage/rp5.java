@@ -1,37 +1,25 @@
 package defpackage;
+public final class rp5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rp5 extends if8 {
-    public final ArrayList a;
-    public final up5 b;
-
-    public rp5(up5 up5Var, ArrayList arrayList) {
-        this.b = up5Var;
-        this.a = arrayList;
+    public rp5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((lq6) this.a.get(0));
-    }
-
-    @Override
-    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        tp5 tp5Var = this.b.b;
-        if (tp5Var == null) {
-            return null;
-        }
-        return tp5Var.getCloseIntoObject();
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

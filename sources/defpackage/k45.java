@@ -1,21 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class k45 extends PasscodeActivity {
-    public final boolean[] X;
-    public final rfc Y;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+public final class k45 extends BiometricPrompt$AuthenticationCallback {
+    public final m45 a;
 
-    public k45(boolean[] zArr, rfc rfcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = rfcVar;
+    public k45(m45 m45Var) {
+        this.a = m45Var;
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.X[0]) {
-            this.Y.a("PASSCODE_FAILED");
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        m45 m45Var = this.a;
+        if (m45Var.f() && !m45Var.f) {
+            if (i != 10 && i != 5) {
+                m45Var.a();
+            } else {
+                m45Var.c("AUTH_CANCELED");
+            }
         }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
     }
 }

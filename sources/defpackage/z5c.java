@@ -1,4 +1,19 @@
 package defpackage;
-public interface z5c {
-    Object apply(Object obj);
+
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class z5c extends i6c {
+    public final in1 T1;
+
+    public z5c(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, in1 in1Var) {
+        super(activity, str, str2, null, inputPeer, i, false, richMessage);
+        this.T1 = in1Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.T1.run();
+    }
 }

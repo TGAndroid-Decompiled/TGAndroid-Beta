@@ -1,51 +1,79 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class a81 implements ofc {
-    public final b81 a;
-    public final Pair b;
-    public final Object c;
-    public final int d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.FrameLayout;
+public final class a81 extends FrameLayout {
+    public final byte a;
+    public int b;
+    public final ap7 c;
 
-    public a81(b81 b81Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = b81Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public a81(ap7 ap7Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.c = ap7Var;
+        this.b = -1;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        b81 b81Var = this.a;
-        b81Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (b81Var.d == null) {
-                b81Var.d = new HashMap();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            b81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (b81Var instanceof yd7) {
-                b81Var.h(pair.hashCode(), currentTimeMillis);
-            }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        ap7 ap7Var = this.c;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+                if (this.b != measuredWidth) {
+                    this.b = measuredWidth;
+                    ((l81) ap7Var).M.f();
+                    return;
+                }
+                return;
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                int i5 = i4 - i2;
+                int i6 = this.b;
+                if (i6 != -1 && Math.abs(i6 - i5) > gl.M(20.0f)) {
+                    yd2 yd2Var = (yd2) ap7Var;
+                    yd2Var.b.B0(yd2Var.W - 1);
+                }
+                this.b = i5;
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                Point point = gl.q;
+                int i7 = point.x + point.y;
+                int i8 = this.b;
+                if (i8 > 0 && i8 != i7) {
+                    setVisibility(8);
+                    pb5 pb5Var = (pb5) ap7Var;
+                    pb5Var.y = false;
+                    pb5Var.a();
+                }
+                this.b = i7;
+                return;
         }
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            b81Var.a(pair, obj5);
-            hm.c3(new lh((Object) b81Var, (Object) pair, obj5, true, (byte) 2));
-            return;
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 8) {
+                    this.b = -1;
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
-        if (obj2 != null) {
-            l.getClass();
-            b81Var.g(this.d, this.e, obj2);
-            b81Var.a(pair, obj2);
-        }
-        hm.c3(new lh((Object) b81Var, (Object) pair, obj2, true, (byte) 2));
+    }
+
+    public a81(l81 l81Var, Context context) {
+        super(context);
+        this.a = (byte) 0;
+        this.c = l81Var;
     }
 }

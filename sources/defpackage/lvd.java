@@ -1,7 +1,17 @@
 package defpackage;
-public final class lvd extends si7 implements dhb {
+public final class lvd implements us7 {
+    public static final lvd a = new Object();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
     @Override
-    public final da4[] a() {
-        return new da4[]{ew7.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

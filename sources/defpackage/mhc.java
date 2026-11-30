@@ -1,157 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class mhc extends TextureView implements TextureView.SurfaceTextureListener {
-    public mic a;
-    public vg4 b;
-    public final p89 c;
-    public int d;
-    public int e;
-    public yab f;
-    public lhc h;
-    public int n;
-    public int r;
-    public tm0 s;
+import android.util.Range;
+public final class mhc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public mhc(mic micVar, Context context) {
-        super(context);
-        this.c = new Object();
-        this.a = micVar;
-        setSurfaceTextureListener(this);
+    public mhc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        p89 p89Var = this.c;
-        p89Var.a = f;
-        p89Var.b = f2;
-        p89Var.c = f3;
-        p89Var.d = f4;
-    }
-
-    public Bitmap getUiBlurBitmap() {
-        ym0 ym0Var;
-        vg4 vg4Var = this.b;
-        if (vg4Var == null || (ym0Var = vg4Var.J) == null) {
-            return null;
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
         }
-        synchronized (ym0Var.n) {
-            if (!ym0Var.q) {
-                return null;
-            }
-            return ym0Var.p;
+        yye.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
         }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b == null && surfaceTexture != null && this.a != null) {
-            vg4 vg4Var = new vg4(surfaceTexture, new lrb(this, (byte) 12), this.f, this.s, i, i2);
-            this.b = vg4Var;
-            vg4Var.f(this.n, this.r);
-            vg4 vg4Var2 = this.b;
-            tm0 tm0Var = this.s;
-            ym0 ym0Var = vg4Var2.J;
-            if (ym0Var != null) {
-                tm0 tm0Var2 = ym0Var.t;
-                if (tm0Var2 != null && tm0Var2.m != null) {
-                    tm0Var2.m = null;
-                }
-                ym0Var.t = tm0Var;
-                if (tm0Var != null && tm0Var.m != ym0Var) {
-                    tm0Var.m = ym0Var;
-                    tm0Var.d();
-                }
-            }
-            int i4 = this.d;
-            if (i4 != 0 && (i3 = this.e) != 0) {
-                vg4 vg4Var3 = this.b;
-                vg4Var3.getClass();
-                vg4Var3.postRunnable(new sg4(vg4Var3, i4, i3, (byte) 0));
-            }
-            this.b.b(true, true, false);
-            lhc lhcVar = this.h;
-            if (lhcVar != null) {
-                lhcVar.a(this.b);
+        yye.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
             }
         }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        vg4 vg4Var = this.b;
-        if (vg4Var != null) {
-            vg4Var.postRunnable(new tg4(vg4Var, (byte) 0));
-            this.b = null;
-            return true;
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        vg4 vg4Var = this.b;
-        if (vg4Var != null) {
-            vg4Var.postRunnable(new sg4(vg4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new l0c(this, (byte) 15));
-        }
-    }
-
-    public void setDelegate(lhc lhcVar) {
-        this.h = lhcVar;
-        vg4 vg4Var = this.b;
-        if (vg4Var != null) {
-            if (lhcVar == null) {
-                vg4Var.c(null);
-            } else {
-                lhcVar.a(vg4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(yab yabVar) {
-        this.f = yabVar;
-        vg4 vg4Var = this.b;
-        if (vg4Var != null) {
-            vg4Var.postRunnable(new vf4(vg4Var, yabVar, (byte) 2));
-        }
-    }
-
-    @Override
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        vg4 vg4Var = this.b;
-        if (vg4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            ym0 ym0Var = vg4Var.J;
-            if (ym0Var != null) {
-                Matrix matrix2 = ym0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                ym0Var.c(matrix2);
-                vg4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        yye.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

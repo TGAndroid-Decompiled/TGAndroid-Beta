@@ -1,11 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class po {
-    public static final ThreadLocal f = new ThreadLocal();
-    public oz6 d;
-    public final poa a = new poa(0);
-    public final ArrayList b = new ArrayList();
-    public final p15 c = new p15(this);
-    public boolean e = false;
+import java.lang.ref.WeakReference;
+public abstract class po {
+    public static final int a = -100;
+    public static final rs b = new rs(0);
+    public static final Object c = new Object();
+
+    public static void b(bp bpVar) {
+        synchronized (c) {
+            rs rsVar = b;
+            rsVar.getClass();
+            ms msVar = new ms(rsVar);
+            while (msVar.hasNext()) {
+                po poVar = (po) ((WeakReference) msVar.next()).get();
+                if (poVar == bpVar || poVar == null) {
+                    msVar.remove();
+                }
+            }
+        }
+    }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

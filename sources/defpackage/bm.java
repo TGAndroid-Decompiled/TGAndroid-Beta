@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.graphics.Rect;
+import android.text.Layout;
 import android.view.View;
-public final class bm extends ClickableSpan {
-    public final boolean a;
-    public final int b;
-    public final wqb c;
-    public final Runnable d;
+import java.lang.ref.WeakReference;
+public final class bm implements dm {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public gm d;
+    public Rect e;
+    public vl f;
+    public uv3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public bm(boolean z, int i, wqb wqbVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = wqbVar;
-        this.d = runnable;
+    public bm(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.d.run();
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(hm.o());
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
+            return;
         }
-        textPaint.setColor(brb.v0(this.b, this.c));
+        if (this.b && view.getParent() != null) {
+            ((View) view.getParent()).invalidate();
+        } else {
+            view.invalidate();
+        }
     }
 }

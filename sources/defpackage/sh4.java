@@ -1,92 +1,157 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class sh4 extends na9 {
-    public final fi4 a;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class sh4 extends g99 {
+    public final Context r;
+    public final rh4 s = new rh4(this);
+    public final vh4 w;
 
-    public sh4(fi4 fi4Var) {
-        this.a = fi4Var;
+    public sh4(vh4 vh4Var, Context context) {
+        this.w = vh4Var;
+        this.r = context;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            hm.t1(this.a.L.getCurrentFocus());
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(l99 l99Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        vh4 vh4Var = this.w;
+        ArrayList arrayList = vh4Var.n;
+        int i2 = 1;
+        if (i >= arrayList.size()) {
+            return 1;
         }
+        int size = ((ArrayList) vh4Var.r.get(arrayList.get(i))).size();
+        if (i == 0) {
+            i2 = 0;
+        }
+        return size + i2;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        s67 s67Var;
-        fi4 fi4Var = this.a;
-        vh4 vh4Var = fi4Var.n0;
-        v66 v66Var = fi4Var.k0;
-        fn0 fn0Var = fi4Var.a;
-        zw3 zw3Var = fi4Var.o0;
-        if (recyclerView.getAdapter() != null && fi4Var.d != null) {
-            int K0 = v66Var.K0();
-            int M0 = v66Var.M0();
-            int abs = Math.abs(M0 - K0) + 1;
-            int b = recyclerView.getAdapter().b();
-            if (!fi4Var.N && abs > 0 && M0 >= b - 10 && !fi4Var.O) {
-                hm.c3(new zw3(this, (byte) 27));
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i < this.w.n.size()) {
+            if (i != 0 && i2 == 0) {
+                return 0;
             }
-            if (fi4Var.d == fi4Var.V) {
-                if (i2 != 0 && !fi4Var.f.isEmpty() && TextUtils.isEmpty(fi4Var.R)) {
-                    hm.r(zw3Var);
-                    hm.d3(zw3Var, 1650L);
-                    fn0Var.a(true, true);
-                }
-                xa9 L = recyclerView.L(K0);
-                if (L != null && L.f == 0) {
-                    View view = L.a;
-                    if (view instanceof ema) {
-                        ema emaVar = (ema) view;
-                        if (emaVar.e <= 0) {
-                            s67Var = null;
-                        } else {
-                            s67Var = emaVar.b[0];
-                        }
-                        if (s67Var != null) {
-                            int i3 = s67Var.k.date;
-                            vh4Var.getClass();
-                            String u = nd6.u(i3, false);
-                            if (!TextUtils.equals(vh4Var.c, u)) {
-                                vh4Var.c = u;
-                                vh4Var.a.t(u, true, true);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final int R() {
+        vh4 vh4Var = this.w;
+        ArrayList arrayList = vh4Var.n;
+        int i = 0;
+        if (vh4Var.f.isEmpty() || (arrayList.isEmpty() && vh4Var.N)) {
+            return 0;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !vh4Var.O) {
+            i = 1;
+        }
+        return size + i;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        vh4 vh4Var = this.w;
+        ArrayList arrayList = vh4Var.n;
+        if (view == null) {
+            view = new m65(this.r, null);
+            view.setBackgroundColor(pqb.w0(null, pqb.e7, false) & (-218103809));
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            ((m65) view).setText(sc6.e0(((y57) ((ArrayList) vh4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, na9 na9Var) {
+        return true;
+    }
+
+    @Override
+    public final void W(int i, int i2, na9 na9Var) {
+        boolean z;
+        vh4 vh4Var = this.w;
+        ArrayList arrayList = vh4Var.n;
+        int i3 = na9Var.f;
+        View view = na9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) vh4Var.r.get((String) arrayList.get(i));
+            int i4 = na9Var.f;
+            boolean z2 = false;
+            if (i4 != 0) {
+                if (i4 == 1) {
+                    if (i != 0) {
+                        i2--;
                     }
+                    pha phaVar = (pha) view;
+                    y57 y57Var = (y57) arrayList2.get(i2);
+                    if (phaVar.getMessage() != null && phaVar.getMessage().e1() == y57Var.e1()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && vh4Var.N)) {
+                        z2 = true;
+                    }
+                    phaVar.E = z2;
+                    phaVar.e();
+                    phaVar.c0 = y57Var;
+                    phaVar.requestLayout();
+                    phaVar.getViewTreeObserver().addOnPreDrawListener(new x32(this, phaVar, y57Var, z, (byte) 4));
                     return;
                 }
                 return;
             }
-            View pinnedHeader = fi4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof h75) {
-                h75 h75Var = (h75) pinnedHeader;
-                CharSequence text = h75Var.getText();
-                if (!TextUtils.isEmpty(text) && h75Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(vh4Var.c, charSequence)) {
-                        vh4Var.c = charSequence;
-                        vh4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        hm.r(zw3Var);
-                        hm.d3(zw3Var, 1650L);
-                        fn0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            hm.r(zw3Var);
-            fn0Var.a(false, true);
+            ((m65) view).setText(sc6.e0(((y57) arrayList2.get(0)).k.date, false));
         }
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        m65 m65Var;
+        Context context = this.r;
+        if (i != 0) {
+            if (i != 1) {
+                pl4 pl4Var = new pl4(context, null);
+                pl4Var.setViewType(5);
+                pl4Var.setIsSingleCell(true);
+                m65Var = pl4Var;
+            } else {
+                pha phaVar = new pha(1, null, context);
+                phaVar.setDelegate(this.s);
+                m65Var = phaVar;
+            }
+        } else {
+            m65Var = new m65(context, null);
+        }
+        return uv6.h(m65Var, m65Var, -1, -2);
     }
 }

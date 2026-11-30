@@ -17,33 +17,33 @@ public final class h extends AnimatorListenerAdapter {
         if (animator.equals(chatActivityEnterView.i3)) {
             chatActivityEnterView.i3 = null;
         }
-        chatActivityEnterView.Z0();
+        chatActivityEnterView.Y0();
         float f = 1.0f;
         chatActivityEnterView.Z1.setAlpha(1.0f);
         chatActivityEnterView.Z1.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.D2;
-        if (lVar != null && rha.N < 3) {
+        if (lVar != null && kha.N < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
             chatActivityEnterView2.S4 = true;
             chatActivityEnterView2.T4 = System.currentTimeMillis();
         }
-        ty1 ty1Var = chatActivityEnterView.F0;
-        if (ty1Var != null) {
-            if (!chatActivityEnterView.k0()) {
+        wx1 wx1Var = chatActivityEnterView.F0;
+        if (wx1Var != null) {
+            if (!chatActivityEnterView.j0()) {
                 f = 0.0f;
             }
-            ty1Var.setAlpha(f);
+            wx1Var.setAlpha(f);
         }
         if (this.a) {
-            m89 m89Var = chatActivityEnterView.i1;
-            if (m89Var != null) {
-                m89Var.setVisibility(8);
+            f89 f89Var = chatActivityEnterView.i1;
+            if (f89Var != null) {
+                f89Var.setVisibility(8);
             }
-            sx1 sx1Var = chatActivityEnterView.f1;
-            if (sx1Var != null) {
-                sx1Var.setVisibility(8);
+            uw1 uw1Var = chatActivityEnterView.f1;
+            if (uw1Var != null) {
+                uw1Var.setVisibility(8);
             }
-            chatActivityEnterView.Z0();
+            chatActivityEnterView.Y0();
         }
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class sid {
-    public static final Object a = new Object();
+public final class sid extends s6d {
 }

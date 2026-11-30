@@ -1,390 +1,224 @@
 package defpackage;
 
-import android.content.Intent;
-import android.media.session.MediaSession;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
+import android.os.DeadObjectException;
 import android.os.Handler;
-import android.os.ResultReceiver;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.KeyEvent;
-import android.view.ViewConfiguration;
-import java.lang.ref.WeakReference;
-public abstract class az6 {
-    public final byte a;
-    public final Object b;
-    public boolean c;
-    public WeakReference d;
-    public final MediaSession.Callback e;
-    public Handler f;
+import android.os.Looper;
+import android.os.Message;
+import android.os.RemoteException;
+public final class az6 extends Handler {
+    public boolean a;
+    public boolean b;
+    public final cz6 c;
 
-    public az6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Object();
-                this.e = new zy6(this, (byte) 1);
-                this.d = new WeakReference(null);
-                return;
-            default:
-                this.b = new Object();
-                this.e = new zy6(this, (byte) 0);
-                this.d = new WeakReference(null);
-                return;
+    public az6(cz6 cz6Var, Looper looper) {
+        super(looper);
+        this.c = cz6Var;
+        this.a = true;
+        this.b = true;
+    }
+
+    public final void a(boolean z, boolean z2) {
+        boolean z3;
+        boolean z4 = false;
+        if (this.a && z) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.a = z3;
+        if (this.b && z2) {
+            z4 = true;
+        }
+        this.b = z4;
+        if (!hasMessages(1)) {
+            sendEmptyMessage(1);
         }
     }
 
-    private boolean j(Intent intent) {
-        dz6 dz6Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        long j;
-        if (Build.VERSION.SDK_INT < 27) {
-            synchronized (this.b) {
-                dz6Var = (dz6) this.d.get();
-                d1Var = (d1) this.f;
-            }
-            if (dz6Var != null && d1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
-                o07 c = dz6Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    b(dz6Var, d1Var);
-                    return false;
-                } else if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        d1Var.removeMessages(1);
-                        this.c = false;
-                        di8 di8Var = dz6Var.g;
-                        if (di8Var == null) {
-                            j = 0;
-                        } else {
-                            j = di8Var.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
-                        return true;
-                    }
-                    this.c = true;
-                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    return true;
-                } else {
-                    b(dz6Var, d1Var);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public void A(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void G(long j) {
-        byte b = this.a;
-    }
-
-    public void M(int i) {
-        byte b = this.a;
-    }
-
-    public void P(int i) {
-        byte b = this.a;
-    }
-
-    public void S() {
-        byte b = this.a;
-    }
-
-    public void V() {
-        byte b = this.a;
-    }
-
-    public void Y(long j) {
-        byte b = this.a;
-    }
-
-    public final void a(bz6 bz6Var, Handler handler) {
-        long j;
+    @Override
+    public final void handleMessage(Message message) {
+        cz6 cz6Var;
         boolean z;
+        op5 op5Var;
+        ps psVar;
+        int i;
+        by6 by6Var;
         boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            PlaybackStateCompat playbackStateCompat = bz6Var.f;
-            if (playbackStateCompat == null) {
-                j = 0;
-            } else {
-                j = playbackStateCompat.e;
-            }
-            if (playbackStateCompat != null && playbackStateCompat.a == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((j & 514) != 0) {
-                z3 = true;
-            }
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
-            }
-        }
-    }
-
-    public final void b(dz6 dz6Var, Handler handler) {
-        long j;
-        boolean z;
-        boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            di8 di8Var = dz6Var.g;
-            if (di8Var == null) {
-                j = 0;
-            } else {
-                j = di8Var.e;
-            }
-            if (di8Var != null && di8Var.a == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((j & 514) != 0) {
-                z3 = true;
-            }
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
-            }
-        }
-    }
-
-    public final void c0(bz6 bz6Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(bz6Var);
-            d1 d1Var = (d1) this.f;
-            d1 d1Var2 = null;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            if (handler != null) {
-                d1Var2 = new d1(this, handler.getLooper(), (byte) 12);
-            }
-            this.f = d1Var2;
-        }
-    }
-
-    public final void d0(dz6 dz6Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(dz6Var);
-            d1 d1Var = (d1) this.f;
-            if (d1Var != null) {
-                d1Var.removeCallbacksAndMessages(null);
-            }
-            this.f = new d1(this, handler.getLooper(), (byte) 11);
-        }
-    }
-
-    public boolean i(Intent intent) {
-        bz6 bz6Var;
-        d1 d1Var;
-        KeyEvent keyEvent;
-        long j;
-        switch (this.a) {
-            case 0:
-                return j(intent);
-            default:
-                if (Build.VERSION.SDK_INT >= 27) {
-                    return false;
-                }
-                synchronized (this.b) {
-                    bz6Var = (bz6) this.d.get();
-                    d1Var = (d1) this.f;
-                }
-                if (bz6Var == null || d1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
-                    return false;
-                }
-                p07 c = bz6Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    a(bz6Var, d1Var);
-                    return false;
-                }
-                if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        d1Var.removeMessages(1);
-                        this.c = false;
-                        PlaybackStateCompat playbackStateCompat = bz6Var.f;
-                        if (playbackStateCompat == null) {
-                            j = 0;
-                        } else {
-                            j = playbackStateCompat.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
+        w4c w4cVar;
+        boolean z3;
+        int i2;
+        bi8 bi8Var;
+        qub qubVar;
+        w4c w4cVar2;
+        cz6 cz6Var2 = this.c;
+        w07 w07Var = cz6Var2.g;
+        boolean z4 = true;
+        if (message.what == 1) {
+            mi8 mi8Var = cz6Var2.s;
+            cz6Var2.t();
+            qub T0 = cz6Var2.t.T0();
+            cz6Var2.t();
+            mi8 c = mi8Var.c(T0, cz6Var2.t.R0(), cz6Var2.s.k);
+            cz6Var2.s = c;
+            boolean z5 = this.a;
+            boolean z6 = this.b;
+            mi8 b0 = w07Var.b0(c);
+            vy6 vy6Var = w07Var.b;
+            mi8 a0 = w07Var.a0(b0);
+            w4c w4cVar3 = a0.F;
+            qub qubVar2 = a0.j;
+            op5 L = vy6Var.L();
+            ps psVar2 = (ps) vy6Var.c;
+            int i3 = 0;
+            while (i3 < L.size()) {
+                by6 by6Var2 = (by6) L.get(i3);
+                try {
+                    if (!vy6Var.Y(by6Var2)) {
+                        cz6Var = cz6Var2;
+                        z = z5;
+                        op5Var = L;
+                        psVar = psVar2;
+                        i = i3;
                     } else {
-                        this.c = true;
-                        d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                        vy6Var.D0();
+                        dt2 dt2Var = (dt2) psVar2.get(by6Var2);
+                        dt2Var.getClass();
+                        qub qubVar3 = dt2Var.h;
+                        vy6Var.D0();
+                        dt2 dt2Var2 = (dt2) psVar2.get(by6Var2);
+                        dt2Var2.getClass();
+                        w4c w4cVar4 = dt2Var2.i;
+                        if (z5 && qubVar2.equals(qubVar3)) {
+                            z2 = z4;
+                        } else {
+                            z2 = false;
+                        }
+                        if (z6 && w4cVar3.equals(w4cVar4)) {
+                            w4cVar = w4cVar4;
+                            z3 = z4;
+                        } else {
+                            w4cVar = w4cVar4;
+                            z3 = false;
+                        }
+                        wy0 Q = vy6Var.Q(by6Var2);
+                        if (Q != null) {
+                            i2 = Q.d();
+                        } else if (!cz6Var2.g(by6Var2)) {
+                            break;
+                        } else {
+                            i2 = 0;
+                        }
+                        vy6Var.D0();
+                        dt2 dt2Var3 = (dt2) psVar2.get(by6Var2);
+                        vy6Var.D0();
+                        dt2 dt2Var4 = (dt2) psVar2.get(by6Var2);
+                        vy6Var.D0();
+                        dt2 dt2Var5 = (dt2) psVar2.get(by6Var2);
+                        if (dt2Var5 != null) {
+                            bi8Var = dt2Var5.e;
+                        } else {
+                            bi8Var = null;
+                        }
+                        cz6Var2.t();
+                        bi8 a = lwe.a(bi8Var, cz6Var2.t.q());
+                        op5Var = L;
+                        try {
+                            ay6 ay6Var = by6Var2.e;
+                            ay6Var.getClass();
+                            z = z5;
+                            by6Var = by6Var2;
+                            boolean z7 = z2;
+                            cz6Var = cz6Var2;
+                            psVar = psVar2;
+                            int i4 = i2;
+                            i = i3;
+                            try {
+                                ay6Var.h(i4, a0, a, z7, z3);
+                                if (z7) {
+                                    qubVar = qubVar3;
+                                } else {
+                                    qubVar = qubVar2;
+                                }
+                                if (z3) {
+                                    w4cVar2 = w4cVar;
+                                } else {
+                                    w4cVar2 = w4cVar3;
+                                }
+                                vy6Var.D0();
+                                dt2 dt2Var6 = (dt2) psVar.get(by6Var);
+                                if (dt2Var6 != null) {
+                                    dt2Var6.h = qubVar;
+                                    dt2Var6.i = w4cVar2;
+                                }
+                            } catch (DeadObjectException unused) {
+                                w07Var.b.k0(by6Var);
+                                i3 = i + 1;
+                                z5 = z;
+                                psVar2 = psVar;
+                                L = op5Var;
+                                cz6Var2 = cz6Var;
+                                z4 = true;
+                            } catch (RemoteException e) {
+                                e = e;
+                                bid.g("MediaSessionImpl", "Exception in " + by6Var, e);
+                                i3 = i + 1;
+                                z5 = z;
+                                psVar2 = psVar;
+                                L = op5Var;
+                                cz6Var2 = cz6Var;
+                                z4 = true;
+                            }
+                        } catch (DeadObjectException unused2) {
+                            cz6Var = cz6Var2;
+                            z = z5;
+                            psVar = psVar2;
+                            i = i3;
+                            by6Var = by6Var2;
+                            w07Var.b.k0(by6Var);
+                            i3 = i + 1;
+                            z5 = z;
+                            psVar2 = psVar;
+                            L = op5Var;
+                            cz6Var2 = cz6Var;
+                            z4 = true;
+                        } catch (RemoteException e2) {
+                            e = e2;
+                            cz6Var = cz6Var2;
+                            z = z5;
+                            psVar = psVar2;
+                            i = i3;
+                            by6Var = by6Var2;
+                            bid.g("MediaSessionImpl", "Exception in " + by6Var, e);
+                            i3 = i + 1;
+                            z5 = z;
+                            psVar2 = psVar;
+                            L = op5Var;
+                            cz6Var2 = cz6Var;
+                            z4 = true;
+                        }
                     }
-                } else {
-                    a(bz6Var, d1Var);
+                } catch (DeadObjectException unused3) {
+                    cz6Var = cz6Var2;
+                    z = z5;
+                    op5Var = L;
+                } catch (RemoteException e3) {
+                    e = e3;
+                    cz6Var = cz6Var2;
+                    z = z5;
+                    op5Var = L;
                 }
-                return true;
+                i3 = i + 1;
+                z5 = z;
+                psVar2 = psVar;
+                L = op5Var;
+                cz6Var2 = cz6Var;
+                z4 = true;
+            }
+            boolean z8 = z4;
+            this.a = z8;
+            this.b = z8;
+            return;
         }
-    }
-
-    public void k() {
-        byte b = this.a;
-    }
-
-    public void n() {
-        byte b = this.a;
-    }
-
-    public void q(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void x(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private void T() {
-    }
-
-    private void U() {
-    }
-
-    private void W() {
-    }
-
-    private void X() {
-    }
-
-    private void l() {
-    }
-
-    private void m() {
-    }
-
-    private void o() {
-    }
-
-    private void p() {
-    }
-
-    public void F() {
-    }
-
-    public void b0() {
-    }
-
-    public void h() {
-    }
-
-    public void w() {
-    }
-
-    private void H(long j) {
-    }
-
-    private void I(long j) {
-    }
-
-    private void N(int i) {
-    }
-
-    private void O(int i) {
-    }
-
-    private void Q(int i) {
-    }
-
-    private void R(int i) {
-    }
-
-    private void Z(long j) {
-    }
-
-    private void a0(long j) {
-    }
-
-    public void E(lu6 lu6Var) {
-    }
-
-    public void J(float f) {
-    }
-
-    public void K(j59 j59Var) {
-    }
-
-    public void L(j59 j59Var) {
-    }
-
-    public void c(lu6 lu6Var) {
-    }
-
-    public void f(String str) {
-    }
-
-    public void t(String str) {
-    }
-
-    private void B(String str, Bundle bundle) {
-    }
-
-    private void C(String str, Bundle bundle) {
-    }
-
-    private void r(String str, Bundle bundle) {
-    }
-
-    private void s(String str, Bundle bundle) {
-    }
-
-    private void y(String str, Bundle bundle) {
-    }
-
-    private void z(String str, Bundle bundle) {
-    }
-
-    public void D(Uri uri, Bundle bundle) {
-    }
-
-    public void d(lu6 lu6Var, int i) {
-    }
-
-    public void g(String str, Bundle bundle) {
-    }
-
-    public void u(String str, Bundle bundle) {
-    }
-
-    public void v(Uri uri, Bundle bundle) {
-    }
-
-    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
+        m6d.e(message.what, "Invalid message what=");
     }
 }

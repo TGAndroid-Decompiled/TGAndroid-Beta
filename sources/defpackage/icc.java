@@ -1,8 +1,20 @@
 package defpackage;
-public final class icc {
-    public static final icc a = new Object();
+
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class icc extends tf0 {
+    public ByteBuffer d;
+
+    static {
+        Logger.getLogger(icc.class.getName());
+    }
+
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
 
     public final String toString() {
-        return "kotlin.Unit";
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

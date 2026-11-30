@@ -1,43 +1,48 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class b59 extends i61 {
-    public final long d;
-
-    public b59(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+import android.media.Rating;
+public abstract class b59 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public final long e() {
-        return this.d - this.b;
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = this.d;
-        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
-            return -1;
-        }
-        return super.read(bArr, i, i2);
+    public static float c(Rating rating) {
+        return rating.getStarRating();
     }
 
-    @Override
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = this.d;
-        if (j2 + j > j3) {
-            j = (int) (j3 - j2);
-        }
-        return super.skip(j);
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
     }
 
-    @Override
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

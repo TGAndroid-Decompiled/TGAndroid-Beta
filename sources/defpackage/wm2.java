@@ -2,176 +2,126 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class wm2 extends FrameLayout implements tqb {
-    public final wqb a;
-    public final df0 b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public Drawable h;
-    public ShapeDrawable n;
-    public int r;
+public final class wm2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public byte c;
+    public int d;
+    public final bn2 e;
 
-    public wm2(Context context, wqb wqbVar) {
+    public wm2(bn2 bn2Var, Context context) {
         super(context);
-        this.a = wqbVar;
-        setWillNotDraw(false);
-        df0 df0Var = new df0(context);
-        this.b = df0Var;
-        df0Var.setRoundRadius(hm.L(8.0f));
-        addView(df0Var, dve.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        addView(linearLayout, dve.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(16);
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(hm.n1("fonts/rmedium.ttf"));
-        linearLayout.addView(textView, dve.o(-1, 20));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setIncludeFontPadding(false);
-        textView2.setGravity(16);
-        textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, dve.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
-        updateColors();
+        this.e = bn2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
     }
 
-    public static String b(TL_wallet.nftItem nftitem, String str) {
-        ArrayList<TL_wallet.nftAttribute> arrayList = nftitem.attributes;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_wallet.nftAttribute nftattribute = arrayList.get(i);
-            i++;
-            TL_wallet.nftAttribute nftattribute2 = nftattribute;
-            if (TextUtils.equals(nftattribute2.trait_type, str)) {
-                return nftattribute2.value;
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        bn2 bn2Var = this.e;
+        if (b != 1) {
+            int i = bn2Var.p1;
+            if (b != 2) {
+                argb = Color.argb(255, 0, Color.green(i), Color.blue(bn2Var.p1));
+                argb2 = Color.argb(255, 255, Color.green(bn2Var.p1), Color.blue(bn2Var.p1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(bn2Var.p1), 0);
+                argb2 = Color.argb(255, Color.red(bn2Var.p1), Color.green(bn2Var.p1), 255);
             }
+        } else {
+            argb = Color.argb(255, Color.red(bn2Var.p1), 0, Color.blue(bn2Var.p1));
+            argb2 = Color.argb(255, Color.red(bn2Var.p1), 255, Color.blue(bn2Var.p1));
         }
-        return null;
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    public static ep5 c(TL_wallet.nftItem nftitem, boolean z) {
-        TLRPC.WebDocument webDocument;
-        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
-            webDocument = nftitem.image_small;
-        }
-        if (webDocument == null) {
-            return null;
-        }
-        return ep5.p(r0d.c(webDocument));
-    }
-
-    public void setGrid(boolean z) {
-        FrameLayout.LayoutParams d;
-        float f;
-        int i;
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            d = dve.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+    public final void b(float f) {
+        int argb;
+        float M = gl.M(6.0f);
+        float a = bwe.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        bn2 bn2Var = this.e;
+        if (b != 1) {
+            int i = bn2Var.p1;
+            if (b != 2) {
+                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(bn2Var.p1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(bn2Var.p1), (int) (a * 255.0f));
+            }
         } else {
-            d = dve.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+            argb = Color.argb(255, Color.red(bn2Var.p1), (int) (a * 255.0f), Color.blue(bn2Var.p1));
         }
-        df0 df0Var = this.b;
-        df0Var.setLayoutParams(d);
-        if (z) {
-            f = 11.0f;
-        } else {
-            f = 8.0f;
-        }
-        df0Var.setRoundRadius(hm.L(f));
-        View view = (View) this.c.getParent();
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
-        }
-        view.setVisibility(i);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.z6));
+        bn2Var.F0(en2.o(argb, Color.alpha(bn2Var.p1)), 4);
+        invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        int v0;
+        int green;
         super.onDraw(canvas);
-        if (this.h != null && this.n != null && (v0 = brb.v0(brb.y6, this.a)) != this.r) {
-            this.r = v0;
-            this.h.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            brb.A1(brb.p1(0.1f, v0), this.n);
-            df0 df0Var = this.b;
-            if (df0Var != null) {
-                df0Var.invalidate();
-            }
-        }
-        if (this.e) {
-            if (nd6.a0) {
-                L = 0.0f;
+        float height = getHeight() / 2.0f;
+        float M = gl.M(6.0f);
+        RectF rectF = gl.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), this.a);
+        byte b = this.c;
+        bn2 bn2Var = this.e;
+        if (b != 1) {
+            int i = bn2Var.p1;
+            if (b != 2) {
+                green = Color.red(i);
             } else {
-                L = hm.L(71.0f);
+                green = Color.blue(i);
             }
-            float f = L;
-            float height = getHeight() - 1;
-            int width = getWidth();
-            if (nd6.a0) {
-                i = hm.L(71.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, height, width - i, getHeight(), brb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.f) {
-            f = 112.0f;
         } else {
-            f = 58.0f;
+            green = Color.green(bn2Var.p1);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(hm.L(f), 1073741824));
+        float f = green / 255.0f;
+        float M2 = gl.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        cx7.D1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override
-    public final void updateColors() {
-        setBackgroundColor(0);
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        this.c.setTextColor(brb.v0(i, wqbVar));
-        this.d.setTextColor(brb.v0(brb.z6, wqbVar));
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                }
+            } else {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

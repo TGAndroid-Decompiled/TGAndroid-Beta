@@ -4,13 +4,13 @@ import android.content.Context;
 import android.widget.FrameLayout;
 public final class o5 extends FrameLayout {
     public static final int c = 0;
-    public final wqb a;
+    public final kqb a;
     public final int b;
 
-    public o5(int i, wqb wqbVar, Context context) {
+    public o5(int i, kqb kqbVar, Context context) {
         super(context);
         this.b = i;
-        this.a = wqbVar;
-        setPadding(hm.L(18.0f), hm.L(9.0f), hm.L(18.0f), hm.L(9.0f));
+        this.a = kqbVar;
+        setPadding(gl.M(18.0f), gl.M(9.0f), gl.M(18.0f), gl.M(9.0f));
     }
 }

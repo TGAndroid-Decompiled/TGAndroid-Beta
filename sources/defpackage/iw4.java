@@ -1,16 +1,16 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface iw4 {
-    void D();
+import java.util.ArrayList;
+public final class iw4 {
+    public final long a;
+    public hw4 b;
+    public ArrayList c;
+    public df2 d;
+    public boolean e;
+    public boolean f;
+    public ArrayList g;
 
-    boolean onDown(MotionEvent motionEvent);
-
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    void onLongPress(MotionEvent motionEvent);
-
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    public iw4(long j) {
+        this.a = j;
+    }
 }

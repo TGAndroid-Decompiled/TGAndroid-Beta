@@ -1,46 +1,45 @@
 package defpackage;
 
+import android.accounts.Account;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 public final class ide extends c4 {
-    public static final Parcelable.Creator<ide> CREATOR = new q6e((byte) 5);
-    public final int a;
+    public static final Parcelable.Creator<ide> CREATOR = new d6e((byte) 19);
+    public final tze[] a;
     public final String b;
-    public final byte[] c;
-    public final String d;
+    public final boolean c;
+    public final Account d;
 
-    public ide(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
+    public ide(tze[] tzeVarArr, String str, boolean z, Account account) {
+        this.a = tzeVarArr;
         this.b = str;
-        this.c = bArr;
-        this.d = str2;
+        this.c = z;
+        this.d = account;
     }
 
-    public final String toString() {
-        Object valueOf;
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ide) {
+            ide ideVar = (ide) obj;
+            if (txe.a(this.b, ideVar.b) && txe.a(Boolean.valueOf(this.c), Boolean.valueOf(ideVar.c)) && txe.a(this.d, ideVar.d) && Arrays.equals(this.a, ideVar.a)) {
+                return true;
+            }
         }
-        String obj = valueOf.toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return b10.k(sb, obj, "]");
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.l(parcel, 3, this.b);
-        m1f.c(parcel, 4, this.c);
-        m1f.l(parcel, 5, this.d);
-        m1f.s(parcel, r);
+        int r = a1f.r(parcel, 20293);
+        a1f.o(parcel, 1, this.a, i);
+        a1f.l(parcel, 2, this.b);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        a1f.k(parcel, 4, this.d, i);
+        a1f.s(parcel, r);
     }
 }

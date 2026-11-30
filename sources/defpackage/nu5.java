@@ -1,23 +1,22 @@
 package defpackage;
+public final class nu5 extends jw5 {
+    public static final long f = ex.a.objectFieldOffset(nu5.class.getDeclaredField("_invoked$volatile"));
+    private volatile int _invoked$volatile = 0;
+    public final rs4 e;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.ui.ActionBar.e;
-public final class nu5 extends g76 {
-    public final ru5 N;
-
-    public nu5(ru5 ru5Var, Context context, e eVar, my0 my0Var, boolean z) {
-        super(context, eVar, my0Var, false, z);
-        this.N = ru5Var;
+    public nu5(rs4 rs4Var) {
+        this.e = rs4Var;
     }
 
     @Override
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        wu5 wu5Var = this.N.c;
-        dy0 dy0Var = wu5Var.c;
-        int i = wu5.h2;
-        v31 Q = new d41(dy0Var, wu5Var.J0).Q(2131624029, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        if (ex.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

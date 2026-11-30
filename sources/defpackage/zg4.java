@@ -1,53 +1,58 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class zg4 implements j99, k99 {
-    public final kh4 a;
+public final class zg4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final float b;
+    public final int c;
+    public final View d;
 
-    public zg4(kh4 kh4Var) {
-        this.a = kh4Var;
+    public zg4(p2b p2bVar, float f, int i) {
+        this.a = (byte) 1;
+        this.d = p2bVar;
+        this.b = f;
+        this.c = i;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        kh4 kh4Var = this.a;
-        if (kh4Var.K.b() && !kh4Var.n && kh4Var.K.f((ih4) view)) {
-            kh4Var.G.g1(true);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        fh4 fh4Var;
-        kh4 kh4Var = this.a;
-        if (kh4Var.K.b()) {
-            ih4 ih4Var = (ih4) view;
-            if (kh4Var.n) {
-                if (i != 0) {
-                    int L = hm.L(6.0f);
-                    RectF rectF = ih4Var.f;
-                    float f3 = L;
-                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
-                        kh4Var.K.j(ih4Var.b.a);
-                    }
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        float f2 = this.b;
+        int i = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ah4 ah4Var = (ah4) view;
+                if (i == 5) {
+                    f = 0.0f;
+                } else {
+                    f = -f2;
                 }
-            } else if (i == kh4Var.L && (fh4Var = kh4Var.K) != null) {
-                fh4Var.e();
-            } else {
-                kh4Var.i(ih4Var.b, i);
-            }
+                ah4Var.b(f, i + 1);
+                ah4Var.E = 0.0f;
+                ah4Var.invalidate();
+                return;
+            case 1:
+                p2b p2bVar = (p2b) view;
+                p2bVar.d0 = f2;
+                if (p2bVar.getValue() != i) {
+                    p2bVar.e(p2bVar.getValue());
+                }
+                p2bVar.invalidate();
+                return;
+            default:
+                ((a0d) view).c(i, f2, false);
+                return;
         }
     }
 
-    @Override
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override
-    public final void r(View view, float f, float f2) {
+    public zg4(View view, int i, float f, byte b) {
+        this.a = b;
+        this.d = view;
+        this.c = i;
+        this.b = f;
     }
 }

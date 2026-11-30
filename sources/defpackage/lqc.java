@@ -1,25 +1,11 @@
 package defpackage;
+public final class lqc {
+    public String a;
+    public long b;
+    public long c = -1;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class lqc extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(oqc.L3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                return;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(zqc.Z1);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                return;
-        }
+    public lqc(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

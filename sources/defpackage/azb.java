@@ -1,40 +1,35 @@
 package defpackage;
-public enum azb extends szb {
+public enum azb extends izb {
     public azb() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nxb nxbVar = szb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            cxbVar.m(this);
-                            cxbVar.c = szb.D0;
-                            return;
-                        }
-                        cxbVar.l(this);
-                        cxbVar.j();
-                        cxbVar.c = nxbVar;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        jwb jwbVar = swbVar.m;
+        char d = kk1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                dxb dxbVar = izb.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        jwbVar.g.append(d);
                         return;
                     }
-                    cxbVar.m(this);
-                    cxbVar.j();
-                    cxbVar.c = nxbVar;
+                    swbVar.l(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
-                cxbVar.m(this);
-                cxbVar.c = szb.v0;
+                swbVar.m(this);
+                swbVar.j();
+                swbVar.c = dxbVar;
                 return;
             }
-            cxbVar.m(this);
-            cxbVar.c = szb.u0;
+            swbVar.c = izb.C0;
             return;
         }
-        cxbVar.c = szb.t0;
+        swbVar.m(this);
+        jwbVar.g.append((char) 65533);
     }
 }

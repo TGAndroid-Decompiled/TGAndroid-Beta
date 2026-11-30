@@ -1,49 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 public final class loc implements RequestDelegate {
     public final byte a;
-    public final VoIPService b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public loc(VoIPService voIPService, byte b) {
+    public loc(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                return;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                return;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                return;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                return;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                return;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                return;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (ioc) obj, tLObject, tL_error);
                 return;
             default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                gl.d3(new qx4((Object) ((ha5) obj3), (Object) ((hd) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
                 return;
         }
     }

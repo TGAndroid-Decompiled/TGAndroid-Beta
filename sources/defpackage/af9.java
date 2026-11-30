@@ -1,220 +1,201 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class af9 implements kfc {
-    public final byte a;
-    public final hg9 b;
-    public final String[] c;
-    public final ArrayList d;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
+public final class af9 extends FrameLayout implements ap7, tna {
+    public final int a;
+    public final LinearLayout b;
+    public final hn c;
+    public final hn d;
+    public final fn2[] e;
+    public final fn2[] f;
+    public SpannableString h;
+    public gfc n;
+    public long r;
+    public long s;
+    public long w;
+    public boolean x;
 
-    public af9(hg9 hg9Var, String[] strArr, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = hg9Var;
-        this.c = strArr;
-        this.d = arrayList;
+    public af9(int i, kqb kqbVar, Context context) {
+        super(context);
+        this.e = new fn2[1];
+        this.f = new fn2[1];
+        this.r = -1L;
+        this.a = i;
+        int M = gl.M(6.0f);
+        setPadding(M, M, M, M);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(21);
+        linearLayout.setPadding(gl.M(13.0f), 0, gl.M(14.0f), 0);
+        addView(linearLayout, que.c(-1.0f, -2));
+        hn a = a(context, kqbVar);
+        this.c = a;
+        linearLayout.addView(a, que.r(-2, 18, 5));
+        hn a2 = a(context, kqbVar);
+        this.d = a2;
+        linearLayout.addView(a2, que.r(-2, 18, 5));
+        c(false);
+    }
+
+    public static hn a(Context context, kqb kqbVar) {
+        hn hnVar = new hn(context, false, true, false);
+        hnVar.n = true;
+        hnVar.setTypeface(gl.o());
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(5);
+        nrb.U(hnVar, pqb.G6, kqbVar);
+        return hnVar;
+    }
+
+    public final void b(gv5 gv5Var, gfc gfcVar, Runnable runnable) {
+        long j = this.s + this.w;
+        jn0 jn0Var = new jn0(gfcVar, (byte) 12);
+        v19 v19Var = new v19(this, gfcVar, (byte) 19);
+        if (this.r > 0 && j > 0) {
+            String M0 = sc6.M0(2131750240, null);
+            String E = sc6.E(this.r, ' ');
+            int i = pqb.F8;
+            int i2 = pqb.E8;
+            gv5Var.a(2131232737, null, M0, E, i, i2, jn0Var);
+            gv5Var.a(2131231836, null, sc6.M0(2131750241, null), nj.j(j, oj.b).o(2).d(), i, i2, v19Var);
+            runnable.run();
+        } else if (j > 0) {
+            v19Var.run();
+        } else {
+            jn0Var.run();
+        }
+    }
+
+    public final void c(boolean z) {
+        wza wzaVar;
+        nj njVar;
+        boolean z2;
+        boolean z3;
+        int i = this.a;
+        wza v = wza.v(i, false);
+        wza v2 = wza.v(i, true);
+        long j = v.m().amount;
+        nj p = v2.p();
+        long j2 = 0;
+        if (w25.c(i)) {
+            wzaVar = v2;
+            njVar = nj.j(Math.max(0L, c.C(i).z()) + p.b, oj.b);
+        } else {
+            wzaVar = v2;
+            njVar = p;
+        }
+        boolean z4 = v.e;
+        hn hnVar = this.d;
+        hn hnVar2 = this.c;
+        if (z4 && wzaVar.e) {
+            this.s = Math.max(0L, p.b);
+            if (w25.c(i)) {
+                j2 = Math.max(0L, c.C(i).z());
+            }
+            this.w = j2;
+            hnVar2.c(b2b.a1(false, "⭐️".concat(sc6.E(j, ' ')), 0.7f, this.e), z, true);
+            if (njVar.l()) {
+                hnVar.setVisibility(8);
+            } else {
+                hnVar.setVisibility(0);
+                String concat = "⭐️".concat(njVar.o(2).d());
+                fn2[] fn2VarArr = this.f;
+                hnVar.c(b2b.a1(true, concat, 0.7f, fn2VarArr), z, true);
+                fn2 fn2Var = fn2VarArr[0];
+                if (fn2Var != null) {
+                    fn2Var.a(pqb.Zl);
+                }
+            }
+            this.r = j;
+            return;
+        }
+        if (this.h == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.h = spannableString;
+            z2 = false;
+            z3 = true;
+            spannableString.setSpan(new cc6(gl.M(48.0f), hnVar2), 0, 1, 33);
+        } else {
+            z2 = false;
+            z3 = true;
+        }
+        hnVar2.c(this.h, z2, z3);
+        hnVar.setVisibility(8);
+        this.r = -1L;
+        this.w = 0L;
+        this.s = 0L;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        int intValue;
-        int intValue2;
-        String lowerCase;
-        String str;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != ep7.A3 && i != ep7.d4) {
+            return;
+        }
+        c(true);
+    }
+
+    public View getContent() {
+        return this.b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c(false);
+        int i = this.a;
+        ep7.f(i).a(this, ep7.A3);
+        ep7.f(i).a(this, ep7.d4);
+        if (w25.c(i) && c.C(i).x() == null) {
+            c.C(i).J();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        ep7.f(i).n(this, ep7.A3);
+        ep7.f(i).n(this, ep7.d4);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        gfc gfcVar = this.n;
+        if (gfcVar != null && i != i3) {
+            gfcVar.a(Integer.valueOf(i));
+        }
+    }
+
+    public void setOnWidthChanged(gfc gfcVar) {
+        this.n = gfcVar;
+    }
+
+    public void setSearchCloseMorph(float f) {
         boolean z;
-        String str2;
-        int i;
-        byte b = this.a;
-        boolean z2 = false;
-        String str3 = " ";
-        ArrayList arrayList = this.d;
-        String[] strArr = this.c;
-        hg9 hg9Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList2 = (ArrayList) obj;
-                ncc nccVar = (ncc) obj2;
-                hg9Var.getClass();
-                String lowerCase2 = strArr[0].toLowerCase();
-                String I3 = hm.I3(lowerCase2);
-                yf9 yf9Var = hg9Var.e;
-                boolean isEmpty = yf9Var.l.isEmpty();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj3;
-                    boolean contains = yf9Var.l.contains(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
-                    boolean z3 = !contains;
-                    if (TextUtils.isEmpty(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(I3) || mk9.t(" ", lowerCase2, stargiftattributebackdrop.name.toLowerCase()) || stargiftattributebackdrop.name.toLowerCase().contains(" ".concat(I3))) {
-                        Integer num = (Integer) yf9Var.o.get(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
-                        if (num == null) {
-                            intValue = 0;
-                        } else {
-                            intValue = num.intValue();
-                        }
-                        int i3 = if9.b;
-                        ebc K = ebc.K(if9.class);
-                        K.H = stargiftattributebackdrop;
-                        K.m = lowerCase2;
-                        K.A = intValue;
-                        if (!TextUtils.isEmpty(lowerCase2)) {
-                            if (!isEmpty && !contains) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                        }
-                        K.L(z3);
-                        arrayList2.add(K);
-                    }
-                }
-                if (arrayList2.isEmpty()) {
-                    arrayList2.add(of9.i(nd6.M0(2131749931, null)));
-                    return;
-                }
-                return;
-            case 1:
-                ArrayList arrayList3 = (ArrayList) obj;
-                ncc nccVar2 = (ncc) obj2;
-                hg9Var.getClass();
-                String lowerCase3 = strArr[0].toLowerCase();
-                String I32 = hm.I3(lowerCase3);
-                yf9 yf9Var2 = hg9Var.e;
-                boolean isEmpty2 = yf9Var2.k.isEmpty();
-                int size2 = arrayList.size();
-                int i4 = 0;
-                while (i4 < size2) {
-                    Object obj4 = arrayList.get(i4);
-                    i4++;
-                    TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj4;
-                    boolean contains2 = yf9Var2.k.contains(Long.valueOf(stargiftattributemodel.document.id));
-                    boolean z4 = !contains2;
-                    if (TextUtils.isEmpty(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(I32) || mk9.t(" ", lowerCase3, stargiftattributemodel.name.toLowerCase()) || stargiftattributemodel.name.toLowerCase().contains(" ".concat(I32))) {
-                        Integer num2 = (Integer) yf9Var2.n.get(Long.valueOf(stargiftattributemodel.document.id));
-                        if (num2 == null) {
-                            intValue2 = 0;
-                        } else {
-                            intValue2 = num2.intValue();
-                        }
-                        int i5 = sf9.b;
-                        ebc K2 = ebc.K(sf9.class);
-                        K2.H = stargiftattributemodel;
-                        K2.m = lowerCase3;
-                        K2.A = intValue2;
-                        if (!TextUtils.isEmpty(lowerCase3)) {
-                            if (!isEmpty2 && !contains2) {
-                                z4 = true;
-                            } else {
-                                z4 = false;
-                            }
-                        }
-                        K2.L(z4);
-                        arrayList3.add(K2);
-                    }
-                }
-                if (arrayList3.isEmpty()) {
-                    arrayList3.add(of9.i(nd6.M0(2131749925, null)));
-                    return;
-                }
-                return;
-            case 2:
-                String str4 = " ";
-                ArrayList arrayList4 = (ArrayList) obj;
-                ncc nccVar3 = (ncc) obj2;
-                hg9Var.getClass();
-                String lowerCase4 = strArr[0].toLowerCase();
-                String I33 = hm.I3(lowerCase4);
-                int size3 = arrayList.size();
-                int i6 = 0;
-                while (i6 < size3) {
-                    Object obj5 = arrayList.get(i6);
-                    i6++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj5;
-                    String str5 = starGift.title;
-                    if (str5 == null) {
-                        lowerCase = "";
-                    } else {
-                        lowerCase = str5.toLowerCase();
-                    }
-                    if (!TextUtils.isEmpty(lowerCase4) && !lowerCase.startsWith(lowerCase4) && !lowerCase.startsWith(I33)) {
-                        str = str4;
-                        if (!mk9.t(str, lowerCase4, lowerCase) && !lowerCase.contains(str.concat(I33))) {
-                            str4 = str;
-                        }
-                    } else {
-                        str = str4;
-                    }
-                    int i7 = mf9.b;
-                    ebc K3 = ebc.K(mf9.class);
-                    K3.H = starGift;
-                    K3.m = lowerCase4;
-                    K3.L(hg9Var.e.b.contains(Long.valueOf(starGift.id)));
-                    arrayList4.add(K3);
-                    str4 = str;
-                }
-                if (arrayList4.isEmpty()) {
-                    arrayList4.add(of9.i(nd6.M0(2131749929, null)));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                ncc nccVar4 = (ncc) obj2;
-                hg9Var.getClass();
-                String lowerCase5 = strArr[0].toLowerCase();
-                String I34 = hm.I3(lowerCase5);
-                yf9 yf9Var3 = hg9Var.e;
-                boolean isEmpty3 = yf9Var3.m.isEmpty();
-                int size4 = arrayList.size();
-                int i8 = 0;
-                while (i8 < size4) {
-                    Object obj6 = arrayList.get(i8);
-                    i8++;
-                    TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj6;
-                    boolean contains3 = yf9Var3.m.contains(Long.valueOf(stargiftattributepattern.document.id));
-                    boolean z5 = !contains3;
-                    if (!TextUtils.isEmpty(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(I34) && !mk9.t(str3, lowerCase5, stargiftattributepattern.name.toLowerCase())) {
-                        z = z2;
-                        if (!stargiftattributepattern.name.toLowerCase().contains(str3.concat(I34))) {
-                            str2 = str3;
-                            z2 = z;
-                            str3 = str2;
-                        }
-                    } else {
-                        z = z2;
-                    }
-                    str2 = str3;
-                    Integer num3 = (Integer) yf9Var3.p.get(Long.valueOf(stargiftattributepattern.document.id));
-                    if (num3 == null) {
-                        i = z;
-                    } else {
-                        i = num3.intValue();
-                    }
-                    int i9 = vf9.b;
-                    ebc K4 = ebc.K(vf9.class);
-                    K4.H = stargiftattributepattern;
-                    K4.m = lowerCase5;
-                    K4.A = i;
-                    if (!TextUtils.isEmpty(lowerCase5)) {
-                        if (!isEmpty3 && !contains3) {
-                            z5 = true;
-                        } else {
-                            z5 = z;
-                        }
-                    }
-                    K4.L(z5);
-                    arrayList5.add(K4);
-                    z2 = z;
-                    str3 = str2;
-                }
-                if (arrayList5.isEmpty()) {
-                    arrayList5.add(of9.i(nd6.M0(2131749923, null)));
-                    return;
-                }
-                return;
+        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
+        int i = 0;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.x != z && getBackground() != null) {
+            this.x = z;
+            Drawable background = getBackground();
+            if (!z) {
+                i = 255;
+            }
+            background.setAlpha(i);
+            invalidate();
         }
     }
 }

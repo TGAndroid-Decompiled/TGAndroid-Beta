@@ -1,7 +1,12 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class ip7 {
-    public int[] a;
-    public final long b = SystemClock.elapsedRealtime();
+import android.app.Notification;
+import android.app.PendingIntent;
+public abstract class ip7 {
+    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
+        if (bool.booleanValue()) {
+            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+        }
+        return mediaStyle;
+    }
 }

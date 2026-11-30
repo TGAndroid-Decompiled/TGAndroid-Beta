@@ -1,19 +1,31 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class sv2 implements Comparator {
-    public final byte a;
-    public final ye7 b;
-    public final int c;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
+public final class sv2 extends ContentObserver {
+    public final jc a;
+    public final uv2 b;
 
-    public sv2(ye7 ye7Var, int i, byte b) {
-        this.a = b;
-        this.b = ye7Var;
-        this.c = i;
+    public sv2(uv2 uv2Var) {
+        super(null);
+        this.b = uv2Var;
+        this.a = new jc((byte) 26);
     }
 
     @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sv2.compare(java.lang.Object, java.lang.Object):int");
+    public final boolean deliverSelfNotifications() {
+        return false;
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.d(this.a, 500L);
+        }
     }
 }

@@ -1,10 +1,24 @@
 package defpackage;
 
-import android.view.Surface;
-public interface ju9 {
-    void a(int i, int i2);
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class ju9 {
+    public static final int a = 0;
 
-    boolean b();
-
-    Surface getSurface();
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = ph7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

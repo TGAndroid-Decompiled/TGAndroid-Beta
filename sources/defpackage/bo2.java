@@ -1,27 +1,26 @@
 package defpackage;
+public final class bo2 implements Runnable {
+    public final byte a;
+    public final go2 b;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Xml;
-import org.xmlpull.v1.XmlPullParserException;
-public abstract class bo2 {
-    public static final ThreadLocal a = new ThreadLocal();
-
-    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
-        int next;
-        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                return b(resources, xmlResourceParser, asAttributeSet, theme);
-            }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
+    public bo2(go2 go2Var, byte b) {
+        this.a = b;
+        this.b = go2Var;
     }
 
-    public static android.content.res.ColorStateList b(android.content.res.Resources r33, android.content.res.XmlResourceParser r34, android.util.AttributeSet r35, android.content.res.Resources.Theme r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bo2.b(android.content.res.Resources, android.content.res.XmlResourceParser, android.util.AttributeSet, android.content.res.Resources$Theme):android.content.res.ColorStateList");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        go2 go2Var = this.b;
+        switch (b) {
+            case 0:
+                go2Var.Z();
+                return;
+            default:
+                ep7 notificationCenter = go2Var.getNotificationCenter();
+                int i = ce7.s5;
+                notificationCenter.k(2, 8192);
+                return;
+        }
     }
 }

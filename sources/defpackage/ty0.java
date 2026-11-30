@@ -1,40 +1,56 @@
 package defpackage;
+public final class ty0 {
+    public final int a;
+    public int b;
+    public int c;
+    public long d;
+    public final boolean e;
+    public final b08 f;
+    public final b08 g;
+    public int h;
+    public int i;
 
-import android.content.DialogInterface;
-public final class ty0 implements DialogInterface.OnDismissListener {
-    public final byte a = 1;
-    public final rfc b;
-    public final boolean[] c;
-
-    public ty0(rfc rfcVar, boolean[] zArr) {
-        this.b = rfcVar;
-        this.c = zArr;
+    public ty0(b08 b08Var, b08 b08Var2, boolean z) {
+        this.g = b08Var;
+        this.f = b08Var2;
+        this.e = z;
+        b08Var2.N(12);
+        this.a = b08Var2.E();
+        b08Var.N(12);
+        this.i = b08Var.E();
+        mne.a("first_chunk must be 1", b08Var.m() == 1);
+        this.b = -1;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.c;
-        rfc rfcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    rfcVar.a(Boolean.FALSE);
-                    zArr[0] = true;
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    rfcVar.a(Boolean.FALSE);
-                    return;
-                }
-                return;
+    public final boolean a() {
+        long C;
+        int i;
+        int i2 = this.b + 1;
+        this.b = i2;
+        if (i2 == this.a) {
+            return false;
         }
-    }
-
-    public ty0(boolean[] zArr, rfc rfcVar) {
-        this.c = zArr;
-        this.b = rfcVar;
+        boolean z = this.e;
+        b08 b08Var = this.f;
+        if (z) {
+            C = b08Var.G();
+        } else {
+            C = b08Var.C();
+        }
+        this.d = C;
+        if (this.b == this.h) {
+            b08 b08Var2 = this.g;
+            this.c = b08Var2.E();
+            b08Var2.O(4);
+            int i3 = this.i - 1;
+            this.i = i3;
+            if (i3 > 0) {
+                i = b08Var2.E() - 1;
+            } else {
+                i = -1;
+            }
+            this.h = i;
+        }
+        return true;
     }
 }

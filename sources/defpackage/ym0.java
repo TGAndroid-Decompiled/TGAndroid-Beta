@@ -1,310 +1,436 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-public final class ym0 {
-    public FloatBuffer e;
-    public FloatBuffer f;
-    public FloatBuffer g;
-    public boolean h;
-    public int l;
-    public int m;
-    public ByteBuffer o;
-    public Bitmap p;
-    public boolean q;
-    public tm0 t;
-    public int a = 1;
-    public int b = 1;
-    public boolean c = false;
-    public final um0[] d = new um0[2];
-    public final float[] i = new float[9];
-    public final float[] j = new float[16];
-    public final Object k = new Object();
-    public final Object n = new Object();
-    public final int[] r = new int[3];
-    public final int[] s = new int[3];
-    public final f00 u = new f00(this, (byte) 13);
-    public final Matrix v = new Matrix();
-
-    public final void a(int i, int i2, int i3, float[] fArr) {
-        char c;
-        float f;
-        Object obj;
-        if (fArr != null) {
-            c = 1;
-        } else {
-            c = 0;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.Date;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class ym0 {
+    public static void a(hd hdVar, boolean z) {
+        fsa fsaVar = hdVar.f;
+        if (fsaVar != null) {
+            fsaVar.setTextSize(1, 20.0f);
         }
-        um0 um0Var = this.d[c];
-        if (um0Var != null) {
-            GLES20.glBindFramebuffer(36160, this.r[0]);
-            GLES20.glViewport(0, 0, this.a, this.b);
-            GLES20.glClear(16384);
-            GLES20.glUseProgram(um0Var.a);
-            GLES20.glUniform1i(um0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            if (c != 0) {
-                GLES20.glBindTexture(36197, i);
-            } else {
-                GLES20.glBindTexture(3553, i);
+        dv3 dv3Var = hdVar.n;
+        if (dv3Var != null) {
+            dv3Var.setTextSize(1, 14.0f);
+        }
+        dv3 dv3Var2 = hdVar.n;
+        if (dv3Var2 != null) {
+            dv3Var2.setLineSpacing(gl.M(2.5f), 1.0f);
+        }
+        if (!z) {
+            ((ViewGroup.MarginLayoutParams) hdVar.u0.getLayoutParams()).topMargin = gl.M(-14.0f);
+        }
+    }
+
+    public static String b(y57 y57Var) {
+        if (y57Var == null) {
+            return "";
+        }
+        String Y0 = y57Var.Y0();
+        if (Y0 == null) {
+            TLRPC.Chat M0 = ce7.s1(pdc.t0).M0(Long.valueOf(-y57.B1(y57Var.k.peer_id)));
+            if (M0 == null) {
+                return "";
             }
-            GLES20.glEnableVertexAttribArray(um0Var.c);
-            GLES20.glVertexAttribPointer(um0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-            GLES20.glEnableVertexAttribArray(um0Var.b);
-            GLES20.glVertexAttribPointer(um0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-            GLES20.glUniform2f(um0Var.f, this.a, this.b);
-            float f2 = i2;
-            float f3 = i3;
-            GLES20.glUniform2f(um0Var.g, f2, f3);
-            GLES20.glUniform1i(um0Var.j, 0);
-            int i4 = um0Var.k;
-            float f4 = 1.0f;
-            if (c != 0) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            GLES20.glUniform1f(i4, f);
-            if (c != 0) {
-                GLES20.glUniformMatrix4fv(um0Var.l, 1, false, fArr, 0);
-            }
-            int i5 = um0Var.m;
-            if (c == 0) {
-                f4 = 0.0f;
-            }
-            GLES20.glUniform1f(i5, f4);
-            ifa.a(um0Var.h, this.l);
-            ifa.a(um0Var.i, this.m);
-            synchronized (this.k) {
-                GLES20.glUniformMatrix4fv(um0Var.d, 1, false, this.j, 0);
-            }
-            GLES20.glDrawArrays(5, 0, 4);
-            if (c != 0) {
-                um0Var = this.d[0];
-                if (um0Var == null) {
+            return M0.title;
+        }
+        return Y0;
+    }
+
+    public static void c(TLRPC.TL_error tL_error, FrameLayout frameLayout, kqb kqbVar, Runnable runnable) {
+        String str;
+        if (tL_error != null && (str = tL_error.text) != null) {
+            if (str.contains("PREMIUM_SUB_ACTIVE_UNTIL_")) {
+                String format = sc6.D0().n0().format(new Date(Long.parseLong(tL_error.text.replace("PREMIUM_SUB_ACTIVE_UNTIL_", "")) * 1000));
+                SpannableStringBuilder O2 = gl.O2(sc6.M0(2131749458, "GiftPremiumActivateErrorText"), pqb.xj, 0, runnable, null);
+                e31 e31Var = new e31(frameLayout, kqbVar);
+                String M0 = sc6.M0(2131749457, null);
+                e31Var.I(2131623982, M0, gl.H2(O2, gl.T2("**" + format + "**"), "%1$s")).j();
+                try {
+                    frameLayout.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
                     return;
                 }
-                GLES20.glUseProgram(um0Var.a);
-                GLES20.glEnableVertexAttribArray(um0Var.c);
-                GLES20.glVertexAttribPointer(um0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-                GLES20.glEnableVertexAttribArray(um0Var.b);
-                GLES20.glVertexAttribPointer(um0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-                GLES20.glUniform2f(um0Var.f, this.a, this.b);
-                GLES20.glUniform2f(um0Var.g, f2, f3);
-                GLES20.glUniform1i(um0Var.j, 0);
-                ifa.a(um0Var.h, this.l);
-                ifa.a(um0Var.i, this.m);
-                GLES20.glUniform1f(um0Var.k, 0.0f);
-                synchronized (this.k) {
-                    GLES20.glUniformMatrix4fv(um0Var.d, 1, false, this.j, 0);
-                }
             }
-            GLES20.glBindFramebuffer(36160, this.r[1]);
-            GLES20.glUniform1i(um0Var.j, 1);
-            GLES20.glUniform1i(um0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[0]);
-            GLES20.glDrawArrays(5, 0, 4);
-            GLES20.glBindFramebuffer(36160, this.r[2]);
-            int i6 = this.a;
-            int i7 = (this.c ? 1 : 0) << 1;
-            GLES20.glViewport(0, 0, i6 + i7, this.b + i7);
-            GLES20.glClear(16384);
-            GLES20.glEnableVertexAttribArray(um0Var.b);
-            GLES20.glVertexAttribPointer(um0Var.b, 2, 5126, false, 8, (Buffer) this.f);
-            GLES20.glUniform1i(um0Var.j, 2);
-            GLES20.glUniform1i(um0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[1]);
-            tm0 tm0Var = this.t;
-            if (tm0Var != null) {
-                obj = tm0Var.h;
-            } else {
-                obj = null;
-            }
-            if (obj != null) {
-                synchronized (obj) {
-                    GLES20.glDrawArrays(5, 0, 4);
-                }
-            } else {
-                GLES20.glDrawArrays(5, 0, 4);
-            }
-            ByteBuffer byteBuffer = this.o;
-            if (byteBuffer != null) {
-                byteBuffer.rewind();
-                int i8 = this.a;
-                int i9 = (this.c ? 1 : 0) << 1;
-                GLES20.glReadPixels(0, 0, i8 + i9, this.b + i9, 6408, 5121, this.o);
-                synchronized (this.n) {
-                    this.p.copyPixelsFromBuffer(this.o);
-                    this.q = true;
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-            }
-            hm.r(this.u);
-            hm.c3(this.u);
+            j(frameLayout.getContext(), tL_error);
         }
     }
 
-    public final boolean b(float f, int i) {
+    public static void d(boolean z, String str, TLRPC.TL_payments_giveawayInfo tL_payments_giveawayInfo, TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway, Activity activity, kqb kqbVar) {
+        boolean z2;
+        boolean z3;
+        int i;
+        String str2;
+        String str3;
+        String str4;
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
-        this.b = (int) Math.round(Math.sqrt(324.0f / f));
-        this.c = i;
-        if (!this.h) {
-            Matrix matrix = new Matrix();
-            Matrix matrix2 = this.v;
-            matrix.invert(matrix2);
-            matrix2.preScale(1.0f, 1.0f);
-            matrix2.postScale(1.0f, 1.0f);
-            c(matrix2);
+        String str5;
+        int i3 = tL_messageMediaGiveaway.quantity;
+        String G = sc6.G(tL_messageMediaGiveaway.months, "BoldMonths", new Object[0]);
+        String format = sc6.D0().s0().format(new Date(tL_messageMediaGiveaway.until_date * 1000));
+        String format2 = sc6.D0().o0().format(new Date(tL_payments_giveawayInfo.start_date * 1000));
+        String format3 = sc6.D0().t0().format(new Date(tL_payments_giveawayInfo.start_date * 1000));
+        if (tL_messageMediaGiveaway.channels.size() > 1) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        float[] fArr = new float[8];
-        fArr[0] = -1.0f;
-        fArr[1] = 1.0f;
-        fArr[2] = 1.0f;
-        fArr[3] = 1.0f;
-        fArr[4] = -1.0f;
-        fArr[5] = -1.0f;
-        fArr[6] = 1.0f;
-        fArr[7] = -1.0f;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
-        allocateDirect.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
-        this.e = asFloatBuffer;
-        asFloatBuffer.put(fArr);
-        this.e.position(0);
-        for (int i6 = 0; i6 < 4; i6++) {
-            int i7 = i6 << 1;
-            fArr[i7] = ((i4 - i) / this.a) * fArr[i7];
-            int i8 = i7 + 1;
-            fArr[i8] = ((i5 - i) / this.b) * fArr[i8];
+        if ((tL_messageMediaGiveaway.flags & 32) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
-        allocateDirect2.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
-        this.f = asFloatBuffer2;
-        asFloatBuffer2.put(fArr);
-        this.f.position(0);
-        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
-        allocateDirect3.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
-        this.g = asFloatBuffer3;
-        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        this.g.position(0);
-        String v2 = hm.v2(null, 2131623943);
-        String v22 = hm.v2(null, 2131623942);
-        if (v2 != null && v22 != null) {
-            int i9 = 0;
-            while (true) {
-                if (i9 < 2) {
-                    if (i9 == 1) {
-                        v22 = "#extension GL_OES_EGL_image_external : require\n" + v22.replace("sampler2D tex", "samplerExternalOES tex");
-                    }
-                    int h = yg4.h(35633, v2);
-                    int h2 = yg4.h(35632, v22);
-                    if (h == 0 || h2 == 0) {
-                        break;
-                    }
-                    int glCreateProgram = GLES20.glCreateProgram();
-                    GLES20.glAttachShader(glCreateProgram, h);
-                    GLES20.glAttachShader(glCreateProgram, h2);
-                    GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
-                    GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
-                    GLES20.glLinkProgram(glCreateProgram);
-                    int[] iArr = new int[1];
-                    GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-                    if (iArr[0] == 0) {
-                        GLES20.glDeleteProgram(glCreateProgram);
-                        return false;
-                    }
-                    ?? obj = new Object();
-                    obj.a = glCreateProgram;
-                    obj.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
-                    obj.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
-                    obj.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
-                    obj.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
-                    obj.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
-                    obj.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
-                    obj.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
-                    obj.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
-                    obj.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
-                    obj.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
-                    obj.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
-                    obj.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
-                    this.d[i9] = obj;
-                    i9++;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, activity);
+        String M0 = sc6.M0(2131753479, "BoostingGiveAwayAbout");
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (z3) {
+            if (z) {
+                str5 = "BoostingStarsGiveawayHowItWorksText";
+            } else {
+                str5 = "BoostingStarsGiveawayHowItWorksTextGroup";
+            }
+            str2 = format;
+            i = 0;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.K(str5, (int) tL_messageMediaGiveaway.stars, ',', str)));
+        } else {
+            i = 0;
+            str2 = format;
+            if (z) {
+                str3 = "BoostingGiveawayHowItWorksText";
+            } else {
+                str3 = "BoostingGiveawayHowItWorksTextGroup";
+            }
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, str3, str, Integer.valueOf(i3), G)));
+        }
+        spannableStringBuilder.append((CharSequence) "\n\n");
+        String str6 = tL_messageMediaGiveaway.prize_description;
+        if (str6 != null && !str6.isEmpty()) {
+            String str7 = tL_messageMediaGiveaway.prize_description;
+            Object[] objArr = new Object[2];
+            objArr[i] = str;
+            objArr[1] = str7;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksIncludeText", objArr)));
+            spannableStringBuilder.append((CharSequence) "\n\n");
+        }
+        if (tL_messageMediaGiveaway.only_new_subscribers) {
+            if (z2) {
+                Object[] objArr2 = new Object[2];
+                objArr2[i] = format2;
+                objArr2[1] = format3;
+                String G2 = sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayHowItWorksSubTextDateSeveral2", objArr2);
+                Integer valueOf = Integer.valueOf(i3);
+                Object[] objArr3 = new Object[4];
+                objArr3[i] = str2;
+                objArr3[1] = valueOf;
+                objArr3[2] = str;
+                objArr3[3] = G2;
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextDateSeveral1", objArr3)));
+            } else {
+                Integer valueOf2 = Integer.valueOf(i3);
+                Object[] objArr4 = new Object[5];
+                objArr4[i] = str2;
+                objArr4[1] = valueOf2;
+                objArr4[2] = str;
+                objArr4[3] = format2;
+                objArr4[4] = format3;
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextDate", objArr4)));
+            }
+        } else if (z2) {
+            int i4 = i;
+            String G3 = sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayHowItWorksSubTextSeveral2", new Object[i4]);
+            Integer valueOf3 = Integer.valueOf(i3);
+            Object[] objArr5 = new Object[4];
+            objArr5[i4] = str2;
+            objArr5[1] = valueOf3;
+            objArr5[2] = str;
+            objArr5[3] = G3;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextSeveral1", objArr5)));
+        } else {
+            Integer valueOf4 = Integer.valueOf(i3);
+            Object[] objArr6 = new Object[3];
+            objArr6[i] = str2;
+            objArr6[1] = valueOf4;
+            objArr6[2] = str;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubText", objArr6)));
+        }
+        spannableStringBuilder.append((CharSequence) "\n\n");
+        if (tL_payments_giveawayInfo.participating) {
+            if (z2) {
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayParticipantMultiPlural", str)));
+            } else {
+                uv6.s("BoostingGiveawayParticipant", null, 2131753386, new Object[]{str}, spannableStringBuilder);
+            }
+        } else {
+            String str8 = tL_payments_giveawayInfo.disallowed_country;
+            if (str8 != null && !str8.isEmpty()) {
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.M0(2131753387, "BoostingGiveawayNotEligibleCountry")));
+            } else if (tL_payments_giveawayInfo.admin_disallowed_chat_id != 0) {
+                TLRPC.Chat M02 = ce7.s1(pdc.t0).M0(Long.valueOf(tL_payments_giveawayInfo.admin_disallowed_chat_id));
+                if (M02 != null) {
+                    str4 = M02.title;
                 } else {
-                    int[] iArr2 = this.r;
-                    GLES20.glGenFramebuffers(3, iArr2, 0);
-                    int[] iArr3 = this.s;
-                    GLES20.glGenTextures(3, iArr3, 0);
-                    for (int i10 = 0; i10 < 3; i10++) {
-                        GLES20.glBindTexture(3553, iArr3[i10]);
-                        int i11 = this.a;
-                        if (i10 == 2) {
-                            i2 = i << 1;
-                        } else {
-                            i2 = 0;
-                        }
-                        int i12 = i11 + i2;
-                        int i13 = this.b;
-                        if (i10 == 2) {
-                            i3 = i << 1;
-                        } else {
-                            i3 = 0;
-                        }
-                        GLES20.glTexImage2D(3553, 0, 6408, i12, i13 + i3, 0, 6408, 5121, null);
-                        GLES20.glTexParameteri(3553, 10242, 33071);
-                        GLES20.glTexParameteri(3553, 10243, 33071);
-                        GLES20.glTexParameteri(3553, 10241, 9729);
-                        GLES20.glTexParameteri(3553, 10240, 9729);
-                        GLES20.glBindFramebuffer(36160, iArr2[i10]);
-                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr3[i10], 0);
-                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
-                        }
-                    }
-                    GLES20.glBindFramebuffer(36160, 0);
-                    int i14 = i << 1;
-                    this.p = Bitmap.createBitmap(this.a + i14, this.b + i14, Bitmap.Config.ARGB_8888);
-                    this.o = ByteBuffer.allocateDirect(((i14 + this.b) * (this.a + i14)) << 2);
-                    return true;
+                    str4 = "";
                 }
+                if (z) {
+                    i2 = 2131753389;
+                } else {
+                    i2 = 2131753388;
+                }
+                uv6.s(null, null, i2, new Object[]{str4}, spannableStringBuilder);
+            } else if (tL_payments_giveawayInfo.joined_too_early_date != 0) {
+                uv6.s("BoostingGiveawayNotEligible", null, 2131753390, new Object[]{sc6.D0().t0().format(new Date(tL_payments_giveawayInfo.joined_too_early_date * 1000))}, spannableStringBuilder);
+            } else if (z2) {
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayTakePartMultiPlural", str, str2)));
+            } else {
+                uv6.s("BoostingGiveawayTakePart", null, 2131753351, new Object[]{str, str2}, spannableStringBuilder);
             }
         }
-        return false;
+        hdVar.U = spannableStringBuilder;
+        alertDialog$Builder.j(sc6.M0(2131747550, "OK"), new eu9((byte) 16));
+        a(alertDialog$Builder.o(), false);
     }
 
-    public final void c(Matrix matrix) {
-        this.h = true;
-        matrix.getValues(this.i);
-        synchronized (this.k) {
-            float[] fArr = this.j;
-            float[] fArr2 = this.i;
-            fArr[0] = fArr2[0];
-            fArr[1] = fArr2[3];
-            fArr[2] = 0.0f;
-            fArr[3] = fArr2[6];
-            fArr[4] = fArr2[1];
-            fArr[5] = fArr2[4];
-            fArr[6] = 0.0f;
-            fArr[7] = fArr2[7];
-            fArr[8] = 0.0f;
-            fArr[9] = 0.0f;
-            fArr[10] = 1.0f;
-            fArr[11] = 0.0f;
-            fArr[12] = fArr2[2];
-            fArr[13] = fArr2[5];
-            fArr[14] = 0.0f;
-            fArr[15] = fArr2[8];
+    public static void e(boolean z, String str, TLRPC.TL_payments_giveawayInfoResults tL_payments_giveawayInfoResults, TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway, Activity activity, kqb kqbVar) {
+        boolean z2;
+        boolean z3;
+        String str2;
+        int i;
+        int i2;
+        String str3;
+        String M0;
+        String str4;
+        if (tL_messageMediaGiveaway.until_date == 0) {
+            tL_messageMediaGiveaway.until_date = tL_payments_giveawayInfoResults.finish_date;
+        }
+        int i3 = tL_messageMediaGiveaway.quantity;
+        String G = sc6.G(tL_messageMediaGiveaway.months, "BoldMonths", new Object[0]);
+        String format = sc6.D0().s0().format(new Date(tL_messageMediaGiveaway.until_date * 1000));
+        String format2 = sc6.D0().o0().format(new Date(tL_payments_giveawayInfoResults.start_date * 1000));
+        String format3 = sc6.D0().t0().format(new Date(tL_payments_giveawayInfoResults.start_date * 1000));
+        if (tL_messageMediaGiveaway.channels.size() > 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if ((tL_messageMediaGiveaway.flags & 32) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, activity);
+        String M02 = sc6.M0(2131753463, "BoostingGiveawayEnd");
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M02;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (z3) {
+            if (z) {
+                str4 = "BoostingStarsGiveawayHowItWorksTextEnd";
+            } else {
+                str4 = "BoostingStarsGiveawayHowItWorksTextEndGroup";
+            }
+            str2 = format;
+            i2 = 2;
+            i = 1;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.K(str4, (int) tL_messageMediaGiveaway.stars, ',', str)));
+        } else {
+            str2 = format;
+            i = 1;
+            i2 = 2;
+            if (z) {
+                str3 = "BoostingGiveawayHowItWorksTextEnd";
+            } else {
+                str3 = "BoostingGiveawayHowItWorksTextEndGroup";
+            }
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, str3, str, Integer.valueOf(i3), G)));
+        }
+        spannableStringBuilder.append((CharSequence) "\n\n");
+        String str5 = tL_messageMediaGiveaway.prize_description;
+        if (str5 != null && !str5.isEmpty()) {
+            String str6 = tL_messageMediaGiveaway.prize_description;
+            Object[] objArr = new Object[i2];
+            objArr[0] = str;
+            objArr[i] = str6;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksIncludeText", objArr)));
+            spannableStringBuilder.append((CharSequence) "\n\n");
+        }
+        if (tL_messageMediaGiveaway.only_new_subscribers) {
+            if (z2) {
+                Object[] objArr2 = new Object[2];
+                objArr2[0] = format2;
+                objArr2[i] = format3;
+                String G2 = sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayHowItWorksSubTextDateSeveral2", objArr2);
+                Integer valueOf = Integer.valueOf(i3);
+                Object[] objArr3 = new Object[4];
+                objArr3[0] = str2;
+                objArr3[i] = valueOf;
+                objArr3[2] = str;
+                objArr3[3] = G2;
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextDateSeveralEnd1", objArr3)));
+            } else {
+                Integer valueOf2 = Integer.valueOf(i3);
+                Object[] objArr4 = new Object[5];
+                objArr4[0] = str2;
+                objArr4[i] = valueOf2;
+                objArr4[2] = str;
+                objArr4[3] = format2;
+                objArr4[4] = format3;
+                spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextDateEnd", objArr4)));
+            }
+        } else if (z2) {
+            String G3 = sc6.G(tL_messageMediaGiveaway.channels.size() - 1, "BoostingGiveawayHowItWorksSubTextSeveral2", new Object[0]);
+            Integer valueOf3 = Integer.valueOf(i3);
+            Object[] objArr5 = new Object[4];
+            objArr5[0] = str2;
+            objArr5[i] = valueOf3;
+            objArr5[2] = str;
+            objArr5[3] = G3;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextSeveralEnd1", objArr5)));
+        } else {
+            Integer valueOf4 = Integer.valueOf(i3);
+            Object[] objArr6 = new Object[3];
+            objArr6[0] = str2;
+            objArr6[i] = valueOf4;
+            objArr6[2] = str;
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i3, "BoostingGiveawayHowItWorksSubTextEnd", objArr6)));
+        }
+        spannableStringBuilder.append((CharSequence) " ");
+        int i4 = tL_payments_giveawayInfoResults.activated_count;
+        if (i4 > 0) {
+            spannableStringBuilder.append((CharSequence) gl.T2(sc6.G(i4, "BoostingGiveawayUsedLinksPlural", new Object[0])));
+        }
+        if (tL_payments_giveawayInfoResults.refunded) {
+            String M03 = sc6.M0(2131753468, "BoostingGiveawayCanceledByPayment");
+            TextView textView = new TextView(activity);
+            textView.setTextSize(i, 14.0f);
+            textView.setTypeface(gl.o());
+            textView.setGravity(17);
+            textView.setText(M03);
+            int i5 = pqb.p7;
+            nrb.X(textView, i5, kqbVar);
+            ShapeDrawable c0 = pqb.c0(gl.M(10.0f), gl.M(10.0f), pqb.p1(0.1f, pqb.v0(i5, kqbVar)));
+            jrb K = nrb.K(0.1f, i5);
+            textView.setBackground(c0);
+            nrb.j(textView, c0, K, null, kqbVar);
+            textView.setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(12.0f));
+            hdVar.c = textView;
+            hdVar.U = spannableStringBuilder;
+            alertDialog$Builder.j(sc6.M0(2131751998, "Close"), new eu9((byte) 16));
+            a(alertDialog$Builder.o(), true);
+            return;
+        }
+        hdVar.U = spannableStringBuilder;
+        if (tL_payments_giveawayInfoResults.winner) {
+            M0 = sc6.M0(2131753342, null);
+            if ((tL_payments_giveawayInfoResults.flags & 16) == 0) {
+                alertDialog$Builder.j(sc6.M0(2131753344, "BoostingGiveawayViewPrize"), new tg0(tL_payments_giveawayInfoResults, (byte) 6));
+            }
+            alertDialog$Builder.g(sc6.M0(2131751998, "Close"), new eu9((byte) 16));
+        } else {
+            M0 = sc6.M0(2131753343, "BoostingGiveawayYouNotWon");
+            alertDialog$Builder.j(sc6.M0(2131751998, "Close"), new eu9((byte) 16));
+        }
+        dv3 dv3Var = new dv3(activity);
+        ep7.i(dv3Var);
+        nrb.X(dv3Var, pqb.j5, kqbVar);
+        dv3Var.setTextSize(1, 14.0f);
+        dv3Var.setGravity(17);
+        dv3Var.setText(M0);
+        int M = gl.M(8.0f);
+        int M2 = gl.M(8.0f);
+        int i6 = pqb.pi;
+        ShapeDrawable c02 = pqb.c0(M, M2, pqb.v0(i6, kqbVar));
+        jrb M3 = nrb.M(i6);
+        dv3Var.setBackground(c02);
+        nrb.j(dv3Var, c02, M3, null, kqbVar);
+        dv3Var.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(9.0f));
+        hdVar.d = dv3Var;
+        a(alertDialog$Builder.o(), false);
+    }
+
+    public static void f(e eVar, TLRPC.Chat chat, boolean z) {
+        if (eVar == null) {
+            return;
+        }
+        gl.e3(new kg(e31.b0(eVar), z, chat, eVar.getResourceProvider()), 300L);
+    }
+
+    public static void g(int i) {
+        String str;
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        if (i < 60) {
+            str = sc6.G(i, "Seconds", new Object[0]);
+        } else if (i < 3600) {
+            str = sc6.G(i / 60, "Minutes", new Object[0]);
+        } else {
+            int i2 = (i / 60) / 60;
+            if (i2 > 2) {
+                str = sc6.G(i2, "Hours", new Object[0]);
+            } else {
+                str = sc6.G(i2, "Hours", new Object[0]) + " " + sc6.G(i % 60, "Minutes", new Object[0]);
+            }
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+        String M0 = sc6.M0(2131752538, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = gl.T2(sc6.a0("CantBoostTooOftenDescription", null, 2131752537, str));
+        alertDialog$Builder.j(sc6.M0(2131747550, null), new rm0((byte) 2));
+        alertDialog$Builder.o();
+    }
+
+    public static void h(long j) {
+        SpannableStringBuilder T2;
+        if (j == pdc.h(pdc.t0).n) {
+            T2 = gl.T2(sc6.M0(2131753483, null));
+        } else {
+            boolean y = fg3.y(j);
+            int i = pdc.t0;
+            if (y) {
+                T2 = gl.T2(sc6.a0("BoostingGiftLinkForwardedTo", null, 2131753484, ce7.s1(i).M0(Long.valueOf(-j)).title));
+            } else {
+                T2 = gl.T2(sc6.a0("BoostingGiftLinkForwardedTo", null, 2131753484, cec.k(ce7.s1(i).X1(Long.valueOf(j)), true)));
+            }
+        }
+        gl.e3(new om0(T2, (byte) 0), 450L);
+    }
+
+    public static void i(long j, nx0 nx0Var) {
+        TLRPC.Chat M0 = ce7.s1(pdc.t0).M0(Long.valueOf(-j));
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+        String M02 = sc6.M0(2131753323, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M02;
+        hdVar.U = gl.T2(sc6.G(on0.b(), "BoostingGetMoreBoostByGiftingCount", M0.title));
+        alertDialog$Builder.g(sc6.M0(2131749461, "GiftPremium"), new tm0(nx0Var));
+        alertDialog$Builder.j(sc6.M0(2131751998, "Close"), new eu9((byte) 16));
+        alertDialog$Builder.o();
+    }
+
+    public static void j(Context context, TLRPC.TL_error tL_error) {
+        String str;
+        if (tL_error != null && (str = tL_error.text) != null && !TextUtils.isEmpty(str)) {
+            Toast.makeText(context, tL_error.text, 1).show();
         }
     }
 }

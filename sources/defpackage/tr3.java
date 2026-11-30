@@ -1,11 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class tr3 {
-    public TLObject a;
-    public int b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
+import java.util.UUID;
+public interface tr3 {
+    UUID a();
+
+    boolean b();
+
+    void c(wr3 wr3Var);
+
+    void d(wr3 wr3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    sr3 g();
+
+    ls4 h();
 }

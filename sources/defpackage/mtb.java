@@ -1,7 +1,8 @@
 package defpackage;
-public final class mtb extends s67 {
+
+import android.content.DialogInterface;
+public final class mtb implements DialogInterface.OnCancelListener {
     @Override
-    public final boolean j5() {
-        return false;
+    public final void onCancel(DialogInterface dialogInterface) {
     }
 }

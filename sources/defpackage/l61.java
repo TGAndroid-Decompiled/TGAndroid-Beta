@@ -1,44 +1,13 @@
 package defpackage;
-public final class l61 extends n61 {
-    public final int e;
-    public final int f;
+public final class l61 extends ic3 {
+    public final a71 F;
 
-    public l61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        n61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    public l61(a71 a71Var) {
+        this.F = a71Var;
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
-        }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override
-    public final int l() {
-        return this.e;
-    }
-
-    @Override
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int size() {
-        return this.f;
+    public final void P(na9 na9Var) {
+        this.F.b.invalidate();
     }
 }

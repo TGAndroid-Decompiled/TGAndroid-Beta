@@ -1,53 +1,34 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
-public final class ms5 implements Runnable {
-    public final byte a;
-    public final r b;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ms5 implements Parcelable {
+    public static final Parcelable.Creator<ms5> CREATOR = new h31((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public ms5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public ms5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void run() {
-        as9 as9Var;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                as9 as9Var2 = rVar.S;
-                if (as9Var2 != null && as9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                return;
-            default:
-                int i2 = r.N0;
-                bs9 bs9Var = rVar.Q;
-                if (bs9Var != null && (as9Var = rVar.S) != null) {
-                    if (as9Var.a == 3) {
-                        rVar.r();
-                        return;
-                    } else if (as9Var.e) {
-                        bs9Var.p();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

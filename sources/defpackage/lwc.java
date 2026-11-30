@@ -1,61 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class lwc extends LinearLayout implements tqb {
-    public final wqb a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lwc implements Runnable {
+    public final byte a;
+    public final zwc b;
 
-    public lwc(Context context, wqb wqbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = wqbVar;
-        setPadding(hm.L(20.0f), 0, hm.L(13.0f), 0);
-        LinearLayout j = mk9.j(context, 1);
-        j.setPadding(0, hm.L(10.0f), 0, hm.L(10.0f));
-        addView(j, dve.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(hm.n1("fonts/rmono.ttf"));
-        TextView m = um8.m(j, textView, dve.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        j.addView(m, dve.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230876);
-        addView(imageView, dve.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    public lwc(zwc zwcVar, byte b) {
+        this.a = b;
+        this.b = zwcVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.z6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        this.b.setTextColor(brb.v0(i, wqbVar));
-        int i2 = brb.z6;
-        this.c.setTextColor(brb.v0(i2, wqbVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(brb.v0(i2, wqbVar), PorterDuff.Mode.SRC_IN));
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        zwc zwcVar = this.b;
+        switch (b) {
+            case 0:
+                if (zwcVar.J && (editTextBoldCursor = zwcVar.I) != null && editTextBoldCursor.isAttachedToWindow() && zwcVar.I.hasWindowFocus()) {
+                    zwcVar.I.requestFocus();
+                    if (gl.F3(zwcVar.I)) {
+                        zwcVar.J = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                float f = zwcVar.c0;
+                if (f < 1.0f && zwcVar.b0 == null) {
+                    hsa hsaVar = new hsa(new tl4(f));
+                    zwcVar.b0 = hsaVar;
+                    isa isaVar = new isa(1.0f);
+                    isaVar.a(0.55f);
+                    isaVar.b(65.0f);
+                    hsaVar.m = isaVar;
+                    zwcVar.b0.f(0.001f);
+                    zwcVar.b0.b(new h10(zwcVar, (byte) 21));
+                    zwcVar.b0.a(new iw0(zwcVar, (byte) 14));
+                    zwcVar.b0.h();
+                    return;
+                }
+                return;
+            case 2:
+                zwcVar.e0.setLoading(false);
+                return;
+            case 3:
+                zwcVar.e0.setLoading(false);
+                return;
+            case 4:
+                zwcVar.t0();
+                return;
+            case 5:
+                zwcVar.presentFragment(cv1.ga(zwcVar.f.id));
+                return;
+            default:
+                ks2.v(null, 2131742844, e31.b0(zwcVar), 2131623994, 36);
+                return;
+        }
     }
 }

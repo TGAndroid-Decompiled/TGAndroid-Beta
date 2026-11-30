@@ -1,37 +1,67 @@
 package defpackage;
 
-import java.util.List;
-public final class js2 implements bba {
-    public final bba a;
-    public final kq5 b;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class js2 extends hs2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
 
-    public js2(bba bbaVar, List list) {
-        this.a = bbaVar;
-        this.b = kq5.q(list);
+    public js2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
     @Override
-    public final boolean e() {
-        return this.a.e();
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
+                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+                if (max != this.f) {
+                    this.f = max;
+                    editor.putFloat(e(), max);
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
-    public final long f() {
-        return this.a.f();
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            float f = this.f;
+            float f2 = this.d;
+            if (f != f2) {
+                this.f = f2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
-    public final boolean s(wc6 wc6Var) {
-        return this.a.s(wc6Var);
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            yc4.g(e, true);
+            this.f = this.d;
+        }
     }
 
-    @Override
-    public final long t() {
-        return this.a.t();
+    public final float f() {
+        return this.f;
     }
 
-    @Override
-    public final void u(long j) {
-        this.a.u(j);
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

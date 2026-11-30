@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements qy2 {
-    public final ry2 a;
+public abstract class d2 implements tx2 {
+    public final ux2 a;
 
-    public d2(ry2 ry2Var) {
-        this.a = ry2Var;
+    public d2(ux2 ux2Var) {
+        this.a = ux2Var;
     }
 
     @Override
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return kt4Var.invoke(obj, this);
+    public final Object fold(Object obj, ft4 ft4Var) {
+        return ft4Var.invoke(obj, this);
     }
 
     @Override
-    public qy2 get(ry2 ry2Var) {
-        return r7e.a(this, ry2Var);
+    public tx2 get(ux2 ux2Var) {
+        return x1e.a(this, ux2Var);
     }
 
     @Override
-    public final ry2 getKey() {
+    public final ux2 getKey() {
         return this.a;
     }
 
     @Override
-    public sy2 minusKey(ry2 ry2Var) {
-        return r7e.b(this, ry2Var);
+    public vx2 minusKey(ux2 ux2Var) {
+        return x1e.b(this, ux2Var);
     }
 
     @Override
-    public final sy2 plus(sy2 sy2Var) {
-        return r7e.c(this, sy2Var);
+    public final vx2 plus(vx2 vx2Var) {
+        return x1e.c(this, vx2Var);
     }
 }

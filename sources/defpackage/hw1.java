@@ -1,69 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class hw1 extends FrameLayout {
-    public final gw1 a;
-    public final qm5 b;
-    public View c;
-    public int d;
-    public boolean e;
+import android.view.KeyEvent;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class hw1 implements lq0, ed, fu3, k8 {
+    public final ChatActivityEnterView a;
 
-    public hw1(Context context, qm5 qm5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = qm5Var;
-        gw1 gw1Var = new gw1(this, bundle);
-        this.a = gw1Var;
-        gw1Var.nb = true;
+    public hw1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    public void a() {
-        int i;
-        gw1 gw1Var = this.a;
-        if (gw1Var.onFragmentCreate()) {
-            this.c = gw1Var.fragmentView;
-            gw1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = gw1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    gw1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            wr1 wr1Var = gw1Var.A0;
-            if (wr1Var != null && (i = this.d) != 0) {
-                wr1Var.setPadding(0, i, 0, 0);
-            }
-            gw1Var.Ha();
-            addView(this.c, dve.c(-1.0f, -1));
-            if (this.e) {
-                gw1Var.onResume();
-            }
+    @Override
+    public final void c() {
+        int i = ChatActivityEnterView.X7;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.F0.f();
+        az1 az1Var = chatActivityEnterView.O3;
+        if (az1Var != null) {
+            az1Var.d1(chatActivityEnterView.F0.getTextToUse());
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final void o(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        qx1 qx1Var;
+        int i = ChatActivityEnterView.X7;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (qx1Var = (chatActivityEnterView = this.a).O0) != null && qx1Var.isShowing()) {
+            chatActivityEnterView.O0.dismiss();
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    public final void w(hd hdVar, int i) {
+        int i2 = ChatActivityEnterView.X7;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.T();
+        wx1 wx1Var = chatActivityEnterView.F0;
+        if (wx1Var != null) {
+            wx1Var.setText("");
+        }
     }
 }

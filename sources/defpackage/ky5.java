@@ -1,61 +1,13 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
 public final class ky5 {
-    public final byte a;
-    public final String b;
+    public static final ky5[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    ky5 EF5;
 
-    public ky5(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = str;
-                return;
-            default:
-                str.getClass();
-                this.b = str;
-                return;
-        }
+    public static ky5 valueOf(String str) {
+        return (ky5) Enum.valueOf(ky5.class, str);
     }
 
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(c(it.next()));
-                }
-            }
-        } catch (IOException e) {
-            c17.c(e);
-        }
-    }
-
-    public final String b(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "<" + this.b + '>';
-            default:
-                return super.toString();
-        }
+    public static ky5[] values() {
+        return (ky5[]) a.clone();
     }
 }

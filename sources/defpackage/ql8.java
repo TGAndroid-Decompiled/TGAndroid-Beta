@@ -1,4 +1,5 @@
 package defpackage;
-public interface ql8 {
-    void a(float f, float f2);
+
+import android.text.Spannable;
+public abstract class ql8 implements Spannable {
 }

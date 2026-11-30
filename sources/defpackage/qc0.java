@@ -1,201 +1,109 @@
 package defpackage;
+public class qc0 implements k1a {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public abstract class qc0 extends FrameLayout {
-    public final pc0 E;
-    public wm a;
-    public wm b;
-    public df0 c;
-    public df0 d;
-    public g35 e;
-    public g35 f;
-    public final TextView h;
-    public final TLRPC.TL_emojiList n;
-    public final int r;
-    public int s;
-    public int w;
-    public float x;
-    public boolean y;
-
-    public qc0(Context context) {
-        super(context);
-        int i = aec.t0;
-        this.r = i;
-        this.s = 0;
-        this.w = 0;
-        this.x = 1.0f;
-        this.E = new pc0((w62) this);
-        TLRPC.TL_emojiList a = a(i);
-        this.n = a;
-        this.c = new df0(context);
-        this.d = new df0(context);
-        addView(this.c, dve.e(50, 50, 1));
-        addView(this.d, dve.e(50, 50, 1));
-        if (!a.document_id.isEmpty()) {
-            wm wmVar = new wm(4, i, a.document_id.get(0).longValue());
-            this.a = wmVar;
-            this.c.setAnimatedEmojiDrawable(wmVar);
-            b();
+    public qc0(long j, long j2) {
+        m1a m1aVar;
+        this.a = (byte) 2;
+        this.b = j;
+        if (j2 == 0) {
+            m1aVar = m1a.c;
+        } else {
+            m1aVar = new m1a(0L, j2);
         }
-        int[] iArr = oc0.d0[this.s];
-        int i2 = iArr[0];
-        int i3 = iArr[1];
-        int i4 = iArr[2];
-        int i5 = iArr[3];
-        g35 g35Var = new g35();
-        this.e = g35Var;
-        g35Var.d(i2, i3, i4, i5);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setTextSize(1, 12.0f);
-        asb.X(textView, brb.J7, null);
-        textView.setTypeface(hm.o());
-        textView.setGravity(17);
-        textView.setText(nd6.M0(2131743420, null));
-        addView(textView, dve.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.c = new j1a(m1aVar, m1aVar);
     }
 
-    public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = iu6.d0(i).N1;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
-            return tL_emojiList;
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return false;
         }
-        ArrayList t0 = iu6.d0(i).t0(5);
-        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
-        if (t0.isEmpty()) {
-            ArrayList arrayList = iu6.d0(i).t0[1];
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
-                TLRPC.Document document = stickerSetCovered.cover;
-                if (document != null) {
-                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
-                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
-                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
-                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final j1a e(long j) {
+        long j2;
+        long j3;
+        byte b = this.a;
+        int i = 1;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                sc0 sc0Var = (sc0) obj;
+                j1a b2 = sc0Var.i[0].b(j);
+                while (true) {
+                    ci2[] ci2VarArr = sc0Var.i;
+                    if (i < ci2VarArr.length) {
+                        j1a b3 = ci2VarArr[i].b(j);
+                        if (b3.a.b < b2.a.b) {
+                            b2 = b3;
+                        }
+                        i++;
+                    } else {
+                        return b2;
                     }
                 }
-            }
-        } else {
-            for (int i3 = 0; i3 < t0.size(); i3++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i3);
-                if (!tL_messages_stickerSet.documents.isEmpty()) {
-                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
+            case 1:
+                cl4 cl4Var = (cl4) obj;
+                cl4Var.k.getClass();
+                th2 th2Var = cl4Var.k;
+                long[] jArr = (long[]) th2Var.b;
+                long[] jArr2 = (long[]) th2Var.c;
+                int f = xec.f(jArr, xec.j((cl4Var.e * j) / 1000000, 0L, cl4Var.j - 1), false);
+                if (f == -1) {
+                    j3 = 0;
+                    j2 = 0;
+                } else {
+                    j2 = jArr[f];
+                    j3 = jArr2[f];
                 }
-            }
+                int i2 = cl4Var.e;
+                long j4 = (j2 * 1000000) / i2;
+                long j5 = this.b;
+                m1a m1aVar = new m1a(j4, j3 + j5);
+                if (j4 != j && f != jArr.length - 1) {
+                    int i3 = f + 1;
+                    return new j1a(m1aVar, new m1a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                }
+                return new j1a(m1aVar, m1aVar);
+            default:
+                return (j1a) obj;
         }
-        return tL_emojiList2;
-    }
-
-    public final void b() {
-        if (this.y) {
-            return;
-        }
-        int i = this.w + 1;
-        TLRPC.TL_emojiList tL_emojiList = this.n;
-        if (i > tL_emojiList.document_id.size() - 1) {
-            this.y = true;
-            return;
-        }
-        wm wmVar = new wm(4, this.r, tL_emojiList.document_id.get(i).longValue());
-        this.b = wmVar;
-        wmVar.m = true;
-        wmVar.u();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        df0 df0Var;
-        g35 g35Var = this.e;
-        if (g35Var != null) {
-            g35Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    public final long h() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return ((cl4) this.c).b();
+            default:
+                return this.b;
         }
-        g35 g35Var2 = this.f;
-        if (g35Var2 != null) {
-            g35Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        float f = this.x;
-        if (f == 1.0f) {
-            this.e.c.setAlpha(255);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.c.setAlpha(1.0f);
-            this.c.setScaleX(1.0f);
-            this.c.setScaleY(1.0f);
-            this.d.setAlpha(0.0f);
-        } else {
-            float interpolation = r53.f.getInterpolation(f);
-            this.e.c.setAlpha(255);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.f.c.setAlpha((int) (255.0f * interpolation));
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
-            this.x += 0.064f;
-            float f2 = 1.0f - interpolation;
-            this.c.setAlpha(f2);
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
-            this.c.setPivotY(0.0f);
-            this.d.setAlpha(interpolation);
-            this.d.setScaleX(interpolation);
-            this.d.setScaleY(interpolation);
-            this.d.setPivotY(df0Var.getMeasuredHeight());
-            if (this.x > 1.0f) {
-                this.x = 1.0f;
-                this.e = this.f;
-                df0 df0Var2 = this.c;
-                this.c = this.d;
-                this.d = df0Var2;
-            }
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
     }
 
-    public wm getAnimatedEmoji() {
-        return this.a;
+    public qc0(long j) {
+        this(j, 0L);
+        this.a = (byte) 2;
     }
 
-    public jc0 getBackgroundGradient() {
-        ?? obj = new Object();
-        int[] iArr = oc0.d0[this.s];
-        obj.c = iArr[0];
-        obj.d = iArr[1];
-        obj.e = iArr[2];
-        obj.f = iArr[3];
-        return obj;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hm.d3(this.E, 1000L);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hm.r(this.E);
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int top = this.h.getTop();
-        int i3 = (int) (top * 0.7f);
-        int i4 = (int) ((top - i3) * 0.7f);
-        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
-        this.c.getLayoutParams().height = i3;
-        layoutParams.width = i3;
-        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
-        this.d.getLayoutParams().height = i3;
-        layoutParams2.width = i3;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i4;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i4;
+    public qc0(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

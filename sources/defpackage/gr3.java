@@ -1,42 +1,71 @@
 package defpackage;
-public final class gr3 implements Runnable {
-    public final byte a;
-    public final mr3 b;
 
-    public gr3(mr3 mr3Var, byte b) {
+import java.io.File;
+import java.util.ArrayList;
+public final class gr3 implements gfc {
+    public final byte a;
+    public final kr3 b;
+
+    public gr3(kr3 kr3Var, byte b) {
         this.a = b;
-        this.b = mr3Var;
+        this.b = kr3Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        File file;
+        File file2;
         byte b = this.a;
-        mr3 mr3Var = this.b;
+        kr3 kr3Var = this.b;
         switch (b) {
             case 0:
-                mr3Var.b();
-                return;
-            case 1:
-                mr3Var.e = false;
-                jr3 jr3Var = mr3Var.s;
-                if (jr3Var != null) {
-                    jr3Var.a(true);
-                    mr3Var.s = null;
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    rab a = ((jr3) arrayList.get(i)).a();
+                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
+                        arrayList3.add(a);
+                    } else {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
+                    }
                 }
-                lr3 lr3Var = mr3Var.n;
-                if (lr3Var != null) {
-                    lr3Var.a();
+                kr3Var.c(arrayList3);
+                kr3Var.f = false;
+                kr3Var.e = true;
+                s8b O1 = ce7.s1(kr3Var.a).O1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    r8b r8bVar = new r8b(O1, (rab) obj2);
+                    O1.c(r8bVar.K, r8bVar, O1.b, false);
                 }
-                mr3Var.c = false;
-                mr3Var.d();
+                ep7.f(O1.a).k(328, new Object[0]);
                 return;
             default:
-                if (mr3Var.c && mr3Var.r != null) {
-                    mr3Var.n.b(2131624012, 3500, nd6.N0("VideoConvertFail"));
-                    mr3Var.c = false;
-                    mr3Var.d();
-                    return;
+                ArrayList arrayList5 = (ArrayList) obj;
+                kr3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    rab a2 = ((jr3) arrayList5.get(i3)).a();
+                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
+                        arrayList7.add(a2);
+                    } else {
+                        kr3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    }
                 }
+                kr3Var.c(arrayList7);
+                kr3Var.d = false;
+                kr3Var.c = true;
+                ep7.f(kr3Var.a).k(331, new Object[0]);
                 return;
         }
     }

@@ -1,16 +1,23 @@
 package defpackage;
-public final class cm1 {
-    public boolean a;
-    public boolean b;
-    public float c = 1.0f;
-    public final dm1 d;
 
-    public cm1(dm1 dm1Var) {
-        this.d = dm1Var;
+import android.view.View;
+public final class cm1 implements View.OnLongClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public cm1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    public final void a() {
-        this.a = true;
-        this.d.F0.q();
+    @Override
+    public final boolean onLongClick(android.view.View r50) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm1.onLongClick(android.view.View):boolean");
     }
 }

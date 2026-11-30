@@ -1,61 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class pk8 implements Runnable {
-    public final byte a = 1;
-    public final vk8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+public final class pk8 implements Comparator {
+    public final wk8 a;
 
-    public pk8(vk8 vk8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = vk8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public pk8(wk8 wk8Var) {
+        this.a = wk8Var;
+    }
+
+    public final int a(vk8 vk8Var) {
+        TLRPC.Poll poll = this.a.s1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, vk8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        vk8 vk8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(vk8Var.I, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(vk8Var.I, arrayList, null);
-                }
-                vk8Var.b(true);
-                return;
-            default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(vk8Var.I, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(vk8Var.I, arrayList, null);
-                }
-                vk8Var.b(true);
-                return;
+    public final int compare(Object obj, Object obj2) {
+        int a = a((vk8) obj);
+        int a2 = a((vk8) obj2);
+        if (a > a2) {
+            return 1;
         }
-    }
-
-    public pk8(vk8 vk8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = vk8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+        if (a < a2) {
+            return -1;
+        }
+        return 0;
     }
 }

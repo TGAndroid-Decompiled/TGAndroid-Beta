@@ -1,45 +1,38 @@
 package defpackage;
+public final class gff extends imf {
+    private static final gff zzb;
+    private int zzd;
+    private qmf zze = eof.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class gff implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
-
-    public gff(x7f x7fVar, Iterator it) {
-        this.b = it;
+    static {
+        gff gffVar = new gff();
+        zzb = gffVar;
+        imf.e(gff.class, gffVar);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new gff();
+            }
+            return new fof(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", jef.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
         }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        okb.g("no calls to next() since the last call to remove()");
+        return (byte) 1;
     }
 }

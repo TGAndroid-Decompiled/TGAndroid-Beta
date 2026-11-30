@@ -1,20 +1,35 @@
 package defpackage;
+public final class zg3 implements lg7 {
+    public final byte a;
+    public final dk3 b;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-public final class zg3 implements DialogInterface.OnCancelListener {
-    public final ch3 a;
-
-    public zg3(ch3 ch3Var) {
-        this.a = ch3Var;
+    public zg3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        ch3 ch3Var = this.a;
-        Dialog dialog = ch3Var.w0;
-        if (dialog != null) {
-            ch3Var.onCancel(dialog);
+    public final void a(int i) {
+        byte b = this.a;
+        boolean z = true;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    z = false;
+                }
+                dk3Var.W1 = z;
+                ce7.f1().edit().putBoolean("askAboutContacts", dk3Var.W1).apply();
+                dk3Var.B2(false);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                dk3Var.W1 = z;
+                ce7.f1().edit().putBoolean("askAboutContacts", dk3Var.W1).commit();
+                dk3Var.B2(false);
+                return;
         }
     }
 }

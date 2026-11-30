@@ -1,13 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import java.util.Map;
 public final class mb6 {
-    public int a;
-    public boolean b;
+    public long a;
+    public w73 b;
     public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
+    public Uri d;
+    public Map e = wb9.h;
+    public long f;
     public long g;
-    public int h;
+
+    public mb6(long j, w73 w73Var, long j2) {
+        this.a = j;
+        this.b = w73Var;
+        this.d = w73Var.a;
+        this.c = j2;
+    }
 }

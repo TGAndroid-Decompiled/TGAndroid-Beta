@@ -1,111 +1,73 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class ze8 implements Runnable {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final PhotoViewer d;
+public final class ze8 extends ImageView {
+    public static final int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public bic e;
+    public final t43 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
 
-    public ze8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public ze8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = t43.i;
+        setAlpha(0.0f);
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        if (this.d.D8 == this) {
-            int C = MediaController.C(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z3 = false;
-            if (iArr[10] != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            PhotoViewer photoViewer = this.d;
-            if (iArr[0] != 0 && (!z || iArr[9] != 0)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            photoViewer.q8 = z2;
-            PhotoViewer photoViewer2 = this.d;
-            if (C == -1) {
-                C = iArr[3];
-            }
-            photoViewer2.m8 = C;
-            photoViewer2.n8 = C;
-            if (this.d.q8) {
-                PhotoViewer photoViewer3 = this.d;
-                int i = iArr[1];
-                photoViewer3.i8 = i;
-                photoViewer3.k8 = i;
-                PhotoViewer photoViewer4 = this.d;
-                int i2 = iArr[2];
-                photoViewer4.j8 = i2;
-                photoViewer4.l8 = i2;
-                PhotoViewer photoViewer5 = this.d;
-                int max = Math.max(photoViewer5.i8, this.d.j8);
-                if (max > 1280) {
-                    photoViewer5.f8 = 4;
-                } else if (max > 854) {
-                    photoViewer5.f8 = 3;
-                } else if (max > 640) {
-                    photoViewer5.f8 = 2;
-                } else {
-                    photoViewer5.f8 = 1;
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        bic bicVar = photoViewer.G2;
+        if (bicVar != null && bicVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
                 }
-                PhotoViewer photoViewer6 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer6.E1();
-                }
-                photoViewer6.e8 = i3;
-                PhotoViewer photoViewer7 = this.d;
-                if (photoViewer7.m8 != 0 && photoViewer7.d2 != 1) {
-                    Size h = photoViewer7.h();
-                    if (h.getWidth() == photoViewer7.i8 && h.getHeight() == photoViewer7.j8) {
-                        MediaController.s(h.getWidth(), h.getHeight(), photoViewer7.n8, false);
-                    } else {
-                        MediaController.s(h.getWidth(), h.getHeight(), MediaController.T(photoViewer7.j8, photoViewer7.i8, photoViewer7.n8, h.getHeight(), h.getWidth()), false);
-                    }
-                }
-                PhotoViewer photoViewer8 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int t = MediaController.t(mediaExtractor, false);
-                        if (t >= 0) {
-                            if (mediaExtractor.getTrackFormat(t).getString("mime").equals("video/avc")) {
-                                z3 = true;
-                            }
-                        }
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                    }
-                    mediaExtractor.release();
-                    photoViewer8.r8 = z3;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
-                }
-            }
-            if (this.d.D8 != this) {
+                setAlpha(0.0f);
                 return;
             }
-            hm.c3(new bd8(this, this, iArr, (byte) 1));
+            boolean c0 = photoViewer.G2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new i08(this, (byte) 7));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
+                    return;
+                }
+                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
+            return;
         }
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
+        }
+        setAlpha(0.0f);
     }
 }

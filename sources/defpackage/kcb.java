@@ -1,50 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class kcb extends tcb {
-    public final rcb N;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class kcb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final l5a c;
 
-    public kcb(rcb rcbVar, Context context, wqb wqbVar, hcb hcbVar) {
-        super(context, wqbVar, hcbVar);
-        this.N = rcbVar;
+    public kcb(l5a l5aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = l5aVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        rcb rcbVar = this.N;
-        h75 h75Var = rcbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = rcbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        h75Var.setTranslationY((Math.min(hm.L(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        rcb rcbVar = this.N;
-        h75 h75Var = rcbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = rcbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        h75Var.setTranslationY((Math.min(hm.L(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l5a l5aVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    l5aVar.removeView((View) arrayList.get(i));
+                }
+                l5aVar.getClass();
+                lcb lcbVar = (lcb) l5aVar.n;
+                l5aVar.h.clear();
+                l5aVar.b = null;
+                l5aVar.c = false;
+                lcbVar.b.setAllowDrawCursor(true);
+                acb acbVar = lcbVar.h;
+                if (acbVar != null) {
+                    acbVar.run();
+                }
+                if (lcbVar.M) {
+                    lcbVar.fullScroll(130);
+                    lcbVar.M = false;
+                    return;
+                }
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    l5aVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = l5aVar.h;
+                lcb lcbVar2 = (lcb) l5aVar.n;
+                arrayList2.clear();
+                l5aVar.b = null;
+                l5aVar.c = false;
+                lcbVar2.b.setAllowDrawCursor(true);
+                acb acbVar2 = lcbVar2.h;
+                if (acbVar2 != null) {
+                    acbVar2.run();
+                }
+                if (lcbVar2.M) {
+                    lcbVar2.fullScroll(130);
+                    lcbVar2.M = false;
+                    return;
+                }
+                return;
         }
     }
 }

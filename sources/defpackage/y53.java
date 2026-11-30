@@ -1,104 +1,106 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class y53 implements Runnable {
-    public final byte a;
-    public final z53 b;
-    public final TL_wallet.currencyRates c;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import com.google.android.gms.common.api.Status;
+public final class y53 extends Binder implements IInterface {
+    public final byte a = 1;
+    public final Object b;
 
-    public y53(z53 z53Var, TL_wallet.currencyRates currencyrates, byte b) {
-        this.a = b;
-        this.b = z53Var;
-        this.c = currencyrates;
+    public y53(w6f w6fVar) {
+        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
+        this.b = new Handler(Looper.getMainLooper());
     }
 
     @Override
-    public final void run() {
-        byte b;
-        boolean z;
-        String str;
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         switch (this.a) {
             case 0:
-                z53 z53Var = this.b;
-                TL_wallet.currencyRates currencyrates = this.c;
-                boolean z2 = true;
-                if (currencyrates != null && currencyrates.rates != null) {
-                    try {
-                        InputStream open = a.b.getAssets().open("currencies.json");
-                        String str2 = ifc.a;
-                        JSONObject jSONObject = new JSONObject(new String(j61.b(open), ll1.a));
-                        ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            TL_wallet.currencyRate currencyrate = arrayList.get(i);
-                            i++;
-                            TL_wallet.currencyRate currencyrate2 = currencyrate;
-                            if (currencyrate2 != null) {
-                                JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
-                                if (optJSONObject == null) {
-                                    String str3 = currencyrate2.currency;
-                                    currencyrate2.title = str3;
-                                    currencyrate2.symbol = str3;
-                                    currencyrate2.thousandsSeparator = ",";
-                                    currencyrate2.decimalSeparator = ".";
-                                    currencyrate2.spaceBetween = z2;
-                                    currencyrate2.exp = 2;
-                                } else {
-                                    currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
-                                    String optString = optJSONObject.optString("native", currencyrate2.currency);
-                                    String optString2 = optJSONObject.optString("symbol", currencyrate2.currency);
-                                    if (("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString)) {
-                                        z = true;
-                                    } else {
-                                        z = false;
-                                    }
-                                    if ("AED".equals(currencyrate2.currency)) {
-                                        str = "\u20c3";
-                                    } else if ("GEL".equals(currencyrate2.currency)) {
-                                        str = "₾";
-                                    } else if (z) {
-                                        str = optString2;
-                                    } else {
-                                        str = optString;
-                                    }
-                                    currencyrate2.symbol = str;
-                                    currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
-                                    currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
-                                    currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
-                                    currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
-                                    currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
-                                    currencyrate2.exp = optJSONObject.optInt("exp", 2);
-                                    if ("AED".equals(currencyrate2.currency)) {
-                                        currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
-                                    } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
-                                        currencyrate2.title = currencyrate2.title.replace("United States", "US");
-                                    }
-                                    z2 = true;
+                Handler handler = (Handler) this.b;
+                Bundle bundle = null;
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 5) {
+                                if (i != 1598968902) {
+                                    return super.onTransact(i, parcel, parcel2, i2);
                                 }
+                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
+                                return true;
                             }
+                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                            String readString = parcel.readString();
+                            if (parcel.readInt() != 0) {
+                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                            }
+                            handler.post(new sv(this, readString, bundle, (byte) 5));
+                            parcel2.writeNoException();
+                            return true;
                         }
-                        open.close();
-                        b = 1;
-                    } catch (Exception e) {
-                        b = 1;
-                        fd4.g(e, true);
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        if (parcel.readInt() != 0) {
+                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                        }
+                        handler.post(new sv(this, bundle, (byte) 4));
+                        parcel2.writeNoException();
+                        return true;
+                    }
+                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                    String readString2 = parcel.readString();
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                    handler.post(new sv(this, readString2, bundle, (byte) 3));
+                    parcel2.writeNoException();
+                    return true;
+                }
+                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                int readInt = parcel.readInt();
+                if (parcel.readInt() != 0) {
+                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                }
+                handler.post(new sv(this, readInt, bundle));
+                parcel2.writeNoException();
+                return true;
+            default:
+                if (i > 16777215) {
+                    if (super.onTransact(i, parcel, parcel2, i2)) {
+                        return true;
                     }
                 } else {
-                    b = 1;
+                    parcel.enforceInterface(getInterfaceDescriptor());
                 }
-                hm.c3(new y53(z53Var, currencyrates, b));
-                return;
-            default:
-                z53 z53Var2 = this.b;
-                z53Var2.d = this.c;
-                z53Var2.c = false;
-                z53Var2.b.T();
-                return;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 4) {
+                            return false;
+                        }
+                        kcf kcfVar = (kcf) dod.a(parcel, kcf.CREATOR);
+                        return true;
+                    }
+                    Status status = (Status) dod.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) dod.a(parcel, ParcelFileDescriptor.CREATOR);
+                    return true;
+                }
+                ((vgf) this.b).a((Status) dod.a(parcel, Status.CREATOR));
+                return true;
         }
+    }
+
+    public y53(vgf vgfVar) {
+        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
+        this.b = vgfVar;
     }
 }

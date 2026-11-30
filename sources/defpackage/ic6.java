@@ -1,37 +1,35 @@
 package defpackage;
+public final class ic6 implements Runnable {
+    public final byte a;
+    public final sc6 b;
+    public final int c;
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-public final class ic6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final v83 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
-
-    public ic6(hc6 hc6Var) {
-        this.a = hc6Var.a;
-        this.b = hc6Var.b;
-        this.c = hc6Var.d;
-        this.d = hc6Var.e;
-        this.e = hc6Var.c;
-        this.f = hc6Var.f;
-        this.g = hc6Var.g;
+    public ic6(sc6 sc6Var, int i, byte b) {
+        this.a = b;
+        this.b = sc6Var;
+        this.c = i;
     }
 
-    public final hc6 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.d = this.c;
-        obj.e = this.d;
-        obj.c = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        return obj;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                sc6Var.P = false;
+                sc6Var.j(i);
+                return;
+            case 1:
+                sc6Var.P = false;
+                sc6Var.j(i);
+                return;
+            case 2:
+                sc6Var.Z0(i, null, true, null);
+                return;
+            default:
+                sc6Var.Z0(i, null, true, null);
+                return;
+        }
     }
 }

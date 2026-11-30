@@ -1,48 +1,31 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class cq5 extends dq5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class cq5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public m49 c;
+    public LinearLayout d;
 
-    public cq5(int i) {
-        qzd.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    public void setGravity(int i) {
+        this.b.setGravity(i);
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof eq5) {
-                this.b = ((eq5) collection).i(this.b, this.a);
-                return;
-            }
-        }
-        for (Object obj : iterable) {
-            a(obj);
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = dq5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        nrb.q(textView);
+        textView.setTextColor(i);
     }
 }

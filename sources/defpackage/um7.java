@@ -1,124 +1,112 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class um7 {
-    public static volatile boolean a = false;
-    public static final StringBuilder b = new StringBuilder();
-    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.ViewGroup;
+import java.util.HashSet;
+public class um7 extends oy0 implements hqb {
+    public ccc S1;
+    public final ViewGroup T1;
+    public final Paint U1;
+    public float V1;
 
-    public static String a() {
-        String str = "mips";
-        String str2 = "armeabi";
-        try {
-            String str3 = Build.CPU_ABI;
-            if (str3.equalsIgnoreCase("x86_64")) {
-                str = "x86_64";
-            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
-                str = "arm64-v8a";
-            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
-                str = "armeabi-v7a";
-            } else {
-                if (!str3.equalsIgnoreCase("armeabi")) {
-                    if (str3.equalsIgnoreCase("x86")) {
-                        str = "x86";
-                    } else if (!str3.equalsIgnoreCase("mips")) {
-                        if (f21.a) {
-                            fd4.d("Unsupported arch: ".concat(str3));
-                        }
-                    }
-                }
-                str = "armeabi";
-            }
-            str2 = str;
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-        String property = System.getProperty("os.arch");
-        if (property != null && property.contains("686")) {
-            return "x86";
-        }
-        return str2;
+    public um7(Context context, ViewGroup viewGroup, kqb kqbVar) {
+        super(context, null, true, false, kqbVar);
+        this.U1 = new Paint();
+        this.u1 = 0.1f;
+        this.T1 = viewGroup;
+        l99 l99Var = this.n1;
+        int i = this.u0;
+        l99Var.setPadding(i, 0, i, 0);
+        updateColors();
+        this.S1.O(false);
     }
 
-    public static void b(int i, n08 n08Var) {
-        n08Var.K(7);
-        byte[] bArr = n08Var.a;
-        bArr[0] = -84;
-        bArr[1] = 64;
-        bArr[2] = -1;
-        bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & 255);
-        bArr[5] = (byte) ((i >> 8) & 255);
-        bArr[6] = (byte) (i & 255);
+    @Override
+    public final k99 H0(l99 l99Var) {
+        ccc cccVar = new ccc(l99Var, getContext(), this.a, 0, true, new vu4(this, (byte) 21), this.J0);
+        this.S1 = cccVar;
+        return cccVar;
     }
 
-    public static synchronized void c(android.content.Context r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um7.c(android.content.Context):void");
+    @Override
+    public final CharSequence K0() {
+        return null;
     }
 
-    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
-    }
-
-    public static defpackage.j4 e(defpackage.ze1 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um7.e(ze1):j4");
-    }
-
-    public static void f(ze1 ze1Var, i4 i4Var) {
-        int f = ze1Var.f(5);
-        ze1Var.n(2);
-        if (ze1Var.e()) {
-            ze1Var.n(5);
-        }
-        if (f >= 7 && f <= 10) {
-            ze1Var.m();
-        }
-        if (ze1Var.e()) {
-            int f2 = ze1Var.f(3);
-            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
-                i4Var.b = f;
-            }
-            if (ze1Var.e()) {
-                h(ze1Var);
-            }
+    @Override
+    public void P0(float f) {
+        this.V1 = f;
+        if (this.F != null) {
+            this.F.setTranslationY(Math.max((this.b.getY() + f) + this.t0, this.F.getHeight() + (gl.M(56.0f) + gl.m)) - this.F.getBottom());
         }
     }
 
-    public static void g(ze1 ze1Var, i4 i4Var) {
-        ze1Var.n(2);
-        boolean e = ze1Var.e();
-        int f = ze1Var.f(8);
-        for (int i = 0; i < f; i++) {
-            ze1Var.n(2);
-            if (ze1Var.e()) {
-                ze1Var.n(5);
-            }
-            if (e) {
-                ze1Var.n(24);
-            } else {
-                if (ze1Var.e()) {
-                    if (!ze1Var.e()) {
-                        ze1Var.n(4);
-                    }
-                    i4Var.c = ze1Var.f(6) + 1;
-                }
-                ze1Var.n(4);
-            }
-        }
-        if (ze1Var.e()) {
-            ze1Var.n(3);
-            if (ze1Var.e()) {
-                h(ze1Var);
-            }
-        }
-    }
-
-    public static void h(ze1 ze1Var) {
-        int f = ze1Var.f(6);
-        if (f >= 2 && f <= 42) {
-            ze1Var.n(f << 3);
+    @Override
+    public final void W(Canvas canvas) {
+        float width;
+        float f;
+        ex0 ex0Var = this.c;
+        float height = ex0Var.getHeight();
+        float max = Math.max(height - gl.n, this.b.getY() + this.V1 + this.t0);
+        if (max >= height) {
             return;
         }
-        throw q08.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        if (this.b.getWidth() < ex0Var.getWidth()) {
+            f = this.b.getX() + this.u0;
+            width = (this.b.getX() + this.b.getWidth()) - this.u0;
+        } else {
+            width = ex0Var.getWidth();
+            f = 0.0f;
+        }
+        canvas.drawRect(f, max, width, height, this.U1);
+    }
+
+    public int Z0() {
+        return pqb.v0(pqb.a7, this.J0);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.a7));
+    }
+
+    @Override
+    public void show() {
+        boolean z;
+        if (getWindow() != null) {
+            gl.T(getWindow());
+        }
+        super.show();
+        int Z0 = Z0();
+        y0(Z0);
+        if (gl.B(Z0) > 0.721f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        gl.j3(this, z);
+        if (getWindow() != null) {
+            getWindow().getDecorView().requestApplyInsets();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int Z0 = Z0();
+        this.U1.setColor(Z0);
+        s0(Z0);
+        K(Z0);
+        ViewGroup viewGroup = this.T1;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
+    }
+
+    @Override
+    public final void y0(int i) {
+        super.y0(i);
+        gl.p3(this, 0, false, null);
     }
 }

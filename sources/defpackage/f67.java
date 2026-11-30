@@ -1,85 +1,28 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class f67 {
-    public static final char[] a;
+import android.content.Context;
+import android.view.View;
+public final class f67 extends elc {
+    public final Context a;
+    public final z67 b;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public f67(z67 z67Var, Context context) {
+        this.b = z67Var;
+        this.a = context;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
+    @Override
+    public final View d(int i) {
+        return new t67(this.b, this.a, i);
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                n61 n61Var = n61.c;
-                sb.append(i3f.a(new n61(((String) obj).getBytes(kt5.a))));
-                sb.append('\"');
-            } else if (obj instanceof n61) {
-                sb.append(": \"");
-                sb.append(i3f.a((n61) obj));
-                sb.append('\"');
-            } else if (obj instanceof bw4) {
-                sb.append(" {");
-                c((bw4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
-        }
+    @Override
+    public final int e() {
+        return this.b.e.a.size();
     }
 
-    public static void c(defpackage.bw4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f67.c(bw4, java.lang.StringBuilder, int):void");
+    @Override
+    public final int h(int i) {
+        return ((w67) this.b.e.a.get(i)).a;
     }
 }

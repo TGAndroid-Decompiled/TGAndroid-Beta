@@ -1,17 +1,19 @@
 package defpackage;
+
+import java.nio.ByteBuffer;
 public abstract class w1f {
-    public static final a2a a(Object obj) {
-        if (obj != df3.a) {
-            return (a2a) obj;
+    public final ch7 a(eh7 eh7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = eh7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        okb.g("Does not contain segment");
-        return null;
+        yye.f(z);
+        return b(eh7Var, byteBuffer);
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == df3.a) {
-            return true;
-        }
-        return false;
-    }
+    public abstract ch7 b(eh7 eh7Var, ByteBuffer byteBuffer);
 }

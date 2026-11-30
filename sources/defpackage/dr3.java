@@ -1,133 +1,293 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 import java.util.ArrayList;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class dr3 extends t99 {
-    public final wqb c;
-    public final int d;
-    public final boolean e;
-    public final ArrayList f;
-    public final mn8 h;
-    public int n;
-    public yq3 r;
-    public final boolean s;
+public final class dr3 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final byte d;
+    public boolean e;
+    public final RenderNode[] f;
+    public long g;
+    public final RectF h = new RectF();
+    public final hhb i = new Object();
+    public final ArrayList j = new ArrayList();
+    public int k;
+    public int l;
+    public Rect m;
 
-    public dr3(int i, wqb wqbVar) {
-        ArrayList arrayList = new ArrayList();
-        this.f = arrayList;
-        this.s = true;
-        this.c = wqbVar;
-        mn8 mn8Var = new mn8(brb.Ck, brb.Dk, brb.Ek, brb.Fk, wqbVar);
-        this.h = mn8Var;
-        mn8Var.o = 0.0f;
-        mn8Var.p = 0.0f;
-        mn8Var.q = 1.0f;
-        ye7 t1 = ye7.t1(i);
-        String M0 = nd6.M0(2131749101, null);
-        gs gsVar = t1.m4;
-        arrayList.add(new er3(gsVar.t3.f(), gsVar.u3.f(), M0, nd6.a0(null, null, 2131749102, Integer.valueOf(gsVar.u3.f()))));
-        String M02 = nd6.M0(2131746943, null);
-        jt2 jt2Var = gsVar.m1;
-        arrayList.add(new er3(gsVar.l1.f(), jt2Var.f(), M02, nd6.a0(null, null, 2131746944, Integer.valueOf(jt2Var.f()))));
-        String M03 = nd6.M0(2131746284, null);
-        jt2 jt2Var2 = gsVar.n1;
-        arrayList.add(new er3(gsVar.p3.f(), jt2Var2.f(), M03, nd6.a0(null, null, 2131746285, Integer.valueOf(jt2Var2.f()))));
-        String M04 = nd6.M0(2131745598, null);
-        jt2 jt2Var3 = gsVar.c1;
-        arrayList.add(new er3(gsVar.b1.f(), jt2Var3.f(), M04, nd6.a0(null, null, 2131745599, Integer.valueOf(jt2Var3.f()))));
-        String M05 = nd6.M0(2131750772, null);
-        jt2 jt2Var4 = gsVar.e1;
-        arrayList.add(new er3(gsVar.d1.f(), jt2Var4.f(), M05, nd6.a0(null, null, 2131750773, Integer.valueOf(jt2Var4.f()))));
-        arrayList.add(new er3(gsVar.s1.f(), gsVar.t1.f(), nd6.M0(2131753680, null), nd6.a0(null, null, 2131753681, Integer.valueOf(jt2Var4.f()))));
-        arrayList.add(new er3(gsVar.o1.f(), gsVar.p1.f(), nd6.M0(2131752503, null), nd6.a0(null, null, 2131752504, Integer.valueOf(jt2Var4.f()))));
-        String M06 = nd6.M0(2131750539, null);
-        jt2 jt2Var5 = gsVar.i1;
-        arrayList.add(new er3(gsVar.h1.f(), jt2Var5.f(), M06, nd6.a0(null, null, 2131750540, Integer.valueOf(jt2Var5.f()))));
-        String M07 = nd6.M0(2131752148, null);
-        jt2 jt2Var6 = gsVar.k1;
-        arrayList.add(new er3(gsVar.j1.f(), jt2Var6.f(), M07, nd6.a0(null, null, 2131752149, Integer.valueOf(jt2Var6.f()))));
-        arrayList.add(new er3(3, 4, nd6.M0(2131751743, null), nd6.a0(null, null, 2131751744, 4)));
-        String M08 = nd6.M0(2131745011, null);
-        jt2 jt2Var7 = gsVar.Z1;
-        arrayList.add(new er3(gsVar.Y1.f(), jt2Var7.f(), M08, nd6.a0(null, null, 2131745012, Integer.valueOf(jt2Var7.f()))));
-        this.d = 1;
-        this.e = true;
-        this.d = arrayList.size() + 1;
-    }
-
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        if (xa9Var.f == 0) {
-            fr3 fr3Var = (fr3) xa9Var.a;
-            int i2 = i - (this.e ? 1 : 0);
-            ArrayList arrayList = this.f;
-            fr3Var.a((er3) arrayList.get(i2));
-            LimitPreviewView limitPreviewView = fr3Var.c;
-            limitPreviewView.G = ((er3) arrayList.get(i2)).e;
-            limitPreviewView.c = this.n;
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        el4 el4Var;
-        Context context = viewGroup.getContext();
-        wqb wqbVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                ?? fr3Var = new fr3(context, wqbVar);
-                yq3 yq3Var = this.r;
-                LimitPreviewView limitPreviewView = fr3Var.c;
-                limitPreviewView.setParentViewForGradien(yq3Var);
-                limitPreviewView.setStaticGradinet(this.h);
-                el4Var = fr3Var;
-            } else {
-                el4Var = new el4(context, 16, (byte) 0);
-            }
-        } else if (this.s) {
-            ?? b6Var = new b6(context, (byte) 12);
-            LinearLayout j = mk9.j(context, 0);
-            ImageView imageView = new ImageView(context);
-            imageView.setImageDrawable(nn8.c(context.getDrawable(2131232488), nn8.d().a));
-            j.addView(imageView, dve.d(40, 28.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
-            TextView textView = new TextView(context);
-            textView.setText(nd6.M0(2131751282, null));
-            textView.setGravity(17);
-            textView.setTextSize(1, 20.0f);
-            asb.X(textView, brb.G6, wqbVar);
-            textView.setTypeface(hm.o());
-            j.addView(textView, dve.e(-2, -2, 16));
-            b6Var.addView(j, dve.e(-2, -2, 17));
-            el4Var = b6Var;
+    public dr3(boolean z) {
+        byte b;
+        boolean e = l96.e(262144);
+        this.a = e;
+        this.c = true;
+        if (!e && !z) {
+            b = 8;
         } else {
-            el4Var = new el4(context, 64, (byte) 0);
+            b = 1;
         }
-        return ow6.h(el4Var, el4Var, -1, -2);
+        this.d = b;
+        this.b = z;
+        this.f = new RenderNode[e ? 2 : 1];
+        int i = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.f;
+            if (i < renderNodeArr.length) {
+                renderNodeArr[i] = xk1.k();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public static float a(float f, float f2) {
+        float f3;
+        float f4 = 0.0f;
+        if (f > 0.0f) {
+            f3 = (f * 0.57735f) + 0.5f;
+        } else {
+            f3 = 0.0f;
+        }
+        float f5 = f3 / f2;
+        if (f5 > 0.5f) {
+            f4 = (f5 - 0.5f) / 0.57735f;
+        }
+        return Math.max(1.0f, f4);
+    }
+
+    public final void b(Canvas canvas, int i) {
+        if (canvas.isHardwareAccelerated()) {
+            boolean z = this.a;
+            if (!z && this.c) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -2) {
+                canvas.drawRenderNode(this.f[!z ? 1 : 0]);
+                return;
+            } else if (i == -4) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -3) {
+                canvas.drawRenderNode(this.f[1]);
+                return;
+            } else {
+                return;
+            }
+        }
+        wtb.g();
+    }
+
+    public final void c(Canvas canvas, int i) {
+        int i2;
+        boolean z = this.a;
+        if (!z && this.c) {
+            i2 = 0;
+        } else if (i == -2) {
+            i2 = !z ? 1 : 0;
+        } else if (i == -4) {
+            i2 = 3;
+        } else if (i == -3) {
+            i2 = 1;
+        } else {
+            return;
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            cr3 cr3Var = (cr3) this.j.get(i3);
+            Rect rect = cr3Var.d;
+            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
+                canvas.save();
+                Rect rect2 = cr3Var.d;
+                canvas.translate(rect2.left, rect2.top);
+                RenderNode d = d(i2, i3);
+                if (!d.hasDisplayList()) {
+                    this.e = true;
+                }
+                canvas.drawRenderNode(d);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final RenderNode d(int i, int i2) {
+        br3 br3Var;
+        cr3 cr3Var = (cr3) this.j.get(i2);
+        if (this.a && (br3Var = cr3Var.c) != null) {
+            if (i == 3) {
+                return br3Var.c[0];
+            }
+            if (i == 0) {
+                RenderNode[] renderNodeArr = br3Var.c;
+                return renderNodeArr[renderNodeArr.length - 1];
+            }
+            return cr3Var.b.c[0];
+        }
+        RenderNode[] renderNodeArr2 = cr3Var.b.c;
+        return renderNodeArr2[Math.min(i, renderNodeArr2.length - 1)];
+    }
+
+    public final void e(xj5 xj5Var, int i, int i2) {
+        long j;
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            int i5 = this.k;
+            ArrayList arrayList = this.j;
+            if (i3 < i5) {
+                cr3 cr3Var = (cr3) arrayList.get(i3);
+                Rect rect = cr3Var.d;
+                RectF rectF = this.h;
+                rectF.set(rect);
+                hhb hhbVar = this.i;
+                hhbVar.a = 0L;
+                hhbVar.b = false;
+                xj5Var.a(hhbVar, rectF);
+                boolean z = hhbVar.b;
+                if (z) {
+                    j = -1;
+                } else {
+                    j = hhbVar.a;
+                }
+                if (z || cr3Var.e != j || !cr3Var.a.hasDisplayList()) {
+                    cr3Var.e = j;
+                    if (this.m == null) {
+                        cr3 cr3Var2 = (cr3) arrayList.get(i3);
+                        Rect rect2 = cr3Var2.d;
+                        this.m = rect2;
+                        this.l = i3;
+                        int width = rect2.width();
+                        byte b = this.d;
+                        int i6 = width / b;
+                        int height = rect2.height() / b;
+                        cr3Var2.a.setPosition(0, 0, i6, height);
+                        RecordingCanvas beginRecording = cr3Var2.a.beginRecording(i6, height);
+                        float f = 1.0f / b;
+                        beginRecording.scale(f, f);
+                        beginRecording.save();
+                        beginRecording.translate(-rect.left, -rect.top);
+                        xj5Var.g(beginRecording, rectF);
+                        beginRecording.restore();
+                        if (this.m != null) {
+                            cr3 cr3Var3 = (cr3) arrayList.get(this.l);
+                            cr3Var3.a.endRecording();
+                            br3 br3Var = cr3Var3.b;
+                            br3 br3Var2 = cr3Var3.c;
+                            RenderNode renderNode = cr3Var3.a;
+                            if (br3Var2 != null) {
+                                br3Var2.a(renderNode);
+                                br3Var.a(br3Var2.c[0]);
+                            } else {
+                                br3Var.a(renderNode);
+                            }
+                            this.m = null;
+                            i4++;
+                        } else {
+                            wtb.g();
+                            return;
+                        }
+                    } else {
+                        wtb.g();
+                        return;
+                    }
+                }
+                i3++;
+            } else if (i4 > 0) {
+                long r = ot6.r(ot6.r(0L, i), i2);
+                int i7 = 0;
+                boolean z2 = false;
+                while (true) {
+                    RenderNode[] renderNodeArr = this.f;
+                    if (i7 >= renderNodeArr.length) {
+                        break;
+                    }
+                    RenderNode renderNode2 = renderNodeArr[i7];
+                    r = ot6.r(r, renderNode2.getUniqueId());
+                    for (int i8 = 0; i8 < this.k; i8++) {
+                        RenderNode d = d(i7, i8);
+                        Rect rect3 = ((cr3) arrayList.get(i8)).d;
+                        r = ot6.r(ot6.r(ot6.r(ot6.r(ot6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                    }
+                    if (!renderNode2.hasDisplayList()) {
+                        z2 = true;
+                    }
+                    i7++;
+                }
+                if (r != this.g || z2) {
+                    this.g = r;
+                    int i9 = 0;
+                    while (true) {
+                        RenderNode[] renderNodeArr2 = this.f;
+                        if (i9 < renderNodeArr2.length) {
+                            RenderNode renderNode3 = renderNodeArr2[i9];
+                            renderNode3.setPosition(0, 0, i, i2);
+                            RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
+                            for (int i10 = 0; i10 < this.k; i10++) {
+                                beginRecording2.save();
+                                Rect rect4 = ((cr3) arrayList.get(i10)).d;
+                                beginRecording2.translate(rect4.left, rect4.top);
+                                beginRecording2.drawRenderNode(d(i9, i10));
+                                beginRecording2.restore();
+                            }
+                            renderNode3.endRecording();
+                            i9++;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void f(float f, float f2) {
+        for (int i = 0; i < this.k; i++) {
+            cr3 cr3Var = (cr3) this.j.get(i);
+            cr3Var.b.b(f, f2);
+            br3 br3Var = cr3Var.c;
+            if (br3Var != null) {
+                br3Var.b(f, f2);
+            }
+        }
+    }
+
+    public final void g(int i, ArrayList arrayList) {
+        ArrayList arrayList2;
+        this.k = i;
+        while (true) {
+            int i2 = this.k;
+            arrayList2 = this.j;
+            if (i2 <= arrayList2.size()) {
+                break;
+            }
+            arrayList2.add(new cr3(this));
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            ((cr3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
+        }
+    }
+
+    public final void h(c05 c05Var) {
+        ArrayList arrayList;
+        this.k = c05Var.b;
+        while (true) {
+            int i = this.k;
+            arrayList = this.j;
+            if (i <= arrayList.size()) {
+                break;
+            }
+            arrayList.add(new cr3(this));
+        }
+        for (int i2 = 0; i2 < this.k; i2++) {
+            ((cr3) arrayList.get(i2)).a(c05Var.c(i2));
+        }
     }
 }

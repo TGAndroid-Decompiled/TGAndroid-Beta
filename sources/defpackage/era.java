@@ -1,69 +1,39 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class era implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class era implements Runnable {
+    public final byte a;
+    public final ira b;
 
-    public era(Object obj) {
-        this.a = obj;
+    public era(ira iraVar, byte b) {
+        this.a = b;
+        this.b = iraVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof abc)) {
-            return;
+    public final void run() {
+        va vaVar;
+        ccc cccVar;
+        byte b = this.a;
+        ira iraVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(iraVar.n, DictationAsr.I()) && iraVar.getParentActivity() != null && iraVar.a != null) {
+                    iraVar.c0(iraVar.getParentActivity());
+                    iraVar.a.g3.O(true);
+                    return;
+                } else if (iraVar.s != DictationAsr.l() && (vaVar = iraVar.a) != null && (cccVar = vaVar.g3) != null) {
+                    cccVar.O(true);
+                    return;
+                } else {
+                    iraVar.e0();
+                    return;
+                }
+            default:
+                iraVar.showDialog(new an8((e) iraVar, 8, true));
+                return;
         }
-        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() > 0 && (obj instanceof abc)) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            if (i > i2) {
-                i = 0;
-            }
-            if (i3 > i4) {
-                i5 = i;
-                i6 = 0;
-                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-            }
-        }
-        i5 = i;
-        i6 = i3;
-        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-    }
-
-    @Override
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof abc)) {
-            return;
-        }
-        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

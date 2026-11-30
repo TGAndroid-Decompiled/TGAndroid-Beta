@@ -1,22 +1,27 @@
 package defpackage;
-public final class w1a extends qd0 implements x1a {
-    @Override
-    public final long a() {
-        return -1L;
+public final class w1a {
+    public final long a;
+    public final long b;
+
+    public w1a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final long b() {
-        return 0L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && w1a.class == obj.getClass()) {
+            w1a w1aVar = (w1a) obj;
+            if (this.a == w1aVar.a && this.b == w1aVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final long f(long j) {
-        return 0L;
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

@@ -1,27 +1,27 @@
 package defpackage;
-public enum lzb extends szb {
-    public lzb() {
-        super("AfterDoctypeSystemIdentifier", 64);
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class lzb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final mzb b;
+
+    public lzb(mzb mzbVar, byte b) {
+        this.a = b;
+        this.b = mzbVar;
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            nxb nxbVar = szb.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    cxbVar.m(this);
-                    cxbVar.c = szb.D0;
-                    return;
-                }
-                cxbVar.l(this);
-                cxbVar.j();
-                cxbVar.c = nxbVar;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mzb mzbVar = this.b;
+        switch (b) {
+            case 0:
+                mzbVar.b.s.setVisibility(8);
                 return;
-            }
-            cxbVar.j();
-            cxbVar.c = nxbVar;
+            default:
+                mzbVar.b.a.setVisibility(8);
+                return;
         }
     }
 }

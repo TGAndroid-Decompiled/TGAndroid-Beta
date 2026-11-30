@@ -1,38 +1,15 @@
 package defpackage;
-
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class ah3 implements DialogInterface.OnDismissListener {
+public final class ah3 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final dk3 b;
 
-    public ah3(Object obj, byte b) {
+    public ah3(dk3 dk3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = dk3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ch3 ch3Var = (ch3) obj;
-                Dialog dialog = ch3Var.w0;
-                if (dialog != null) {
-                    ch3Var.onDismiss(dialog);
-                    return;
-                }
-                return;
-            default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new z48(this, (byte) 14)).setDuration(150L).start();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah3.run():void");
     }
 }

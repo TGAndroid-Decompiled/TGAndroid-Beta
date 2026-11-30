@@ -1,198 +1,43 @@
 package defpackage;
-public final class sk2 implements vv6, uv6 {
-    public final vv6 a;
-    public uv6 b;
-    public rk2[] c = new rk2[0];
-    public long d;
-    public boolean e;
-    public boolean f;
-    public long h;
-    public long n;
-    public long r;
-    public uk2 s;
 
-    public sk2(vv6 vv6Var, boolean z, long j, long j2, int i) {
-        long j3;
-        this.a = vv6Var;
-        if (z) {
-            j3 = j;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class sk2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
+
+    public sk2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
         } else {
-            j3 = -9223372036854775807L;
+            length = str2.length();
         }
-        this.d = j3;
-        this.h = -9223372036854775807L;
-        this.n = j;
-        this.r = j2;
-    }
-
-    @Override
-    public final void a(vv6 vv6Var) {
-        if (this.s != null) {
-            return;
-        }
-        uv6 uv6Var = this.b;
-        uv6Var.getClass();
-        uv6Var.a(this);
-    }
-
-    public final boolean b() {
-        if (this.d != -9223372036854775807L && !this.e) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long c(defpackage.h84[] r18, boolean[] r19, defpackage.tv9[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sk2.c(h84[], boolean[], tv9[], boolean[], long):long");
-    }
-
-    @Override
-    public final void d() {
-        this.f = true;
-        this.a.d();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override
-    public final long f() {
-        long f = this.a.f();
-        if (f != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || f < j) {
-                return f;
-            }
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final long h(long j, t1a t1aVar) {
-        long j2;
-        long j3 = this.n;
-        if (j == j3) {
-            return j3;
-        }
-        long j4 = ifc.j(t1aVar.a, 0L, j - j3);
-        long j5 = t1aVar.b;
-        long j6 = this.r;
-        if (j6 == Long.MIN_VALUE) {
-            j2 = Long.MAX_VALUE;
+        bp8 bp8Var = vk2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
         } else {
-            j2 = j6 - j;
+            i = 2;
         }
-        long j7 = ifc.j(j5, 0L, j2);
-        if (j4 != t1aVar.a || j7 != t1aVar.b) {
-            t1aVar = new t1a(j4, j7);
+        this.c = i;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(gl.M(kha.S0 - this.c));
         }
-        return this.a.h(j, t1aVar);
-    }
-
-    @Override
-    public final void j() {
-        uk2 uk2Var = this.s;
-        if (uk2Var == null) {
-            this.a.j();
-            return;
-        }
-        throw uk2Var;
-    }
-
-    @Override
-    public final long k(long j) {
-        rk2[] rk2VarArr;
-        this.d = -9223372036854775807L;
-        for (rk2 rk2Var : this.c) {
-            if (rk2Var != null) {
-                rk2Var.c = false;
-            }
-        }
-        long k = this.a.k(j);
-        long j2 = this.n;
-        long j3 = this.r;
-        long max = Math.max(k, j2);
-        if (j3 != Long.MIN_VALUE) {
-            return Math.min(max, j3);
-        }
-        return max;
-    }
-
-    @Override
-    public final void l(long j) {
-        this.a.l(j);
-    }
-
-    @Override
-    public final long n() {
-        if (b()) {
-            this.e = true;
-            long j = this.d;
-            this.d = -9223372036854775807L;
-            this.h = j;
-            long n = n();
-            if (n != -9223372036854775807L) {
-                return n;
-            }
-            return j;
-        }
-        long n2 = this.a.n();
-        if (n2 != -9223372036854775807L) {
-            long j2 = this.n;
-            long j3 = this.r;
-            long max = Math.max(n2, j2);
-            if (j3 != Long.MIN_VALUE) {
-                max = Math.min(max, j3);
-            }
-            if (max != this.h) {
-                this.h = max;
-                return max;
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void o(uv6 uv6Var, long j) {
-        this.b = uv6Var;
-        this.a.o(this, j);
-    }
-
-    @Override
-    public final v4c q() {
-        return this.a.q();
-    }
-
-    @Override
-    public final void r(bba bbaVar) {
-        vv6 vv6Var = (vv6) bbaVar;
-        uv6 uv6Var = this.b;
-        uv6Var.getClass();
-        uv6Var.r(this);
-    }
-
-    @Override
-    public final boolean s(wc6 wc6Var) {
-        return this.a.s(wc6Var);
-    }
-
-    @Override
-    public final long t() {
-        long t = this.a.t();
-        if (t != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || t < j) {
-                return t;
-            }
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final void u(long j) {
-        this.a.u(j);
+        textPaint.setColor(pqb.w0(null, pqb.Vc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

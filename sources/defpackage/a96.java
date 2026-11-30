@@ -1,7 +1,7 @@
 package defpackage;
-public abstract class a96 extends hl0 {
-    @Override
-    public void a(ntd ntdVar) {
-        ntdVar.k(this);
-    }
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface a96 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

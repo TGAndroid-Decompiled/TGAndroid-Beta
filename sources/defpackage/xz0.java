@@ -1,18 +1,16 @@
 package defpackage;
 public final class xz0 {
-    public final int a;
+    public final String a;
     public final int b;
-    public final short c;
-    public final boolean d;
+    public final int c;
+    public final byte[] d;
     public final int e;
-    public final int f;
 
-    public xz0(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-        this.e = i4;
-        this.f = i5;
+    public xz0(String str, int i, int i2, byte[] bArr, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = bArr;
+        this.e = i3;
     }
 }

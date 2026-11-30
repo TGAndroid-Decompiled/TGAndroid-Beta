@@ -1,36 +1,25 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
-public final class fa6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final gt4 b;
+import android.view.View;
+public final class fa6 extends ic3 {
+    public final a78 F;
 
-    public fa6(List list, gt4 gt4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = gt4Var;
+    public fa6(a78 a78Var) {
+        this.F = a78Var;
     }
 
     @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final float A(View view) {
+        return 0.5f;
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return new da6(this, this.a.listIterator(i), (byte) 1);
+    public final void M() {
+        this.F.c.invalidate();
     }
 
     @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final void P(na9 na9Var) {
+        this.F.c.invalidate();
     }
 }

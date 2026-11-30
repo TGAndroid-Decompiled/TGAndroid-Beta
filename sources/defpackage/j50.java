@@ -1,22 +1,13 @@
 package defpackage;
+public final class j50 implements us7 {
+    public static final j50 a = new Object();
+    public static final ob4 b = ob4.c("privacyContext");
+    public static final ob4 c = ob4.c("productIdOrigin");
 
-import android.os.Handler;
-public final class j50 {
-    public final Handler a;
-    public final i50 b;
-    public final k50 c;
-
-    public j50(k50 k50Var) {
-        this.c = k50Var;
-        Handler q = ifc.q(null);
-        this.a = q;
-        i50 i50Var = new i50(this);
-        this.b = i50Var;
-        k50Var.a.registerStreamEventCallback(new h50(q, (byte) 0), i50Var);
-    }
-
-    public final void a() {
-        this.c.a.unregisterStreamEventCallback(this.b);
-        this.a.removeCallbacksAndMessages(null);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((a80) ((kq2) obj)).a);
+        vs7Var.a(c, jq2.a);
     }
 }

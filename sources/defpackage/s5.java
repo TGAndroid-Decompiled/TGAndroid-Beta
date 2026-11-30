@@ -25,7 +25,7 @@ public final class s5 implements View.OnClickListener {
                 return;
             default:
                 if (!aVar.K && aVar.o0) {
-                    aVar.p(true);
+                    aVar.o(true);
                     return;
                 }
                 d6 d6Var = aVar.v0;

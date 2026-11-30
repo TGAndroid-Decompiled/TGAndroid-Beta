@@ -1,50 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class do8 extends t99 {
-    public final Context c;
-    public final eo8 d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class do8 extends FrameLayout implements hqb {
+    public static final int f = 0;
+    public final de0 a;
+    public final co8 b;
+    public final Paint c;
+    public boolean d;
+    public final rb0 e;
 
-    public do8(eo8 eo8Var, Context context) {
-        this.d = eo8Var;
-        this.c = context;
+    public do8(Context context, float f2) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = true;
+        this.e = new rb0((kqb) null);
+        de0 de0Var = new de0(getContext());
+        this.a = de0Var;
+        de0Var.setRoundRadius(gl.M(f2));
+        ?? view = new View(context);
+        TextPaint textPaint = new TextPaint(1);
+        view.a = textPaint;
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        int i = pqb.a7;
+        textPaint.setColor(pqb.w0(null, i, false));
+        ck9.p(textPaint, gl.M(11.5f));
+        this.b = view;
+        view.setAlpha(0.0f);
+        addView(de0Var, que.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView((View) view, que.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        paint.setColor(pqb.w0(null, i, false));
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return !((go8) this.d.n.d.get(xa9Var.b())).a.current;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        boolean z;
-        ro8 ro8Var = (ro8) xa9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        go8 go8Var = (go8) premiumPreviewFragment.d.get(i);
-        boolean z2 = true;
-        if (i != b() - 1) {
-            z = true;
-        } else {
-            z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - gl.M(2.0f), this.c);
         }
-        ro8Var.a(go8Var, z);
-        if (premiumPreviewFragment.e != i) {
-            z2 = false;
-        }
-        ro8Var.c(z2, false);
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        co8 co8Var = new co8(this, this.c);
-        co8Var.setCirclePaintProvider(new va8(this, co8Var, (byte) 8));
-        return new xa9(co8Var);
+    public final void updateColors() {
+        try {
+            this.c.setColor(pqb.w0(null, pqb.a7, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

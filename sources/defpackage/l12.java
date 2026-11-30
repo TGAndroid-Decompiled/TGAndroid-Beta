@@ -1,176 +1,66 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l12 extends FrameLayout {
-    public final byte a;
-    public final o22 b;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class l12 extends n12 {
+    public TLRPC.User b;
+    public TLRPC.TL_attachMenuBot c;
+    public final s12 d;
 
-    public l12(o22 o22Var, Context context, byte b) {
+    public l12(s12 s12Var, Context context) {
         super(context);
-        this.a = b;
-        this.b = o22Var;
+        this.d = s12Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        int i = s12.G4;
+        kqb kqbVar = s12Var.J0;
+        r05 r05Var = new r05(context);
+        r05Var.d = kqbVar;
+        r05Var.R = true;
+        TextView textView = r05Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+        r05Var.b.setVisibility(8);
+        r05Var.b(false);
+        de0 de0Var = new de0(context);
+        r05Var.c = de0Var;
+        r05Var.addView(de0Var, que.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        r05Var.x = pqb.v0(pqb.Tl, kqbVar);
+        r05Var.s = pqb.v0(pqb.Rl, kqbVar);
+        r05Var.w = pqb.v0(pqb.Sl, kqbVar);
+        r05Var.a();
+        this.a = r05Var;
+        r05Var.getBackupImageView().a.h1 = new rm0((byte) 29);
+        addView(this.a, que.c(-1.0f, -1));
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 2:
-                canvas.save();
-                canvas.clipRect(0.0f, this.b.S3, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(boolean z) {
+        boolean z2;
+        if (this.c != null && (-this.b.id) == this.d.T2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
+        j49 y = this.a.getBackupImageView().getImageReceiver().y();
+        if (z) {
+            if (z2 && y != null) {
+                y.F(0);
+                y.K(-1);
+                y.O(false, 0.0f);
+                y.start();
+            }
+        } else if (y != null) {
+            y.stop();
+            y.O(false, 0.0f);
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 2:
-                o22 o22Var = this.b;
-                l12 l12Var = o22Var.A2;
-                if (o22Var.z2.getAlpha() > 0.0f) {
-                    float f = o22Var.T3;
-                    if (f != 0.0f && f != l12Var.getTop() + o22Var.T3) {
-                        ValueAnimator valueAnimator = o22Var.U3;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                        }
-                        float top = o22Var.T3 - (l12Var.getTop() + o22Var.S3);
-                        o22Var.S3 = top;
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                        o22Var.U3 = ofFloat;
-                        ofFloat.addUpdateListener(new ft1(this, (byte) 3));
-                        o22Var.U3.setInterpolator(r53.f);
-                        o22Var.U3.setDuration(200L);
-                        o22Var.U3.start();
-                        o22Var.T3 = 0.0f;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 3:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                o22 o22Var = this.b;
-                g22 g22Var = o22Var.v2;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o22Var.d2;
-                if (g22Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(nd6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
-                } else {
-                    v42 v42Var = o22Var.j2;
-                    if (g22Var == v42Var) {
-                        accessibilityNodeInfo.setText(nd6.G(v42Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
-                    } else {
-                        y22 y22Var = o22Var.f2;
-                        if (g22Var == y22Var) {
-                            accessibilityNodeInfo.setText(nd6.G(y22Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
-                        }
-                    }
-                }
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (this.b.f3.getVisibility() != 0) {
-                    return false;
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                o22 o22Var = this.b;
-                if (o22Var.B1 && o22Var.C1 != 0) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hm.L(36.0f) + (hm.L(80.0f) * Integer.bitCount(o22Var.C1))), 1073741824), i2);
-                    return;
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (this.b.f3.getVisibility() != 0) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                o22 o22Var = this.b;
-                o22Var.L1(0);
-                o22Var.b.invalidate();
-                return;
-            case 1:
-            default:
-                super.setAlpha(f);
-                return;
-            case 2:
-                super.setAlpha(f);
-                invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 1:
-                super.setTranslationY(f);
-                this.b.v2.l();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
-public final class i0 extends xnb {
+public final class i0 extends lnb {
     public boolean L;
     public float M;
     public float N;
@@ -17,10 +17,10 @@ public final class i0 extends xnb {
         if (childAt != null && valueTextView != null) {
             int measuredHeight = childAt.getMeasuredHeight();
             int measuredHeight2 = valueTextView.getMeasuredHeight();
-            int L = hm.L(3.0f);
-            float L2 = (hm.L(60.0f) - ((measuredHeight + L) + measuredHeight2)) / 2.0f;
-            childAt.setTranslationY(hm.R1((hm.L(50.0f) - measuredHeight) / 2.0f, L2, this.M) - childAt.getTop());
-            valueTextView.setTranslationY((((1.0f - this.M) * hm.L(5.0f)) + ((L2 + measuredHeight) + L)) - valueTextView.getTop());
+            int M = gl.M(3.0f);
+            float M2 = (gl.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
+            childAt.setTranslationY(gl.S1((gl.M(50.0f) - measuredHeight) / 2.0f, M2, this.M) - childAt.getTop());
+            valueTextView.setTranslationY((((1.0f - this.M) * gl.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
             valueTextView.setAlpha(this.M);
         }
     }
@@ -28,6 +28,6 @@ public final class i0 extends xnb {
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), Math.round(hm.U1(this.M, hm.L(50.0f), hm.L(60.0f))));
+        setMeasuredDimension(getMeasuredWidth(), Math.round(gl.V1(this.M, gl.M(50.0f), gl.M(60.0f))));
     }
 }

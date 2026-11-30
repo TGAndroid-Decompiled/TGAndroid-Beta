@@ -1,35 +1,62 @@
 package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class lr6 implements Runnable {
     public final byte a;
-    public final iu6 b;
-    public final long c;
-    public final long d;
-    public final int[] e;
+    public final ot6 b;
+    public final TLRPC.messages_Messages c;
+    public final boolean d;
+    public final long e;
+    public final ArrayList f;
+    public final int h;
+    public final int n;
+    public final boolean r;
+    public final int s;
+    public final int w;
 
-    public lr6(iu6 iu6Var, long j, long j2, int[] iArr, byte b) {
+    public lr6(ot6 ot6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
         this.a = b;
-        this.b = iu6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = iArr;
+        this.b = ot6Var;
+        this.c = messages_messages;
+        this.d = i;
+        this.e = j;
+        this.f = arrayList;
+        this.h = i2;
+        this.n = i3;
+        this.r = z;
+        this.s = i4;
+        this.w = i5;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int[] iArr = this.e;
-        long j = this.d;
-        long j2 = this.c;
-        iu6 iu6Var = this.b;
-        switch (b) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
-                return;
-            case 1:
-                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                gl.d3(new lr6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 return;
             default:
-                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                TLRPC.messages_Messages messages_messages = this.c;
+                int i = messages_messages.count;
+                ot6 ot6Var = this.b;
+                ce7 messagesController = ot6Var.getMessagesController();
+                ArrayList<TLRPC.User> arrayList = messages_messages.users;
+                boolean z2 = this.d;
+                messagesController.j4(arrayList, z2);
+                ot6Var.getMessagesController().c4(messages_messages.chats, z2);
+                ep7 notificationCenter = ot6Var.getNotificationCenter();
+                Long valueOf = Long.valueOf(this.e);
+                Integer valueOf2 = Integer.valueOf(i);
+                Integer valueOf3 = Integer.valueOf(this.h);
+                Integer valueOf4 = Integer.valueOf(this.n);
+                Boolean valueOf5 = Boolean.valueOf(this.r);
+                if (this.s != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                notificationCenter.k(33, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
                 return;
         }
     }

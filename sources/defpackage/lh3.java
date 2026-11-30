@@ -1,187 +1,146 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class lh3 extends FrameLayout {
-    public int a;
-    public TextView b;
-    public TextView c;
-    public RadioButton d;
-    public boolean e;
-    public int f;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
+public final class lh3 implements Runnable {
+    public final byte a;
+    public final dk3 b;
 
-    public final void a(boolean z, boolean z2) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        RadioButton radioButton = this.d;
-        TextView textView = this.c;
-        setEnabled(z);
-        TextView textView2 = this.b;
-        float f5 = 0.5f;
-        if (z2) {
-            ViewPropertyAnimator animate = textView2.animate();
-            if (z) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.5f;
-            }
-            animate.alpha(f3).start();
-            ViewPropertyAnimator animate2 = textView.animate();
-            if (z) {
-                f4 = 1.0f;
-            } else {
-                f4 = 0.5f;
-            }
-            animate2.alpha(f4).start();
-            ViewPropertyAnimator animate3 = radioButton.animate();
-            if (z) {
-                f5 = 1.0f;
-            }
-            animate3.alpha(f5).start();
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        textView2.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.5f;
-        }
-        textView.setAlpha(f2);
-        if (z) {
-            f5 = 1.0f;
-        }
-        radioButton.setAlpha(f5);
-    }
-
-    public final void b() {
-        int i;
-        float f;
-        FrameLayout.LayoutParams d;
-        FrameLayout.LayoutParams d2;
-        int i2;
-        float f2;
-        TextView textView = this.b;
-        TextView textView2 = this.c;
-        int visibility = textView2.getVisibility();
-        boolean z = nd6.a0;
-        float f3 = 61.0f;
-        int i3 = 3;
-        if (visibility == 0) {
-            if (z) {
-                i2 = 5;
-            } else {
-                i2 = 3;
-            }
-            int i4 = i2 | 48;
-            if (z) {
-                f2 = this.f;
-            } else {
-                f2 = 61.0f;
-            }
-            if (!z) {
-                f3 = this.f;
-            }
-            d = dve.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
-        } else {
-            if (z) {
-                i = 5;
-            } else {
-                i = 3;
-            }
-            int i5 = i | 48;
-            if (z) {
-                f = 61.0f;
-            } else {
-                f = this.f;
-            }
-            if (z) {
-                f3 = this.f;
-            }
-            d = dve.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
-        }
-        textView.setLayoutParams(d);
-        RadioButton radioButton = this.d;
-        int visibility2 = textView2.getVisibility();
-        boolean z2 = nd6.a0;
-        if (visibility2 == 0) {
-            if (z2) {
-                i3 = 5;
-            }
-            d2 = dve.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        } else {
-            if (!z2) {
-                i3 = 5;
-            }
-            d2 = dve.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        }
-        radioButton.setLayoutParams(d2);
+    public lh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.e) {
-            float f2 = 0.0f;
-            if (nd6.a0) {
-                f = 0.0f;
-            } else {
-                f = this.f;
-            }
-            float L = hm.L(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (nd6.a0) {
-                f2 = this.f;
-            }
-            canvas.drawLine(L, height, measuredWidth - hm.L(f2), getHeight() - 1, brb.j0);
+    public final void run() {
+        k2c k2cVar;
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                dk3Var.fragmentView.dispatchTouchEvent(gl.S());
+                return;
+            case 1:
+                dk3Var.presentFragment(new ThemeActivity(1));
+                return;
+            case 2:
+                dk3Var.getMessagesController().W4(dk3Var.w3(), false);
+                return;
+            case 3:
+                if (LaunchActivity.Q() != null) {
+                    dk3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            case 4:
+                ck3[] ck3VarArr = dk3Var.f0;
+                if (ck3VarArr != null) {
+                    for (ck3 ck3Var : ck3VarArr) {
+                        ck3Var.a.requestLayout();
+                    }
+                }
+                dk3Var.n5();
+                View view = dk3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                kj3 kj3Var = dk3Var.D0;
+                if (kj3Var != null && kj3Var.B0) {
+                    kj3Var.S(false);
+                    return;
+                }
+                dk3Var.Y.r.getText().clear();
+                gl.u1(dk3Var.Y.r);
+                dk3Var.Y.r.clearFocus();
+                dk3Var.Z.b(false);
+                return;
+            case 6:
+                if (dk3Var.T0 != 10) {
+                    dk3Var.A3(false);
+                }
+                if (dk3Var.M && dk3Var.u3().H()) {
+                    dk3Var.F0.h();
+                    return;
+                } else {
+                    dk3Var.Q4(true, true);
+                    return;
+                }
+            case 7:
+                ga2 ga2Var = dk3Var.A1;
+                if (ga2Var != null) {
+                    ga2Var.d();
+                }
+                dk3Var.N2();
+                dk3Var.O2();
+                mi3 mi3Var = dk3Var.E1;
+                if (mi3Var != null) {
+                    mi3Var.setTranslationY(-dk3Var.w.d());
+                    return;
+                }
+                return;
+            case 8:
+                dk3Var.v4();
+                return;
+            case 9:
+                dk3Var.T3();
+                return;
+            case 10:
+                dk3Var.getNotificationCenter().k(24, new Object[0]);
+                return;
+            case 11:
+                dk3Var.h3();
+                return;
+            case 12:
+                dk3Var.p5();
+                return;
+            case 13:
+                dk3Var.P3();
+                return;
+            case 14:
+                dk3Var.K3();
+                return;
+            case 15:
+                dk3Var.getMessagesController().v4(0L, "SETUP_LOGIN_EMAIL");
+                return;
+            case 16:
+                jh5 jh5Var = dk3Var.r0;
+                if (jh5Var != null) {
+                    jh5Var.f(true);
+                }
+                dk3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            case 17:
+                dk3Var.f0[0].a.requestLayout();
+                ui3 ui3Var = dk3Var.H3;
+                if (ui3Var != null && (ui3Var.getFragment() instanceof k2c)) {
+                    k2cVar = (k2c) dk3Var.H3.getFragment();
+                } else {
+                    k2cVar = null;
+                }
+                if (k2cVar != null) {
+                    k2cVar.B0();
+                }
+                dk3Var.b3(false);
+                dk3Var.n5();
+                kj3 kj3Var2 = dk3Var.D0;
+                if (kj3Var2 != null) {
+                    kj3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                dk3Var.x5();
+                return;
+            default:
+                w21.e();
+                dk3Var.presentFragment(new SessionsActivity(0));
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(50.0f) + (this.e ? 1 : 0));
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        int i4 = this.f + 61;
-        TextView textView = this.c;
-        if (textView.getVisibility() == 0) {
-            i3 = 12;
-        } else {
-            i3 = 0;
-        }
-        int L = measuredWidth - hm.L(i4 + i3);
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(hm.L(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hm.L(22.0f), 1073741824));
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(L, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-            L = um8.B(12.0f, textView.getMeasuredWidth(), L);
-        }
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(L, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setHorizontalPadding(int i) {
-        TextView textView = this.c;
-        if (this.f != i) {
-            this.f = i;
-            float f = i;
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = hm.L(f);
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = hm.L(f);
-            b();
-        }
-    }
-
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
     }
 }

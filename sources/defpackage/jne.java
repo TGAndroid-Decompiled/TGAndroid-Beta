@@ -1,12 +1,17 @@
 package defpackage;
-public final class jne {
-    public final Long a;
-    public final bpe b;
-    public final Boolean c;
+public final class jne implements us7 {
+    public static final jne a = new Object();
 
-    public jne(dvd dvdVar) {
-        this.a = (Long) dvdVar.b;
-        this.b = (bpe) dvdVar.c;
-        this.c = (Boolean) dvdVar.d;
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

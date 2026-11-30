@@ -1,84 +1,87 @@
 package defpackage;
-public final class c59 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
 
-    public c59(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class c59 implements Parcelable {
+    public static final Parcelable.Creator<c59> CREATOR = new qy6((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
+
+    public c59(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    public final c59 a(c59 c59Var, String str) {
-        c59 c59Var2;
-        long j;
-        String c = n5f.c(str, this.c);
-        if (c59Var != null) {
-            long j2 = c59Var.b;
-            if (c.equals(n5f.c(str, c59Var.c))) {
-                long j3 = this.b;
-                long j4 = -1;
-                if (j3 != -1) {
-                    j = j2;
-                    long j5 = this.a;
-                    c59Var2 = null;
-                    if (j5 + j3 == c59Var.a) {
-                        if (j != -1) {
-                            j4 = j3 + j;
-                        }
-                        return new c59(j5, j4, c);
-                    }
-                } else {
-                    c59Var2 = null;
-                    j = j2;
-                }
-                if (j != -1) {
-                    long j6 = c59Var.a;
-                    if (j6 + j == this.a) {
-                        if (j3 != -1) {
-                            j4 = j + j3;
-                        }
-                        return new c59(j6, j4, c);
-                    }
-                }
-                return c59Var2;
-            }
-            return null;
+    public static c59 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new c59(6, f);
         }
+        bid.c("Rating", "Invalid percentage-based rating value");
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c59.class == obj.getClass()) {
-            c59 c59Var = (c59) obj;
-            if (this.a == c59Var.a && this.b == c59Var.b && this.c.equals(c59Var.c)) {
-                return true;
+    public static c59 d(float f, int i) {
+        float f2;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    bid.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+                    return null;
+                }
+                f2 = 5.0f;
+            } else {
+                f2 = 4.0f;
             }
+        } else {
+            f2 = 3.0f;
+        }
+        if (f >= 0.0f && f <= f2) {
+            return new c59(i, f);
+        }
+        bid.c("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        if (this.b >= 0.0f) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.d;
-        if (i == 0) {
-            int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-            this.d = hashCode;
-            return hashCode;
-        }
-        return i;
+    @Override
+    public final int describeContents() {
+        return this.a;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
+        String valueOf;
+        StringBuilder sb = new StringBuilder("Rating:style=");
         sb.append(this.a);
-        sb.append(", length=");
-        return ow6.p(sb, this.b, ")");
+        sb.append(" rating=");
+        float f = this.b;
+        if (f < 0.0f) {
+            valueOf = "unrated";
+        } else {
+            valueOf = String.valueOf(f);
+        }
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

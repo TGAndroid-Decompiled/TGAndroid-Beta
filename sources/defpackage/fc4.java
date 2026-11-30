@@ -1,63 +1,56 @@
 package defpackage;
 
-import org.telegram.messenger.a;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 public final class fc4 implements Runnable {
-    public final byte a;
-    public final kc4 b;
-    public final boolean c;
+    public final tc4 a;
+    public final dc4[] b;
+    public final TLRPC.Document c;
+    public final io5 d;
+    public final Object e;
+    public final int f;
+    public final ec4 h;
+    public final long n;
+    public final boolean r;
+    public final int s;
+    public final CountDownLatch w;
 
-    public fc4(kc4 kc4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = kc4Var;
-        this.c = z;
+    public fc4(tc4 tc4Var, dc4[] dc4VarArr, TLRPC.Document document, io5 io5Var, Object obj, int i, ec4 ec4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = tc4Var;
+        this.b = dc4VarArr;
+        this.c = document;
+        this.d = io5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = ec4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        kc4 kc4Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    kc4Var.i(0, z, false);
-                    return;
-                } catch (Exception unused) {
-                    kc4Var.h(0, false);
-                    return;
-                }
-            case 1:
-                String str = kc4Var.P0;
-                if (f21.a) {
-                    fd4.b("finished downloading file to " + kc4Var.L0 + " time = " + (System.currentTimeMillis() - kc4Var.d1) + " dc = " + kc4Var.T + " size = " + hm.i0(kc4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = kc4Var.b1;
-                    if (i == 50331648) {
-                        u4b.c(kc4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        u4b.c(kc4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        u4b.c(kc4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            u4b.c(kc4Var.R).g(a.f(), 7, 1);
-                        } else {
-                            u4b.c(kc4Var.R).g(a.f(), 5, 1);
-                        }
-                    }
-                }
-                kc4Var.g0.c(kc4Var, kc4Var.L0);
-                return;
-            default:
-                kc4Var.Q = 0L;
-                kc4Var.c(null, true, true);
-                kc4Var.y = z;
-                if (kc4Var.j0 != 0 && !kc4Var.e && !kc4Var.j && !kc4Var.r0) {
-                    kc4Var.r();
-                }
-                kc4Var.q(-1);
-                return;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        long j;
+        TLRPC.Document document = this.c;
+        io5 io5Var = this.d;
+        String str = null;
+        if (document == null && io5Var != null) {
+            tL_fileLocationToBeDeprecated = io5Var.f;
+        } else {
+            tL_fileLocationToBeDeprecated = null;
         }
+        if (document == null && io5Var != null) {
+            str = "mp4";
+        }
+        String str2 = str;
+        if (document == null && io5Var != null) {
+            j = io5Var.r;
+        } else {
+            j = 0;
+        }
+        this.b[0] = this.a.Z(document, null, null, tL_fileLocationToBeDeprecated, io5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

@@ -1,5 +1,9 @@
 package defpackage;
+public final class mdd {
+    public static final mf6 b = new mf6("DiscoveryManager", null);
+    public final ggd a;
 
-import java.util.RandomAccess;
-public final class mdd extends m3 implements RandomAccess {
+    public mdd(ggd ggdVar) {
+        this.a = ggdVar;
+    }
 }

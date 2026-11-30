@@ -1,27 +1,21 @@
 package defpackage;
-public final class c8b implements Runnable {
-    public final byte a;
-    public final z8b b;
 
-    public c8b(z8b z8bVar, byte b) {
-        this.a = b;
-        this.b = z8bVar;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c8b implements RequestDelegate {
+    public final long a;
+    public final y06 b;
+    public final s8b c;
+
+    public c8b(s8b s8bVar, long j, y06 y06Var) {
+        this.c = s8bVar;
+        this.a = j;
+        this.b = y06Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        z8b z8bVar = this.b;
-        switch (b) {
-            case 0:
-                z8bVar.s = true;
-                z8bVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                z8bVar.R = false;
-                z8bVar.S = null;
-                return;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new h39(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

@@ -1,26 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class tc6 extends FrameLayout {
-    public final int a;
+import java.util.Locale;
+public abstract class tc6 {
+    public static final int a = 0;
 
-    public tc6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, dve.e(-2, -2, 17));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public tc6(Context context) {
-        this(context, hm.L(40.0f), hm.L(54.0f));
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
     }
 }

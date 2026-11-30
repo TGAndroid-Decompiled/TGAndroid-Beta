@@ -1,6 +1,19 @@
 package defpackage;
-public final class umb extends q08 {
-    public umb(String str) {
-        super(str, null, false, 1);
+
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+public final class umb {
+    public final File a;
+    public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public TLRPC.InputFile f;
+    public TLRPC.InputEncryptedFile g;
+    public byte[] h;
+    public byte[] i;
+
+    public umb(File file) {
+        this.a = file;
     }
 }

@@ -1,21 +1,22 @@
 package defpackage;
-public abstract class kb9 {
-    public static final lb9 a;
 
-    static {
-        ?? r0 = 0;
-        try {
-            r0 = (lb9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (r0 == 0) {
-            r0 = new Object();
-        }
-        a = r0;
+import android.os.Bundle;
+import android.util.Log;
+public final class kb9 {
+    public final lb9 a;
+
+    public kb9(lb9 lb9Var) {
+        this.a = lb9Var;
     }
 
-    public static rj2 a(Class cls) {
-        a.getClass();
-        return new rj2(cls);
+    public static void a(String str, Bundle bundle) {
+        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    }
+
+    public final void b(Bundle bundle) {
+        String string = bundle.getString("groupableTitle");
+        lb9 lb9Var = this.a;
+        lb9Var.g = string;
+        lb9Var.h = bundle.getString("transferableTitle");
     }
 }

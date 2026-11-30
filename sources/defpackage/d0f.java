@@ -1,16 +1,16 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class d0f extends wue {
-    public final byte[] c;
-
-    public d0f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
-    }
-
-    @Override
-    public final byte[] T() {
-        return this.c;
-    }
+import java.util.AbstractCollection;
+public final class d0f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

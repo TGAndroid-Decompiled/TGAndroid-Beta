@@ -1,75 +1,68 @@
 package defpackage;
 
-import android.util.Pair;
-public final class ri7 implements x1a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+public final class ri7 {
+    public final Paint a;
+    public final si7 b;
+    public final si7 c;
+    public final si7 d;
+    public final qi7 e;
+    public final qi7 f;
+    public final float[] g;
+    public byte h;
+    public float i;
 
-    public ri7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? ifc.T(jArr2[jArr2.length - 1]) : j;
+    public ri7() {
+        Paint paint = new Paint();
+        this.a = paint;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new si7(tileMode);
+        this.c = new si7(tileMode);
+        this.d = new si7(Shader.TileMode.REPEAT);
+        this.e = new qi7(2131624359);
+        this.f = new qi7(2131624358);
+        this.g = new float[4];
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = ifc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
-        }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
+    public final Paint a(Bitmap bitmap, Bitmap bitmap2, Bitmap bitmap3, int i, int i2) {
+        si7 si7Var = this.b;
+        boolean b = si7Var.b(bitmap);
+        si7 si7Var2 = this.d;
+        boolean b2 = b | si7Var2.b(bitmap2);
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            si7 si7Var3 = this.c;
+            if ((b2 | si7Var3.b(bitmap3)) || this.h != 1) {
+                this.h = (byte) 1;
+                qi7 qi7Var = this.e;
+                qi7Var.a.setInputBuffer("shaderPattern", si7Var2.d);
+                qi7Var.a.setInputBuffer("shaderGradient", si7Var.d);
+                qi7Var.a.setInputBuffer("shaderGradientSoftLight", si7Var3.d);
+                qi7Var.a.setFloatUniform("transformGradient", qi7Var.b);
+                qi7Var.a.setFloatUniform("transformPattern", qi7Var.c);
+                paint.setShader(qi7Var.a);
+                return paint;
+            }
         } else {
-            d = (j - j2) / (j4 - j2);
+            float a = bwe.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
+            if (b2 || this.i != a || this.h != 2) {
+                this.h = (byte) 2;
+                this.i = a;
+                qi7 qi7Var2 = this.f;
+                qi7Var2.a.setInputBuffer("shaderPattern", si7Var2.d);
+                qi7Var2.a.setInputBuffer("shaderGradient", si7Var.d);
+                qi7Var2.a.setFloatUniform("intensity", a);
+                qi7Var2.a.setFloatUniform("transformGradient", qi7Var2.b);
+                qi7Var2.a.setFloatUniform("transformPattern", qi7Var2.c);
+                paint.setShader(qi7Var2.a);
+                return paint;
+            }
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
-    }
-
-    @Override
-    public final long a() {
-        return -1L;
-    }
-
-    @Override
-    public final long b() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final r1a e(long j) {
-        Pair i = i(ifc.i0(ifc.j(j, 0L, this.c)), this.b, this.a);
-        u1a u1aVar = new u1a(ifc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new r1a(u1aVar, u1aVar);
-    }
-
-    @Override
-    public final long f(long j) {
-        return ifc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+        return paint;
     }
 }

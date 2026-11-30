@@ -1,17 +1,11 @@
 package defpackage;
-public final class g8f extends edc {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class g8f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                m6d.h(ck9.k(i2, "at index "));
+                return;
+            }
+        }
     }
 }

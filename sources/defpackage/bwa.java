@@ -1,43 +1,22 @@
 package defpackage;
+public final class bwa {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final hwa g;
+    public final i59 h;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class bwa extends LinearLayout {
-    public final byte a;
-    public final sxa b;
-
-    public bwa(sxa sxaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = sxaVar;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        sxa sxaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!sxaVar.W2.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!sxaVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!sxaVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (!sxaVar.W2.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public bwa(int i, float f, float f2, int i2, int i3, float f3, hwa hwaVar, i59 i59Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = hwaVar;
+        this.h = i59Var;
     }
 }

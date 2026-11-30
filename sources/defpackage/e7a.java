@@ -1,26 +1,78 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class e7a extends a2a {
-    public final AtomicReferenceArray g;
-
-    public e7a(long j, e7a e7aVar, int i) {
-        super(j, e7aVar, i);
-        this.g = new AtomicReferenceArray(d7a.f);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class e7a implements cl1 {
+    @Override
+    public final long a() {
+        return 0L;
     }
 
     @Override
-    public final int g() {
-        return d7a.f;
+    public final long c() {
+        return 0L;
     }
 
     @Override
-    public final void h(int i, sy2 sy2Var) {
-        this.g.set(i, d7a.e);
-        i();
+    public final boolean h() {
+        return true;
     }
 
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override
+    public final boolean i0(fl1 fl1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final e w() {
+        return null;
+    }
+
+    @Override
+    public final void I(long j) {
+    }
+
+    @Override
+    public final void J(fl1 fl1Var) {
+    }
+
+    @Override
+    public final void X(fl1 fl1Var) {
+    }
+
+    @Override
+    public final void j(fl1 fl1Var) {
+    }
+
+    @Override
+    public final void o(fl1 fl1Var) {
+    }
+
+    @Override
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void B(fl1 fl1Var, int i) {
+    }
+
+    @Override
+    public final void k(fl1 fl1Var, String str) {
+    }
+
+    @Override
+    public final void f0(fl1 fl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void n(fl1 fl1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void y(fl1 fl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

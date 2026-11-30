@@ -1,25 +1,12 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class yxd {
-    public static lxd a(Object obj, Object obj2) {
-        lxd lxdVar = (lxd) obj;
-        lxd lxdVar2 = (lxd) obj2;
-        if (!lxdVar2.isEmpty()) {
-            if (!lxdVar.a) {
-                if (lxdVar.isEmpty()) {
-                    lxdVar = new lxd();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(lxdVar);
-                    linkedHashMap.a = true;
-                    lxdVar = linkedHashMap;
-                }
-            }
-            lxdVar.b();
-            if (!lxdVar2.isEmpty()) {
-                lxdVar.putAll(lxdVar2);
-            }
+import java.util.List;
+public abstract class yxd {
+    public static String a(String str) {
+        if (str != null) {
+            return z9b.u(new z9b(str, (List) null));
         }
-        return lxdVar;
+        kr5.i("applicationId cannot be null");
+        return null;
     }
 }

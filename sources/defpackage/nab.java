@@ -1,71 +1,68 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-public final class nab extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile ke4 c;
-    public long d = -1;
-    public volatile boolean e;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
+public final class nab implements Runnable {
+    public final byte a;
+    public final rab b;
+    public final sj7 c;
 
-    public nab(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public nab(rab rabVar, sj7 sj7Var, byte b) {
+        this.a = b;
+        this.b = rabVar;
+        this.c = sj7Var;
     }
 
     @Override
-    public final void close() {
-        this.e = true;
-        ke4 ke4Var = this.c;
-        if (ke4Var != null) {
-            try {
-                ke4Var.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (!this.e) {
-            int i3 = -1;
-            if (j >= this.b) {
-                return -1;
-            }
-            if (i2 == 0) {
-                return 0;
-            }
-            if (this.c == null || j != this.d) {
-                ke4 ke4Var = this.c;
-                this.c = null;
-                if (ke4Var != null) {
-                    ke4Var.close();
-                }
-                ke4 ke4Var2 = new ke4();
-                ke4Var2.open(new v83(j, this.a));
-                this.c = ke4Var2;
-                this.d = j;
-            }
-            int read = this.c.read(bArr, i, i2);
-            if (!this.e) {
-                if (read <= 0) {
-                    if (read == 0) {
-                        i3 = 0;
+    public final void run() {
+        nab nabVar;
+        byte b = this.a;
+        sj7 sj7Var = this.c;
+        rab rabVar = this.b;
+        switch (b) {
+            case 0:
+                sj7Var.a(rabVar.d1);
+                return;
+            default:
+                rabVar.getClass();
+                try {
+                    try {
+                        qab qabVar = rabVar.d1;
+                        qab qabVar2 = qabVar;
+                        if (qabVar == null) {
+                            ?? obj = new Object();
+                            rabVar.d1 = obj;
+                            qabVar2 = obj;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(rabVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            qabVar2.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            qabVar2.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        rabVar.d1 = rabVar.d1;
+                        nabVar = new nab(rabVar, sj7Var, (byte) 0);
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        rabVar.d1 = rabVar.d1;
+                        nabVar = new nab(rabVar, sj7Var, (byte) 0);
                     }
-                    return i3;
+                    gl.d3(nabVar);
+                    return;
+                } catch (Throwable th) {
+                    rabVar.d1 = rabVar.d1;
+                    gl.d3(new nab(rabVar, sj7Var, (byte) 0));
+                    throw th;
                 }
-                this.d += read;
-                return read;
-            }
-            throw new IOException("closed");
         }
-        throw new IOException("closed");
     }
 }

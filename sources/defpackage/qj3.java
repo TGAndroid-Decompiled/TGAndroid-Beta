@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.MotionEvent;
-public final class qj3 extends sm0 {
-    @Override
-    public final int B1() {
-        return hm.L(48.0f);
+public final class qj3 extends or4 {
+    public final byte L;
+
+    public qj3(Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.L = b;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+        switch (this.L) {
+            case 0:
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 }

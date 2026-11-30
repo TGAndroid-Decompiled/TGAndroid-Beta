@@ -1,40 +1,17 @@
 package defpackage;
-public abstract class itd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
-            }
-            return false;
+public final class itd implements us7 {
+    public static final itd a = new Object();
+
+    static {
+        mqb.y(mqb.n(wed.class, new tdd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+        throw new ClassCastException();
     }
 }

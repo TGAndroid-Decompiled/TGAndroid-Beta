@@ -1,50 +1,30 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class ad8 implements Runnable {
-    public final PhotoViewer a;
-    public final View b;
-    public final ee8 c;
-    public final float d;
-    public final float e;
-    public final AnimatorSet f;
+import android.net.Uri;
+public final class ad8 implements gfc {
+    public final byte a;
+    public final fd8 b;
+    public final boolean c;
 
-    public ad8(PhotoViewer photoViewer, View view, ee8 ee8Var, float f, float f2, AnimatorSet animatorSet) {
-        this.a = photoViewer;
-        this.b = view;
-        this.c = ee8Var;
-        this.d = f;
-        this.e = f2;
-        this.f = animatorSet;
+    public ad8(fd8 fd8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = fd8Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        View view = this.b;
-        ee8 ee8Var = this.c;
-        view.setOutlineProvider(ee8Var);
-        view.setClipToOutline(true);
-        PhotoViewer photoViewer = this.a;
-        photoViewer.x3.setOutlineProvider(ee8Var);
-        photoViewer.x3.setClipToOutline(true);
-        jf8 jf8Var = photoViewer.F2;
-        if (jf8Var != null) {
-            jf8Var.setOutlineProvider(ee8Var);
-            photoViewer.F2.setClipToOutline(true);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        fd8 fd8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                e31.F(fd8Var.b.f0, z).j();
+                return;
+            default:
+                e31.F(fd8Var.b.f0, z).j();
+                return;
         }
-        photoViewer.x3.setTranslationY(this.d);
-        float f = this.e;
-        view.setTranslationY(f);
-        jf8 jf8Var2 = photoViewer.F2;
-        if (jf8Var2 != null) {
-            jf8Var2.setTranslationY(f);
-        }
-        photoViewer.X5 = 0.0f;
-        photoViewer.f0.invalidate();
-        this.f.start();
     }
 }

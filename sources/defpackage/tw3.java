@@ -1,107 +1,64 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class tw3 extends qw3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public pw3 c;
-    public boolean d;
+import android.content.Context;
+public final class tw3 extends gz3 {
+    public final xw3 g0;
 
-    @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = uw3.f;
-        pw3 pw3Var = this.c;
-        if (bitmapArr[pw3Var.a][pw3Var.b] != null) {
-            return true;
-        }
-        return false;
+    public tw3(xw3 xw3Var, Context context, kqb kqbVar) {
+        super(context, kqbVar, false, false, false, true, 0, null, pqb.v0(pqb.v6, kqbVar), false);
+        this.g0 = xw3Var;
     }
 
     @Override
-    public final void b() {
-        if (!a()) {
-            pw3 pw3Var = this.c;
-            uw3.i(pw3Var.a, pw3Var.b);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i;
+    public final boolean h(int i) {
         int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        pw3 pw3Var = this.c;
-        if (!a()) {
-            uw3.i(pw3Var.a, pw3Var.b);
-            Paint paint = uw3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+        int paddingTop;
+        ax3 ax3Var;
+        xw3 xw3Var = this.g0;
+        mw3 mw3Var = xw3Var.b;
+        ww3 ww3Var = xw3Var.c;
+        bx3 bx3Var = xw3Var.f;
+        int i3 = 0;
+        if (this.d) {
+            return false;
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = uw3.c;
-            } else {
-                i = uw3.b;
+        if (bx3Var != null && (ax3Var = bx3Var.h) != null) {
+            if (ax3Var.getSelectedCategory() != null) {
+                int i4 = mw3.q3;
+                mw3Var.C1(0, 0);
+                bx3Var.h.L1(null);
             }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = uw3.c;
-            } else {
-                i2 = uw3.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = uw3.c;
-            } else {
-                i3 = uw3.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = uw3.c;
-            } else {
-                i4 = uw3.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
-        } else {
-            bounds = getBounds();
+            bx3Var.h.J1();
+            bx3Var.b();
         }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-            }
-            canvas.drawBitmap(uw3.f[pw3Var.a][pw3Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
+        if (ww3Var != null) {
+            ww3Var.D(null);
+        }
+        while (true) {
+            if (i3 < ww3Var.E.size()) {
+                i2 = ww3Var.E.keyAt(i3);
+                if (ww3Var.E.valueAt(i3) == i) {
+                    break;
+                }
+                i3++;
+            } else {
+                i2 = -1;
+                break;
             }
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        if (i2 >= 0) {
+            float f = xw3Var.n;
+            if (f >= 0.0f) {
+                paddingTop = mw3Var.getPaddingTop();
+            } else {
+                f = xw3Var.b();
+                xw3Var.n = f;
+                paddingTop = mw3Var.getPaddingTop();
+            }
+            int M = ((int) (f + paddingTop)) - gl.M(102.0f);
+            int i5 = mw3.q3;
+            mw3Var.C1(i2, M);
+        }
+        return true;
     }
 }

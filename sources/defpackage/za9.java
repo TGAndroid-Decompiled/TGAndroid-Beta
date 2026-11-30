@@ -1,67 +1,182 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public final class za9 extends r4 {
-    public final RecyclerView d;
-    public final ya9 e = new ya9(this);
+import java.lang.ref.Reference;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class za9 implements Iterable {
+    public final boolean a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public boolean e;
+    public final Semaphore f;
+    public za9 h;
+    public ya9 n;
 
-    public za9(RecyclerView recyclerView) {
-        this.d = recyclerView;
+    public za9(int i, boolean z) {
+        Semaphore semaphore;
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        if (z) {
+            semaphore = new Semaphore(1);
+        } else {
+            semaphore = null;
+        }
+        this.f = semaphore;
+        this.a = true;
+        this.b = new ArrayList();
     }
 
-    @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if ((view instanceof RecyclerView) && !e()) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            if (recyclerView.getLayoutManager() != null) {
-                v66 v66Var = (v66) recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = v66Var.b;
-                vi2 vi2Var = recyclerView2.b;
-                if (accessibilityEvent != null) {
-                    boolean z = true;
-                    if (!recyclerView2.canScrollVertically(1) && !v66Var.b.canScrollVertically(-1) && !v66Var.b.canScrollHorizontally(-1) && !v66Var.b.canScrollHorizontally(1)) {
-                        z = false;
+    public final boolean add(Object obj) {
+        Object obj2;
+        synchronized (this.b) {
+            boolean z = false;
+            if (indexOf(obj) != -1) {
+                return false;
+            }
+            if (this.e) {
+                ArrayList arrayList = this.d;
+                boolean z2 = false;
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    Reference reference = (Reference) arrayList.get(size);
+                    if (reference != null) {
+                        obj2 = reference.get();
+                    } else {
+                        obj2 = null;
                     }
-                    accessibilityEvent.setScrollable(z);
-                    aa9 aa9Var = v66Var.b.x;
-                    if (aa9Var != null) {
-                        accessibilityEvent.setItemCount(aa9Var.b());
+                    if (obj2 == null) {
+                        arrayList.remove(size);
+                    } else if (obj2 == obj) {
+                        z2 = true;
                     }
                 }
-                if (v66Var.r() > 0) {
-                    accessibilityEvent.setFromIndex(v66Var.K0());
-                    accessibilityEvent.setToIndex(v66Var.M0());
+                if (!z2) {
+                    arrayList.add(new WeakReference(obj));
+                    z = true;
                 }
+                c0f.a(this.c, obj);
+                return z;
+            }
+            this.b.add(new WeakReference(obj));
+            return true;
+        }
+    }
+
+    public final void clear() {
+        synchronized (this.b) {
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    Reference reference = (Reference) obj;
+                    if (!this.c.contains(reference)) {
+                        this.c.add(reference);
+                    }
+                    c0f.a(this.d, reference.get());
+                }
+            } else {
+                arrayList.clear();
             }
         }
     }
 
+    public final int indexOf(Object obj) {
+        if (obj != null) {
+            ArrayList arrayList = this.b;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((Reference) arrayList.get(size)).get() == obj) {
+                    return size;
+                }
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final boolean isEmpty() {
+        boolean z;
+        synchronized (this.b) {
+            boolean z2 = this.e;
+            ArrayList arrayList = this.b;
+            if (z2) {
+                if (arrayList.isEmpty() && this.d.isEmpty()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                return z;
+            }
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 2; size >= 0; size--) {
+                    if (((Reference) arrayList.get(size)).get() == null) {
+                        arrayList.remove(size);
+                    }
+                }
+            }
+            return this.b.isEmpty();
+        }
+    }
+
     @Override
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                ia9 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+    public final Iterator iterator() {
+        ya9 ya9Var;
+        Semaphore semaphore = this.f;
+        if (semaphore != null) {
+            semaphore.acquireUninterruptibly();
+        }
+        synchronized (this.b) {
+            if (this.a) {
+                if (!this.e) {
+                    this.e = true;
+                    ya9 ya9Var2 = this.n;
+                    if (ya9Var2 == null) {
+                        ya9Var = new ya9(this);
+                        this.n = ya9Var;
+                    } else {
+                        ya9Var2.a = this.b.size();
+                        ya9Var = this.n;
+                        ya9Var.b = null;
+                    }
+                    return ya9Var;
+                }
+                throw new IllegalStateException();
+            } else if (this.b.isEmpty()) {
+                return Collections.emptyIterator();
+            } else {
+                return new ya9(this);
             }
         }
     }
 
-    @Override
-    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.za9.d(android.view.View, int, android.os.Bundle):boolean");
+    public final boolean remove(Object obj) {
+        synchronized (this.b) {
+            int indexOf = indexOf(obj);
+            if (indexOf == -1) {
+                return false;
+            }
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                Reference reference = (Reference) arrayList.get(indexOf);
+                if (!this.c.contains(reference)) {
+                    this.c.add(reference);
+                }
+                c0f.a(this.d, reference.get());
+            } else {
+                arrayList.remove(indexOf);
+            }
+            return true;
+        }
     }
 
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        if (!recyclerView.b0() && !recyclerView.v0.g) {
-            return false;
-        }
-        return true;
+    public za9() {
+        this(0, false);
     }
 }

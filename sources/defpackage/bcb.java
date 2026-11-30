@@ -1,59 +1,64 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class bcb extends t99 {
-    public final ccb c;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class bcb implements gfc {
+    public final byte a;
+    public final jcb b;
 
-    public bcb(ccb ccbVar) {
-        this.c = ccbVar;
+    public bcb(jcb jcbVar, byte b) {
+        this.a = b;
+        this.b = jcbVar;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.f == 2) {
-            return true;
+    public final void a(Object obj) {
+        byte b = this.a;
+        jcb jcbVar = this.b;
+        switch (b) {
+            case 0:
+                ocb ocbVar = jcbVar.a0;
+                ocbVar.m1 = (TLRPC.InputPeer) obj;
+                HashSet hashSet = ocbVar.u1;
+                hashSet.clear();
+                if (ocbVar.E1 && ocbVar.A1) {
+                    ocbVar.A1 = false;
+                }
+                gfc gfcVar = ocbVar.Q1;
+                if (gfcVar != null) {
+                    gfcVar.a(ocbVar.m1);
+                }
+                vcb vcbVar = ocbVar.R1;
+                if (vcbVar != null) {
+                    vcbVar.a(new HashSet(hashSet));
+                }
+                jcbVar.h(true);
+                return;
+            case 1:
+                ocb ocbVar2 = jcbVar.a0;
+                int i = ocb.X1;
+                ocbVar2.H0(new mcb(5, ocbVar2.a, (ArrayList) obj), new z78(ocbVar2, (byte) 1), false);
+                return;
+            case 2:
+                ocb ocbVar3 = jcbVar.a0;
+                HashSet hashSet2 = ocbVar3.u1;
+                hashSet2.add(Integer.valueOf(((m8b) obj).a));
+                jcbVar.h(true);
+                vcb vcbVar2 = ocbVar3.R1;
+                if (vcbVar2 != null) {
+                    vcbVar2.a(new HashSet(hashSet2));
+                    return;
+                }
+                return;
+            default:
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
+                }
+                jcbVar.J = str;
+                jcbVar.h(false);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.m1.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.xa9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bcb.t(xa9, int):void");
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int L;
-        ccb ccbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new vcb(ccbVar.getContext(), ccbVar.J0);
-        } else {
-            view = new View(ccbVar.getContext());
-            if (i == 0) {
-                L = (hm.q.y + hm.m) - hm.L(306.0f);
-            } else {
-                L = hm.L(54.0f);
-            }
-            view.setLayoutParams(new ja9(-1, L));
-        }
-        return new xa9(view);
     }
 }

@@ -1,97 +1,38 @@
 package defpackage;
+public final class wqe implements us7 {
+    public static final wqe a = new Object();
+    public static final ob4 b = new ob4("appId", b00.n(mqb.q(yrd.class, new qqd(1))));
+    public static final ob4 c = new ob4("appVersion", b00.n(mqb.q(yrd.class, new qqd(2))));
+    public static final ob4 d = new ob4("firebaseProjectId", b00.n(mqb.q(yrd.class, new qqd(3))));
+    public static final ob4 e = new ob4("mlSdkVersion", b00.n(mqb.q(yrd.class, new qqd(4))));
+    public static final ob4 f = new ob4("tfliteSchemaVersion", b00.n(mqb.q(yrd.class, new qqd(5))));
+    public static final ob4 g = new ob4("gcmSenderId", b00.n(mqb.q(yrd.class, new qqd(6))));
+    public static final ob4 h = new ob4("apiKey", b00.n(mqb.q(yrd.class, new qqd(7))));
+    public static final ob4 i = new ob4("languages", b00.n(mqb.q(yrd.class, new qqd(8))));
+    public static final ob4 j = new ob4("mlSdkInstanceId", b00.n(mqb.q(yrd.class, new qqd(9))));
+    public static final ob4 k = new ob4("isClearcutClient", b00.n(mqb.q(yrd.class, new qqd(10))));
+    public static final ob4 l = new ob4("isStandaloneMlkit", b00.n(mqb.q(yrd.class, new qqd(11))));
+    public static final ob4 m = new ob4("isJsonLogging", b00.n(mqb.q(yrd.class, new qqd(12))));
+    public static final ob4 n = new ob4("buildLevel", b00.n(mqb.q(yrd.class, new qqd(13))));
+    public static final ob4 o = new ob4("optionalModuleVersion", b00.n(mqb.q(yrd.class, new qqd(14))));
 
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public abstract class wqe {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        okb.g(glGetShaderInfoLog);
-        return 0;
-    }
-
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
-        try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() == 1145524273) {
-            int readInt = dataInputStream.readInt();
-            int readInt2 = dataInputStream.readInt();
-            if (readInt2 > 0 && readInt2 <= 16777216) {
-                int[] iArr = new int[1];
-                byte[] bArr = new byte[readInt2];
-                dataInputStream.readFully(bArr);
-                if (dataInputStream.read() == -1) {
-                    ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-                    order.put(bArr).position(0);
-                    do {
-                    } while (GLES20.glGetError() != 0);
-                    GLES30.glProgramBinary(i, readInt, order, readInt2);
-                    int glGetError = GLES20.glGetError();
-                    GLES20.glGetProgramiv(i, 35714, iArr, 0);
-                    if (glGetError == 0 && iArr[0] != 0) {
-                        dataInputStream.close();
-                        return true;
-                    }
-                    dataInputStream.close();
-                    atomicFile.delete();
-                    return false;
-                }
-                throw new IllegalStateException("Invalid binary size");
-            }
-            throw new IllegalStateException("Invalid binary length");
-        }
-        throw new IllegalStateException("Invalid program cache");
-    }
-
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 > 0 && i2 <= 16777216) {
-                ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-                GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-                int i3 = iArr[0];
-                if (i3 > 0) {
-                    byte[] bArr = new byte[i3];
-                    order.position(0);
-                    order.get(bArr);
-                    fileOutputStream = atomicFile.startWrite();
-                    DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                    dataOutputStream.writeInt(1145524273);
-                    dataOutputStream.writeInt(iArr2[0]);
-                    dataOutputStream.writeInt(i3);
-                    dataOutputStream.write(bArr);
-                    dataOutputStream.flush();
-                    atomicFile.finishWrite(fileOutputStream);
-                }
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
-            }
-        }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        r8f r8fVar = (r8f) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, r8fVar.a);
+        vs7Var.a(c, r8fVar.b);
+        vs7Var.a(d, null);
+        vs7Var.a(e, r8fVar.c);
+        vs7Var.a(f, r8fVar.d);
+        vs7Var.a(g, null);
+        vs7Var.a(h, null);
+        vs7Var.a(i, r8fVar.e);
+        vs7Var.a(j, r8fVar.f);
+        vs7Var.a(k, r8fVar.g);
+        vs7Var.a(l, r8fVar.h);
+        vs7Var.a(m, r8fVar.i);
+        vs7Var.a(n, r8fVar.j);
+        vs7Var.a(o, r8fVar.k);
     }
 }

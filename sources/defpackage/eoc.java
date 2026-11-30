@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class eoc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class eoc implements Runnable {
     public final byte a;
-    public final hoc b;
+    public final VoIPService b;
+    public final TLRPC.TL_error c;
 
-    public eoc(hoc hocVar, byte b) {
+    public eoc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = hocVar;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        hoc hocVar = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = hocVar.d;
-                layoutParams.x = (int) floatValue;
-                hm.N3(hocVar.c, hocVar.a, layoutParams);
+                voIPService.lambda$startGroupCall$31(tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startScreenCapture$62(tL_error);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = hocVar.d;
-                layoutParams2.y = (int) floatValue2;
-                hm.N3(hocVar.c, hocVar.a, layoutParams2);
+                voIPService.lambda$startGroupCall$25(tL_error);
                 return;
         }
     }

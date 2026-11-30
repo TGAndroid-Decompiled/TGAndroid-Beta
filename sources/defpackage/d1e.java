@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class d1e {
-    public static final ap a = new ap("AppDataSearch.LIGHTWEIGHT_API", new mt5((byte) 15), new Object());
+public final class d1e implements us7 {
+    public static final d1e a = new Object();
+
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

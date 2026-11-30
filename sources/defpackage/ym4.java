@@ -1,49 +1,77 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-public final class ym4 extends View {
-    public final RectF a;
-    public final qi4 b;
-    public long c;
-    public final an4 d;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
+public final class ym4 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final float d;
+    public final gn4 e;
 
-    public ym4(an4 an4Var, Activity activity) {
-        super(activity);
-        this.d = an4Var;
-        this.a = new RectF();
-        this.b = new qi4(this, (byte) 5);
+    public ym4(gn4 gn4Var, int i, int i2, float f, byte b) {
+        this.a = b;
+        this.e = gn4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        an4 an4Var = this.d;
-        ug8 ug8Var = an4Var.b;
-        long duration = ug8Var.getDuration();
-        if (duration > 0 && brb.k2 != null) {
-            float a = owe.a(((float) ug8Var.k()) / ((float) duration), 0.0f, 1.0f);
-            float N = hm.N(1.5f);
-            RectF rectF = this.a;
-            rectF.set(N, N, getWidth() - N, getHeight() - N);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, brb.k2);
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        float f2 = this.d;
+        gn4 gn4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = gn4Var.f;
+                gn4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (gn4Var.M) {
+                    RelativeLayout relativeLayout2 = gn4Var.f;
+                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
+                    gn4Var.g();
+                    return;
+                }
+                return;
+            case 1:
+                RelativeLayout relativeLayout3 = gn4Var.f;
+                gn4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
+                RelativeLayout relativeLayout4 = gn4Var.f;
+                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
+                gn4Var.g.setX(relativeLayout4.getWidth() - i);
+                gn4Var.h.setX(relativeLayout4.getWidth() - i2);
+                return;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout5 = gn4Var.f;
+                gn4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
+                if (gn4Var.M) {
+                    RelativeLayout relativeLayout6 = gn4Var.f;
+                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
+                    gn4Var.g();
+                    return;
+                }
+                return;
+            default:
+                RelativeLayout relativeLayout7 = gn4Var.f;
+                gn4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
+                RelativeLayout relativeLayout8 = gn4Var.f;
+                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
+                gn4Var.g.setX(relativeLayout8.getWidth() - i2);
+                gn4Var.h.setX(relativeLayout8.getWidth() - i);
+                return;
         }
-        qi4 qi4Var = this.b;
-        removeCallbacks(qi4Var);
-        if (an4Var.N) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            an4Var.u();
-        }
-        if (ug8Var.i()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(qi4Var, 250L);
-        }
+    }
+
+    public ym4(gn4 gn4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = gn4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

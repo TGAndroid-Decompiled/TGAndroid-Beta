@@ -1,73 +1,161 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class vgb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final qa0 i;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class vgb implements ihb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final b08 c = new b08();
 
-    public vgb(qa0 qa0Var, int i) {
-        this.i = qa0Var;
-        this.a = i;
+    public static defpackage.v43 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vgb.a(android.text.Spanned, java.lang.String):v43");
     }
 
-    public final void a() {
-        Object l;
-        Object obj;
-        qa0 qa0Var = this.i;
-        xjb xjbVar = (xjb) qa0Var.f;
-        v74 v74Var = (v74) qa0Var.a;
-        if (v74Var.h() == 2 && v74Var.s() && v74Var.v0() == 0) {
-            cvb y0 = v74Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(v74Var.A());
-            }
-            int k0 = v74Var.k0();
-            int L = v74Var.L();
-            long b0 = v74Var.b0();
-            long max = Math.max(0L, v74Var.o() - Math.max(0L, b0 - v74Var.k()));
-            if (l != null && k0 == -1) {
-                b0 -= ifc.i0(y0.g(l, (zub) qa0Var.e).e);
-            }
-            ((vjb) qa0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((q74) qa0Var.c).a.t1(new i74(2, new zgb(1, i), 1003));
-                        return;
-                    }
-                    return;
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
+        } else {
+            j = 0;
+        }
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
+        }
+        return parseLong2 * 1000;
+    }
+
+    @Override
+    public final ygb j(int i, int i2, byte[] bArr) {
+        return ck9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void l(byte[] bArr, int i, int i2, hhb hhbVar, xt2 xt2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        vgb vgbVar = this;
+        long j = hhbVar.a;
+        b08 b08Var = vgbVar.c;
+        b08Var.L(i + i2, bArr);
+        b08Var.N(i);
+        Charset J = b08Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
+        }
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && hhbVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
+        }
+        while (true) {
+            String n2 = b08Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = b08Var.n(J);
+                } catch (NumberFormatException unused) {
+                    bid.f("SubripParser", "Skipping invalid index: ".concat(n2));
                 }
-            } else {
-                obj = l;
+                if (n == null) {
+                    bid.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = vgbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = vgbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = b08Var.n(J); !TextUtils.isEmpty(n3); n3 = b08Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new y43(b, b2 - b, op5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        xt2Var.accept(new y43(b, b2 - b, op5.u(a(fromHtml, str))));
+                    }
+                    vgbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    bid.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    vgbVar = this;
+                }
             }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            xjbVar.g(1);
-            xjbVar.a.sendEmptyMessageDelayed(1, i);
-            return;
         }
-        if (this.g) {
-            xjbVar.g(1);
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                xt2Var.accept((y43) obj);
+            }
         }
-        this.g = false;
+    }
+
+    @Override
+    public final int s() {
+        return 1;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

@@ -1,170 +1,106 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
-public final class r69 extends na9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final x69 e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class r69 extends k99 {
+    public final Context c;
+    public final v69 d;
 
-    public r69(x69 x69Var) {
-        this.e = x69Var;
-    }
-
-    public static ValueAnimator c(float f, float f2, uu2 uu2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
-        duration.addUpdateListener(new o69(uu2Var, (byte) 1));
-        duration.addListener(new t88(runnable, (byte) 28));
-        duration.start();
-        return duration;
+    public r69(v69 v69Var, Context context) {
+        this.d = v69Var;
+        this.c = context;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        x69 x69Var = this.e;
-        ug2 ug2Var = x69Var.a0;
-        boolean z2 = false;
-        if (ug2Var.K0() != 0) {
-            z = true;
+    public final boolean D(na9 na9Var) {
+        int i = na9Var.f;
+        if (i != 3 && i != 2) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        v69 v69Var = this.d;
+        int i2 = v69Var.f;
+        if (v69Var.e < 0) {
+            i = v69Var.getMediaDataController().h.size();
         } else {
-            z = false;
+            i = 0;
         }
-        float f2 = 0.0f;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f3 = x69Var.r;
-            if (z) {
-                f = 1.0f;
+        return i2 + i + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        v69 v69Var = this.d;
+        if (i == v69Var.c) {
+            return 2;
+        }
+        if (i == v69Var.e) {
+            return 3;
+        }
+        if (i != b() - 1) {
+            return 1;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void t(na9 na9Var, int i) {
+        int i2;
+        int i3;
+        if (d(i) != 1) {
+            return;
+        }
+        v69 v69Var = this.d;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) v69Var.getMediaDataController().h.get(i - v69Var.d);
+        String str = tL_availableReaction.reaction;
+        i2 = ((e) v69Var).currentAccount;
+        boolean contains = str.contains(ot6.d0(i2).S());
+        i3 = ((e) v69Var).currentAccount;
+        ((xa0) na9Var.a).a(tL_availableReaction, contains, i3);
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        vl5 vl5Var;
+        u69 u69Var;
+        v69 v69Var = this.d;
+        Context context = this.c;
+        if (i == 0) {
+            vl5Var = ((e) v69Var).parentLayout;
+            itb itbVar = new itb(context, vl5Var, 2);
+            itbVar.setImportantForAccessibility(4);
+            itbVar.x = v69Var;
+            u69Var = itbVar;
+        } else if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    u69Var = new xa0(context, true, true);
+                } else {
+                    View z62Var = new z62(context, (byte) 22);
+                    z62Var.setTag(-33024);
+                    u69Var = z62Var;
+                }
             } else {
-                f = 0.0f;
+                u69 u69Var2 = new u69(v69Var, context);
+                u69Var2.a(false);
+                u69Var = u69Var2;
             }
-            this.c = c(f3, f, new uu2(this) {
-                public final r69 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    r69 r69Var = this.b;
-                    Float f4 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            x69 x69Var2 = r69Var.e;
-                            Paint paint = x69Var2.h;
-                            float floatValue = f4.floatValue();
-                            x69Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            x69Var2.invalidate();
-                            return;
-                        default:
-                            x69 x69Var3 = r69Var.e;
-                            Paint paint2 = x69Var3.n;
-                            float floatValue2 = f4.floatValue();
-                            x69Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            x69Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final r69 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    r69 r69Var = this.b;
-                    switch (b) {
-                        case 0:
-                            r69Var.c = null;
-                            return;
-                        default:
-                            r69Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.a = z;
+        } else {
+            xnb xnbVar = new xnb(context);
+            xnbVar.setText(sc6.M0(2131751309, null));
+            u69Var = xnbVar;
         }
-        if (ug2Var.M0() != x69Var.b0.b() - 1) {
-            z2 = true;
-        }
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            float f4 = x69Var.s;
-            if (z2) {
-                f2 = 1.0f;
-            }
-            this.d = c(f4, f2, new uu2(this) {
-                public final r69 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    r69 r69Var = this.b;
-                    Float f42 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            x69 x69Var2 = r69Var.e;
-                            Paint paint = x69Var2.h;
-                            float floatValue = f42.floatValue();
-                            x69Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            x69Var2.invalidate();
-                            return;
-                        default:
-                            x69 x69Var3 = r69Var.e;
-                            Paint paint2 = x69Var3.n;
-                            float floatValue2 = f42.floatValue();
-                            x69Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            x69Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final r69 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    r69 r69Var = this.b;
-                    switch (b) {
-                        case 0:
-                            r69Var.c = null;
-                            return;
-                        default:
-                            r69Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.b = z2;
-        }
+        return new na9(u69Var);
     }
 }

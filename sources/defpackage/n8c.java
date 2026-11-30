@@ -1,25 +1,25 @@
 package defpackage;
-public final class n8c implements qpa {
-    public int a;
-    public boolean b;
-    public final o8c c;
 
-    public n8c(o8c o8cVar) {
-        this.c = o8cVar;
+import org.telegram.tgnet.TLRPC;
+public final class n8c implements f7b {
+    public final t8c a;
+
+    public n8c(t8c t8cVar) {
+        this.a = t8cVar;
     }
 
     @Override
-    public final void L(int i, boolean z) {
-        if (this.a != i || this.b != z) {
-            this.a = i;
-            this.b = z;
-            if (i > hm.L(20.0f)) {
-                o8c o8cVar = this.c;
-                if (!o8cVar.n0) {
-                    o8cVar.u0.r0 = false;
-                    o8cVar.n0 = true;
-                }
-            }
-        }
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

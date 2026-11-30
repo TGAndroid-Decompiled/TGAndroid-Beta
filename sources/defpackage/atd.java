@@ -1,27 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class atd implements Executor {
-    public static final atd a;
-    public static final atd[] b;
+public final class atd implements us7 {
+    public static final atd a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new atd[]{r0};
-    }
-
-    public static atd[] values() {
-        return (atd[]) b.clone();
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

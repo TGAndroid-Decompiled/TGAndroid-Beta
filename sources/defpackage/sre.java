@@ -1,12 +1,12 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class sre {
-    public static void a() {
-        SharedPreferences.Editor edit = ye7.f1().edit();
-        for (gi5 gi5Var : gi5.values()) {
-            edit.remove(gi5Var.a);
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        edit.apply();
+        return null;
     }
 }

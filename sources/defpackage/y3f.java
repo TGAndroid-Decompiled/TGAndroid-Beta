@@ -1,3 +1,3 @@
 package defpackage;
-public interface y3f {
+public final class y3f extends s6d {
 }

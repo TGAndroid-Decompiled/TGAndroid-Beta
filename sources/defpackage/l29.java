@@ -1,7 +1,11 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class l29 {
-    public TLRPC.ShareTheme a;
-    public long b;
+    public byte a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 }

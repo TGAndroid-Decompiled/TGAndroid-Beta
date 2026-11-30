@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.SecretMediaViewer;
-public final class t0a extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final SecretMediaViewer d;
+import android.widget.FrameLayout;
+public final class t0a extends FrameLayout {
+    private final Path a;
+    public final v0a b;
 
-    public t0a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                return;
-        }
+    public t0a(v0a v0aVar, Activity activity) {
+        super(activity);
+        this.b = v0aVar;
+        this.a = new Path();
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.Y) {
-                    onAppear.addListener(new z89(this, (byte) 6));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new o69(this, (byte) 15));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        v0a v0aVar = this.b;
+        RectF rectF = v0aVar.S;
+        if (view != v0aVar.O && view != v0aVar.y) {
+            if (view == v0aVar.Q) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(rectF.centerX() + v0aVar.O.getX(), rectF.centerY() + v0aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                canvas.clipRect(0.0f, gl.S1(v0aVar.U, 0.0f, v0aVar.s), getWidth(), gl.S1(v0aVar.V, getHeight(), v0aVar.s));
+                canvas.translate(-v0aVar.Q.getX(), -v0aVar.Q.getY());
+                canvas.translate(v0aVar.O.getX() + rectF.left, v0aVar.O.getY() + rectF.top);
+                canvas.scale(rectF.width() / v0aVar.Q.getMeasuredWidth(), rectF.height() / v0aVar.Q.getMeasuredHeight(), v0aVar.Q.getX(), v0aVar.Q.getY());
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            }
+            return super.drawChild(canvas, view, j);
         }
-    }
-
-    @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.Y) {
-                    onDisappear.addListener(new z89(this, (byte) 7));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new o69(this, (byte) 16));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+        canvas.save();
+        canvas.clipRect(0.0f, gl.S1(v0aVar.U, 0.0f, v0aVar.s), getWidth(), gl.S1(v0aVar.V, getHeight(), v0aVar.s));
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

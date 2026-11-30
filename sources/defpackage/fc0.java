@@ -1,17 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-public final class fc0 extends nc0 {
-    public final ec0 H;
-
-    public fc0(oc0 oc0Var, Activity activity, ec0 ec0Var) {
-        super(oc0Var, activity);
-        this.H = ec0Var;
+import org.telegram.tgnet.TLRPC;
+public final class fc0 extends ac0 {
+    @Override
+    public final void a() {
+        ce7.s1(pdc.t0).o3(this.d, (TLRPC.User) this.c, false);
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.H.invalidate();
+    public final void b(Object... objArr) {
+        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
+            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+            boolean z = this.g;
+            if (z) {
+                if (z) {
+                    this.g = false;
+                    this.b.n(this.a, this.e);
+                }
+                this.f.accept(userFull);
+            }
+        }
     }
 }

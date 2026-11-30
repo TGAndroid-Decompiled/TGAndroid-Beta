@@ -1,1544 +1,1121 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-public final class rg4 extends e {
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+public final class rg4 {
+    public int A;
+    public int A0;
+    public int B;
+    public int B0;
+    public int C;
+    public int C0;
+    public int D;
+    public int D0;
     public int E;
+    public int E0;
     public int F;
-    public ArrayList G;
-    public ArrayList H;
-    public final LongSparseIntArray I;
-    public gg4 J;
-    public hg4 K;
-    public mg4 L;
-    public final ArrayList M;
+    public int F0;
+    public int G;
+    public int G0;
+    public int H0;
+    public int I0;
+    public int J0;
+    public int K0;
+    public int L;
+    public int L0;
+    public int M;
+    public int M0;
     public int N;
-    public boolean O;
-    public final ArrayList P;
-    public final ArrayList Q;
-    public float R;
-    public ei5 S;
-    public boolean T;
-    public w74 U;
+    public int N0;
+    public int O;
+    public int O0;
+    public int P;
+    public float[] P0;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int[] U0;
     public int V;
     public int W;
+    public boolean W0;
     public int X;
-    public fv a;
-    public og4 b;
-    public hoa c;
-    public int d;
-    public boolean e;
-    public boolean f;
+    public int X0;
+    public int Y;
+    public int Y0;
+    public int Z;
+    public final FloatBuffer Z0;
+    public int a0;
+    public final FloatBuffer a1;
+    public int b0;
+    public final FloatBuffer b1;
+    public boolean c;
+    public int c0;
+    public ByteBuffer c1;
+    public boolean d;
+    public int d0;
+    public ByteBuffer d1;
+    public pg4 e;
+    public int e0;
+    public ByteBuffer e1;
+    public float f;
+    public int f0;
+    public qg4 f1;
+    public pg4 g;
+    public int g0;
+    public final boolean g1;
     public boolean h;
-    public boolean n;
-    public final ee7 r;
-    public boolean s;
-    public boolean w;
-    public CharSequence x;
-    public boolean y;
+    public int h0;
+    public qab h1;
+    public int i;
+    public int i0;
+    public int j;
+    public int j0;
+    public int k;
+    public int k0;
+    public int l;
+    public int l0;
+    public int m;
+    public int m0;
+    public int n;
+    public int n0;
+    public jj3 o;
+    public int o0;
+    public int p;
+    public int p0;
+    public int q;
+    public int q0;
+    public int r;
+    public int r0;
+    public int s;
+    public int s0;
+    public int t;
+    public int t0;
+    public int u;
+    public int u0;
+    public int v;
+    public int v0;
+    public int w;
+    public int w0;
+    public int x;
+    public int x0;
+    public int y;
+    public int y0;
+    public int z;
+    public int z0;
+    public boolean a = true;
+    public boolean b = true;
+    public final int[] H = new int[2];
+    public final int[] I = new int[2];
+    public final int[] J = new int[2];
+    public final int[] K = new int[2];
+    public final int[] Q0 = new int[2];
+    public final int[] R0 = new int[1];
+    public final int[] S0 = new int[4];
+    public final int[] T0 = new int[1];
+    public final int[] V0 = new int[1];
+    public boolean i1 = true;
 
-    public rg4(ee7 ee7Var, ArrayList arrayList) {
-        super(null);
-        ee7 ee7Var2;
-        this.d = -1;
-        this.y = true;
-        this.M = new ArrayList();
-        this.P = new ArrayList();
-        this.Q = new ArrayList();
-        this.R = -5.0f;
-        this.r = ee7Var;
-        if (ee7Var == null) {
-            ee7 ee7Var3 = new ee7();
-            this.r = ee7Var3;
-            ee7Var3.a = 2;
-            while (true) {
-                Object obj = getMessagesController().J0.get(this.r.a);
-                ee7Var2 = this.r;
-                if (obj == null) {
-                    break;
-                }
-                ee7Var2.a++;
-            }
-            ee7Var2.b = "";
-            ee7Var2.m = (int) (Math.random() * 8.0d);
-            this.s = true;
-        }
-        TextPaint textPaint = new TextPaint(1);
-        textPaint.setTextSize(hm.L(17.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.r.b);
-        this.x = spannableStringBuilder;
-        CharSequence m = uw3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.x = m;
-        this.x = s67.A5(m, this.r.c, textPaint.getFontMetricsInt(), false);
-        boolean z = !this.r.n;
-        this.y = z;
-        wm.r(this.currentAccount, z);
-        ee7 ee7Var4 = this.r;
-        this.E = ee7Var4.g;
-        this.F = ee7Var4.m;
-        ArrayList arrayList2 = new ArrayList(this.r.h);
-        this.G = arrayList2;
-        if (arrayList != null) {
-            arrayList2.addAll(arrayList);
-        }
-        this.H = new ArrayList(this.r.i);
-        this.I = this.r.j.clone();
+    public rg4(boolean z, qab qabVar) {
+        this.g1 = z;
+        this.h1 = qabVar;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.Z0 = asFloatBuffer;
+        asFloatBuffer.put(new float[]{-1.0f, 1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f});
+        asFloatBuffer.position(0);
+        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
+        allocateDirect2.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.b1 = asFloatBuffer2;
+        asFloatBuffer2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+        asFloatBuffer2.position(0);
+        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
+        allocateDirect3.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
+        this.a1 = asFloatBuffer3;
+        asFloatBuffer3.put(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+        asFloatBuffer3.position(0);
     }
 
-    public static CharSequence E0(int i, String str, boolean z) {
-        Context context;
-        if (i >= 0) {
-            SharedPreferences f1 = ye7.f1();
-            if (!f1.getBoolean("n_" + i, false) && (context = a.b) != null) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                spannableStringBuilder.append((CharSequence) "  ");
-                SpannableString spannableString = new SpannableString("NEW");
-                if (z) {
-                    Drawable e = b10.e(context, 2131232275);
-                    e.setBounds(0, -hm.L(8.0f), e.getIntrinsicWidth(), e.getIntrinsicHeight() - hm.L(8.0f));
-                    spannableString.setSpan(new ImageSpan(e, 0), 0, spannableString.length(), 33);
+    public static int h(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0) {
+            if (g11.a) {
+                yc4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+                yc4.d("shader code:\n " + str);
+            }
+            GLES20.glDeleteShader(glCreateShader);
+            return 0;
+        }
+        return glCreateShader;
+    }
+
+    public final boolean a() {
+        int[] iArr = this.V0;
+        GLES20.glGenTextures(1, iArr, 0);
+        int[] iArr2 = this.Q0;
+        GLES20.glGenTextures(2, iArr2, 0);
+        GLES20.glGenFramebuffers(1, this.R0, 0);
+        GLES20.glBindTexture(3553, iArr2[1]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glBindTexture(3553, iArr[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        int[] iArr3 = new int[1];
+        int h = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+        int h2 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform highp float width;uniform highp float height;uniform sampler2D curvesImage;uniform lowp float skipTone;uniform lowp float shadows;const mediump vec3 hsLuminanceWeighting = vec3(0.3, 0.3, 0.3);uniform lowp float highlights;uniform lowp float contrast;uniform lowp float fadeAmount;const mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);uniform lowp float saturation;uniform lowp float shadowsTintIntensity;uniform lowp float highlightsTintIntensity;uniform lowp vec3 shadowsTintColor;uniform lowp vec3 highlightsTintColor;uniform lowp float exposure;uniform lowp float warmth;uniform lowp float grain;const lowp float permTexUnit = 1.0 / 256.0;const lowp float permTexUnitHalf = 0.5 / 256.0;const lowp float grainsize = 2.3;uniform lowp float vignette;highp float getLuma(highp vec3 rgbP) {return (0.299 * rgbP.r) + (0.587 * rgbP.g) + (0.114 * rgbP.b);}lowp vec3 rgbToHsv(lowp vec3 c) {highp vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);highp vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);highp vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);highp float d = q.x - min(q.w, q.y);highp float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}lowp vec3 hsvToRgb(lowp vec3 c) {highp vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);highp vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);}highp vec3 rgbToHsl(highp vec3 color) {highp vec3 hsl;highp float fmin = min(min(color.r, color.g), color.b);highp float fmax = max(max(color.r, color.g), color.b);highp float delta = fmax - fmin;hsl.z = (fmax + fmin) / 2.0;if (delta == 0.0) {hsl.x = 0.0;hsl.y = 0.0;} else {if (hsl.z < 0.5) {hsl.y = delta / (fmax + fmin);} else {hsl.y = delta / (2.0 - fmax - fmin);}highp float deltaR = (((fmax - color.r) / 6.0) + (delta / 2.0)) / delta;highp float deltaG = (((fmax - color.g) / 6.0) + (delta / 2.0)) / delta;highp float deltaB = (((fmax - color.b) / 6.0) + (delta / 2.0)) / delta;if (color.r == fmax) {hsl.x = deltaB - deltaG;} else if (color.g == fmax) {hsl.x = (1.0 / 3.0) + deltaR - deltaB;} else if (color.b == fmax) {hsl.x = (2.0 / 3.0) + deltaG - deltaR;}if (hsl.x < 0.0) {hsl.x += 1.0;} else if (hsl.x > 1.0) {hsl.x -= 1.0;}}return hsl;}highp float hueToRgb(highp float f1, highp float f2, highp float hue) {if (hue < 0.0) {hue += 1.0;} else if (hue > 1.0) {hue -= 1.0;}highp float res;if ((6.0 * hue) < 1.0) {res = f1 + (f2 - f1) * 6.0 * hue;} else if ((2.0 * hue) < 1.0) {res = f2;} else if ((3.0 * hue) < 2.0) {res = f1 + (f2 - f1) * ((2.0 / 3.0) - hue) * 6.0;} else {res = f1;}return res;}highp vec3 hslToRgb(highp vec3 hsl) {if (hsl.y == 0.0) {return vec3(hsl.z);} else {highp float f2;if (hsl.z < 0.5) {f2 = hsl.z * (1.0 + hsl.y);} else {f2 = (hsl.z + hsl.y) - (hsl.y * hsl.z);}highp float f1 = 2.0 * hsl.z - f2;return vec3(hueToRgb(f1, f2, hsl.x + (1.0/3.0)), hueToRgb(f1, f2, hsl.x), hueToRgb(f1, f2, hsl.x - (1.0/3.0)));}}highp vec3 rgbToYuv(highp vec3 inP) {highp float luma = getLuma(inP);return vec3(luma, (1.0 / 1.772) * (inP.b - luma), (1.0 / 1.402) * (inP.r - luma));}lowp vec3 yuvToRgb(highp vec3 inP) {return vec3(1.402 * inP.b + inP.r, (inP.r - (0.299 * 1.402 / 0.587) * inP.b - (0.114 * 1.772 / 0.587) * inP.g), 1.772 * inP.g + inP.r);}lowp float easeInOutSigmoid(lowp float value, lowp float strength) {if (value > 0.5) {return 1.0 - pow(2.0 - 2.0 * value, 1.0 / (1.0 - strength)) * 0.5;} else {return pow(2.0 * value, 1.0 / (1.0 - strength)) * 0.5;}}lowp vec3 applyLuminanceCurve(lowp vec3 pixel) {highp float index = floor(clamp(pixel.z / (1.0 / 200.0), 0.0, 199.0));pixel.y = mix(0.0, pixel.y, smoothstep(0.0, 0.1, pixel.z) * (1.0 - smoothstep(0.8, 1.0, pixel.z)));pixel.z = texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).a;return pixel;}lowp vec3 applyRGBCurve(lowp vec3 pixel) {highp float index = floor(clamp(pixel.r / (1.0 / 200.0), 0.0, 199.0));pixel.r = texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).r;index = floor(clamp(pixel.g / (1.0 / 200.0), 0.0, 199.0));pixel.g = clamp(texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).g, 0.0, 1.0);index = floor(clamp(pixel.b / (1.0 / 200.0), 0.0, 199.0));pixel.b = clamp(texture2D(curvesImage, vec2(1.0 / 200.0 * index, 0)).b, 0.0, 1.0);return pixel;}highp vec3 fadeAdjust(highp vec3 color, highp float fadeVal) {return (color * (1.0 - fadeVal)) + ((color + (vec3(-0.9772) * pow(vec3(color), vec3(3.0)) + vec3(1.708) * pow(vec3(color), vec3(2.0)) + vec3(-0.1603) * vec3(color) + vec3(0.2878) - color * vec3(0.9))) * fadeVal);}lowp vec3 tintRaiseShadowsCurve(lowp vec3 color) {return vec3(-0.003671) * pow(color, vec3(3.0)) + vec3(0.3842) * pow(color, vec3(2.0)) + vec3(0.3764) * color + vec3(0.2515);}lowp vec3 tintShadows(lowp vec3 texel, lowp vec3 tintColor, lowp float tintAmount) {return clamp(mix(texel, mix(texel, tintRaiseShadowsCurve(texel), tintColor), tintAmount), 0.0, 1.0);} lowp vec3 tintHighlights(lowp vec3 texel, lowp vec3 tintColor, lowp float tintAmount) {return clamp(mix(texel, mix(texel, vec3(1.0) - tintRaiseShadowsCurve(vec3(1.0) - texel), (vec3(1.0) - tintColor)), tintAmount), 0.0, 1.0);}highp vec4 rnm(in highp vec2 tc) {highp float noise = sin(dot(tc, vec2(12.9898, 78.233))) * 43758.5453;return vec4(fract(noise), fract(noise * 1.2154), fract(noise * 1.3453), fract(noise * 1.3647)) * 2.0 - 1.0;}highp float fade(in highp float t) {return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);}highp float pnoise3D(in highp vec3 p) {highp vec3 pi = permTexUnit * floor(p) + permTexUnitHalf;highp vec3 pf = fract(p);highp float perm = rnm(pi.xy).a;highp float n000 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf);highp float n001 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(0.0, 0.0, 1.0));perm = rnm(pi.xy + vec2(0.0, permTexUnit)).a;highp float n010 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(0.0, 1.0, 0.0));highp float n011 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(0.0, 1.0, 1.0));perm = rnm(pi.xy + vec2(permTexUnit, 0.0)).a;highp float n100 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(1.0, 0.0, 0.0));highp float n101 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(1.0, 0.0, 1.0));perm = rnm(pi.xy + vec2(permTexUnit, permTexUnit)).a;highp float n110 = dot(rnm(vec2(perm, pi.z)).rgb * 4.0 - 1.0, pf - vec3(1.0, 1.0, 0.0));highp float n111 = dot(rnm(vec2(perm, pi.z + permTexUnit)).rgb * 4.0 - 1.0, pf - vec3(1.0, 1.0, 1.0));highp vec4 n_x = mix(vec4(n000, n001, n010, n011), vec4(n100, n101, n110, n111), fade(pf.x));highp vec2 n_xy = mix(n_x.xy, n_x.zw, fade(pf.y));return mix(n_xy.x, n_xy.y, fade(pf.z));}lowp vec2 coordRot(in lowp vec2 tc, in lowp float angle) {return vec2(((tc.x * 2.0 - 1.0) * cos(angle) - (tc.y * 2.0 - 1.0) * sin(angle)) * 0.5 + 0.5, ((tc.y * 2.0 - 1.0) * cos(angle) + (tc.x * 2.0 - 1.0) * sin(angle)) * 0.5 + 0.5);}void main() {lowp vec4 source = texture2D(sTexture, vTextureCoord);lowp vec4 result = source;const lowp float toolEpsilon = 0.005;if (skipTone < toolEpsilon) {result = vec4(applyRGBCurve(hslToRgb(applyLuminanceCurve(rgbToHsl(result.rgb)))), result.a);}mediump float hsLuminance = dot(result.rgb, hsLuminanceWeighting);mediump float shadow = clamp((pow(hsLuminance, 1.0 / shadows) + (-0.76) * pow(hsLuminance, 2.0 / shadows)) - hsLuminance, 0.0, 1.0);mediump float highlight = clamp((1.0 - (pow(1.0 - hsLuminance, 1.0 / (2.0 - highlights)) + (-0.8) * pow(1.0 - hsLuminance, 2.0 / (2.0 - highlights)))) - hsLuminance, -1.0, 0.0);lowp vec3 hsresult = vec3(0.0, 0.0, 0.0) + ((hsLuminance + shadow + highlight) - 0.0) * ((result.rgb - vec3(0.0, 0.0, 0.0)) / (hsLuminance - 0.0));mediump float contrastedLuminance = ((hsLuminance - 0.5) * 1.5) + 0.5;mediump float whiteInterp = contrastedLuminance * contrastedLuminance * contrastedLuminance;mediump float whiteTarget = clamp(highlights, 1.0, 2.0) - 1.0;hsresult = mix(hsresult, vec3(1.0), whiteInterp * whiteTarget);mediump float invContrastedLuminance = 1.0 - contrastedLuminance;mediump float blackInterp = invContrastedLuminance * invContrastedLuminance * invContrastedLuminance;mediump float blackTarget = 1.0 - clamp(shadows, 0.0, 1.0);hsresult = mix(hsresult, vec3(0.0), blackInterp * blackTarget);result = vec4(hsresult.rgb, result.a);result = vec4(clamp(((result.rgb - vec3(0.5)) * contrast + vec3(0.5)), 0.0, 1.0), result.a);if (abs(fadeAmount) > toolEpsilon) {result.rgb = fadeAdjust(result.rgb, fadeAmount);}lowp float satLuminance = dot(result.rgb, satLuminanceWeighting);lowp vec3 greyScaleColor = vec3(satLuminance);result = vec4(clamp(mix(greyScaleColor, result.rgb, saturation), 0.0, 1.0), result.a);if (abs(shadowsTintIntensity) > toolEpsilon) {result.rgb = tintShadows(result.rgb, shadowsTintColor, shadowsTintIntensity * 2.0);}if (abs(highlightsTintIntensity) > toolEpsilon) {result.rgb = tintHighlights(result.rgb, highlightsTintColor, highlightsTintIntensity * 2.0);}if (abs(exposure) > toolEpsilon) {mediump float mag = exposure * 1.045;mediump float exppower = 1.0 + abs(mag);if (mag < 0.0) {exppower = 1.0 / exppower;}result.r = 1.0 - pow((1.0 - result.r), exppower);result.g = 1.0 - pow((1.0 - result.g), exppower);result.b = 1.0 - pow((1.0 - result.b), exppower);}if (abs(warmth) > toolEpsilon) {highp vec3 yuvVec;if (warmth > 0.0 ) {yuvVec = vec3(0.1765, -0.1255, 0.0902);} else {yuvVec = -vec3(0.0588, 0.1569, -0.1255);}highp vec3 yuvColor = rgbToYuv(result.rgb);highp float luma = yuvColor.r;highp float curveScale = sin(luma * 3.14159);yuvColor += 0.375 * warmth * curveScale * yuvVec;result.rgb = yuvToRgb(yuvColor);}if (abs(grain) > toolEpsilon) {highp vec3 rotOffset = vec3(1.425, 3.892, 5.835);highp vec2 rotCoordsR = coordRot(vTextureCoord, rotOffset.x);highp vec3 noise = vec3(pnoise3D(vec3(rotCoordsR * vec2(width / grainsize, height / grainsize),0.0)));lowp vec3 lumcoeff = vec3(0.299,0.587,0.114);lowp float luminance = dot(result.rgb, lumcoeff);lowp float lum = smoothstep(0.2, 0.0, luminance);lum += luminance;noise = mix(noise,vec3(0.0),pow(lum,4.0));result.rgb = result.rgb + noise * grain;}if (abs(vignette) > toolEpsilon) {const lowp float midpoint = 0.7;const lowp float fuzziness = 0.62;lowp float radDist = length(vTextureCoord - 0.5) / sqrt(0.5);lowp float mag = easeInOutSigmoid(radDist * midpoint, fuzziness) * vignette * 0.645;result.rgb = mix(pow(result.rgb, vec3(1.0 / (1.0 - mag))), vec3(0.0), mag * mag);}gl_FragColor = result;}");
+        if (h != 0 && h2 != 0) {
+            int glCreateProgram = GLES20.glCreateProgram();
+            this.T = glCreateProgram;
+            GLES20.glAttachShader(glCreateProgram, h);
+            GLES20.glAttachShader(this.T, h2);
+            GLES20.glBindAttribLocation(this.T, 0, "position");
+            GLES20.glBindAttribLocation(this.T, 1, "inputTexCoord");
+            GLES20.glLinkProgram(this.T);
+            GLES20.glGetProgramiv(this.T, 35714, iArr3, 0);
+            int i = iArr3[0];
+            int i2 = this.T;
+            if (i == 0) {
+                GLES20.glDeleteProgram(i2);
+                this.T = 0;
+            } else {
+                this.U = GLES20.glGetAttribLocation(i2, "position");
+                this.V = GLES20.glGetAttribLocation(this.T, "inputTexCoord");
+                this.W = GLES20.glGetUniformLocation(this.T, "sTexture");
+                this.X = GLES20.glGetUniformLocation(this.T, "shadows");
+                this.Y = GLES20.glGetUniformLocation(this.T, "highlights");
+                this.Z = GLES20.glGetUniformLocation(this.T, "exposure");
+                this.a0 = GLES20.glGetUniformLocation(this.T, "contrast");
+                this.b0 = GLES20.glGetUniformLocation(this.T, "saturation");
+                this.c0 = GLES20.glGetUniformLocation(this.T, "warmth");
+                this.d0 = GLES20.glGetUniformLocation(this.T, "vignette");
+                this.e0 = GLES20.glGetUniformLocation(this.T, "grain");
+                this.f0 = GLES20.glGetUniformLocation(this.T, "width");
+                this.g0 = GLES20.glGetUniformLocation(this.T, "height");
+                this.h0 = GLES20.glGetUniformLocation(this.T, "curvesImage");
+                this.i0 = GLES20.glGetUniformLocation(this.T, "skipTone");
+                this.j0 = GLES20.glGetUniformLocation(this.T, "fadeAmount");
+                this.k0 = GLES20.glGetUniformLocation(this.T, "shadowsTintIntensity");
+                this.l0 = GLES20.glGetUniformLocation(this.T, "highlightsTintIntensity");
+                this.m0 = GLES20.glGetUniformLocation(this.T, "shadowsTintColor");
+                this.n0 = GLES20.glGetUniformLocation(this.T, "highlightsTintColor");
+            }
+            int h3 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;uniform highp float inputWidth;uniform highp float inputHeight;varying vec2 leftTexCoord;varying vec2 rightTexCoord;varying vec2 topTexCoord;varying vec2 bottomTexCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;highp vec2 widthStep = vec2(1.0 / inputWidth, 0.0);highp vec2 heightStep = vec2(0.0, 1.0 / inputHeight);leftTexCoord = inputTexCoord - widthStep;rightTexCoord = inputTexCoord + widthStep;topTexCoord = inputTexCoord + heightStep;bottomTexCoord = inputTexCoord - heightStep;}");
+            int h4 = h(35632, "precision highp float;varying vec2 vTextureCoord;varying vec2 leftTexCoord;varying vec2 rightTexCoord;varying vec2 topTexCoord;varying vec2 bottomTexCoord;uniform sampler2D sTexture;uniform float sharpen;void main() {vec4 result = texture2D(sTexture, vTextureCoord);vec3 leftTextureColor = texture2D(sTexture, leftTexCoord).rgb;vec3 rightTextureColor = texture2D(sTexture, rightTexCoord).rgb;vec3 topTextureColor = texture2D(sTexture, topTexCoord).rgb;vec3 bottomTextureColor = texture2D(sTexture, bottomTexCoord).rgb;result.rgb = result.rgb * (1.0 + 4.0 * sharpen) - (leftTextureColor + rightTextureColor + topTextureColor + bottomTextureColor) * sharpen;gl_FragColor = result;}");
+            if (h3 != 0 && h4 != 0) {
+                int glCreateProgram2 = GLES20.glCreateProgram();
+                this.H0 = glCreateProgram2;
+                GLES20.glAttachShader(glCreateProgram2, h3);
+                GLES20.glAttachShader(this.H0, h4);
+                GLES20.glBindAttribLocation(this.H0, 0, "position");
+                GLES20.glBindAttribLocation(this.H0, 1, "inputTexCoord");
+                GLES20.glLinkProgram(this.H0);
+                GLES20.glGetProgramiv(this.H0, 35714, iArr3, 0);
+                int i3 = iArr3[0];
+                int i4 = this.H0;
+                if (i3 == 0) {
+                    GLES20.glDeleteProgram(i4);
+                    this.H0 = 0;
                 } else {
-                    Drawable e2 = b10.e(context, 2131232273);
-                    Drawable e3 = b10.e(context, 2131232274);
-                    int w0 = brb.w0(null, brb.Ki, false);
-                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                    e2.setColorFilter(new PorterDuffColorFilter(w0, mode));
-                    e3.setColorFilter(new PorterDuffColorFilter(brb.w0(null, brb.Ji, false), mode));
-                    go2 go2Var = new go2(e2, e3);
-                    go2Var.setBounds(0, 0, go2Var.getIntrinsicWidth(), go2Var.getIntrinsicHeight());
-                    spannableString.setSpan(new ImageSpan(go2Var, 0), 0, spannableString.length(), 33);
+                    this.L0 = GLES20.glGetAttribLocation(i4, "position");
+                    this.M0 = GLES20.glGetAttribLocation(this.H0, "inputTexCoord");
+                    this.N0 = GLES20.glGetUniformLocation(this.H0, "sTexture");
+                    this.J0 = GLES20.glGetUniformLocation(this.H0, "inputWidth");
+                    this.K0 = GLES20.glGetUniformLocation(this.H0, "inputHeight");
+                    this.I0 = GLES20.glGetUniformLocation(this.H0, "sharpen");
                 }
-                spannableStringBuilder.append((CharSequence) spannableString);
-                return spannableStringBuilder;
-            }
-        }
-        return str;
-    }
-
-    public static wqb b0(rg4 rg4Var) {
-        return rg4Var.resourceProvider;
-    }
-
-    public static boolean j0(TLRPC.Chat chat) {
-        if (!de2.y(3, chat)) {
-            if (!de2.t0(chat) || chat.join_request) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean n0(CharSequence charSequence) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            hn[] hnVarArr = (hn[]) spanned.getSpans(0, spanned.length(), hn.class);
-            if (hnVarArr != null && hnVarArr.length > 0) {
-                return true;
+                pg4 pg4Var = new pg4(8.0f, 3.0f, false);
+                this.g = pg4Var;
+                if (pg4Var.a() && j()) {
+                    int h5 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                    int h6 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform lowp float excludeSize;uniform lowp vec2 excludePoint;uniform lowp float excludeBlurSize;uniform highp float angle;uniform highp float aspectRatio;void main() {lowp vec4 sharpImageColor = texture2D(sTexture, vTextureCoord);lowp vec4 blurredImageColor = texture2D(inputImageTexture2, vTextureCoord);highp vec2 texCoordToUse = vec2(vTextureCoord.x, (vTextureCoord.y * aspectRatio + 0.5 - 0.5 * aspectRatio));highp float distanceFromCenter = abs((texCoordToUse.x - excludePoint.x) * aspectRatio * cos(angle) + (texCoordToUse.y - excludePoint.y) * sin(angle));gl_FragColor = mix(sharpImageColor, blurredImageColor, smoothstep(excludeSize - excludeBlurSize, excludeSize, distanceFromCenter));}");
+                    if (h5 != 0 && h6 != 0) {
+                        int glCreateProgram3 = GLES20.glCreateProgram();
+                        this.o0 = glCreateProgram3;
+                        GLES20.glAttachShader(glCreateProgram3, h5);
+                        GLES20.glAttachShader(this.o0, h6);
+                        GLES20.glBindAttribLocation(this.o0, 0, "position");
+                        GLES20.glBindAttribLocation(this.o0, 1, "inputTexCoord");
+                        GLES20.glLinkProgram(this.o0);
+                        GLES20.glGetProgramiv(this.o0, 35714, iArr3, 0);
+                        int i5 = iArr3[0];
+                        int i6 = this.o0;
+                        if (i5 == 0) {
+                            GLES20.glDeleteProgram(i6);
+                            this.o0 = 0;
+                        } else {
+                            this.p0 = GLES20.glGetAttribLocation(i6, "position");
+                            this.q0 = GLES20.glGetAttribLocation(this.o0, "inputTexCoord");
+                            this.r0 = GLES20.glGetUniformLocation(this.o0, "sTexture");
+                            this.s0 = GLES20.glGetUniformLocation(this.o0, "inputImageTexture2");
+                            this.t0 = GLES20.glGetUniformLocation(this.o0, "excludeSize");
+                            this.u0 = GLES20.glGetUniformLocation(this.o0, "excludePoint");
+                            this.v0 = GLES20.glGetUniformLocation(this.o0, "excludeBlurSize");
+                            this.w0 = GLES20.glGetUniformLocation(this.o0, "angle");
+                            this.x0 = GLES20.glGetUniformLocation(this.o0, "aspectRatio");
+                        }
+                        int h7 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                        int h8 = h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform lowp float excludeSize;uniform lowp vec2 excludePoint;uniform lowp float excludeBlurSize;uniform highp float aspectRatio;void main() {lowp vec4 sharpImageColor = texture2D(sTexture, vTextureCoord);lowp vec4 blurredImageColor = texture2D(inputImageTexture2, vTextureCoord);highp vec2 texCoordToUse = vec2(vTextureCoord.x, (vTextureCoord.y * aspectRatio + 0.5 - 0.5 * aspectRatio));highp float distanceFromCenter = distance(excludePoint, texCoordToUse);gl_FragColor = mix(sharpImageColor, blurredImageColor, smoothstep(excludeSize - excludeBlurSize, excludeSize, distanceFromCenter));}");
+                        if (h7 != 0 && h8 != 0) {
+                            int glCreateProgram4 = GLES20.glCreateProgram();
+                            this.y0 = glCreateProgram4;
+                            GLES20.glAttachShader(glCreateProgram4, h7);
+                            GLES20.glAttachShader(this.y0, h8);
+                            GLES20.glBindAttribLocation(this.y0, 0, "position");
+                            GLES20.glBindAttribLocation(this.y0, 1, "inputTexCoord");
+                            GLES20.glLinkProgram(this.y0);
+                            GLES20.glGetProgramiv(this.y0, 35714, iArr3, 0);
+                            int i7 = iArr3[0];
+                            int i8 = this.y0;
+                            if (i7 == 0) {
+                                GLES20.glDeleteProgram(i8);
+                                this.y0 = 0;
+                            } else {
+                                this.z0 = GLES20.glGetAttribLocation(i8, "position");
+                                this.A0 = GLES20.glGetAttribLocation(this.y0, "inputTexCoord");
+                                this.B0 = GLES20.glGetUniformLocation(this.y0, "sTexture");
+                                this.C0 = GLES20.glGetUniformLocation(this.y0, "inputImageTexture2");
+                                this.D0 = GLES20.glGetUniformLocation(this.y0, "excludeSize");
+                                this.E0 = GLES20.glGetUniformLocation(this.y0, "excludePoint");
+                                this.F0 = GLES20.glGetUniformLocation(this.y0, "excludeBlurSize");
+                                this.G0 = GLES20.glGetUniformLocation(this.y0, "aspectRatio");
+                            }
+                            int h9 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                            int h10 = h(35632, "precision highp float;varying vec2 vTextureCoord;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;uniform float intensity;float enhance(float value) {const vec2 offset = vec2(0.001953125, 0.03125);value = value + offset.x;vec2 coord = (clamp(vTextureCoord, 0.125, 1.0 - 0.125001) - 0.125) * 4.0;vec2 frac = fract(coord);coord = floor(coord);float p00 = float(coord.y * 4.0 + coord.x) * 0.0625 + offset.y;float p01 = float(coord.y * 4.0 + coord.x + 1.0) * 0.0625 + offset.y;float p10 = float((coord.y + 1.0) * 4.0 + coord.x) * 0.0625 + offset.y;float p11 = float((coord.y + 1.0) * 4.0 + coord.x + 1.0) * 0.0625 + offset.y;vec3 c00 = texture2D(inputImageTexture2, vec2(value, p00)).rgb;vec3 c01 = texture2D(inputImageTexture2, vec2(value, p01)).rgb;vec3 c10 = texture2D(inputImageTexture2, vec2(value, p10)).rgb;vec3 c11 = texture2D(inputImageTexture2, vec2(value, p11)).rgb;float c1 = ((c00.r - c00.g) / (c00.b - c00.g));float c2 = ((c01.r - c01.g) / (c01.b - c01.g));float c3 = ((c10.r - c10.g) / (c10.b - c10.g));float c4 = ((c11.r - c11.g) / (c11.b - c11.g));float c1_2 = mix(c1, c2, frac.x);float c3_4 = mix(c3, c4, frac.x);return mix(c1_2, c3_4, frac.y);}vec3 hsv_to_rgb(vec3 c) {vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);vec4 hsv = texel;hsv.y = min(1.0, hsv.y * 1.2);hsv.z = min(1.0, enhance(hsv.z) * 1.1);gl_FragColor = vec4(hsv_to_rgb(mix(texel.xyz, hsv.xyz, intensity)), texel.w);}");
+                            if (h9 != 0 && h10 != 0) {
+                                int glCreateProgram5 = GLES20.glCreateProgram();
+                                this.N = glCreateProgram5;
+                                GLES20.glAttachShader(glCreateProgram5, h9);
+                                GLES20.glAttachShader(this.N, h10);
+                                GLES20.glBindAttribLocation(this.N, 0, "position");
+                                GLES20.glBindAttribLocation(this.N, 1, "inputTexCoord");
+                                GLES20.glLinkProgram(this.N);
+                                GLES20.glGetProgramiv(this.N, 35714, iArr3, 0);
+                                int i9 = iArr3[0];
+                                int i10 = this.N;
+                                if (i9 == 0) {
+                                    GLES20.glDeleteProgram(i10);
+                                    this.N = 0;
+                                } else {
+                                    this.O = GLES20.glGetAttribLocation(i10, "position");
+                                    this.P = GLES20.glGetAttribLocation(this.N, "inputTexCoord");
+                                    this.Q = GLES20.glGetUniformLocation(this.N, "sTexture");
+                                    this.R = GLES20.glGetUniformLocation(this.N, "intensity");
+                                    this.S = GLES20.glGetUniformLocation(this.N, "inputImageTexture2");
+                                }
+                                int h11 = h(35632, "precision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform sampler2D sTexture;uniform sampler2D inputImageTexture2;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 blurredImage = texture2D(inputImageTexture2, texCoord2);gl_FragColor = vec4((image.rgb - blurredImage.rgb + vec3(0.5,0.5,0.5)), image.a);}");
+                                int h12 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = inputTexCoord;texCoord2 = inputTexCoord;}");
+                                if (h12 != 0 && h11 != 0) {
+                                    int glCreateProgram6 = GLES20.glCreateProgram();
+                                    this.p = glCreateProgram6;
+                                    GLES20.glAttachShader(glCreateProgram6, h12);
+                                    GLES20.glAttachShader(this.p, h11);
+                                    GLES20.glBindAttribLocation(this.p, 0, "position");
+                                    GLES20.glBindAttribLocation(this.p, 1, "inputTexCoord");
+                                    GLES20.glLinkProgram(this.p);
+                                    GLES20.glGetProgramiv(this.p, 35714, iArr3, 0);
+                                    int i11 = iArr3[0];
+                                    int i12 = this.p;
+                                    if (i11 == 0) {
+                                        GLES20.glDeleteProgram(i12);
+                                        this.p = 0;
+                                    } else {
+                                        this.q = GLES20.glGetAttribLocation(i12, "position");
+                                        this.r = GLES20.glGetAttribLocation(this.p, "inputTexCoord");
+                                        this.s = GLES20.glGetUniformLocation(this.p, "sTexture");
+                                        this.t = GLES20.glGetUniformLocation(this.p, "inputImageTexture2");
+                                    }
+                                    int h13 = h(35632, "precision lowp float;varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {vec4 color = texture2D(sTexture, vTextureCoord);float hardLightColor = color.b;for (int i = 0; i < 3; ++i){if (hardLightColor < 0.5) {hardLightColor = hardLightColor * hardLightColor * 2.0;} else {hardLightColor = 1.0 - (1.0 - hardLightColor) * (1.0 - hardLightColor) * 2.0;}}float k = 255.0 / (164.0 - 75.0);hardLightColor = (hardLightColor - 75.0 / 255.0) * k;gl_FragColor = vec4(vec3(hardLightColor), color.a);}");
+                                    int h14 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                                    if (h14 != 0 && h13 != 0) {
+                                        int glCreateProgram7 = GLES20.glCreateProgram();
+                                        this.D = glCreateProgram7;
+                                        GLES20.glAttachShader(glCreateProgram7, h14);
+                                        GLES20.glAttachShader(this.D, h13);
+                                        GLES20.glBindAttribLocation(this.D, 0, "position");
+                                        GLES20.glBindAttribLocation(this.D, 1, "inputTexCoord");
+                                        GLES20.glLinkProgram(this.D);
+                                        GLES20.glGetProgramiv(this.D, 35714, iArr3, 0);
+                                        int i13 = iArr3[0];
+                                        int i14 = this.D;
+                                        if (i13 == 0) {
+                                            GLES20.glDeleteProgram(i14);
+                                            this.D = 0;
+                                        } else {
+                                            this.E = GLES20.glGetAttribLocation(i14, "position");
+                                            this.F = GLES20.glGetAttribLocation(this.D, "inputTexCoord");
+                                            this.G = GLES20.glGetUniformLocation(this.D, "sTexture");
+                                        }
+                                        jj3 jj3Var = new jj3((byte) 3, false);
+                                        int[] iArr4 = new int[1];
+                                        jj3Var.b = iArr4;
+                                        ArrayList arrayList = new ArrayList();
+                                        arrayList.add(new PointF(0.0f, 0.0f));
+                                        arrayList.add(new PointF(0.5f, 0.5f));
+                                        arrayList.add(new PointF(1.0f, 1.0f));
+                                        ArrayList arrayList2 = new ArrayList();
+                                        arrayList2.add(new PointF(0.0f, 0.0f));
+                                        arrayList2.add(new PointF(0.47f, 0.57f));
+                                        arrayList2.add(new PointF(1.0f, 1.0f));
+                                        float[] V = jj3.V(arrayList2);
+                                        float[] V2 = jj3.V(arrayList);
+                                        GLES20.glGenTextures(1, iArr4, 0);
+                                        GLES20.glBindTexture(3553, iArr4[0]);
+                                        GLES20.glTexParameteri(3553, 10241, 9729);
+                                        GLES20.glTexParameteri(3553, 10240, 9729);
+                                        GLES20.glTexParameteri(3553, 10242, 33071);
+                                        GLES20.glTexParameteri(3553, 10243, 33071);
+                                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(1024);
+                                        allocateDirect.order(ByteOrder.LITTLE_ENDIAN);
+                                        if (V2.length >= 256 && V2.length >= 256 && V2.length >= 256 && V.length >= 256) {
+                                            for (int i15 = 0; i15 < 256; i15++) {
+                                                float f = i15;
+                                                int min = (int) Math.min(Math.max(V2[i15] + f, 0.0f), 255.0f);
+                                                int min2 = (int) Math.min(Math.max(V2[i15] + f, 0.0f), 255.0f);
+                                                int min3 = (int) Math.min(Math.max(f + V2[i15], 0.0f), 255.0f);
+                                                allocateDirect.put((byte) Math.min(Math.max(min3 + V[min3], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min2 + V[min2], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) Math.min(Math.max(min + V[min], 0.0f), 255.0f));
+                                                allocateDirect.put((byte) -1);
+                                            }
+                                            allocateDirect.position(0);
+                                            GLES20.glTexImage2D(3553, 0, 6408, 256, 1, 0, 6408, 5121, allocateDirect);
+                                        }
+                                        this.o = jj3Var;
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         return false;
     }
 
-    public static void v0(ee7 ee7Var, int i, String str, ArrayList arrayList, boolean z, int i2, ArrayList arrayList2, ArrayList arrayList3, boolean z2, boolean z3, boolean z4, boolean z5, e eVar, Runnable runnable) {
-        if (ee7Var.g != i || z4) {
-            ee7Var.e = -1;
-            if (z5) {
-                ee7Var.d = -1;
-            }
-        }
-        ee7Var.g = i;
-        ee7Var.b = str;
-        ee7Var.c = arrayList;
-        ee7Var.m = i2;
-        ee7Var.i = arrayList3;
-        ee7Var.h = arrayList2;
-        ee7Var.n = z;
-        if (z2) {
-            ye7 messagesController = eVar.getMessagesController();
-            HashSet hashSet = messagesController.p4;
-            ArrayList arrayList4 = messagesController.G0;
-            if (z3) {
-                int size = arrayList4.size();
-                int i3 = 254;
-                for (int i4 = 0; i4 < size; i4++) {
-                    i3 = Math.min(i3, ((ee7) messagesController.G0.get(i4)).f);
-                }
-                ee7Var.f = i3 - 1;
-                boolean d = ((ee7) messagesController.G0.get(0)).d();
-                ArrayList arrayList5 = messagesController.G0;
-                if (d) {
-                    arrayList5.add(1, ee7Var);
-                } else {
-                    arrayList5.add(0, ee7Var);
-                }
-            } else {
-                int size2 = arrayList4.size();
-                int i5 = 0;
-                for (int i6 = 0; i6 < size2; i6++) {
-                    i5 = Math.max(i5, ((ee7) messagesController.G0.get(i6)).f);
-                }
-                ee7Var.f = i5 + 1;
-                messagesController.G0.add(ee7Var);
-            }
-            messagesController.J0.put(ee7Var.a, ee7Var);
-            int i7 = ee7Var.a;
-            if (i7 != 0 && hashSet.remove(Integer.valueOf(i7))) {
-                messagesController.L4();
-            }
-            if (hashSet.contains(0)) {
-                messagesController.i5(null);
-            }
-            if (messagesController.G0.size() == 1 && rha.m(messagesController.currentAccount) != 5) {
-                rha.n1 = 5;
-                a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", rha.n1).apply();
-            }
-            messagesController.r3();
-        } else {
-            eVar.getMessagesController().G3(ee7Var);
-        }
-        nh7 messagesStorage = eVar.getMessagesStorage();
-        messagesStorage.a.c(new tt6(messagesStorage, ee7Var, z3, (byte) 5));
-        if (z3) {
-            TLRPC.TL_messages_updateDialogFiltersOrder tL_messages_updateDialogFiltersOrder = new TLRPC.TL_messages_updateDialogFiltersOrder();
-            ArrayList U0 = eVar.getMessagesController().U0();
-            int size3 = U0.size();
-            for (int i8 = 0; i8 < size3; i8 = te4.g(((ee7) U0.get(i8)).a, i8, 1, tL_messages_updateDialogFiltersOrder.order)) {
-            }
-            eVar.getConnectionsManager().sendRequest(tL_messages_updateDialogFiltersOrder, null);
-        }
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public static void x0(TLRPC.TL_error tL_error, e eVar, d41 d41Var) {
-        if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
-            if ("INVITE_PEERS_TOO_MUCH".equals(tL_error.text)) {
-                new j66(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else if ("PEERS_LIST_EMPTY".equals(tL_error.text)) {
-                yqb.x(null, 2131750581, d41Var, null);
-            } else if ("USER_CHANNELS_TOO_MUCH".equals(tL_error.text)) {
-                yqb.x(null, 2131750580, d41Var, null);
-            } else if ("CHANNELS_TOO_MUCH".equals(tL_error.text)) {
-                new j66(5, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else if ("INVITES_TOO_MUCH".equals(tL_error.text)) {
-                new j66(12, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else if ("CHATLISTS_TOO_MUCH".equals(tL_error.text)) {
-                new j66(13, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else if ("INVITE_SLUG_EXPIRED".equals(tL_error.text)) {
-                yqb.x(null, 2131747908, d41Var, null);
-            } else if ("FILTER_INCLUDE_TOO_MUCH".equals(tL_error.text)) {
-                new j66(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else if ("DIALOG_FILTERS_TOO_MUCH".equals(tL_error.text)) {
-                new j66(3, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
-            } else {
-                yqb.x(null, 2131743502, d41Var, null);
-            }
-        }
-    }
-
-    public static void z0(final ee7 ee7Var, final int i, final String str, final ArrayList arrayList, final boolean z, final int i2, final ArrayList arrayList2, final ArrayList arrayList3, LongSparseIntArray longSparseIntArray, final boolean z2, final boolean z3, final boolean z4, final boolean z5, final boolean z6, final e eVar, final Runnable runnable) {
-        ArrayList<TLRPC.InputPeer> arrayList4;
-        ArrayList arrayList5;
-        if (eVar == null || eVar.getParentActivity() == null) {
-            return;
-        }
-        ie ieVar = null;
-        int i3 = 3;
-        int i4 = 0;
-        if (z6) {
-            ie ieVar2 = new ie(3, null, eVar.getParentActivity());
-            ieVar2.j0 = false;
-            ieVar2.show();
-            ieVar = ieVar2;
-        }
-        TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-        tL_messages_updateDialogFilter.id = ee7Var.a;
-        tL_messages_updateDialogFilter.flags |= 1;
-        TLRPC.TL_dialogFilter tL_dialogFilter = new TLRPC.TL_dialogFilter();
-        tL_messages_updateDialogFilter.filter = tL_dialogFilter;
-        int i5 = ye7.t5;
-        tL_dialogFilter.contacts = (i & 1) != 0;
-        tL_dialogFilter.non_contacts = (i & 2) != 0;
-        tL_dialogFilter.groups = (i & 4) != 0;
-        tL_dialogFilter.broadcasts = (i & 8) != 0;
-        tL_dialogFilter.bots = (i & 16) != 0;
-        tL_dialogFilter.exclude_muted = (i & 32) != 0;
-        tL_dialogFilter.exclude_read = (i & 64) != 0;
-        tL_dialogFilter.exclude_archived = (i & 128) != 0;
-        tL_dialogFilter.id = ee7Var.a;
-        tL_dialogFilter.title = new TLRPC.TL_textWithEntities();
-        TLRPC.TL_dialogFilter tL_dialogFilter2 = tL_messages_updateDialogFilter.filter;
-        TLRPC.TL_textWithEntities tL_textWithEntities = tL_dialogFilter2.title;
-        tL_textWithEntities.text = str;
-        tL_textWithEntities.entities = arrayList;
-        tL_dialogFilter2.title_noanimate = z;
-        int i6 = tL_dialogFilter2.flags;
-        if (i2 < 0) {
-            tL_dialogFilter2.flags = i6 & (-134217729);
-            tL_dialogFilter2.color = 0;
-        } else {
-            tL_dialogFilter2.flags = i6 | 134217728;
-            tL_dialogFilter2.color = i2;
-        }
-        ye7 messagesController = eVar.getMessagesController();
-        ArrayList arrayList6 = new ArrayList();
-        if (longSparseIntArray.size() != 0) {
-            int size = longSparseIntArray.size();
-            for (int i7 = 0; i7 < size; i7++) {
-                long keyAt = longSparseIntArray.keyAt(i7);
-                if (!fh3.B(keyAt)) {
-                    arrayList6.add(Long.valueOf(keyAt));
-                }
-            }
-            Collections.sort(arrayList6, new pf4(longSparseIntArray, (byte) 0));
-        }
-        int i8 = 0;
-        while (i8 < i3) {
-            TLRPC.TL_dialogFilter tL_dialogFilter3 = tL_messages_updateDialogFilter.filter;
-            if (i8 == 0) {
-                arrayList4 = tL_dialogFilter3.include_peers;
-                arrayList5 = arrayList2;
-            } else if (i8 == 1) {
-                arrayList4 = tL_dialogFilter3.exclude_peers;
-                arrayList5 = arrayList3;
-            } else {
-                arrayList4 = tL_dialogFilter3.pinned_peers;
-                arrayList5 = arrayList6;
-            }
-            int size2 = arrayList5.size();
-            while (i4 < size2) {
-                ArrayList arrayList7 = arrayList5;
-                Long l = (Long) arrayList7.get(i4);
-                ie ieVar3 = ieVar;
-                int i9 = size2;
-                long longValue = l.longValue();
-                if ((i8 != 0 || longSparseIntArray.indexOfKey(longValue) < 0) && !fh3.B(longValue)) {
-                    if (longValue > 0) {
-                        TLRPC.User Y1 = messagesController.Y1(l);
-                        if (Y1 != null) {
-                            TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
-                            tL_inputPeerUser.user_id = longValue;
-                            tL_inputPeerUser.access_hash = Y1.access_hash;
-                            arrayList4.add(tL_inputPeerUser);
-                        }
-                    } else {
-                        long j = -longValue;
-                        TLRPC.Chat N0 = messagesController.N0(Long.valueOf(j));
-                        if (N0 != null) {
-                            if (de2.T(N0)) {
-                                TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-                                tL_inputPeerChannel.channel_id = j;
-                                tL_inputPeerChannel.access_hash = N0.access_hash;
-                                arrayList4.add(tL_inputPeerChannel);
-                            } else {
-                                TLRPC.TL_inputPeerChat tL_inputPeerChat = new TLRPC.TL_inputPeerChat();
-                                tL_inputPeerChat.chat_id = j;
-                                arrayList4.add(tL_inputPeerChat);
-                            }
-                        }
-                    }
-                }
-                i4++;
-                ieVar = ieVar3;
-                size2 = i9;
-                arrayList5 = arrayList7;
-            }
-            i8++;
-            i3 = 3;
-            i4 = 0;
-        }
-        final ie ieVar4 = ieVar;
-        eVar.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new RequestDelegate() {
-            @Override
-            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                final boolean z7 = z6;
-                final ie ieVar5 = ieVar4;
-                final ee7 ee7Var2 = ee7Var;
-                final int i10 = i;
-                final String str2 = str;
-                final ArrayList arrayList8 = arrayList;
-                final boolean z8 = z;
-                final int i11 = i2;
-                final ArrayList arrayList9 = arrayList2;
-                final ArrayList arrayList10 = arrayList3;
-                final boolean z9 = z2;
-                final boolean z10 = z3;
-                final boolean z11 = z4;
-                final boolean z12 = z5;
-                final e eVar2 = eVar;
-                final Runnable runnable2 = runnable;
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        boolean z13 = z7;
-                        Runnable runnable3 = runnable2;
-                        if (z13) {
-                            ie ieVar6 = ieVar5;
-                            if (ieVar6 != null) {
-                                try {
-                                    ieVar6.dismiss();
-                                } catch (Exception e) {
-                                    fd4.g(e, true);
-                                }
-                            }
-                            rg4.v0(ee7Var2, i10, str2, arrayList8, z8, i11, arrayList9, arrayList10, z9, z10, z11, z12, eVar2, runnable3);
-                        } else if (runnable3 != null) {
-                            runnable3.run();
-                        }
-                    }
-                });
-            }
-        });
-        if (z6) {
-            return;
-        }
-        v0(ee7Var, i, str, arrayList, z, i2, arrayList2, arrayList3, z2, z3, z4, z5, eVar, null);
-    }
-
-    public final void A0(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            arrayList = this.G;
-        } else {
-            arrayList = this.H;
-        }
-        UsersSelectActivity usersSelectActivity = new UsersSelectActivity(this.E, arrayList, z);
-        usersSelectActivity.G = this.r.c();
-        usersSelectActivity.n = new t51((byte) 6, this, z);
-        presentFragment(usersSelectActivity);
-    }
-
-    public final void B0(ig4 ig4Var, CharSequence charSequence, Object obj, boolean z) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        ie ieVar = alertDialog$Builder.a;
-        if (z) {
-            ieVar.S = nd6.M0(2131750640, null);
-            if (obj instanceof String) {
-                ieVar.U = nd6.a0(null, null, 2131750641, charSequence);
-            } else if (obj instanceof TLRPC.User) {
-                ieVar.U = nd6.a0(null, null, 2131750639, charSequence);
-            } else {
-                ieVar.U = nd6.a0(null, null, 2131750642, charSequence);
-            }
-        } else {
-            ieVar.S = nd6.M0(2131750645, null);
-            if (obj instanceof String) {
-                ieVar.U = nd6.a0(null, null, 2131750646, charSequence);
-            } else if (obj instanceof TLRPC.User) {
-                ieVar.U = nd6.a0(null, null, 2131750644, charSequence);
-            } else {
-                ieVar.U = nd6.a0(null, null, 2131750647, charSequence);
-            }
-        }
-        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-        alertDialog$Builder.j(nd6.M0(2131744480, null), new bi(this, ig4Var, z, (byte) 8));
-        showDialog(ieVar);
-        TextView textView = (TextView) ieVar.c(-1);
-        if (textView != null) {
-            asb.X(textView, brb.q7, null);
-        }
-    }
-
-    public final void C0() {
-        String str;
+    public final boolean b() {
         int i;
-        String M0;
-        int size;
-        ArrayList arrayList;
-        int size2;
-        ArrayList arrayList2;
-        int i2;
-        ArrayList arrayList3 = this.P;
-        arrayList3.clear();
-        ArrayList arrayList4 = this.Q;
-        arrayList3.addAll(arrayList4);
-        arrayList4.clear();
-        String M02 = nd6.M0(2131750666, null);
-        if (n0(this.x)) {
-            if (this.y) {
-                i2 = 2131750668;
-            } else {
-                i2 = 2131750667;
-            }
-            str = nd6.M0(i2, null);
+        qg4 qg4Var;
+        qg4 qg4Var2 = this.f1;
+        if (qg4Var2 != null) {
+            i = qg4Var2.getBlurType();
         } else {
-            str = null;
+            i = 0;
         }
-        View.OnClickListener onClickListener = new View.OnClickListener(this) {
-            public final rg4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                rg4 rg4Var = this.b;
-                switch (b) {
-                    case 0:
-                        rg4Var.q0();
-                        return;
-                    case 1:
-                        rg4Var.A0(true);
-                        return;
-                    case 2:
-                        rg4Var.e = true;
-                        rg4Var.C0();
-                        return;
-                    case 3:
-                        rg4Var.A0(false);
-                        return;
-                    case 4:
-                        rg4Var.f = true;
-                        rg4Var.C0();
-                        return;
-                    default:
-                        ee7 ee7Var = rg4Var.r;
-                        if (ee7Var != null && ee7Var.c()) {
-                            so4.c1(rg4Var, ee7Var.a, new rf4(rg4Var, (byte) 0));
-                            return;
-                        }
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                        String M03 = nd6.M0(2131750723, null);
-                        ie ieVar = alertDialog$Builder.a;
-                        ieVar.S = M03;
-                        ieVar.U = nd6.M0(2131750722, null);
-                        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                        alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                        rg4Var.showDialog(ieVar);
-                        TextView textView = (TextView) ieVar.c(-1);
-                        if (textView != null) {
-                            asb.X(textView, brb.q7, null);
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        ?? kaVar = new ka(11, false);
-        kaVar.d = M02;
-        kaVar.e = str;
-        kaVar.c = onClickListener;
-        arrayList4.add(kaVar);
-        this.d = arrayList4.size();
-        arrayList4.add(new ka(2, false));
-        arrayList4.add(ig4.d(null));
-        String M03 = nd6.M0(2131750706, null);
-        ?? kaVar2 = new ka(0, false);
-        kaVar2.d = M03;
-        arrayList4.add(kaVar2);
-        ig4 b = ig4.b(2131232027, nd6.M0(2131750746, null), false);
-        b.c = new View.OnClickListener(this) {
-            public final rg4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b2 = r2;
-                rg4 rg4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        rg4Var.q0();
-                        return;
-                    case 1:
-                        rg4Var.A0(true);
-                        return;
-                    case 2:
-                        rg4Var.e = true;
-                        rg4Var.C0();
-                        return;
-                    case 3:
-                        rg4Var.A0(false);
-                        return;
-                    case 4:
-                        rg4Var.f = true;
-                        rg4Var.C0();
-                        return;
-                    default:
-                        ee7 ee7Var = rg4Var.r;
-                        if (ee7Var != null && ee7Var.c()) {
-                            so4.c1(rg4Var, ee7Var.a, new rf4(rg4Var, (byte) 0));
-                            return;
-                        }
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                        String M032 = nd6.M0(2131750723, null);
-                        ie ieVar = alertDialog$Builder.a;
-                        ieVar.S = M032;
-                        ieVar.U = nd6.M0(2131750722, null);
-                        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                        alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                        rg4Var.showDialog(ieVar);
-                        TextView textView = (TextView) ieVar.c(-1);
-                        if (textView != null) {
-                            asb.X(textView, brb.q7, null);
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        arrayList4.add(b);
-        int i3 = this.E;
-        int i4 = ye7.t5;
-        if ((i3 & 1) != 0) {
-            arrayList4.add(ig4.c(1, nd6.M0(2131750724, null), "contacts", true));
+        if (this.g1 || (qg4Var = this.f1) == null || qg4Var.i() || i == 0) {
+            return false;
         }
-        if ((this.E & 2) != 0) {
-            arrayList4.add(ig4.c(2, nd6.M0(2131750651, null), "non_contacts", true));
-        }
-        if ((this.E & 4) != 0) {
-            arrayList4.add(ig4.c(4, nd6.M0(2131750707, null), "groups", true));
-        }
-        if ((this.E & 8) != 0) {
-            arrayList4.add(ig4.c(8, nd6.M0(2131750733, null), "channels", true));
-        }
-        if ((this.E & 16) != 0) {
-            arrayList4.add(ig4.c(16, nd6.M0(2131750734, null), "bots", true));
-        }
-        int i5 = 5;
-        if (!this.G.isEmpty()) {
-            if (!this.e && this.G.size() >= 8) {
-                size2 = Math.min(5, this.G.size());
-            } else {
-                size2 = this.G.size();
-            }
-            int i6 = 0;
-            while (true) {
-                arrayList2 = this.G;
-                if (i6 >= size2) {
-                    break;
-                }
-                int i7 = i5;
-                long longValue = ((Long) arrayList2.get(i6)).longValue();
-                ?? kaVar3 = new ka(1, false);
-                kaVar3.g = true;
-                kaVar3.h = longValue;
-                arrayList4.add(kaVar3);
-                i6++;
-                i5 = i7;
-            }
-            i = i5;
-            if (size2 != arrayList2.size()) {
-                ig4 b2 = ig4.b(2131230872, nd6.G(this.G.size() - 5, "FilterShowMoreChats", new Object[0]), false);
-                b2.c = new View.OnClickListener(this) {
-                    public final rg4 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b22 = r2;
-                        rg4 rg4Var = this.b;
-                        switch (b22) {
-                            case 0:
-                                rg4Var.q0();
-                                return;
-                            case 1:
-                                rg4Var.A0(true);
-                                return;
-                            case 2:
-                                rg4Var.e = true;
-                                rg4Var.C0();
-                                return;
-                            case 3:
-                                rg4Var.A0(false);
-                                return;
-                            case 4:
-                                rg4Var.f = true;
-                                rg4Var.C0();
-                                return;
-                            default:
-                                ee7 ee7Var = rg4Var.r;
-                                if (ee7Var != null && ee7Var.c()) {
-                                    so4.c1(rg4Var, ee7Var.a, new rf4(rg4Var, (byte) 0));
-                                    return;
-                                }
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                                String M032 = nd6.M0(2131750723, null);
-                                ie ieVar = alertDialog$Builder.a;
-                                ieVar.S = M032;
-                                ieVar.U = nd6.M0(2131750722, null);
-                                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                                alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                                rg4Var.showDialog(ieVar);
-                                TextView textView = (TextView) ieVar.c(-1);
-                                if (textView != null) {
-                                    asb.X(textView, brb.q7, null);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                arrayList4.add(b2);
-            }
-        } else {
-            i = 5;
-        }
-        arrayList4.add(ig4.d(nd6.M0(2131750705, null)));
-        ee7 ee7Var = this.r;
-        if (!ee7Var.c()) {
-            String M04 = nd6.M0(2131750711, null);
-            ?? kaVar4 = new ka(0, false);
-            kaVar4.d = M04;
-            arrayList4.add(kaVar4);
-            ig4 b3 = ig4.b(2131232027, nd6.M0(2131750648, null), false);
-            b3.c = new View.OnClickListener(this) {
-                public final rg4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b22 = r2;
-                    rg4 rg4Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            rg4Var.q0();
-                            return;
-                        case 1:
-                            rg4Var.A0(true);
-                            return;
-                        case 2:
-                            rg4Var.e = true;
-                            rg4Var.C0();
-                            return;
-                        case 3:
-                            rg4Var.A0(false);
-                            return;
-                        case 4:
-                            rg4Var.f = true;
-                            rg4Var.C0();
-                            return;
-                        default:
-                            ee7 ee7Var2 = rg4Var.r;
-                            if (ee7Var2 != null && ee7Var2.c()) {
-                                so4.c1(rg4Var, ee7Var2.a, new rf4(rg4Var, (byte) 0));
-                                return;
-                            }
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                            String M032 = nd6.M0(2131750723, null);
-                            ie ieVar = alertDialog$Builder.a;
-                            ieVar.S = M032;
-                            ieVar.U = nd6.M0(2131750722, null);
-                            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                            alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                            rg4Var.showDialog(ieVar);
-                            TextView textView = (TextView) ieVar.c(-1);
-                            if (textView != null) {
-                                asb.X(textView, brb.q7, null);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            };
-            arrayList4.add(b3);
-            int i8 = this.E;
-            int i9 = ye7.t5;
-            if ((i8 & 32) != 0) {
-                arrayList4.add(ig4.c(32, nd6.M0(2131750669, null), "muted", false));
-            }
-            if ((this.E & 64) != 0) {
-                arrayList4.add(ig4.c(64, nd6.M0(2131750650, null), "read", false));
-            }
-            if ((this.E & 128) != 0) {
-                arrayList4.add(ig4.c(128, nd6.M0(2131750737, null), "archived", false));
-            }
-            if (!this.H.isEmpty()) {
-                if (!this.f && this.H.size() >= 8) {
-                    size = Math.min(i, this.H.size());
-                } else {
-                    size = this.H.size();
-                }
-                int i10 = 0;
-                while (true) {
-                    arrayList = this.H;
-                    if (i10 >= size) {
-                        break;
-                    }
-                    long longValue2 = ((Long) arrayList.get(i10)).longValue();
-                    ?? kaVar5 = new ka(1, false);
-                    kaVar5.g = false;
-                    kaVar5.h = longValue2;
-                    arrayList4.add(kaVar5);
-                    i10++;
-                }
-                if (size != arrayList.size()) {
-                    ig4 b4 = ig4.b(2131230872, nd6.G(this.H.size() - 5, "FilterShowMoreChats", new Object[0]), false);
-                    b4.c = new View.OnClickListener(this) {
-                        public final rg4 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onClick(View view) {
-                            byte b22 = r2;
-                            rg4 rg4Var = this.b;
-                            switch (b22) {
-                                case 0:
-                                    rg4Var.q0();
-                                    return;
-                                case 1:
-                                    rg4Var.A0(true);
-                                    return;
-                                case 2:
-                                    rg4Var.e = true;
-                                    rg4Var.C0();
-                                    return;
-                                case 3:
-                                    rg4Var.A0(false);
-                                    return;
-                                case 4:
-                                    rg4Var.f = true;
-                                    rg4Var.C0();
-                                    return;
-                                default:
-                                    ee7 ee7Var2 = rg4Var.r;
-                                    if (ee7Var2 != null && ee7Var2.c()) {
-                                        so4.c1(rg4Var, ee7Var2.a, new rf4(rg4Var, (byte) 0));
-                                        return;
-                                    }
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                                    String M032 = nd6.M0(2131750723, null);
-                                    ie ieVar = alertDialog$Builder.a;
-                                    ieVar.S = M032;
-                                    ieVar.U = nd6.M0(2131750722, null);
-                                    alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                                    alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                                    rg4Var.showDialog(ieVar);
-                                    TextView textView = (TextView) ieVar.c(-1);
-                                    if (textView != null) {
-                                        asb.X(textView, brb.q7, null);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    };
-                    arrayList4.add(b4);
-                }
-            }
-            arrayList4.add(ig4.d(nd6.M0(2131750710, null)));
-        }
-        if (getMessagesController().n4 || !getUserConfig().p()) {
-            arrayList4.add(new ka(9, false));
-            arrayList4.add(new ka(10, false));
-            arrayList4.add(ig4.d(nd6.M0(2131750549, null)));
-        }
-        ArrayList arrayList5 = this.M;
-        if (arrayList5.isEmpty()) {
-            String M05 = nd6.M0(2131750636, null);
-            ?? kaVar6 = new ka(0, false);
-            kaVar6.d = M05;
-            kaVar6.f = true;
-            arrayList4.add(kaVar6);
-            arrayList4.add(ig4.b(2131232036, nd6.M0(2131750635, null), false));
-            arrayList4.add(ig4.d(nd6.M0(2131750676, null)));
-        } else {
-            String M06 = nd6.M0(2131750678, null);
-            ?? kaVar7 = new ka(0, false);
-            kaVar7.d = M06;
-            kaVar7.f = true;
-            arrayList4.add(kaVar7);
-            arrayList4.add(new ka(8, false));
-            for (int i11 = 0; i11 < arrayList5.size(); i11++) {
-                ?? kaVar8 = new ka(7, false);
-                kaVar8.m = (TL_chatlists.TL_exportedChatlistInvite) arrayList5.get(i11);
-                arrayList4.add(kaVar8);
-            }
-            if (ee7Var.c()) {
-                M0 = nd6.M0(2131750676, null);
-            } else {
-                M0 = nd6.M0(2131750677, null);
-            }
-            arrayList4.add(ig4.d(M0));
-        }
-        if (!this.s) {
-            ig4 b5 = ig4.b(0, nd6.M0(2131750723, null), true);
-            b5.c = new View.OnClickListener(this) {
-                public final rg4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b22 = r2;
-                    rg4 rg4Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            rg4Var.q0();
-                            return;
-                        case 1:
-                            rg4Var.A0(true);
-                            return;
-                        case 2:
-                            rg4Var.e = true;
-                            rg4Var.C0();
-                            return;
-                        case 3:
-                            rg4Var.A0(false);
-                            return;
-                        case 4:
-                            rg4Var.f = true;
-                            rg4Var.C0();
-                            return;
-                        default:
-                            ee7 ee7Var2 = rg4Var.r;
-                            if (ee7Var2 != null && ee7Var2.c()) {
-                                so4.c1(rg4Var, ee7Var2.a, new rf4(rg4Var, (byte) 0));
-                                return;
-                            }
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg4Var.getParentActivity());
-                            String M032 = nd6.M0(2131750723, null);
-                            ie ieVar = alertDialog$Builder.a;
-                            ieVar.S = M032;
-                            ieVar.U = nd6.M0(2131750722, null);
-                            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                            alertDialog$Builder.j(nd6.M0(2131751531, null), new of4(rg4Var, (byte) 2));
-                            rg4Var.showDialog(ieVar);
-                            TextView textView = (TextView) ieVar.c(-1);
-                            if (textView != null) {
-                                asb.X(textView, brb.q7, null);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            };
-            arrayList4.add(b5);
-            arrayList4.add(ig4.d(null));
-        }
-        og4 og4Var = this.b;
-        if (og4Var != null) {
-            og4Var.E(arrayList3, arrayList4);
-        }
-    }
-
-    public final void D0() {
-        int attachedScrapChildCount;
-        View P;
-        try {
-            if (this.a != null) {
-                int w0 = brb.w0(null, brb.y6, false);
-                int w02 = brb.w0(null, brb.Zl, false);
-                if (w0 != this.W || w02 != this.X) {
-                    this.W = w0;
-                    this.X = w02;
-                    for (int i = 0; i < 4; i++) {
-                        if (i == 0) {
-                            attachedScrapChildCount = this.a.getChildCount();
-                        } else {
-                            fv fvVar = this.a;
-                            if (i == 1) {
-                                attachedScrapChildCount = fvVar.getHiddenChildCount();
-                            } else if (i == 2) {
-                                attachedScrapChildCount = fvVar.getCachedChildCount();
-                            } else {
-                                attachedScrapChildCount = fvVar.getAttachedScrapChildCount();
-                            }
-                        }
-                        for (int i2 = 0; i2 < attachedScrapChildCount; i2++) {
-                            if (i == 0) {
-                                P = this.a.getChildAt(i2);
-                            } else {
-                                fv fvVar2 = this.a;
-                                if (i == 1) {
-                                    P = fvVar2.X(i2);
-                                } else if (i == 2) {
-                                    P = fvVar2.Q(i2);
-                                } else {
-                                    P = fvVar2.P(i2);
-                                }
-                            }
-                            if (P instanceof xdc) {
-                                xdc xdcVar = (xdc) P;
-                                xdcVar.b0 = true;
-                                xdcVar.R = w0;
-                                xdcVar.S = w02;
-                                if (i != 0) {
-                                    ((xdc) P).i(0);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(brb.U7));
-        hashSet.add(Integer.valueOf(brb.T7));
-        hashSet.add(Integer.valueOf(brb.S7));
-        hashSet.add(Integer.valueOf(brb.R7));
-        hashSet.add(Integer.valueOf(brb.Q7));
-        hashSet.add(Integer.valueOf(brb.P7));
-        hashSet.add(Integer.valueOf(brb.O7));
-        hashSet.add(Integer.valueOf(brb.J7));
-        hashSet.add(Integer.valueOf(brb.y6));
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.m6));
-        hashSet.add(Integer.valueOf(brb.li));
-        hashSet.add(Integer.valueOf(brb.B6));
-        hashSet.add(Integer.valueOf(brb.L6));
-        hashSet.add(Integer.valueOf(brb.d7));
-        hashSet.add(Integer.valueOf(brb.i6));
-        hashSet.add(Integer.valueOf(brb.t8));
-        hashSet.add(Integer.valueOf(brb.A8));
-        hashSet.add(Integer.valueOf(brb.v8));
-        hashSet.add(Integer.valueOf(brb.s8));
-    }
-
-    @Override
-    public final boolean canBeginSlide() {
-        return k0(true);
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        int i2;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231244);
-        boolean z = this.s;
-        eoa eoaVar = this.simpleActionBar;
-        ee7 ee7Var = this.r;
+        boolean z = this.a;
+        int[] iArr = this.S0;
         if (z) {
-            eoaVar.setTitle(nd6.M0(2131750661, null));
-        } else {
-            Paint.FontMetricsInt titleFontMetricsInt = eoaVar.getTitleFontMetricsInt();
-            this.simpleActionBar.setTitle(s67.A5(uw3.m(ee7Var.b, titleFontMetricsInt, false, null, 0), ee7Var.c, titleFontMetricsInt, false));
-            eoa eoaVar2 = this.simpleActionBar;
-            if (eoaVar2 != null) {
-                int i3 = 26;
-                if (eoaVar2.getTitleTextView() != null) {
-                    yoa titleTextView = this.simpleActionBar.getTitleTextView();
-                    if (this.y) {
-                        i = 0;
-                    } else {
-                        i = 26;
-                    }
-                    titleTextView.setEmojiCacheType(i);
-                }
-                if (this.simpleActionBar.getTitleTextView2() != null) {
-                    yoa titleTextView2 = this.simpleActionBar.getTitleTextView2();
-                    if (this.y) {
-                        i3 = 0;
-                    }
-                    titleTextView2.setEmojiCacheType(i3);
-                }
+            if (!this.c) {
+                GLES20.glBindTexture(3553, iArr[2]);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+                GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+                this.c = true;
             }
+            GLES20.glUseProgram(this.g.c);
+            GLES20.glUniform1i(this.g.f, 0);
+            GLES20.glEnableVertexAttribArray(this.g.e);
+            GLES20.glVertexAttribPointer(this.g.e, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.g.d);
+            GLES20.glVertexAttribPointer(this.g.d, 2, 5126, false, 8, (Buffer) this.b1);
+            GLES20.glBindFramebuffer(36160, this.U0[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[1]);
+            GLES20.glUniform1f(this.g.g, 0.0f);
+            GLES20.glUniform1f(this.g.h, 1.0f / this.Y0);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.U0[2]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[2], 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[0]);
+            GLES20.glUniform1f(this.g.g, 1.0f / this.X0);
+            GLES20.glUniform1f(this.g.h, 0.0f);
+            GLES20.glDrawArrays(5, 0, 4);
+            this.a = false;
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new qh2(this, (byte) 17));
-        eoa eoaVar3 = this.simpleActionBar;
-        if (this.s) {
-            i2 = 2131751686;
-        } else {
-            i2 = 2131745642;
+        GLES20.glBindFramebuffer(36160, this.U0[0]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+        if (i == 1) {
+            GLES20.glUseProgram(this.y0);
+            GLES20.glUniform1i(this.B0, 0);
+            GLES20.glUniform1i(this.C0, 1);
+            GLES20.glUniform1f(this.D0, this.f1.getBlurExcludeSize());
+            GLES20.glUniform1f(this.F0, this.f1.getBlurExcludeBlurSize());
+            PointF blurExcludePoint = this.f1.getBlurExcludePoint();
+            GLES20.glUniform2f(this.E0, blurExcludePoint.x, blurExcludePoint.y);
+            GLES20.glUniform1f(this.G0, this.Y0 / this.X0);
+            GLES20.glEnableVertexAttribArray(this.A0);
+            GLES20.glVertexAttribPointer(this.A0, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.z0);
+            GLES20.glVertexAttribPointer(this.z0, 2, 5126, false, 8, (Buffer) this.b1);
+        } else if (i == 2) {
+            GLES20.glUseProgram(this.o0);
+            GLES20.glUniform1i(this.r0, 0);
+            GLES20.glUniform1i(this.s0, 1);
+            GLES20.glUniform1f(this.t0, this.f1.getBlurExcludeSize());
+            GLES20.glUniform1f(this.v0, this.f1.getBlurExcludeBlurSize());
+            GLES20.glUniform1f(this.w0, this.f1.getBlurAngle());
+            PointF blurExcludePoint2 = this.f1.getBlurExcludePoint();
+            GLES20.glUniform2f(this.u0, blurExcludePoint2.x, blurExcludePoint2.y);
+            GLES20.glUniform1f(this.x0, this.Y0 / this.X0);
+            GLES20.glEnableVertexAttribArray(this.q0);
+            GLES20.glVertexAttribPointer(this.q0, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.p0);
+            GLES20.glVertexAttribPointer(this.p0, 2, 5126, false, 8, (Buffer) this.b1);
         }
-        this.c = eoaVar3.u(nd6.M0(i2, null));
-        y91 y91Var = new y91((byte) 2, context, this);
-        this.fragmentView = y91Var;
-        fv fvVar = new fv((byte) 17, context, this);
-        this.a = fvVar;
-        fvVar.t1();
-        this.a.setLayoutManager(new v66(1, false));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        y91Var.addView(this.a, dve.c(-1.0f, -1));
-        fv fvVar2 = this.a;
-        og4 og4Var = new og4(this, context);
-        this.b = og4Var;
-        fvVar2.setAdapter(og4Var);
-        this.a.setOnItemClickListener(new u(this, (byte) 28));
-        this.a.setOnItemLongClickListener(new of4(this, (byte) 1));
-        hd3 hd3Var = new hd3();
-        hd3Var.m = false;
-        hd3Var.C = false;
-        hd3Var.o(r53.h);
-        hd3Var.n(350L);
-        this.a.setItemAnimator(hd3Var);
-        this.a.setOnScrollListener(new wp2(this, (byte) 11));
-        l0(false);
-        if (!this.O && ee7Var != null && ee7Var.c()) {
-            this.O = true;
-            TL_chatlists.TL_chatlists_getExportedInvites tL_chatlists_getExportedInvites = new TL_chatlists.TL_chatlists_getExportedInvites();
-            TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
-            tL_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
-            tL_inputChatlistDialogFilter.filter_id = ee7Var.a;
-            this.N = getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new tf4(this, (byte) 0));
-        }
-        return this.fragmentView;
-    }
-
-    @Override
-    public final u99 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        ib2 ib2Var = new ib2(this, (byte) 4);
-        arrayList.add(new csb(this.a, 16, new Class[]{fh5.class, tnb.class, xdc.class}, (Paint) null, (Drawable[]) null, (bsb) null, brb.d6));
-        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.p7));
-        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"textView"}, (Drawable[]) null, (bsb) null, brb.q6));
-        arrayList.add(new csb(this.a, 262144, new Class[]{tnb.class}, new String[]{"ImageView"}, (Drawable[]) null, (bsb) null, brb.N6));
-        arrayList.add(new csb(this.a, 0, new Class[]{xdc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, ib2Var, brb.n6));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr[1]);
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, iArr[2]);
+        GLES20.glDrawArrays(5, 0, 4);
         return true;
     }
 
-    public final boolean k0(boolean z) {
-        if (this.c.x.f) {
-            if (z) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                boolean z2 = this.s;
-                ie ieVar = alertDialog$Builder.a;
+    public final void c() {
+        int[] iArr = this.U0;
+        boolean z = this.g1;
+        int i = !z ? 1 : 0;
+        GLES20.glBindFramebuffer(36160, iArr[i]);
+        int[] iArr2 = this.S0;
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[i], 0);
+        GLES20.glUseProgram(this.T);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr2[z ? 1 : 0]);
+        GLES20.glUniform1i(this.W, 0);
+        qg4 qg4Var = this.f1;
+        float f = 1.0f;
+        if (qg4Var != null && !qg4Var.i()) {
+            GLES20.glUniform1f(this.X, this.f1.getShadowsValue());
+            GLES20.glUniform1f(this.Y, this.f1.getHighlightsValue());
+            GLES20.glUniform1f(this.Z, this.f1.getExposureValue());
+            GLES20.glUniform1f(this.a0, this.f1.getContrastValue());
+            GLES20.glUniform1f(this.b0, this.f1.getSaturationValue());
+            GLES20.glUniform1f(this.c0, this.f1.getWarmthValue());
+            GLES20.glUniform1f(this.d0, this.f1.getVignetteValue());
+            GLES20.glUniform1f(this.e0, this.f1.getGrainValue());
+            GLES20.glUniform1f(this.j0, this.f1.getFadeValue());
+            int tintHighlightsColor = this.f1.getTintHighlightsColor();
+            int tintShadowsColor = this.f1.getTintShadowsColor();
+            GLES20.glUniform3f(this.n0, ((tintHighlightsColor >> 16) & 255) / 255.0f, ((tintHighlightsColor >> 8) & 255) / 255.0f, (tintHighlightsColor & 255) / 255.0f);
+            GLES20.glUniform1f(this.l0, this.f1.getTintHighlightsIntensityValue());
+            GLES20.glUniform3f(this.m0, ((tintShadowsColor >> 16) & 255) / 255.0f, ((tintShadowsColor >> 8) & 255) / 255.0f, (tintShadowsColor & 255) / 255.0f);
+            GLES20.glUniform1f(this.k0, this.f1.getTintShadowsIntensityValue());
+            boolean l = this.f1.l();
+            int i2 = this.i0;
+            if (l) {
+                f = 0.0f;
+            }
+            GLES20.glUniform1f(i2, f);
+            if (l) {
+                ByteBuffer e = this.f1.e();
+                GLES20.glActiveTexture(33985);
+                GLES20.glBindTexture(3553, this.V0[0]);
+                GLES20.glTexImage2D(3553, 0, 6408, 200, 1, 0, 6408, 5121, e);
+                GLES20.glUniform1i(this.h0, 1);
+            }
+        } else {
+            GLES20.glUniform1f(this.X, 1.0f);
+            GLES20.glUniform1f(this.Y, 1.0f);
+            GLES20.glUniform1f(this.Z, 0.0f);
+            GLES20.glUniform1f(this.a0, 1.0f);
+            GLES20.glUniform1f(this.b0, 1.0f);
+            GLES20.glUniform1f(this.c0, 0.0f);
+            GLES20.glUniform1f(this.d0, 0.0f);
+            GLES20.glUniform1f(this.e0, 0.0f);
+            GLES20.glUniform1f(this.j0, 0.0f);
+            GLES20.glUniform3f(this.n0, 0.0f, 0.0f, 0.0f);
+            GLES20.glUniform1f(this.l0, 0.0f);
+            GLES20.glUniform3f(this.m0, 0.0f, 0.0f, 0.0f);
+            GLES20.glUniform1f(this.k0, 0.0f);
+            GLES20.glUniform1f(this.i0, 1.0f);
+        }
+        GLES20.glUniform1f(this.f0, this.X0);
+        GLES20.glUniform1f(this.g0, this.Y0);
+        GLES20.glEnableVertexAttribArray(this.V);
+        GLES20.glVertexAttribPointer(this.V, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.U);
+        GLES20.glVertexAttribPointer(this.U, 2, 5126, false, 8, (Buffer) this.b1);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void d() {
+        boolean z;
+        int i;
+        int i2;
+        char c;
+        FloatBuffer floatBuffer;
+        boolean z2 = this.g1;
+        if (z2) {
+            z = true;
+        } else {
+            z = !this.W0;
+        }
+        int[] iArr = this.S0;
+        int[] iArr2 = this.Q0;
+        if (z) {
+            int[] iArr3 = this.H;
+            if (z2 && !this.h) {
+                GLES20.glUseProgram(iArr3[1]);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(36197, this.O0);
+                GLES20.glUniformMatrix4fv(this.L, 1, false, this.P0, 0);
+                int i3 = this.M;
+                if (i3 != -1) {
+                    GLES20.glUniform2f(i3, this.X0, this.Y0);
+                }
+                c = 1;
+            } else {
+                GLES20.glUseProgram(iArr3[0]);
+                GLES20.glActiveTexture(33984);
+                if (this.h) {
+                    i2 = iArr[1];
+                } else {
+                    i2 = this.T0[0];
+                }
+                GLES20.glBindTexture(3553, i2);
+                c = 0;
+            }
+            GLES20.glUniform1i(this.K[c], 0);
+            int[] iArr4 = this.J;
+            GLES20.glEnableVertexAttribArray(iArr4[c]);
+            GLES20.glVertexAttribPointer(iArr4[c], 2, 5126, false, 8, (Buffer) this.a1);
+            int[] iArr5 = this.I;
+            GLES20.glEnableVertexAttribArray(iArr5[c]);
+            int i4 = iArr5[c];
+            if (z2) {
+                floatBuffer = this.b1;
+            } else {
+                floatBuffer = this.Z0;
+            }
+            GLES20.glVertexAttribPointer(i4, 2, 5126, false, 8, (Buffer) floatBuffer);
+            GLES20.glBindFramebuffer(36160, this.R0[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[0], 0);
+            GLES20.glDrawArrays(5, 0, 4);
+        }
+        if (!this.W0) {
+            int i5 = (this.X0 * this.Y0) << 2;
+            ByteBuffer byteBuffer = this.c1;
+            if (byteBuffer == null || i5 > byteBuffer.capacity()) {
+                this.c1 = ByteBuffer.allocateDirect(i5);
+            }
+            if (this.d1 == null) {
+                this.d1 = ByteBuffer.allocateDirect(16384);
+            }
+            if (this.e1 == null) {
+                this.e1 = ByteBuffer.allocateDirect(32896);
+            }
+            GLES20.glReadPixels(0, 0, this.X0, this.Y0, 6408, 5121, this.c1);
+            i = 33984;
+            Utilities.calcCDT(this.c1, this.X0, this.Y0, this.d1, this.e1);
+            GLES20.glBindTexture(3553, iArr2[1]);
+            GLES20.glTexImage2D(3553, 0, 6408, 256, 16, 0, 6408, 5121, this.d1);
+            if (!z2) {
+                this.c1 = null;
+                this.d1 = null;
+                this.e1 = null;
+            }
+            this.W0 = true;
+        } else {
+            i = 33984;
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[1]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
+        GLES20.glUseProgram(this.N);
+        GLES20.glActiveTexture(i);
+        GLES20.glBindTexture(3553, iArr2[0]);
+        GLES20.glUniform1i(this.Q, 0);
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, iArr2[1]);
+        GLES20.glUniform1i(this.S, 1);
+        qg4 qg4Var = this.f1;
+        if (qg4Var != null && !qg4Var.i()) {
+            GLES20.glUniform1f(this.R, this.f1.getEnhanceValue());
+        } else {
+            GLES20.glUniform1f(this.R, 0.0f);
+        }
+        GLES20.glEnableVertexAttribArray(this.P);
+        GLES20.glVertexAttribPointer(this.P, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.O);
+        GLES20.glVertexAttribPointer(this.O, 2, 5126, false, 8, (Buffer) this.Z0);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void e() {
+        if (this.g1) {
+            return;
+        }
+        GLES20.glBindFramebuffer(36160, this.U0[0]);
+        int[] iArr = this.S0;
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+        GLES20.glUseProgram(this.H0);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr[1]);
+        GLES20.glUniform1i(this.N0, 0);
+        qg4 qg4Var = this.f1;
+        if (qg4Var != null && !qg4Var.i()) {
+            GLES20.glUniform1f(this.I0, this.f1.getSharpenValue());
+        } else {
+            GLES20.glUniform1f(this.I0, 0.0f);
+        }
+        GLES20.glUniform1f(this.J0, this.X0);
+        GLES20.glUniform1f(this.K0, this.Y0);
+        GLES20.glEnableVertexAttribArray(this.M0);
+        GLES20.glVertexAttribPointer(this.M0, 2, 5126, false, 8, (Buffer) this.a1);
+        GLES20.glEnableVertexAttribArray(this.L0);
+        GLES20.glVertexAttribPointer(this.L0, 2, 5126, false, 8, (Buffer) this.b1);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void f() {
+        int i;
+        int i2;
+        qg4 qg4Var = this.f1;
+        if (qg4Var != null && !qg4Var.i() && this.f1.getSoftenSkinValue() > 0.0f && (i = this.X0) > 0 && this.Y0 > 0) {
+            boolean z = this.b;
+            int[] iArr = this.T0;
+            boolean z2 = this.g1;
+            int[] iArr2 = this.S0;
+            if (z || z2) {
+                float f = i * 0.006f;
+                if (this.e == null || Math.abs(this.f - f) > 1.0E-4d) {
+                    pg4 pg4Var = this.e;
+                    if (pg4Var != null && (i2 = pg4Var.c) != 0) {
+                        GLES20.glDeleteProgram(i2);
+                        pg4Var.c = 0;
+                    }
+                    this.f = f;
+                    pg4 pg4Var2 = new pg4(f, 2.0f, true);
+                    this.e = pg4Var2;
+                    pg4Var2.a();
+                }
+                if (!this.d) {
+                    GLES20.glBindTexture(3553, iArr2[3]);
+                    GLES20.glTexParameteri(3553, 10241, 9729);
+                    GLES20.glTexParameteri(3553, 10240, 9729);
+                    GLES20.glTexParameteri(3553, 10242, 33071);
+                    GLES20.glTexParameteri(3553, 10243, 33071);
+                    GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+                    this.d = true;
+                }
+                GLES20.glUseProgram(this.i);
+                GLES20.glUniform1i(this.l, 0);
+                GLES20.glEnableVertexAttribArray(this.k);
+                GLES20.glVertexAttribPointer(this.k, 2, 5126, false, 8, (Buffer) this.a1);
+                GLES20.glEnableVertexAttribArray(this.j);
                 if (z2) {
-                    ieVar.S = nd6.M0(2131750716, null);
-                    ieVar.U = nd6.M0(2131750718, null);
-                    alertDialog$Builder.j(nd6.M0(2131750717, null), new of4(this, (byte) 0));
-                } else {
-                    ieVar.S = nd6.M0(2131750715, null);
-                    ieVar.U = nd6.M0(2131750719, null);
-                    alertDialog$Builder.j(nd6.M0(2131754177, null), new of4(this, (byte) 3));
+                    GLES20.glUniformMatrix4fv(this.m, 1, false, this.P0, 0);
+                    int i3 = this.n;
+                    if (i3 != -1) {
+                        GLES20.glUniform2f(i3, this.X0, this.Y0);
+                    }
                 }
-                alertDialog$Builder.g(nd6.M0(2131747275, null), new of4(this, (byte) 4));
-                showDialog(ieVar);
+                GLES20.glVertexAttribPointer(this.j, 2, 5126, false, 8, (Buffer) this.b1);
+                GLES20.glBindFramebuffer(36160, this.U0[0]);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[0], 0);
+                GLES20.glActiveTexture(33984);
+                if (z2) {
+                    GLES20.glBindTexture(36197, this.O0);
+                } else {
+                    GLES20.glBindTexture(3553, iArr[0]);
+                }
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glUseProgram(this.e.c);
+                GLES20.glUniform1i(this.e.f, 0);
+                GLES20.glEnableVertexAttribArray(this.e.e);
+                GLES20.glVertexAttribPointer(this.e.e, 2, 5126, false, 8, (Buffer) this.a1);
+                GLES20.glEnableVertexAttribArray(this.e.d);
+                GLES20.glVertexAttribPointer(this.e.d, 2, 5126, false, 8, (Buffer) this.b1);
+                GLES20.glBindFramebuffer(36160, this.U0[1]);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, iArr2[0]);
+                GLES20.glUniform1f(this.e.g, 0.0f);
+                GLES20.glUniform1f(this.e.h, 1.0f / this.Y0);
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glBindFramebuffer(36160, this.U0[3]);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[3], 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, iArr2[1]);
+                GLES20.glUniform1f(this.e.g, 1.0f / this.X0);
+                GLES20.glUniform1f(this.e.h, 0.0f);
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glUseProgram(this.p);
+                GLES20.glUniform1i(this.s, 0);
+                GLES20.glUniform1i(this.t, 1);
+                GLES20.glEnableVertexAttribArray(this.r);
+                GLES20.glVertexAttribPointer(this.r, 2, 5126, false, 8, (Buffer) this.a1);
+                GLES20.glEnableVertexAttribArray(this.q);
+                GLES20.glVertexAttribPointer(this.q, 2, 5126, false, 8, (Buffer) this.b1);
+                GLES20.glBindFramebuffer(36160, this.U0[1]);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, iArr2[0]);
+                GLES20.glActiveTexture(33985);
+                GLES20.glBindTexture(3553, iArr2[3]);
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glUseProgram(this.D);
+                GLES20.glUniform1i(this.G, 0);
+                GLES20.glEnableVertexAttribArray(this.F);
+                GLES20.glVertexAttribPointer(this.F, 2, 5126, false, 8, (Buffer) this.a1);
+                GLES20.glEnableVertexAttribArray(this.E);
+                GLES20.glVertexAttribPointer(this.E, 2, 5126, false, 8, (Buffer) this.b1);
+                GLES20.glBindFramebuffer(36160, this.U0[3]);
+                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[3], 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, iArr2[1]);
+                GLES20.glDrawArrays(5, 0, 4);
+                this.b = false;
             }
-            return false;
-        }
-        return true;
-    }
-
-    public final void l0(boolean z) {
-        boolean z2;
-        boolean z3 = true;
-        if (!TextUtils.isEmpty(this.x) && this.x.length() <= 12) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            if ((this.E & ye7.u5) == 0 && this.G.isEmpty()) {
-                z2 = false;
+            this.h = true;
+            this.W0 = false;
+            GLES20.glUseProgram(this.u);
+            GLES20.glUniform1i(this.x, 0);
+            GLES20.glUniform1i(this.y, 1);
+            GLES20.glUniform1i(this.z, 2);
+            GLES20.glUniform1f(this.A, this.f1.getSoftenSkinValue());
+            GLES20.glEnableVertexAttribArray(this.w);
+            GLES20.glVertexAttribPointer(this.w, 2, 5126, false, 8, (Buffer) this.a1);
+            GLES20.glEnableVertexAttribArray(this.v);
+            GLES20.glVertexAttribPointer(this.v, 2, 5126, false, 8, (Buffer) this.b1);
+            if (z2) {
+                GLES20.glUniformMatrix4fv(this.B, 1, false, this.P0, 0);
+                int i4 = this.C;
+                if (i4 != -1) {
+                    GLES20.glUniform2f(i4, this.X0, this.Y0);
+                }
+            }
+            GLES20.glBindFramebuffer(36160, this.U0[1]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[1], 0);
+            GLES20.glActiveTexture(33984);
+            if (z2) {
+                GLES20.glBindTexture(36197, this.O0);
             } else {
-                z2 = true;
+                GLES20.glBindTexture(3553, iArr[0]);
             }
-            if (z2 && !this.s) {
-                this.h = false;
-                ee7 ee7Var = this.r;
-                if (ee7Var.h.size() != this.G.size()) {
-                    this.h = true;
-                }
-                if (ee7Var.i.size() != this.H.size()) {
-                    this.h = true;
-                }
-                if (ee7Var.m != this.F) {
-                    this.h = true;
-                }
-                if (!this.h) {
-                    Collections.sort(ee7Var.h);
-                    Collections.sort(this.G);
-                    if (!ee7Var.h.equals(this.G)) {
-                        this.h = true;
-                    }
-                    Collections.sort(ee7Var.i);
-                    Collections.sort(this.H);
-                    if (!ee7Var.i.equals(this.H)) {
-                        this.h = true;
-                    }
-                }
-                if (ee7Var.n == (!this.y) && TextUtils.equals(ee7Var.b, this.x) && ee7Var.g == this.E) {
-                    z3 = this.h;
-                }
-                z2 = z3;
-            }
-        }
-        this.c.a(z2, z);
-    }
-
-    public final void m0() {
-        String M0;
-        if (this.s) {
-            if (TextUtils.isEmpty(this.x) || !this.n) {
-                int i = this.E;
-                int i2 = ye7.u5;
-                int i3 = i & i2;
-                String str = "";
-                if ((i3 & i2) == i2) {
-                    if ((i & 64) != 0) {
-                        M0 = nd6.M0(2131750663, null);
-                    } else {
-                        if ((i & 32) != 0) {
-                            M0 = nd6.M0(2131750664, null);
-                        }
-                        M0 = "";
-                    }
-                } else if ((i3 & 1) != 0) {
-                    if ((i3 & (-2)) == 0) {
-                        M0 = nd6.M0(2131750724, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 2) != 0) {
-                    if ((i3 & (-3)) == 0) {
-                        M0 = nd6.M0(2131750651, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 4) != 0) {
-                    if ((i3 & (-5)) == 0) {
-                        M0 = nd6.M0(2131750707, null);
-                    }
-                    M0 = "";
-                } else if ((i3 & 16) != 0) {
-                    if ((i3 & (-17)) == 0) {
-                        M0 = nd6.M0(2131750734, null);
-                    }
-                    M0 = "";
-                } else {
-                    if ((i3 & 8) != 0 && (i3 & (-9)) == 0) {
-                        M0 = nd6.M0(2131750733, null);
-                    }
-                    M0 = "";
-                }
-                if (M0.length() <= 12) {
-                    str = M0;
-                }
-                this.x = str;
-                gg4 gg4Var = this.J;
-                if (gg4Var != null) {
-                    gg4Var.e(hn.cloneSpans(str, -1, gg4Var.s.getPaint().getFontMetricsInt(), 0.5f), false);
-                }
-                xa9 L = this.a.L(this.d);
-                if (L != null) {
-                    this.b.y(L);
-                }
-            }
+            GLES20.glActiveTexture(33985);
+            GLES20.glBindTexture(3553, iArr2[3]);
+            GLES20.glActiveTexture(33986);
+            GLES20.glBindTexture(3553, ((int[]) this.o.b)[0]);
+            GLES20.glDrawArrays(5, 0, 4);
+        } else if (this.h) {
+            this.W0 = false;
+            this.h = false;
         }
     }
 
-    public final void o0() {
-        jt2 jt2Var;
-        ye7 messagesController = getMessagesController();
-        ee7 ee7Var = this.r;
-        messagesController.z5(ee7Var);
-        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
-        for (int i = 0; i < ee7Var.h.size(); i++) {
-            long longValue = ((Long) ee7Var.h.get(i)).longValue();
-            if (longValue < 0 && j0(getMessagesController().N0(Long.valueOf(-longValue)))) {
-                arrayList.add(getMessagesController().k1(longValue));
-            }
-        }
-        if (getUserConfig().p()) {
-            jt2Var = getMessagesController().m4.k1;
-        } else {
-            jt2Var = getMessagesController().m4.j1;
-        }
-        if (arrayList.size() > jt2Var.f()) {
-            showDialog(new j66(4, this.currentAccount, null, getParentActivity(), this));
-        } else if (!arrayList.isEmpty()) {
-            TL_chatlists.TL_chatlists_exportChatlistInvite tL_chatlists_exportChatlistInvite = new TL_chatlists.TL_chatlists_exportChatlistInvite();
-            TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
-            tL_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
-            tL_inputChatlistDialogFilter.filter_id = ee7Var.a;
-            tL_chatlists_exportChatlistInvite.peers = arrayList;
-            tL_chatlists_exportChatlistInvite.title = "";
-            getConnectionsManager().sendRequest(tL_chatlists_exportChatlistInvite, new tf4(this, (byte) 1));
-        } else {
-            nf4 nf4Var = new nf4(ee7Var, null);
-            nf4Var.y = new rf4(this, (byte) 3);
-            nf4Var.x = new rf4(this, (byte) 4);
-            presentFragment(nf4Var);
-        }
-    }
-
-    @Override
-    public final boolean onBackPressed(boolean z) {
-        uu3 uu3Var;
-        mg4 mg4Var = this.L;
-        if (mg4Var != null && (uu3Var = mg4Var.b) != null && uu3Var.e) {
-            if (z) {
-                uu3Var.k(true);
-                return false;
-            }
-            return false;
-        }
-        return k0(z);
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        C0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.N != 0) {
-            getConnectionsManager().cancelRequest(this.N, true);
-        }
-    }
-
-    @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        mg4 mg4Var;
-        View view = this.fragmentView;
-        if (view != null && (mg4Var = this.L) != null && mg4Var.b.e) {
-            view.requestLayout();
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        C0();
-        w74 w74Var = this.U;
-        if (w74Var != null) {
-            w74Var.run();
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        uu3 uu3Var;
-        int themedColor;
-        try {
-            super.onThemeColorsChanged();
-            D0();
-            try {
-                mg4 mg4Var = this.L;
-                if (mg4Var != null && (uu3Var = mg4Var.b) != null && uu3Var.getEditText() != null && (themedColor = getThemedColor(brb.Fi)) != this.V) {
-                    this.V = themedColor;
-                    this.L.b.getEditText().setEmojiColor(Integer.valueOf(themedColor));
-                }
-            } catch (Exception e) {
-                fd4.g(e, true);
-            }
-        } catch (Exception e2) {
-            fd4.g(e2, true);
-        }
-    }
-
-    public final void p0() {
-        if (this.w) {
-            this.w = false;
-            Paint.FontMetricsInt titleFontMetricsInt = this.simpleActionBar.getTitleFontMetricsInt();
-            ee7 ee7Var = this.r;
-            Spannable A5 = s67.A5(uw3.m(ee7Var.b, titleFontMetricsInt, false, null, 0), ee7Var.c, titleFontMetricsInt, false);
-            eoa eoaVar = this.simpleActionBar;
-            eoaVar.getClass();
-            eoaVar.L(A5, true, 220L, r53.h);
-            return;
-        }
-        finishFragment();
-    }
-
-    public final void q0() {
-        int i;
-        int i2;
-        this.y = !this.y;
-        hg4 hg4Var = this.K;
-        if (hg4Var != null) {
-            sj sjVar = hg4Var.r;
-            String str = null;
-            if (n0(this.x)) {
-                if (this.y) {
-                    i2 = 2131750668;
-                } else {
-                    i2 = 2131750667;
-                }
-                str = nd6.M0(i2, null);
-            }
-            sjVar.setText(str);
-        }
-        wm.r(this.currentAccount, this.y);
-        l0(true);
-        eoa eoaVar = this.simpleActionBar;
-        if (eoaVar != null) {
-            int i3 = 26;
-            if (eoaVar.getTitleTextView() != null) {
-                yoa titleTextView = this.simpleActionBar.getTitleTextView();
-                if (this.y) {
-                    i = 0;
-                } else {
-                    i = 26;
-                }
-                titleTextView.setEmojiCacheType(i);
-            }
-            if (this.simpleActionBar.getTitleTextView2() != null) {
-                yoa titleTextView2 = this.simpleActionBar.getTitleTextView2();
-                if (this.y) {
-                    i3 = 0;
-                }
-                titleTextView2.setEmojiCacheType(i3);
-            }
-        }
-    }
-
-    public final void r0(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        ArrayList arrayList;
-        if (tL_exportedChatlistInvite != null) {
-            int i = 0;
-            while (true) {
-                arrayList = this.M;
-                if (i < arrayList.size()) {
-                    if (TextUtils.equals(((TL_chatlists.TL_exportedChatlistInvite) arrayList.get(i)).url, tL_exportedChatlistInvite.url)) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i >= 0) {
-                arrayList.remove(i);
-                if (arrayList.isEmpty()) {
-                    ee7 ee7Var = this.r;
-                    int i2 = ee7Var.g;
-                    int i3 = ye7.t5;
-                    ee7Var.g = i2 & (-513);
-                }
-                C0();
-            }
-        }
-    }
-
-    public final void s0(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        ArrayList arrayList;
-        if (tL_exportedChatlistInvite == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            arrayList = this.M;
-            if (i < arrayList.size()) {
-                if (TextUtils.equals(((TL_chatlists.TL_exportedChatlistInvite) arrayList.get(i)).url, tL_exportedChatlistInvite.url)) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        if (i < 0) {
-            arrayList.add(tL_exportedChatlistInvite);
-        } else {
-            arrayList.set(i, tL_exportedChatlistInvite);
-        }
-        C0();
-    }
-
-    public final void t0(int i, boolean z) {
-        ee7 ee7Var;
-        if (!this.T && (ee7Var = this.r) != null && ee7Var.c() && ee7Var.e()) {
-            this.T = true;
-            this.U = new w74(this, z, i, (byte) 1);
-            if (getLayoutContainer() != null) {
-                this.U.run();
-                this.U = null;
-            }
-        }
-    }
-
-    public final void u0(ArrayList arrayList, ArrayList arrayList2, boolean z) {
-        int size;
-        int i;
-        if (arrayList != null) {
-            i = 0;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (!arrayList2.contains(arrayList.get(i2))) {
-                    i++;
-                }
-            }
-            size = 0;
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                if (!arrayList.contains(arrayList2.get(i3))) {
-                    size++;
-                }
-            }
-        } else {
-            size = arrayList2.size();
-            i = 0;
-        }
+    public final int g(int i) {
+        char c;
+        boolean z = this.g1;
+        int[] iArr = this.S0;
         if (z) {
-            if (size > 0 && size > i) {
-                t0(size, true);
-            } else if (i > 0) {
-                t0(i, false);
+            if (i == 0) {
+                c = 1;
+            } else {
+                c = 0;
             }
-        } else if (size > 0) {
-            t0(size, false);
+            return iArr[c];
         }
+        return iArr[i];
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void w0() {
-        ei5 ei5Var = this.S;
-        if (ei5Var != null) {
-            ei5Var.f(true);
-            this.S = null;
+    public final void i(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Bitmap bitmap2;
+        float f;
+        this.X0 = i3;
+        this.Y0 = i4;
+        int[] iArr = this.U0;
+        int[] iArr2 = this.S0;
+        if (iArr == null) {
+            int[] iArr3 = new int[4];
+            this.U0 = iArr3;
+            GLES20.glGenFramebuffers(4, iArr3, 0);
+            GLES20.glGenTextures(4, iArr2, 0);
         }
-        y0(new sf4(this, (byte) 0), true);
+        if (bitmap != null && !bitmap.isRecycled()) {
+            int[] iArr4 = this.T0;
+            GLES20.glGenTextures(1, iArr4, 0);
+            float Z0 = gl.Z0(true);
+            boolean z = this.i1;
+            if ((z && (this.X0 > Z0 || this.Y0 > Z0)) || i % 360 != 0) {
+                if (z && (this.X0 > Z0 || this.Y0 > Z0)) {
+                    f = Z0 / bitmap.getWidth();
+                    float height = Z0 / bitmap.getHeight();
+                    int i5 = (int) Z0;
+                    if (f < height) {
+                        this.X0 = i5;
+                        this.Y0 = (int) (bitmap.getHeight() * f);
+                    } else {
+                        this.Y0 = i5;
+                        this.X0 = (int) (bitmap.getWidth() * height);
+                        f = height;
+                    }
+                } else {
+                    f = 1.0f;
+                }
+                int i6 = i % 360;
+                if (i6 == 90 || i6 == 270) {
+                    int i7 = this.X0;
+                    this.X0 = this.Y0;
+                    this.Y0 = i7;
+                }
+                Matrix matrix = new Matrix();
+                matrix.setScale(f, f);
+                matrix.postRotate(i);
+                bitmap2 = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+            } else {
+                bitmap2 = bitmap;
+            }
+            GLES20.glBindTexture(3553, iArr4[0]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            GLUtils.texImage2D(3553, 0, bitmap2, 0);
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            GLES20.glBindTexture(3553, iArr2[i8]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
+        }
+        this.O0 = i2;
+        GLES20.glBindTexture(3553, this.Q0[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexImage2D(3553, 0, 6408, this.X0, this.Y0, 0, 6408, 5121, null);
     }
 
-    public final void y0(Runnable runnable, boolean z) {
-        CharSequence[] charSequenceArr = {this.x};
-        z0(this.r, this.E, charSequenceArr[0].toString(), getMediaDataController().Y(charSequenceArr, false, true), true ^ this.y, this.F, this.G, this.H, this.I, this.s, false, this.h, true, z, this, new lx3(this, runnable, (byte) 28));
+    public final boolean j() {
+        int i;
+        String str;
+        String str2;
+        String str3;
+        int i2;
+        int h;
+        int h2;
+        int i3;
+        int i4;
+        int h3;
+        int h4;
+        String str4;
+        int h5;
+        int h6;
+        qab qabVar = this.h1;
+        if (qabVar != null) {
+            i = qabVar.a();
+        } else {
+            i = 0;
+        }
+        int i5 = 2;
+        int i6 = 1;
+        String str5 = "";
+        if (i == 1) {
+            str = gl.w2(null, 2131624046);
+        } else if (i != 2) {
+            str = "";
+        } else {
+            str = gl.w2(null, 2131624047);
+        }
+        String str6 = "sampler2D";
+        boolean z = this.g1;
+        if (!z) {
+            str2 = "";
+            str3 = "sampler2D";
+        } else {
+            str2 = "#extension GL_OES_EGL_image_external : require";
+            str3 = "samplerExternalOES";
+        }
+        int[] iArr = new int[1];
+        int i7 = 0;
+        while (true) {
+            if (z) {
+                i2 = i5;
+            } else {
+                i2 = i6;
+            }
+            int i8 = i;
+            String str7 = str;
+            String str8 = str5;
+            if (i7 < i2) {
+                if (i7 == 1 && z) {
+                    if (i8 != 0) {
+                        h5 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        str4 = str6;
+                        h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = TEX(vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str7));
+                    } else {
+                        str4 = str6;
+                        h6 = 0;
+                        h5 = 0;
+                    }
+                    if (h5 == 0 || h6 == 0) {
+                        h5 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;uniform %2$s sTexture;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str2, str3));
+                    }
+                } else {
+                    str4 = str6;
+                    h5 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                    h6 = h(35632, String.format(Locale.US, "%1$s\nprecision highp float;varying vec2 vTextureCoord;uniform %2$s sTexture;vec3 rgb_to_hsv(vec3 c) {vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);vec4 p = c.g < c.b ? vec4(c.bg, K.wz) : vec4(c.gb, K.xy);vec4 q = c.r < p.x ? vec4(p.xyw, c.r) : vec4(c.r, p.yzx);float d = q.x - min(q.w, q.y);float e = 1.0e-10;return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);}void main() {vec4 texel = texture2D(sTexture, vTextureCoord);gl_FragColor = vec4(rgb_to_hsv(texel.rgb), texel.a);}", str8, str4));
+                }
+                int i9 = h5;
+                int[] iArr2 = this.H;
+                GLES20.glDeleteProgram(iArr2[i7]);
+                if (i9 != 0 && h6 != 0) {
+                    int glCreateProgram = GLES20.glCreateProgram();
+                    iArr2[i7] = glCreateProgram;
+                    GLES20.glAttachShader(glCreateProgram, i9);
+                    GLES20.glAttachShader(iArr2[i7], h6);
+                    GLES20.glBindAttribLocation(iArr2[i7], 0, "position");
+                    GLES20.glBindAttribLocation(iArr2[i7], 1, "inputTexCoord");
+                    GLES20.glLinkProgram(iArr2[i7]);
+                    GLES20.glGetProgramiv(iArr2[i7], 35714, iArr, 0);
+                    if (iArr[0] == 0) {
+                        GLES20.glDeleteProgram(iArr2[i7]);
+                        iArr2[i7] = 0;
+                    } else {
+                        this.I[i7] = GLES20.glGetAttribLocation(iArr2[i7], "position");
+                        this.J[i7] = GLES20.glGetAttribLocation(iArr2[i7], "inputTexCoord");
+                        this.K[i7] = GLES20.glGetUniformLocation(iArr2[i7], "sTexture");
+                        if (i7 == 1) {
+                            this.L = GLES20.glGetUniformLocation(iArr2[i7], "videoMatrix");
+                            this.M = GLES20.glGetUniformLocation(iArr2[i7], "texSize");
+                        }
+                    }
+                    i7++;
+                    i = i8;
+                    str = str7;
+                    str5 = str8;
+                    str6 = str4;
+                    i5 = 2;
+                    i6 = 1;
+                } else {
+                    return false;
+                }
+            } else {
+                if (z) {
+                    if (i8 != 0) {
+                        i3 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        i4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;void main() {vec4 inp = TEX(vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str7));
+                    } else {
+                        i3 = 0;
+                        i4 = 0;
+                    }
+                    if (i3 == 0 || i4 == 0) {
+                        h = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+                        h2 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;uniform %2$s sTexture;void main() {vec4 inp = texture2D(sTexture, vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str2, str3));
+                    }
+                    GLES20.glDeleteProgram(this.i);
+                    if (i3 == 0 && i4 != 0) {
+                        int glCreateProgram2 = GLES20.glCreateProgram();
+                        this.i = glCreateProgram2;
+                        GLES20.glAttachShader(glCreateProgram2, i3);
+                        GLES20.glAttachShader(this.i, i4);
+                        GLES20.glBindAttribLocation(this.i, 0, "position");
+                        GLES20.glBindAttribLocation(this.i, 1, "inputTexCoord");
+                        GLES20.glLinkProgram(this.i);
+                        GLES20.glGetProgramiv(this.i, 35714, iArr, 0);
+                        int i10 = iArr[0];
+                        int i11 = this.i;
+                        if (i10 == 0) {
+                            GLES20.glDeleteProgram(i11);
+                            this.i = 0;
+                        } else {
+                            this.j = GLES20.glGetAttribLocation(i11, "position");
+                            this.k = GLES20.glGetAttribLocation(this.i, "inputTexCoord");
+                            this.l = GLES20.glGetUniformLocation(this.i, "sTexture");
+                            if (z) {
+                                this.m = GLES20.glGetUniformLocation(this.i, "videoMatrix");
+                                this.n = GLES20.glGetUniformLocation(this.i, "texSize");
+                            }
+                        }
+                        if (z) {
+                            if (i8 != 0) {
+                                h3 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;texCoord2 = inputTexCoord.xy;}");
+                                h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = TEX(vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str7));
+                            } else {
+                                h3 = 0;
+                                h4 = 0;
+                            }
+                            if (h3 == 0 || h4 == 0) {
+                                h3 = h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;texCoord2 = inputTexCoord.xy;}");
+                                h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform %2$s sTexture;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str2, str3));
+                            }
+                        } else {
+                            h3 = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;varying vec2 texCoord2;void main() {gl_Position = position;vTextureCoord = inputTexCoord;texCoord2 = inputTexCoord;}");
+                            h4 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;varying highp vec2 texCoord2;uniform %2$s sTexture;uniform sampler2D toneCurveTexture;uniform sampler2D inputImageTexture3;uniform lowp float mixturePercent;void main() {vec4 image = texture2D(sTexture, vTextureCoord);vec4 mask = texture2D(inputImageTexture3, texCoord2);float redCurveValue = texture2D(toneCurveTexture, vec2(image.r, 0.0)).r;float greenCurveValue = texture2D(toneCurveTexture, vec2(image.g, 0.0)).g;float blueCurveValue = texture2D(toneCurveTexture, vec2(image.b, 0.0)).b;vec4 result = vec4(redCurveValue, greenCurveValue, blueCurveValue, image.a);vec4 tone = mix(image, result, mixturePercent);gl_FragColor = vec4(mix(image.rgb, tone.rgb, 1.0 - mask.b), 1.0);}", str2, str3));
+                        }
+                        GLES20.glDeleteProgram(this.u);
+                        if (h3 != 0 && h4 != 0) {
+                            int glCreateProgram3 = GLES20.glCreateProgram();
+                            this.u = glCreateProgram3;
+                            GLES20.glAttachShader(glCreateProgram3, h3);
+                            GLES20.glAttachShader(this.u, h4);
+                            GLES20.glBindAttribLocation(this.u, 0, "position");
+                            GLES20.glBindAttribLocation(this.u, 1, "inputTexCoord");
+                            GLES20.glLinkProgram(this.u);
+                            GLES20.glGetProgramiv(this.u, 35714, iArr, 0);
+                            int i12 = iArr[0];
+                            int i13 = this.u;
+                            if (i12 == 0) {
+                                GLES20.glDeleteProgram(i13);
+                                this.u = 0;
+                                return true;
+                            }
+                            this.v = GLES20.glGetAttribLocation(i13, "position");
+                            this.w = GLES20.glGetAttribLocation(this.u, "inputTexCoord");
+                            this.x = GLES20.glGetUniformLocation(this.u, "sTexture");
+                            this.y = GLES20.glGetUniformLocation(this.u, "inputImageTexture3");
+                            this.z = GLES20.glGetUniformLocation(this.u, "toneCurveTexture");
+                            this.A = GLES20.glGetUniformLocation(this.u, "mixturePercent");
+                            if (z) {
+                                this.B = GLES20.glGetUniformLocation(this.u, "videoMatrix");
+                                this.C = GLES20.glGetUniformLocation(this.u, "texSize");
+                                return true;
+                            }
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                h = h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                h2 = h(35632, String.format(Locale.US, "%1$s\nprecision lowp float;varying highp vec2 vTextureCoord;uniform %2$s sTexture;void main() {vec4 inp = texture2D(sTexture, vTextureCoord);vec4 image = vec4(inp.rgb * pow(2.0, -1.0), inp.w);vec4 base = vec4(image.g, image.g, image.g, 1.0);vec4 overlay = vec4(image.b, image.b, image.b, 1.0);float ba = 2.0 * overlay.b * base.b + overlay.b * (1.0 - base.a) + base.b * (1.0 - overlay.a);gl_FragColor = vec4(ba,ba,ba,image.a);}", str2, str3));
+                i3 = h;
+                i4 = h2;
+                GLES20.glDeleteProgram(this.i);
+                return i3 == 0 ? false : false;
+            }
+        }
     }
 }

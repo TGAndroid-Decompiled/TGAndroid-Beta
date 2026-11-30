@@ -1,29 +1,50 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-public final class ws2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class ws2 extends es2 {
+    public int d;
+    public fr e;
+    public TimeUnit f;
 
-    public ws2(ConferenceCall conferenceCall, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
+    public final xs2 u(ss2 ss2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
+        }
+        if (this.f != null) {
+            String s = s();
+            fr frVar = this.e;
+            if (frVar == null) {
+                final long j2 = this.d;
+                frVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            xs2 xs2Var = new xs2(s, frVar, this.f, this.a);
+            q(ss2Var, xs2Var);
+            return xs2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                ConferenceCall.e(conferenceCall);
-                return;
-            case 1:
-                ConferenceCall.c(conferenceCall);
-                return;
-            default:
-                ConferenceCall.a(conferenceCall);
-                return;
-        }
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

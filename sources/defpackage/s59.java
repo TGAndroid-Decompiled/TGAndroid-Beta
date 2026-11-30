@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class s59 extends df0 {
-    public final boolean H;
-    public final t59 I;
-
-    public s59(t59 t59Var, Context context, int i) {
-        super(context);
-        this.I = t59Var;
-        this.H = i;
-    }
+import android.view.View;
+import android.widget.LinearLayout;
+public final class s59 extends LinearLayout {
+    public boolean a;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        t59 t59Var = this.I;
-        d92 d92Var = t59Var.F;
-        x77 x77Var = t59.I;
-        if (this.H) {
-            d92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            q9b.h(t59Var.E, canvas, getImageReceiver(), d92Var);
-            return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        o59 o59Var = null;
+        if (!this.a) {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof w59) {
+                    o59Var = ((w59) getChildAt(i4)).e;
+                    if (o59Var.getAdapter().b() == o59Var.getChildCount()) {
+                        int childCount = o59Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            o59Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), 0), i2);
+                            if (o59Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = o59Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += gl.M(16.0f);
+                    }
+                }
+            }
+        } else {
+            i3 = 0;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
+        int size = View.MeasureSpec.getSize(i);
+        if (size < gl.M(240.0f)) {
+            size = gl.M(240.0f);
+        }
+        if (size > gl.M(280.0f)) {
+            size = gl.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (o59Var != null) {
+            for (int i6 = 0; i6 < o59Var.getChildCount(); i6++) {
+                o59Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
     }
 }

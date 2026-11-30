@@ -1,50 +1,49 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class r27 extends c37 {
-    public final byte E = 1;
-    public final Object F;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class r27 implements Runnable {
+    public final TLRPC.Chat a;
+    public final String b;
+    public final long c;
+    public final ArrayList d;
+    public final ej6 e;
+    public final ce7 f;
+    public final v27 h;
 
-    public r27(qv0 qv0Var, qv0 qv0Var2, FrameLayout frameLayout, long j) {
-        super(qv0Var2, frameLayout, j, true);
-        this.F = qv0Var;
+    public r27(v27 v27Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, ej6 ej6Var, ce7 ce7Var) {
+        this.h = v27Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = ej6Var;
+        this.f = ce7Var;
     }
 
     @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (z2) {
-                    qv0.Z((qv0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
-            default:
-                m02 m02Var = (m02) obj;
-                v5b v5bVar = m02Var.Q1;
-                if (this.e.isEmpty()) {
-                    if (v5bVar.getVisibility() != 4) {
-                        v5bVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    m02Var.v1.L.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+    public final void run() {
+        v27 v27Var = this.h;
+        if (v27Var.F != this) {
+            return;
         }
-    }
-
-    public r27(m02 m02Var, e eVar, dy0 dy0Var, long j) {
-        super(eVar, dy0Var, j, false);
-        this.F = m02Var;
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = ce7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
+        }
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = v27Var.j0 + 1;
+        v27Var.j0 = i2;
+        v27Var.k0 = ConnectionsManager.getInstance(v27Var.f).sendRequest(tL_channels_getParticipants, new eu0(this, i2, this.d, this.e, this.f, (byte) 8));
     }
 }

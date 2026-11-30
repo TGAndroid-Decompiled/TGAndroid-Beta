@@ -1,23 +1,24 @@
 package defpackage;
+public final class w36 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final gca c;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class w36 implements View.OnAttachStateChangeListener {
-    public final LaunchActivity a;
-
-    public w36(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    static {
+        String str = xec.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    public w36(int i, long j, gca gcaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = gcaVar;
     }
 }

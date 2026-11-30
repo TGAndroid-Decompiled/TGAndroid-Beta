@@ -1,77 +1,29 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.ArrayList;
 public final class f3d {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+    public final ArrayList a = new ArrayList();
 
-    public f3d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
-    }
-
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
-    }
-
-    public static f3d b(byte[] bArr) {
-        boolean z;
-        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
-            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
-                int i = order.getInt(8);
-                int i2 = order.getInt(12);
-                long j = order.getInt(16) << 2;
-                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
-                    int i3 = (int) j;
-                    int i4 = order.getInt(i3);
-                    int i5 = i3 + 4;
-                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
-                        int[] iArr = new int[i4];
-                        int i6 = i5;
-                        int[] iArr2 = new int[i4];
-                        for (int i7 = 0; i7 < i4; i7++) {
-                            int i8 = i6 + 4;
-                            if (i8 <= bArr.length) {
-                                int i9 = order.getInt(i6);
-                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
-                                    iArr[i7] = i8;
-                                    iArr2[i7] = i9;
-                                    i6 += ((i9 + 3) & (-4)) + 4;
-                                } else {
-                                    throw a();
-                                }
-                            } else {
-                                throw a();
-                            }
-                        }
-                        if (i6 <= bArr.length) {
-                            if ((i2 & 1) != 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            return new f3d(order, i, z, i3, iArr, iArr2);
-                        }
-                        throw a();
-                    }
-                    throw a();
-                }
-                throw a();
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
             }
-            throw a();
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                return false;
+            } else {
+                this.a.remove(i3);
+            }
         }
-        throw a();
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

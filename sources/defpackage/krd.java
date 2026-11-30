@@ -1,15 +1,17 @@
 package defpackage;
-public final class krd extends Throwable {
-    public final byte a;
+public final class krd implements us7 {
+    public static final krd a = new Object();
 
-    public krd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

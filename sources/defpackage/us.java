@@ -1,114 +1,78 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
-public final class us implements Application.ActivityLifecycleCallbacks {
-    public static us f;
-    public int a;
-    public boolean b = true;
-    public long c = 0;
-    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
-    public final ArrayList e = new ArrayList();
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class us implements gfc {
+    public final byte a;
+    public final o b;
 
-    public us(a aVar) {
-        f = this;
-        aVar.registerActivityLifecycleCallbacks(this);
+    public us(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    public final void a(Activity activity) {
-        int i = this.a + 1;
-        this.a = i;
-        if (i == 1) {
-            if (SystemClock.elapsedRealtime() - this.c < 200) {
-                this.b = false;
-            }
-            if (f21.a) {
-                fd4.b("switch to foreground");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((lp4) it.next()).b();
-                } catch (Exception e) {
-                    fd4.g(e, true);
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                b6 b6Var = oVar.r0;
+                float f = -((Integer) obj).intValue();
+                oVar.q0 = f;
+                b6Var.setTranslationY(((1.0f - oVar.a1) * gl.M(51.0f)) + f);
+                return;
+            case 1:
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    oVar.i0.c0.setText(str);
+                    xs0 xs0Var = oVar.i0.c0;
+                    xs0Var.setSelection(xs0Var.getText().length());
+                    gl.F3(oVar.i0.c0);
+                    return;
                 }
-            }
-        }
-    }
-
-    public final void b(Activity activity) {
-        ArrayList arrayList = this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
-            if (activity2 == null || activity2 == activity) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        b(activity);
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        b(activity);
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        b(activity);
-        this.e.add(new WeakReference(activity));
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        boolean z;
-        if (this.a == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a(activity);
-        if (z) {
-            a.c(true);
-        }
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        int i = this.a - 1;
-        this.a = i;
-        if (i == 0) {
-            this.c = SystemClock.elapsedRealtime();
-            this.b = true;
-            if (f21.a) {
-                fd4.b("switch to background");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((lp4) it.next()).a();
-                } catch (Exception e) {
-                    fd4.g(e, true);
+                return;
+            case 2:
+                String str2 = (String) obj;
+                if (oVar.M != null && str2 != null) {
+                    oVar.i0.k(false);
+                    if (n01.g(Uri.parse(str2), false, null)) {
+                        sw swVar = oVar.L;
+                        if (swVar != null) {
+                            swVar.a(true);
+                        }
+                        n01.m(oVar.M, str2, false, false, null);
+                        return;
+                    } else if (!n01.n(oVar.M, str2, false)) {
+                        m mVar = oVar.v0[0];
+                        if (mVar != null && mVar.getWebView() != null) {
+                            oVar.v0[0].getWebView().loadUrl(str2);
+                            return;
+                        } else {
+                            n01.p(str2);
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
                 }
-            }
+                return;
+            default:
+                o01 o01Var = (o01) obj;
+                if (oVar.M != null && o01Var != null) {
+                    oVar.i0.k(false);
+                    m mVar2 = oVar.v0[0];
+                    if (mVar2 != null && mVar2.getWebView() != null) {
+                        oVar.v0[0].getWebView().d(o01Var.c, o01Var.d);
+                        return;
+                    } else {
+                        n01.p(o01Var.c);
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

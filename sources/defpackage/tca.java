@@ -1,46 +1,67 @@
 package defpackage;
+
+import android.os.Bundle;
+import android.os.SystemClock;
 public final class tca {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final b83 e;
-    public final String f;
-    public final String g;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final gca d;
 
-    public tca(String str, String str2, int i, long j, b83 b83Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = b83Var;
-        this.f = str3;
-        this.g = str4;
+    static {
+        String str = xec.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof tca) {
-                tca tcaVar = (tca) obj;
-                if (!pt5.a(this.a, tcaVar.a) || !pt5.a(this.b, tcaVar.b) || this.c != tcaVar.c || this.d != tcaVar.d || !this.e.equals(tcaVar.e) || !this.f.equals(tcaVar.f) || !pt5.a(this.g, tcaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public tca(int i, Bundle bundle, long j, gca gcaVar) {
+        boolean z = true;
+        if (gcaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        return true;
+        yye.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (gcaVar == null && i < 0) {
+            gcaVar = new gca(i);
+        }
+        this.d = gcaVar;
     }
 
-    public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + ht2.j((this.e.hashCode() + ((((ht2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    public static tca a(Bundle bundle) {
+        gca gcaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = xec.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(gca.d, 1000);
+            String string = bundle2.getString(gca.e, "");
+            Bundle o2 = xec.o(bundle2.getBundle(gca.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            gcaVar = new gca(string, i2, o2);
+        } else if (i != 0) {
+            gcaVar = new gca(i);
+        } else {
+            gcaVar = null;
+        }
+        gca gcaVar2 = gcaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new tca(i, o, j, gcaVar2);
     }
 
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    public tca(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

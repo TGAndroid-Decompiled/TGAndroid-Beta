@@ -1,54 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class rh implements View.OnClickListener {
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class rh extends FrameLayout {
     public final byte a;
-    public final my0 b;
+    public final bh2[] b;
 
-    public rh(my0 my0Var, byte b) {
+    public rh(Activity activity, bh2[] bh2VarArr, byte b) {
+        super(activity);
         this.a = b;
-        this.b = my0Var;
+        this.b = bh2VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        my0 my0Var = this.b;
+        bh2[] bh2VarArr = this.b;
         switch (b) {
             case 0:
-                my0Var.dismiss();
-                return;
-            case 1:
-                my0Var.I(((Integer) view.getTag()).intValue());
-                return;
-            case 2:
-                my0Var.dismiss();
-                return;
-            case 3:
-                my0Var.dismiss();
-                return;
-            case 4:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    my0Var.dismiss();
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), gl.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
                     return;
                 }
                 return;
-            case 5:
-                my0Var.dismiss();
-                return;
-            case 6:
-                my0Var.dismiss();
-                return;
-            case 7:
-                my0Var.dismiss();
-                return;
             default:
-                my0Var.dismiss();
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), gl.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
                 return;
         }
     }

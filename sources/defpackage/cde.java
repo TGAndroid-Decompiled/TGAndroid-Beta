@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class cde {
-    public static final int a = 0;
+public final class cde implements us7 {
+    public static final cde a = new Object();
 
     static {
-        System.currentTimeMillis();
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

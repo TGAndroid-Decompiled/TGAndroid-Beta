@@ -1,39 +1,45 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class g85 extends ga9 {
-    public final db5 a;
+import android.content.SharedPreferences;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.VoIPService;
+public final class g85 implements ix0 {
+    public final ha5 a;
 
-    public g85(db5 db5Var) {
-        this.a = db5Var;
+    public g85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
-        int i;
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            ya5 ya5Var = this.a.I1;
-            int i2 = ya5Var.H;
-            if (S >= i2 && S < ya5Var.I) {
-                int i3 = S - i2;
-                if (db5.u5) {
-                    i = 6;
-                } else {
-                    i = 2;
+    public final void x() {
+        CountDownLatch groupCallBottomSheetLatch;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
+            groupCallBottomSheetLatch.countDown();
+        }
+        ha5 ha5Var = this.a;
+        if (ha5Var.z3 == 6) {
+            SharedPreferences e1 = ce7.e1();
+            if (!e1.getBoolean("reminderhint", false)) {
+                e1.edit().putBoolean("reminderhint", true).commit();
+                if (ha5Var.g2 == null) {
+                    kh5 kh5Var = new kh5(ha5Var.getContext(), 8);
+                    ha5Var.g2 = kh5Var;
+                    kh5Var.setAlpha(0.0f);
+                    ha5Var.g2.setVisibility(4);
+                    ha5Var.g2.setShowingDuration(4000L);
+                    ha5Var.b.addView(ha5Var.g2, que.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                    ha5Var.g2.setText(sc6.M0(2131743082, null));
+                    ha5Var.g2.b();
                 }
-                int i4 = i3 % i;
-                if (i4 == 0) {
-                    rect.right = hm.L(2.0f);
-                } else if (i4 == i - 1) {
-                    rect.left = hm.L(2.0f);
-                } else {
-                    rect.left = hm.L(1.0f);
-                }
+                ha5Var.g2.setExtraTranslationY(-gl.m);
+                ha5Var.g2.c(ha5Var.v1);
             }
         }
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
     }
 }

@@ -1,19 +1,19 @@
 package defpackage;
-public final class f64 extends g64 {
-    public final pvb c;
+public final class f64 {
+    public final long a;
+    public final long b;
 
-    public f64(long j, pvb pvbVar) {
-        super(j);
-        this.c = pvbVar;
+    public f64(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+            return;
+        }
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    @Override
     public final String toString() {
-        return super.toString() + this.c;
+        return this.a + "/" + this.b;
     }
 }

@@ -1,30 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class mda extends UndoView {
-    public final SessionsActivity k0;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class mda implements Application.ActivityLifecycleCallbacks {
+    public final kma a;
 
-    public mda(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public mda(kma kmaVar) {
+        kmaVar.getClass();
+        this.a = kmaVar;
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new un7(this, tL_authorization, (byte) 22));
-        }
-        super.d(i, z);
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

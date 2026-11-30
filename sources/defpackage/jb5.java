@@ -1,126 +1,78 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class jb5 extends t99 {
-    public be2 c;
-    public final int d;
-    public ArrayList h;
-    public y85 n;
-    public final db5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public final class jb5 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final View b;
+    public final ViewGroup c;
+    public final FrameLayout d;
+    public final Object e;
+    public final Object f;
 
-    public jb5(be2 be2Var, int i, db5 db5Var) {
-        this.c = be2Var;
-        this.d = i;
-        this.r = db5Var;
+    public jb5(znb znbVar, r12 r12Var, ec2 ec2Var, pr1 pr1Var, cv1 cv1Var) {
+        this.f = znbVar;
+        this.b = r12Var;
+        this.c = ec2Var;
+        this.d = pr1Var;
+        this.e = cv1Var;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return false;
-    }
-
-    public final void E(ArrayList arrayList, y85 y85Var) {
-        this.h = arrayList;
-        this.n = y85Var;
-    }
-
-    public final void F(u85 u85Var, boolean z) {
-        this.s = z;
-        for (int i = 0; i < u85Var.getChildCount(); i++) {
-            View childAt = u85Var.getChildAt(i);
-            if (childAt instanceof ib5) {
-                ib5 ib5Var = (ib5) childAt;
-                if (ib5Var.getVideoParticipant() != null) {
-                    ib5Var.b(z);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
+        ViewGroup viewGroup = this.c;
+        View view = this.b;
+        Object obj2 = this.f;
+        switch (b) {
+            case 0:
+                yc ycVar = (yc) viewGroup;
+                WindowManager windowManager = (WindowManager) obj;
+                nb5 nb5Var = (nb5) view;
+                if (nb5Var.getParent() != null) {
+                    nb5Var.setVisibility(8);
+                    ycVar.setVisibility(8);
+                    frameLayout.setVisibility(8);
+                    windowManager.removeView(nb5Var);
+                    windowManager.removeView(ycVar);
+                    windowManager.removeView(frameLayout);
+                    windowManager.removeView((a81) obj2);
+                    return;
                 }
-            }
-        }
-    }
-
-    public final void G(u99 u99Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (z) {
-            ArrayList arrayList3 = new ArrayList(arrayList2);
-            ArrayList arrayList4 = new ArrayList(arrayList);
-            arrayList2.clear();
-            be2 be2Var = this.c;
-            if (!be2Var.b.rtmp_stream) {
-                arrayList2.addAll(be2Var.g);
-            }
-            arrayList.clear();
-            be2 be2Var2 = this.c;
-            if (!be2Var2.b.rtmp_stream) {
-                arrayList.addAll(be2Var2.f);
-            }
-            l08.a(new gb5(this, arrayList4, arrayList3), true).c(this);
-            hm.V3(u99Var);
-            return;
-        }
-        arrayList2.clear();
-        be2 be2Var3 = this.c;
-        if (!be2Var3.b.rtmp_stream) {
-            arrayList2.addAll(be2Var3.g);
-        }
-        arrayList.clear();
-        be2 be2Var4 = this.c;
-        if (!be2Var4.b.rtmp_stream) {
-            arrayList.addAll(be2Var4.f);
-        }
-        f();
-    }
-
-    @Override
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        ce2 ce2Var;
-        ib5 ib5Var = (ib5) xa9Var.a;
-        ce2 ce2Var2 = ib5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            ce2Var = (ce2) arrayList.get(i);
-            groupCallParticipant = ((ce2) arrayList.get(i)).a;
-        } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size < arrayList2.size()) {
-                groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-                ce2Var = null;
-            } else {
                 return;
-            }
-        }
-        ib5Var.e(ce2Var, groupCallParticipant);
-        if (ce2Var2 != null && !ce2Var2.equals(ce2Var) && ib5Var.L && ib5Var.getRenderer() != null) {
-            ib5Var.b(false);
-            if (ce2Var != null) {
-                ib5Var.b(true);
-            }
-        } else if (ib5Var.L) {
-            if (ib5Var.getRenderer() == null && ce2Var != null && this.s) {
-                ib5Var.b(true);
-            } else if (ib5Var.getRenderer() != null && ce2Var == null) {
-                ib5Var.b(false);
-            }
+            default:
+                znb znbVar = (znb) obj2;
+                znbVar.E.e();
+                r12 r12Var = (r12) view;
+                ((ArrayList) r12Var.c).remove(znbVar);
+                r12Var.a();
+                ((ViewGroup) r12Var.d).invalidate();
+                ec2 ec2Var = (ec2) viewGroup;
+                ec2Var.setEnterTransitionInProgress(false);
+                ec2Var.getTransitionParams().E0.set(ec2Var.getBackgroundDrawableLeft(), ec2Var.getBackgroundDrawableTop(), ec2Var.getBackgroundDrawableRight(), ec2Var.getBackgroundDrawableBottom());
+                pr1 pr1Var = (pr1) frameLayout;
+                pr1Var.setTextTransitionIsRunning(false);
+                pr1Var.getEditField().setAlpha(1.0f);
+                cv1 cv1Var = (cv1) obj;
+                ((od2[]) cv1Var.c0.b)[0].c.setAlpha(1.0f);
+                ((od2[]) cv1Var.c0.b)[0].d.setAlpha(1.0f);
+                gm.release((View) null, znbVar.I);
+                return;
         }
     }
 
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        return new xa9(new ib5(this, viewGroup.getContext()));
+    public jb5(nb5 nb5Var, yc ycVar, FrameLayout frameLayout, WindowManager windowManager, a81 a81Var) {
+        this.b = nb5Var;
+        this.c = ycVar;
+        this.d = frameLayout;
+        this.e = windowManager;
+        this.f = a81Var;
     }
 }

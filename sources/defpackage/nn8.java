@@ -1,108 +1,73 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class nn8 {
-    public static nn8 j;
-    public final mn8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public ln8 f;
-    public ln8 g;
-    public final ln8 h;
-    public int i;
+import android.graphics.RectF;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.b0;
+public final class nn8 extends bn8 {
+    public final byte r = 1;
+    public final k99 s;
 
-    public nn8() {
-        mn8 mn8Var = new mn8(brb.Ck, brb.Dk, brb.Ek, brb.Fk, null);
-        this.a = mn8Var;
-        mn8 mn8Var2 = new mn8(brb.Wk, brb.Xk, -1, -1, null);
-        this.b = mn8Var.f;
-        this.e = a.b.getDrawable(2131232313).mutate();
-        this.f = c(a.b.getDrawable(2131232368), mn8Var);
-        this.h = c(a.b.getDrawable(2131232368), mn8Var2);
-        this.g = c(a.b.getDrawable(2131232315), mn8Var);
-        this.d = a.b.getDrawable(2131232313).mutate();
-        mn8Var.a();
-        b();
+    public nn8(b0 b0Var, Context context) {
+        super(context, null);
+        this.s = b0Var;
     }
 
-    public static ln8 c(Drawable drawable, mn8 mn8Var) {
-        if (drawable == null) {
-            return null;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        kqb kqbVar;
+        boolean o;
+        kqb kqbVar2;
+        byte b = this.r;
+        k99 k99Var = this.s;
+        ImageView imageView = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = gl.P;
+                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                on8 on8Var = (on8) ((ox0) k99Var).d;
+                on8Var.k2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, on8Var.Z1);
+                canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), on8Var.k2.f);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                float M = gl.M(10.0f);
+                RectF rectF2 = gl.P;
+                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) k99Var).c;
+                premiumPreviewFragment.T.reset();
+                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
+                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
+                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
+                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
+                kqbVar = ((e) premiumPreviewFragment).resourceProvider;
+                if (kqbVar != null) {
+                    kqbVar2 = ((e) premiumPreviewFragment).resourceProvider;
+                    o = kqbVar2.a();
+                } else {
+                    o = pqb.I.o();
+                }
+                if (o) {
+                    float M2 = gl.M(1.0f);
+                    premiumPreviewFragment.R.setStrokeWidth(M2);
+                    canvas.save();
+                    canvas.translate(rectF2.left, rectF2.top);
+                    rectF2.offset(-rectF2.left, -rectF2.top);
+                    float f = M2 / 2.0f;
+                    rectF2.inset(f, f);
+                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                return;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        mn8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        mn8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, mn8Var.f);
-        mn8Var.f.setXfermode(null);
-        int[] iArr = mn8Var.l;
-        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
-        bitmapDrawable.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        bitmapDrawable.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return bitmapDrawable;
     }
 
-    public static nn8 d() {
-        nn8 nn8Var = j;
-        if (nn8Var == null) {
-            nn8 nn8Var2 = new nn8();
-            j = nn8Var2;
-            return nn8Var2;
-        }
-        return nn8Var;
-    }
-
-    public final ln8 a(ln8 ln8Var) {
-        mn8 mn8Var = this.a;
-        int[] iArr = mn8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = ln8Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            return ln8Var;
-        }
-        return c(ln8Var.b, mn8Var);
-    }
-
-    public final void b() {
-        int i = brb.z9;
-        if (brb.w0(null, i, false) != this.i) {
-            this.i = brb.w0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (ye7.t1(aec.t0).N3()) {
-            Paint paint = this.c;
-            if (paint == null) {
-                paint = new Paint(1);
-                this.c = paint;
-            }
-            paint.setColor(brb.w0(null, brb.Fi, false));
-            return this.c;
-        }
-        return this.b;
-    }
-
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    public nn8(ox0 ox0Var, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.s = ox0Var;
     }
 }

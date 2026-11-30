@@ -1,28 +1,12 @@
 package defpackage;
-
-import java.util.Locale;
 public final class to3 {
-    public final String a;
-    public final float b;
+    public final int a;
+    public int b;
     public final boolean c;
 
-    public to3(String str, float f, boolean z) {
-        this.a = str;
-        this.b = f;
+    public to3(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = i2;
         this.c = z;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
-        if (this.c) {
-            str = " sure";
-        } else {
-            str = "";
-        }
-        sb.append(str);
-        return sb.toString();
     }
 }

@@ -1,35 +1,43 @@
 package defpackage;
+public final class ys2 extends a11 {
+    public final y01 G;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ys2 implements RequestDelegate {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
+    public ys2(int i, y01 y01Var) {
+        super(i);
+        this.G = y01Var;
+        if (y01Var != y01.a) {
+            if (i >= 1) {
+                return;
+            }
+            p0b.a(me4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        String b = ab9.a(a11.class).b();
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+    }
 
-    public ys2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys2.G(java.lang.Object, boolean):java.lang.Object");
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                return;
+    public final Object a(ix2 ix2Var, Object obj) {
+        if (!(G(obj, true) instanceof pj1)) {
+            return xbc.a;
         }
+        throw n();
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override
+    public final boolean u() {
+        if (this.G == y01.b) {
+            return true;
+        }
+        return false;
     }
 }

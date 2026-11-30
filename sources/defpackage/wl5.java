@@ -1,3 +1,11 @@
 package defpackage;
-public final class wl5 extends yl5 {
+
+import android.os.IBinder;
+public final class wl5 implements yl5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

@@ -1,56 +1,21 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class gre extends ycd {
-    public r8e b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class gre {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
 
-    @Override
-    public final void T(ele eleVar) {
-        String str;
-        int i = eleVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = d0e.a(i);
-                break;
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
-        nae naeVar = new nae(new Status(i, str, null, null), eleVar.b);
-        r8e r8eVar = this.b;
-        if (r8eVar != null) {
-            r8eVar.a(naeVar);
-            this.b = null;
-        }
+        parcel.writeInt(0);
     }
 }

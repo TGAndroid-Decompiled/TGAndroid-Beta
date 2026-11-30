@@ -1,17 +1,18 @@
 package defpackage;
-public final class dle implements et7 {
+public final class dle implements us7 {
     public static final dle a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    public static final ob4 b = new ob4("imageFormat", b00.n(mqb.p(upd.class, new pnd(1))));
+    public static final ob4 c = new ob4("originalImageSize", b00.n(mqb.p(upd.class, new pnd(2))));
+    public static final ob4 d = new ob4("compressedImageSize", b00.n(mqb.p(upd.class, new pnd(3))));
+    public static final ob4 e = new ob4("isOdmlImage", b00.n(mqb.p(upd.class, new pnd(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        dbf dbfVar = (dbf) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, dbfVar.a);
+        vs7Var.a(c, dbfVar.b);
+        vs7Var.a(d, null);
+        vs7Var.a(e, null);
     }
 }

@@ -1,33 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_ephemeral;
-public final class ud4 implements Runnable {
-    public final byte a;
-    public final ae4 b;
-    public final TL_ephemeral.TL_sendMessage c;
-    public final Object[] d;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class ud4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final y57 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public ud4(ae4 ae4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = ae4Var;
-        this.c = tL_sendMessage;
-        this.d = objArr;
+    public ud4(int i, y57 y57Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = y57Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? tc4.s(null, document) : str;
+        a();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        ae4 ae4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                ae4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (v9a) objArr[4], booleanValue);
-                return;
-            default:
-                ae4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (v9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = dp1.t(str);
+        } else {
+            z = false;
         }
+        int i = this.a;
+        if (!z) {
+            tc4.H(i);
+            z = tc4.J(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && tc4.H(i).T(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

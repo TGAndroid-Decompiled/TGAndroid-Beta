@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface m8d extends IInterface {
+import android.os.IBinder;
+public interface m8d {
+    Object a(IBinder iBinder);
 }

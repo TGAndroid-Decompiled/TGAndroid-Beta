@@ -1,17 +1,10 @@
 package defpackage;
-public final class zxd implements et7 {
-    public static final zxd a = new Object();
-
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class zxd {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        throw new ClassCastException();
+        uj4.l(km8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

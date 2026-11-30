@@ -1,32 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ca2 implements RequestDelegate {
-    public final byte a;
-    public final ja2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class ca2 extends TextView {
+    public rxa a;
+    private final Path b;
 
-    public ca2(ja2 ja2Var, byte b) {
-        this.a = b;
-        this.b = ja2Var;
+    public ca2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ja2 ja2Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new oo1(ja2Var, tL_error, tLObject));
-                return;
-            case 1:
-                hm.c3(new ea2(ja2Var, (byte) 1));
-                return;
-            default:
-                ja2Var.getClass();
-                hm.c3(new ea2(ja2Var, (byte) 4));
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        rxa rxaVar = new rxa(10);
+        this.a = rxaVar;
+        rxaVar.N = 100;
+        rxaVar.I = false;
+        rxaVar.L = true;
+        rxaVar.G = false;
+        rxaVar.J = true;
+        rxaVar.H = true;
+        rxaVar.r = (byte) 1;
+        rxaVar.w = 0.98f;
+        rxaVar.v = 0.98f;
+        rxaVar.u = 0.98f;
+        rxaVar.g = false;
+        rxaVar.o = 0.0f;
+        rxaVar.x = (short) 750;
+        rxaVar.y = (short) 750;
+        rxaVar.c();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

@@ -1,114 +1,130 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class t77 extends FrameLayout {
-    public final e14 E;
-    public final ArrayList F;
-    public final p77 G;
-    public final lm0 H;
-    public TLRPC.Peer a;
-    public final boolean b;
-    public final zv1 c;
-    public final w67 d;
-    public final r77 e;
-    public final y67 f;
-    public ValueAnimator h;
-    public final TLRPC.User n;
-    public final TLRPC.Chat r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public boolean y;
+public final class t77 extends l99 {
+    public final ArrayList f3;
+    public final lm g3;
+    public final lm h3;
+    public final zm3 i3;
+    public final x77 j3;
 
-    public t77(Context context, zv1 zv1Var, lm0 lm0Var, w67 w67Var, TLRPC.User user, TLRPC.Chat chat, int i, p77 p77Var, int i2, final boolean z) {
-        super(context);
-        this.E = new e14(this, (byte) 28);
-        this.F = new ArrayList(10);
-        this.b = z;
-        this.c = zv1Var;
-        this.x = i;
-        this.H = lm0Var;
-        this.n = user;
-        this.r = chat;
-        this.d = w67Var;
-        this.G = p77Var;
-        this.f = new y67(this, context, p77Var);
-        r77 r77Var = new r77(context, p77Var);
-        this.e = r77Var;
-        jm0 c = lm0Var.c(r77Var, null, false);
-        c.q(swd.k(p77Var));
-        c.S.e = true;
-        c.r(hm.L(8.0f));
-        c.s(hm.L(16.0f));
-        r77Var.setBackground(c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            if (i4 == 0 && w67Var.a != null) {
-                this.e.a(0, nd6.M0(2131748269, null));
-            } else if (i4 == 1 && w67Var.b != null && !z) {
-                this.e.a(1, nd6.M0(2131748273, null));
-            } else {
-                if (i4 == 2 && w67Var.c != null && !z) {
-                    this.e.a(2, nd6.M0(2131748272, null));
-                }
-            }
-            if (i4 == i2) {
-                i3 = this.e.a.size() - 1;
-            }
-        }
-        this.f.setAdapter(new z67(this, context));
-        this.f.setPosition(i3);
-        this.e.setSelectedTab(i3);
-        addView(this.e, dve.e(-1, 66, 87));
-        addView(this.f, dve.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
-        this.e.setOnTabClick(new gl3(this, (byte) 27));
-        setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                if (motionEvent.getAction() == 1 && !z) {
-                    t77.this.a(true);
-                }
-                return true;
-            }
-        });
-        this.s = true;
-        setAlpha(0.0f);
-        setScaleX(0.95f);
-        setScaleY(0.95f);
-        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(fc2.V).scaleY(1.0f);
+    public t77(x77 x77Var, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.j3 = x77Var;
+        this.f3 = new ArrayList(10);
+        t43 t43Var = t43.h;
+        this.g3 = new lm(this, 0L, 360L, t43Var);
+        this.h3 = new lm(this, 0L, 360L, t43Var);
+        this.i3 = new zm3((byte) 7);
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t77.a(boolean):void");
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t77.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public abstract void b();
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ec2 ec2Var;
+        x77 x77Var = this.j3;
+        if (x77Var.w && ((view == (ec2Var = x77Var.Q) && ec2Var != null && ec2Var.getCurrentPosition() == null) || view == x77Var.X)) {
+            return false;
+        }
+        if (!(view instanceof ec2)) {
+            return true;
+        }
+        ec2 ec2Var2 = (ec2) view;
+        ec2Var2.setInvalidatesParent(true);
+        ec2Var2.S0(canvas);
+        canvas.save();
+        canvas.translate(ec2Var2.getX(), ec2Var2.getY());
+        canvas.scale(ec2Var2.getScaleX(), ec2Var2.getScaleY(), ec2Var2.getPivotX(), ec2Var2.getPivotY());
+        if (ec2Var2.L0() && ec2Var2.getCurrentPosition() == null) {
+            canvas.save();
+            canvas.translate(0.0f, ec2Var2.getPaddingTop());
+            ec2Var2.M0(canvas, true, false);
+            canvas.restore();
+        }
+        canvas.restore();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        canvas.translate(ec2Var2.getX(), ec2Var2.getY() + ec2Var2.getPaddingTop());
+        canvas.scale(ec2Var2.getScaleX(), ec2Var2.getScaleY(), ec2Var2.getPivotX(), ec2Var2.getPivotY());
+        if (ec2Var2.getCurrentPosition() != null && (((ec2Var2.getCurrentPosition().l & ec2Var2.G()) != 0 && (ec2Var2.getCurrentPosition().l & 1) != 0) || (ec2Var2.getCurrentMessagesGroup() != null && ec2Var2.getCurrentMessagesGroup().i))) {
+            ec2Var2.Q0(ec2Var2.getAlpha(), canvas, false);
+        }
+        if (ec2Var2.getCurrentPosition() != null && (((ec2Var2.getCurrentPosition().l & 8) != 0 && (ec2Var2.getCurrentPosition().l & 1) != 0) || (ec2Var2.getCurrentMessagesGroup() != null && ec2Var2.getCurrentMessagesGroup().i))) {
+            ec2Var2.q1(canvas, ec2Var2.getAlpha(), null);
+            ec2Var2.V0(canvas, ec2Var2.getAlpha());
+        }
+        if (ec2Var2.getCurrentPosition() != null) {
+            ec2Var2.h1(canvas, ec2Var2.getAlpha());
+        }
+        if (ec2Var2.getCurrentPosition() == null || ec2Var2.getCurrentPosition().h) {
+            ec2Var2.A1(ec2Var2.getAlpha(), canvas, true);
+        }
+        ec2Var2.i1(canvas);
+        ec2Var2.getTransitionParams().d();
+        canvas.restore();
+        ec2Var2.setInvalidatesParent(false);
+        return drawChild;
+    }
 
-    public abstract void c(boolean z);
-
-    public void setSendAsPeer(TLRPC.Peer peer) {
-        this.a = peer;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    n77 n77Var = (n77) view;
-                    if (n77Var.a == 1) {
-                        n77Var.i();
-                    }
-                }
-                i++;
-            } else {
-                return;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTop() != 0 && (childAt instanceof w77)) {
+                w77 w77Var = (w77) childAt;
+                w77Var.Md = childAt.getTop();
+                w77Var.Nd = childAt.getBottom();
+                w77Var.Od = w77Var.getMessageObject().e1();
             }
         }
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int measuredHeight;
+        int l;
+        int i3;
+        x77 x77Var = this.j3;
+        if (x77Var.N.isEmpty()) {
+            f = -6.0f;
+        } else {
+            f = 48.0f;
+        }
+        int M = gl.M(f);
+        ViewGroup viewGroup = x77Var.Z;
+        if (viewGroup == null) {
+            measuredHeight = 0;
+        } else {
+            measuredHeight = viewGroup.getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((gl.q.y - (M + measuredHeight)) - gl.M(8.0f)) - x77Var.d.b), Integer.MIN_VALUE));
+        if (x77Var.p0) {
+            l = x77Var.Y;
+        } else {
+            l = x77Var.W.l();
+        }
+        int max = Math.max(gl.M(12.0f) + l, -((gl.M(7.0f) + x77Var.r0[0]) - getMeasuredWidth()));
+        int i4 = x77Var.O;
+        int measuredWidth = getMeasuredWidth() - max;
+        if (x77Var.P.i()) {
+            i3 = 0;
+        } else {
+            i3 = 40;
+        }
+        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - gl.M(8.0f)) + Math.max(0, i4 - (measuredWidth - gl.M(i3 + 8))));
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
+        setScaleX(max2);
+        setScaleY(max2);
     }
 }

@@ -1,11 +1,17 @@
 package defpackage;
+public final class a6f implements us7 {
+    public static final a6f a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class a6f {
-    public static boolean a() {
-        if (ye7.f1().getBoolean("asr_live_text", true) && DictationAsr.G()) {
-            return true;
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

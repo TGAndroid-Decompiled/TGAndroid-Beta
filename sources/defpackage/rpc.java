@@ -1,23 +1,21 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public abstract class rpc {
-    public static final int[] a;
+import android.graphics.Canvas;
+import android.view.View;
+public final class rpc extends View {
+    public jqa a;
+    public boolean b;
 
-    static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
-        a = iArr;
-        try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        jqa jqaVar;
+        if (!this.b && (jqaVar = this.a) != null) {
+            jqaVar.b(canvas, this);
         }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

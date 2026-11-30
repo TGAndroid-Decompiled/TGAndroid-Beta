@@ -1,10 +1,4 @@
 package defpackage;
-
-import android.widget.Button;
-import android.widget.TextView;
-public final class jj extends TextView {
-    @Override
-    public final CharSequence getAccessibilityClassName() {
-        return Button.class.getName();
-    }
+public interface jj {
+    int a();
 }

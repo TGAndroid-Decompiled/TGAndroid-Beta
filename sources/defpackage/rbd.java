@@ -1,48 +1,46 @@
 package defpackage;
+public final class rbd extends sbd {
+    public final transient int r;
+    public final transient int s;
+    public final sbd w;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class rbd extends z15 {
-    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new mt5((byte) 8), new Object());
-    public final String l;
-
-    public rbd(Context context, lcd lcdVar) {
-        super(context, m, lcdVar, y15.c);
-        this.l = tbd.a();
+    public rbd(sbd sbdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = sbdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static tna f(Intent intent) {
-        jv9 a;
-        Status status = Status.h;
-        if (intent != null) {
-            Parcelable.Creator<Status> creator = Status.CREATOR;
-            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-            jv9 jv9Var = null;
-            if (byteArrayExtra == null) {
-                a = null;
-            } else {
-                a = n1f.a(byteArrayExtra, creator);
-            }
-            Status status2 = (Status) a;
-            if (status2 != null) {
-                if (status2.b()) {
-                    Parcelable.Creator<tna> creator2 = tna.CREATOR;
-                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-                    if (byteArrayExtra2 != null) {
-                        jv9Var = n1f.a(byteArrayExtra2, creator2);
-                    }
-                    tna tnaVar = (tna) jv9Var;
-                    if (tnaVar != null) {
-                        return tnaVar;
-                    }
-                    throw new bp(status);
-                }
-                throw new bp(status2);
-            }
-            throw new bp(Status.r);
-        }
-        throw new bp(status);
+    @Override
+    public final Object get(int i) {
+        p6f.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final sbd subList(int i, int i2) {
+        p6f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

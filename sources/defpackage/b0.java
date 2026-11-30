@@ -34,7 +34,7 @@ public final class b0 implements View.OnClickListener {
                         TL_aicompose.getToneExample gettoneexample = new TL_aicompose.getToneExample();
                         gettoneexample.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
                         gettoneexample.num = i;
-                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new lc((byte) 0), new d0(f0Var, i, (byte) 0));
+                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new hc((byte) 0), new d0(f0Var, i, (byte) 0));
                     }
                     f0Var.b2.O(true);
                     return;

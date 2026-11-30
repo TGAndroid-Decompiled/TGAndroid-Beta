@@ -1,3 +1,3 @@
 package defpackage;
-public interface at4 extends lt4 {
+public interface at4 extends gt4 {
 }

@@ -1,58 +1,57 @@
 package defpackage;
-public final class td3 implements qt7 {
-    public final pt7 a;
-    public final long b;
-    public final long c;
-    public final vfb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
 
-    public td3(vfb vfbVar, long j, long j2, long j3, long j4, boolean z) {
-        boolean z2;
-        if (j >= 0 && j2 > j) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        kze.f(z2);
-        this.d = vfbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 != j2 - j && !z) {
-            this.e = (byte) 0;
-        } else {
-            this.f = j4;
-            this.e = (byte) 4;
-        }
-        this.a = new pt7();
+import j$.util.Objects;
+public final class td3 extends sd3 {
+    public final int E;
+    public final int F;
+    public final int G;
+    public final boolean H;
+    public final int I;
+    public final boolean J;
+    public final byte K;
+    public final boolean L;
+    public final boolean M;
+    public final boolean N;
+    public final byte O;
+    public final boolean P;
+    public final String Q;
+    public final boolean e;
+    public final pd3 f;
+    public final boolean h;
+    public final boolean n;
+    public final boolean r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
+
+    public td3(int r7, defpackage.k4c r8, int r9, defpackage.pd3 r10, int r11, java.lang.String r12, int r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.<init>(int, k4c, int, pd3, int, java.lang.String, int, boolean):void");
+    }
+
+    public static int c(td3 td3Var, td3 td3Var2) {
+        yp2 c = yp2.a.c(td3Var.n, td3Var2.n);
+        Integer valueOf = Integer.valueOf(td3Var.y);
+        Integer valueOf2 = Integer.valueOf(td3Var2.y);
+        am7 am7Var = am7.c;
+        return c.b(valueOf, valueOf2, am7Var).a(td3Var.E, td3Var2.E).a(td3Var.F, td3Var2.F).b(Integer.valueOf(td3Var.G), Integer.valueOf(td3Var2.G), am7Var).c(td3Var.H, td3Var2.H).a(td3Var.I, td3Var2.I).c(td3Var.r, td3Var2.r).c(td3Var.e, td3Var2.e).c(td3Var.h, td3Var2.h).b(Integer.valueOf(td3Var.x), Integer.valueOf(td3Var2.x), am7Var).c(td3Var.L, td3Var2.L).c(td3Var.N, td3Var2.N).e();
     }
 
     @Override
-    public final s1a D() {
-        if (this.f != 0) {
-            return new sd3(this);
+    public final int a() {
+        return this.K;
+    }
+
+    @Override
+    public final boolean b(sd3 sd3Var) {
+        td3 td3Var = (td3) sd3Var;
+        if (this.J || Objects.equals(this.Q, td3Var.Q)) {
+            this.f.getClass();
+            if (this.L == td3Var.L && this.N == td3Var.N) {
+                return true;
+            }
+            return false;
         }
-        return null;
-    }
-
-    @Override
-    public final long p(defpackage.kc3 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.p(kc3):long");
-    }
-
-    @Override
-    public final void p0(long j) {
-        this.n = ifc.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+        return false;
     }
 }

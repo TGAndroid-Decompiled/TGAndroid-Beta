@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class kfd extends d7d implements ofd {
-    public static final int b = 0;
+public final class kfd extends s6d implements vfd {
 }

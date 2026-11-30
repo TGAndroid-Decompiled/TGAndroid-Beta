@@ -1,92 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class h81 extends plc {
-    public m8 a;
-    public final Context b;
-    public final o05 c;
-    public final e d;
-    public final rna e;
-    public final x81 f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
+public final class h81 extends AnimatorListenerAdapter {
+    public final k81 a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final int e;
+    public final boolean f;
+    public final i81 h;
 
-    public h81(x81 x81Var, Context context, o05 o05Var, e eVar, rna rnaVar) {
-        this.f = x81Var;
-        this.b = context;
-        this.c = o05Var;
-        this.d = eVar;
-        this.e = rnaVar;
+    public h81(i81 i81Var, k81 k81Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = i81Var;
+        this.a = k81Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        x81 x81Var = this.f;
-        u99 a = x81Var.a(view);
-        ArrayList arrayList = x81Var.f;
-        a.setAdapter(((v81) arrayList.get(i)).c);
-        if (((v81) arrayList.get(i)).b != 1 && ((v81) arrayList.get(i)).b != 4) {
-            view.getContext();
-            a.setLayoutManager(new v66());
-        } else {
-            view.getContext();
-            a.setLayoutManager(new m75(3));
-        }
-        a.setTag(Integer.valueOf(((v81) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((v81) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((y99) x81Var.n).M(view);
-        }
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        k81 k81Var = this.a;
+        k81Var.a = f;
+        k81Var.b = this.c;
+        k81Var.c = this.d;
+        this.h.invalidate();
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        u99 u99Var = new u99(context, null);
-        o05 o05Var = this.c;
-        if (o05Var != null) {
-            o05Var.b(u99Var);
+    public final void onAnimationEnd(Animator animator) {
+        i81 i81Var = this.h;
+        SparseArray sparseArray = i81Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (!this.f) {
+            i81Var.x.remove(i);
         }
-        hd3 hd3Var = (hd3) u99Var.getItemAnimator();
-        hd3Var.C = false;
-        hd3Var.m = false;
-        u99Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && o05Var != null) {
-            u99Var.setSections(false);
-        }
-        u99Var.setCaptureSectionsDecoratorAllowed(true);
-        x81 x81Var = this.f;
-        if (i == 1) {
-            u99Var.setPadding(hm.L(2.0f), 0, 0, x81Var.w);
-        } else {
-            u99Var.setPadding(0, 0, 0, x81Var.w);
-        }
-        u99Var.setOnItemClickListener(new g81(this, u99Var));
-        u99Var.setOnItemLongClickListener(new jf(this, u99Var, this.d, (byte) 9));
-        if (this.e == null) {
-            return u99Var;
-        }
-        return new w81(u99Var, context);
-    }
-
-    @Override
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override
-    public final int f(int i) {
-        return ((v81) this.f.f.get(i)).b;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        return ((v81) this.f.f.get(i)).a;
-    }
-
-    @Override
-    public final int h(int i) {
-        return ((v81) this.f.f.get(i)).b;
     }
 }

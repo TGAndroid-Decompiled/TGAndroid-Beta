@@ -1,175 +1,125 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fwa implements View.OnClickListener {
-    public final byte a;
-    public final rwa b;
+public final class fwa extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final lm f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
-    public fwa(rwa rwaVar, byte b) {
-        this.a = b;
-        this.b = rwaVar;
+    public fwa(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new lm(1.0f, this, 0L, 420L, t43.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    }
+
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
+            return;
+        }
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
+        invalidate();
     }
 
     @Override
-    public final void onClick(View view) {
-        TL_stars.StarGift starGift;
-        TL_stars.StarGift starGift2;
-        TL_stars.StarGift starGift3;
-        pwa pwaVar;
-        byte b = this.a;
-        boolean z = true;
-        rwa rwaVar = this.b;
-        switch (b) {
-            case 0:
-                if (rwaVar.Q.getAlpha() >= 1.0f) {
-                    rwaVar.h0.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (rwaVar.Q.getAlpha() >= 1.0f) {
-                    rwaVar.h0.run();
-                    return;
-                }
-                return;
-            case 2:
-                rwaVar.b((hwa) view);
-                return;
-            case 3:
-                rwaVar.b((hwa) view);
-                return;
-            case 4:
-                rwa rwaVar2 = this.b;
-                LinearLayout linearLayout = rwaVar2.H;
-                pwa[] pwaVarArr = rwaVar2.n;
-                if (rwaVar2.getAlpha() >= 1.0f && !rwaVar2.i0) {
-                    if (rwaVar2.k0) {
-                        rwaVar2.a(rwaVar2.a0, rwaVar2.b0, rwaVar2.c0, rwaVar2.d0);
-                        return;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    for (pwa pwaVar2 : pwaVarArr) {
-                        if (pwaVar2 != null) {
-                            TL_stars.StarGift starGift4 = pwaVar2.h;
-                            if (starGift4 != null) {
-                                starGift3 = starGift4;
-                            } else {
-                                starGift3 = null;
-                            }
-                            if (starGift3 != null) {
-                                if (starGift4 == null) {
-                                    starGift4 = null;
-                                }
-                                arrayList.add(starGift4);
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty() && rwaVar2.f0 != null) {
-                        TextView textView = rwaVar2.L;
-                        rwaVar2.i0 = true;
-                        rwaVar2.k0 = false;
-                        ei5 ei5Var = rwaVar2.U;
-                        if (ei5Var != null) {
-                            ei5Var.f(true);
-                            rwaVar2.U = null;
-                        }
-                        textView.setText("");
-                        rwaVar2.M.setText(nd6.a0(null, null, 2131749690, cc.J0(rwaVar2.getGiftsSuccessChance())));
-                        for (int i = 0; i < pwaVarArr.length; i++) {
-                            pwa pwaVar3 = pwaVarArr[i];
-                            if (pwaVar3 != null) {
-                                pwaVar3.setClickable(false);
-                                pwa pwaVar4 = pwaVarArr[i];
-                                TL_stars.StarGift starGift5 = pwaVar4.h;
-                                if (starGift5 == null) {
-                                    starGift5 = null;
-                                }
-                                if (starGift5 == null) {
-                                    pwaVar4.animate().alpha(0.0f).start();
-                                }
-                            }
-                        }
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < pwaVarArr.length) {
-                                pwa pwaVar5 = pwaVarArr[i2];
-                                if (pwaVar5 != null) {
-                                    TL_stars.StarGift starGift6 = pwaVar5.h;
-                                    if (starGift6 != null) {
-                                        starGift2 = starGift6;
-                                    } else {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 != null) {
-                                        if (starGift6 == null) {
-                                            starGift6 = null;
-                                        }
-                                        textView.setText(starGift6.title + " #" + nd6.E(starGift6.num, ','));
-                                    }
-                                }
-                                i2++;
-                            }
-                        }
-                        rwaVar2.R.animate().alpha(0.0f).start();
-                        linearLayout.animate().alpha(0.0f).start();
-                        rwaVar2.S.animate().alpha(1.0f).start();
-                        rwaVar2.Q.animate().alpha(0.25f).start();
-                        rwaVar2.K.d();
-                        ArrayList arrayList2 = new ArrayList();
-                        for (pwa pwaVar6 : pwaVarArr) {
-                            TL_stars.StarGift starGift7 = pwaVar6.h;
-                            if (starGift7 != null) {
-                                starGift = starGift7;
-                            } else {
-                                starGift = null;
-                            }
-                            if (starGift != null) {
-                                if (starGift7 == null) {
-                                    starGift7 = null;
-                                }
-                                arrayList2.add(starGift7);
-                            }
-                        }
-                        rwaVar2.f0.a(arrayList2, new yb7(rwaVar2, arrayList2, (byte) 13), new mma(rwaVar2, (byte) 7));
-                        return;
-                    }
-                    hm.B3(linearLayout);
-                    return;
-                }
-                return;
-            default:
-                pwa pwaVar7 = (pwa) view;
-                TL_stars.StarGift starGift8 = pwaVar7.h;
-                if (starGift8 == null) {
-                    starGift8 = null;
-                }
-                if (starGift8 != null && !pwaVar7.n) {
-                    pwaVar7.a(null, true);
-                    rwaVar.d(true);
-                    return;
-                }
-                int i3 = 0;
-                while (true) {
-                    pwa[] pwaVarArr2 = rwaVar.n;
-                    if (i3 < pwaVarArr2.length && (pwaVar = pwaVarArr2[i3]) != view) {
-                        if (pwaVar != null) {
-                            TL_stars.StarGift starGift9 = pwaVar.h;
-                            if (starGift9 == null) {
-                                starGift9 = null;
-                            }
-                            if (starGift9 != null) {
-                                z = false;
-                            }
-                        }
-                        i3++;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = (((float) (System.currentTimeMillis() % 15000)) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
+        }
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float i2 = ks2.i(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        int i3 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i3 < length) {
+                if (radialGradientArr[i3] == null) {
+                    f = e;
+                } else {
+                    f = e;
+                    float pow = (float) Math.pow(f2 - Math.abs(i3 - e), 0.5d);
+                    if (pow > 0.0f) {
+                        matrix.reset();
+                        float f3 = min / 100.0f;
+                        matrix.postScale(f3, f3);
+                        matrix.postTranslate(width, height);
+                        radialGradientArr[i3].setLocalMatrix(matrix);
+                        RadialGradient radialGradient = radialGradientArr[i3];
+                        Paint paint2 = this.a;
+                        paint2.setShader(radialGradient);
+                        float f4 = pow * 255.0f;
+                        paint2.setAlpha((int) (0.3f * f4));
+                        paint.setShader(radialGradientArr[i3]);
+                        paint.setAlpha((int) f4);
+                        canvas.drawPath(this.n, paint2);
+                        canvas.drawPath(this.n, paint);
                     }
                 }
-                rwaVar.g0.a(new xt9(rwaVar, pwaVar7, (byte) 11), Boolean.valueOf(z));
+                i3++;
+                e = f;
+                f2 = 1.0f;
+            } else {
+                matrix.reset();
+                float f5 = min / 100.0f;
+                matrix.postScale(f5, f5);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient2 = this.h;
+                radialGradient2.setLocalMatrix(matrix);
+                Paint paint3 = this.c;
+                paint3.setShader(radialGradient2);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint3);
+                canvas.restore();
                 return;
+            }
         }
     }
 }

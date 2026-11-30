@@ -1,68 +1,51 @@
 package defpackage;
 
-import j$.util.Base64;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class jd {
-    public final int a;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public final ArrayList b = new ArrayList();
-    public int f = -1;
-    public long g = 0;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class jd implements it7, hna {
+    public final byte a;
+    public final FrameLayout b;
 
-    public jd(int i) {
-        this.a = i;
+    public jd(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final void a() {
-        this.g = 0L;
-        if (this.d) {
-            b();
+    @Override
+    public final i5d S(View view, i5d i5dVar) {
+        Rect rect = new Rect();
+        int i = Build.VERSION.SDK_INT;
+        f5d f5dVar = i5dVar.a;
+        if (i >= 30) {
+            lr5 f = f5dVar.f(527);
+            rect.set(f.a, f.b, f.c, f.d);
+        } else {
+            rect.set(f5dVar.i().a, f5dVar.i().b, f5dVar.i().c, f5dVar.i().d);
         }
+        FrameLayout frameLayout = this.b;
+        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + gl.n);
+        frameLayout.requestLayout();
+        return i5dVar;
     }
 
-    public final void b() {
-        ArrayList arrayList = this.b;
-        boolean z = this.e;
-        int i = this.a;
-        if (!z) {
-            this.e = true;
-            try {
-                String string = ye7.t1(i).Y3.getString("ai_styles", null);
-                if (string != null) {
-                    SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
-                    TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                    if (TLdeserialize instanceof TL_aicompose.TL_tones) {
-                        this.c = ((TL_aicompose.TL_tones) TLdeserialize).hash;
-                        arrayList.clear();
-                        arrayList.addAll(((TL_aicompose.TL_tones) TLdeserialize).tones);
-                    }
-                }
-            } catch (Exception e) {
-                fd4.g(e, true);
-            }
+    @Override
+    public final void b(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 1:
+                l99 l99Var = (l99) recyclerView;
+                uk0.a(l99Var, canvas, rectF, l99Var, frameLayout);
+                return;
+            default:
+                l99 l99Var2 = (l99) recyclerView;
+                uk0.a(l99Var2, canvas, rectF, l99Var2, frameLayout);
+                return;
         }
-        if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
-            TL_aicompose.getTones gettones = new TL_aicompose.getTones();
-            gettones.hash = this.c;
-            this.f = ConnectionsManager.getInstance(i).sendRequestTyped(gettones, new lc((byte) 0), new c(this, (byte) 9));
-        }
-    }
-
-    public final void c() {
-        op7.f(this.a).k(op7.a4, this);
-    }
-
-    public final void d() {
-        TL_aicompose.TL_tones tL_tones = new TL_aicompose.TL_tones();
-        tL_tones.hash = this.c;
-        tL_tones.tones.addAll(this.b);
-        SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
-        tL_tones.serializeToStream(serializedData);
-        ye7.t1(this.a).Y3.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

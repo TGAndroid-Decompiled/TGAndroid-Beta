@@ -1,137 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public abstract class bq1 {
-    public static int A(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.r;
+public final class bq1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final cv1 b;
+
+    public bq1(cv1 cv1Var, byte b) {
+        this.a = b;
+        this.b = cv1Var;
     }
 
-    public static boolean a(s67 s67Var) {
-        if (s67Var != null && s67.B0(s67Var.k) == 1271266957) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        yq1 yq1Var;
+        byte b = this.a;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                r rVar = cv1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    cv1Var.q3.m();
+                    cv1Var.q3.setVisibility(4);
+                    return;
+                }
+                return;
+            case 1:
+                cv1Var.Y9 = gl.M(30.0f);
+                cv1Var.N7();
+                return;
+            case 2:
+                if (cv1Var.fragmentView != null && (yq1Var = cv1Var.A0) != null) {
+                    yq1Var.invalidate();
+                    cv1Var.fragmentView.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                cv1Var.R.setVisibility(4);
+                return;
+            case 4:
+                if (animator.equals(cv1Var.v3)) {
+                    cv1Var.v3 = null;
+                    return;
+                }
+                return;
+            case 5:
+                if (animator.equals(cv1Var.v3)) {
+                    cv1Var.v3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(cv1Var.w3)) {
+                    cv1Var.x3 = 1.0f;
+                    cv1Var.Sc();
+                    cv1Var.w3 = null;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(cv1Var.w3)) {
+                    cv1Var.x3 = 0.0f;
+                    cv1Var.Sc();
+                    cv1Var.w3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                cv1Var.h5 = null;
+                return;
+            case 9:
+                cv1Var.cb = 1.0f;
+                cv1Var.a0.setVisibility(4);
+                cv1Var.d1.setVisibility(4);
+                cv1Var.N7();
+                return;
+            default:
+                cv1Var.cb = 0.0f;
+                cv1Var.N7();
+                return;
         }
-        return false;
-    }
-
-    public static zs2 b() {
-        return new bt2();
-    }
-
-    public static ct2 c() {
-        ?? bt2Var = new bt2();
-        bt2Var.e = -1.7976931348623157E308d;
-        bt2Var.f = Double.MAX_VALUE;
-        return bt2Var;
-    }
-
-    public static ft2 d() {
-        return new bt2();
-    }
-
-    public static float e(float f, float f2, float f3) {
-        return (hm.N(f) * f2) + f3;
-    }
-
-    public static float f(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int h(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int i(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static rsa j(float f, float f2, float f3) {
-        rsa rsaVar = new rsa(f);
-        rsaVar.b(f2);
-        rsaVar.a(f3);
-        return rsaVar;
-    }
-
-    public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(nd6.M0(i, null));
-        arrayList2.add(Integer.valueOf(i2));
-        return Integer.valueOf(i3);
-    }
-
-    public static Object m(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String n(int i, String str) {
-        return i + str;
-    }
-
-    public static void o(int i, String str, ArrayList arrayList) {
-        arrayList.add(ebc.u(nd6.M0(i, str)));
-    }
-
-    public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(nd6.M0(i, null));
-        arrayList2.add(num);
-    }
-
-    public static void q(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void r(t1d t1dVar) {
-        te9.a().getClass();
-        te9.b(t1dVar);
-    }
-
-    public static void s(String str, String str2, String str3) {
-        rid.f(str3, str + str2);
-    }
-
-    public static boolean t(String str) {
-        return new File(str).exists();
-    }
-
-    public static boolean u(TLRPC.TL_game tL_game) {
-        if (tL_game != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static float v(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
-    }
-
-    public static int w(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
-    }
-
-    public static int y(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
-    }
-
-    public static float z(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
     }
 }

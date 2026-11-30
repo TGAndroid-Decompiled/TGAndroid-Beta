@@ -1,43 +1,20 @@
 package defpackage;
-public final class dvb implements Runnable {
-    public final byte a;
-    public final mvb b;
+public final class dvb extends sw9 implements Runnable {
+    public final long f;
 
-    public dvb(mvb mvbVar, byte b) {
-        this.a = b;
-        this.b = mvbVar;
+    public dvb(long j, ix2 ix2Var) {
+        super(ix2Var, ix2Var.getContext());
+        this.f = j;
+    }
+
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        mvb mvbVar = this.b;
-        switch (b) {
-            case 0:
-                kvb kvbVar = mvbVar.N;
-                if (kvbVar != null) {
-                    long j = kvbVar.a;
-                    if (j > 0) {
-                        mvbVar.I = j;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                gvb gvbVar = mvbVar.a;
-                if (gvbVar != null) {
-                    gvbVar.S1();
-                    return;
-                }
-                return;
-            default:
-                gvb gvbVar2 = mvbVar.a;
-                if (gvbVar2 != null) {
-                    gvbVar2.V();
-                    return;
-                }
-                return;
-        }
+        xke.b(this.d);
+        i(new cvb("Timed out waiting for " + this.f + " ms", this));
     }
 }

@@ -1,64 +1,39 @@
 package defpackage;
-public final class sc9 implements tea {
-    public static final int g;
-    public static final mb9 h;
-    public final uub a;
-    public final xj4 b;
-    public final ss c;
-    public final uc9 d;
-    public final qea e;
-    public final cm7 f;
+public final class sc9 implements Runnable {
+    public final byte a;
+    public final tc9 b;
 
-    static {
-        int i = kt3.d;
-        g = (int) kt3.d(wme.c(24, ot3.HOURS), ot3.SECONDS);
-        h = new mb9("com/google/firebase/sessions//");
-    }
-
-    public sc9(uub uubVar, xj4 xj4Var, ss ssVar, uc9 uc9Var, qea qeaVar) {
-        uubVar.getClass();
-        xj4Var.getClass();
-        ssVar.getClass();
-        uc9Var.getClass();
-        qeaVar.getClass();
-        this.a = uubVar;
-        this.b = xj4Var;
-        this.c = ssVar;
-        this.d = uc9Var;
-        this.e = qeaVar;
-        this.f = new cm7();
-    }
-
-    public static String e(String str) {
-        mb9 mb9Var = h;
-        mb9Var.getClass();
-        String replaceAll = mb9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
+    public sc9(tc9 tc9Var, byte b) {
+        this.a = b;
+        this.b = tc9Var;
     }
 
     @Override
-    public final java.lang.Object a(defpackage.fy2 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc9.a(fy2):java.lang.Object");
-    }
-
-    @Override
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override
-    public final kt3 c() {
-        Integer num = this.e.a().c;
-        if (num != null) {
-            int i = kt3.d;
-            return new kt3(wme.c(num.intValue(), ot3.SECONDS));
+    public final void run() {
+        byte b = this.a;
+        tc9 tc9Var = this.b;
+        switch (b) {
+            case 0:
+                vc9 vc9Var = tc9Var.b.d;
+                if (vc9Var != null) {
+                    vc9Var.postRunnable(vc9Var.x);
+                    return;
+                }
+                return;
+            case 1:
+                vc9 vc9Var2 = tc9Var.b.d;
+                if (vc9Var2 != null) {
+                    vc9Var2.postRunnable(vc9Var2.x);
+                    return;
+                }
+                return;
+            default:
+                xc9 xc9Var = tc9Var.b;
+                vc9 vc9Var3 = xc9Var.d;
+                vc9Var3.getClass();
+                vc9Var3.postRunnable(new uc9(vc9Var3, (byte) 1));
+                xc9Var.d = null;
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final Double d() {
-        return this.e.a().b;
     }
 }

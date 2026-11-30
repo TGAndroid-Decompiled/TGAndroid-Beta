@@ -1,7 +1,15 @@
 package defpackage;
+public final class ym5 extends d6 {
+    public final byte a;
+    public final Object b;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class ym5 extends Binder implements zm5, IInterface {
-    public static final int a = 0;
+    public ym5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void b(int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym5.b(int):void");
+    }
 }

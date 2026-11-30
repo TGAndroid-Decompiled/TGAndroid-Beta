@@ -1,23 +1,44 @@
 package defpackage;
+public final class mhe extends die {
+    public final int d;
+    public final int e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mhe extends c4 {
-    public static final Parcelable.Creator<mhe> CREATOR = new q6e((byte) 14);
-    public final int a;
-    public final omd b;
-
-    public mhe(int i, omd omdVar) {
-        this.a = i;
-        this.b = omdVar;
+    public mhe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        die.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.k(parcel, 3, this.b, i);
-        m1f.s(parcel, r);
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

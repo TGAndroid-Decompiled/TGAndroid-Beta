@@ -1,26 +1,12 @@
 package defpackage;
+public final class sic {
+    public final double a;
+    public final int b;
+    public final int c;
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
-public final class sic implements Runnable {
-    public final byte a;
-    public final VideoPlayerRewinder b;
-
-    public sic(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerRewinder.a(videoPlayerRewinder);
-                return;
-            default:
-                VideoPlayerRewinder.b(videoPlayerRewinder);
-                return;
-        }
+    public sic(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

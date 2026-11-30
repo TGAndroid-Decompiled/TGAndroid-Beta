@@ -1,23 +1,17 @@
 package defpackage;
 
-import android.os.Build;
-public final class tta implements k05, l05 {
-    public final bua a;
+import android.view.View;
+public final class tta implements View.OnClickListener {
+    public final byte a;
+    public final kxa b;
 
-    @Override
-    public final int i() {
-        return this.a.Z0();
+    public tta(kxa kxaVar, byte b) {
+        this.a = b;
+        this.b = kxaVar;
     }
 
     @Override
-    public final void p(int i) {
-        bua buaVar = this.a;
-        as3 as3Var = buaVar.m2;
-        if (Build.VERSION.SDK_INT >= 31 && as3Var != null) {
-            if (nwd.a(i, 4)) {
-                as3Var.h(buaVar.X0.e());
-            }
-            as3Var.e(buaVar.r2, buaVar.b.getWidth(), buaVar.b.getHeight());
-        }
+    public final void onClick(android.view.View r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tta.onClick(android.view.View):void");
     }
 }

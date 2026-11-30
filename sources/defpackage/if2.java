@@ -1,31 +1,62 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class if2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final wtb b;
-    public final float c;
-    public final boolean d;
-    public final uf2 e;
+import android.os.SystemClock;
+public final class if2 implements mn6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public if2(uf2 uf2Var, wtb wtbVar, float f, boolean z) {
-        this.e = uf2Var;
-        this.b = wtbVar;
-        this.c = f;
-        this.d = z;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((ljb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public final void b() {
+        if (!this.c) {
+            ((ljb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        uf2 uf2Var = this.e;
-        uf2Var.L1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final void c(qh8 qh8Var) {
+        if (this.c) {
+            a(g());
         }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && uf2Var.L1 > 0.5f) {
-            this.a = true;
+        this.e = qh8Var;
+    }
+
+    @Override
+    public final qh8 f() {
+        return (qh8) this.e;
+    }
+
+    @Override
+    public final long g() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((ljb) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            qh8 qh8Var = (qh8) this.e;
+            if (qh8Var.a == 1.0f) {
+                j = xec.T(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * qh8Var.c;
+            }
+            return j + j2;
         }
+        return j2;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
     }
 }

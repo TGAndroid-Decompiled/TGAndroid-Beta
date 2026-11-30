@@ -1,96 +1,82 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.app.Activity;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class ex1 implements mfc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class ex1 extends ez1 {
+    public final ChatActivityEnterView A0;
+    public final byte z0 = 0;
 
-    public ex1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public ex1(ChatActivityEnterView chatActivityEnterView, Context context, kqb kqbVar) {
+        super(2131231508, kqbVar, context, true);
+        this.A0 = chatActivityEnterView;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+    public final boolean b() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.c();
+            default:
+                return super.b();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        byte b = this.z0;
+        ChatActivityEnterView chatActivityEnterView = this.A0;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                pqc pqcVar = (pqc) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                int i = ChatActivityEnterView.f8;
-                ow1 ow1Var = chatActivityEnterView.p6;
-                boolean z = false;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.N0 = System.currentTimeMillis();
-                    pqcVar.run();
-                    long R2 = chatActivityEnterView.R2(str, new bp1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    if (num.intValue() == 0) {
-                        z = true;
-                    }
-                    chatActivityEnterView.o6 = z;
-                    hm.r(ow1Var);
-                    hm.d3(ow1Var, R2 + 500);
-                    return;
+                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
+                    return true;
                 }
-                return;
-            case 1:
-                c cVar = (c) obj7;
-                rfc rfcVar = (rfc) obj6;
-                byte[] bArr = (byte[]) obj5;
-                v45 v45Var = (v45) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
-                int i2 = cVar.a;
-                if (tL_error != null) {
-                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        if (str2 == null) {
-                            str2 = "NULL_ERROR";
-                        }
-                        rfcVar.a(str2);
-                        return;
-                    }
-                    return;
+                return false;
+            default:
+                return !chatActivityEnterView.f4;
+        }
+    }
+
+    @Override
+    public final boolean d() {
+        switch (this.z0) {
+            case 0:
+                x77 x77Var = this.A0.M0;
+                if ((x77Var != null && !x77Var.u0) || this.w > 0) {
+                    return true;
                 }
-                cVar.z0(walletState);
-                new d55(i2, c.B(), cVar.x()).q(aec.h(i2).e(), bArr, v45Var, rfcVar);
-                cVar.Z();
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.i6;
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.z0) {
+            case 0:
+                super.setAlpha(f);
+                int i = ChatActivityEnterView.X7;
+                this.A0.r2();
                 return;
             default:
-                rxc rxcVar = (rxc) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                rfc rfcVar2 = (rfc) obj3;
-                if (!c.b(rxcVar.f, cVar2.x())) {
-                    rfcVar2.a("WALLET_CHANGED");
-                    return;
-                } else {
-                    cVar2.n0(user, str3, 0L, str4, null, rxcVar.e, null, new xt9(rxcVar, rfcVar2, (byte) 24), null);
-                    return;
-                }
+                super.setAlpha(f);
+                return;
         }
+    }
+
+    public ex1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, kqb kqbVar) {
+        super(i, kqbVar, activity, true);
+        this.A0 = chatActivityEnterView;
     }
 }

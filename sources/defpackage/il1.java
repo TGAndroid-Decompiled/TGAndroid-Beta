@@ -1,334 +1,122 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.Arrays;
-public final class il1 {
-    public final char[] a;
-    public final StringReader b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final String[] h;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.tl.TL_stories;
+public final class il1 implements gfc {
+    public final byte a;
+    public final cv1 b;
 
-    public il1(String str) {
-        StringReader stringReader = new StringReader(str);
-        str.getClass();
-        this.h = new String[128];
-        if (stringReader.markSupported()) {
-            this.b = stringReader;
-            this.a = new char[4096];
-            b();
-            return;
-        }
-        no5.i("Must be true");
-        throw null;
+    public il1(cv1 cv1Var, byte b) {
+        this.a = b;
+        this.b = cv1Var;
     }
 
-    public static String c(char[] cArr, String[] strArr, int i, int i2) {
-        if (i2 > 12) {
-            return new String(cArr, i, i2);
-        }
-        if (i2 < 1) {
-            return "";
-        }
-        int i3 = 0;
-        int i4 = i;
-        int i5 = 0;
-        int i6 = 0;
-        while (i5 < i2) {
-            i6 = (i6 * 31) + cArr[i4];
-            i5++;
-            i4++;
-        }
-        int length = i6 & (strArr.length - 1);
-        String str = strArr[length];
-        if (str == null) {
-            String str2 = new String(cArr, i, i2);
-            strArr[length] = str2;
-            return str2;
-        }
-        if (i2 == str.length()) {
-            int i7 = i;
-            int i8 = i2;
-            while (true) {
-                int i9 = i8 - 1;
-                if (i8 != 0) {
-                    int i10 = i7 + 1;
-                    int i11 = i3 + 1;
-                    if (cArr[i7] != str.charAt(i3)) {
-                        break;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                cv1Var.Vb(true, false);
+                if (((Boolean) obj).booleanValue()) {
+                    cv1Var.finishFragment();
+                    return;
+                }
+                return;
+            case 1:
+                cv1Var.sa((String) obj, false);
+                return;
+            case 2:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    cv1Var.S1 = tL_premium_boostsStatus;
+                    cv1Var.getMessagesController().G0().b(cv1Var.l6, tL_premium_boostsStatus, new il1(cv1Var, (byte) 3));
+                    return;
+                }
+                return;
+            case 3:
+                cv1Var.T1 = (yg1) obj;
+                return;
+            case 4:
+                View view = (View) obj;
+                if (view instanceof ec2) {
+                    ec2 ec2Var = (ec2) view;
+                    ec2Var.W6 = cv1Var.R7();
+                    ec2Var.X6 = cv1Var.e8();
+                    boolean d8 = cv1Var.d8();
+                    if (ec2Var.Y6 != d8) {
+                        ec2Var.Y6 = d8;
+                        cv1Var.A0.getClass();
+                        int S = RecyclerView.S(view);
+                        ec2Var.F6 = true;
+                        ec2Var.forceLayout();
+                        if (S >= 0) {
+                            cv1Var.D0.g(S);
+                        }
                     }
-                    i7 = i10;
-                    i8 = i9;
-                    i3 = i11;
+                    ec2Var.Z6 = cv1Var.m7();
+                    int n7 = cv1Var.n7();
+                    if (ec2Var.a7 != n7) {
+                        ec2Var.a7 = n7;
+                        ec2Var.d4();
+                        ec2Var.invalidate();
+                        return;
+                    }
+                    return;
+                } else if (view instanceof fl1) {
+                    fl1 fl1Var = (fl1) view;
+                    fl1Var.f0 = cv1Var.R7();
+                    fl1Var.j0 = cv1Var.e8();
+                    cv1Var.d8();
+                    cv1Var.m7();
+                    int n72 = cv1Var.n7();
+                    if (fl1Var.k0 != n72) {
+                        fl1Var.k0 = n72;
+                        fl1Var.invalidate();
+                        return;
+                    }
+                    return;
+                } else if (view instanceof kf2) {
+                    ((kf2) view).getTextView().setTranslationX(cv1Var.n7() / 2.0f);
+                    return;
+                } else if (view instanceof oo0) {
+                    view.invalidate();
+                    return;
+                } else if (view instanceof eq0) {
+                    view.invalidate();
+                    return;
                 } else {
-                    return str;
+                    return;
                 }
-            }
-        }
-        String str3 = new String(cArr, i, i2);
-        strArr[length] = str3;
-        return str3;
-    }
-
-    public final void a() {
-        this.e++;
-    }
-
-    public final void b() {
-        StringReader stringReader = this.b;
-        int i = this.e;
-        if (i >= this.d) {
-            try {
-                stringReader.skip(i);
-                stringReader.mark(4096);
-                int read = stringReader.read(this.a);
-                stringReader.reset();
-                if (read != -1) {
-                    this.c = read;
-                    this.f += this.e;
-                    this.e = 0;
-                    this.g = 0;
-                    if (read > 3072) {
-                        read = 3072;
-                    }
-                    this.d = read;
+            case 5:
+                Long l = (Long) obj;
+                c4c c4cVar = cv1Var.g2;
+                if (c4cVar != null) {
+                    c4cVar.k(l.longValue(), true);
+                    return;
                 }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+                return;
+            case 6:
+                hr2 hr2Var = cv1Var.f0;
+                hr2Var.c.add(((r7) obj).getIconView());
+                return;
+            case 7:
+                i87 i87Var = (i87) obj;
+                cv1 cv1Var2 = this.b;
+                cv1Var2.y5 = i87Var;
+                cv1Var2.H5.k.suggested_post = i87Var.c();
+                cv1Var2.Zb(true, null, cv1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
+                return;
+            case 8:
+            case 9:
+                cv1Var.ec((i87) obj);
+                return;
+            default:
+                int intValue = ((Integer) obj).intValue();
+                int i = cv1.Bd;
+                cv1Var.Ta(intValue);
+                return;
         }
-    }
-
-    public final char d() {
-        char c;
-        b();
-        int i = this.e;
-        if (i >= this.c) {
-            c = 65535;
-        } else {
-            c = this.a[i];
-        }
-        this.e = i + 1;
-        return c;
-    }
-
-    public final String e() {
-        char[] cArr;
-        char c;
-        b();
-        int i = this.e;
-        while (true) {
-            int i2 = this.e;
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 >= i3 || (((c = cArr[i2]) < 'A' || c > 'Z') && ((c < 'a' || c > 'z') && !Character.isLetter(c)))) {
-                break;
-            }
-            this.e++;
-        }
-        return c(cArr, this.h, i, this.e - i);
-    }
-
-    public final String f(char c) {
-        char[] cArr;
-        int i;
-        b();
-        int i2 = this.e;
-        while (true) {
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 < i3) {
-                if (c == cArr[i2]) {
-                    i = i2 - this.e;
-                    break;
-                }
-                i2++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        String[] strArr = this.h;
-        if (i != -1) {
-            String c2 = c(cArr, strArr, this.e, i);
-            this.e += i;
-            return c2;
-        }
-        b();
-        int i4 = this.e;
-        String c3 = c(cArr, strArr, i4, this.c - i4);
-        this.e = this.c;
-        return c3;
-    }
-
-    public final String g(char... cArr) {
-        int i;
-        char[] cArr2;
-        b();
-        int i2 = this.e;
-        int i3 = this.c;
-        loop0: while (true) {
-            i = this.e;
-            cArr2 = this.a;
-            if (i >= i3) {
-                break;
-            }
-            for (char c : cArr) {
-                int i4 = this.e;
-                if (cArr2[i4] == c) {
-                    i = i4;
-                    break loop0;
-                }
-            }
-            this.e++;
-        }
-        if (i > i2) {
-            return c(cArr2, this.h, i2, i - i2);
-        }
-        return "";
-    }
-
-    public final String h(char... cArr) {
-        char[] cArr2;
-        b();
-        int i = this.e;
-        int i2 = this.c;
-        while (true) {
-            int i3 = this.e;
-            cArr2 = this.a;
-            if (i3 >= i2 || Arrays.binarySearch(cArr, cArr2[i3]) >= 0) {
-                break;
-            }
-            this.e++;
-        }
-        int i4 = this.e;
-        if (i4 > i) {
-            return c(cArr2, this.h, i, i4 - i);
-        }
-        return "";
-    }
-
-    public final char i() {
-        b();
-        int i = this.e;
-        if (i >= this.c) {
-            return (char) 65535;
-        }
-        return this.a[i];
-    }
-
-    public final boolean j() {
-        b();
-        if (this.e >= this.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean k(String str) {
-        b();
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (str.charAt(i) == this.a[this.e + i]) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean l(String str) {
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (Character.toUpperCase(str.charAt(i)) == Character.toUpperCase(this.a[this.e + i])) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean m(char c) {
-        if (!j() && this.a[this.e] == c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean n(char... cArr) {
-        if (!j()) {
-            b();
-            char c = this.a[this.e];
-            for (char c2 : cArr) {
-                if (c2 == c) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final boolean o() {
-        if (j()) {
-            return false;
-        }
-        char c = this.a[this.e];
-        if (c < 'A' || c > 'Z') {
-            if ((c < 'a' || c > 'z') && !Character.isLetter(c)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final int p(String str) {
-        b();
-        char charAt = str.charAt(0);
-        int i = this.e;
-        while (i < this.c) {
-            char[] cArr = this.a;
-            if (charAt != cArr[i]) {
-                do {
-                    i++;
-                    if (i >= this.c) {
-                        break;
-                    }
-                } while (charAt != cArr[i]);
-            }
-            int i2 = i + 1;
-            int length = (str.length() + i2) - 1;
-            int i3 = this.c;
-            if (i < i3 && length <= i3) {
-                int i4 = i2;
-                for (int i5 = 1; i4 < length && str.charAt(i5) == cArr[i4]; i5++) {
-                    i4++;
-                }
-                if (i4 == length) {
-                    return i - this.e;
-                }
-            }
-            i = i2;
-        }
-        return -1;
-    }
-
-    public final void q() {
-        this.e--;
-    }
-
-    public final String toString() {
-        int i = this.e;
-        return new String(this.a, i, this.c - i);
     }
 }

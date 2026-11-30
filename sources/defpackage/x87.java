@@ -1,79 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
-public final class x87 extends a4b {
-    public final y87 w;
+import java.util.ArrayList;
+public final class x87 implements Runnable {
+    public final byte a = 2;
+    public final ce7 b;
+    public final ArrayList c;
+    public final long d;
+    public final long e;
 
-    public x87(y87 y87Var, Context context, int i, og0 og0Var, wqb wqbVar) {
-        super(context, i, og0Var, wqbVar);
-        this.w = y87Var;
+    public x87(ce7 ce7Var, long j, long j2, ArrayList arrayList) {
+        this.b = ce7Var;
+        this.d = j;
+        this.e = j2;
+        this.c = arrayList;
     }
 
     @Override
-    public final void c() {
-        int i;
-        int i2;
-        int i3;
-        a97 a97Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            pg0 pg0Var = this.b;
-            if (pg0Var.u0.H) {
-                long selectedDate = pg0Var.getSelectedDate();
-                c4b c4bVar = this.r;
-                if (this.s == 4) {
-                    c4bVar.e = new dta(c4bVar.d, selectedDate);
-                    g(false);
-                } else if (c4bVar.g == null) {
-                } else {
-                    f();
-                    String str = this.r.g + "_" + selectedDate;
-                    ol1 ol1Var = (ol1) a97Var.w.f(str);
-                    if (ol1Var != null) {
-                        this.r.e = ol1Var;
-                        g(false);
-                        return;
-                    }
-                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                    tL_loadAsyncGraph.token = this.r.g;
-                    if (selectedDate != 0) {
-                        tL_loadAsyncGraph.x = selectedDate;
-                        tL_loadAsyncGraph.flags |= 1;
-                    }
-                    ?? obj = new Object();
-                    a97Var.x = obj;
-                    a97Var.f.getClass();
-                    obj.a = RecyclerView.S(this);
-                    pg0Var.u0.d(true, false);
-                    i = ((e) a97Var).currentAccount;
-                    int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new e85(this, str, obj, (byte) 15), null, null, 0, a97Var.a.stats_dc, 1, true);
-                    i2 = ((e) a97Var).currentAccount;
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                    i3 = ((e) a97Var).classGuid;
-                    connectionsManager.bindRequestToGuid(sendRequest, i3);
-                }
-            }
+    public final void run() {
+        byte b = this.a;
+        ce7 ce7Var = this.b;
+        switch (b) {
+            case 0:
+                long j = this.d;
+                ArrayList arrayList = this.c;
+                ce7Var.getMessagesStorage().T1(j, -j, arrayList, ce7Var.getMessagesStorage().P0(j, arrayList, false, true, 5, (int) this.e));
+                return;
+            case 1:
+                ce7 ce7Var2 = this.b;
+                ArrayList arrayList2 = this.c;
+                long j2 = this.d;
+                gl.d3(new w87(ce7Var2, arrayList2, j2, (byte) 1));
+                rg7 messagesStorage = ce7Var2.getMessagesStorage();
+                long j3 = this.e;
+                messagesStorage.F(arrayList2, j3);
+                ce7Var2.getMessagesStorage().T1(j3, j2, arrayList2, ce7Var2.getMessagesStorage().P0(j3, arrayList2, false, true, 0, 0));
+                return;
+            default:
+                h1c h1cVar = ce7Var.getMessagesController().h4;
+                long j4 = this.d;
+                long j5 = this.e;
+                h1cVar.B(0, j4, j5, false);
+                ce7Var.getMessagesStorage().j2(0, j4, j5, false);
+                ce7Var.getNotificationCenter().k(306, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
+                return;
         }
     }
 
-    @Override
-    public final void f() {
-        a97 a97Var = this.w.d;
-        p4b p4bVar = a97Var.x;
-        if (p4bVar != null) {
-            p4bVar.b = true;
-        }
-        int childCount = a97Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = a97Var.f.getChildAt(i);
-            if (childAt instanceof a4b) {
-                ((a4b) childAt).b.u0.d(false, true);
-            }
-        }
+    public x87(ce7 ce7Var, long j, ArrayList arrayList, long j2) {
+        this.b = ce7Var;
+        this.d = j;
+        this.c = arrayList;
+        this.e = j2;
+    }
+
+    public x87(ce7 ce7Var, ArrayList arrayList, long j, long j2) {
+        this.b = ce7Var;
+        this.c = arrayList;
+        this.d = j;
+        this.e = j2;
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class c1e implements us7 {
+    public static final c1e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class c1e implements IInterface {
-    public final IBinder a;
-
-    public c1e(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

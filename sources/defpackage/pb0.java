@@ -1,57 +1,45 @@
 package defpackage;
-public final class pb0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final si2 f;
 
-    public pb0(String str, String str2, String str3, String str4, int i, si2 si2Var) {
-        if (str != null) {
-            this.a = str;
-            if (str2 != null) {
-                this.b = str2;
-                if (str3 != null) {
-                    this.c = str3;
-                    if (str4 != null) {
-                        this.d = str4;
-                        this.e = i;
-                        this.f = si2Var;
-                        return;
-                    }
-                    w3d.j("Null installUuid");
-                    throw null;
+import org.telegram.tgnet.TLRPC;
+public final class pb0 implements Runnable {
+    public final z52 a;
+
+    public pb0(z52 z52Var) {
+        this.a = z52Var;
+    }
+
+    @Override
+    public final void run() {
+        ml mlVar;
+        z52 z52Var = this.a;
+        gl.e3(z52Var.E, 1000L);
+        TLRPC.TL_emojiList tL_emojiList = z52Var.n;
+        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty() && z52Var.x == 1.0f) {
+            if (z52Var.y || ((mlVar = z52Var.b.k) != null && mlVar.C())) {
+                int i = z52Var.w + 1;
+                z52Var.w = i;
+                z52Var.s++;
+                if (i > tL_emojiList.document_id.size() - 1) {
+                    z52Var.w = 0;
                 }
-                w3d.j("Null versionName");
-                throw null;
+                if (z52Var.s > 6) {
+                    z52Var.s = 0;
+                }
+                vl vlVar = new vl(4, z52Var.r, tL_emojiList.document_id.get(z52Var.w).longValue());
+                z52Var.a = vlVar;
+                z52Var.d.setAnimatedEmojiDrawable(vlVar);
+                int[] iArr = ob0.d0[z52Var.s];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                int i4 = iArr[2];
+                int i5 = iArr[3];
+                l25 l25Var = new l25();
+                z52Var.f = l25Var;
+                l25Var.d(i2, i3, i4, i5);
+                z52Var.x = 0.0f;
+                z52Var.b();
+                z52Var.invalidate();
             }
-            w3d.j("Null versionCode");
-            throw null;
         }
-        w3d.j("Null appIdentifier");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof pb0) {
-            pb0 pb0Var = (pb0) obj;
-            if (this.a.equals(pb0Var.a) && this.b.equals(pb0Var.b) && this.c.equals(pb0Var.c) && this.d.equals(pb0Var.d) && this.e == pb0Var.e && this.f == pb0Var.f) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
-    }
-
-    public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
     }
 }

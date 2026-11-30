@@ -1,36 +1,34 @@
 package defpackage;
 
-import java.util.Set;
-public final class zp5 extends kq {
-    public final ac9 E() {
-        if (this.b == 0) {
-            return ac9.r;
+import j$.util.Objects;
+public final class zp5 extends gp5 {
+    @Override
+    public final hp5 a(Object obj) {
+        f(obj);
+        return this;
+    }
+
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
+
+    public final aq5 g() {
+        int i = this.b;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                aq5 p = aq5.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = aq5.c;
+            return new apa(obj);
         }
-        return new ac9(this.b, (Object[]) this.c);
-    }
-
-    public final void F(u4c u4cVar, String str) {
-        super.x(u4cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override
-    public final oq5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override
-    public final kq x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override
-    public final kq y(Set set) {
-        super.y(set);
-        return this;
+        int i3 = aq5.c;
+        return yb9.s;
     }
 }

@@ -1,68 +1,151 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class nr3 implements Runnable {
-    public final byte a;
-    public final sr3 b;
-    public final s67 c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class nr3 extends FrameLayout {
+    public vl5 a;
+    public ActionBarLayout b;
+    public boolean c;
+    public final Paint d;
+    public i5d e;
+    public lr5 f;
+    public lr5 h;
 
-    public nr3(sr3 sr3Var, s67 s67Var, byte b) {
-        this.a = b;
-        this.b = sr3Var;
-        this.c = s67Var;
+    public nr3(Activity activity) {
+        super(activity);
+        this.d = new Paint(1);
+        lr5 lr5Var = lr5.e;
+        this.f = lr5Var;
+        this.h = lr5Var;
+        qt2 qt2Var = new qt2(this, (byte) 28);
+        WeakHashMap weakHashMap = zjc.a;
+        rjc.i(this, qt2Var);
+        setSystemUiVisibility(1280);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        s67 s67Var = this.c;
-        sr3 sr3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLitePreparedStatement executeFast = sr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
-                    executeFast.bindInteger(1, s67Var.F0().dc_id);
-                    executeFast.bindLong(2, s67Var.F0().id);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    Locale locale = Locale.ENGLISH;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    int i = s67Var.F0().dc_id;
-                    long j = s67Var.F0().id;
-                    sr3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + currentTimeMillis + " WHERE hash = " + i + " AND id = " + j).stepThis().dispose();
-                    sr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
-                }
-            default:
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(s67Var.k.getObjectSize());
-                    s67Var.k.serializeToStream(nativeByteBuffer);
-                    SQLitePreparedStatement executeFast2 = sr3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
-                    executeFast2.bindInteger(2, s67Var.F0().dc_id);
-                    executeFast2.bindLong(3, s67Var.F0().id);
-                    executeFast2.bindInteger(4, 0);
-                    executeFast2.bindLong(5, System.currentTimeMillis());
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    nativeByteBuffer.reuse();
-                    return;
-                } catch (Exception e3) {
-                    fd4.g(e3, true);
-                    return;
-                }
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        i5d i5dVar = this.e;
+        if (i5dVar != null) {
+            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
+                zjc.b(view, i5dVar);
+            }
         }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.b;
+        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
+            this.b.P(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public Paint getInternalNavbarPaint() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return ((ActionBarLayout) this.a).h();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = true;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                try {
+                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    boolean z2 = g11.a;
+                    throw e;
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        lr5 lr5Var = this.f;
+        int i3 = (size - lr5Var.a) - lr5Var.c;
+        int i4 = (size2 - lr5Var.b) - lr5Var.d;
+        Point point = gl.q;
+        point.x = i3;
+        point.y = i4;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, 1073741824);
+                int i6 = layoutParams.height;
+                if (i6 > 0) {
+                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i6, 1073741824);
+                } else {
+                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, 1073741824);
+                }
+                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).h0()) {
+                    childAt.forceLayout();
+                }
+                childAt.measure(makeMeasureSpec2, makeMeasureSpec);
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.c) {
+            super.requestLayout();
+        }
+    }
+
+    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
+        this.b = actionBarLayout;
+    }
+
+    public void setInternalNavigationBarColor(int i) {
+        Paint paint = this.d;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidate();
+            int childCount = getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                getChildAt(i2).invalidate();
+            }
+        }
+    }
+
+    public void setParentActionBarLayout(vl5 vl5Var) {
+        this.a = vl5Var;
     }
 }

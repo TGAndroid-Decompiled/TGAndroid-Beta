@@ -1,54 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-public final class u5c extends Drawable {
-    public final q49 a;
-    public int b;
-    public final TextPaint c;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class u5c extends da9 {
+    public final i6c a;
 
-    public u5c(TextPaint textPaint) {
-        ko koVar = new ko(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        q49 q49Var = new q49(2131624001, (int) textSize, (int) (textSize * 1.25f));
-        this.a = q49Var;
-        q49Var.setCallback(koVar);
-        q49Var.F(1);
-        q49Var.H((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
-        q49Var.E(true);
-        q49Var.start();
+    public u5c(i6c i6cVar) {
+        this.a = i6cVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        q49 q49Var = this.a;
-        if (color != i) {
-            q49Var.a0 = true;
-            q49Var.L(color, "Comp 1");
-            q49Var.j();
-            q49Var.E(true);
-            q49Var.Q(0L);
-            this.b = color;
+    public final void a(RecyclerView recyclerView, int i) {
+        i6c i6cVar = this.a;
+        t5c t5cVar = i6cVar.G1;
+        if (i == 0) {
+            i6cVar.F1 = false;
+        } else if (i != 2) {
+            return;
         }
-        q49Var.draw(canvas);
+        if (i6cVar.G0(false) > 0.0f && i6cVar.G0(false) < gl.M(96.0f) && t5cVar.canScrollVertically(1) && i6cVar.J0()) {
+            i6cVar.F1 = true;
+            t5cVar.z0(0, (int) i6cVar.G0(false), null);
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        float f;
+        i6c i6cVar = this.a;
+        i6cVar.b.invalidate();
+        boolean canScrollVertically = i6cVar.G1.canScrollVertically(1);
+        View view = i6cVar.K1;
+        Boolean bool = i6cVar.Q1;
+        if (bool != null && bool.booleanValue() == canScrollVertically) {
+            return;
+        }
+        i6cVar.Q1 = Boolean.valueOf(canScrollVertically);
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (canScrollVertically) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        km8.t(animate.alpha(f), t43.h, 320L);
     }
 }

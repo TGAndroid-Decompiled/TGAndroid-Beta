@@ -1,58 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class tz5 implements View.OnClickListener {
-    public final byte a;
-    public final t06 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class tz5 extends cx7 {
+    private Path o3;
+    public final he8 p3;
 
-    public tz5(t06 t06Var, byte b) {
-        this.a = b;
-        this.b = t06Var;
+    public tz5(he8 he8Var, Context context) {
+        super(context);
+        this.p3 = he8Var;
+        this.o3 = new Path();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        t06 t06Var = this.b;
-        switch (b) {
-            case 0:
-                if (t06Var.J0) {
-                    t06Var.t0(null, true);
-                    return;
-                } else {
-                    t06Var.E0(0);
-                    return;
-                }
-            case 1:
-                int i = t06Var.W0;
-                t06Var.E0(1);
-                t06Var.postDelayed(new xz5(t06Var, (byte) 1), 350L);
-                h06 h06Var = new h06(t06Var, t06Var.getContext(), t06Var.G1);
-                t06Var.Q1 = h06Var;
-                h06Var.y1 = new a06(t06Var);
-                h06Var.K0(new q22(t06Var, (byte) 4));
-                h06Var.setOnDismissListener(new c06(t06Var, h06Var, i, (byte) 0));
-                h06Var.show();
-                t06Var.q0(true);
-                return;
-            case 2:
-                t06Var.g0();
-                m8 m8Var = t06Var.H1;
-                if (m8Var != null && m8Var.isShowing()) {
-                    t06Var.H1.d(true);
-                    return;
-                }
-                return;
-            case 3:
-                t06Var.n0();
-                return;
-            default:
-                t06Var.E0(2);
-                if (!(t06Var.I0 instanceof tob)) {
-                    t06Var.f0(true);
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        he8 he8Var = this.p3;
+        barView = he8Var.getBarView();
+        RectF rectF = gl.P;
+        rectF.set(gl.V1(he8Var.x1, barView.getLeft() - getLeft(), 0), gl.V1(he8Var.x1, barView.getTop() - getTop(), 0), gl.V1(he8Var.x1, barView.getRight() - getLeft(), getWidth()), gl.V1(he8Var.x1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

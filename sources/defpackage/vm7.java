@@ -1,51 +1,24 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class vm7 extends jw7 implements Serializable {
-    public static final vm7 b = new vm7((byte) 0);
-    public static final vm7 c = new vm7((byte) 1);
+public final class vm7 implements Runnable {
     public final byte a;
+    public final cn7 b;
 
-    public vm7(byte b2) {
-        this.a = b2;
+    public vm7(cn7 cn7Var, byte b) {
+        this.a = b;
+        this.b = cn7Var;
     }
 
     @Override
-    public final jw7 a() {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        cn7 cn7Var = this.b;
+        switch (b) {
             case 0:
-                return c;
+                gl.u1(cn7Var.l1);
+                return;
             default:
-                return b;
-        }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
+                gl.F3(cn7Var.m1.getEditText());
+                return;
         }
     }
 }

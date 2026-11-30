@@ -1,47 +1,50 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class he6 extends d6 {
-    public final te6 a;
+import java.util.ArrayList;
+public final class he6 implements Runnable {
+    public final byte a;
+    public final me6 b;
+    public final le6 c;
 
-    public he6(te6 te6Var) {
-        this.a = te6Var;
+    public he6(me6 me6Var, le6 le6Var, byte b) {
+        this.a = b;
+        this.b = me6Var;
+        this.c = le6Var;
     }
 
     @Override
-    public final void b(int i) {
-        te6 te6Var = this.a;
-        if (i == -1) {
-            te6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = te6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                te6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                fd4.g(e, true);
-            }
-        } else if (i == 5) {
-            te6Var.C0(false);
-        } else if (i == 6) {
-            te6Var.B0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && te6Var.F != null) {
-            te6Var.D0();
-            p25 p25Var = te6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
+    public final void run() {
+        byte b = this.a;
+        le6 le6Var = this.c;
+        me6 me6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = me6Var.J;
+                arrayList.remove(le6Var);
+                me6Var.K.l(le6Var.a);
+                if (arrayList.isEmpty()) {
+                    me6.s();
                 }
-            }
-            p25Var.j(i2);
+                ep7.e().k(284, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = me6Var.J;
+                arrayList2.remove(le6Var);
+                me6Var.K.l(le6Var.a);
+                if (arrayList2.isEmpty()) {
+                    me6.s();
+                }
+                ep7.e().k(284, new Object[0]);
+                return;
+            default:
+                ArrayList arrayList3 = me6Var.J;
+                arrayList3.remove(le6Var);
+                me6Var.K.l(le6Var.a);
+                if (arrayList3.isEmpty()) {
+                    me6.s();
+                }
+                ep7.e().k(284, new Object[0]);
+                return;
         }
     }
 }

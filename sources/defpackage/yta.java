@@ -1,87 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class yta extends dbc {
-    static {
-        dbc.h(new dbc());
-    }
+public final class yta implements gfc {
+    public final byte a;
+    public final kxa b;
 
-    public static ebc i(int i, xta xtaVar) {
-        ebc K = ebc.K(yta.class);
-        K.v = 1;
-        K.A = i;
-        K.H = xtaVar;
-        return K;
+    public yta(kxa kxaVar, byte b) {
+        this.a = b;
+        this.b = kxaVar;
     }
 
     @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        boolean z2;
-        String str;
-        zta ztaVar = (zta) view;
-        xta xtaVar = (xta) ebcVar.H;
-        int i = ebcVar.A;
-        Integer[] numArr = new Integer[1];
-        if (i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        kxa kxaVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).booleanValue();
+                kxaVar.dismiss();
+                return;
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    kxaVar.O0 = true;
+                }
+                kxaVar.dismiss();
+                return;
+            case 2:
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview == null) {
+                    kxaVar.getClass();
+                    return;
+                }
+                kxaVar.m3 = stargiftupgradepreview.sample_attributes;
+                kxaVar.n3 = stargiftupgradepreview.prices;
+                kxaVar.o3 = stargiftupgradepreview.next_prices;
+                kxaVar.f2();
+                return;
+            default:
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                kxaVar.I2 = false;
+                kxaVar.J2 = true;
+                if (savedStarGift != null) {
+                    kxaVar.k3 = Boolean.valueOf(savedStarGift.unsaved);
+                    y57 y57Var = kxaVar.C2;
+                    if (y57Var != null && (message = y57Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            } else {
+                                return;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            } else {
+                                return;
+                            }
+                        }
+                        kxaVar.m2(y57Var, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        ztaVar.s = z2;
-        df0 df0Var = ztaVar.d;
-        TextView textView = ztaVar.e;
-        iz4 iz4Var = ztaVar.c;
-        ztaVar.w = xtaVar;
-        if (i == 0) {
-            iz4Var.d(null);
-            iz4Var.e(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = xtaVar.c;
-            textView.setText(stargiftattributemodel.name);
-            ztaVar.b(80, ebcVar.H, stargiftattributemodel.document, true);
-            df0Var.setColorFilter(null);
-            iz4Var.z = brb.Fi;
-            str = sxa.A1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = xtaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = xtaVar.b;
-            iz4Var.d(stargiftattributebackdrop);
-            iz4Var.e(stargiftattributepattern);
-            iz4Var.z = brb.d6;
-            textView.setText(stargiftattributebackdrop.name);
-            ztaVar.b(48, ebcVar.H, stargiftattributepattern.document, false);
-            df0Var.setColorFilter(new PorterDuffColorFilter(co2.p(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = sxa.A1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = xtaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = xtaVar.b;
-            iz4Var.d(stargiftattributebackdrop2);
-            iz4Var.e(stargiftattributepattern2);
-            iz4Var.z = brb.d6;
-            textView.setText(stargiftattributepattern2.name);
-            ztaVar.b(64, ebcVar.H, stargiftattributepattern2.document, false);
-            df0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = sxa.A1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
-        }
-        if (i == 0) {
-            asb.X(textView, brb.j5, ztaVar.a);
-        } else {
-            asb.q(textView);
-            textView.setTextColor(-1);
-        }
-        ztaVar.f.setText(str);
-        ztaVar.h = numArr[0];
-        ztaVar.a();
-    }
-
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new zta(context, wqbVar);
     }
 }

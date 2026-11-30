@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class vd8 extends ojc {
-    private final Path h0;
-    public final xm0 i0;
-    public final PhotoViewer j0;
+public final class vd8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
+    public final PhotoViewer c;
 
-    public vd8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.j0 = photoViewer;
-        this.h0 = new Path();
-        this.i0 = new xm0(photoViewer.c0, this, 0, false);
+    public vd8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
     @Override
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        PhotoViewer photoViewer = this.j0;
-        canvas.translate((-getX()) - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
-        photoViewer.P(canvas, this.i0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (rha.Z && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.j0.f0.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                photoViewer.B3 = false;
+                photoViewer.i4.run();
+                gl.e3(new b48(this, view, (byte) 12), 100L);
+                return;
+            default:
+                photoViewer.B3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                ze8 ze8Var = photoViewer.F2;
+                if (ze8Var != null) {
+                    ze8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.D2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    return;
+                }
+                return;
         }
     }
 }

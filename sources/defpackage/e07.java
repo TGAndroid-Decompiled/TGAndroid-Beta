@@ -1,49 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class e07 implements m07 {
+import java.util.List;
+public final class e07 implements q07, r07 {
     public final byte a;
-    public final n07 b;
-    public final Object c;
+    public final w07 b;
+    public final int c;
 
-    public e07(n07 n07Var, Object obj, byte b) {
+    public e07(w07 w07Var, int i, byte b) {
         this.a = b;
-        this.b = n07Var;
-        this.c = obj;
+        this.b = w07Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(uy6 uy6Var) {
+    public final void b(qi8 qi8Var, by6 by6Var, List list) {
         byte b = this.a;
-        Object obj = this.c;
-        n07 n07Var = this.b;
+        int i = this.c;
+        w07 w07Var = this.b;
+        switch (b) {
+            case 1:
+                qi8Var.Z(w07Var.f(by6Var, qi8Var, i), list);
+                return;
+            case 2:
+                if (list.size() == 1) {
+                    qi8Var.A0(w07Var.f(by6Var, qi8Var, i), (ju6) list.get(0));
+                    return;
+                } else {
+                    qi8Var.r0(list, w07Var.f(by6Var, qi8Var, i), w07Var.f(by6Var, qi8Var, i + 1));
+                    return;
+                }
+            default:
+                qi8Var.Z(w07Var.f(by6Var, qi8Var, i), list);
+                return;
+        }
+    }
+
+    @Override
+    public final void d(qi8 qi8Var, by6 by6Var) {
+        byte b = this.a;
+        int i = this.c;
+        w07 w07Var = this.b;
         switch (b) {
             case 0:
-                vz6 vz6Var = n07Var.j;
-                vz6Var.t();
-                ((io2) obj).e(vz6Var.t);
+                qi8Var.W(w07Var.f(by6Var, qi8Var, i));
                 return;
             default:
-                String str = ((lu6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    rid.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    return;
-                }
-                vz6 vz6Var2 = n07Var.j;
-                vz6Var2.t();
-                zi8 zi8Var = vz6Var2.t;
-                if (!zi8Var.m0(17)) {
-                    rid.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                    return;
-                }
-                cvb y0 = zi8Var.y0();
-                bvb bvbVar = new bvb();
-                for (int i = 0; i < y0.o(); i++) {
-                    if (TextUtils.equals(y0.m(i, bvbVar, 0L).b.a, str)) {
-                        zi8Var.O(i);
-                        return;
-                    }
-                }
+                qi8Var.O(w07Var.f(by6Var, qi8Var, i));
                 return;
         }
     }

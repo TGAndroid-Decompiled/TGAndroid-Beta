@@ -1,4 +1,14 @@
 package defpackage;
 public interface wc9 {
-    void mo24call();
+    boolean E();
+
+    void O();
+
+    void R();
+
+    void q();
+
+    void u();
+
+    void v();
 }

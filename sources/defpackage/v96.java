@@ -1,7 +1,6 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface v96 extends Future {
-    void b(Runnable runnable, Executor executor);
+public final class v96 implements ym3 {
+    @Override
+    public final void a(boolean z) {
+    }
 }

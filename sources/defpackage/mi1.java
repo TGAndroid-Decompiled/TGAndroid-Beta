@@ -1,122 +1,146 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class mi1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final v51 r;
-    public boolean s;
-    public final mn w;
-    public final ni1 x;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class mi1 extends ef0 {
+    public kp5 i;
+    public kp5 j;
 
-    public mi1(ni1 ni1Var, Activity activity) {
-        super(activity);
-        this.x = ni1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new v51(this);
-        this.w = new mn(this, 0L, 320L, r53.h);
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(oe7 oe7Var) {
-        boolean o;
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
         boolean z;
-        wqb wqbVar = this.x.a;
-        if (wqbVar != null) {
-            o = wqbVar.a();
-        } else {
-            o = brb.I.o();
+        int i2;
+        int i3;
+        kp5 kp5Var = this.j;
+        kp5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < kp5Var.b; i4++) {
+                int u = (xec.u(this.b.c) * kp5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            m6d.e(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            yye.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            yye.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
+                        }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
+                    }
+                }
+                l.putShort(byteBuffer.getShort(u));
+            }
+            position += this.b.d;
         }
-        boolean z2 = false;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (o && oe7Var.g() != oe7Var.f() && oe7Var.i() == oe7Var.f()) {
-            paint2.setColor(oe7Var.e(1, wqbVar));
-            paint.setColor(oe7Var.e(0, wqbVar));
-        } else {
-            paint2.setColor(oe7Var.e(0, wqbVar));
-            paint.setColor(oe7Var.e(1, wqbVar));
-        }
-        this.d.setColor(oe7Var.e(2, wqbVar));
-        if (oe7Var.g() != oe7Var.f()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (oe7Var.i() != oe7Var.f()) {
-            z2 = true;
-        }
-        this.n = z2;
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
+    public final l20 h(l20 l20Var) {
+        boolean z;
+        boolean z2;
+        int i = l20Var.c;
+        kp5 kp5Var = this.i;
+        if (kp5Var == null) {
+            return l20.e;
         }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = hm.P;
-            rectF.set((getMeasuredWidth() - hm.L(12.4f)) / 2.0f, (getMeasuredHeight() - hm.L(12.4f)) / 2.0f, (hm.L(12.4f) + getMeasuredWidth()) / 2.0f, (hm.L(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, hm.L(2.33f), hm.L(2.33f), this.d);
-            canvas.restore();
+        int i2 = l20Var.b;
+        if (xec.N(i)) {
+            int i3 = kp5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = kp5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new o20("Channel map (" + kp5Var + ") trying to access non-existent input channel.", l20Var);
+                }
+            }
+            if (z) {
+                return new l20(l20Var.a, i3, i);
+            }
+            return l20.e;
         }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float N = hm.N(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(N);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hm.R1((paint.getStrokeWidth() * 0.5f) + hm.L(20.0f), hm.L(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
-        }
-        canvas.restore();
+        throw new o20(l20Var);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hm.L(56.0f), hm.L(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hm.L(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
+    public final void i() {
+        this.j = this.i;
     }
 
     @Override
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

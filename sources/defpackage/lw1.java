@@ -1,59 +1,31 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.FrameLayout;
-public abstract class lw1 extends FrameLayout {
-    public zd a;
-    public jw1 b;
-    public boolean c;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class lw1 implements View.OnLongClickListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public final void a(jw1 jw1Var, FrameLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = jw1Var;
-            jw1Var.setVisibility(8);
-            addView(jw1Var, layoutParams);
-        }
+    public lw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public final void b(zd zdVar, FrameLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = zdVar;
-            addView(zdVar, layoutParams);
+    @Override
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.X7;
+                return chatActivityEnterView.k1(view);
+            default:
+                int i2 = ChatActivityEnterView.X7;
+                wx1 wx1Var = chatActivityEnterView.F0;
+                if (wx1Var != null && wx1Var.length() > 0) {
+                    return chatActivityEnterView.k1(view);
+                }
+                return false;
         }
-    }
-
-    public jw1 getEditView() {
-        return this.b;
-    }
-
-    public View getReplyView() {
-        return this.a;
-    }
-
-    public void setEditMode(boolean z) {
-        int i;
-        this.c = z;
-        zd zdVar = this.a;
-        int i2 = 0;
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
-        }
-        zdVar.setVisibility(i);
-        jw1 jw1Var = this.b;
-        if (!z) {
-            i2 = 8;
-        }
-        jw1Var.setVisibility(i2);
-    }
-
-    public void setEditSuggestionMode(boolean z) {
-        setEditMode(z);
-        if (z) {
-            this.a.setVisibility(0);
-        }
-        this.b.a[0].setOnlyIconMode(z);
-        this.b.a[1].setOnlyIconMode(z);
     }
 }

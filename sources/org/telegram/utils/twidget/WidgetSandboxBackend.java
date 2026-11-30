@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
-public final class WidgetSandboxBackend implements a4d, d3d {
+public final class WidgetSandboxBackend implements p3d, t2d {
     private static final int MAX_CANVAS_WORDS = 2097152;
     private static final int MAX_COMPOSITION_LAYERS = 256;
     private static final int MAX_DISPLAY_OPS = 200000;
@@ -39,16 +39,16 @@ public final class WidgetSandboxBackend implements a4d, d3d {
     private int nextRecord;
     private final z owner;
     private long pendingLayerBytes;
-    private p4d text;
+    private e4d text;
     private final Object recordLock = new Object();
     private final long[] recordTimes = new long[240];
     private final ConcurrentHashMap<Integer, Paint> fonts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Integer, Paint> deviceFonts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Integer, Bitmap> images = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<Integer, e3d> canvases = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Integer, u2d> canvases = new ConcurrentHashMap<>();
     private final Object canvasLock = new Object();
-    private final HashMap<Integer, f3d> pendingLayers = new HashMap<>();
-    private HashMap<Long, v3d> layerContents = new HashMap<>();
+    private final HashMap<Integer, v2d> pendingLayers = new HashMap<>();
+    private HashMap<Long, l3d> layerContents = new HashMap<>();
     private final y painter = new y();
 
     public WidgetSandboxBackend(z zVar) {
@@ -59,7 +59,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
         if (Looper.myLooper() != Looper.getMainLooper()) {
             return;
         }
-        okb.g("Native layout and recording must run off UI");
+        wtb.i("Native layout and recording must run off UI");
     }
 
     public static void checkJsonDepth(String str) {
@@ -80,7 +80,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
             } else if (charAt != '[' && charAt != '{') {
                 if (charAt != ']' && charAt != '}') {
                     if (charAt == '\'' || charAt == '/' || charAt == '#') {
-                        no5.i("Not JSON");
+                        kr5.i("Not JSON");
                         return;
                     }
                 } else if (i2 > 0) {
@@ -89,7 +89,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
             } else {
                 i2++;
                 if (i2 > 32) {
-                    no5.i("JSON nests too deep");
+                    kr5.i("JSON nests too deep");
                     return;
                 }
             }
@@ -149,8 +149,8 @@ public final class WidgetSandboxBackend implements a4d, d3d {
         return true;
     }
 
-    private defpackage.j4d[] layers(org.json.JSONObject r42, float r43) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.WidgetSandboxBackend.layers(org.json.JSONObject, float):j4d[]");
+    private defpackage.y3d[] layers(org.json.JSONObject r42, float r43) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.WidgetSandboxBackend.layers(org.json.JSONObject, float):y3d[]");
     }
 
     public static float[] metrics(int i, Paint paint, float f, Rect rect) {
@@ -189,7 +189,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
     private void recordLocked(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4) {
         int i5;
         int i6;
-        k3d j3dVar;
+        a3d z2dVar;
         ?? r1 = bArr;
         if (r1.length <= 8388608) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -207,38 +207,38 @@ public final class WidgetSandboxBackend implements a4d, d3d {
             long nanoTime = System.nanoTime();
             double d2 = d - (nanoTime / 1.0E9d);
             if (Build.VERSION.SDK_INT >= 29) {
-                j3dVar = new i3d(0, 0, i, i2, "widget-sandbox-content");
+                z2dVar = new y2d(0, 0, i, i2, "widget-sandbox-content");
                 i5 = i;
                 i6 = i2;
             } else {
                 i5 = i;
                 i6 = i2;
-                j3dVar = new j3d(0, 0, i5, i6);
+                z2dVar = new z2d(0, 0, i5, i6);
             }
-            k3d k3dVar = j3dVar;
+            a3d a3dVar = z2dVar;
             try {
                 try {
                     try {
-                        f3d b = f3d.b(r1);
+                        v2d b = v2d.b(r1);
                         String text = text(bArr2);
                         checkJsonDepth(text);
                         JSONObject jSONObject = new JSONObject(text);
                         System.nanoTime();
                         this.painter.c(i5, i6);
-                        Canvas a = k3dVar.a();
+                        Canvas a = a3dVar.a();
                         try {
                             a.scale(f, f);
                             this.painter.g(a, b, this, f, 0.0f, 0.0f, i5 / f, i6 / f);
-                            k3dVar.d();
-                            j4d[] layers = layers(jSONObject, f);
+                            a3dVar.d();
+                            y3d[] layers = layers(jSONObject, f);
                             z zVar = this.owner;
                             System.nanoTime();
                             zVar.getClass();
                             zVar.S = null;
-                            this.owner.c(k3dVar, layers, d2, i, i6, f2, ((float) (System.nanoTime() - nanoTime)) / 1000000.0f, i3, i4, b.b, this.text);
+                            this.owner.c(a3dVar, layers, d2, i, i6, f2, ((float) (System.nanoTime() - nanoTime)) / 1000000.0f, i3, i4, b.b, this.text);
                             return;
                         } catch (Throwable th) {
-                            k3dVar.d();
+                            a3dVar.d();
                             throw th;
                         }
                     } finally {
@@ -247,7 +247,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                     }
                 } catch (Exception e) {
                     e = e;
-                    r1 = k3dVar;
+                    r1 = a3dVar;
                     r1.b();
                     throw e;
                 }
@@ -258,35 +258,35 @@ public final class WidgetSandboxBackend implements a4d, d3d {
             }
         }
         clearPendingLayers();
-        no5.i("Display list");
+        kr5.i("Display list");
     }
 
-    private e3d reserveCanvas(int i, int i2, int i3) {
-        e3d e3dVar;
+    private u2d reserveCanvas(int i, int i2, int i3) {
+        u2d u2dVar;
         long j = i2 * i3;
         if (j <= 4194304) {
             synchronized (this.canvasLock) {
                 long j2 = j << 3;
                 long imageBytes = imageBytes() + j2;
-                for (Map.Entry<Integer, e3d> entry : this.canvases.entrySet()) {
+                for (Map.Entry<Integer, u2d> entry : this.canvases.entrySet()) {
                     if (entry.getKey().intValue() != i) {
                         imageBytes += entry.getValue().W;
                     }
                 }
                 if (imageBytes <= 33554432) {
-                    e3dVar = this.canvases.get(Integer.valueOf(i));
-                    if (e3dVar == null) {
-                        e3dVar = new e3d(i);
-                        this.canvases.put(Integer.valueOf(i), e3dVar);
+                    u2dVar = this.canvases.get(Integer.valueOf(i));
+                    if (u2dVar == null) {
+                        u2dVar = new u2d(i);
+                        this.canvases.put(Integer.valueOf(i), u2dVar);
                     }
-                    e3dVar.W = j2;
+                    u2dVar.W = j2;
                 } else {
                     throw new IllegalArgumentException("Canvas memory budget");
                 }
             }
-            return e3dVar;
+            return u2dVar;
         }
-        no5.i("Canvas dimensions");
+        kr5.i("Canvas dimensions");
         return null;
     }
 
@@ -303,44 +303,44 @@ public final class WidgetSandboxBackend implements a4d, d3d {
 
     @Override
     public Bitmap canvas(int i) {
-        e3d e3dVar = this.canvases.get(Integer.valueOf(i));
-        if (e3dVar == null) {
+        u2d u2dVar = this.canvases.get(Integer.valueOf(i));
+        if (u2dVar == null) {
             return null;
         }
-        return e3dVar.j();
+        return u2dVar.j();
     }
 
     @Override
     public Bitmap canvasBitmap(int i) {
-        e3d e3dVar = this.canvases.get(Integer.valueOf(i));
-        if (e3dVar == null) {
+        u2d u2dVar = this.canvases.get(Integer.valueOf(i));
+        if (u2dVar == null) {
             return null;
         }
-        return e3dVar.j();
+        return u2dVar.j();
     }
 
     public byte[] canvasRead(int i, int i2, int i3, int i4, int i5) {
         int i6 = i2;
         assertWorker();
         if (i4 > 0 && i5 > 0 && i4 * i5 <= 4194304) {
-            e3d e3dVar = this.canvases.get(Integer.valueOf(i));
-            if (e3dVar == null) {
+            u2d u2dVar = this.canvases.get(Integer.valueOf(i));
+            if (u2dVar == null) {
                 return new byte[(i4 * i5) << 2];
             }
-            synchronized (e3dVar) {
+            synchronized (u2dVar) {
                 byte[] bArr = new byte[(Math.max(i4, 0) * Math.max(i5, 0)) << 2];
-                if (e3dVar.o == null) {
+                if (u2dVar.o == null) {
                     return bArr;
                 }
                 int max = Math.max(0, i6);
                 int max2 = Math.max(0, i3);
-                int min = Math.min(e3dVar.o.getWidth(), i6 + i4);
-                int min2 = Math.min(e3dVar.o.getHeight(), i5 + i3);
+                int min = Math.min(u2dVar.o.getWidth(), i6 + i4);
+                int min2 = Math.min(u2dVar.o.getHeight(), i5 + i3);
                 if (min > max && min2 > max2) {
                     int i7 = min - max;
                     int i8 = min2 - max2;
                     int[] iArr = new int[i7 * i8];
-                    e3dVar.o.getPixels(iArr, 0, i7, max, max2, i7, i8);
+                    u2dVar.o.getPixels(iArr, 0, i7, max, max2, i7, i8);
                     int i9 = max2;
                     while (i9 < min2) {
                         int i10 = max;
@@ -366,7 +366,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
     }
 
     public void canvasRelease(int i) {
-        e3d remove;
+        u2d remove;
         assertWorker();
         synchronized (this.canvasLock) {
             remove = this.canvases.remove(Integer.valueOf(i));
@@ -380,7 +380,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
         assertWorker();
         if (i2 > 0 && i3 > 0) {
             if (iArr.length <= 2097152) {
-                e3d reserveCanvas = reserveCanvas(i, i2, i3);
+                u2d reserveCanvas = reserveCanvas(i, i2, i3);
                 synchronized (reserveCanvas) {
                     Bitmap bitmap = reserveCanvas.o;
                     if (bitmap == null || bitmap.getWidth() != i2 || reserveCanvas.o.getHeight() != i3) {
@@ -412,7 +412,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                 }
                 return;
             }
-            no5.i("Canvas batch");
+            kr5.i("Canvas batch");
             return;
         }
         canvasRelease(i);
@@ -427,7 +427,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
 
     public float[] defineFont(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2) {
         if (this.fonts.size() >= 4096 && !this.fonts.containsKey(Integer.valueOf(i))) {
-            no5.i("Too many fonts");
+            kr5.i("Too many fonts");
             return null;
         }
         Paint[] paints = paints(text(bArr), f, i2, z, text(bArr2), this.owner.l);
@@ -484,7 +484,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
     }
 
     public byte[] formatIntl(byte[] bArr) {
-        return i10.d(text(bArr)).getBytes(StandardCharsets.UTF_8);
+        return i00.d(text(bArr)).getBytes(StandardCharsets.UTF_8);
     }
 
     @Override
@@ -512,7 +512,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
         assertWorker();
         long nanoTime = System.nanoTime();
         if (i >= 0 && i < 256 && bArr.length <= 8388608) {
-            f3d b = f3d.b(bArr);
+            v2d b = v2d.b(bArr);
             synchronized (this.recordLock) {
                 long j = this.pendingLayerBytes;
                 if (bArr.length + j <= 16777216) {
@@ -526,23 +526,23 @@ public final class WidgetSandboxBackend implements a4d, d3d {
             }
             return;
         }
-        no5.i("Layer");
+        kr5.i("Layer");
     }
 
     public void selectableText(byte[] bArr) {
-        p4d p4dVar;
+        e4d e4dVar;
         assertWorker();
         String text = text(bArr);
         checkJsonDepth(text);
         try {
             ConcurrentHashMap<Integer, Paint> concurrentHashMap = this.deviceFonts;
             Objects.requireNonNull(concurrentHashMap);
-            p4dVar = p4d.a(text, new lrb(concurrentHashMap, (byte) 26), this.owner.l);
+            e4dVar = e4d.a(text, new lvb(concurrentHashMap, (byte) 24), this.owner.l);
         } catch (Exception unused) {
-            p4dVar = null;
+            e4dVar = null;
         }
         synchronized (this.recordLock) {
-            this.text = p4dVar;
+            this.text = e4dVar;
         }
     }
 
@@ -551,14 +551,15 @@ public final class WidgetSandboxBackend implements a4d, d3d {
     }
 
     public void signal(int i, byte[] bArr) {
-        boolean optBoolean;
         JSONObject jSONObject;
-        String str;
+        String string;
+        boolean optBoolean;
         boolean d;
         byte b;
         boolean z;
         boolean z2;
         boolean z3;
+        boolean z4;
         float f;
         boolean isEmpty;
         String text = text(bArr);
@@ -583,7 +584,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                             hashMap.put(optString, optJSONObject);
                         }
                         if (isEmpty) {
-                            zVar.a.post(new f4d(zVar, (byte) 6));
+                            zVar.a.post(new u3d(zVar, (byte) 6));
                         }
                     }
                 }
@@ -593,138 +594,141 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                         if (i == 14) {
                             b = 7;
                         } else if (i == 11) {
-                            zVar.a.post(new hzc(zVar, text, (byte) 18));
+                            zVar.a.post(new ryc(zVar, text, (byte) 20));
                             return;
                         } else if (i == 18) {
                             JSONObject jSONObject3 = new JSONObject(text);
                             zVar.S = new float[]{(float) jSONObject3.optDouble("receive"), (float) jSONObject3.optDouble("animate"), (float) jSONObject3.optDouble("paint"), (float) jSONObject3.optDouble("serialize"), 0.0f, 0.0f, (float) jSONObject3.optDouble("ticks"), (float) jSONObject3.optDouble("framesSent"), (float) jSONObject3.optDouble("opsLatency"), (float) jSONObject3.optDouble("validate", -1.0d), (float) jSONObject3.optDouble("hop", -1.0d)};
                             return;
-                        } else {
-                            boolean z4 = false;
-                            if (i != 16 && i != 17 && i != 9) {
-                                if (i == 3) {
-                                    JSONObject jSONObject4 = new JSONObject(text);
-                                    zVar.a.post(new ug4(zVar, jSONObject4.optBoolean("x"), jSONObject4.optBoolean("y"), jSONObject4.optBoolean("hold"), (byte) 1));
-                                    return;
-                                } else if (i == 4) {
-                                    JSONObject jSONObject5 = new JSONObject(text);
-                                    if (jSONObject5.optBoolean("loaded")) {
-                                        zVar.B = true;
+                        } else if (i != 16 && i != 17 && i != 9) {
+                            if (i == 3) {
+                                JSONObject jSONObject4 = new JSONObject(text);
+                                zVar.a.post(new ng4(zVar, jSONObject4.optBoolean("x"), jSONObject4.optBoolean("y"), jSONObject4.optBoolean("hold"), (byte) 1));
+                                return;
+                            } else if (i == 4) {
+                                JSONObject jSONObject5 = new JSONObject(text);
+                                if (jSONObject5.optBoolean("loaded")) {
+                                    zVar.B = true;
+                                }
+                                if (!zVar.f0 && jSONObject5.has("engine")) {
+                                    zVar.f0 = true;
+                                    if (g11.a) {
+                                        yc4.b("widget engine: " + jSONObject5.optString("engine") + ", " + jSONObject5.optString("boot"));
                                     }
-                                    if (!zVar.f0 && jSONObject5.has("engine")) {
-                                        zVar.f0 = true;
-                                        if (f21.a) {
-                                            fd4.b("widget engine: " + jSONObject5.optString("engine") + ", " + jSONObject5.optString("boot"));
+                                }
+                                zVar.G = "bottom".equals(jSONObject5.optString("resizeAnchor"));
+                                if (jSONObject5.optBoolean("rendered") && !zVar.E) {
+                                    double optDouble = jSONObject5.optDouble("height", -1.0d);
+                                    if (zVar.e0) {
+                                        f = 4000.0f;
+                                    } else {
+                                        f = 600.0f;
+                                    }
+                                    double min = Math.min(f, Math.max(50.0f, zVar.t / zVar.l));
+                                    if (zVar.u && optDouble > 0.0d && Math.abs(min - optDouble) <= 1.0d) {
+                                        zVar.F = true;
+                                        if (zVar.D == 0) {
+                                            zVar.D = SystemClock.uptimeMillis();
                                         }
                                     }
-                                    zVar.G = "bottom".equals(jSONObject5.optString("resizeAnchor"));
-                                    if (jSONObject5.optBoolean("rendered") && !zVar.E) {
-                                        double optDouble = jSONObject5.optDouble("height", -1.0d);
-                                        if (zVar.e0) {
-                                            f = 4000.0f;
-                                        } else {
-                                            f = 600.0f;
-                                        }
-                                        double min = Math.min(f, Math.max(50.0f, zVar.t / zVar.l));
-                                        if (zVar.u && optDouble > 0.0d && Math.abs(min - optDouble) <= 1.0d) {
-                                            zVar.F = true;
-                                            if (zVar.D == 0) {
-                                                zVar.D = SystemClock.uptimeMillis();
-                                            }
-                                        }
-                                        zVar.E = true;
-                                    }
-                                    synchronized (zVar.s) {
-                                        if (zVar.A) {
-                                            return;
-                                        }
-                                        zVar.P = jSONObject5;
-                                        if (!zVar.Q) {
-                                            zVar.Q = true;
-                                            zVar.a.post(zVar.V);
-                                        }
+                                    zVar.E = true;
+                                }
+                                synchronized (zVar.s) {
+                                    if (zVar.A) {
                                         return;
                                     }
-                                } else if (i == 5) {
-                                    JSONObject jSONObject6 = new JSONObject(text);
-                                    String optString2 = jSONObject6.optString("kind");
-                                    if (!"openLink".equals(optString2) && !"openTelegramLink".equals(optString2)) {
-                                        if ("haptic".equals(optString2)) {
-                                            z2 = zVar.d.a(zVar.L);
-                                        } else {
-                                            z2 = "ready".equals(optString2);
-                                        }
+                                    zVar.P = jSONObject5;
+                                    if (!zVar.Q) {
+                                        zVar.Q = true;
+                                        zVar.a.post(zVar.V);
+                                    }
+                                    return;
+                                }
+                            } else if (i == 5) {
+                                JSONObject jSONObject6 = new JSONObject(text);
+                                String optString2 = jSONObject6.optString("kind");
+                                if (!"openLink".equals(optString2) && !"openTelegramLink".equals(optString2)) {
+                                    if ("haptic".equals(optString2)) {
+                                        z3 = zVar.d.a(zVar.L);
                                     } else {
-                                        String optString3 = jSONObject6.optString("url");
-                                        boolean equals = "openTelegramLink".equals(optString2);
-                                        if (optString3 != null && optString3.length() <= 256 && optString3.length() >= 9 && optString3.regionMatches(true, 0, "https://", 0, 8)) {
-                                            int i2 = 8;
-                                            while (i2 < optString3.length() && "/?#".indexOf(optString3.charAt(i2)) < 0) {
-                                                i2++;
+                                        z3 = "ready".equals(optString2);
+                                    }
+                                } else {
+                                    String optString3 = jSONObject6.optString("url");
+                                    boolean equals = "openTelegramLink".equals(optString2);
+                                    if (optString3 != null && optString3.length() <= 256 && optString3.length() >= 9 && optString3.regionMatches(true, 0, "https://", 0, 8)) {
+                                        int i2 = 8;
+                                        while (i2 < optString3.length() && "/?#".indexOf(optString3.charAt(i2)) < 0) {
+                                            i2++;
+                                        }
+                                        String substring = optString3.substring(8, i2);
+                                        if (substring.indexOf(64) < 0) {
+                                            int indexOf = substring.indexOf(58);
+                                            if (indexOf >= 0) {
+                                                substring = substring.substring(0, indexOf);
                                             }
-                                            String substring = optString3.substring(8, i2);
-                                            if (substring.indexOf(64) < 0) {
-                                                int indexOf = substring.indexOf(58);
-                                                if (indexOf >= 0) {
-                                                    substring = substring.substring(0, indexOf);
-                                                }
-                                                if (!substring.isEmpty() && substring.length() <= 253) {
-                                                    String[] split = substring.split("\\.", -1);
-                                                    int length = split.length;
-                                                    int i3 = 0;
-                                                    loop1: while (true) {
-                                                        if (i3 < length) {
-                                                            String str2 = split[i3];
-                                                            if (str2.isEmpty() || str2.length() > 63) {
-                                                                break;
+                                            if (!substring.isEmpty() && substring.length() <= 253) {
+                                                String[] split = substring.split("\\.", -1);
+                                                int length = split.length;
+                                                int i3 = 0;
+                                                loop1: while (true) {
+                                                    if (i3 < length) {
+                                                        String str = split[i3];
+                                                        if (str.isEmpty() || str.length() > 63) {
+                                                            break;
+                                                        }
+                                                        z = false;
+                                                        if (str.charAt(0) == '-' || str.charAt(str.length() - 1) == '-') {
+                                                            break;
+                                                        }
+                                                        for (int i4 = 0; i4 < str.length(); i4++) {
+                                                            char charAt = str.charAt(i4);
+                                                            if ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '-')) {
+                                                                break loop1;
                                                             }
-                                                            z4 = false;
-                                                            if (str2.charAt(0) == '-' || str2.charAt(str2.length() - 1) == '-') {
-                                                                break;
-                                                            }
-                                                            for (int i4 = 0; i4 < str2.length(); i4++) {
-                                                                char charAt = str2.charAt(i4);
-                                                                if ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '-')) {
-                                                                    break loop1;
+                                                        }
+                                                        i3++;
+                                                    } else {
+                                                        z = false;
+                                                        String[] strArr = b3d.m;
+                                                        boolean z5 = false;
+                                                        for (int i5 = 0; i5 < 3; i5++) {
+                                                            String str2 = strArr[i5];
+                                                            if (!substring.equals(str2)) {
+                                                                if (!substring.endsWith("." + str2)) {
+                                                                    z4 = false;
+                                                                    z5 |= z4;
                                                                 }
                                                             }
-                                                            i3++;
-                                                        } else {
-                                                            z4 = false;
-                                                            String[] strArr = l3d.m;
-                                                            boolean z5 = false;
-                                                            for (int i5 = 0; i5 < 3; i5++) {
-                                                                String str3 = strArr[i5];
-                                                                if (!substring.equals(str3)) {
-                                                                    if (!substring.endsWith("." + str3)) {
-                                                                        z3 = false;
-                                                                        z5 |= z3;
-                                                                    }
-                                                                }
-                                                                z3 = true;
-                                                                z5 |= z3;
-                                                            }
-                                                            if (z5 == equals && zVar.d.c(zVar.L)) {
-                                                                z = true;
-                                                            }
+                                                            z4 = true;
+                                                            z5 |= z4;
+                                                        }
+                                                        if (z5 == equals && zVar.d.c(zVar.L)) {
+                                                            z2 = true;
                                                         }
                                                     }
                                                 }
-                                                z4 = false;
+                                                z2 = z;
+                                                z3 = z2;
                                             }
+                                            z = false;
+                                            z2 = z;
+                                            z3 = z2;
                                         }
-                                        z = z4;
-                                        z2 = z;
                                     }
-                                    if (z2) {
-                                        zVar.a.post(new hzc(zVar, jSONObject6, (byte) 19));
-                                        return;
-                                    }
-                                    return;
-                                } else {
+                                    z = false;
+                                    z2 = z;
+                                    z3 = z2;
+                                }
+                                if (z3) {
+                                    zVar.a.post(new ryc(zVar, jSONObject6, (byte) 21));
                                     return;
                                 }
+                                return;
+                            } else {
+                                return;
                             }
+                        } else {
                             return;
                         }
                     } else {
@@ -733,26 +737,25 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                             return;
                         }
                     }
-                    zVar.a.post(new qsc(zVar, i, text, b));
+                    zVar.a.post(new gsc(zVar, i, text, b));
                     return;
                 }
                 JSONObject jSONObject7 = new JSONObject(text);
                 long j = jSONObject7.getLong("id");
                 if (i == 19) {
-                    str = null;
+                    string = null;
                     jSONObject = jSONObject7.getJSONObject("call");
                     optBoolean = false;
                 } else {
-                    String string = jSONObject7.getString("data");
-                    optBoolean = jSONObject7.optBoolean("wallet");
                     jSONObject = null;
-                    str = string;
+                    string = jSONObject7.getString("data");
+                    optBoolean = jSONObject7.optBoolean("wallet");
                 }
-                l3d l3dVar = zVar.d;
+                b3d b3dVar = zVar.d;
                 if (i == 19) {
-                    d = l3dVar.e(jSONObject.toString(), zVar.L);
+                    d = b3dVar.e(jSONObject.toString(), zVar.L);
                 } else {
-                    d = l3dVar.d(str, optBoolean, zVar.L);
+                    d = b3dVar.d(string, optBoolean, zVar.L);
                 }
                 if (!d) {
                     long j2 = zVar.v;
@@ -762,7 +765,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                     }
                     return;
                 }
-                zVar.a.post(new jl2(zVar, i, j, jSONObject, str, optBoolean));
+                zVar.a.post(new ync(zVar, i, j, jSONObject, string, optBoolean));
             }
         } catch (Exception unused) {
         }
@@ -782,7 +785,7 @@ public final class WidgetSandboxBackend implements a4d, d3d {
                 atomicBoolean.set(z);
                 zVar.x = f;
                 if (zVar.y.compareAndSet(false, true)) {
-                    zVar.a.post(new f4d(zVar, (byte) 5));
+                    zVar.a.post(new u3d(zVar, (byte) 5));
                 }
             }
             if ((i & 4) != 0) {

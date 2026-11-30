@@ -1,32 +1,18 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bi5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fi5 b;
+import java.util.List;
+public final class bi5 extends ci5 {
+    public final String x;
+    public final op5 y;
 
-    public bi5(fi5 fi5Var, byte b) {
-        this.a = b;
-        this.b = fi5Var;
+    public bi5(String str, bi5 bi5Var, String str2, long j, int i, long j2, rr3 rr3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, bi5Var, j, i, j2, rr3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = op5.q(list);
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fi5 fi5Var = this.b;
-        switch (b) {
-            case 0:
-                fi5Var.d = null;
-                na5 na5Var = new na5(this, (byte) 11);
-                fi5Var.e = na5Var;
-                hm.d3(na5Var, fi5Var.w);
-                return;
-            default:
-                fi5Var.setVisibility(4);
-                fi5Var.c = null;
-                fi5Var.d = null;
-                return;
-        }
+    public bi5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, rb9.e);
+        mp5 mp5Var = op5.b;
     }
 }

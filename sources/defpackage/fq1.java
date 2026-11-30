@@ -1,45 +1,63 @@
 package defpackage;
+public final class fq1 extends m01 {
+    public final byte d;
+    public final int e;
+    public final ec2 f;
+    public final cv1 g;
 
-import android.view.View;
-public final class fq1 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final um b;
-
-    public fq1(um umVar, byte b) {
-        this.a = b;
-        this.b = umVar;
+    public fq1(cv1 cv1Var, int i, ec2 ec2Var, byte b) {
+        this.d = b;
+        this.g = cv1Var;
+        this.e = i;
+        this.f = ec2Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        um umVar = this.b;
-        switch (b) {
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd(this, this.e, (byte) 16), 240L);
+                    return;
+                }
                 return;
             case 1:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd(this, this.e, (byte) 18), 240L);
+                    return;
+                }
                 return;
             default:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd(this, this.e, (byte) 19), 240L);
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        um umVar = this.b;
+    public final void d() {
+        byte b = this.d;
+        ec2 ec2Var = this.f;
+        int i = this.e;
+        cv1 cv1Var = this.g;
         switch (b) {
             case 0:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 6;
+                ec2Var.invalidate();
                 return;
             case 1:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 5;
+                cv1Var.pc = null;
+                ec2Var.invalidate();
                 return;
             default:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 7;
+                ec2Var.invalidate();
                 return;
         }
     }

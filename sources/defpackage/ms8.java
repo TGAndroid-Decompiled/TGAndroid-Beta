@@ -1,36 +1,31 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
-public final class ms8 implements Runnable {
+public final class ms8 extends Paint {
     public final byte a;
-    public final TLRPC.User b;
+    public final Object b;
 
-    public ms8(TLRPC.User user, byte b) {
+    public ms8(Object obj, byte b) {
+        super(1);
         this.a = b;
-        this.b = user;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void setAlpha(int i) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.e7;
-                hm.g("@" + nec.p(user));
-                return;
-            case 1:
-                mo8.h1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                mo8.h1(new ArrayList(Arrays.asList(user)));
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
                 return;
             default:
-                mo8.h1(new ArrayList(Arrays.asList(user)));
+                super.setAlpha(i);
+                vq9 vq9Var = (vq9) obj;
+                vq9Var.a.setAlpha(Math.round(i * 0.2f));
+                vq9Var.invalidate();
                 return;
         }
     }

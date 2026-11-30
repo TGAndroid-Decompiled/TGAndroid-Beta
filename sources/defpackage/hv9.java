@@ -1,90 +1,968 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-public class hv9 implements Iterable {
-    public ev9 a;
-    public ev9 b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.io.EOFException;
+public class hv9 implements o4c {
+    public boolean C;
+    public ip4 D;
+    public ip4 E;
+    public long F;
+    public boolean H;
+    public long I;
+    public boolean J;
+    public final dv9 a;
+    public final zr3 d;
+    public final wr3 e;
+    public gv9 f;
+    public ip4 g;
+    public tr3 h;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public boolean z;
+    public final ud1 b = new Object();
+    public int i = 1000;
+    public long[] j = new long[1000];
+    public long[] k = new long[1000];
+    public long[] n = new long[1000];
+    public int[] m = new int[1000];
+    public int[] l = new int[1000];
+    public n4c[] o = new n4c[1000];
+    public final kp c = new kp(new eu9((byte) 4));
+    public long t = Long.MIN_VALUE;
+    public long v = Long.MIN_VALUE;
+    public long w = Long.MIN_VALUE;
+    public boolean B = true;
+    public boolean A = true;
+    public boolean G = true;
+    public long u = Long.MIN_VALUE;
+    public int x = -1;
+    public int y = -1;
 
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv9.equals(java.lang.Object):boolean");
+    public hv9(vy6 vy6Var, zr3 zr3Var, wr3 wr3Var) {
+        this.d = zr3Var;
+        this.e = wr3Var;
+        this.a = new dv9(vy6Var);
     }
 
-    public ev9 h(Object obj) {
-        ev9 ev9Var = this.a;
-        while (ev9Var != null && !ev9Var.a.equals(obj)) {
-            ev9Var = ev9Var.c;
+    public final synchronized boolean A(boolean z) {
+        boolean z2;
+        ip4 ip4Var;
+        boolean z3;
+        int v = v();
+        int i = this.x;
+        boolean z4 = true;
+        if (i != -1 && v >= i) {
+            return true;
         }
-        return ev9Var;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            dv9 dv9Var = (dv9) it;
-            if (dv9Var.hasNext()) {
-                i += ((Map.Entry) dv9Var.next()).hashCode();
+        if (this.s != this.p) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            if (i == -1 && this.y != -1 && v() >= this.y) {
+                z3 = true;
             } else {
-                return i;
+                z3 = false;
+            }
+            if (!z3) {
+                if (((fv9) this.c.l(v)).a != this.g) {
+                    return true;
+                }
+                return B(w(this.s));
+            }
+        }
+        if (!z && !this.z && ((ip4Var = this.E) == null || ip4Var == this.g)) {
+            z4 = false;
+        }
+        return z4;
+    }
+
+    public final boolean B(int i) {
+        tr3 tr3Var = this.h;
+        if (tr3Var != null && tr3Var.e() != 4) {
+            if ((this.m[i] & 1073741824) != 0 || !this.h.b()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void C() {
+        tr3 tr3Var = this.h;
+        if (tr3Var != null && tr3Var.e() == 1) {
+            sr3 g = this.h.g();
+            g.getClass();
+            throw g;
+        }
+    }
+
+    public final void D(ip4 ip4Var, vn4 vn4Var) {
+        rr3 rr3Var;
+        boolean z;
+        ip4 ip4Var2;
+        ip4 ip4Var3 = this.g;
+        if (ip4Var3 == null) {
+            z = true;
+            rr3Var = null;
+        } else {
+            rr3Var = ip4Var3.x;
+            z = false;
+        }
+        this.g = ip4Var;
+        rr3 rr3Var2 = ip4Var.x;
+        zr3 zr3Var = this.d;
+        if (zr3Var != null) {
+            int x = zr3Var.x(ip4Var);
+            hp4 a = ip4Var.a();
+            a.W = x;
+            ip4Var2 = new ip4(a);
+        } else {
+            ip4Var2 = ip4Var;
+        }
+        vn4Var.c = ip4Var2;
+        vn4Var.b = this.h;
+        if (zr3Var != null) {
+            if (z || !Objects.equals(rr3Var, rr3Var2)) {
+                tr3 tr3Var = this.h;
+                wr3 wr3Var = this.e;
+                tr3 c = zr3Var.c(wr3Var, ip4Var);
+                this.h = c;
+                vn4Var.b = c;
+                if (tr3Var != null) {
+                    tr3Var.c(wr3Var);
+                }
             }
         }
     }
 
-    public Object i(Object obj) {
-        ev9 h = h(obj);
-        if (h == null) {
-            return null;
+    public final synchronized long E() {
+        boolean z;
+        long j;
+        int w = w(this.s);
+        if (this.s != this.p) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            for (gv9 gv9Var : weakHashMap.keySet()) {
-                gv9Var.a(h);
+        if (z) {
+            j = this.j[w];
+        } else {
+            j = this.F;
+        }
+        return j;
+    }
+
+    public final int F(vn4 vn4Var, ba3 ba3Var, int i, boolean z) {
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        int i2;
+        boolean z5;
+        boolean z6 = false;
+        if ((i & 2) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        ud1 ud1Var = this.b;
+        synchronized (this) {
+            ba3Var.d = false;
+            int v = v();
+            int i3 = this.x;
+            if (i3 != -1 && v >= i3) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (this.s != this.p) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            i2 = -5;
+            if (z4) {
+                if (i3 == -1 && this.y != -1 && v() >= this.y) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                if (!z5 && !z3) {
+                    ip4 ip4Var = ((fv9) this.c.l(v)).a;
+                    if (!z2 && ip4Var == this.g) {
+                        int w = w(this.s);
+                        if (!B(w)) {
+                            ba3Var.d = true;
+                            i2 = -3;
+                        } else {
+                            ba3Var.setFlags(this.m[w]);
+                            if (this.s == this.p - 1 && (z || this.z)) {
+                                ba3Var.addFlag(536870912);
+                            }
+                            ba3Var.e = this.n[w];
+                            ud1Var.a = this.l[w];
+                            ud1Var.b = this.k[w];
+                            ud1Var.c = this.o[w];
+                            i2 = -4;
+                        }
+                    } else {
+                        D(ip4Var, vn4Var);
+                    }
+                }
+            }
+            if (!z && !this.z && !z3) {
+                ip4 ip4Var2 = this.E;
+                if (ip4Var2 == null || (!z2 && ip4Var2 == this.g)) {
+                    i2 = -3;
+                } else {
+                    D(ip4Var2, vn4Var);
+                }
+            } else {
+                ba3Var.setFlags(4);
+                ba3Var.e = Long.MIN_VALUE;
+                i2 = -4;
             }
         }
-        ev9 ev9Var = h.d;
-        ev9 ev9Var2 = h.c;
-        if (ev9Var != null) {
-            ev9Var.c = ev9Var2;
-        } else {
-            this.a = ev9Var2;
+        if (i2 == -4 && !ba3Var.isEndOfStream()) {
+            if ((i & 1) != 0) {
+                z6 = true;
+            }
+            if ((i & 4) == 0) {
+                dv9 dv9Var = this.a;
+                ud1 ud1Var2 = this.b;
+                if (z6) {
+                    dv9.f(dv9Var.e, ba3Var, ud1Var2, dv9Var.c);
+                } else {
+                    dv9Var.e = dv9.f(dv9Var.e, ba3Var, ud1Var2, dv9Var.c);
+                }
+            }
+            if (!z6) {
+                this.s++;
+            }
         }
-        ev9 ev9Var3 = h.c;
-        if (ev9Var3 != null) {
-            ev9Var3.d = ev9Var;
-        } else {
-            this.b = ev9Var;
+        return i2;
+    }
+
+    public final void G(boolean z) {
+        boolean z2;
+        dv9 dv9Var = this.a;
+        uy0 uy0Var = dv9Var.d;
+        if (((mj) uy0Var.c) != null) {
+            vy6 vy6Var = dv9Var.a;
+            synchronized (vy6Var) {
+                ((nc3) vy6Var.d).c.z(uy0Var);
+                uy0 uy0Var2 = uy0Var;
+                while (uy0Var2 != null) {
+                    mj mjVar = (mj) uy0Var2.c;
+                    mjVar.getClass();
+                    vy6Var.h0(mjVar);
+                    uy0Var2 = (uy0) uy0Var2.d;
+                    if (uy0Var2 == null || ((mj) uy0Var2.c) == null) {
+                        uy0Var2 = null;
+                    }
+                }
+            }
+            uy0Var.c = null;
+            uy0Var.d = null;
         }
-        h.c = null;
-        h.d = null;
-        return h.b;
+        uy0 uy0Var3 = dv9Var.d;
+        int i = dv9Var.b;
+        if (((mj) uy0Var3.c) == null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        yye.p(z2);
+        uy0Var3.a = 0L;
+        uy0Var3.b = i;
+        uy0 uy0Var4 = dv9Var.d;
+        dv9Var.e = uy0Var4;
+        dv9Var.f = uy0Var4;
+        dv9Var.g = 0L;
+        dv9Var.a.y0();
+        this.p = 0;
+        this.q = 0;
+        this.r = 0;
+        this.s = 0;
+        this.x = -1;
+        this.y = -1;
+        this.A = true;
+        this.t = Long.MIN_VALUE;
+        this.v = Long.MIN_VALUE;
+        this.w = Long.MIN_VALUE;
+        this.z = false;
+        kp kpVar = this.c;
+        SparseArray sparseArray = (SparseArray) kpVar.c;
+        for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+            ((eu9) kpVar.d).accept(sparseArray.valueAt(i2));
+        }
+        kpVar.b = -1;
+        sparseArray.clear();
+        if (z) {
+            this.D = null;
+            this.E = null;
+            this.B = true;
+            this.G = true;
+        }
+    }
+
+    public final synchronized void H() {
+        this.s = 0;
+        dv9 dv9Var = this.a;
+        dv9Var.e = dv9Var.d;
+    }
+
+    public final synchronized boolean I(int i) {
+        H();
+        int i2 = this.q;
+        if (i < i2 || i > this.p + i2) {
+            return false;
+        }
+        int i3 = this.x;
+        if (i3 != -1 && i >= i3) {
+            return false;
+        }
+        int i4 = this.y;
+        if (i4 != -1 && i >= i4) {
+            return false;
+        }
+        this.t = Long.MIN_VALUE;
+        this.s = i - i2;
+        return true;
+    }
+
+    public final synchronized boolean J(long j, boolean z) {
+        hv9 hv9Var;
+        Throwable th;
+        int w;
+        long j2;
+        boolean z2;
+        hv9 hv9Var2;
+        long j3;
+        int p;
+        try {
+            try {
+                H();
+                w = w(this.s);
+                long j4 = this.u;
+                int i = (j4 > Long.MIN_VALUE ? 1 : (j4 == Long.MIN_VALUE ? 0 : -1));
+                j2 = this.w;
+                if (i != 0) {
+                    try {
+                        j2 = Math.min(j2, j4);
+                    } catch (Throwable th2) {
+                        th = th2;
+                        hv9Var = this;
+                        throw th;
+                    }
+                }
+            } catch (Throwable th3) {
+                th = th3;
+                th = th;
+                throw th;
+            }
+            try {
+                int i2 = this.s;
+                int i3 = this.p;
+                if (i2 != i3) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z2 && j >= this.n[w] && (j <= j2 || z)) {
+                    if (this.G) {
+                        int i4 = i3 - i2;
+                        int i5 = 0;
+                        while (true) {
+                            if (i5 < i4) {
+                                if (this.n[w] >= j) {
+                                    i4 = i5;
+                                    break;
+                                }
+                                w++;
+                                if (w == this.i) {
+                                    w = 0;
+                                }
+                                i5++;
+                            } else if (!z) {
+                                i4 = -1;
+                            }
+                        }
+                        int i6 = i4;
+                        hv9Var2 = this;
+                        p = i6;
+                        j3 = j;
+                    } else {
+                        int i7 = i3 - i2;
+                        hv9Var2 = this;
+                        j3 = j;
+                        p = hv9Var2.p(w, i7, j3, true);
+                    }
+                    if (p == -1) {
+                        return false;
+                    }
+                    hv9Var2.t = j3;
+                    hv9Var2.s += p;
+                    return true;
+                }
+            } catch (Throwable th4) {
+                hv9Var = this;
+                th = th4;
+                throw th;
+            }
+        } catch (Throwable th5) {
+            th = th5;
+            hv9Var = this;
+            th = th;
+            throw th;
+        }
+        return false;
+    }
+
+    public final synchronized void K(long j) {
+        if (j == this.u) {
+            return;
+        }
+        this.u = j;
+        this.x = -1;
+        this.y = -1;
+        if (j != Long.MIN_VALUE && j <= this.w) {
+            for (int i = 0; i < this.p; i++) {
+                int w = w(i);
+                M(this.q + i, this.m[w], this.n[w]);
+                if (this.x != -1) {
+                    break;
+                }
+            }
+        }
+    }
+
+    public final synchronized void L(int i) {
+        boolean z;
+        if (i >= 0) {
+            if (this.s + i <= this.p) {
+                z = true;
+                yye.f(z);
+                this.s += i;
+            }
+        }
+        z = false;
+        yye.f(z);
+        this.s += i;
+    }
+
+    public final void M(int i, int i2, long j) {
+        boolean z;
+        long j2 = this.u;
+        if (j2 != Long.MIN_VALUE && this.x == -1) {
+            if (j < j2) {
+                this.y = -1;
+                return;
+            }
+            int i3 = this.y;
+            if (i3 == -1) {
+                this.y = i;
+                i3 = i;
+            }
+            int i4 = (i - i3) + 1;
+            boolean z2 = false;
+            if ((i2 & 1) != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((i2 & 536870912) != 0) {
+                z2 = true;
+            }
+            ip4 ip4Var = this.E;
+            if (i4 < ((ip4Var == null || (r6 = ip4Var.v) == -1) ? 16 : 16) + 1 && !z && !z2) {
+                return;
+            }
+            this.x = i3;
+            this.y = -1;
+        }
     }
 
     @Override
-    public final Iterator iterator() {
-        dv9 dv9Var = new dv9(this.a, this.b, (byte) 0);
-        this.c.put(dv9Var, Boolean.FALSE);
-        return dv9Var;
+    public final void a(long r13, int r15, int r16, int r17, defpackage.n4c r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv9.a(long, int, int, int, n4c):void");
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            dv9 dv9Var = (dv9) it;
-            if (dv9Var.hasNext()) {
-                sb.append(((Map.Entry) dv9Var.next()).toString());
-                if (dv9Var.hasNext()) {
-                    sb.append(", ");
-                }
-            } else {
-                sb.append("]");
-                return sb.toString();
+    @Override
+    public final void b(b08 b08Var, int i, int i2) {
+        while (i > 0) {
+            dv9 dv9Var = this.a;
+            int c = dv9Var.c(i);
+            uy0 uy0Var = dv9Var.f;
+            mj mjVar = (mj) uy0Var.c;
+            b08Var.k(((int) (dv9Var.g - uy0Var.a)) + mjVar.b, c, mjVar.a);
+            i -= c;
+            long j = dv9Var.g + c;
+            dv9Var.g = j;
+            uy0 uy0Var2 = dv9Var.f;
+            if (j == uy0Var2.b) {
+                dv9Var.f = (uy0) uy0Var2.d;
             }
         }
+    }
+
+    @Override
+    public final int c(i73 i73Var, int i, boolean z) {
+        dv9 dv9Var = this.a;
+        int c = dv9Var.c(i);
+        uy0 uy0Var = dv9Var.f;
+        mj mjVar = (mj) uy0Var.c;
+        int read = i73Var.read(mjVar.a, ((int) (dv9Var.g - uy0Var.a)) + mjVar.b, c);
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
+        }
+        long j = dv9Var.g + read;
+        dv9Var.g = j;
+        uy0 uy0Var2 = dv9Var.f;
+        if (j == uy0Var2.b) {
+            dv9Var.f = (uy0) uy0Var2.d;
+        }
+        return read;
+    }
+
+    @Override
+    public final void e(int i, b08 b08Var) {
+        mqb.b(this, b08Var, i);
+    }
+
+    @Override
+    public final int f(i73 i73Var, int i, boolean z) {
+        return c(i73Var, i, z);
+    }
+
+    @Override
+    public final void g(ip4 ip4Var) {
+        boolean z;
+        String str;
+        boolean z2;
+        ip4 q = q(ip4Var);
+        boolean z3 = false;
+        this.C = false;
+        this.D = ip4Var;
+        synchronized (this) {
+            this.B = false;
+            if (!Objects.equals(q, this.E)) {
+                if (((SparseArray) this.c.c).size() == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (!z) {
+                    SparseArray sparseArray = (SparseArray) this.c.c;
+                    if (((fv9) sparseArray.valueAt(sparseArray.size() - 1)).a.equals(q)) {
+                        SparseArray sparseArray2 = (SparseArray) this.c.c;
+                        q = ((fv9) sparseArray2.valueAt(sparseArray2.size() - 1)).a;
+                        this.E = q;
+                        boolean z4 = this.G;
+                        str = q.t;
+                        String str2 = q.l;
+                        if (lh7.h(str) != 1 && lh7.a(str, str2)) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        this.G = z4 & z2;
+                        this.H = false;
+                        z3 = true;
+                    }
+                }
+                this.E = q;
+                boolean z42 = this.G;
+                str = q.t;
+                String str22 = q.l;
+                if (lh7.h(str) != 1) {
+                }
+                z2 = false;
+                this.G = z42 & z2;
+                this.H = false;
+                z3 = true;
+            }
+        }
+        gv9 gv9Var = this.f;
+        if (gv9Var != null && z3) {
+            gv9Var.a();
+        }
+    }
+
+    public final synchronized void h(long r9, int r11, long r12, int r14, defpackage.n4c r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv9.h(long, int, long, int, n4c):void");
+    }
+
+    public final int i(long j) {
+        int i = this.p;
+        int w = w(i - 1);
+        while (i > this.s && this.n[w] >= j) {
+            i--;
+            w--;
+            if (w == -1) {
+                w = this.i - 1;
+            }
+        }
+        return i;
+    }
+
+    public final long j(int i) {
+        int i2;
+        this.v = Math.max(this.v, u(i));
+        this.p -= i;
+        int i3 = this.q + i;
+        this.q = i3;
+        int i4 = this.r + i;
+        this.r = i4;
+        int i5 = this.i;
+        if (i4 >= i5) {
+            this.r = i4 - i5;
+        }
+        int i6 = this.s - i;
+        this.s = i6;
+        int i7 = 0;
+        if (i6 < 0) {
+            this.s = 0;
+        }
+        kp kpVar = this.c;
+        SparseArray sparseArray = (SparseArray) kpVar.c;
+        while (i7 < sparseArray.size() - 1) {
+            int i8 = i7 + 1;
+            if (i3 < sparseArray.keyAt(i8)) {
+                break;
+            }
+            ((eu9) kpVar.d).accept(sparseArray.valueAt(i7));
+            sparseArray.removeAt(i7);
+            int i9 = kpVar.b;
+            if (i9 > 0) {
+                kpVar.b = i9 - 1;
+            }
+            i7 = i8;
+        }
+        if (this.p == 0) {
+            int i10 = this.r;
+            if (i10 == 0) {
+                i10 = this.i;
+            }
+            return this.k[i10 - 1] + this.l[i2];
+        }
+        return this.k[this.r];
+    }
+
+    public final void k(long j, boolean z) {
+        Throwable th;
+        hv9 hv9Var;
+        long j2;
+        dv9 dv9Var = this.a;
+        synchronized (this) {
+            try {
+                try {
+                    int i = this.p;
+                    j2 = -1;
+                    if (i != 0) {
+                        long[] jArr = this.n;
+                        int i2 = this.r;
+                        if (j >= jArr[i2]) {
+                            if (z) {
+                                try {
+                                    int i3 = this.s;
+                                    if (i3 != i) {
+                                        i = i3 + 1;
+                                    }
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    hv9Var = this;
+                                    throw th;
+                                }
+                            }
+                            int p = p(i2, i, j, false);
+                            if (p != -1) {
+                                j2 = j(p);
+                            }
+                        }
+                    }
+                } catch (Throwable th3) {
+                    th = th3;
+                    hv9Var = this;
+                    th = th;
+                    throw th;
+                }
+            } catch (Throwable th4) {
+                th = th4;
+            }
+        }
+        dv9Var.b(j2);
+    }
+
+    public final void l() {
+        long j;
+        dv9 dv9Var = this.a;
+        synchronized (this) {
+            int i = this.p;
+            if (i == 0) {
+                j = -1;
+            } else {
+                j = j(i);
+            }
+        }
+        dv9Var.b(j);
+    }
+
+    public final void m(long j) {
+        boolean z;
+        if (this.p == 0) {
+            return;
+        }
+        if (j > t()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.f(z);
+        o(this.q + i(j));
+    }
+
+    public final long n(int i) {
+        boolean z;
+        int w;
+        int z2 = z() - i;
+        boolean z3 = false;
+        if (z2 >= 0 && z2 <= this.p - this.s) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.f(z);
+        int i2 = this.p - z2;
+        this.p = i2;
+        this.w = Math.max(this.v, u(i2));
+        if (z2 == 0 && this.z) {
+            z3 = true;
+        }
+        this.z = z3;
+        int i3 = this.x;
+        int i4 = -1;
+        if (i3 != -1 && i < i3) {
+            this.x = -1;
+        }
+        int i5 = this.y;
+        if (i5 != -1 && i < i5) {
+            this.y = -1;
+        }
+        kp kpVar = this.c;
+        SparseArray sparseArray = (SparseArray) kpVar.c;
+        for (int size = sparseArray.size() - 1; size >= 0 && i < sparseArray.keyAt(size); size--) {
+            ((eu9) kpVar.d).accept(sparseArray.valueAt(size));
+            sparseArray.removeAt(size);
+        }
+        if (sparseArray.size() > 0) {
+            i4 = Math.min(kpVar.b, sparseArray.size() - 1);
+        }
+        kpVar.b = i4;
+        int i6 = this.p;
+        if (i6 != 0) {
+            return this.k[w(i6 - 1)] + this.l[w];
+        }
+        return 0L;
+    }
+
+    public final void o(int i) {
+        boolean z;
+        uy0 uy0Var;
+        dv9 dv9Var = this.a;
+        long n = n(i);
+        int i2 = dv9Var.b;
+        if (n <= dv9Var.g) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.f(z);
+        dv9Var.g = n;
+        if (n != 0) {
+            uy0 uy0Var2 = dv9Var.d;
+            if (n != uy0Var2.a) {
+                while (true) {
+                    int i3 = (dv9Var.g > uy0Var2.b ? 1 : (dv9Var.g == uy0Var2.b ? 0 : -1));
+                    uy0Var = (uy0) uy0Var2.d;
+                    if (i3 <= 0) {
+                        break;
+                    }
+                    uy0Var2 = uy0Var;
+                }
+                uy0Var.getClass();
+                if (((mj) uy0Var.c) != null) {
+                    vy6 vy6Var = dv9Var.a;
+                    synchronized (vy6Var) {
+                        ((nc3) vy6Var.d).c.z(uy0Var);
+                        uy0 uy0Var3 = uy0Var;
+                        while (uy0Var3 != null) {
+                            mj mjVar = (mj) uy0Var3.c;
+                            mjVar.getClass();
+                            vy6Var.h0(mjVar);
+                            uy0Var3 = (uy0) uy0Var3.d;
+                            if (uy0Var3 == null || ((mj) uy0Var3.c) == null) {
+                                uy0Var3 = null;
+                            }
+                        }
+                    }
+                    uy0Var.c = null;
+                    uy0Var.d = null;
+                }
+                uy0 uy0Var4 = new uy0(uy0Var2.b, i2);
+                uy0Var2.d = uy0Var4;
+                if (dv9Var.g == uy0Var2.b) {
+                    uy0Var2 = uy0Var4;
+                }
+                dv9Var.f = uy0Var2;
+                if (dv9Var.e == uy0Var) {
+                    dv9Var.e = uy0Var4;
+                    return;
+                }
+                return;
+            }
+        }
+        dv9Var.a(dv9Var.d);
+        uy0 uy0Var5 = new uy0(dv9Var.g, i2);
+        dv9Var.d = uy0Var5;
+        dv9Var.e = uy0Var5;
+        dv9Var.f = uy0Var5;
+    }
+
+    public final int p(int i, int i2, long j, boolean z) {
+        int i3 = -1;
+        for (int i4 = 0; i4 < i2; i4++) {
+            int i5 = (this.n[i] > j ? 1 : (this.n[i] == j ? 0 : -1));
+            if (i5 > 0) {
+                break;
+            }
+            if (!z || (this.m[i] & 1) != 0) {
+                if (i5 == 0) {
+                    return i4;
+                }
+                i3 = i4;
+            }
+            i++;
+            if (i == this.i) {
+                i = 0;
+            }
+        }
+        return i3;
+    }
+
+    public ip4 q(ip4 ip4Var) {
+        if (this.I != 0 && ip4Var.y != Long.MAX_VALUE) {
+            hp4 a = ip4Var.a();
+            a.x = ip4Var.y + this.I;
+            return new ip4(a);
+        }
+        return ip4Var;
+    }
+
+    public final synchronized long r() {
+        long j;
+        if (this.p == 0) {
+            j = Long.MIN_VALUE;
+        } else {
+            j = this.n[this.r];
+        }
+        return j;
+    }
+
+    public final synchronized long s() {
+        return this.w;
+    }
+
+    public final synchronized long t() {
+        return Math.max(this.v, u(this.s));
+    }
+
+    public final long u(int i) {
+        long j = Long.MIN_VALUE;
+        if (i == 0) {
+            return Long.MIN_VALUE;
+        }
+        int w = w(i - 1);
+        for (int i2 = 0; i2 < i; i2++) {
+            j = Math.max(j, this.n[w]);
+            if ((this.m[w] & 1) != 0) {
+                return j;
+            }
+            w--;
+            if (w == -1) {
+                w = this.i - 1;
+            }
+        }
+        return j;
+    }
+
+    public final int v() {
+        return this.q + this.s;
+    }
+
+    public final int w(int i) {
+        int i2 = this.r + i;
+        int i3 = this.i;
+        if (i2 < i3) {
+            return i2;
+        }
+        return i2 - i3;
+    }
+
+    public final synchronized int x(long j, boolean z) {
+        boolean z2;
+        try {
+            try {
+                int w = w(this.s);
+                int i = this.s;
+                int i2 = this.p;
+                if (i != i2) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (!z2 || j < this.n[w]) {
+                    return 0;
+                }
+                if (j > this.w && z) {
+                    return i2 - i;
+                }
+                int p = p(w, i2 - i, j, true);
+                if (p == -1) {
+                    return 0;
+                }
+                return p;
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+        }
+    }
+
+    public final synchronized ip4 y() {
+        ip4 ip4Var;
+        if (this.B) {
+            ip4Var = null;
+        } else {
+            ip4Var = this.E;
+        }
+        return ip4Var;
+    }
+
+    public final int z() {
+        return this.q + this.p;
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

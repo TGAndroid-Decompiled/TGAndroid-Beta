@@ -1,50 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class upc extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class upc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wpc b;
 
-    public upc(Context context, String str) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(hm.L(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(hm.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
+    public upc(wpc wpcVar, byte b) {
+        this.a = b;
+        this.b = wpcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wpc wpcVar = this.b;
+        switch (b) {
+            case 0:
+                wpcVar.r = 0;
+                wpcVar.invalidate();
+                return;
+            default:
+                wpcVar.s = 0;
+                wpcVar.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.c(new boc(this, (byte) 8));
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

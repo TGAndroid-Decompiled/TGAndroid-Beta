@@ -1,10 +1,7 @@
 package defpackage;
-public interface r17 {
-    r17 a();
 
-    r17 b();
-
-    r17 c(dmf dmfVar);
-
-    sh0 d(dv6 dv6Var);
+import android.content.BroadcastReceiver;
+public abstract class r17 extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

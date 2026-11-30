@@ -1,35 +1,35 @@
 package defpackage;
-public enum syb extends szb {
+public enum syb extends izb {
     public syb() {
-        super("CommentEndDash", 47);
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        swb swbVar = cxbVar.n;
-        char d = il1Var.d();
-        ryb rybVar = szb.k0;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        jwb jwbVar = swbVar.m;
+        char d = kk1Var.d();
         if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = swbVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    cxbVar.c = rybVar;
+            if (d != '\"') {
+                dxb dxbVar = izb.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        jwbVar.f.append(d);
+                        return;
+                    }
+                    swbVar.l(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
-                cxbVar.l(this);
-                cxbVar.i();
-                cxbVar.c = szb.a;
+                swbVar.m(this);
+                swbVar.j();
+                swbVar.c = dxbVar;
                 return;
             }
-            cxbVar.c = szb.m0;
+            swbVar.c = izb.w0;
             return;
         }
-        cxbVar.m(this);
-        StringBuilder sb2 = swbVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        cxbVar.c = rybVar;
+        swbVar.m(this);
+        jwbVar.f.append((char) 65533);
     }
 }

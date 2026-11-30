@@ -1,90 +1,71 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.provider.Settings;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
-public final class r75 implements Runnable {
-    public final byte a;
-    public final db5 b;
+public final class r75 extends m49 {
+    public final ha5 r;
 
-    public r75(db5 db5Var, byte b) {
-        this.a = b;
-        this.b = db5Var;
+    public r75(ha5 ha5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.r = ha5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        db5 db5Var = this.b;
-        switch (b) {
-            case 0:
-                if (!db5Var.j1()) {
-                    LaunchActivity launchActivity = db5Var.b2;
-                    Typeface typeface = hm.a;
-                    if (Settings.canDrawOverlays(launchActivity)) {
-                        mc5.g0 = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                db5Var.P0();
-                return;
-            case 2:
-                if (db5Var.T2 != null && db5Var.K3 && VoIPService.getSharedInstance() != null) {
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        ha5 ha5Var = this.r;
+        byte b = ha5Var.z3;
+        if (b != 0 && b != 1) {
+            z = false;
+        } else {
+            z = true;
+        }
+        accessibilityNodeInfo.setEnabled(z);
+        if (ha5Var.z3 == 1) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, sc6.M0(2131742937, null)));
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ha5 ha5Var = this.r;
+        w65 w65Var = ha5Var.q4;
+        ArrayList arrayList = ha5Var.S3;
+        if (motionEvent.getAction() == 0 && ha5Var.z3 == 0 && ha5Var.T2 != null) {
+            gl.e3(w65Var, 300L);
+            ha5Var.K3 = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (ha5Var.K3) {
+                gl.r(w65Var);
+                ha5Var.K3 = false;
+            } else if (ha5Var.L3) {
+                gl.r(ha5Var.p4);
+                ha5Var.I1(0, true);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
                     try {
-                        db5Var.v1.performHapticFeedback(3, 2);
+                        ha5Var.v1.performHapticFeedback(3, 2);
                     } catch (Exception unused) {
                     }
-                    db5Var.I1(1, true);
-                    hm.d3(db5Var.p4, 80L);
-                    db5Var.K3 = false;
-                    db5Var.L3 = true;
-                    return;
                 }
-                return;
-            case 3:
-                int i = db5Var.M3;
-                if (i == 1 || i == 2 || i == 6 || i == 5) {
-                    db5Var.M1(true, false);
-                    return;
+                arrayList.clear();
+                arrayList.addAll(ha5Var.R3);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((hb5) arrayList.get(i)).j(true);
                 }
-                return;
-            case 4:
-                db5Var.P0();
-                db5Var.M0();
-                db5Var.L0();
-                db5Var.y1.setTranslationY((-db5Var.w3.d()) + db5Var.b.getPaddingBottom());
-                db5Var.z1.invalidate();
-                db5Var.Q0();
-                db5Var.b.invalidate();
-                return;
-            case 5:
-                db5Var.dismiss();
-                return;
-            case 6:
-                db5Var.J1();
-                hm.d3(db5Var.x3, 1000L);
-                return;
-            case 7:
-                da5 da5Var = db5Var.k2;
-                if (da5Var != null) {
-                    da5Var.show();
-                    return;
-                }
-                return;
-            case 8:
-                db5Var.m5 = null;
-                db5Var.E1(true);
-                return;
-            case 9:
-                db5Var.q1();
-                return;
-            default:
-                ye7.t1(db5Var.n1.a).j0(null);
-                return;
+                ha5Var.L3 = false;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

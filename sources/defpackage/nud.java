@@ -1,59 +1,60 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class nud implements yud {
-    public static final g46 b = new g46(nud.class, (byte) 3);
-    public final Object a;
+import java.util.Iterator;
+public final class nud extends aqd {
+    public final transient Object s;
 
     public nud(Object obj) {
-        this.a = obj;
+        super((byte) 4);
+        this.s = obj;
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", te4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
+    public final lpd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            rnd rndVar = lpd.n;
+            if (objArr[i] == null) {
+                m6d.h(ck9.k(i, "at index "));
+                return null;
             }
         }
-        w3d.j("Executor was null.");
+        return lpd.A(1, objArr);
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
     }
 
     @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public final int hashCode() {
+        return this.s.hashCode();
     }
 
     @Override
-    public final boolean isCancelled() {
-        return false;
+    public final Iterator iterator() {
+        return new urd(this.s);
     }
 
     @Override
-    public final boolean isDone() {
-        return true;
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
     }
 
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
     public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
+        return me4.y("[", this.s.toString(), "]");
     }
 
     @Override
-    public final Object get() {
-        return this.a;
+    public final mcc u() {
+        return new urd(this.s);
     }
 }

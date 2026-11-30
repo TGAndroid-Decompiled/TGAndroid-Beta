@@ -1,20 +1,17 @@
 package defpackage;
+public final class ane implements us7 {
+    public static final ane a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class ane {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        nu3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

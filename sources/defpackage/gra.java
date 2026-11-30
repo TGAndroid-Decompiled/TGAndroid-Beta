@@ -1,138 +1,67 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class gra implements Cloneable {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class gra implements View.OnClickListener {
+    public final byte a;
+    public final ira b;
 
-    public gra() {
-        int i;
-        int i2 = 4;
-        while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
+    public gra(ira iraVar, byte b) {
+        this.a = b;
+        this.b = iraVar;
     }
 
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
-        }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
-    }
-
-    public final gra clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        gra graVar = (gra) clone;
-        graVar.a = (int[]) this.a.clone();
-        graVar.b = (Object[]) this.b.clone();
-        return graVar;
-    }
-
-    public final void c(int i, Object obj) {
-        int a = wr3.a(this.c, i, this.a);
-        if (a >= 0) {
-            this.b[a] = obj;
-            return;
-        }
-        int i2 = ~a;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == fld.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ira iraVar = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.c0(!DictationAsr.y());
+                iraVar.e0();
                 return;
-            }
+            default:
+                Activity parentActivity = iraVar.getParentActivity();
+                kqb resourceProvider = iraVar.getResourceProvider();
+                int i = pqb.N6;
+                u1 u1Var = new u1((byte) 10, parentActivity, false);
+                u1Var.setOrientation(1);
+                u1Var.addView(new dra(i, resourceProvider, parentActivity), que.t(-1, 120, 1, 0, 16, 0, 10));
+                TextView textView = new TextView(parentActivity);
+                textView.setTextSize(1, 20.0f);
+                int i2 = pqb.j5;
+                textView.setTextColor(pqb.v0(i2, resourceProvider));
+                textView.setTypeface(gl.o());
+                textView.setGravity(1);
+                textView.setText(sc6.M0(2131744934, null));
+                u1Var.addView(textView, que.t(-1, -2, 1, 32, 0, 32, 9));
+                TextView textView2 = new TextView(parentActivity);
+                textView2.setTextSize(1, 14.0f);
+                textView2.setTextColor(pqb.v0(pqb.z6, resourceProvider));
+                textView2.setGravity(1);
+                textView2.setText(sc6.M0(2131744935, null));
+                u1Var.addView(textView2, que.t(-1, -2, 1, 32, 0, 32, 25));
+                int v0 = pqb.v0(i2, resourceProvider);
+                u1Var.addView(b2f.a(parentActivity, resourceProvider, 2131232770, v0, sc6.M0(2131744945, null), sc6.M0(2131744944, null)), que.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(b2f.a(parentActivity, resourceProvider, 2131232768, v0, sc6.M0(2131744941, null), sc6.M0(2131744940, null)), que.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(b2f.a(parentActivity, resourceProvider, 2131232769, v0, sc6.M0(2131744943, null), sc6.M0(2131744942, null)), que.t(-1, -2, 7, 32, 0, 32, 16));
+                d51 d51Var = new d51(resourceProvider, parentActivity, true);
+                d51Var.setRoundRadius(24);
+                d51Var.i(kxa.l2(sc6.M0(2131743535, null)), false, true);
+                d51Var.setOnClickListener(new g5(r1, (byte) 3));
+                u1Var.addView(d51Var, que.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+                FrameLayout frameLayout = new FrameLayout(parentActivity);
+                frameLayout.addView(u1Var, que.e(-1, -2, 1));
+                nx0 i3 = km8.i(parentActivity, false, 1, resourceProvider);
+                i3.O = frameLayout;
+                i3.U0 = (byte) 49;
+                i3.show();
+                nx0[] nx0VarArr = {i3};
+                i3.L(pqb.h5);
+                return;
         }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            tt.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            tt.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
-    }
-
-    public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
-            }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
     }
 }

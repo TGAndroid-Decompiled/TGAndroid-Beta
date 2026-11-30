@@ -1,3 +1,15 @@
 package defpackage;
-public final class wpe extends e7d implements g0f {
+public abstract class wpe {
+    public final byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
+    }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public final class zc4 {
-    public rc4 a;
+public interface zc4 {
+    void a();
+
+    String b();
 }

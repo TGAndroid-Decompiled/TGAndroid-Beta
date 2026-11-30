@@ -1,67 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ye4 implements RequestDelegate {
-    public final byte a;
-    public final nf4 b;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class ye4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public qoa b;
+    public qoa c;
+    public ImageView d;
+    public xe4 e;
+    public wb f;
+    public wb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
 
-    public ye4(nf4 nf4Var, byte b) {
-        this.a = b;
-        this.b = nf4Var;
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nf4 nf4Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nf4 nf4Var2 = nf4Var;
-                        switch (b2) {
-                            case 0:
-                                nf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ht2.v(null, 2131750675, d41.b0(nf4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                nf4Var2.g0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                nf4Var.getClass();
-                hm.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nf4 nf4Var2 = nf4Var;
-                        switch (b2) {
-                            case 0:
-                                nf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ht2.v(null, 2131750675, d41.b0(nf4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                nf4Var2.g0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(127.0f), 1073741824));
     }
 }

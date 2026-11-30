@@ -1,54 +1,207 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class jp extends qn5 {
-    public final String b;
-    public final String c;
-    public final short d;
-    public final byte[] e;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
+import android.util.AttributeSet;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+public class jp extends ImageButton {
+    public final ko a;
+    public final kp b;
+    public boolean c;
 
-    public jp(int i, String str, String str2, byte[] bArr) {
-        super("APIC");
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = bArr;
+    public jp(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        pvb.a(context);
+        this.c = false;
+        rtb.a(getContext(), this);
+        ko koVar = new ko(this);
+        this.a = koVar;
+        koVar.g(attributeSet, i);
+        kp kpVar = new kp(this);
+        this.b = kpVar;
+        kpVar.t(attributeSet, i);
     }
 
     @Override
-    public final void b(jv6 jv6Var) {
-        jv6Var.a(this.d, this.e);
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        ko koVar = this.a;
+        if (koVar != null) {
+            koVar.b();
+        }
+        kp kpVar = this.b;
+        if (kpVar != null) {
+            kpVar.b();
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && jp.class == obj.getClass()) {
-                jp jpVar = (jp) obj;
-                if (this.d == jpVar.d && this.b.equals(jpVar.b) && Objects.equals(this.c, jpVar.c) && Arrays.equals(this.e, jpVar.e)) {
-                    return true;
+    public ColorStateList getSupportBackgroundTintList() {
+        ko koVar = this.a;
+        if (koVar != null) {
+            return koVar.e();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        ko koVar = this.a;
+        if (koVar != null) {
+            return koVar.f();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportImageTintList() {
+        l34 l34Var;
+        kp kpVar = this.b;
+        if (kpVar == null || (l34Var = (l34) kpVar.d) == null) {
+            return null;
+        }
+        return (ColorStateList) l34Var.c;
+    }
+
+    public PorterDuff.Mode getSupportImageTintMode() {
+        l34 l34Var;
+        kp kpVar = this.b;
+        if (kpVar == null || (l34Var = (l34) kpVar.d) == null) {
+            return null;
+        }
+        return (PorterDuff.Mode) l34Var.d;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        if (!(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        ko koVar = this.a;
+        if (koVar != null) {
+            koVar.h();
+        }
+    }
+
+    @Override
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        ko koVar = this.a;
+        if (koVar != null) {
+            koVar.i(i);
+        }
+    }
+
+    @Override
+    public void setImageBitmap(Bitmap bitmap) {
+        super.setImageBitmap(bitmap);
+        kp kpVar = this.b;
+        if (kpVar != null) {
+            kpVar.b();
+        }
+    }
+
+    @Override
+    public void setImageDrawable(Drawable drawable) {
+        kp kpVar = this.b;
+        if (kpVar != null && drawable != null && !this.c) {
+            kpVar.b = drawable.getLevel();
+        }
+        super.setImageDrawable(drawable);
+        if (kpVar != null) {
+            kpVar.b();
+            if (!this.c) {
+                ImageView imageView = (ImageView) kpVar.c;
+                if (imageView.getDrawable() != null) {
+                    imageView.getDrawable().setLevel(kpVar.b);
                 }
-                return false;
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = ht2.j((527 + this.d) * 31, 31, this.b);
-        String str = this.c;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + ((j + i) * 31);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
+    public void setImageLevel(int i) {
+        super.setImageLevel(i);
+        this.c = true;
+    }
+
+    @Override
+    public void setImageResource(int i) {
+        kp kpVar = this.b;
+        ImageView imageView = (ImageView) kpVar.c;
+        if (i != 0) {
+            Drawable a = vtd.a(imageView.getContext(), i);
+            if (a != null) {
+                mr3.a(a);
+            }
+            imageView.setImageDrawable(a);
+        } else {
+            imageView.setImageDrawable(null);
+        }
+        kpVar.b();
+    }
+
+    @Override
+    public void setImageURI(Uri uri) {
+        super.setImageURI(uri);
+        kp kpVar = this.b;
+        if (kpVar != null) {
+            kpVar.b();
+        }
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        ko koVar = this.a;
+        if (koVar != null) {
+            koVar.m(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        ko koVar = this.a;
+        if (koVar != null) {
+            koVar.n(mode);
+        }
+    }
+
+    public void setSupportImageTintList(ColorStateList colorStateList) {
+        kp kpVar = this.b;
+        if (kpVar != null) {
+            l34 l34Var = (l34) kpVar.d;
+            l34 l34Var2 = l34Var;
+            if (l34Var == null) {
+                Object obj = new Object();
+                kpVar.d = obj;
+                l34Var2 = obj;
+            }
+            l34Var2.c = colorStateList;
+            l34Var2.b = true;
+            kpVar.b();
+        }
+    }
+
+    public void setSupportImageTintMode(PorterDuff.Mode mode) {
+        kp kpVar = this.b;
+        if (kpVar != null) {
+            l34 l34Var = (l34) kpVar.d;
+            l34 l34Var2 = l34Var;
+            if (l34Var == null) {
+                Object obj = new Object();
+                kpVar.d = obj;
+                l34Var2 = obj;
+            }
+            l34Var2.d = mode;
+            l34Var2.a = true;
+            kpVar.b();
+        }
     }
 }

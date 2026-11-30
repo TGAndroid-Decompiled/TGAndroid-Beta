@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class h implements rfc {
+public final class h implements gfc {
     public final byte a;
     public final b1 b;
 
@@ -21,14 +21,14 @@ public final class h implements rfc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.u2;
-                ei5 ei5Var = b1Var.y2;
-                if (ei5Var != null) {
-                    ei5Var.f(true);
+                jh5 jh5Var = b1Var.y2;
+                if (jh5Var != null) {
+                    jh5Var.f(true);
                 }
                 if (aiComposeTone instanceof u0) {
                     a1Var.d(aiComposeTone, true);
                     b1Var.Q2.O(true);
-                    hm.d3(new a(b1Var, (byte) 3), 150L);
+                    gl.e3(new a(b1Var, (byte) 3), 150L);
                     return;
                 } else if (aiComposeTone == null) {
                     ArrayList arrayList = b1Var.r2.b;
@@ -40,15 +40,15 @@ public final class h implements rfc {
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = aec.h(b1Var.a).p();
+                    boolean p = pdc.h(b1Var.a).p();
                     int i4 = b1Var.a;
                     if (p) {
-                        f = ye7.t1(i4).m4.e0.f();
+                        f = ce7.s1(i4).l4.e0.f();
                     } else {
-                        f = ye7.t1(i4).m4.d0.f();
+                        f = ce7.s1(i4).l4.d0.f();
                     }
                     if (i3 > f) {
-                        b1.s1(new d41(b1Var.D2, b1Var.J0), b1Var.a);
+                        b1.s1(new e31(b1Var.D2, b1Var.J0), b1Var.a);
                         return;
                     }
                     s0 s0Var = new s0(b1Var.getContext(), b1Var.J0);
@@ -64,11 +64,11 @@ public final class h implements rfc {
                     b1Var.Y1 = null;
                     b1Var.Z1 = null;
                     b1Var.Y2[1] = null;
-                    if (b1Var.i1() && gd.b(b1Var.a, b1Var.g2) != null) {
-                        gd.e(b1Var.a, b1Var.g2, null);
-                        ix1 ix1Var = b1Var.T2;
-                        if (ix1Var != null) {
-                            ix1Var.run();
+                    if (b1Var.i1() && ec.b(b1Var.a, b1Var.g2) != null) {
+                        ec.e(b1Var.a, b1Var.g2, null);
+                        iw1 iw1Var = b1Var.T2;
+                        if (iw1Var != null) {
+                            iw1Var.run();
                         }
                     }
                     b1Var.u1(true);
@@ -85,19 +85,19 @@ public final class h implements rfc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.r2.b.add(0, aiComposeTone2);
                 b1Var.w1();
-                new d41(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, nd6.a0(null, null, 2131754953, aiComposeTone2.title), nd6.M0(2131754954, null)).j();
+                new e31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, sc6.a0(null, null, 2131754953, aiComposeTone2.title), sc6.M0(2131754954, null)).j();
                 return;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    jd jdVar = b1Var.r2;
+                    ic icVar = b1Var.r2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = jdVar.b;
+                    ArrayList arrayList2 = icVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                jdVar.c();
+                                icVar.c();
                             } else {
                                 i++;
                             }
@@ -110,9 +110,9 @@ public final class h implements rfc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.t2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    ei5 ei5Var2 = b1Var.y2;
-                    if (ei5Var2 != null) {
-                        ei5Var2.f(true);
+                    jh5 jh5Var2 = b1Var.y2;
+                    if (jh5Var2 != null) {
+                        jh5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.m1();

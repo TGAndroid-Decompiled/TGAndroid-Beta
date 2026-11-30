@@ -1,20 +1,23 @@
 package defpackage;
-public final class ib1 extends nb1 {
-    public final jb1 i0;
 
-    public ib1(jb1 jb1Var, int i) {
-        super(i);
-        this.i0 = jb1Var;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ib1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
+
+    public ib1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void finishFragment() {
-        setFinishing(true);
-        this.i0.dismiss();
-    }
-
-    @Override
-    public final void removeSelfFromStack() {
-        this.i0.dismiss();
+    public final void a(String str) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

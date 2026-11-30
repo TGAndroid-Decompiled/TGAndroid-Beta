@@ -1,48 +1,35 @@
 package defpackage;
-public enum tyb extends szb {
+public enum tyb extends izb {
     public tyb() {
-        super("CommentEnd", 48);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        swb swbVar = cxbVar.n;
-        char d = il1Var.d();
-        ryb rybVar = szb.k0;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        jwb jwbVar = swbVar.m;
+        char d = kk1Var.d();
         if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    nxb nxbVar = szb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            cxbVar.m(this);
-                            StringBuilder sb = swbVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            cxbVar.c = rybVar;
-                            return;
-                        }
-                        cxbVar.l(this);
-                        cxbVar.i();
-                        cxbVar.c = nxbVar;
+            if (d != '\'') {
+                dxb dxbVar = izb.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        jwbVar.f.append(d);
                         return;
                     }
-                    cxbVar.i();
-                    cxbVar.c = nxbVar;
+                    swbVar.l(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
-                cxbVar.m(this);
-                swbVar.e.append('-');
+                swbVar.m(this);
+                swbVar.j();
+                swbVar.c = dxbVar;
                 return;
             }
-            cxbVar.m(this);
-            cxbVar.c = szb.n0;
+            swbVar.c = izb.w0;
             return;
         }
-        cxbVar.m(this);
-        StringBuilder sb2 = swbVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        cxbVar.c = rybVar;
+        swbVar.m(this);
+        jwbVar.f.append((char) 65533);
     }
 }

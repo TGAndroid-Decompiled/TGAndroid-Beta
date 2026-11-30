@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class ml4 {
+public interface ml4 {
+    void invalidate();
+
+    void setInvert(float f);
 }

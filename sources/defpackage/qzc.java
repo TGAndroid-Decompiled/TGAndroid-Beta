@@ -1,28 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class qzc implements OnFailureListener {
-    public final byte a;
-    public final c61 b;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class qzc extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public qzc(c61 c61Var, byte b) {
-        this.a = b;
-        this.b = c61Var;
+    public final String a() {
+        boolean a = rzc.a();
+        float f = this.d;
+        if (a) {
+            return Math.round(f) + "°C";
+        }
+        return ck9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        c61 c61Var = this.b;
-        switch (b) {
-            case 0:
-                fd4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                c61Var.setLoading(false);
-                return;
-            default:
-                fd4.d("wear-auth: /token send failed: " + exc.getMessage());
-                c61Var.setLoading(false);
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

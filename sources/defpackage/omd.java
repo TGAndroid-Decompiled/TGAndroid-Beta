@@ -1,60 +1,119 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class omd extends c4 implements Parcelable {
-    public static final Parcelable.Creator<omd> CREATOR = new lhd((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
+import android.content.Context;
+import android.os.Handler;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+public final class omd extends e15 {
+    public static final mf6 H = new mf6("CastClient", null);
+    public static final yn I = new yn("Cast.API_CXLESS", new rs5((byte) 13), lfd.a);
+    public rhd A;
+    public final CastDevice B;
+    public final HashMap C;
+    public final HashMap D;
+    public final hpf E;
+    public final List F;
+    public byte G;
+    public final hmd l;
+    public jb9 m;
+    public boolean n;
+    public boolean o;
+    public TaskCompletionSource p;
+    public TaskCompletionSource q;
+    public final AtomicLong r;
+    public final Object s;
+    public final Object t;
+    public wr u;
+    public String v;
+    public double w;
+    public boolean x;
+    public int y;
+    public int z;
 
-    public omd(String str, String str2, String str3) {
-        hze.h(str);
-        this.a = str;
-        hze.h(str2);
-        this.b = str2;
-        hze.h(str3);
-        this.c = str3;
+    public omd(Context context, id1 id1Var) {
+        super(context, I, id1Var, d15.c);
+        this.l = new hmd(this);
+        this.s = new Object();
+        this.t = new Object();
+        this.F = DesugarCollections.synchronizedList(new ArrayList());
+        this.E = id1Var.b;
+        this.B = id1Var.a;
+        this.C = new HashMap();
+        this.D = new HashMap();
+        this.r = new AtomicLong(0L);
+        this.G = (byte) 1;
+        j();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void f(omd omdVar, long j, int i) {
+        TaskCompletionSource taskCompletionSource;
+        synchronized (omdVar.C) {
+            HashMap hashMap = omdVar.C;
+            Long valueOf = Long.valueOf(j);
+            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
+            omdVar.C.remove(valueOf);
         }
-        if (!(obj instanceof omd)) {
-            return false;
+        if (taskCompletionSource != null) {
+            if (i == 0) {
+                taskCompletionSource.setResult(null);
+            } else {
+                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
+            }
         }
-        omd omdVar = (omd) obj;
-        if (this.a.equals(omdVar.a) && fye.a(omdVar.b, this.b) && fye.a(omdVar.c, this.c)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public static void g(omd omdVar, int i) {
+        synchronized (omdVar.t) {
+            TaskCompletionSource taskCompletionSource = omdVar.q;
+            if (taskCompletionSource == null) {
+                return;
+            }
+            if (i == 0) {
+                taskCompletionSource.setResult(new Status(0, null, null, null));
+            } else {
+                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
+            }
+            omdVar.q = null;
+        }
     }
 
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
+    public static Handler k(omd omdVar) {
+        jb9 jb9Var = omdVar.m;
+        if (jb9Var == null) {
+            jb9 jb9Var2 = new jb9(omdVar.g, (byte) 3);
+            omdVar.m = jb9Var2;
+            return jb9Var2;
         }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return b10.k(yqb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+        return jb9Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 2, this.a);
-        m1f.l(parcel, 3, this.b);
-        m1f.l(parcel, 4, this.c);
-        m1f.s(parcel, r);
+    public final void h() {
+        H.b("removing all MessageReceivedCallbacks", new Object[0]);
+        synchronized (this.D) {
+            this.D.clear();
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.s) {
+            TaskCompletionSource taskCompletionSource = this.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setException(ptd.a(new Status(i, null, null, null)));
+            }
+            this.p = null;
+        }
+    }
+
+    public final void j() {
+        CastDevice castDevice = this.B;
+        if (!castDevice.c(2048) && castDevice.c(4) && !castDevice.c(1)) {
+            "Chromecast Audio".equals(castDevice.e);
+        }
     }
 }

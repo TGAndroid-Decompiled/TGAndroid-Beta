@@ -1,97 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class b71 extends la {
-    public final d71 d;
+import android.util.Pair;
+import java.util.HashMap;
+public final class b71 implements dfc {
+    public final c71 a;
+    public final Pair b;
+    public final Object c;
+    public final int d;
+    public final Object e;
 
-    public b71(d71 d71Var) {
-        this.d = d71Var;
+    public b71(c71 c71Var, Pair pair, Object obj, int i, Object obj2) {
+        this.a = c71Var;
+        this.b = pair;
+        this.c = obj;
+        this.d = i;
+        this.e = obj2;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        if (i == 1 || i == 2 || i == 4) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((c71) this.d.c.get(i)).a;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        String m;
-        d71 d71Var = this.d;
-        ArrayList arrayList = d71Var.c;
-        if (((c71) arrayList.get(i)).a == 2) {
-            xdc xdcVar = (xdc) xa9Var.a;
-            u61 u61Var = ((c71) arrayList.get(i)).c;
-            TLObject c2 = d71Var.getMessagesController().c2(u61Var.a);
-            boolean z = false;
-            String str = null;
-            if (c2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) c2;
-                if (user.self) {
-                    m = nd6.M0(2131745597, null);
-                } else {
-                    m = rw2.m(0, user.first_name, user.last_name);
-                }
-                str = m;
-            } else if (c2 instanceof TLRPC.Chat) {
-                str = ((TLRPC.Chat) c2).title;
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        Boolean bool = (Boolean) obj;
+        Long l = (Long) obj3;
+        c71 c71Var = this.a;
+        c71Var.getClass();
+        boolean booleanValue = ((Boolean) obj4).booleanValue();
+        Pair pair = this.b;
+        if (booleanValue) {
+            if (c71Var.d == null) {
+                c71Var.d = new HashMap();
             }
-            xdcVar.setSelfAsSavedMessages(true);
-            String f = w61.f(u61Var.b);
-            if (i == arrayList.size() - 1 || ((c71) arrayList.get(i + 1)).a == 2) {
-                z = true;
+            long currentTimeMillis = System.currentTimeMillis();
+            c71Var.d.put(pair, Long.valueOf(currentTimeMillis));
+            if (c71Var instanceof cd7) {
+                c71Var.h(pair.hashCode(), currentTimeMillis);
             }
-            xdcVar.d(c2, str, f, z);
         }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        tnb tnbVar;
-        View view = null;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i == 4) {
-                        tnb tnbVar2 = new tnb(viewGroup.getContext());
-                        tnbVar2.k(nd6.M0(2131747610, null), false);
-                        tnbVar2.g(-1, brb.p7);
-                        asb.h(brb.d6, null, tnbVar2);
-                        tnbVar = tnbVar2;
-                    }
-                } else {
-                    tnbVar = new kfa(viewGroup.getContext(), (mk9) null);
-                }
-            } else {
-                View xdcVar = new xdc(4, 0, null, viewGroup.getContext(), false, false);
-                asb.h(brb.d6, null, xdcVar);
-                view = xdcVar;
-            }
-            return ow6.h(view, view, -1, -2);
+        if (bool.booleanValue()) {
+            Object obj5 = this.c;
+            c71Var.a(pair, obj5);
+            gl.d3(new kg((Object) c71Var, (Object) pair, obj5, true, (byte) 2));
+            return;
         }
-        tnb tnbVar3 = new tnb(viewGroup.getContext());
-        tnbVar3.o(2131232105, nd6.M0(2131747618, null), true);
-        tnbVar3.g(brb.v6, brb.u6);
-        asb.h(brb.d6, null, tnbVar3);
-        tnbVar = tnbVar3;
-        view = tnbVar;
-        return ow6.h(view, view, -1, -2);
+        if (obj2 != null) {
+            l.getClass();
+            c71Var.g(this.d, this.e, obj2);
+            c71Var.a(pair, obj2);
+        }
+        gl.d3(new kg((Object) c71Var, (Object) pair, obj2, true, (byte) 2));
     }
 }

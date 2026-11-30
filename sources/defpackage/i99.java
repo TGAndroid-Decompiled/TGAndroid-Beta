@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.view.View;
-public interface i99 {
-    void d(int i, View view);
+import java.util.ArrayList;
+public abstract class i99 {
+    public static final ArrayList a = new ArrayList();
 }

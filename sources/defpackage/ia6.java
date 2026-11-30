@@ -1,53 +1,81 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class ia6 extends ka {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class ia6 extends ReplacementSpan {
+    public final byte a;
+    public final Object b;
+    public final Paint c;
+    public final enb d;
 
-    public ia6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-    }
-
-    public static ia6 b(int i, String str) {
-        return new ia6(4, 0, i, 0, str);
-    }
-
-    public static ia6 c(int i, int i2, String str) {
-        return new ia6(3, i, i2, 0, str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ia6) {
-                ia6 ia6Var = (ia6) obj;
-                int i = ia6Var.a;
-                int i2 = this.a;
-                if (i == i2) {
-                    if (i2 != 3 || ia6Var.d == this.d) {
-                        if (i2 != 5 || ia6Var.f == this.f) {
-                            if ((i2 != 3 && i2 != 4) || ia6Var.e == this.e) {
-                                if ((i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) && !TextUtils.equals(ia6Var.c, this.c)) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    public ia6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new enb(sc6.M0(2131748571, null), 9.0f, gl.o());
+                return;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new enb(sc6.M0(2131748571, null), 8.0f, gl.o());
+                return;
         }
-        return true;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        enb enbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + gl.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - gl.M(6.0f), enbVar.j() + f + gl.M(8.0f), gl.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(gl.M(4.0f) + f, M, 1.0f, -1, canvas);
+                return;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + gl.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - gl.M(7.0f), enbVar.j() + f + gl.M(12.0f), gl.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(gl.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                return;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
+                paint2.setColor(pqb.v0(pqb.Fi, (kqb) obj));
+                RectF rectF3 = gl.P;
+                rectF3.set(f, M3 - gl.M(9.0f), gl.M(16.0f) + f + enbVar.c, gl.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, gl.M(9.0f), gl.M(9.0f), paint2);
+                this.d.c(f + gl.M(8.0f), M3, 1.0f, -1, canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + gl.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + gl.M(12.0f));
+            default:
+                return (int) (gl.M(16.0f) + this.d.c);
+        }
+    }
+
+    public ia6(kqb kqbVar) {
+        this.a = (byte) 2;
+        this.b = kqbVar;
+        this.d = new enb(sc6.M0(2131744886, null), 12.0f, gl.o());
+        this.c = new Paint(1);
     }
 }

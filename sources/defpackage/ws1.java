@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class ws1 extends og8 {
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class ws1 extends ye8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final cv1 c;
+
+    public ws1(cv1 cv1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = cv1Var;
+        this.a = bitmap;
+        this.b = arrayList;
+    }
+
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof bd2) {
-                bd2 bd2Var = (bd2) viewGroup;
-                RectF rectF = hm.P;
-                rectF.set(f2, (int) Math.max(f4, f3), bd2Var.getMeasuredWidth() + f2, (int) Math.min(f5, bd2Var.getMeasuredHeight() + f3));
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + bd2Var.getPaddingTop());
-                bd2Var.Zb = true;
-                bd2Var.j1(canvas);
-                if (bd2Var.I3() && bd2Var.getCurrentMessagesGroup() == null) {
-                    bd2Var.A1(1.0f, canvas, false);
-                }
-                bd2Var.Zb = false;
-                canvas.restore();
-            }
-        }
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.F((rp6) this.b.get(0), fhcVar, z, i2, z2, 0L);
+    }
+
+    @Override
+    public final lo5 k(int i) {
+        return new lo5(this.a, null, 0);
     }
 }

@@ -1,34 +1,56 @@
 package defpackage;
 
-import j$.util.Objects;
-public abstract class xye {
-    public static boolean a(k98 k98Var, k98 k98Var2) {
-        if (k98Var == null) {
-            if (k98Var2 == null) {
-                return true;
-            }
-        } else if (k98Var2 != null) {
-            String str = k98Var.d;
-            String str2 = k98Var2.d;
-            if (str == null && str2 == null) {
-                if (!Objects.equals(Objects.toString(k98Var.a), Objects.toString(k98Var2.a)) || !Objects.equals(k98Var.c, k98Var2.c) || !Boolean.valueOf(k98Var.e).equals(Boolean.valueOf(k98Var2.e)) || !Boolean.valueOf(k98Var.f).equals(Boolean.valueOf(k98Var2.f))) {
-                    return false;
-                }
-                return true;
-            }
-            return Objects.equals(str, str2);
-        }
-        return false;
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class xye extends nye {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public static int b(k98 k98Var) {
-        if (k98Var == null) {
-            return 0;
+    @Override
+    public final void a(bve bveVar, bve bveVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) x7f.l(bveVar2, j);
+        int size = list.size();
+        List list2 = (List) x7f.l(bveVar, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof sye) {
+                list2 = new dye(size);
+            } else if ((list2 instanceof m3f) && (list2 instanceof ywe)) {
+                list2 = ((ywe) list2).zza(size);
+            } else {
+                list2 = new ArrayList(size);
+            }
+            x7f.d(j, bveVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                x7f.d(j, bveVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof i7f) {
+                i7f i7fVar = (i7f) list2;
+                List dyeVar = new dye(i7fVar.a.size() + size);
+                dyeVar.addAll(i7fVar);
+                x7f.d(j, bveVar, dyeVar);
+                arrayList = dyeVar;
+            } else if ((list2 instanceof m3f) && (list2 instanceof ywe)) {
+                ywe yweVar = (ywe) list2;
+                if (!yweVar.zza()) {
+                    list2 = yweVar.zza(list2.size() + size);
+                    x7f.d(j, bveVar, list2);
+                }
+            }
+            list2 = arrayList;
         }
-        String str = k98Var.d;
-        if (str != null) {
-            return str.hashCode();
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        return Objects.hash(k98Var.a, k98Var.c, Boolean.valueOf(k98Var.e), Boolean.valueOf(k98Var.f));
+        if (size2 > 0) {
+            list = list2;
+        }
+        x7f.d(j, bveVar, list);
     }
 }

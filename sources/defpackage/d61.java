@@ -1,42 +1,28 @@
 package defpackage;
+public final class d61 extends ja {
+    public final v51 c;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class d61 extends jw7 implements Serializable {
-    public final gt4 a;
-    public final jw7 b;
-
-    public d61(gt4 gt4Var, jw7 jw7Var) {
-        this.a = gt4Var;
-        this.b = jw7Var;
+    public d61(int i, v51 v51Var) {
+        super(i, false);
+        this.c = v51Var;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        gt4 gt4Var = this.a;
-        return this.b.compare(gt4Var.apply(obj), gt4Var.apply(obj2));
-    }
-
-    @Override
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof d61) {
-                d61 d61Var = (d61) obj;
-                if (this.a.equals(d61Var.a) && this.b.equals(d61Var.b)) {
-                    return true;
-                }
-                return false;
-            }
+        v51 v51Var;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d61.class != obj.getClass()) {
             return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
+        d61 d61Var = (d61) obj;
+        if (this.a != d61Var.a) {
+            return false;
+        }
+        v51 v51Var2 = this.c;
+        if (v51Var2 == null || (v51Var = d61Var.c) == null || v51Var2.a == v51Var.a) {
+            return true;
+        }
+        return false;
     }
 }

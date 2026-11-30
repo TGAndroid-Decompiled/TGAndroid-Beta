@@ -1,54 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class ii8 {
-    public static final lc q = new lc((byte) 2);
-    public final Context a;
-    public final gi8 b;
-    public final SparseArray c;
-    public final boolean d;
-    public final ze3 e;
-    public final vjb f;
-    public final CopyOnWriteArraySet g;
-    public final long h;
-    public final xhc i;
-    public ir j = new ir();
-    public xjb k;
-    public Pair l;
-    public int m;
-    public byte n;
-    public long o;
-    public int p;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
+public final class ii8 implements Handler.Callback {
+    public final vy6 a;
+    public final t05 b;
+    public i63 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = xec.q(this);
+    public final qr c = new qr((byte) 1);
 
-    public ii8(yn3 yn3Var) {
-        long j;
-        this.a = (Context) yn3Var.d;
-        gi8 gi8Var = (gi8) yn3Var.f;
-        gi8Var.getClass();
-        this.b = gi8Var;
-        this.c = new SparseArray();
-        iq5 iq5Var = kq5.b;
-        bc9 bc9Var = bc9.e;
-        this.d = yn3Var.a;
-        vjb vjbVar = (vjb) yn3Var.g;
-        this.f = vjbVar;
-        long j2 = yn3Var.c;
-        if (j2 != -9223372036854775807L) {
-            j = -j2;
-        } else {
-            j = -9223372036854775807L;
+    public ii8(i63 i63Var, t05 t05Var, vy6 vy6Var) {
+        this.f = i63Var;
+        this.b = t05Var;
+        this.a = vy6Var;
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            gi8 gi8Var = (gi8) message.obj;
+            long j = gi8Var.a;
+            long j2 = gi8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            } else if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
-        this.h = j;
-        xhc xhcVar = (xhc) yn3Var.h;
-        this.i = xhcVar;
-        this.e = new ze3((whc) yn3Var.e, xhcVar, vjbVar);
-        this.g = new CopyOnWriteArraySet();
-        new np4(new mp4());
-        this.o = -9223372036854775807L;
-        this.p = -1;
-        this.n = (byte) 0;
+        return true;
     }
 }

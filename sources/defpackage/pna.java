@@ -1,11 +1,13 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public interface pna {
-    float g(RecyclerView recyclerView);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pna extends c4 {
+    public static final Parcelable.Creator<pna> CREATOR = new qy6((byte) 19);
 
-    RecyclerView k(View view);
-
-    void q(RecyclerView recyclerView);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        a1f.s(parcel, a1f.r(parcel, 20293));
+    }
 }

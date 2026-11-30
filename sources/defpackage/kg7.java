@@ -1,19 +1,12 @@
 package defpackage;
-public final class kg7 implements Runnable {
-    public final byte a;
-    public final nh7 b;
-    public final long c;
-    public final boolean d;
+public final class kg7 {
+    public int a;
+    public int b;
+    public final int c;
 
-    public kg7(nh7 nh7Var, long j, boolean z, byte b) {
-        this.a = b;
-        this.b = nh7Var;
-        this.c = j;
-        this.d = z;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg7.run():void");
+    public kg7(int i, int i2, int i3) {
+        this.c = i;
+        this.a = i2;
+        this.b = i3;
     }
 }

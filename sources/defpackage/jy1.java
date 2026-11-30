@@ -1,123 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.DecelerateInterpolator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class jy1 extends uaa {
-    public final ChatActivityEnterView H;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+public final class jy1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final Object d;
 
-    public jy1(ChatActivityEnterView chatActivityEnterView, final Context context, final zv1 zv1Var, ye7 ye7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final jf jfVar, wqb wqbVar) {
-        super(context);
-        int width;
-        this.H = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new qo((int[]) null);
-        e();
-        this.z = new ArrayList();
-        this.G = new ArrayList();
-        this.r = peer;
-        this.s = tL_channels_sendAsPeers;
-        a46 a46Var = new a46((byte) 22, context, this);
-        this.t = a46Var;
-        a46Var.setLayoutParams(dve.c(-2.0f, -2));
-        setContentView(a46Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(2131232584).mutate();
-        asb.x(a46Var, mutate, brb.G8, wqbVar, PorterDuff.Mode.MULTIPLY);
-        a46Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        a46Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int L = hm.L(450.0f);
-        if (zv1Var == null) {
-            width = hm.q.x;
-        } else {
-            width = zv1Var.m1.getWidth();
-        }
-        int i = (int) (width * 0.75f);
-        oaa oaaVar = new oaa(context, i, L);
-        this.o = oaaVar;
-        oaaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.p = textView;
-        asb.X(textView, brb.m5, wqbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(nd6.M0(2131745296, null));
-        textView.setTypeface(hm.o(), 1);
-        int L2 = hm.L(18.0f);
-        textView.setPadding(L2, hm.L(12.0f), L2, hm.L(12.0f));
-        oaaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        u99 u99Var = new u99(context, null);
-        this.v = u99Var;
-        v66 v66Var = new v66();
-        this.w = v66Var;
-        u99Var.setLayoutManager(v66Var);
-        u99Var.setAdapter(new paa(wqbVar, arrayList, ye7Var, i, peer));
-        u99Var.j(new qaa(this));
-        u99Var.setOnItemClickListener(new i99(arrayList, context, zv1Var, z, jfVar) {
-            public final List b;
-            public final Context c;
-            public final zv1 d;
-            public final jf e;
-
-            {
-                this.e = jfVar;
-            }
-
-            @Override
-            public final void d(int i2, View view) {
-                jy1.this.k(this.b, this.c, this.d, this.e, view, i2);
-            }
-        });
-        u99Var.setOverScrollMode(2);
-        frameLayout.addView(u99Var);
-        View view = new View(context);
-        this.u = view;
-        Drawable drawable = context.getDrawable(2131231241);
-        drawable.setAlpha(153);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, dve.c(4.0f, -1));
-        oaaVar.addView(frameLayout, dve.c(-2.0f, -1));
-        a46Var.addView(oaaVar);
+    public jy1(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.z;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.r0 != this) {
-            super.dismiss();
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = ((ky1) obj).d;
+                chatActivityEnterView.H = f2 * floatValue;
+                chatActivityEnterView.B2();
+                chatActivityEnterView.R0.setTranslationX(f * floatValue);
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vt4 vt4Var = ((jm3) obj).a;
+                vt4Var.d = f2 * floatValue2;
+                vt4Var.i = f * floatValue2;
+                return;
+            case 2:
+                gz3 gz3Var = (gz3) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gz3Var.L = floatValue3;
+                gz3Var.K = gl.S1(f2, f, floatValue3);
+                gz3Var.b.invalidate();
+                return;
+            case 3:
+                c94 c94Var = (c94) obj;
+                if (c94Var.h) {
+                    DecelerateInterpolator decelerateInterpolator = tn.a;
+                    float animatedFraction = valueAnimator.getAnimatedFraction();
+                    c94Var.d((f * animatedFraction) + f2, animatedFraction);
+                    return;
+                }
+                return;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.d9;
+                CropAreaView cropAreaView = photoViewer.D1.b.a;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
+                float f3 = photoViewer.Z5;
+                cropAreaView.o0 = floatValue4;
+                cropAreaView.p0 = ((photoViewer.d6 - f3) * photoViewer.k6) + f3;
+                cropAreaView.q0 = 0.0f;
+                cropAreaView.r0 = 0.0f;
+                cropAreaView.invalidate();
+                photoViewer.D1.c.b(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                return;
+            case 5:
+                ymc ymcVar = (ymc) obj;
+                ymcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = f2 + gl.M(28.0f);
+                float M2 = f + gl.M(52.0f);
+                float f4 = ymcVar.E;
+                ymcVar.H = M - (M * f4);
+                ymcVar.I = M2 - (f4 * M2);
+                ymcVar.invalidate();
+                return;
+            case 6:
+                jeb jebVar = (jeb) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jebVar.r.setTranslationY(f2 * floatValue5);
+                jebVar.r.b(f * floatValue5);
+                return;
+            case 7:
+                trc trcVar = (trc) obj;
+                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                trcVar.A = (f2 * floatValue6) + trcVar.g();
+                trcVar.B = (f * floatValue6) + (trcVar.k.F * 0.14f);
+                if (floatValue6 > 0.0f) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                trcVar.D = z;
+                trcVar.a.invalidate();
+                return;
+            default:
+                utc utcVar = (utc) obj;
+                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                utcVar.O = f2 * floatValue7;
+                utcVar.P = f * floatValue7;
+                return;
         }
-        chatActivityEnterView.r0 = null;
-        int i = 0;
-        if (!this.q) {
-            l(new qsa[0]);
-            chatActivityEnterView.q0.a(true, true, 0.0f);
-            return;
-        }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((qsa) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
     }
 }

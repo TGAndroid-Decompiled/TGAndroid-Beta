@@ -43,9 +43,9 @@ public final class h implements Runnable {
                         pVar.y0 = jSONObject.getString("title");
                     } catch (Throwable th) {
                         pVar.x0 = str;
-                        fd4.g(th, true);
+                        yc4.g(th, true);
                     }
-                    pVar.i0();
+                    pVar.g0();
                     return;
                 }
                 return;

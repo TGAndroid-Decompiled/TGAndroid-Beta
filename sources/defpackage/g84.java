@@ -1,13 +1,15 @@
 package defpackage;
-public final class g84 {
-    public final u4c a;
-    public final int[] b;
+public abstract class g84 {
+    public static final f84 a = new Object();
+    public static final f84 b;
 
-    public g84(u4c u4cVar, int... iArr) {
-        if (iArr.length == 0) {
-            rid.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+    static {
+        uy8 uy8Var = uy8.c;
+        f84 f84Var = null;
+        try {
+            f84Var = (f84) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        this.a = u4cVar;
-        this.b = iArr;
+        b = f84Var;
     }
 }

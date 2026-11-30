@@ -1,16 +1,15 @@
 package defpackage;
-public final class xsc extends my0 {
-    @Override
-    public final void q0() {
-        super.q0();
-        try {
-            int v0 = brb.v0(brb.a7, this.J0);
-            t0(v0);
-            if (this.H0 != v0) {
-                K(v0);
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
+
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class xsc {
+    public final TL_stars.TL_starGiftUnique a;
+    public final TL_wallet.nftItem b;
+    public final otc c;
+
+    public xsc(otc otcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
+        this.c = otcVar;
+        this.a = tL_starGiftUnique;
+        this.b = nftitem;
     }
 }

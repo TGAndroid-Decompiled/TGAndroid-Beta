@@ -1,76 +1,123 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fw9 {
-    public long a;
-    public boolean b;
-    public int c;
-    public s67 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+public final class fw9 implements hkc {
+    public final Application a;
+    public final gkc b;
+    public final Bundle c;
+    public final c46 d;
+    public final oo e;
 
-    public static fw9 a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = s67.Q1(aec.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new s67(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
+    public fw9(Application application, ew9 ew9Var, Bundle bundle) {
+        gkc gkcVar;
+        this.e = ew9Var.g();
+        this.d = ew9Var.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            gkcVar = gkc.H;
+            if (gkcVar == null) {
+                gkcVar = new gkc(application);
+                gkc.H = gkcVar;
+            }
+        } else {
+            gkcVar = new gkc(null);
+        }
+        this.b = gkcVar;
     }
 
-    public static fw9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = fh3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
+    @Override
+    public final ekc g(Class cls, n23 n23Var) {
+        Constructor a;
+        ekc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        n23Var.getClass();
+        String str = (String) n23Var.b(w6f.e);
+        if (str != null) {
+            if (n23Var.b(ckd.a) != null && n23Var.b(ckd.b) != null) {
+                Application application2 = (Application) n23Var.b(gkc.I);
+                boolean isAssignableFrom = hl.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = gw9.a(cls, gw9.a);
+                } else {
+                    a2 = gw9.a(cls, gw9.b);
                 }
-                i2++;
+                if (a2 == null) {
+                    return this.b.g(cls, n23Var);
+                }
+                if (isAssignableFrom && application2 != null) {
+                    return gw9.b(cls, a2, application2, ckd.a(n23Var));
+                }
+                return gw9.b(cls, a2, ckd.a(n23Var));
+            } else if (this.d != null) {
+                c46 c46Var = this.d;
+                if (c46Var != null) {
+                    boolean isAssignableFrom2 = hl.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = gw9.a(cls, gw9.a);
+                    } else {
+                        a = gw9.a(cls, gw9.b);
+                    }
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.f(cls);
+                        }
+                        og5 og5Var = og5.F;
+                        if (og5Var == null) {
+                            og5Var = new og5((byte) 29);
+                            og5.F = og5Var;
+                        }
+                        return og5Var.f(cls);
+                    }
+                    oo ooVar = this.e;
+                    ooVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = ooVar.c(str);
+                    Class[] clsArr = xv9.f;
+                    xv9 a3 = f1f.a(c, bundle);
+                    yv9 yv9Var = new yv9(str, a3);
+                    yv9Var.a(ooVar, c46Var);
+                    b46 b46Var = ((m46) c46Var).b;
+                    if (b46Var != b46.b && b46Var.compareTo(b46.d) < 0) {
+                        c46Var.a(new kc3(c46Var, ooVar, (byte) 1));
+                    } else {
+                        ooVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = gw9.b(cls, a, application, a3);
+                    } else {
+                        b = gw9.b(cls, a, a3);
+                    }
+                    ekc ekcVar = b;
+                    ekcVar.getClass();
+                    fkc fkcVar = ekcVar.a;
+                    if (fkcVar.d) {
+                        fkc.a(yv9Var);
+                        return ekcVar;
+                    }
+                    synchronized (fkcVar.a) {
+                        autoCloseable = (AutoCloseable) fkcVar.b.put("androidx.lifecycle.savedstate.vm.tag", yv9Var);
+                    }
+                    fkc.a(autoCloseable);
+                    return ekcVar;
+                }
+                n1d.c("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
             } else {
-                message = null;
-                break;
+                wtb.i("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
             }
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new s67(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
+        wtb.i("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+        return null;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        s67 s67Var = this.d;
-        if (s67Var != null && (message = s67Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
-        }
-        return this.j;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        s67 s67Var = this.d;
-        if (s67Var != null && (message = s67Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final ekc j(si2 si2Var, n23 n23Var) {
+        return mqb.a(this, si2Var, n23Var);
     }
 }

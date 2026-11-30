@@ -1,13 +1,13 @@
 package defpackage;
-public final class tz9 extends hd3 {
-    public final hk3 F;
+public final class tz9 extends ic3 {
+    public final kj3 F;
 
-    public tz9(hk3 hk3Var) {
-        this.F = hk3Var;
+    public tz9(kj3 kj3Var) {
+        this.F = kj3Var;
     }
 
     @Override
-    public final void P(xa9 xa9Var) {
+    public final void P(na9 na9Var) {
         this.F.invalidate();
     }
 }

@@ -1,52 +1,42 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-import android.app.Activity;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class w44 extends FrameLayout {
-    public final v44 a;
-    public final TransitionSet b;
-    public boolean c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
+public final class w44 {
+    public final u44 a = new u44();
+    public final u44 b = new u44();
+    public final v44 c = new u44();
+    public final v44 d = new u44();
+    public final v44 e = new u44();
 
-    public w44(Activity activity) {
-        super(activity);
-        this.c = false;
-        setWillNotDraw(false);
-        v44 v44Var = new v44(activity);
-        this.a = v44Var;
-        addView(v44Var, dve.e(52, 52, 5));
-        TransitionSet transitionSet = new TransitionSet();
-        this.b = transitionSet;
-        transitionSet.setOrdering(0);
-        transitionSet.addTransition(new a6((byte) 1));
-        transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) r53.f);
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else if (ephemeralMessage.welcome) {
+            TLRPC.TL_message b = x44.b(ephemeralMessage);
+            y57 y57Var = new y57(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+            b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+            b.flags |= 32768;
+            this.b.a(ephemeralMessage, b, y57Var);
+        } else {
+            this.d.a.add(ephemeralMessage);
+        }
     }
 
-    public final void a(View.OnClickListener onClickListener, boolean z) {
-        if (this.c) {
-            return;
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else if (ephemeralMessage.welcome) {
+            TLRPC.TL_message b = x44.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new y57(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        } else {
+            this.c.a.add(ephemeralMessage);
         }
-        this.c = true;
-        if (z) {
-            TransitionManager.beginDelayedTransition(this, this.b);
-        }
-        v44 v44Var = this.a;
-        v44Var.w = 255;
-        v44Var.n = -1;
-        v44Var.s = 0;
-        v44Var.r = hm.L(8.0f);
-        ViewGroup.LayoutParams layoutParams = v44Var.getLayoutParams();
-        layoutParams.width = -1;
-        v44Var.setLayoutParams(layoutParams);
-        hm.d3(new lx3(this, onClickListener, (byte) 9), 500L);
-    }
-
-    public v44 getEndCloseView() {
-        return this.a;
     }
 }

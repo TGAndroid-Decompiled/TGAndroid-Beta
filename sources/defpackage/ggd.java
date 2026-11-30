@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface ggd extends IInterface {
+public final class ggd extends s6d {
 }

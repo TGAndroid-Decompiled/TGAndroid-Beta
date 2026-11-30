@@ -1,139 +1,28 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class f8f extends edc {
-    public final byte b;
-
-    public f8f(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (j8f.g) {
-                    return j8f.n(j, obj);
-                }
-                return j8f.o(j, obj);
-            default:
-                if (j8f.g) {
-                    return j8f.n(j, obj);
-                }
-                return j8f.o(j, obj);
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class f8f {
+    public static boolean a(sda sdaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof bld) {
+            collection = ((bld) collection).zza();
         }
-    }
-
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (j8f.g) {
-                    j8f.h(j, obj, b);
-                    return;
-                } else {
-                    j8f.j(obj, j, b);
-                    return;
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > sdaVar.size()) {
+            Iterator<E> it = sdaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
                 }
-            default:
-                if (j8f.g) {
-                    j8f.h(j, obj, b);
-                    return;
-                } else {
-                    j8f.j(obj, j, b);
-                    return;
-                }
+            }
+            return z;
         }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+        for (Object obj : collection) {
+            z |= sdaVar.remove(obj);
         }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (j8f.g) {
-                    j8f.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j8f.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (j8f.g) {
-                    j8f.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j8f.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (j8f.g) {
-                    if (j8f.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (j8f.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (j8f.g) {
-                    if (j8f.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (j8f.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
+        return z;
     }
 }

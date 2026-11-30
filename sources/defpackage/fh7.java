@@ -1,4 +1,3 @@
 package defpackage;
-public interface fh7 {
-    void A(boolean z);
+public final class fh7 extends okb {
 }

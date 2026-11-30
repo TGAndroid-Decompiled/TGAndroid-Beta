@@ -1,53 +1,26 @@
 package defpackage;
+public final class idd extends wmf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-public abstract class idd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
-
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = !z;
+    public idd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            boolean z = b;
-            if (!z) {
-                UserManager userManager = a;
-                if (userManager == null) {
-                    synchronized (idd.class) {
-                        userManager = a;
-                        if (userManager == null) {
-                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                            a = userManager2;
-                            if (userManager2 == null) {
-                                b = true;
-                                z = true;
-                            } else {
-                                userManager = userManager2;
-                            }
-                        }
-                    }
-                }
-                z = userManager.isUserUnlocked();
-                b = z;
-                if (z) {
-                    a = null;
-                }
-            }
-            if (!z) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final Object get(int i) {
+        oaf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

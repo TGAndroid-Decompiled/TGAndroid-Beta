@@ -1,6 +1,7 @@
 package defpackage;
-
-import android.text.style.ClickableSpan;
-public interface m86 {
-    void a(ClickableSpan clickableSpan);
+public final class m86 extends hk0 {
+    @Override
+    public final void a(wsd wsdVar) {
+        wsdVar.l(this);
+    }
 }

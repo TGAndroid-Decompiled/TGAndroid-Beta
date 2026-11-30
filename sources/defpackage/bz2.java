@@ -1,19 +1,40 @@
 package defpackage;
-public final class bz2 {
-    public static final bz2 a;
-    public static final bz2[] b;
 
-    static {
-        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
-        a = r0;
-        b = new bz2[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+public final class bz2 implements FilenameFilter {
+    public final byte a;
+
+    public bz2(byte b) {
+        this.a = b;
     }
 
-    public static bz2 valueOf(String str) {
-        return (bz2) Enum.valueOf(bz2.class, str);
-    }
-
-    public static bz2[] values() {
-        return (bz2[]) b.clone();
+    @Override
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                if (!str.startsWith("event") || str.endsWith("_")) {
+                    return false;
+                }
+                return true;
+        }
     }
 }

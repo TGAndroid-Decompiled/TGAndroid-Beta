@@ -1,42 +1,40 @@
 package defpackage;
-public enum xyb extends szb {
+public enum xyb extends izb {
     public xyb() {
-        super("BeforeDoctypeName", 51);
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        twb twbVar = cxbVar.m;
-        boolean o = il1Var.o();
-        yyb yybVar = szb.q0;
-        if (o) {
-            twbVar.s();
-            cxbVar.c = yybVar;
-            return;
-        }
-        char d = il1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        twbVar.s();
-                        twbVar.e.append(d);
-                        cxbVar.c = yybVar;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    dxb dxbVar = izb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.m(this);
+                            swbVar.j();
+                            return;
+                        }
+                        swbVar.l(this);
+                        swbVar.j();
+                        swbVar.c = dxbVar;
                         return;
                     }
+                    swbVar.m(this);
+                    swbVar.j();
+                    swbVar.c = dxbVar;
                     return;
                 }
-                cxbVar.l(this);
-                twbVar.s();
-                cxbVar.j();
-                cxbVar.c = szb.a;
+                swbVar.m(this);
+                swbVar.c = izb.B0;
                 return;
             }
+            swbVar.m(this);
+            swbVar.c = izb.A0;
             return;
         }
-        cxbVar.m(this);
-        twbVar.s();
-        twbVar.e.append((char) 65533);
-        cxbVar.c = yybVar;
+        swbVar.c = izb.z0;
     }
 }

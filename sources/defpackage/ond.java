@@ -1,36 +1,26 @@
 package defpackage;
+public final class ond extends dkd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class ond extends ktd implements Serializable {
-    public final Comparator a;
-
-    public ond(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public ond(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
+    public final Object get(int i) {
+        acf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ond) {
-            return this.a.equals(((ond) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -1,60 +1,63 @@
 package defpackage;
+public final class at2 implements Runnable {
+    public final byte a;
+    public final cz6 b;
+    public final by6 c;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class at2 extends et2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
-
-    public at2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
+    public at2(cz6 cz6Var, by6 by6Var, byte b) {
+        this.a = b;
+        this.b = cz6Var;
+        this.c = by6Var;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        by6 by6Var = this.c;
+        cz6 cz6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!cz6Var.i()) {
+                    if (cz6Var.x) {
+                        if (!cz6.j(by6Var)) {
+                            if (cz6Var.h(by6Var)) {
+                                cz6Var.x = false;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    cz6Var.e.getClass();
+                    return;
+                }
+                return;
+            case 1:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 1, w07.X(new wr6((byte) 27)));
+                return;
+            case 2:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 9, w07.X(new l07((byte) 2)));
+                return;
+            case 3:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 7, w07.X(new wr6((byte) 29)));
+                return;
+            case 4:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 12, w07.X(new l07((byte) 1)));
+                return;
+            case 5:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 11, w07.X(new wr6((byte) 28)));
+                return;
+            case 6:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 3, w07.X(new l07((byte) 3)));
+                return;
+            case 7:
+                cz6Var.g.S(by6Var, Integer.MIN_VALUE, 1, w07.X(new wr6((byte) 27)));
+                return;
+            case 8:
+                cz6Var.g.Q(by6Var, Integer.MIN_VALUE);
+                return;
+            default:
+                cz6Var.g.Q(by6Var, Integer.MIN_VALUE);
+                return;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            boolean z = this.f;
-            boolean z2 = this.d;
-            if (z != z2) {
-                this.f = z2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            fd4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final boolean f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

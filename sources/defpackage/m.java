@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class m implements rfc {
+public final class m implements gfc {
     public final byte a;
     public final b1 b;
     public final a1 c;

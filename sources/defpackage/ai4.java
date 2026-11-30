@@ -1,40 +1,68 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
-public final class ai4 implements vha {
-    public final bi4 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.ImageView;
+public final class ai4 extends ImageView {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public ai4(bi4 bi4Var) {
-        this.a = bi4Var;
+    public ai4(Object obj, Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, s67 s67Var) {
-        fi4 fi4Var = this.a.w;
-        SpannableStringBuilder[] spannableStringBuilderArr = fi4.t0;
-        nw3.J0(fi4Var.M, s67Var, fi4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.w.p0.u();
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        fi4 fi4Var = this.a.w;
-        if (z) {
-            my0 i = um8.i(fi4Var.L, false, 1, null);
-            i.P = str;
-            i.Q = false;
-            oi oiVar = new oi(this, str, (byte) 5);
-            i.M = new CharSequence[]{nd6.M0(2131747512, null), nd6.M0(2131751700, null)};
-            i.L = oiVar;
-            fi4Var.M.showDialog(i);
-            return;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                bi4 bi4Var = (bi4) this.c;
+                zb6 zb6Var = bi4Var.s;
+                if (bi4Var.r) {
+                    int i = this.b / 2;
+                    zb6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
+                    zb6Var.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        SpannableStringBuilder[] spannableStringBuilderArr = fi4.t0;
-        fi4Var.g(str);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                if (accessibilityEvent.getEventType() == 32768) {
+                    ((e95) ((ec5) this.c).d).l1.x(this.b, true);
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                if (drawable != ((bi4) this.c).s && !super.verifyDrawable(drawable)) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.verifyDrawable(drawable);
+        }
     }
 }

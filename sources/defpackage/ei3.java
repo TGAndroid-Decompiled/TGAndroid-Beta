@@ -1,33 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ei3 implements Runnable {
-    public final byte a;
-    public final bl3 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final LaunchActivity d;
+import android.graphics.Point;
+import android.view.View;
+import java.util.ArrayList;
+public final class ei3 implements ud5, c99 {
+    public final dk3 a;
 
-    public ei3(bl3 bl3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = bl3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+    public ei3(dk3 dk3Var) {
+        this.a = dk3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        bl3 bl3Var = this.b;
-        switch (b) {
-            case 0:
-                bl3Var.d4(tL_attachMenuBot, launchActivity);
-                return;
-            default:
-                bl3Var.b4(tL_attachMenuBot, launchActivity);
-                return;
+    public final void a(vd5 vd5Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(qg7.a(-j, 0L));
+        dk3 dk3Var = this.a;
+        xj3 xj3Var = dk3Var.E2;
+        if (dk3Var.D2) {
+            dk3Var.removeSelfFromStack();
+        }
+        xj3Var.q(dk3Var, arrayList, null, true, dk3Var.L2, dk3Var.M2, dk3Var.N2, null);
+    }
+
+    @Override
+    public final boolean mo8d(float f, float f2, int i, View view) {
+        boolean z = view instanceof hx8;
+        dk3 dk3Var = this.a;
+        if (z) {
+            hx8 hx8Var = (hx8) view;
+            if (hx8Var.p0) {
+                dk3Var.h5(hx8Var.getDialogId(), view);
+                return true;
+            }
+        }
+        kj3 kj3Var = dk3Var.D0;
+        ry9 ry9Var = kj3Var.b0;
+        return dk3Var.C4(view, i, f, kj3Var.e0);
+    }
+
+    @Override
+    public final void f() {
+        Point point = gl.q;
+        if (point.x > point.y) {
+            this.a.finishPreviewFragment();
+        }
+    }
+
+    @Override
+    public final void h(float f) {
+        Point point = gl.q;
+        if (point.x > point.y) {
+            this.a.movePreviewFragment(f);
         }
     }
 }

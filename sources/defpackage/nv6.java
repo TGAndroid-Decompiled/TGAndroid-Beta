@@ -1,75 +1,84 @@
 package defpackage;
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class nv6 implements Parcelable {
-    public static final Parcelable.Creator<nv6> CREATOR;
-    public static final qt c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+public final class nv6 extends MediaRouter2$TransferCallback {
+    public final ov6 a;
 
-    static {
-        ?? poaVar = new poa(0);
-        c = poaVar;
-        poaVar.put("android.media.metadata.TITLE", 1);
-        poaVar.put("android.media.metadata.ARTIST", 1);
-        poaVar.put("android.media.metadata.DURATION", 0);
-        poaVar.put("android.media.metadata.ALBUM", 1);
-        poaVar.put("android.media.metadata.AUTHOR", 1);
-        poaVar.put("android.media.metadata.WRITER", 1);
-        poaVar.put("android.media.metadata.COMPOSER", 1);
-        poaVar.put("android.media.metadata.COMPILATION", 1);
-        poaVar.put("android.media.metadata.DATE", 1);
-        poaVar.put("android.media.metadata.YEAR", 0);
-        poaVar.put("android.media.metadata.GENRE", 1);
-        poaVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        poaVar.put("android.media.metadata.NUM_TRACKS", 0);
-        poaVar.put("android.media.metadata.DISC_NUMBER", 0);
-        poaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        poaVar.put("android.media.metadata.ART", 2);
-        poaVar.put("android.media.metadata.ART_URI", 1);
-        poaVar.put("android.media.metadata.ALBUM_ART", 2);
-        poaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        poaVar.put("android.media.metadata.USER_RATING", 3);
-        poaVar.put("android.media.metadata.RATING", 3);
-        poaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        poaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        poaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        poaVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        poaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        poaVar.put("android.media.metadata.MEDIA_ID", 1);
-        poaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        poaVar.put("android.media.metadata.MEDIA_URI", 1);
-        poaVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        poaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new g41((byte) 28);
+    public nv6(ov6 ov6Var) {
+        this.a = ov6Var;
     }
 
-    public nv6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = nz6.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        ov6 ov6Var = this.a;
+        ex6 ex6Var = (ex6) ov6Var.w.remove(routingController);
+        if (ex6Var != null) {
+            x05 x05Var = (x05) ov6Var.s.b;
+            if (ex6Var == x05Var.e) {
+                nx6 c = x05Var.c();
+                if (x05Var.e() != c) {
+                    x05Var.j(c, 2);
+                    return;
+                }
+                return;
+            }
+            int i = x05.F;
+            return;
+        }
+        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        nx6 nx6Var;
+        ov6 ov6Var = this.a;
+        ov6Var.w.remove(routingController);
+        if (routingController2 == ov6Var.r.getSystemController()) {
+            x05 x05Var = (x05) ov6Var.s.b;
+            nx6 c = x05Var.c();
+            if (x05Var.e() != c) {
+                x05Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = wr6.c(selectedRoutes.get(0)).getId();
+        ov6Var.w.put(routingController2, new kv6(ov6Var, routingController2, id));
+        x05 x05Var2 = (x05) ov6Var.s.b;
+        ArrayList arrayList = x05Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nx6Var = (nx6) obj;
+                if (nx6Var.c() == x05Var2.r && TextUtils.equals(id, nx6Var.b)) {
+                    break;
+                }
+            } else {
+                nx6Var = null;
+                break;
+            }
+        }
+        if (nx6Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            x05Var2.j(nx6Var, 3);
+        }
+        ov6Var.r(routingController2);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public nv6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(nz6.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

@@ -1,25 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ca1 extends AnimatorListenerAdapter {
-    public final AtomicBoolean a;
-    public final n86 b;
-    public final String c;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSession;
+public final class ca1 implements Runnable {
+    public final byte a;
+    public final CameraController b;
+    public final CameraSession c;
 
-    public ca1(AtomicBoolean atomicBoolean, n86 n86Var, String str) {
-        this.a = atomicBoolean;
-        this.b = n86Var;
-        this.c = str;
+    public ca1(CameraController cameraController, CameraSession cameraSession, byte b) {
+        this.a = b;
+        this.b = cameraController;
+        this.c = cameraSession;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (!atomicBoolean.get()) {
-            atomicBoolean.set(true);
-            this.b.setText(this.c);
+    public final void run() {
+        byte b = this.a;
+        CameraSession cameraSession = this.c;
+        CameraController cameraController = this.b;
+        switch (b) {
+            case 0:
+                CameraController.b(cameraController, cameraSession);
+                return;
+            default:
+                CameraController.o(cameraController, cameraSession);
+                return;
         }
     }
 }

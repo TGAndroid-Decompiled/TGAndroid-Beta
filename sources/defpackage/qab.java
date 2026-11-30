@@ -1,27 +1,19 @@
 package defpackage;
+public final class qab {
+    public int a;
+    public int b;
 
-import org.telegram.tgnet.TLRPC;
-public final class qab implements rfc {
-    public final byte a;
-    public final rab b;
-
-    public qab(rab rabVar, byte b) {
-        this.a = b;
-        this.b = rabVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        rab rabVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                rabVar.d(tL_messages_stickerSet);
-                return;
-            default:
-                rabVar.b(tL_messages_stickerSet);
-                return;
+    public final int a() {
+        if (this.a == 6) {
+            int i = this.b;
+            if (i == 7) {
+                return 1;
+            }
+            if (i == 6) {
+                return 2;
+            }
+            return 0;
         }
+        return 0;
     }
 }

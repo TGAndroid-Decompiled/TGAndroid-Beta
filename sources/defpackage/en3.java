@@ -1,158 +1,53 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.GLSurfaceView;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
-public final class en3 implements GLSurfaceView.Renderer {
-    public long a;
-    public boolean b;
-    public int c;
-    public final gn3 d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
+public final class en3 implements mn3, vw4 {
+    public final byte a;
+    public final ln3 b;
 
-    public en3(gn3 gn3Var) {
-        this.d = gn3Var;
+    public en3(ln3 ln3Var, byte b) {
+        this.a = b;
+        this.b = ln3Var;
     }
 
-    @Override
-    public final void onDrawFrame(GL10 gl10) {
-        float min;
-        if (this.d.r) {
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(16384);
-        } else if (!this.d.y) {
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(16384);
-            if (!this.d.E) {
-                this.d.E = true;
-                final int i = this.d.F;
-                this.d.post(new Runnable(this) {
-                    public final en3 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        switch (r3) {
-                            case 0:
-                                en3 en3Var = this.b;
-                                en3Var.d.d(i);
-                                return;
-                            default:
-                                en3 en3Var2 = this.b;
-                                int i2 = i;
-                                gn3 gn3Var = en3Var2.d;
-                                if (gn3Var.e && !gn3Var.r && i2 == en3Var2.d.H) {
-                                    gn3 gn3Var2 = en3Var2.d;
-                                    gn3Var2.s = true;
-                                    Runnable runnable = gn3Var2.w;
-                                    gn3Var2.w = null;
-                                    if (runnable != null) {
-                                        runnable.run();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        } else {
-            try {
-                long nanoTime = System.nanoTime();
-                au4 au4Var = this.d.a;
-                long j = this.a;
-                if (j == 0) {
-                    min = 0.016666668f;
-                } else {
-                    min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
-                }
-                au4Var.G = min;
-                this.a = nanoTime;
-                gn3 gn3Var = this.d;
-                gn3Var.a.c.A = gn3Var.x;
-                this.d.a.onDrawFrame(gl10);
-                int glGetError = GLES20.glGetError();
-                if (glGetError == 0) {
-                    if (!this.b) {
-                        this.b = true;
-                        final int i2 = this.c;
-                        this.d.post(new Runnable(this) {
-                            public final en3 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void run() {
-                                switch (r3) {
-                                    case 0:
-                                        en3 en3Var = this.b;
-                                        en3Var.d.d(i2);
-                                        return;
-                                    default:
-                                        en3 en3Var2 = this.b;
-                                        int i22 = i2;
-                                        gn3 gn3Var2 = en3Var2.d;
-                                        if (gn3Var2.e && !gn3Var2.r && i22 == en3Var2.d.H) {
-                                            gn3 gn3Var22 = en3Var2.d;
-                                            gn3Var22.s = true;
-                                            Runnable runnable = gn3Var22.w;
-                                            gn3Var22.w = null;
-                                            if (runnable != null) {
-                                                runnable.run();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    return;
-                }
-                throw new IllegalStateException("Diamond GL error: " + glGetError);
-            } catch (RuntimeException e) {
-                fd4.g(e, true);
-                this.d.r = true;
-                this.d.post(new ke3(this, (byte) 15));
-            }
+    public final int a(float f, float f2) {
+        ln3 ln3Var = this.b;
+        RectF rectF = ln3Var.y;
+        if (ln3Var.p(rectF)) {
+            return ln3Var.x.a(f, f2, rectF);
         }
+        return 0;
     }
 
     @Override
-    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        this.b = false;
-        this.c = this.d.H;
-        if (!this.d.r) {
-            this.d.a.onSurfaceChanged(gl10, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        gn3 gn3Var = this.d;
-        int i = gn3Var.H + 1;
-        gn3Var.H = i;
-        this.c = i;
-        this.b = false;
-        this.a = 0L;
-        this.d.r = false;
-        au4 au4Var = this.d.a;
-        au4Var.c = null;
-        try {
-            au4Var.onSurfaceCreated(gl10, eGLConfig);
-        } catch (RuntimeException e) {
-            fd4.g(e, true);
-            this.d.r = true;
-            this.d.post(new ke3(this, (byte) 15));
+    public final void b(Canvas canvas) {
+        byte b = this.a;
+        ln3 ln3Var = this.b;
+        switch (b) {
+            case 3:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                d dVar = ln3Var.f;
+                dVar.a.b2.getLocationInWindow(iArr);
+                ln3Var.w.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
+                dVar.a(canvas);
+                canvas.restore();
+                return;
+            default:
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                d dVar2 = ln3Var.f;
+                dVar2.a.b2.getLocationInWindow(iArr3);
+                ln3Var.w.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
+                dVar2.a(canvas);
+                canvas.restore();
+                return;
         }
     }
 }

@@ -1,55 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class z87 extends LinearLayout {
-    public static final int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final a97 c;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_update;
+public final class z87 implements Runnable {
+    public final byte a;
+    public final ce7 b;
+    public final TL_update.TL_updatePeerBlocked c;
 
-    public z87(a97 a97Var, Context context) {
-        super(context);
-        float f;
-        this.c = a97Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(hm.L(16.0f), 0, hm.L(16.0f), hm.L(16.0f));
-        for (int i = 0; i < 2; i++) {
-            LinearLayout j = mk9.j(context, 0);
-            for (int i2 = 0; i2 < 2; i2++) {
-                LinearLayout j2 = mk9.j(context, 1);
-                LinearLayout j3 = mk9.j(context, 0);
-                int i3 = (i << 1) + i2;
-                this.a[i3] = new TextView(context);
-                this.b[i3] = new TextView(context);
-                this.a[i3].setTypeface(hm.o());
-                this.a[i3].setTextSize(1, 17.0f);
-                this.b[i3].setTextSize(1, 13.0f);
-                this.b[i3].setGravity(3);
-                j3.addView(this.a[i3]);
-                j2.addView(j3);
-                j2.addView(this.b[i3]);
-                j.addView(j2, dve.l(1.0f, -1, -2));
-            }
-            if (i == 0) {
-                f = 16.0f;
-            } else {
-                f = 0.0f;
-            }
-            addView(j, dve.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
-        }
+    public z87(ce7 ce7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
+        this.a = b;
+        this.b = ce7Var;
+        this.c = tL_updatePeerBlocked;
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = brb.G6;
-            a97 a97Var = this.c;
-            textView.setTextColor(brb.v0(i2, a97Var.getResourceProvider()));
-            this.b[i].setTextColor(brb.v0(brb.z6, a97Var.getResourceProvider()));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
+        ce7 ce7Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new z87(ce7Var, tL_updatePeerBlocked, (byte) 1));
+                return;
+            default:
+                long B1 = y57.B1(tL_updatePeerBlocked.peer_id);
+                boolean z = tL_updatePeerBlocked.blocked;
+                LongSparseIntArray longSparseIntArray = ce7Var.x0;
+                if (z) {
+                    if (longSparseIntArray.indexOfKey(B1) < 0) {
+                        longSparseIntArray.put(B1, 1);
+                    }
+                } else {
+                    longSparseIntArray.delete(B1);
+                }
+                ce7Var.getNotificationCenter().k(44, new Object[0]);
+                ce7Var.O1().m0(B1, tL_updatePeerBlocked.blocked_my_stories_from, false);
+                return;
         }
     }
 }

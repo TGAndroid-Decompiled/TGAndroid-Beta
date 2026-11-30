@@ -18,23 +18,23 @@ import org.telegram.ui.m;
 import org.telegram.ui.o;
 public final class m extends FrameLayout {
     public int E;
-    public x0d F;
+    public m0d F;
     public boolean G;
     public String H;
     public String I;
     public boolean J;
     public float K;
-    public zw L;
+    public zv L;
     public final o M;
     public int a;
-    public final hx b;
-    public final ey c;
-    public final v66 d;
-    public final ix e;
+    public final hw b;
+    public final dx c;
+    public final a66 d;
+    public final iw e;
     public final l f;
     public boolean h;
     public boolean n;
-    public cx r;
+    public cw r;
     public boolean s;
     public boolean w;
     public int x;
@@ -44,38 +44,38 @@ public final class m extends FrameLayout {
         super(activity);
         boolean z;
         this.M = oVar;
-        int i = brb.Gl;
-        this.x = brb.w0(null, i, false);
-        int w0 = brb.w0(null, i, false);
+        int i = pqb.Gl;
+        this.x = pqb.w0(null, i, false);
+        int w0 = pqb.w0(null, i, false);
         this.y = w0;
         this.E = w0;
         this.G = false;
         this.K = -1.0f;
-        hx hxVar = new hx(this, activity);
-        this.b = hxVar;
-        hxVar.setClipToPadding(false);
-        hxVar.setPadding(0, hm.L(56.0f), 0, 0);
-        hxVar.setTopGlowOffset(hm.L(56.0f));
-        ((hd3) hxVar.getItemAnimator()).C = false;
+        hw hwVar = new hw(this, activity);
+        this.b = hwVar;
+        hwVar.setClipToPadding(false);
+        hwVar.setPadding(0, gl.M(56.0f), 0, 0);
+        hwVar.setTopGlowOffset(gl.M(56.0f));
+        ((ic3) hwVar.getItemAnimator()).C = false;
         if (oVar.L != null) {
             z = true;
         } else {
             z = false;
         }
-        ey eyVar = new ey(oVar, activity, z);
-        this.c = eyVar;
-        hxVar.setAdapter(eyVar);
-        v66 v66Var = new v66(1, false);
-        this.d = v66Var;
-        hxVar.setLayoutManager(v66Var);
-        hxVar.setOnScrollListener(new defpackage.y(this, (byte) 5));
-        addView(hxVar, dve.c(-1.0f, -1));
-        ?? j32Var = new j32(getContext());
-        this.e = j32Var;
-        j32Var.setShouldWaitWebViewScroll(true);
-        j32Var.setFullSize(true);
-        j32Var.setAllowFullSizeSwipe(true);
-        l lVar = new l(this, getContext(), brb.w0(null, brb.d6, false));
+        dx dxVar = new dx(oVar, activity, z);
+        this.c = dxVar;
+        hwVar.setAdapter(dxVar);
+        a66 a66Var = new a66(1, false);
+        this.d = a66Var;
+        hwVar.setLayoutManager(a66Var);
+        hwVar.setOnScrollListener(new defpackage.y(this, (byte) 4));
+        addView(hwVar, que.c(-1.0f, -1));
+        ?? n22Var = new n22(getContext());
+        this.e = n22Var;
+        n22Var.setShouldWaitWebViewScroll(true);
+        n22Var.setFullSize(true);
+        n22Var.setAllowFullSizeSwipe(true);
+        l lVar = new l(this, getContext(), pqb.w0(null, pqb.d6, false));
         this.f = lVar;
         lVar.setOnCloseRequestedListener(new Runnable(this) {
             public final m b;
@@ -94,11 +94,11 @@ public final class m extends FrameLayout {
                         o oVar2 = mVar.M;
                         LaunchActivity launchActivity = LaunchActivity.H1;
                         if (launchActivity != null) {
-                            yy0 O = launchActivity.O();
+                            zx0 O = launchActivity.O();
                             if (O != null) {
                                 int i2 = 0;
                                 while (true) {
-                                    HashMap hashMap = yy0.L;
+                                    HashMap hashMap = zx0.L;
                                     if (i2 < hashMap.size()) {
                                         ArrayList arrayList = (ArrayList) hashMap.get(Integer.valueOf(i2));
                                         if (arrayList != null) {
@@ -107,9 +107,9 @@ public final class m extends FrameLayout {
                                             while (i3 < size) {
                                                 Object obj = arrayList.get(i3);
                                                 i3++;
-                                                xy0 xy0Var = (xy0) obj;
-                                                if (xy0Var.J == oVar2) {
-                                                    z2 = O.h(i2, xy0Var, true);
+                                                yx0 yx0Var = (yx0) obj;
+                                                if (yx0Var.J == oVar2) {
+                                                    z2 = O.h(i2, yx0Var, true);
                                                 }
                                             }
                                             continue;
@@ -129,22 +129,22 @@ public final class m extends FrameLayout {
                         mVar.f.l(true, false);
                         return;
                     default:
-                        ix ixVar = mVar.e;
+                        iw iwVar = mVar.e;
                         mVar.f.l(false, false);
-                        cx cxVar = mVar.r;
-                        if (cxVar != null) {
-                            cxVar.a.setTranslationY(((ixVar.getTopActionBarOffsetY() + (-ixVar.getOffsetY())) - ixVar.getSwipeOffsetY()) / 2.0f);
+                        cw cwVar = mVar.r;
+                        if (cwVar != null) {
+                            cwVar.a.setTranslationY(((iwVar.getTopActionBarOffsetY() + (-iwVar.getOffsetY())) - iwVar.getSwipeOffsetY()) / 2.0f);
                         }
                         mVar.M.d0();
                         return;
                 }
             }
         });
-        lVar.setWebViewProgressListener(new gx(this, (byte) 0));
-        lVar.setDelegate(new jx(this));
-        lVar.setWebViewScrollListener(new tp9(this, (byte) 7));
-        j32Var.addView(lVar, dve.c(-1.0f, -1));
-        j32Var.setScrollEndListener(new Runnable(this) {
+        lVar.setWebViewProgressListener(new gw(this, (byte) 0));
+        lVar.setDelegate(new jw(this));
+        lVar.setWebViewScrollListener(new kp9(this, (byte) 6));
+        n22Var.addView(lVar, que.c(-1.0f, -1));
+        n22Var.setScrollEndListener(new Runnable(this) {
             public final m b;
 
             {
@@ -161,11 +161,11 @@ public final class m extends FrameLayout {
                         o oVar2 = mVar.M;
                         LaunchActivity launchActivity = LaunchActivity.H1;
                         if (launchActivity != null) {
-                            yy0 O = launchActivity.O();
+                            zx0 O = launchActivity.O();
                             if (O != null) {
                                 int i2 = 0;
                                 while (true) {
-                                    HashMap hashMap = yy0.L;
+                                    HashMap hashMap = zx0.L;
                                     if (i2 < hashMap.size()) {
                                         ArrayList arrayList = (ArrayList) hashMap.get(Integer.valueOf(i2));
                                         if (arrayList != null) {
@@ -174,9 +174,9 @@ public final class m extends FrameLayout {
                                             while (i3 < size) {
                                                 Object obj = arrayList.get(i3);
                                                 i3++;
-                                                xy0 xy0Var = (xy0) obj;
-                                                if (xy0Var.J == oVar2) {
-                                                    z2 = O.h(i2, xy0Var, true);
+                                                yx0 yx0Var = (yx0) obj;
+                                                if (yx0Var.J == oVar2) {
+                                                    z2 = O.h(i2, yx0Var, true);
                                                 }
                                             }
                                             continue;
@@ -196,19 +196,19 @@ public final class m extends FrameLayout {
                         mVar.f.l(true, false);
                         return;
                     default:
-                        ix ixVar = mVar.e;
+                        iw iwVar = mVar.e;
                         mVar.f.l(false, false);
-                        cx cxVar = mVar.r;
-                        if (cxVar != null) {
-                            cxVar.a.setTranslationY(((ixVar.getTopActionBarOffsetY() + (-ixVar.getOffsetY())) - ixVar.getSwipeOffsetY()) / 2.0f);
+                        cw cwVar = mVar.r;
+                        if (cwVar != null) {
+                            cwVar.a.setTranslationY(((iwVar.getTopActionBarOffsetY() + (-iwVar.getOffsetY())) - iwVar.getSwipeOffsetY()) / 2.0f);
                         }
                         mVar.M.d0();
                         return;
                 }
             }
         });
-        j32Var.setDelegate(new m0(this, (byte) 22));
-        j32Var.setScrollListener(new Runnable(this) {
+        n22Var.setDelegate(new m0(this, (byte) 20));
+        n22Var.setScrollListener(new Runnable(this) {
             public final m b;
 
             {
@@ -225,11 +225,11 @@ public final class m extends FrameLayout {
                         o oVar2 = mVar.M;
                         LaunchActivity launchActivity = LaunchActivity.H1;
                         if (launchActivity != null) {
-                            yy0 O = launchActivity.O();
+                            zx0 O = launchActivity.O();
                             if (O != null) {
                                 int i2 = 0;
                                 while (true) {
-                                    HashMap hashMap = yy0.L;
+                                    HashMap hashMap = zx0.L;
                                     if (i2 < hashMap.size()) {
                                         ArrayList arrayList = (ArrayList) hashMap.get(Integer.valueOf(i2));
                                         if (arrayList != null) {
@@ -238,9 +238,9 @@ public final class m extends FrameLayout {
                                             while (i3 < size) {
                                                 Object obj = arrayList.get(i3);
                                                 i3++;
-                                                xy0 xy0Var = (xy0) obj;
-                                                if (xy0Var.J == oVar2) {
-                                                    z2 = O.h(i2, xy0Var, true);
+                                                yx0 yx0Var = (yx0) obj;
+                                                if (yx0Var.J == oVar2) {
+                                                    z2 = O.h(i2, yx0Var, true);
                                                 }
                                             }
                                             continue;
@@ -260,19 +260,19 @@ public final class m extends FrameLayout {
                         mVar.f.l(true, false);
                         return;
                     default:
-                        ix ixVar = mVar.e;
+                        iw iwVar = mVar.e;
                         mVar.f.l(false, false);
-                        cx cxVar = mVar.r;
-                        if (cxVar != null) {
-                            cxVar.a.setTranslationY(((ixVar.getTopActionBarOffsetY() + (-ixVar.getOffsetY())) - ixVar.getSwipeOffsetY()) / 2.0f);
+                        cw cwVar = mVar.r;
+                        if (cwVar != null) {
+                            cwVar.a.setTranslationY(((iwVar.getTopActionBarOffsetY() + (-iwVar.getOffsetY())) - iwVar.getSwipeOffsetY()) / 2.0f);
                         }
                         mVar.M.d0();
                         return;
                 }
             }
         });
-        j32Var.setTopActionBarOffsetY(hm.L(56.0f) + hm.m);
-        addView((View) j32Var, dve.c(-1.0f, -1));
+        n22Var.setTopActionBarOffsetY(gl.M(56.0f) + gl.m);
+        addView((View) n22Var, que.c(-1.0f, -1));
         a();
         setType(0);
     }
@@ -285,37 +285,37 @@ public final class m extends FrameLayout {
         l lVar = this.f;
         lVar.f();
         lVar.a = null;
-        int i = brb.Gl;
-        this.x = brb.w0(null, i, false);
-        int w0 = brb.w0(null, i, false);
+        int i = pqb.Gl;
+        this.x = pqb.w0(null, i, false);
+        int w0 = pqb.w0(null, i, false);
         this.y = w0;
         this.E = w0;
-        cx cxVar = this.r;
-        if (cxVar != null) {
-            if (hm.B(w0) <= 0.721f) {
+        cw cwVar = this.r;
+        if (cwVar != null) {
+            if (gl.B(w0) <= 0.721f) {
                 z = true;
             } else {
                 z = false;
             }
-            cxVar.b(z, true);
+            cwVar.b(z, true);
             this.r.setBackgroundColor(this.y);
-            cx cxVar2 = this.r;
+            cw cwVar2 = this.r;
             this.n = false;
-            hm.T3(cxVar2, false, 1.0f, true, false);
+            gl.U3(cwVar2, false, 1.0f, true, false);
         }
-        ey eyVar = this.c;
-        eyVar.F = null;
-        eyVar.e.clear();
-        eyVar.f.clear();
-        eyVar.s.clear();
-        eyVar.w.clear();
-        eyVar.h.clear();
-        eyVar.r.clear();
-        eyVar.n.clear();
-        eyVar.y.clear();
-        eyVar.x.clear();
-        eyVar.G = null;
-        eyVar.f();
+        dx dxVar = this.c;
+        dxVar.F = null;
+        dxVar.e.clear();
+        dxVar.f.clear();
+        dxVar.s.clear();
+        dxVar.w.clear();
+        dxVar.h.clear();
+        dxVar.r.clear();
+        dxVar.n.clear();
+        dxVar.y.clear();
+        dxVar.x.clear();
+        dxVar.G = null;
+        dxVar.f();
         invalidate();
     }
 
@@ -327,19 +327,19 @@ public final class m extends FrameLayout {
     }
 
     public final boolean c() {
-        ey eyVar;
+        dx dxVar;
         TLRPC.WebPage webPage;
         TL_iv.Page page;
-        if (!e() && (eyVar = this.c) != null && (webPage = eyVar.F) != null && (page = webPage.cached_page) != null && page.local != null) {
+        if (!e() && (dxVar = this.c) != null && (webPage = dxVar.F) != null && (page = webPage.cached_page) != null && page.local != null) {
             return true;
         }
         return false;
     }
 
     public final boolean d() {
-        mw0 webView;
+        nv0 webView;
         String r;
-        if (!e() || (webView = getWebView()) == null || (r = qw0.r(webView.getUrl())) == null || !qw0.n(Uri.parse(r))) {
+        if (!e() || (webView = getWebView()) == null || (r = rv0.r(webView.getUrl())) == null || !rv0.n(Uri.parse(r))) {
             return false;
         }
         return true;
@@ -360,46 +360,46 @@ public final class m extends FrameLayout {
     public final void f() {
         int i;
         if (b()) {
-            sx sxVar = this.M.L;
+            sw swVar = this.M.L;
             int i2 = 0;
-            if (sxVar != null) {
+            if (swVar != null) {
                 i = 1;
             } else {
                 i = 0;
             }
-            if (sxVar != null) {
-                i2 = hm.L(32.0f);
+            if (swVar != null) {
+                i2 = gl.M(32.0f);
             }
             this.d.g1(i, i2);
         } else if (e()) {
-            ix ixVar = this.e;
-            ixVar.setSwipeOffsetY(ixVar.getTopActionBarOffsetY() + (-ixVar.getOffsetY()));
+            iw iwVar = this.e;
+            iwVar.setSwipeOffsetY(iwVar.getTopActionBarOffsetY() + (-iwVar.getOffsetY()));
         }
     }
 
     public final void g(int i, boolean z) {
         o oVar = this.M;
-        sx sxVar = oVar.L;
+        sw swVar = oVar.L;
         if (z) {
-            int v = brb.v(brb.w0(null, brb.Gl, false), i);
+            int v = pqb.v(pqb.w0(null, pqb.Gl, false), i);
             this.x = v;
             if (this == oVar.v0[0]) {
-                if (rha.s0) {
+                if (kha.s0) {
                     oVar.i0.d(v, true);
                 }
-                if (sxVar != null) {
-                    sxVar.u();
+                if (swVar != null) {
+                    swVar.t();
                 }
             }
         } else {
-            int v2 = brb.v(-1, i);
+            int v2 = pqb.v(-1, i);
             this.y = v2;
             if (this == oVar.v0[0]) {
-                if (rha.s0) {
+                if (kha.s0) {
                     oVar.i0.setMenuColors(v2);
                 }
-                if (sxVar != null) {
-                    sxVar.u();
+                if (swVar != null) {
+                    swVar.t();
                 }
             }
         }
@@ -407,37 +407,37 @@ public final class m extends FrameLayout {
     }
 
     public int getActionBarColor() {
-        if (e() && rha.s0) {
+        if (e() && kha.s0) {
             return this.x;
         }
-        return brb.w0(null, brb.Gl, false);
+        return pqb.w0(null, pqb.Gl, false);
     }
 
-    public ey getAdapter() {
+    public dx getAdapter() {
         return this.c;
     }
 
     public int getBackgroundColor() {
-        if (e() && rha.s0) {
+        if (e() && kha.s0) {
             if (this.n) {
-                return brb.w0(null, brb.Gl, false);
+                return pqb.w0(null, pqb.Gl, false);
             }
             return this.y;
         }
-        return brb.w0(null, brb.Gl, false);
+        return pqb.w0(null, pqb.Gl, false);
     }
 
     public float getListTop() {
         int i;
         if (b()) {
-            hx hxVar = this.b;
-            float height = hxVar.getHeight();
-            for (int i2 = 0; i2 < hxVar.getChildCount(); i2++) {
-                View childAt = hxVar.getChildAt(i2);
-                if (hxVar.getLayoutManager() == null) {
+            hw hwVar = this.b;
+            float height = hwVar.getHeight();
+            for (int i2 = 0; i2 < hwVar.getChildCount(); i2++) {
+                View childAt = hwVar.getChildAt(i2);
+                if (hwVar.getLayoutManager() == null) {
                     i = 0;
                 } else {
-                    hxVar.getLayoutManager().getClass();
+                    hwVar.getLayoutManager().getClass();
                     i = RecyclerView.V(childAt).f;
                 }
                 if (i == 2147483646) {
@@ -454,33 +454,33 @@ public final class m extends FrameLayout {
         }
     }
 
-    public u99 getListView() {
+    public l99 getListView() {
         return this.b;
     }
 
     public float getProgress() {
-        mw0 webView;
-        ey eyVar;
+        nv0 webView;
+        dx dxVar;
         int i;
         int A;
         View m;
         float min;
-        sx sxVar = this.M.L;
+        sw swVar = this.M.L;
         if (b()) {
             float f = this.K;
             if (f >= 0.0f) {
                 return f;
             }
-            v66 v66Var = this.d;
-            int K0 = v66Var.K0();
-            View m2 = v66Var.m(K0);
+            a66 a66Var = this.d;
+            int K0 = a66Var.K0();
+            View m2 = a66Var.m(K0);
             if (m2 != null) {
                 int[] iArr = this.c.K;
-                hx hxVar = this.b;
+                hw hwVar = this.b;
                 int i2 = 0;
                 if (iArr == null) {
-                    int M0 = v66Var.M0();
-                    if (sxVar != null) {
+                    int M0 = a66Var.M0();
+                    if (swVar != null) {
                         if (K0 < 1) {
                             K0 = 1;
                         }
@@ -488,19 +488,19 @@ public final class m extends FrameLayout {
                             M0 = 1;
                         }
                     }
-                    int A2 = v66Var.A() - 2;
+                    int A2 = a66Var.A() - 2;
                     if (M0 >= A2) {
-                        m = v66Var.m(A2);
+                        m = a66Var.m(A2);
                     } else {
-                        m = v66Var.m(K0);
+                        m = a66Var.m(K0);
                     }
                     if (m != null) {
                         float width = getWidth() / (A - 1);
                         float measuredHeight = m.getMeasuredHeight();
                         if (M0 >= A2) {
-                            min = (((A2 - K0) * width) * (hxVar.getMeasuredHeight() - m.getTop())) / measuredHeight;
+                            min = (((A2 - K0) * width) * (hwVar.getMeasuredHeight() - m.getTop())) / measuredHeight;
                         } else {
-                            min = (1.0f - ((Math.min(0, m.getTop() - hxVar.getPaddingTop()) + measuredHeight) / measuredHeight)) * width;
+                            min = (1.0f - ((Math.min(0, m.getTop() - hwVar.getPaddingTop()) + measuredHeight) / measuredHeight)) * width;
                         }
                         return ((K0 * width) + min) / getWidth();
                     }
@@ -511,10 +511,10 @@ public final class m extends FrameLayout {
                     } else {
                         i = 0;
                     }
-                    if (K0 != 0 || sxVar == null) {
+                    if (K0 != 0 || swVar == null) {
                         i2 = -m2.getTop();
                     }
-                    return Utilities.l((i + i2) / Math.max(1, eyVar.L - hxVar.getHeight()));
+                    return Utilities.l((i + i2) / Math.max(1, dxVar.L - hwVar.getHeight()));
                 }
             }
         } else if (e() && (webView = this.f.getWebView()) != null) {
@@ -524,10 +524,10 @@ public final class m extends FrameLayout {
     }
 
     public String getSubtitle() {
-        mw0 webView;
+        nv0 webView;
         String uri;
         String[] split;
-        wu wuVar;
+        wt wtVar;
         if (!e() || (webView = this.f.getWebView()) == null) {
             return "";
         }
@@ -537,7 +537,7 @@ public final class m extends FrameLayout {
         try {
             String url = webView.getUrl();
             this.H = url;
-            Uri parse = Uri.parse(qw0.r(url));
+            Uri parse = Uri.parse(rv0.r(url));
             if (parse.getScheme() != null && (parse.getScheme().equalsIgnoreCase("http") || parse.getScheme().equalsIgnoreCase("https"))) {
                 uri = parse.getSchemeSpecificPart();
             } else {
@@ -550,18 +550,18 @@ public final class m extends FrameLayout {
                         if (parse2.getHost() != null) {
                             parse = parse2;
                         }
-                        String a = m11.a(parse.getHost());
-                        if (a.split("\\.").length > 2 && (wuVar = this.M.i0) != null && ei5.h(a, wuVar.F) > hm.q.x - hm.L(162.0f)) {
+                        String a = n01.a(parse.getHost());
+                        if (a.split("\\.").length > 2 && (wtVar = this.M.i0) != null && jh5.h(a, wtVar.F) > gl.q.x - gl.M(162.0f)) {
                             a = split[split.length - 2] + '.' + split[split.length - 1];
                         }
-                        uri = m11.x(parse, null, "", a, null);
+                        uri = n01.x(parse, null, "", a, null);
                     } catch (Exception e) {
-                        fd4.g(e, false);
+                        yc4.g(e, false);
                     }
                     uri = URLDecoder.decode(uri.replaceAll("\\+", "%2b"), "UTF-8");
                 }
             } catch (Exception e2) {
-                fd4.g(e2, true);
+                yc4.g(e2, true);
             }
             if (uri.startsWith("//")) {
                 uri = uri.substring(2);
@@ -584,7 +584,7 @@ public final class m extends FrameLayout {
     }
 
     public String getTitle() {
-        mw0 webView;
+        nv0 webView;
         TLRPC.WebPage webPage;
         if (b() && (webPage = this.c.F) != null) {
             String str = webPage.site_name;
@@ -602,11 +602,11 @@ public final class m extends FrameLayout {
         return "";
     }
 
-    public qw0 getWebContainer() {
+    public rv0 getWebContainer() {
         return this.f;
     }
 
-    public mw0 getWebView() {
+    public nv0 getWebView() {
         l lVar = this.f;
         if (lVar != null) {
             return lVar.getWebView();
@@ -616,18 +616,18 @@ public final class m extends FrameLayout {
 
     @Override
     public final void onAttachedToWindow() {
-        cx cxVar;
+        cw cwVar;
         boolean z;
         super.onAttachedToWindow();
-        if (this.n && (cxVar = this.r) != null) {
-            int i = brb.Gl;
-            if (hm.B(brb.w0(null, i, false)) <= 0.721f) {
+        if (this.n && (cwVar = this.r) != null) {
+            int i = pqb.Gl;
+            if (gl.B(pqb.w0(null, i, false)) <= 0.721f) {
                 z = true;
             } else {
                 z = false;
             }
-            cxVar.b(z, false);
-            asb.h(i, null, this.r);
+            cwVar.b(z, false);
+            nrb.h(i, null, this.r);
         }
     }
 
@@ -648,11 +648,11 @@ public final class m extends FrameLayout {
         }
         if (oVar.g0.e) {
             oVar.h0.invalidate();
-            oVar.V((int) (((hm.L(56.0f) - oVar.g0.h) * (f / getMeasuredWidth())) + oVar.g0.h));
+            oVar.V((int) (((gl.M(56.0f) - oVar.g0.h) * (f / getMeasuredWidth())) + oVar.g0.h));
         }
-        sx sxVar = oVar.L;
-        if (sxVar != null) {
-            sxVar.A();
+        sw swVar = oVar.L;
+        if (swVar != null) {
+            swVar.A();
         }
     }
 
@@ -675,35 +675,35 @@ public final class m extends FrameLayout {
         this.e.setVisibility(i3);
     }
 
-    public void setWeb(zw zwVar) {
-        zw zwVar2 = this.L;
-        if (zwVar2 != zwVar) {
-            if (zwVar2 != null) {
-                zwVar2.c(this);
+    public void setWeb(zv zvVar) {
+        zv zvVar2 = this.L;
+        if (zvVar2 != zvVar) {
+            if (zvVar2 != null) {
+                zvVar2.c(this);
             }
-            this.L = zwVar;
-            if (zwVar != null) {
-                mw0 mw0Var = zwVar.b;
-                if (mw0Var != null) {
-                    mw0Var.onResume();
-                    this.f.L(aec.t0, zwVar.b, zwVar.d, zwVar.x, false);
-                    g(zwVar.q, true);
-                    g(zwVar.r, false);
+            this.L = zvVar;
+            if (zvVar != null) {
+                nv0 nv0Var = zvVar.b;
+                if (nv0Var != null) {
+                    nv0Var.onResume();
+                    this.f.L(pdc.t0, zvVar.b, zvVar.d, zvVar.x, false);
+                    g(zvVar.q, true);
+                    g(zvVar.r, false);
                 } else {
-                    String str = zwVar.x;
+                    String str = zvVar.x;
                     if (str != null) {
-                        this.f.q(aec.t0, str, false);
+                        this.f.q(pdc.t0, str, false);
                     }
                 }
             }
-            x0d x0dVar = this.F;
-            if (x0dVar != null) {
-                x0dVar.a();
-                x0d x0dVar2 = this.F;
-                TLRPC.TL_webPage tL_webPage = x0dVar2.j;
+            m0d m0dVar = this.F;
+            if (m0dVar != null) {
+                m0dVar.a();
+                m0d m0dVar2 = this.F;
+                TLRPC.TL_webPage tL_webPage = m0dVar2.j;
                 if (tL_webPage != null) {
-                    z0d.o(tL_webPage);
-                    x0dVar2.j = null;
+                    o0d.o(tL_webPage);
+                    m0dVar2.j = null;
                 }
                 this.F = null;
             }

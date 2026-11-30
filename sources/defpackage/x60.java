@@ -1,10 +1,32 @@
 package defpackage;
-public final class x60 implements et7 {
-    public static final x60 a = new Object();
-    public static final vb4 b = vb4.c("trigger");
+
+import android.view.View;
+public final class x60 implements View.OnClickListener {
+    public final byte a;
+    public final hl8 b;
+
+    public x60(hl8 hl8Var, byte b) {
+        this.a = b;
+        this.b = hl8Var;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((ft7) obj2).e(b, ((l90) ((l03) obj)).a);
+    public final void onClick(View view) {
+        byte b = this.a;
+        hl8 hl8Var = this.b;
+        switch (b) {
+            case 0:
+                hl8Var.b(true);
+                return;
+            case 1:
+                hl8Var.b(true);
+                return;
+            case 2:
+                hl8Var.b(true);
+                return;
+            default:
+                hl8Var.b(true);
+                return;
+        }
     }
 }

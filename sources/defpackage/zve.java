@@ -1,30 +1,16 @@
 package defpackage;
-
-import android.os.Build;
-import android.util.Log;
 public abstract class zve {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
         }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT < 26) {
-            String concat = "TRuntime.".concat(str);
-            if (concat.length() > 23) {
-                return concat.substring(0, 23);
-            }
-            return concat;
-        }
-        return "TRuntime.".concat(str);
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

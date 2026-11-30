@@ -1,24 +1,32 @@
 package defpackage;
-public final class r46 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final mca c;
 
-    static {
-        String str = ifc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
+import android.animation.ValueAnimator;
+public final class r46 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final u46 b;
+    public final t46 c;
+
+    public r46(u46 u46Var, t46 t46Var, byte b) {
+        this.a = b;
+        this.b = u46Var;
+        this.c = t46Var;
     }
 
-    public r46(int i, long j, mca mcaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = mcaVar;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        t46 t46Var = this.c;
+        u46 u46Var = this.b;
+        switch (b) {
+            case 0:
+                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u46Var.invalidate();
+                return;
+            default:
+                u46Var.getClass();
+                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u46Var.invalidate();
+                return;
+        }
     }
 }

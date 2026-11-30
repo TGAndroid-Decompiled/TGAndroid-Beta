@@ -1,26 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class me0 implements Parcelable {
-    public static final Parcelable.Creator<me0> CREATOR = new g41((byte) 5);
-    public final ArrayList a;
-    public final ArrayList b;
+import android.graphics.Paint;
+public final class me0 extends r56 {
+    public final kqb q;
+    public final Paint r;
+    public int s;
 
-    public me0(Parcel parcel) {
-        this.a = parcel.createStringArrayList();
-        this.b = parcel.createTypedArrayList(le0.CREATOR);
+    public me0(pk1 pk1Var, kqb kqbVar) {
+        super(pk1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = kqbVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeTypedList(this.b);
+    public final void a() {
+        super.a();
+        this.s = en2.f(0.3f, pqb.v0(pqb.d6, this.q), this.m);
     }
 }

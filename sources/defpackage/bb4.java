@@ -1,61 +1,45 @@
 package defpackage;
+public final class bb4 {
+    public final Long a;
+    public final int b;
+    public final String c;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class bb4 implements Continuation, NativeLifecycleLock.NativePointerCallable, xab {
-    public final byte a;
-    public final String b;
-
-    public bb4(hn2 hn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
+    public bb4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
-            default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(hn2.p(task));
-                }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
+    public final boolean equals(Object obj) {
+        if ((obj instanceof bb4) && obj.toString().equals(toString())) {
+            return true;
         }
+        return false;
     }
 
-    public bb4(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
+        String l;
+        StringBuilder sb = new StringBuilder();
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
+        } else {
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

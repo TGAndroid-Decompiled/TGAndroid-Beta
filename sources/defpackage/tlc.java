@@ -1,14 +1,8 @@
 package defpackage;
+public interface tlc {
+    void a();
 
-import android.text.TextPaint;
-public final class tlc {
-    public int a;
-    public CharSequence b;
-    public int c;
+    void b();
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ei5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
-    }
+    void c();
 }

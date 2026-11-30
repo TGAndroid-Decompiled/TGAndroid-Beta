@@ -1,30 +1,32 @@
 package defpackage;
-public final class i2d extends dp {
-    public final byte e;
 
-    public i2d(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
-    }
+import java.util.Set;
+public final class i2d {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
 
-    @Override
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !j2d.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = g2d.a;
-                if (j2d.b.b()) {
-                    return k2d.a.getStatics().isMultiProcessEnabled();
-                }
-                xjc.f("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (!j2d.a("MULTI_PROFILE")) {
-                    return false;
-                }
-                return super.b();
+    public static int a(int i, int i2, String str, String str2) {
+        if (!str.isEmpty() && i != -1) {
+            if (!str.equals(str2)) {
+                return -1;
+            }
+            return i + i2;
         }
+        return i;
     }
 }

@@ -1,45 +1,17 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class pv1 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class pv1 implements Runnable {
     public final byte a;
-    public final qv1 b;
+    public final ChatActivityEnterView b;
 
-    public pv1(qv1 qv1Var, byte b) {
+    public pv1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.b = qv1Var;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qv1 qv1Var = this.b;
-        switch (b) {
-            case 0:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = qv1Var.b.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = qv1Var.b.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view3 = qv1Var.b.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pv1.run():void");
     }
 }

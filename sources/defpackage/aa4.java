@@ -1,34 +1,115 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class aa4 implements Interpolator {
-    public static final float[] c = {0.0f, 1.0E-4f, 2.0E-4f, 5.0E-4f, 8.0E-4f, 0.0013f, 0.0018f, 0.0024f, 0.0032f, 0.004f, 0.0049f, 0.0059f, 0.0069f, 0.0081f, 0.0093f, 0.0106f, 0.012f, 0.0135f, 0.0151f, 0.0167f, 0.0184f, 0.0201f, 0.022f, 0.0239f, 0.0259f, 0.0279f, 0.03f, 0.0322f, 0.0345f, 0.0368f, 0.0391f, 0.0416f, 0.0441f, 0.0466f, 0.0492f, 0.0519f, 0.0547f, 0.0574f, 0.0603f, 0.0632f, 0.0662f, 0.0692f, 0.0722f, 0.0754f, 0.0785f, 0.0817f, 0.085f, 0.0884f, 0.0917f, 0.0952f, 0.0986f, 0.1021f, 0.1057f, 0.1093f, 0.113f, 0.1167f, 0.1205f, 0.1243f, 0.1281f, 0.132f, 0.1359f, 0.1399f, 0.1439f, 0.148f, 0.1521f, 0.1562f, 0.1604f, 0.1647f, 0.1689f, 0.1732f, 0.1776f, 0.182f, 0.1864f, 0.1909f, 0.1954f, 0.1999f, 0.2045f, 0.2091f, 0.2138f, 0.2184f, 0.2232f, 0.2279f, 0.2327f, 0.2376f, 0.2424f, 0.2473f, 0.2523f, 0.2572f, 0.2622f, 0.2673f, 0.2723f, 0.2774f, 0.2826f, 0.2877f, 0.2929f, 0.2982f, 0.3034f, 0.3087f, 0.3141f, 0.3194f, 0.3248f, 0.3302f, 0.3357f, 0.3412f, 0.3467f, 0.3522f, 0.3578f, 0.3634f, 0.369f, 0.3747f, 0.3804f, 0.3861f, 0.3918f, 0.3976f, 0.4034f, 0.4092f, 0.4151f, 0.421f, 0.4269f, 0.4329f, 0.4388f, 0.4448f, 0.4508f, 0.4569f, 0.463f, 0.4691f, 0.4752f, 0.4814f, 0.4876f, 0.4938f, 0.5f, 0.5063f, 0.5126f, 0.5189f, 0.5252f, 0.5316f, 0.538f, 0.5444f, 0.5508f, 0.5573f, 0.5638f, 0.5703f, 0.5768f, 0.5834f, 0.59f, 0.5966f, 0.6033f, 0.6099f, 0.6166f, 0.6233f, 0.6301f, 0.6369f, 0.6436f, 0.6505f, 0.6573f, 0.6642f, 0.671f, 0.678f, 0.6849f, 0.6919f, 0.6988f, 0.7059f, 0.7129f, 0.7199f, 0.727f, 0.7341f, 0.7413f, 0.7484f, 0.7556f, 0.7628f, 0.77f, 0.7773f, 0.7846f, 0.7919f, 0.7992f, 0.8066f, 0.814f, 0.8214f, 0.8288f, 0.8363f, 0.8437f, 0.8513f, 0.8588f, 0.8664f, 0.874f, 0.8816f, 0.8892f, 0.8969f, 0.9046f, 0.9124f, 0.9201f, 0.928f, 0.9358f, 0.9437f, 0.9516f, 0.9595f, 0.9675f, 0.9755f, 0.9836f, 0.9918f, 1.0f};
-    public static final float[] d = {0.0f, 1.0E-4f, 2.0E-4f, 5.0E-4f, 9.0E-4f, 0.0014f, 0.002f, 0.0027f, 0.0036f, 0.0046f, 0.0058f, 0.0071f, 0.0085f, 0.0101f, 0.0118f, 0.0137f, 0.0158f, 0.018f, 0.0205f, 0.0231f, 0.0259f, 0.0289f, 0.0321f, 0.0355f, 0.0391f, 0.043f, 0.0471f, 0.0514f, 0.056f, 0.0608f, 0.066f, 0.0714f, 0.0771f, 0.083f, 0.0893f, 0.0959f, 0.1029f, 0.1101f, 0.1177f, 0.1257f, 0.1339f, 0.1426f, 0.1516f, 0.161f, 0.1707f, 0.1808f, 0.1913f, 0.2021f, 0.2133f, 0.2248f, 0.2366f, 0.2487f, 0.2611f, 0.2738f, 0.2867f, 0.2998f, 0.3131f, 0.3265f, 0.34f, 0.3536f, 0.3673f, 0.381f, 0.3946f, 0.4082f, 0.4217f, 0.4352f, 0.4485f, 0.4616f, 0.4746f, 0.4874f, 0.5f, 0.5124f, 0.5246f, 0.5365f, 0.5482f, 0.5597f, 0.571f, 0.582f, 0.5928f, 0.6033f, 0.6136f, 0.6237f, 0.6335f, 0.6431f, 0.6525f, 0.6616f, 0.6706f, 0.6793f, 0.6878f, 0.6961f, 0.7043f, 0.7122f, 0.7199f, 0.7275f, 0.7349f, 0.7421f, 0.7491f, 0.7559f, 0.7626f, 0.7692f, 0.7756f, 0.7818f, 0.7879f, 0.7938f, 0.7996f, 0.8053f, 0.8108f, 0.8162f, 0.8215f, 0.8266f, 0.8317f, 0.8366f, 0.8414f, 0.8461f, 0.8507f, 0.8551f, 0.8595f, 0.8638f, 0.8679f, 0.872f, 0.876f, 0.8798f, 0.8836f, 0.8873f, 0.8909f, 0.8945f, 0.8979f, 0.9013f, 0.9046f, 0.9078f, 0.9109f, 0.9139f, 0.9169f, 0.9198f, 0.9227f, 0.9254f, 0.9281f, 0.9307f, 0.9333f, 0.9358f, 0.9382f, 0.9406f, 0.9429f, 0.9452f, 0.9474f, 0.9495f, 0.9516f, 0.9536f, 0.9556f, 0.9575f, 0.9594f, 0.9612f, 0.9629f, 0.9646f, 0.9663f, 0.9679f, 0.9695f, 0.971f, 0.9725f, 0.9739f, 0.9753f, 0.9766f, 0.9779f, 0.9791f, 0.9803f, 0.9815f, 0.9826f, 0.9837f, 0.9848f, 0.9858f, 0.9867f, 0.9877f, 0.9885f, 0.9894f, 0.9902f, 0.991f, 0.9917f, 0.9924f, 0.9931f, 0.9937f, 0.9944f, 0.9949f, 0.9955f, 0.996f, 0.9964f, 0.9969f, 0.9973f, 0.9977f, 0.998f, 0.9984f, 0.9986f, 0.9989f, 0.9991f, 0.9993f, 0.9995f, 0.9997f, 0.9998f, 0.9999f, 0.9999f, 1.0f, 1.0f};
-    public final float[] a;
-    public final float b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class aa4 extends ViewGroup implements ap7 {
+    public static final int e = 0;
+    public final kqb a;
+    public final TextView b;
+    public final int c;
+    public ArrayList d;
 
-    public aa4(float[] fArr) {
-        this.a = fArr;
-        this.b = 1.0f / (fArr.length - 1);
+    public aa4(int i, kqb kqbVar, Context context) {
+        super(context);
+        this.a = kqbVar;
+        this.c = i;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setText(sc6.M0(2131747981, null));
+        textView.setTextSize(13.0f);
+        textView.setTypeface(gl.o());
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(1);
+        nrb.X(textView, pqb.G6, kqbVar);
+        addView(textView);
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        if (f >= 1.0f) {
-            return 1.0f;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        for (int i3 = 1; i3 < getChildCount(); i3++) {
+            getChildAt(i3).invalidate();
         }
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        float[] fArr = this.a;
-        int min = Math.min((int) ((fArr.length - 1) * f), fArr.length - 2);
-        float f2 = this.b;
-        float c2 = b10.c(min, f2, f, f2);
-        float f3 = fArr[min];
-        return te4.A(fArr[min + 1], f3, c2, f3);
     }
 
-    public aa4() {
-        this(d);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ep7.e().b(this, ep7.l4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        ep7.e().n(this, ep7.l4);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(gl.M(14.0f), getHeight() - 1, getWidth() - gl.M(14.0f), getHeight() - 1, pqb.j0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        this.b.layout(gl.M(14.0f), gl.M(11.0f), getWidth() - gl.M(14.0f), gl.M(31.0f));
+        int width = getWidth() - gl.M(28.0f);
+        int childCount = getChildCount();
+        int M = gl.M(36.0f);
+        for (int i7 = 1; i7 < childCount; i7 = i5) {
+            int i8 = 0;
+            i5 = i7;
+            while (i5 < childCount) {
+                int measuredWidth = getChildAt(i5).getMeasuredWidth();
+                if (i8 != 0) {
+                    measuredWidth = ck9.w(5.0f, i8, measuredWidth);
+                }
+                if (i8 > 0 && measuredWidth > width) {
+                    break;
+                }
+                i5++;
+                i8 = measuredWidth;
+            }
+            int width2 = (getWidth() - i8) / 2;
+            for (int i9 = i7; i9 < i5; i9++) {
+                if (sc6.a0) {
+                    i6 = ((i7 + i5) - 1) - i9;
+                } else {
+                    i6 = i9;
+                }
+                View childAt = getChildAt(i6);
+                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, gl.M(28.0f) + M);
+                width2 = ck9.w(5.0f, childAt.getMeasuredWidth(), width2);
+            }
+            M += gl.M(34.0f);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(28.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
+        int M2 = gl.M(36.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 1; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(28.0f), 1073741824));
+            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
+                M2 = gl.M(34.0f) + M2;
+                i4 = 0;
+            }
+            i4 = ck9.w(5.0f, childAt.getMeasuredWidth(), i4);
+        }
+        if (getChildCount() > 1) {
+            i3 = gl.M(28.0f);
+        }
+        setMeasuredDimension(size, gl.M(13.0f) + M2 + i3);
     }
 }

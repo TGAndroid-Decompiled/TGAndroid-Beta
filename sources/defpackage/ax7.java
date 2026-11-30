@@ -1,51 +1,39 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.ViewGroup;
-public final class ax7 extends t99 {
-    public p37 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+public final class ax7 extends r99 {
+    public final Context c;
+    public final cx7 d;
 
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(xa9Var);
+    public ax7(cx7 cx7Var, Context context) {
+        this.d = cx7Var;
+        this.c = context;
     }
 
     @Override
-    public final int b() {
-        p37 p37Var = this.c;
-        int K = p37Var.K();
-        p37Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        if (i > 0) {
-            this.c.t(xa9Var, i - 1);
+    public final void t(na9 na9Var, int i) {
+        float f;
+        bx7 bx7Var = (bx7) na9Var.a;
+        ViewGroup.LayoutParams layoutParams = bx7Var.getLayoutParams();
+        cx7 cx7Var = this.d;
+        layoutParams.height = ((cx7Var.getHeight() - cx7Var.getPaddingTop()) - cx7Var.getPaddingBottom()) / 2;
+        y88 y88Var = cx7Var.i3;
+        if (y88Var != null) {
+            bx7Var.a = y88Var.b(i);
+            bx7Var.invalidate();
+            if (cx7Var.h3 == i) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            bx7Var.b = f;
+            bx7Var.invalidate();
         }
     }
 
     @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            tb tbVar = new tb((byte) 22, viewGroup.getContext(), this);
-            this.e = tbVar;
-            return new xa9(tbVar);
-        }
-        return this.c.x(viewGroup, i);
+    public final na9 x(ViewGroup viewGroup, int i) {
+        return new na9(new bx7(this.d, this.c));
     }
 }

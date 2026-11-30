@@ -1,48 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-public final class xx3 extends p5b {
-    public final boolean H3;
-    public final yx3 I3;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.MetaKeyKeyListener;
+import android.view.KeyEvent;
+import android.view.View;
+public final class xx3 implements KeyListener {
+    public final KeyListener a;
 
-    public xx3(yx3 yx3Var, Context context, int i, wqb wqbVar, boolean z) {
-        super(i, wqbVar, context);
-        this.I3 = yx3Var;
-        this.H3 = z;
+    public xx3(KeyListener keyListener) {
+        this.a = keyListener;
     }
 
     @Override
-    public final m5b[] G1(m5b[] m5bVarArr) {
-        if (m5bVarArr != null && this.H3) {
-            int i = 0;
-            while (true) {
-                if (i < m5bVarArr.length) {
-                    m5b m5bVar = m5bVarArr[i];
-                    if (m5bVar != null && m5bVar.b) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
+    public final void clearMetaKeyState(View view, Editable editable, int i) {
+        this.a.clearMetaKeyState(view, editable, i);
+    }
+
+    @Override
+    public final int getInputType() {
+        return this.a.getInputType();
+    }
+
+    @Override
+    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
+        boolean r;
+        if (i != 67) {
+            if (i != 112) {
+                r = false;
+            } else {
+                r = uy6.r(editable, keyEvent, true);
             }
-            if (i >= 0) {
-                int length = m5bVarArr.length;
-                m5b[] m5bVarArr2 = new m5b[length];
-                m5bVarArr2[0] = m5bVarArr[i];
-                for (int i2 = 1; i2 < length; i2++) {
-                    m5bVarArr2[i2] = m5bVarArr[i2 <= i ? i2 - 1 : i2];
-                }
-                return m5bVarArr2;
-            }
+        } else {
+            r = uy6.r(editable, keyEvent, false);
         }
-        return m5bVarArr;
+        if (r) {
+            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
+            return true;
+        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
-    public final void J1(int i) {
-        super.J1(i);
-        this.I3.d(false);
+    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
+        return this.a.onKeyOther(view, editable, keyEvent);
+    }
+
+    @Override
+    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
+        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

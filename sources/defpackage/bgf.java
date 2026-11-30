@@ -1,41 +1,41 @@
 package defpackage;
-public final class bgf extends umf {
+public final class bgf extends imf {
     private static final bgf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
+    private long zze;
+    private omf zzf;
+    private omf zzg;
 
     static {
         bgf bgfVar = new bgf();
         zzb = bgfVar;
-        umf.e(bgf.class, bgfVar);
+        imf.e(bgf.class, bgfVar);
+    }
+
+    public bgf() {
+        mnf mnfVar = mnf.d;
+        this.zzf = mnfVar;
+        this.zzg = mnfVar;
     }
 
     @Override
-    public final Object h(int i, umf umfVar) {
+    public final Object h(int i, imf imfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
-            byte b = 1;
             if (i2 != 2) {
                 if (i2 != 3) {
                     if (i2 != 4) {
                         if (i2 != 5) {
-                            if (umfVar == null) {
-                                b = 0;
-                            }
-                            this.zzh = b;
                             return null;
                         }
                         return zzb;
                     }
-                    return new tmf(zzb);
+                    return new hmf(zzb);
                 }
                 return new bgf();
             }
-            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", jh5.s, "zzf", "zzg", bnf.F});
+            return new fof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        return Byte.valueOf(this.zzh);
+        return (byte) 1;
     }
 }

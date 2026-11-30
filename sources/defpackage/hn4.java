@@ -1,21 +1,8 @@
 package defpackage;
+public interface hn4 {
+    void a(int i, int i2, int i3);
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
-public final class hn4 extends ImageButton {
-    public final mn4 a;
+    void b(int i, int i2, int i3);
 
-    public hn4(mn4 mn4Var, Context context) {
-        super(context);
-        this.a = mn4Var;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
+    int c(int i, int i2);
 }

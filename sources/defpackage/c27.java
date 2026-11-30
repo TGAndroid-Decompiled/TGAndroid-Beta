@@ -1,130 +1,76 @@
 package defpackage;
 
-import android.util.Pair;
-import java.io.IOException;
-public final class c27 implements w17, vs3 {
-    public final e27 a;
-    public final f27 b;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class c27 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final KeyEvent.Callback g;
 
-    public c27(f27 f27Var, e27 e27Var) {
-        this.b = f27Var;
-        this.a = e27Var;
+    public c27(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
     @Override
-    public final void I(int i, s17 s17Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new b27(this, a, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void N(int i, s17 s17Var, yk2 yk2Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new aj6(this, a, yk2Var, (byte) 13));
-        }
-    }
-
-    @Override
-    public final void O(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var, int i2) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new o97(this, a, ic6Var, hv6Var, i2, (byte) 22));
-        }
-    }
-
-    public final Pair a(int i, s17 s17Var) {
-        s17 s17Var2;
-        e27 e27Var = this.a;
-        s17 s17Var3 = null;
-        if (s17Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < e27Var.c.size()) {
-                    if (((s17) e27Var.c.get(i2)).d == s17Var.d) {
-                        Object obj = s17Var.a;
-                        Object obj2 = e27Var.b;
-                        int i3 = dj8.n;
-                        s17Var2 = s17Var.a(Pair.create(obj2, obj));
-                        break;
-                    }
-                    i2++;
-                } else {
-                    s17Var2 = null;
-                    break;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                h27 h27Var = (h27) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h27Var.y = floatValue;
+                float A = me4.A(1.0f, f4, floatValue, f4);
+                g27 g27Var = h27Var.E;
+                g27Var.setScaleX(A);
+                g27Var.setScaleY(A);
+                g27Var.setTranslationX((1.0f - h27Var.y) * f3);
+                g27Var.setTranslationY((1.0f - h27Var.y) * f2);
+                int i2 = (int) ((1.0f - h27Var.y) * f);
+                h27Var.h.N(i2, i2);
+                float a = bwe.a((h27Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                h27Var.c.setAlpha((int) (a * 255.0f));
+                h27Var.d.setAlpha(a);
+                h27Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = h27Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - h27Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = h27Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (h27Var.y * 255.0f));
                 }
-            }
-            if (s17Var2 == null) {
-                return null;
-            }
-            s17Var3 = s17Var2;
-        }
-        return Pair.create(Integer.valueOf(i + e27Var.d), s17Var3);
-    }
-
-    @Override
-    public final void i(int i, s17 s17Var, Exception exc) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new aj6(this, a, exc, (byte) 14));
-        }
-    }
-
-    @Override
-    public final void j(int i, s17 s17Var, hv6 hv6Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new z17(this, a, hv6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void k(int i, s17 s17Var, hv6 hv6Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new z17(this, a, hv6Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void n(int i, s17 s17Var, int i2) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new vc4(this, a, i2, (byte) 9));
-        }
-    }
-
-    @Override
-    public final void s(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new a27(this, a, ic6Var, hv6Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void u(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new a27(this, a, ic6Var, hv6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void w(int i, s17 s17Var, ic6 ic6Var, hv6 hv6Var, IOException iOException, boolean z) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new q9a(this, a, ic6Var, hv6Var, iOException, z, (byte) 10));
-        }
-    }
-
-    @Override
-    public final void y(int i, s17 s17Var) {
-        Pair a = a(i, s17Var);
-        if (a != null) {
-            this.b.j.e(new b27(this, a, (byte) 1));
+                h27Var.n.setAlpha(a);
+                return;
+            default:
+                ywc ywcVar = (ywc) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t43 t43Var = t43.h;
+                float interpolation = t43Var.getInterpolation(floatValue2);
+                float interpolation2 = t43Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                ywcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                ywcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = ywcVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((ywcVar.E - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                return;
         }
     }
 }

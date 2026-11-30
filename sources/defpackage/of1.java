@@ -1,148 +1,112 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class of1 extends t99 {
-    public final vf1 c;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class of1 extends wf1 {
+    public final wxc h0;
+    public final yf1 i0;
 
-    public of1(vf1 vf1Var) {
-        this.c = vf1Var;
+    public of1(yf1 yf1Var, Context context) {
+        super(yf1Var, context);
+        this.i0 = yf1Var;
+        this.h0 = new wxc();
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        if (xa9Var.f == 4) {
+    public final void T(Drawable drawable) {
+        if (drawable instanceof pi7) {
+            ((pi7) drawable).o();
+        }
+        wxc wxcVar = this.h0;
+        j05 c = wxcVar.c(drawable);
+        wxcVar.a(c);
+        Typeface typeface = gl.a;
+        yf1 yf1Var = this.i0;
+        yf1Var.a.a = c;
+        mz1 mz1Var = yf1Var.X;
+        if (mz1Var != null) {
+            mz1Var.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        si4 si4Var = si4.f;
+        if (si4Var != null && si4Var.a) {
+            tb0 tb0Var = (tb0) si4.r().d;
+            if (tb0Var != null) {
+                tb0Var.onTouchEvent(motionEvent);
+                return true;
+            }
             return true;
         }
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int b() {
-        int i;
-        vf1 vf1Var = this.c;
-        u99 u99Var = vf1Var.b;
-        ArrayList arrayList = vf1Var.w;
-        if (u99Var != null) {
-            ArrayList arrayList2 = u99Var.L2;
-            if (arrayList2 != null) {
-                arrayList2.clear();
-            } else {
-                u99Var.L2 = new ArrayList();
-            }
-            if (arrayList.size() > 0) {
-                vf1Var.b.L2.add(Long.valueOf(hm.u2(3, arrayList.size() + 3)));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        y57 y57Var = MediaController.z().v0;
+        if (y57Var != null && y57Var.g4() && y57Var.T != 0) {
+            long B0 = y57.B0(y57Var.k);
+            yf1 yf1Var = this.i0;
+            if (B0 == (-yf1Var.f.id)) {
+                MediaController.z().t0(yf1Var.M0(false), yf1Var.f0, yf1Var.e0, true);
             }
         }
-        if (arrayList.size() > 0) {
-            i = arrayList.size() + 2;
-        } else {
-            i = 0;
-        }
-        return i + 3;
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 3) {
-            return 0;
-        }
-        if (i == b() - 1) {
-            return 2;
-        }
-        return 4;
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of1.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
-        int i2;
-        int i3;
-        boolean z;
-        vf1 vf1Var = this.c;
-        long j = vf1Var.y;
-        int i4 = xa9Var.f;
-        View view = xa9Var.a;
-        if (i4 != 0) {
-            if (i4 != 2) {
-                if (i4 != 3) {
-                    if (i4 != 4) {
-                        return;
-                    }
-                    TLRPC.TL_username tL_username = (TLRPC.TL_username) vf1Var.w.get(i - 4);
-                    rf1 rf1Var = (rf1) view;
-                    if (tL_username.editable) {
-                        vf1Var.F = rf1Var;
-                    } else if (vf1Var.F == rf1Var) {
-                        vf1Var.F = null;
-                    }
-                    if (i < b() - 2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    rf1Var.a(tL_username, z, false, vf1Var.y);
-                    return;
-                }
-                vf1Var.n = true;
-                pf1 pf1Var = (pf1) view;
-                vf1Var.E = pf1Var;
-                pf1Var.a.setText(vf1Var.r);
-                vf1Var.n = false;
-                return;
-            }
-            job jobVar = (job) view;
-            if (j != 0) {
-                i3 = 2131752886;
-            } else {
-                i3 = 2131743264;
-            }
-            jobVar.setText(nd6.M0(i3, null));
-            return;
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        a aVar4;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        yf1 yf1Var = this.i0;
+        j05 j05Var = yf1Var.a.a;
+        if (j05Var instanceof k05) {
+            ((k05) j05Var).b(size, size2);
         }
-        fh5 fh5Var = (fh5) view;
-        if (i == 0) {
-            if (j != 0) {
-                i2 = 2131752934;
-            } else {
-                i2 = 2131745194;
-            }
-        } else {
-            i2 = 2131743265;
+        setMeasuredDimension(size, size2);
+        int paddingTop = size2 - getPaddingTop();
+        aVar = ((e) yf1Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) yf1Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        aVar3 = ((e) yf1Var).actionBar;
+        if (aVar3.getVisibility() == 0) {
+            paddingTop -= measuredHeight;
         }
-        fh5Var.setText(nd6.M0(i2, null));
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        vf1 vf1Var = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar4 = ((e) yf1Var).actionBar;
+                if (childAt != aVar4) {
+                    if (childAt != yf1Var.w && childAt != yf1Var.n) {
+                        if (childAt == yf1Var.I) {
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
+                        } else {
+                            measureChildWithMargins(childAt, i, 0, i2, 0);
                         }
-                        return new xa9(new nf1(this, vf1Var.getParentActivity(), vf1Var.getResourceProvider()));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), View.MeasureSpec.getSize(i2)) + (yf1Var.e << 1), 1073741824));
                     }
-                    return new xa9(new pf1(vf1Var, vf1Var.getParentActivity()));
                 }
-                return new xa9(new job(vf1Var.getParentActivity()));
             }
-            uf1 uf1Var = new uf1(vf1Var, vf1Var.getParentActivity());
-            uf1Var.setTag(-33024);
-            return new xa9(uf1Var);
         }
-        return new xa9(new fh5(vf1Var.getParentActivity()));
     }
 }

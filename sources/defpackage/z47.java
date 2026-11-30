@@ -1,6 +1,6 @@
 package defpackage;
-public interface z47 {
-    void a(h47 h47Var);
 
-    h47 getItemData();
+import android.graphics.Canvas;
+public interface z47 {
+    void a(Canvas canvas);
 }

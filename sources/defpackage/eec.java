@@ -1,14 +1,28 @@
 package defpackage;
+public final class eec implements gfc {
+    public final byte a;
+    public final jec b;
 
-import java.util.ArrayList;
-public final class eec {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
+    public eec(jec jecVar, byte b) {
+        this.a = b;
+        this.b = jecVar;
+    }
 
-    public eec(int i) {
-        this.a = i;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        jec jecVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                jecVar.dismiss();
+                return;
+            default:
+                jecVar.i2 = (String) obj;
+                pxa pxaVar = jecVar.p2;
+                gl.r(pxaVar);
+                gl.e3(pxaVar, 350L);
+                return;
+        }
     }
 }

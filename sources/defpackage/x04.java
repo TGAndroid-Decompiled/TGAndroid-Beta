@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class x04 extends ga9 {
-    public final t34 a;
+import android.widget.FrameLayout;
+public final class x04 extends FrameLayout {
+    public final x24 a;
 
-    public x04(t34 t34Var) {
-        this.a = t34Var;
+    public x04(x24 x24Var, Context context) {
+        super(context);
+        this.a = x24Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
-        int S = RecyclerView.S(view);
-        t34 t34Var = this.a;
-        aa9 adapter = t34Var.i0.getAdapter();
-        y24 y24Var = t34Var.o0;
-        int i = 0;
-        if (adapter == y24Var && S == y24Var.J) {
-            rect.set(0, 0, 0, 0);
-            return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x24 x24Var = this.a;
+        c14 c14Var = x24Var.J;
+        xz3 xz3Var = x24Var.W;
+        k14 k14Var = x24Var.Q;
+        if (view != k14Var && view != xz3Var) {
+            return super.drawChild(canvas, view, j);
         }
-        if (S == 0) {
-            y24Var.getClass();
+        canvas.save();
+        float y = c14Var.getY() + c14Var.getMeasuredHeight() + 1.0f;
+        if (view == k14Var && xz3Var != null) {
+            y = Math.max(y, xz3Var.getY() + xz3Var.getMeasuredHeight() + 1.0f);
         }
-        rect.left = 0;
-        rect.bottom = 0;
-        rect.top = hm.L(2.0f);
-        z24 z24Var = t34Var.j0;
-        y24Var.getClass();
-        if (!z24Var.C1(S)) {
-            i = hm.L(2.0f);
-        }
-        rect.right = i;
+        canvas.clipRect(0.0f, y - (gl.M(16.0f) * x24Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

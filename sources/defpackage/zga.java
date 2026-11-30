@@ -1,72 +1,112 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class zga extends vm3 {
-    public final aha n;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class zga extends Drawable {
+    public final Paint a;
+    public final j49 b;
+    public final Drawable c;
+    public final kqb d;
+    public int e;
+    public int f;
+    public int g;
 
-    public zga(aha ahaVar, Context context, int i, wqb wqbVar) {
-        super(i, wqbVar, context, true, true);
-        this.n = ahaVar;
+    public zga(Context context, View view, boolean z, int i, kqb kqbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = 255;
+        this.d = kqbVar;
+        this.e = pqb.v0(pqb.Yk, kqbVar);
+        this.f = pqb.v0(pqb.Zk, kqbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, gl.M(56.0f), gl.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (z) {
+            j49 j49Var = new j49(2131624234, gl.M(42.0f), gl.M(42.0f), true, null);
+            this.b = j49Var;
+            j49Var.M(view);
+            gl.e3(new bl1(j49Var, (byte) 8), 450L);
+            this.c = null;
+            return;
+        }
+        this.b = null;
+        Drawable e = b00.e(context, i);
+        this.c = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
-        TLRPC.Chat chat;
-        boolean z;
-        String str;
-        yh5 yh5Var = (yh5) xa9Var.a;
-        dha dhaVar = this.n.L;
-        TLRPC.User user = null;
-        if (dhaVar.c2 || dhaVar.d2) {
-            int i2 = brb.eh;
-            int i3 = brb.Wg;
-            asb.X(yh5Var.b, i2, null);
-            yh5Var.I = i3;
-            yh5Var.w.b(brb.B5, i3, brb.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) iu6.d0(dhaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = ye7.t1(dhaVar.a).Y1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        kqb kqbVar = this.d;
+        try {
+            int v0 = pqb.v0(pqb.Yk, kqbVar);
+            int v02 = pqb.v0(pqb.Zk, kqbVar);
+            if (v0 != this.e || v02 != this.f) {
+                this.e = v0;
+                this.f = v02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, gl.M(56.0f), gl.M(56.0f), new int[]{v0, v02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        boolean z2 = false;
-        if (j == yh5Var.getDialogId()) {
-            z = true;
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        if (drawable != null) {
+            f = 20.0f;
         } else {
-            z = false;
+            f = 15.0f;
         }
-        yh5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = nec.k(user, true);
-        } else if (chat != null) {
-            str = chat.title;
-        } else {
-            str = "";
+        int M = gl.M(f);
+        Rect rect = gl.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
         }
-        yh5Var.a(j, true, str);
-        if (dhaVar.P1.h(j) >= 0) {
-            z2 = true;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
         }
-        if (yh5Var.x) {
-            yh5Var.w.a(z2, z);
-        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(56.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(56.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -3,118 +3,219 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public class tu3 extends View {
-    public final qnb a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public jm0 f;
+import android.text.Layout;
+import android.text.TextPaint;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class tu3 extends EditTextBoldCursor {
+    public final Canvas N1;
+    public final TextPaint O1;
+    public final Paint P1;
+    public Bitmap Q1;
+    public boolean R1;
+    public int S1;
+    public float T1;
+    public int U1;
+    public final sx2 V1;
+    public RectF[] W1;
+    public RectF X1;
+    public boolean Y1;
+    public float Z1;
+    public boolean a2;
+    public int[] b2;
+    public long c2;
+    public int d2;
+    public Paint e2;
+    private final Path f2;
+    public final RectF g2;
+    public final RectF h2;
 
-    public tu3(Context context, String str) {
+    public tu3(Context context) {
         super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.q0(hm.L(22.66f));
-        this.a = new qnb(str, 14.0f, hm.o());
-        Drawable e = b10.e(context, 2131230873);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+        this.N1 = new Canvas();
+        TextPaint textPaint = new TextPaint(1);
+        this.O1 = textPaint;
+        this.P1 = new Paint(1);
+        this.V1 = new sx2();
+        this.d2 = Integer.MIN_VALUE;
+        this.f2 = new Path();
+        this.g2 = new RectF();
+        this.h2 = new RectF();
+        this.S1 = 0;
+        setInputType(getInputType() | 655360);
+        this.R1 = true;
+        this.Y1 = true;
+        setFrameRoundRadius(gl.M(16.0f));
+        textPaint.setStyle(Paint.Style.FILL_AND_STROKE);
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize w = ad4.w(photo.sizes, hm.L(48.0f), false, null, true);
-        TLRPC.PhotoSize w2 = ad4.w(photo.sizes, hm.L(24.0f), false, w, false);
-        this.c.Z(ep5.i(w, photo), "24_24", ep5.i(w2, photo), "24_24", null, 0L, null, obj, 0);
+    private void setFrameRoundRadius(float f) {
+        if (Math.abs(this.Z1 - f) > 0.1f) {
+            this.Z1 = f;
+            this.P1.setPathEffect(new CornerPathEffect(f));
+        }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
+    public final boolean A(long j) {
+        this.c2 = j;
+        if (this.b2 == null) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        int B = B(j);
+        if (B < 0) {
+            B = -1;
+        } else if (j - this.b2[(B << 2) + 2] < 240) {
+            B = -2;
+        }
+        if (B == this.d2 && B != -2) {
+            return false;
+        }
+        this.d2 = B;
+        invalidate();
+        return true;
+    }
+
+    public final int B(long j) {
+        int i;
+        int i2 = -1;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3;
+            i = i2;
+            i2 = i4;
+            int i5 = i2 << 2;
+            int i6 = i5 + 3;
+            int[] iArr = this.b2;
+            if (i6 >= iArr.length || iArr[i5 + 2] > j) {
+                break;
+            }
+            i3 = i2 + 1;
+        }
+        return i;
+    }
+
+    public final boolean C(Layout layout, int i, RectF rectF) {
+        int[] iArr = this.b2;
+        int i2 = i << 2;
+        int i3 = iArr[i2];
+        int i4 = iArr[i2 + 1];
+        if (i3 >= 0 && i3 < i4 && i4 <= layout.getText().length()) {
+            this.f2.rewind();
+            layout.getSelectionPath(i3, i4, this.f2);
+            this.f2.computeBounds(rectF, false);
+            if (!rectF.isEmpty()) {
+                Paint.FontMetrics fontMetrics = getPaint().getFontMetrics();
+                float lineBaseline = layout.getLineBaseline(layout.getLineForOffset(i3));
+                float textSize = getTextSize() * 0.14f;
+                rectF.set(rectF.left - textSize, ((fontMetrics.ascent * 0.86f) + lineBaseline) - textSize, rectF.right + textSize, ks2.i(fontMetrics.descent, 0.9f, lineBaseline, textSize));
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
+    public final void onDraw(android.graphics.Canvas r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tu3.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if (i != i3) {
+            this.Y1 = true;
+            invalidate();
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int L;
-        ImageReceiver imageReceiver = this.c;
-        boolean B = imageReceiver.B();
-        if (B) {
-            f = 30.33f;
-        } else {
-            f = 11.33f;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i > 0 && i2 > 0) {
+            this.R1 = true;
+            this.Y1 = true;
+            Bitmap bitmap = this.Q1;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            this.Q1 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            return;
         }
-        int L2 = hm.L(19.0f) + ((int) Math.ceil(this.a.c)) + hm.L(f);
-        int L3 = hm.L(24.0f);
-        int width = (getWidth() - L2) / 2;
-        int height = getHeight() / 2;
-        int i = height - (L3 / 2);
-        int i2 = L2 + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, L3 + i);
-        rect.inset(-hm.L(4.0f), -hm.L(4.0f));
-        jm0 jm0Var = this.f;
-        if (jm0Var != null) {
-            jm0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (B) {
-            float f2 = height;
-            float L4 = (hm.L(22.66f) / 2.0f) + f2;
-            RectF rectF = this.e;
-            rectF.set(hm.L(0.66f) + width, f2 - (hm.L(22.66f) / 2.0f), hm.L(23.32f) + width, L4);
-            imageReceiver.k0(rectF);
-            imageReceiver.h(canvas, null);
-        }
-        this.a.c(width + L, height, 1.0f, -1, canvas);
-        Drawable drawable = this.b;
-        drawable.setBounds(i2 - hm.L(17.0f), height - hm.L(6.0f), i2 - hm.L(5.0f), hm.L(6.0f) + height);
-        drawable.draw(canvas);
+        this.Q1 = null;
     }
 
-    public void setBlurredBackgroundDrawable(jm0 jm0Var) {
-        jm0Var.r(hm.L(4.0f));
-        jm0Var.s(hm.L(11.0f));
-        this.f = jm0Var;
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.R1 = true;
+        this.Y1 = true;
     }
 
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.c(new ye3(this, str, (byte) 24));
+    public void setFrameColor(int i) {
+        int i2 = this.U1;
+        if (i2 == 0 && i != 0) {
+            setPadding(gl.M(19.0f), gl.M(7.0f), gl.M(19.0f), gl.M(7.0f));
+            setCursorColor(-1);
+        } else if (i2 != 0 && i == 0) {
+            setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
+            setCursorColor(-1);
         }
+        this.U1 = i;
+        if (i != 0) {
+            float B = gl.B(i);
+            if (B == 0.0f) {
+                B = Color.red(this.U1) / 255.0f;
+            }
+            if (B > 0.87d) {
+                setTextColor(-16777216);
+            } else {
+                setTextColor(-1);
+            }
+            this.Y1 = true;
+        }
+        this.R1 = true;
+        invalidate();
     }
 
-    public void setImage(Bitmap bitmap) {
-        this.c.f0(bitmap);
+    @Override
+    public void setGravity(int i) {
+        super.setGravity(i);
+        this.R1 = true;
+        this.Y1 = true;
+        invalidate();
+    }
+
+    public void setSpokenWords(int[] iArr) {
+        if (this.b2 == iArr) {
+            return;
+        }
+        this.b2 = iArr;
+        this.d2 = Integer.MIN_VALUE;
+        invalidate();
+    }
+
+    public void setStrokeColor(int i) {
+        this.S1 = i;
+        this.R1 = true;
+        invalidate();
+    }
+
+    public void setStrokeWidth(float f) {
+        this.T1 = f;
+        this.R1 = true;
+        invalidate();
+    }
+
+    public void setTallFrame(boolean z) {
+        if (this.a2 == z) {
+            return;
+        }
+        this.a2 = z;
+        this.Y1 = true;
         invalidate();
     }
 }

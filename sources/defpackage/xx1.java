@@ -1,26 +1,16 @@
 package defpackage;
 
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class xx1 extends View.AccessibilityDelegate {
-    public final byte a = 1;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class xx1 implements View.OnKeyListener {
+    public final ChatActivityEnterView a;
+
+    public xx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
+    }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
-                    return;
-                }
-                return;
-        }
+    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
     }
 }

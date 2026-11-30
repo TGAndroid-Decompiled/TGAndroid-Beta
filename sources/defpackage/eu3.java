@@ -1,169 +1,230 @@
 package defpackage;
 
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-public final class eu3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static mff l;
-    public static khf m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final y94 j = new y94((byte) 4);
-    public static final rcd k = new Object();
-    public static final tgd b = new Object();
-    public static final njd c = new njd((byte) 3);
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.messenger.a;
+import org.telegram.ui.o;
+public final class eu3 implements ActionMode.Callback {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public eu3(Context context) {
-        this.a = context;
+    public eu3(cpb cpbVar) {
+        this.a = (byte) 1;
+        this.c = cpbVar;
+        this.b = null;
     }
 
-    public static int a(Context context, String str) {
-        try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!fye.a(declaredField.get(null), str)) {
-                String valueOf = String.valueOf(declaredField.get(null));
-                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-                sb2.append("Module descriptor id '");
-                sb2.append(valueOf);
-                sb2.append("' didn't match expected id '");
-                sb2.append(str);
-                sb2.append("'");
-                Log.e("DynamiteModule", sb2.toString());
-                return 0;
-            }
-            return declaredField2.getInt(null);
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
+    public final void b(Menu menu) {
+        boolean z;
+        sc6.D0().y.getLanguage();
+        MenuItem findItem = menu.findItem(3);
+        if (findItem == null) {
+            return;
         }
-    }
-
-    public static defpackage.eu3 c(android.content.Context r29, defpackage.du3 r30, java.lang.String r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu3.c(android.content.Context, du3, java.lang.String):eu3");
-    }
-
-    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu3.d(android.content.Context, java.lang.String, boolean):int");
-    }
-
-    public static boolean e(Context context) {
-        int i2;
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
+        if (((cpb) this.c).k0 != null && ((String) this.b) != null && !og9.a0().contains((String) this.b)) {
+            z = true;
+        } else {
+            z = false;
         }
-        boolean z = false;
-        if (h == null) {
-            PackageManager packageManager = context.getPackageManager();
-            if (Build.VERSION.SDK_INT >= 29) {
-                i2 = 268435456;
-            } else {
-                i2 = 0;
-            }
-            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (b25.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
+        findItem.setVisible(z);
     }
 
-    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu3.f(android.content.Context, java.lang.String, boolean, boolean):int");
-    }
-
-    public static void g(ClassLoader classLoader) {
-        try {
-            khf khfVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof khf) {
-                    khfVar = (khf) queryLocalInterface;
-                } else {
-                    khfVar = new e7d(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        y57 y57Var;
+        CharSequence r;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (((hu3) obj).H(menuItem.getItemId())) {
+                    actionMode.finish();
+                    return true;
                 }
-            }
-            m = khfVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new Exception("Failed to instantiate dynamite loader", e2);
-        }
-    }
-
-    public static mff h(Context context) {
-        mff mffVar;
-        synchronized (eu3.class) {
-            mff mffVar2 = l;
-            if (mffVar2 != null) {
-                return mffVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    mffVar = 0;
-                } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof mff) {
-                        mffVar = (mff) queryLocalInterface;
+                try {
+                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
+                } catch (Exception unused) {
+                    return true;
+                }
+            default:
+                cpb cpbVar = (cpb) obj;
+                ibb ibbVar = cpbVar.m0;
+                if (cpbVar.w()) {
+                    int itemId = menuItem.getItemId();
+                    if (itemId == 16908321) {
+                        if (cpbVar.w() && cpbVar.a()) {
+                            if (!cpbVar.B()) {
+                                CharSequence q = cpbVar.q();
+                                if (q != null) {
+                                    gl.g(q);
+                                }
+                            }
+                            cpbVar.t();
+                            cpbVar.e(true);
+                            z2f z2fVar = cpbVar.D;
+                            if (z2fVar != null) {
+                                z2fVar.b();
+                            }
+                        }
+                    } else if (itemId == 16908319) {
+                        if (!cpbVar.I() && (r = cpbVar.r(cpbVar.W, false)) != null) {
+                            cpbVar.u = 0;
+                            cpbVar.v = r.length();
+                            cpbVar.t();
+                            cpbVar.v();
+                            gl.r(ibbVar);
+                            gl.d3(ibbVar);
+                        }
+                    } else if (itemId == 3) {
+                        if (cpbVar.k0 != null) {
+                            String language = sc6.D0().y.getLanguage();
+                            ws wsVar = cpbVar.k0;
+                            CharSequence q2 = cpbVar.q();
+                            ibb ibbVar2 = new ibb(this, (byte) 18);
+                            o oVar = wsVar.a;
+                            i6c.R0(oVar.M, oVar.N, (String) this.b, language, q2, null, ibbVar2);
+                        }
+                        cpbVar.t();
+                    } else if (itemId == 2131296504) {
+                        if (cpbVar.w()) {
+                            xob xobVar = cpbVar.W;
+                            if (xobVar instanceof ec2) {
+                                y57Var = ((ec2) xobVar).getMessageObject();
+                            } else {
+                                y57Var = null;
+                            }
+                            if (y57Var != null && cpbVar.q() != null) {
+                                cpbVar.H(cpbVar.u, cpbVar.v, y57Var);
+                                cpbVar.e(true);
+                            }
+                        }
+                        cpbVar.t();
+                    } else if (itemId == 16908320) {
+                        cpbVar.C();
+                        cpbVar.t();
+                    } else if (itemId == 16908322) {
+                        cpbVar.G();
+                        cpbVar.t();
                     } else {
-                        mffVar = new e7d(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                        cpbVar.e(false);
                     }
                 }
-                if (mffVar != 0) {
-                    l = mffVar;
-                    return mffVar;
-                }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
-            }
-            return null;
+                return true;
         }
     }
 
-    public final IBinder b(String str) {
-        try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                ((hu3) this.c).F();
+                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
+            default:
+                menu.add(0, 16908321, 0, 17039361);
+                menu.add(0, 2131296504, 1, sc6.M0(2131746159, null));
+                menu.add(0, 3, 2, sc6.M0(2131743603, null));
+                menu.add(0, 16908320, 3, 17039363);
+                menu.add(0, 16908322, 4, 17039371);
+                menu.add(0, 16908319, 5, 17039373);
+                return true;
         }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        switch (this.a) {
+            case 0:
+                ((hu3) this.c).E();
+                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        Context context;
+        ClipboardManager clipboardManager;
+        boolean z;
+        cpb cpbVar;
+        xob xobVar;
+        switch (this.a) {
+            case 0:
+                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
+            default:
+                MenuItem findItem = menu.findItem(2131296504);
+                if (findItem != null) {
+                    findItem.setVisible(((cpb) this.c).d());
+                }
+                MenuItem findItem2 = menu.findItem(16908321);
+                if (findItem2 != null) {
+                    findItem2.setVisible(((cpb) this.c).a());
+                }
+                MenuItem findItem3 = menu.findItem(16908319);
+                if (findItem3 != null && (xobVar = (cpbVar = (cpb) this.c).W) != null) {
+                    CharSequence r = cpbVar.r(xobVar, false);
+                    if (!((cpb) this.c).a()) {
+                        findItem3.setVisible(false);
+                    } else if (((cpb) this.c).i()) {
+                        findItem3.setVisible(true);
+                    } else {
+                        cpb cpbVar2 = (cpb) this.c;
+                        if (!cpbVar2.Z && (cpbVar2.u > 0 || cpbVar2.v < r.length() - 1)) {
+                            findItem3.setVisible(true);
+                        } else {
+                            findItem3.setVisible(false);
+                        }
+                    }
+                }
+                MenuItem findItem4 = menu.findItem(16908320);
+                if (findItem4 != null) {
+                    findItem4.setVisible(((cpb) this.c) instanceof lk9);
+                }
+                MenuItem findItem5 = menu.findItem(16908322);
+                if (findItem5 != null) {
+                    cpb cpbVar3 = (cpb) this.c;
+                    if (cpbVar3 instanceof lk9) {
+                        try {
+                            bpb bpbVar = cpbVar3.C;
+                            if (bpbVar != null) {
+                                context = bpbVar.getContext();
+                            } else {
+                                context = a.b;
+                            }
+                        } catch (Exception unused) {
+                        }
+                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
+                            if (clipboardManager.hasPrimaryClip()) {
+                                z = true;
+                                findItem5.setVisible(z);
+                            }
+                        }
+                    }
+                    z = false;
+                    findItem5.setVisible(z);
+                }
+                cpb cpbVar4 = (cpb) this.c;
+                if (cpbVar4.k0 != null && cpbVar4.q() != null) {
+                    ute.b(((cpb) this.c).q().toString(), new oob(this, menu), new oob(this, menu), false);
+                } else {
+                    this.b = null;
+                    b(menu);
+                }
+                return true;
+        }
+    }
+
+    public eu3(hu3 hu3Var, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = hu3Var;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

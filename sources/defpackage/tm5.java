@@ -1,6 +1,12 @@
 package defpackage;
+public final class tm5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-import android.os.IInterface;
-public interface tm5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+    public tm5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

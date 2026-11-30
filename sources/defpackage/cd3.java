@@ -1,88 +1,206 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class cd3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final xa9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final hd3 e;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class cd3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public cd3(hd3 hd3Var, xa9 xa9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = hd3Var;
-        this.b = xa9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public cd3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+    public final void a(ArrayList arrayList, boolean z) {
+        if (hr4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            ListIterator listIterator = arrayList.listIterator(arrayList.size());
+            if (!listIterator.hasPrevious()) {
+                if (hr4.K(2)) {
+                    Log.v("FragmentManager", "Executing operations from null to null");
+                }
+                if (!arrayList.isEmpty()) {
+                    cra craVar = (cra) b00.g(1, arrayList);
+                    throw null;
+                }
+                throw new NoSuchElementException("List is empty.");
+            }
+            cra craVar2 = (cra) listIterator.previous();
+            throw null;
+        }
+        cra craVar3 = (cra) it.next();
+        throw null;
+    }
+
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                cra craVar = (cra) obj;
+                if (this.b.isEmpty()) {
+                    craVar.getClass();
+                } else {
+                    throw null;
+                }
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                cra craVar2 = (cra) obj2;
+                if (this.d) {
+                    if (hr4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + craVar2);
+                    }
+                    craVar2.b();
+                    throw null;
+                }
+                if (hr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + craVar2);
+                }
+                craVar2.a(this.a);
+                this.d = false;
+                this.c.add(craVar2);
+            }
+            if (!this.b.isEmpty()) {
+                e();
+                ArrayList arrayList2 = new ArrayList(this.b);
+                if (arrayList2.isEmpty()) {
                     return;
                 }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xa9 xa9Var = this.b;
-        hd3 hd3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (hd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+                this.b.clear();
+                this.c.addAll(arrayList2);
+                if (hr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                hd3Var.Q();
-                hd3Var.d(xa9Var);
-                hd3Var.A.remove(xa9Var);
-                hd3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                hd3Var.M();
-                hd3Var.u(xa9Var);
-                hd3Var.y.remove(xa9Var);
-                hd3Var.G();
-                return;
+                a(arrayList2, this.e);
+                throw null;
+            }
         }
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
+    public final void c() {
+        String str;
+        String str2;
+        if (hr4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((cra) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                cra craVar = (cra) obj2;
+                if (hr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + craVar);
+                }
+                craVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((cra) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                cra craVar2 = (cra) obj4;
+                if (hr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + craVar2);
+                }
+                craVar2.a(this.a);
+            }
+        }
     }
 
-    public cd3(hd3 hd3Var, xa9 xa9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = hd3Var;
-        this.b = xa9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            ArrayList arrayList2 = new ArrayList();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((cra) obj).getClass();
+                hm2.d(null, arrayList2);
+            }
+            List k = bm2.k(bm2.m(arrayList2));
+            int size2 = k.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                bra braVar = (bra) k.get(i2);
+                braVar.getClass();
+                ViewGroup viewGroup = this.a;
+                viewGroup.getClass();
+                if (!braVar.a) {
+                    braVar.c(viewGroup);
+                }
+                braVar.a = true;
+            }
+            return;
+        }
+        cra craVar = (cra) arrayList.get(0);
+        throw null;
     }
 
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cra) obj).getClass();
+        }
     }
 }

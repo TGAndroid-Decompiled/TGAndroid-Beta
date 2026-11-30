@@ -1,75 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public class h02 extends t49 {
-    public final mn E;
-    public final e02 F;
-    public f02 r;
-    public g02 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+import android.view.KeyEvent;
+public final class h02 implements dfc {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public h02(Context context, int i) {
-        super(context);
-        this.E = new mn(this, 0L, 320L, r53.h);
-        this.F = new e02(this, (byte) 0);
-        this.w = i;
-    }
-
-    public f02 getCurrentState() {
-        return this.r;
-    }
-
-    public final void j(defpackage.f02 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h02.j(f02, boolean):void");
+    public h02(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.E.d(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (d < 1.0f) {
-            if (d > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float A = te4.A(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                s12 s12Var = (s12) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                u02 u02Var = s12Var.B2;
+                u02Var.setText(charSequence);
+                u02Var.w(charSequence.length(), charSequence.length());
+                s12Var.j1();
+                return;
+            case 1:
+                s12 s12Var2 = (s12) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                w02 w02Var = s12Var2.M2;
+                w02Var.setText(charSequence2);
+                w02Var.w(charSequence2.length(), charSequence2.length());
+                s12Var2.j1();
+                return;
+            default:
+                wb1 wb1Var = (wb1) callback;
+                Integer num5 = (Integer) obj2;
+                Integer num6 = (Integer) obj3;
+                Boolean bool3 = (Boolean) obj4;
+                mb1 mb1Var = wb1Var.f;
+                mb1Var.setText((CharSequence) obj);
+                mb1Var.d();
+                mb1Var.k(true);
+                jb1 jb1Var = wb1Var.d0;
+                gl.r(jb1Var);
+                jb1Var.run();
+                return;
         }
-        if (d > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131232122).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * d));
-            canvas2.save();
-            float f = (d * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
-        }
-    }
-
-    public h02(Context context) {
-        this(context, 32);
     }
 }

@@ -1,24 +1,26 @@
 package defpackage;
-public final class pl9 implements fe {
-    public final byte a;
-    public final el9 b;
 
-    public pl9(el9 el9Var, byte b) {
-        this.a = b;
-        this.b = el9Var;
+import android.content.Context;
+import android.view.View;
+public final class pl9 extends sac {
+    public static final int b = 0;
+
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        el9 el9Var = this.b;
-        switch (b) {
-            case 1:
-                el9Var.b();
-                return;
-            default:
-                el9Var.b();
-                return;
-        }
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ql9) view).g((mk0) tacVar.H, (dk9) tacVar.I);
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ql9(context, kqbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

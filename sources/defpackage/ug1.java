@@ -1,85 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-public abstract class ug1 extends rpa {
-    public final wg1 m0;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ug1 extends ja {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public ug1(wg1 wg1Var, Context context) {
-        super(context, null);
-        this.m0 = wg1Var;
+    public ug1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final void X(Canvas canvas, RectF rectF) {
-        boolean z;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        wg1 wg1Var = this.m0;
-        if (wg1Var.w.b1()) {
-            canvas.save();
-            canvas.clipRect(rectF);
-            drawChild(canvas, wg1Var.w, uptimeMillis);
-            canvas.restore();
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        canvas.translate(0.0f, wg1Var.w.getY());
-        wg1Var.w.getClass();
-        int i = 0;
-        while (true) {
-            int childCount = wg1Var.w.getChildCount();
-            fv fvVar = wg1Var.w;
-            if (i < childCount) {
-                View childAt = fvVar.getChildAt(i);
-                RectF rectF2 = wg1Var.Q0;
-                if (rectF != null && wg1Var.w != null && childAt != null) {
-                    rectF2.set(childAt.getX(), wg1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), wg1Var.w.getY() + childAt.getY() + childAt.getHeight());
-                    z = !rectF2.intersect(rectF);
-                } else {
-                    z = false;
-                }
-                if (!z) {
-                    if (childAt instanceof bd2) {
-                        canvas.save();
-                        canvas.translate(childAt.getX(), childAt.getY());
-                        bd2 bd2Var = (bd2) childAt;
-                        if (bd2Var.L0()) {
-                            canvas.save();
-                            canvas.translate(0.0f, bd2Var.W);
-                            bd2Var.M0(canvas, true, false);
-                            canvas.restore();
-                        }
-                        canvas.restore();
-                        wg1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                        if (bd2Var.l2()) {
-                            canvas.save();
-                            canvas.translate(bd2Var.getX(), bd2Var.getY());
-                            bd2Var.i1(canvas);
-                            canvas.restore();
-                        }
-                    } else {
-                        boolean z2 = childAt instanceof dm1;
-                        fv fvVar2 = wg1Var.w;
-                        if (z2) {
-                            fvVar2.drawChild(canvas, childAt, uptimeMillis);
-                            canvas.save();
-                            canvas.translate(childAt.getX(), childAt.getY());
-                            ((dm1) childAt).K(canvas);
-                            canvas.restore();
-                        } else {
-                            fvVar2.drawChild(canvas, childAt, uptimeMillis);
-                        }
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && ug1.class == obj.getClass()) {
+                ug1 ug1Var = (ug1) obj;
+                TL_stories.Boost boost = ug1Var.d;
+                boolean z2 = ug1Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = ug1Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
                     }
+                    return false;
                 }
-                i++;
-            } else {
-                fvVar.getClass();
-                canvas.restore();
-                return;
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == ug1Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public ug1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

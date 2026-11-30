@@ -1,19 +1,17 @@
 package defpackage;
+public final class jp4 extends j79 {
+    public static final jp4 c;
 
-import android.net.Uri;
-public final class jp4 {
-    public final Uri a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final int e;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(j79.b);
+    }
 
-    public jp4(Uri uri, int i, int i2, boolean z, int i3) {
-        uri.getClass();
-        this.a = uri;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = i3;
+    public static jp4 a() {
+        if (j79.a) {
+            return new Exception();
+        }
+        return c;
     }
 }

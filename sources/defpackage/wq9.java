@@ -1,24 +1,31 @@
 package defpackage;
+public final class wq9 implements Runnable {
+    public final byte a;
+    public final ar9 b;
 
-import android.opengl.GLES20;
-public class wq9 extends rd0 {
-    public final int d;
-
-    public wq9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
+    public wq9(ar9 ar9Var, byte b) {
+        this.a = b;
+        this.b = ar9Var;
     }
 
-    public wq9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", br9.G);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ar9 ar9Var = this.b;
+        switch (b) {
+            case 0:
+                ar9Var.c();
+                return;
+            default:
+                ar9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(t43.h).setDuration(280L).start();
+                ar9Var.c = System.currentTimeMillis();
+                ar9Var.invalidate();
+                try {
+                    ar9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                gl.e3(ar9Var.h, 59500L);
+                return;
+        }
     }
 }

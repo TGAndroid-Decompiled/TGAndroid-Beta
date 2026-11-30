@@ -1,47 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class s5f {
-    public static rpf j;
-    public static final eed k;
-    public final String a;
-    public final String b;
-    public final z4f c;
-    public final fma d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new eed(objArr);
+import java.nio.ByteBuffer;
+public abstract class s5f {
+    public static boolean a(int i, byte[] bArr) {
+        if (((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    public s5f(Context context, fma fmaVar, z4f z4fVar, String str) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = oo2.a(context);
-        this.d = fmaVar;
-        this.c = z4fVar;
-        i7f.o();
-        this.g = str;
-        rk6.q();
-        this.e = rk6.F(new xi7(this, (byte) 5));
-        rk6.q();
-        fmaVar.getClass();
-        this.f = rk6.F(new i5f(fmaVar, (byte) 0));
-        eed eedVar = k;
-        if (eedVar.containsKey(str)) {
-            i = eu3.d(context, (String) eedVar.get(str), false);
-        } else {
-            i = -1;
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
+            }
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (!a(i5, bArr)) {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                } else {
+                    i5 = i6;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
         }
-        this.h = i;
+        return -1;
+    }
+
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
+    }
+
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
+        }
+        return j;
     }
 }

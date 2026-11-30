@@ -1,37 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ova implements fe {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ova extends AnimatorListenerAdapter {
     public final byte a;
-    public final sxa b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final q58 b;
+    public final kxa c;
 
-    public ova(sxa sxaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = sxaVar;
-        this.c = tL_starGiftUnique;
+    public ova(kxa kxaVar, int i, q58 q58Var) {
+        this.c = kxaVar;
+        this.a = i;
+        this.b = q58Var;
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        int i3;
+        kxa kxaVar = this.c;
+        kxaVar.P1();
+        uva uvaVar = kxaVar.b2;
+        int i4 = 8;
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        sxa sxaVar = this.b;
-        switch (b) {
-            case 0:
-                l11 g = ieVar.g(-1, true, true);
-                g.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = sxaVar.v1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(sxaVar.a).sendRequest(updatestargiftprice, new dq8(sxaVar, g, tL_starGiftUnique, (byte) 15));
-                return;
-            default:
-                Context context = sxaVar.getContext();
-                m11.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
-                return;
+        if (b == 0) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        uvaVar.setVisibility(i);
+        uva uvaVar2 = kxaVar.n2;
+        if (b == 1) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        uvaVar2.setVisibility(i2);
+        uva uvaVar3 = kxaVar.w2;
+        if (b == 2) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        uvaVar3.setVisibility(i3);
+        uva uvaVar4 = kxaVar.y2;
+        if (b == 3) {
+            i4 = 0;
+        }
+        uvaVar4.setVisibility(i4);
+        kxaVar.C2();
+        kxaVar.X2 = null;
+        q58 q58Var = this.b;
+        if (q58Var != null) {
+            q58Var.run();
         }
     }
 }

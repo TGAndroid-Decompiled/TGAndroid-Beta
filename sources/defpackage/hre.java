@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class hre {
-    public static int a = 22336;
-    public static i55 b;
+public final class hre implements us7 {
+    public static final hre a = new Object();
+
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

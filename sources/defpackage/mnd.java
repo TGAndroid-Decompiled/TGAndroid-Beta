@@ -1,29 +1,17 @@
 package defpackage;
+public final class mnd implements us7 {
+    public static final mnd a = new Object();
 
-import java.util.AbstractMap;
-public final class mnd extends pkd {
-    public final rnd h;
-
-    public mnd(rnd rndVar) {
-        super((byte) 1);
-        this.h = rndVar;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        rnd rndVar = this.h;
-        mcf.a(i, rndVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = rndVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

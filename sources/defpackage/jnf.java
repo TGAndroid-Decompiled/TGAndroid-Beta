@@ -1,48 +1,28 @@
 package defpackage;
-public final class jnf extends fff {
-    public static final jnf r = new jnf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
-
-    public jnf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+public final class jnf extends lnf {
+    @Override
+    public final void a(long j, Object obj) {
+        ykf ykfVar = (ykf) ((qmf) tof.g(obj, j));
+        if (ykfVar.a) {
+            ykfVar.a = false;
+        }
     }
 
     @Override
-    public final Object get(int i) {
-        s9f.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void b(long j, Object obj, Object obj2) {
+        qmf qmfVar = (qmf) tof.g(obj, j);
+        qmf qmfVar2 = (qmf) tof.g(obj2, j);
+        int size = qmfVar.size();
+        int size2 = qmfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((ykf) qmfVar).a) {
+                qmfVar = qmfVar.zzg(size2 + size);
+            }
+            qmfVar.addAll(qmfVar2);
+        }
+        if (size > 0) {
+            qmfVar2 = qmfVar;
+        }
+        tof.i(obj, j, qmfVar2);
     }
 }

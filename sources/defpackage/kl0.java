@@ -1,4 +1,6 @@
 package defpackage;
-public final class kl0 {
-    public final byte a;
+public interface kl0 {
+    jl0 b();
+
+    void c(jl0 jl0Var);
 }

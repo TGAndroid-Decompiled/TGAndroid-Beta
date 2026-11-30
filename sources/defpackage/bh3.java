@@ -1,42 +1,27 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public final class bh3 extends oqe {
-    public final byte a = 0;
-    public final jq4 b;
+import org.telegram.tgnet.tl.TL_account;
+public final class bh3 implements gfc {
+    public final byte a;
+    public final dk3 b;
 
-    public bh3(ch3 ch3Var, bh3 bh3Var) {
-        this.b = ch3Var;
+    public bh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
     @Override
-    public final View b(int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        jq4 jq4Var = this.b;
+        dk3 dk3Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((ch3) jq4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
+                dk3Var.Q1 = (Long) obj;
+                dk3Var.p5();
+                return;
             default:
-                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
+                dk3Var.p4((TL_account.TL_birthday) obj);
+                return;
         }
-    }
-
-    @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((ch3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public bh3(jq4 jq4Var) {
-        this.b = jq4Var;
     }
 }

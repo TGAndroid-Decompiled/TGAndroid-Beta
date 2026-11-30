@@ -1,28 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f53 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final i53 e;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class f53 extends Filter {
+    public e53 a;
 
-    public f53(i53 i53Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.e = i53Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        i53 i53Var = this.e;
-        i53Var.G = false;
-        if (!this.a) {
-            i53Var.d(this.b, this.c, this.d, true);
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f53.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        e53 e53Var = this.a;
+        Cursor cursor = e53Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            e53Var.b((Cursor) obj);
         }
     }
 }

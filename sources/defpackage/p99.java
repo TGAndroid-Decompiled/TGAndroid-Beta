@@ -1,198 +1,164 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
-public abstract class p99 extends c99 {
-    public SparseIntArray c;
-    public SparseIntArray d;
-    public SparseIntArray e;
-    public int f;
-    public int h;
-    public final ArrayList n = new ArrayList();
+import androidx.recyclerview.widget.RecyclerView;
+public class p99 extends mlc {
+    public final ina W;
+    public boolean a0;
+    public View b0;
+    public View c0;
 
-    public p99() {
-        L();
+    public p99(Context context, kqb kqbVar, ina inaVar) {
+        super(context, kqbVar);
+        this.W = inaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        int b = xa9Var.b();
-        return V(S(b), Q(b), xa9Var);
+    public final void B(int i) {
+        ina inaVar = this.W;
+        inaVar.g("PAGER_TAB_END");
+        inaVar.s();
     }
 
-    public final void L() {
-        SparseIntArray sparseIntArray = this.d;
-        if (sparseIntArray == null) {
-            this.d = new SparseIntArray();
-            this.c = new SparseIntArray();
-            this.e = new SparseIntArray();
-        } else {
-            sparseIntArray.clear();
-            this.c.clear();
-            this.e.clear();
-        }
-        this.h = -1;
-        this.f = -1;
-    }
-
-    public abstract int M(int i);
-
-    public int N(int i, int i2) {
-        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
-    }
-
-    public Object O(int i, int i2) {
-        return null;
-    }
-
-    public int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 2) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final int Q(int i) {
-        int i2 = this.c.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                int i6 = i - i5;
-                this.c.put(i, i6);
-                return i6;
+    @Override
+    public final boolean C(MotionEvent motionEvent) {
+        boolean z = this.I;
+        boolean C = super.C(motionEvent);
+        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.b0 = view;
+                this.c0 = view2;
+                ina inaVar = this.W;
+                inaVar.g("PAGER_DRAG_ABORTED");
+                inaVar.s();
             }
-            i4++;
-            i5 = U;
         }
-        return -1;
+        return C;
     }
 
-    public int R() {
-        return 3;
+    @Override
+    public final void G(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.G(view, f);
+        invalidate();
     }
 
-    public final int S(int i) {
-        int i2 = this.d.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
+    public final void M(View view) {
+        this.b0 = null;
+        this.c0 = null;
+        ina inaVar = this.W;
+        inaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (inaVar.P == null) {
+            return;
         }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
+        if (inaVar.e0) {
+            inaVar.i("page_bound");
         }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                this.d.put(i, i4);
-                return i4;
+        RecyclerView j = inaVar.P.j(view);
+        inaVar.b(j);
+        inaVar.P.p(j);
+        inaVar.s();
+    }
+
+    public final void N(MotionEvent motionEvent) {
+        String str;
+        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            ina inaVar = this.W;
+            boolean o = inaVar.o(x, y);
+            this.a0 = o;
+            if (o) {
+                str = "PAGER_DOWN_COMMON";
+            } else {
+                str = "PAGER_DOWN_PAGE";
             }
-            i4++;
-            i5 = U;
+            inaVar.g(str);
         }
-        return -1;
     }
 
-    public View T(int i, View view) {
-        return null;
-    }
-
-    public final int U(int i) {
-        int i2 = this.e.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int M = M(i);
-        this.e.put(i, M);
-        return M;
-    }
-
-    public boolean V(int i, int i2, xa9 xa9Var) {
-        int i3 = xa9Var.f;
-        if (i3 == 1 || i3 == 4) {
+    @Override
+    public final boolean c(MotionEvent motionEvent) {
+        if (!this.a0 && this.W.c()) {
             return true;
         }
         return false;
     }
 
-    public abstract void W(int i, int i2, xa9 xa9Var);
-
-    public final void X(boolean z) {
-        ArrayList arrayList = this.n;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        L();
-        arrayList.clear();
-        int i = this.f;
-        if (i < 0) {
-            i = R();
-            this.f = i;
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            int U = U(i2);
-            for (int i3 = 0; i3 < U; i3++) {
-                arrayList.add(Integer.valueOf(N(i2, i3)));
-            }
-        }
-        if (z) {
-            l08.a(new l62(this, arrayList2, (byte) 4), true).c(this);
-        } else {
-            super.f();
-        }
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        ina inaVar = this.W;
+        canvas.clipRect(x, -inaVar.getTopBleed(), view.getX() + view.getWidth(), inaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
     }
 
     @Override
-    public final int b() {
-        int i = this.h;
-        if (i >= 0) {
-            return i;
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        N(motionEvent);
+        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
-        int i2 = 0;
-        this.h = 0;
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        String str;
+        ina inaVar = this.W;
+        if (motionEvent == null) {
+            inaVar.g("PAGER_CANCEL_NULL");
+            this.a0 = false;
+            return C(null);
         }
-        while (true) {
-            int i4 = this.h;
-            if (i2 < i3) {
-                this.h = U(i2) + i4;
-                i2++;
+        N(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            if (motionEvent.getActionMasked() == 1) {
+                str = "PAGER_UP";
             } else {
-                return i4;
+                str = "PAGER_CANCEL";
             }
+            inaVar.g(str);
         }
+        if (this.a0 || !C(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int d(int i) {
-        return P(S(i), Q(i));
+    public final void v() {
+        ina inaVar = this.W;
+        inaVar.g("PAGER_SCROLL_END");
+        inaVar.s();
     }
 
     @Override
-    public void f() {
-        X(false);
+    public final void w() {
+        this.b0 = null;
+        this.c0 = null;
     }
 
     @Override
-    public final void t(xa9 xa9Var, int i) {
-        W(S(i), Q(i), xa9Var);
+    public final void x(boolean z) {
+        this.W.s();
     }
 }

@@ -1,28 +1,35 @@
 package defpackage;
-public final class me3 extends se3 implements Comparable {
-    public final int e;
-    public final int f;
 
-    public me3(int i, u4c u4cVar, int i2, pe3 pe3Var, int i3) {
-        super(i, u4cVar, i2);
-        int i4;
-        this.e = ow6.c(i3, pe3Var.B0) ? 1 : 0;
-        np4 np4Var = this.d;
-        int i5 = np4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = np4Var.B) != -1) {
-            i6 = i5 * i4;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class me3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
+
+    public me3(le3 le3Var) {
+        this.n = le3Var.a(new wbd(this, (byte) 28));
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
+    }
+
+    @Override
+    public final void d() {
+        boolean z;
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        if ((obj instanceof u3) && ((u3) obj).a) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.f = i6;
+        scheduledFuture.cancel(z);
     }
 
     @Override
-    public final int a() {
-        return this.e;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((me3) obj).f);
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

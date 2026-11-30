@@ -1,3 +1,4 @@
 package defpackage;
-public final class z7c {
+public interface z7c {
+    void e(Exception exc);
 }

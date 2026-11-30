@@ -1,54 +1,44 @@
 package defpackage;
-public final class n82 implements Runnable {
-    public final byte a;
-    public final y82 b;
 
-    public n82(y82 y82Var, byte b) {
-        this.a = b;
-        this.b = y82Var;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class n82 extends LinearLayout {
+    public final kqb a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
+
+    public n82(android.app.Activity r24, android.view.View r25, int r26, defpackage.kqb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n82.<init>(android.app.Activity, android.view.View, int, kqb):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        y82 y82Var = this.b;
-        switch (b) {
-            case 0:
-                y82 y82Var2 = this.b;
-                y82Var2.K(true, 2147483646, 0, 0L, false);
-                r87 r87Var = y82Var2.P;
-                if (r87Var != null) {
-                    r87Var.f(false);
-                    y82Var2.P = null;
-                    return;
-                }
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 < arrayList2.size()) {
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(pqb.v0(pqb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+                i2++;
+            } else {
                 return;
-            case 1:
-                y82 y82Var3 = this.b;
-                y82Var3.K(false, 0, 0, 0L, false);
-                r87 r87Var2 = y82Var3.P;
-                if (r87Var2 != null) {
-                    r87Var2.f(true);
-                    y82Var3.P = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (!aec.h(y82Var.n).p()) {
-                    new jn8(y82Var.b.Z1, y82Var.getContext(), y82Var.n, 43, true).show();
-                    return;
-                }
-                return;
-            case 3:
-                ml9 ml9Var = y82Var.s;
-                if (ml9Var != null) {
-                    ml9Var.setSendEnabled(y82Var.r.K3());
-                    return;
-                }
-                return;
-            default:
-                y82Var.f0();
-                return;
+            }
         }
     }
 }

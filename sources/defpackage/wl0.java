@@ -1,125 +1,159 @@
 package defpackage;
 
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class wl0 {
-    public bq3 a;
-    public final boolean b;
-    public final View c;
-    public final b91 d;
-    public Bitmap[] e;
-    public Bitmap[] f;
-    public Bitmap[] g;
-    public Canvas[] h;
-    public Canvas[] i;
-    public Canvas[] j;
-    public boolean k;
-    public float m;
-    public boolean n;
-    public boolean o;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public float u;
-    public final Paint x;
-    public final wqb y;
-    public boolean l = true;
-    public boolean p = true;
-    public vl0 v = new vl0(this);
-    public final Paint w = new Paint(2);
+public final class wl0 extends Drawable {
+    public float a = 1.0f;
+    public final Paint b = new Paint(1);
+    public final Rect c = new Rect();
+    private final Path d = new Path();
+    public final float e;
+    public final float f;
+    public final Drawable g;
+    public final float h;
+    public final xl0 i;
 
-    public wl0(View view, b91 b91Var, wqb wqbVar) {
-        Paint paint = new Paint();
-        this.x = paint;
-        this.b = true;
-        this.c = view;
-        this.d = b91Var;
-        this.y = wqbVar;
-        paint.setColor(-16777216);
+    public wl0(xl0 xl0Var, float f, float f2, Drawable drawable, float f3) {
+        this.i = xl0Var;
+        this.e = f;
+        this.f = f2;
+        this.g = drawable;
+        this.h = f3;
     }
 
-    public final void a() {
-        Bitmap[] bitmapArr = this.g;
-        if (bitmapArr == null) {
-            bitmapArr = new Bitmap[2];
-            this.g = bitmapArr;
-            this.h = new Canvas[2];
-        }
-        if (this.e == null) {
-            this.e = new Bitmap[2];
-            this.j = new Canvas[2];
-        }
-        this.v.a = true;
-        this.v = new vl0(this);
-        for (int i = 0; i < 2; i++) {
-            b91 b91Var = this.d;
-            int measuredHeight = b91Var.getMeasuredHeight();
-            int measuredWidth = b91Var.getMeasuredWidth();
-            int L = hm.L(200.0f) + hm.m;
-            this.s = L;
-            if (i != 0) {
-                L = measuredHeight;
+    @Override
+    public final void draw(Canvas canvas) {
+        Bitmap b;
+        xl0 xl0Var = this.i;
+        tl0 tl0Var = xl0Var.a;
+        Matrix matrix = xl0Var.p;
+        Paint paint = null;
+        if (tl0Var != null && (b = tl0Var.b()) != null) {
+            if (xl0Var.o == null || xl0Var.n != b) {
+                xl0Var.n = b;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
+                xl0Var.o = bitmapShader;
+                xl0Var.h.setShader(bitmapShader);
             }
-            Bitmap bitmap = bitmapArr[i];
-            if (bitmap == null || bitmap.getHeight() != L || bitmapArr[i].getWidth() != b91Var.getMeasuredWidth()) {
-                bq3 bq3Var = this.a;
-                if (bq3Var != null) {
-                    bq3Var.cleanupQueue();
-                }
-                Bitmap[] bitmapArr2 = this.e;
-                int i2 = (int) (measuredWidth / 15.0f);
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (L / 15.0f), config);
-                wqb wqbVar = this.y;
-                if (i == 1) {
-                    this.e[i].eraseColor(brb.v0(brb.d6, wqbVar));
-                }
-                this.j[i] = new Canvas(this.e[i]);
-                if (i == 0) {
-                    measuredHeight = this.s;
-                }
-                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
-                this.h[i] = new Canvas(this.g[i]);
-                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
-                this.j[i].save();
-                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
-                View view = this.c;
-                Drawable background = view.getBackground();
-                if (background == null) {
-                    if (wqbVar instanceof xv1) {
-                        background = ((xv1) wqbVar).l();
-                    } else {
-                        background = brb.s0();
-                    }
-                }
-                view.setTag(67108867, Integer.valueOf(i));
-                if (i == 0) {
-                    this.j[i].translate(0.0f, -this.u);
-                    view.draw(this.j[i]);
-                }
-                if (i == 1) {
-                    Rect bounds = background.getBounds();
-                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    background.draw(this.j[i]);
-                    background.setBounds(bounds);
-                    view.draw(this.j[i]);
-                }
-                view.setTag(67108867, null);
-                this.j[i].restore();
-                Utilities.stackBlurBitmap(this.e[i], 15);
-                Paint paint = this.w;
-                paint.setAlpha(255);
-                if (i == 1) {
-                    this.g[i].eraseColor(brb.v0(brb.d6, wqbVar));
-                }
-                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+            matrix.reset();
+            matrix.postTranslate((-0.0f) - this.e, (-0.0f) - this.f);
+            View view = tl0Var.b;
+            if (view != null) {
+                matrix.preScale(view.getWidth() / b.getWidth(), tl0Var.b.getHeight() / b.getHeight());
             }
+            xl0Var.o.setLocalMatrix(matrix);
+            xl0Var.h.setAlpha((int) (this.a * 255.0f));
+            paint = xl0Var.h;
         }
+        Paint paint2 = paint;
+        Rect bounds = getBounds();
+        Drawable drawable = this.g;
+        Paint paint3 = this.b;
+        float f = this.h;
+        if (paint2 == null && (tl0Var == null || !tl0Var.c())) {
+            if (drawable != null) {
+                drawable.setBounds(bounds);
+                drawable.draw(canvas);
+                return;
+            }
+            paint3.setColor(-14145495);
+            if (f > 0.0f) {
+                RectF rectF = gl.P;
+                rectF.set(bounds);
+                canvas.drawRoundRect(rectF, f, f, paint3);
+                return;
+            }
+            canvas.drawRect(bounds, paint3);
+        } else if (drawable != null) {
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+            drawable.setBounds(bounds);
+            drawable.draw(canvas);
+            Rect rect = this.c;
+            if (tl0Var != null && tl0Var.c()) {
+                canvas.save();
+                getPadding(rect);
+                RectF rectF2 = gl.P;
+                rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
+                this.d.rewind();
+                this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
+                canvas.clipPath(this.d);
+                xl0Var.b(canvas, false);
+                canvas.restore();
+            } else {
+                canvas.drawRect(bounds, paint2);
+            }
+            canvas.restore();
+            getPadding(rect);
+            RectF rectF3 = gl.P;
+            rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
+            paint3.setColor(1711276032);
+            canvas.drawRoundRect(rectF3, f, f, paint3);
+        } else {
+            int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+            if (i > 0) {
+                RectF rectF4 = gl.P;
+                rectF4.set(bounds);
+                if (tl0Var != null && tl0Var.c()) {
+                    canvas.save();
+                    this.d.rewind();
+                    this.d.addRoundRect(rectF4, f, f, Path.Direction.CW);
+                    canvas.clipPath(this.d);
+                    xl0Var.b(canvas, false);
+                    canvas.restore();
+                } else {
+                    canvas.drawRoundRect(rectF4, f, f, paint2);
+                }
+            } else if (tl0Var != null && tl0Var.c()) {
+                canvas.save();
+                canvas.clipRect(bounds);
+                xl0Var.b(canvas, false);
+                canvas.restore();
+            } else {
+                canvas.drawRect(bounds, paint2);
+            }
+            paint3.setColor(1711276032);
+            if (i > 0) {
+                RectF rectF5 = gl.P;
+                rectF5.set(bounds);
+                canvas.drawRoundRect(rectF5, f, f, paint3);
+                return;
+            }
+            canvas.drawRect(bounds, paint3);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        Drawable drawable = this.g;
+        if (drawable != null) {
+            return drawable.getPadding(rect);
+        }
+        rect.set(0, 0, 0, 0);
+        return true;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i / 255.0f;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

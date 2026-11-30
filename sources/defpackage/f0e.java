@@ -1,17 +1,12 @@
 package defpackage;
-public final class f0e implements et7 {
-    public static final f0e a = new Object();
+public final class f0e {
+    public final vzd a;
+    public final Integer b;
+    public final raf c;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public f0e(ewd ewdVar) {
+        this.a = (vzd) ewdVar.b;
+        this.b = (Integer) ewdVar.c;
+        this.c = (raf) ewdVar.d;
     }
 }

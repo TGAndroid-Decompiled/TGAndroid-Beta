@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import org.telegram.ui.p;
-public final class a58 extends AsyncTask {
-    public final ae1 a;
-    public final p b;
-
-    public a58(p pVar, ae1 ae1Var) {
-        this.b = pVar;
-        this.a = ae1Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class a58 extends c4 {
+    public static final Parcelable.Creator<a58> CREATOR = new jcd((byte) 13);
+    public int a;
+    public String b;
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a58.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
-            return;
-        }
-        if (str == null) {
-            jk.t0(nd6.M0(2131747099, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.i0();
-        }
-        pVar.N0(true, false);
-        pVar.J0(false);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        int i2 = this.a;
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        a1f.l(parcel, 3, this.b);
+        a1f.s(parcel, r);
     }
 }

@@ -1,10 +1,16 @@
 package defpackage;
-public final class g74 {
-    public final byte[] a;
-    public final String b;
 
-    public g74(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+import java.util.ArrayList;
+public final class g74 {
+    public final ArrayList a;
+    public final bna b;
+    public final int c;
+    public final long d;
+
+    public g74(ArrayList arrayList, bna bnaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = bnaVar;
+        this.c = i;
+        this.d = j;
     }
 }

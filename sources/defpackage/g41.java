@@ -1,473 +1,150 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-import android.support.v4.media.MediaBrowserCompat$MediaItem;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.view.View;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class g41 implements Parcelable.Creator {
-    public static final g41 b = new g41((byte) 1);
-    public final byte a;
+import android.app.Activity;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public final class g41 extends s12 {
+    public final byte H4;
+    public final Object I4;
 
-    public g41(byte b2) {
-        this.a = b2;
+    public g41(Context context, e eVar, kqb kqbVar, io1 io1Var) {
+        super(context, eVar, false, false, true, kqbVar);
+        this.H4 = (byte) 2;
+        this.I4 = io1Var;
     }
 
     @Override
-    public final Object createFromParcel(final Parcel parcel) {
-        Bundle bundle;
-        boolean z = false;
-        ir2 ir2Var = null;
-        r2 = null;
-        Bundle bundle2 = null;
-        Uri uri = null;
-        Bundle bundle3 = null;
-        ArrayList arrayList = null;
-        Bundle bundle4 = null;
-        Bundle bundle5 = null;
-        String str = null;
-        PendingIntent pendingIntent = null;
-        switch (this.a) {
+    public final void H() {
+        int i;
+        byte b = this.H4;
+        Object obj = this.I4;
+        switch (b) {
             case 0:
-                Bundle readBundle = parcel.readBundle(g41.class.getClassLoader());
-                Objects.requireNonNull(readBundle);
-                return new h41(readBundle);
+                h41 h41Var = (h41) obj;
+                g41 g41Var = h41Var.M;
+                if (g41Var != null && g41Var.isShowing()) {
+                    gl.W2(h41Var.getParentActivity(), h41.b0(h41Var));
+                }
+                super.H();
+                return;
             case 1:
-                int dataPosition = parcel.dataPosition();
-                if (parcel.readInt() == -204102970) {
-                    int z2 = k1f.z(parcel);
-                    while (parcel.dataPosition() < z2) {
-                        int readInt = parcel.readInt();
-                        char c = (char) readInt;
-                        if (c != 1) {
-                            if (c != 2) {
-                                k1f.y(parcel, readInt);
-                            } else {
-                                z = k1f.n(parcel, readInt);
-                            }
-                        } else {
-                            ir2Var = (ir2) k1f.g(parcel, readInt, ir2.CREATOR);
-                        }
-                    }
-                    k1f.m(parcel, z2);
-                    return new ip(ir2Var, z);
+                cv1 cv1Var = (cv1) obj;
+                g41 g41Var2 = cv1Var.Y1;
+                if (g41Var2 != null && (g41Var2.isShowing() || this.r2)) {
+                    Activity parentActivity = cv1Var.getParentActivity();
+                    i = ((e) cv1Var).classGuid;
+                    gl.W2(parentActivity, i);
                 }
-                parcel.setDataPosition(dataPosition - 4);
-                return ip.d;
+                super.H();
+                cv1Var.ia(false, true);
+                qt1 qt1Var = cv1Var.m1;
+                if (qt1Var != null) {
+                    WeakHashMap weakHashMap = zjc.a;
+                    pjc.c(qt1Var);
+                    return;
+                }
+                return;
             case 2:
-                return new q9(parcel);
-            case 3:
-                ?? baseSavedState = new View.BaseSavedState(parcel);
-                if (parcel.readByte() != 0) {
-                    z = true;
+                super.H();
+                io1 io1Var = (io1) obj;
+                if (io1Var != null) {
+                    io1Var.run();
+                    return;
                 }
-                baseSavedState.a = z;
-                return baseSavedState;
-            case 4:
-                return new le0(parcel);
-            case 5:
-                return new me0(parcel);
-            case 6:
-                int z3 = k1f.z(parcel);
-                while (parcel.dataPosition() < z3) {
-                    int readInt2 = parcel.readInt();
-                    if (((char) readInt2) != 1) {
-                        k1f.y(parcel, readInt2);
-                    } else {
-                        z = k1f.n(parcel, readInt2);
-                    }
-                }
-                k1f.m(parcel, z3);
-                return new xj2(z);
-            case 7:
-                int z4 = k1f.z(parcel);
-                while (parcel.dataPosition() < z4) {
-                    k1f.y(parcel, parcel.readInt());
-                }
-                k1f.m(parcel, z4);
-                return new Object();
-            case 8:
-                int z5 = k1f.z(parcel);
-                while (parcel.dataPosition() < z5) {
-                    int readInt3 = parcel.readInt();
-                    if (((char) readInt3) != 1) {
-                        k1f.y(parcel, readInt3);
-                    } else {
-                        z = k1f.n(parcel, readInt3);
-                    }
-                }
-                k1f.m(parcel, z5);
-                return new bk2(z);
-            case 9:
-                int z6 = k1f.z(parcel);
-                while (parcel.dataPosition() < z6) {
-                    int readInt4 = parcel.readInt();
-                    if (((char) readInt4) != 1) {
-                        k1f.y(parcel, readInt4);
-                    } else {
-                        z = k1f.n(parcel, readInt4);
-                    }
-                }
-                k1f.m(parcel, z6);
-                return new hk2(z);
-            case 10:
-                int z7 = k1f.z(parcel);
-                i23 i23Var = null;
-                while (parcel.dataPosition() < z7) {
-                    int readInt5 = parcel.readInt();
-                    char c2 = (char) readInt5;
-                    if (c2 != 1) {
-                        if (c2 != 2) {
-                            k1f.y(parcel, readInt5);
-                        } else {
-                            i23Var = (i23) k1f.g(parcel, readInt5, i23.CREATOR);
-                        }
-                    } else {
-                        pendingIntent = (PendingIntent) k1f.g(parcel, readInt5, PendingIntent.CREATOR);
-                    }
-                }
-                k1f.m(parcel, z7);
-                return new c23(pendingIntent, i23Var);
-            case 11:
-                int z8 = k1f.z(parcel);
-                String str2 = null;
-                Bundle bundle6 = null;
-                Bundle bundle7 = null;
-                String str3 = null;
-                String str4 = null;
-                ResultReceiver resultReceiver = null;
-                while (parcel.dataPosition() < z8) {
-                    int readInt6 = parcel.readInt();
-                    switch ((char) readInt6) {
-                        case 1:
-                            str2 = k1f.h(parcel, readInt6);
-                            break;
-                        case 2:
-                            bundle6 = k1f.a(parcel, readInt6);
-                            break;
-                        case 3:
-                            bundle7 = k1f.a(parcel, readInt6);
-                            break;
-                        case 4:
-                            str3 = k1f.h(parcel, readInt6);
-                            break;
-                        case 5:
-                            str4 = k1f.h(parcel, readInt6);
-                            break;
-                        case 6:
-                            resultReceiver = (ResultReceiver) k1f.g(parcel, readInt6, ResultReceiver.CREATOR);
-                            break;
-                        default:
-                            k1f.y(parcel, readInt6);
-                            break;
-                    }
-                }
-                k1f.m(parcel, z8);
-                return new g23(str2, bundle6, bundle7, str3, str4, resultReceiver);
-            case 12:
-                int z9 = k1f.z(parcel);
-                Bundle bundle8 = null;
-                while (parcel.dataPosition() < z9) {
-                    int readInt7 = parcel.readInt();
-                    char c3 = (char) readInt7;
-                    if (c3 != 1) {
-                        if (c3 != 2) {
-                            k1f.y(parcel, readInt7);
-                        } else {
-                            bundle8 = k1f.a(parcel, readInt7);
-                        }
-                    } else {
-                        str = k1f.h(parcel, readInt7);
-                    }
-                }
-                k1f.m(parcel, z9);
-                return new i23(str, bundle8);
-            case 13:
-                int z10 = k1f.z(parcel);
-                String str5 = "";
-                String str6 = str5;
-                String str7 = str6;
-                Bundle bundle9 = null;
-                Bundle bundle10 = null;
-                String str8 = null;
-                while (parcel.dataPosition() < z10) {
-                    int readInt8 = parcel.readInt();
-                    switch ((char) readInt8) {
-                        case 1:
-                            str5 = k1f.h(parcel, readInt8);
-                            break;
-                        case 2:
-                            bundle9 = k1f.a(parcel, readInt8);
-                            break;
-                        case 3:
-                            bundle10 = k1f.a(parcel, readInt8);
-                            break;
-                        case 4:
-                            str8 = k1f.h(parcel, readInt8);
-                            break;
-                        case 5:
-                            str6 = k1f.h(parcel, readInt8);
-                            break;
-                        case 6:
-                            str7 = k1f.h(parcel, readInt8);
-                            break;
-                        default:
-                            k1f.y(parcel, readInt8);
-                            break;
-                    }
-                }
-                k1f.m(parcel, z10);
-                return new p33(str5, bundle9, bundle10, str8, str6, str7);
-            case 14:
-                int z11 = k1f.z(parcel);
-                while (parcel.dataPosition() < z11) {
-                    int readInt9 = parcel.readInt();
-                    if (((char) readInt9) != 1) {
-                        k1f.y(parcel, readInt9);
-                    } else {
-                        bundle5 = k1f.a(parcel, readInt9);
-                    }
-                }
-                k1f.m(parcel, z11);
-                return new l43(bundle5);
-            case 15:
-                return new ps3(parcel);
-            case 16:
-                return new os3(parcel);
-            case 17:
-                int z12 = k1f.z(parcel);
-                while (parcel.dataPosition() < z12) {
-                    int readInt10 = parcel.readInt();
-                    if (((char) readInt10) != 1) {
-                        k1f.y(parcel, readInt10);
-                    } else {
-                        bundle4 = k1f.a(parcel, readInt10);
-                    }
-                }
-                k1f.m(parcel, z12);
-                return new q84(bundle4);
-            case 18:
-                ?? obj = new Object();
-                obj.a = parcel.readString();
-                obj.b = parcel.readInt();
-                return obj;
-            case 19:
-                ?? obj2 = new Object();
-                obj2.e = null;
-                obj2.f = new ArrayList();
-                obj2.h = new ArrayList();
-                obj2.a = parcel.createStringArrayList();
-                obj2.b = parcel.createStringArrayList();
-                obj2.c = (le0[]) parcel.createTypedArray(le0.CREATOR);
-                obj2.d = parcel.readInt();
-                obj2.e = parcel.readString();
-                obj2.f = parcel.createStringArrayList();
-                obj2.h = parcel.createTypedArrayList(me0.CREATOR);
-                obj2.n = parcel.createTypedArrayList(ir4.CREATOR);
-                return obj2;
-            case 20:
-                return new yr4(parcel);
-            case 21:
-                int z13 = k1f.z(parcel);
-                Bundle bundle11 = null;
-                String str9 = null;
-                ResultReceiver resultReceiver2 = null;
-                while (parcel.dataPosition() < z13) {
-                    int readInt11 = parcel.readInt();
-                    char c4 = (char) readInt11;
-                    if (c4 != 1) {
-                        if (c4 != 2) {
-                            if (c4 != 3) {
-                                if (c4 != 4) {
-                                    k1f.y(parcel, readInt11);
-                                } else {
-                                    resultReceiver2 = (ResultReceiver) k1f.g(parcel, readInt11, ResultReceiver.CREATOR);
-                                }
-                            } else {
-                                str9 = k1f.h(parcel, readInt11);
-                            }
-                        } else {
-                            bundle11 = k1f.a(parcel, readInt11);
-                        }
-                    } else {
-                        arrayList = k1f.l(parcel, readInt11, p33.CREATOR);
-                    }
-                }
-                k1f.m(parcel, z13);
-                return new GetCredentialRequest(arrayList, bundle11, str9, resultReceiver2);
-            case 22:
-                int z14 = k1f.z(parcel);
-                while (parcel.dataPosition() < z14) {
-                    int readInt12 = parcel.readInt();
-                    if (((char) readInt12) != 1) {
-                        k1f.y(parcel, readInt12);
-                    } else {
-                        bundle3 = k1f.a(parcel, readInt12);
-                    }
-                }
-                k1f.m(parcel, z14);
-                return new xq5(bundle3);
-            case 23:
-                parcel.getClass();
-                Parcelable readParcelable = parcel.readParcelable(IntentSender.class.getClassLoader());
-                readParcelable.getClass();
-                return new ht5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
-            case 24:
-                ?? obj3 = new Object();
-                obj3.a = parcel.readInt();
-                obj3.b = parcel.readInt();
-                if (parcel.readInt() == 1) {
-                    z = true;
-                }
-                obj3.c = z;
-                return obj3;
-            case 25:
-                return new Parcelable(parcel) {
-                    public static final Parcelable.Creator<MediaBrowserCompat$MediaItem> CREATOR = new g41((byte) 25);
-                    public final int a;
-                    public final MediaDescriptionCompat b;
-
-                    {
-                        this.a = parcel.readInt();
-                        this.b = MediaDescriptionCompat.CREATOR.createFromParcel(parcel);
-                    }
-
-                    @Override
-                    public final int describeContents() {
-                        return 0;
-                    }
-
-                    public final String toString() {
-                        return "MediaItem{mFlags=" + this.a + ", mDescription=" + this.b + '}';
-                    }
-
-                    @Override
-                    public final void writeToParcel(Parcel parcel2, int i) {
-                        parcel2.writeInt(this.a);
-                        this.b.writeToParcel(parcel2, i);
-                    }
-                };
-            case 26:
-                MediaDescription mediaDescription = (MediaDescription) MediaDescription.CREATOR.createFromParcel(parcel);
-                String mediaId = mediaDescription.getMediaId();
-                CharSequence title = mediaDescription.getTitle();
-                CharSequence subtitle = mediaDescription.getSubtitle();
-                CharSequence description = mediaDescription.getDescription();
-                Bitmap iconBitmap = mediaDescription.getIconBitmap();
-                Uri iconUri = mediaDescription.getIconUri();
-                Bundle o = ifc.o(mediaDescription.getExtras());
-                if (o != null) {
-                    try {
-                        Bundle bundle12 = new Bundle(o);
-                        Uri uri2 = (Uri) bundle12.getParcelable("android.support.v4.media.description.MEDIA_URI");
-                        if (uri2 != null) {
-                            if (!bundle12.containsKey("android.support.v4.media.description.NULL_BUNDLE_FLAG") || bundle12.size() != 2) {
-                                bundle12.remove("android.support.v4.media.description.MEDIA_URI");
-                                bundle12.remove("android.support.v4.media.description.NULL_BUNDLE_FLAG");
-                            }
-                            bundle = bundle2;
-                            uri = uri2;
-                        }
-                        bundle2 = bundle12;
-                        bundle = bundle2;
-                        uri = uri2;
-                    } catch (RuntimeException e) {
-                        rid.g("MediaDescriptionCompat", "Failed to parse extras", e);
-                        bundle = null;
-                    }
-                } else {
-                    bundle = o;
-                }
-                if (uri == null) {
-                    uri = mediaDescription.getMediaUri();
-                }
-                lu6 lu6Var = new lu6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
-                lu6Var.s = mediaDescription;
-                return lu6Var;
-            case 27:
-                return MediaDescriptionCompat.a(MediaDescription.CREATOR.createFromParcel(parcel));
-            case 28:
-                return new nv6(parcel);
+                return;
             default:
-                return new MediaMetadataCompat(parcel);
+                super.H();
+                return;
         }
     }
 
     @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
+    public final void k0() {
+        int i;
+        pr1 pr1Var;
+        byte b = this.H4;
+        Object obj = this.I4;
+        switch (b) {
             case 0:
-                return new h41[i];
+                h41 h41Var = (h41) obj;
+                g41 g41Var = h41Var.M;
+                if (g41Var != null) {
+                    g41Var.w0(false);
+                }
+                g41 g41Var2 = h41Var.M;
+                if (g41Var2 != null && g41Var2.isShowing()) {
+                    gl.W2(h41Var.getParentActivity(), h41.c0(h41Var));
+                    return;
+                }
+                return;
             case 1:
-                return new ip[i];
+                cv1 cv1Var = (cv1) obj;
+                boolean z = this.r2;
+                boolean N = this.v2.N();
+                if (!N) {
+                    cv1Var.S3 = false;
+                    pr1 pr1Var2 = cv1Var.a0;
+                    if (pr1Var2 != null) {
+                        if (!z) {
+                            pr1Var2.U();
+                        }
+                        if (cv1Var.a0.getEditField() != null) {
+                            cv1Var.a0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    g41 g41Var3 = cv1Var.Y1;
+                    if (g41Var3 != null) {
+                        g41Var3.w0(false);
+                    }
+                    if (N && (pr1Var = cv1Var.a0) != null && pr1Var.getEditField() != null) {
+                        cv1Var.a0.getEditField().requestFocus();
+                    }
+                    g41 g41Var4 = cv1Var.Y1;
+                    if (g41Var4 != null && g41Var4.isShowing()) {
+                        Activity parentActivity = cv1Var.getParentActivity();
+                        i = ((e) cv1Var).classGuid;
+                        gl.W2(parentActivity, i);
+                    }
+                    cv1Var.ia(false, false);
+                    qt1 qt1Var = cv1Var.m1;
+                    if (qt1Var != null) {
+                        WeakHashMap weakHashMap = zjc.a;
+                        pjc.c(qt1Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
             case 2:
-                return new q9[i];
-            case 3:
-                return new dr[i];
-            case 4:
-                return new le0[i];
-            case 5:
-                return new me0[i];
-            case 6:
-                return new xj2[i];
-            case 7:
-                return new ak2[i];
-            case 8:
-                return new bk2[i];
-            case 9:
-                return new hk2[i];
-            case 10:
-                return new c23[i];
-            case 11:
-                return new g23[i];
-            case 12:
-                return new i23[i];
-            case 13:
-                return new p33[i];
-            case 14:
-                return new l43[i];
-            case 15:
-                return new ps3[i];
-            case 16:
-                return new os3[i];
-            case 17:
-                return new q84[i];
-            case 18:
-                return new ir4[i];
-            case 19:
-                return new or4[i];
-            case 20:
-                return new yr4[i];
-            case 21:
-                return new GetCredentialRequest[i];
-            case 22:
-                return new xq5[i];
-            case 23:
-                return new ht5[i];
-            case 24:
-                return new u66[i];
-            case 25:
-                return new MediaBrowserCompat$MediaItem[i];
-            case 26:
-                return new lu6[i];
-            case 27:
-                return new MediaDescriptionCompat[i];
-            case 28:
-                return new nv6[i];
             default:
-                return new MediaMetadataCompat[i];
+                return;
+            case 3:
+                m88 m88Var = (m88) obj;
+                g41 g41Var5 = m88Var.s2;
+                if (g41Var5 != null) {
+                    g41Var5.w0(false);
+                }
+                f78 f78Var = m88Var.L1;
+                if (f78Var != null && f78Var.getEditField() != null) {
+                    m88Var.L1.getEditField().requestFocus();
+                    return;
+                }
+                return;
         }
+    }
+
+    public g41(e eVar, Activity activity, e eVar2, kqb kqbVar, byte b) {
+        super(activity, eVar2, false, false, true, kqbVar);
+        this.H4 = b;
+        this.I4 = eVar;
+    }
+
+    public g41(m88 m88Var, Context context, g63 g63Var) {
+        super(context, null, false, false, true, g63Var);
+        this.H4 = (byte) 3;
+        this.I4 = m88Var;
     }
 }

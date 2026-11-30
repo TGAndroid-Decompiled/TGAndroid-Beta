@@ -1,32 +1,28 @@
 package defpackage;
+public final class vg7 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final tg7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-public final class vg7 implements Runnable {
-    public final nh7 a;
-    public final int b;
-    public final ArrayList c;
-    public final boolean d;
-    public final zj6 e;
-    public final zj6 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final CountDownLatch r;
-
-    public vg7(nh7 nh7Var, int i, ArrayList arrayList, int i2, zj6 zj6Var, zj6 zj6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.a = nh7Var;
-        this.b = i;
-        this.c = arrayList;
-        this.d = i2;
-        this.e = zj6Var;
-        this.f = zj6Var2;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.r = countDownLatch;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vg7.run():void");
+    public vg7(long j, String str, String str2, tg7 tg7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = tg7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

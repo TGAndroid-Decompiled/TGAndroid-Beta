@@ -1,66 +1,68 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-public final class c39 extends InputStream {
-    public int a;
-    public int b;
-    public final e39 c;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class c39 implements TextView.OnEditorActionListener {
+    public final k42 a;
+    public final int b;
+    public final i39 c;
+    public final TextView d;
+    public final ku0 e;
+    public final gfc f;
+    public final hd[] g;
+    public final View h;
 
-    public c39(e39 e39Var, b39 b39Var) {
-        this.c = e39Var;
-        this.a = e39Var.d(b39Var.b + 4);
-        this.b = b39Var.c;
+    public c39(k42 k42Var, int i, i39 i39Var, TextView textView, ku0 ku0Var, gfc gfcVar, hd[] hdVarArr, View view) {
+        this.a = k42Var;
+        this.b = i;
+        this.c = i39Var;
+        this.d = textView;
+        this.e = ku0Var;
+        this.f = gfcVar;
+        this.g = hdVarArr;
+        this.h = view;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr != null) {
-            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
-                int i3 = this.b;
-                if (i3 > 0) {
-                    if (i2 > i3) {
-                        i2 = i3;
-                    }
-                    int i4 = this.a;
-                    e39 e39Var = this.c;
-                    int d = e39Var.d(i4);
-                    int i5 = d + i2;
-                    int i6 = e39Var.b;
-                    RandomAccessFile randomAccessFile = e39Var.a;
-                    if (i5 <= i6) {
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i2);
-                    } else {
-                        int i7 = i6 - d;
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i7);
-                        randomAccessFile.seek(16L);
-                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-                    }
-                    this.a = e39Var.d(this.a + i2);
-                    this.b -= i2;
-                    return i2;
-                }
-                return -1;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 6) {
+            return false;
+        }
+        k42 k42Var = this.a;
+        String obj = k42Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            j39 f = j39.f(this.b);
+            i39 i39Var = this.c;
+            if (i39Var == null) {
+                i2 = -1;
+            } else {
+                i2 = i39Var.a;
             }
-            throw new ArrayIndexOutOfBoundsException();
+            i39 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                gl.A3(k42Var);
+                this.d.setText(sc6.M0(2131752635, null));
+                this.e.a(Boolean.TRUE);
+                return true;
+            }
+            this.f.a(obj);
+            hd[] hdVarArr = this.g;
+            hd hdVar = hdVarArr[0];
+            if (hdVar != null) {
+                hdVar.dismiss();
+            }
+            if (hdVarArr[0] == f39.f) {
+                f39.f = null;
+            }
+            View view = this.h;
+            if (view != null) {
+                view.requestFocus();
+            }
+            return true;
         }
-        w3d.j("buffer");
-        return 0;
-    }
-
-    @Override
-    public final int read() {
-        e39 e39Var = this.c;
-        RandomAccessFile randomAccessFile = e39Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = e39Var.d(this.a + 1);
-        this.b--;
-        return read;
+        gl.A3(k42Var);
+        return true;
     }
 }

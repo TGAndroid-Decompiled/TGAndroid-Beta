@@ -1,31 +1,208 @@
 package defpackage;
-public enum ns4 {
-    UNKNOWN_DELAY_DURATION(0, "unknown delay"),
-    INPUT_HANDLING_DURATION(1, "input"),
-    ANIMATION_DURATION(2, "animation"),
-    LAYOUT_MEASURE_DURATION(3, "layout"),
-    DRAW_DURATION(4, "draw"),
-    SYNC_DURATION(5, "sync"),
-    COMMAND_ISSUE_DURATION(6, "cmd issue"),
-    SWAP_BUFFERS_DURATION(7, "swap buffers"),
-    EF96(31, "GPU_DURATION", "gpu"),
-    TOTAL_DURATION(8, "total");
-    
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
 
-    ns4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+import android.media.MediaCrypto;
+import android.media.MediaCryptoException;
+import android.media.MediaDrm;
+import android.os.Build;
+import j$.util.Objects;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.UUID;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class ns4 implements m64 {
+    public static final uj4 d = new uj4((byte) 15);
+    public final UUID a;
+    public final MediaDrm b;
+    public int c;
+
+    public ns4(UUID uuid) {
+        UUID uuid2;
+        uuid.getClass();
+        yye.e("Use C.CLEARKEY_UUID instead", !p51.c.equals(uuid));
+        this.a = uuid;
+        MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(p51.d)) ? uuid : uuid2);
+        this.b = mediaDrm;
+        this.c = 1;
+        if (p51.e.equals(uuid)) {
+            HashSet hashSet = ku6.a;
+            if ("ASUS_Z00AD".equals(Build.MODEL)) {
+                mediaDrm.setPropertyString("securityLevel", "L3");
+            }
+        }
     }
 
-    ns4(int i, String str) {
-        this(24, r7, str);
+    @Override
+    public final Map b(byte[] bArr) {
+        return this.b.queryKeyStatus(bArr);
+    }
+
+    @Override
+    public final l64 d() {
+        MediaDrm.ProvisionRequest provisionRequest = this.b.getProvisionRequest();
+        return new l64(provisionRequest.getDefaultUrl(), provisionRequest.getData());
+    }
+
+    @Override
+    public final ls4 g(byte[] bArr) {
+        int i = Build.VERSION.SDK_INT;
+        UUID uuid = this.a;
+        if (i < 27 && Objects.equals(uuid, p51.d)) {
+            uuid = p51.c;
+        }
+        return new ls4(uuid, bArr);
+    }
+
+    @Override
+    public final byte[] h() {
+        return this.b.openSession();
+    }
+
+    @Override
+    public final void i(byte[] bArr, byte[] bArr2) {
+        this.b.restoreKeys(bArr, bArr2);
+    }
+
+    @Override
+    public final void k(byte[] bArr) {
+        this.b.closeSession(bArr);
+    }
+
+    @Override
+    public final byte[] l(byte[] bArr, byte[] bArr2) {
+        if (p51.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
+            try {
+                JSONObject jSONObject = new JSONObject(xec.r(bArr2));
+                StringBuilder sb = new StringBuilder("{\"keys\":[");
+                JSONArray jSONArray = jSONObject.getJSONArray("keys");
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    if (i != 0) {
+                        sb.append(",");
+                    }
+                    JSONObject jSONObject2 = jSONArray.getJSONObject(i);
+                    sb.append("{\"k\":\"");
+                    sb.append(jSONObject2.getString("k").replace('-', '+').replace('_', '/'));
+                    sb.append("\",\"kid\":\"");
+                    sb.append(jSONObject2.getString("kid").replace('-', '+').replace('_', '/'));
+                    sb.append("\",\"kty\":\"");
+                    sb.append(jSONObject2.getString("kty"));
+                    sb.append("\"}");
+                }
+                sb.append("]}");
+                bArr2 = sb.toString().getBytes(StandardCharsets.UTF_8);
+            } catch (JSONException e) {
+                bid.d("ClearKeyUtil", "Failed to adjust response data: ".concat(xec.r(bArr2)), e);
+            }
+        }
+        return this.b.provideKeyResponse(bArr, bArr2);
+    }
+
+    @Override
+    public final void m(final t05 t05Var) {
+        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) {
+            @Override
+            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
+                d1 d1Var = ((fb3) t05Var.a).N;
+                d1Var.getClass();
+                d1Var.obtainMessage(i, bArr).sendToTarget();
+            }
+        });
+    }
+
+    @Override
+    public final void r(byte[] bArr) {
+        this.b.provideProvisionResponse(bArr);
+    }
+
+    @Override
+    public final synchronized void release() {
+        int i = this.c - 1;
+        this.c = i;
+        if (i == 0) {
+            this.b.release();
+        }
+    }
+
+    @Override
+    public final defpackage.k64 u(byte[] r18, java.util.List r19, int r20, java.util.HashMap r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns4.u(byte[], java.util.List, int, java.util.HashMap):k64");
+    }
+
+    @Override
+    public final int v() {
+        return 2;
+    }
+
+    @Override
+    public final void x(byte[] bArr, ki8 ki8Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            try {
+                yz.x(this.b, bArr, ki8Var);
+            } catch (UnsupportedOperationException unused) {
+                bid.f("FrameworkMediaDrm", "setLogSessionId failed.");
+            }
+        }
+    }
+
+    @Override
+    public final boolean z(String str, byte[] bArr) {
+        MediaCrypto mediaCrypto;
+        UUID uuid;
+        boolean equals;
+        int i = Build.VERSION.SDK_INT;
+        UUID uuid2 = this.a;
+        if (i >= 31) {
+            boolean equals2 = uuid2.equals(p51.e);
+            MediaDrm mediaDrm = this.b;
+            if (equals2) {
+                if (i < 37) {
+                    String propertyString = mediaDrm.getPropertyString("version");
+                    if (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) {
+                        equals = false;
+                    }
+                }
+                equals = true;
+            } else {
+                equals = uuid2.equals(p51.d);
+            }
+            if (equals) {
+                return yz.q(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
+            }
+        }
+        MediaCrypto mediaCrypto2 = null;
+        try {
+            try {
+                if (i < 27 && Objects.equals(uuid2, p51.d)) {
+                    uuid = p51.c;
+                } else {
+                    uuid = uuid2;
+                }
+                mediaCrypto = new MediaCrypto(uuid, bArr);
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (MediaCryptoException unused) {
+        }
+        try {
+            boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
+            mediaCrypto.release();
+            return requiresSecureDecoderComponent;
+        } catch (MediaCryptoException unused2) {
+            mediaCrypto2 = mediaCrypto;
+            boolean z = !uuid2.equals(p51.d);
+            if (mediaCrypto2 != null) {
+                mediaCrypto2.release();
+            }
+            return z;
+        } catch (Throwable th2) {
+            th = th2;
+            mediaCrypto2 = mediaCrypto;
+            if (mediaCrypto2 != null) {
+                mediaCrypto2.release();
+            }
+            throw th;
+        }
     }
 }

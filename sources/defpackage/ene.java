@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class ene {
-    public abstract void a(Throwable th);
+public final class ene implements us7 {
+    public static final ene a = new Object();
 
-    public abstract void b(nba nbaVar);
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

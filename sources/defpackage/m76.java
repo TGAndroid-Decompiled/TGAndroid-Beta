@@ -1,29 +1,39 @@
 package defpackage;
-public final class m76 implements Runnable {
-    public final byte a;
-    public final t76 b;
 
-    public m76(t76 t76Var, byte b) {
-        this.a = b;
-        this.b = t76Var;
-    }
+import java.util.ArrayList;
+public final class m76 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        t76 t76Var = this.b;
-        switch (b) {
-            case 0:
-                m11.u(t76Var.getParentActivity(), nd6.M0(2131745851, null));
-                return;
-            case 1:
-                t76Var.r.d.requestFocus();
-                hm.E3(t76Var.r.d);
-                return;
-            default:
-                t76Var.r.d.clearFocus();
-                hm.t1(t76Var.r.d);
-                return;
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
         }
+        String a = d54.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = d54.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? dk6Var = new dk6();
+        dk6Var.g = str2;
+        dk6Var.h = a;
+        dk6Var.i = str;
+        this.c.add(dk6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

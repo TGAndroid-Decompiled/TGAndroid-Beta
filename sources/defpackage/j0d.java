@@ -1,116 +1,88 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class j0d implements TextWatcher {
-    public final byte a;
-    public final ViewGroup b;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class j0d extends WebViewClient {
+    public boolean a = true;
+    public boolean b;
+    public final InputStream c;
+    public final o0d d;
 
-    public j0d(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public j0d(o0d o0dVar, InputStream inputStream) {
+        this.d = o0dVar;
+        this.c = inputStream;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                wu wuVar = (wu) this.b;
-                ImageView imageView = wuVar.K;
-                if (editable.length() > 0 && wuVar.U) {
-                    z = true;
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        sj6 sj6Var;
+        String str2;
+        InputStream a;
+        String str3;
+        sj6 sj6Var2;
+        if (this.a) {
+            this.a = false;
+            String w2 = gl.w2(null, 2131624069);
+            boolean z = g11.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(me4.y("<script>\n", w2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+        }
+        o0d o0dVar = this.d;
+        if (str != null && str.endsWith("/index.html")) {
+            str3 = "application/octet-stream";
+            if (this.b) {
+                i1d i1dVar = o0dVar.b;
+                if (i1dVar != null) {
+                    sj6Var2 = (sj6) ((ArrayList) i1dVar.c).get(0);
                 } else {
-                    z = false;
+                    sj6Var2 = null;
                 }
-                hm.P3(imageView, z, true);
-                String obj = editable.toString();
-                o oVar = wuVar.C0;
-                String lowerCase = obj.toLowerCase();
-                eh7 eh7Var = oVar.X0;
-                if (eh7Var != null) {
-                    hm.r(eh7Var);
-                    oVar.X0 = null;
+                if (sj6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
                 }
-                if (TextUtils.isEmpty(lowerCase)) {
-                    oVar.F.clear();
-                    oVar.G = lowerCase;
-                    oVar.v0[0].c.E.clear();
-                    oVar.b0(false);
-                    boolean e = oVar.v0[0].e();
-                    m[] mVarArr = oVar.v0;
-                    if (e) {
-                        if (mVarArr[0].getWebView() != null) {
-                            mw0 webView = oVar.v0[0].getWebView();
-                            webView.J = new yt(oVar, (byte) 7);
-                            webView.findAllAsync("");
-                            oVar.f0();
-                        }
-                    } else {
-                        mVarArr[0].b.j1();
-                        oVar.U(0);
-                    }
-                    oVar.Y0 = -1;
-                    return;
+                try {
+                    a = sj6Var2.a();
+                } catch (IOException e) {
+                    yc4.g(e, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
                 }
-                int i = oVar.Y0 + 1;
-                oVar.Y0 = i;
-                if (oVar.v0[0].e()) {
-                    oVar.b0(true);
-                    if (oVar.v0[0].getWebView() != null) {
-                        mw0 webView2 = oVar.v0[0].getWebView();
-                        webView2.J = new yt(oVar, (byte) 7);
-                        webView2.findAllAsync(lowerCase);
-                        oVar.f0();
-                        return;
-                    }
-                    return;
-                }
-                eh7 eh7Var2 = new eh7(oVar, lowerCase, i, (byte) 3);
-                oVar.X0 = eh7Var2;
-                hm.d3(eh7Var2, 400L);
-                return;
-            default:
-                return;
+            } else {
+                this.b = true;
+                a = this.c;
+            }
+        } else {
+            i1d i1dVar2 = o0dVar.b;
+            if (i1dVar2 != null) {
+                sj6Var = (sj6) ((HashMap) i1dVar2.d).get(str);
+            } else {
+                sj6Var = null;
+            }
+            if (sj6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            tj6 tj6Var = (tj6) sj6Var.a.get("content-type");
+            if (tj6Var == null) {
+                str2 = null;
+            } else {
+                str2 = tj6Var.a;
+            }
+            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = sj6Var.a();
+                str3 = str2;
+            } catch (IOException e2) {
+                yc4.g(e2, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+            }
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                wh6 wh6Var = (wh6) this.b;
-                uh6 uh6Var = wh6Var.y;
-                if (wh6Var.x) {
-                    wh6Var.removeCallbacks(uh6Var);
-                    uh6Var.run();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        return new WebResourceResponse(str3, null, a);
     }
 }

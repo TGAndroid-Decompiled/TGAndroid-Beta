@@ -1,35 +1,39 @@
 package defpackage;
+public final class eib implements cib {
+    public static final l40 d = new l40((byte) 7);
+    public final Object a = new Object();
+    public volatile cib b;
+    public Object c;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class eib {
-    public final wqb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-
-    public eib(wqb wqbVar) {
-        this.a = wqbVar;
+    public eib(cib cibVar) {
+        this.b = cibVar;
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(nd6.M0(2131743966, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
+    @Override
+    public final Object get() {
+        cib cibVar = this.b;
+        l40 l40Var = d;
+        if (cibVar != l40Var) {
+            synchronized (this.a) {
+                if (this.b != l40Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = l40Var;
+                    return obj;
+                }
             }
         }
-        sb.append(nd6.M0(i, null));
+        return this.c;
     }
 
-    public final void a(defpackage.s67 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eib.a(s67):void");
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

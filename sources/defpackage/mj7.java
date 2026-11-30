@@ -1,30 +1,81 @@
 package defpackage;
-
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
 public final class mj7 {
-    public final RuntimeShader a;
-    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
-    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-    public mj7(int i) {
-        mo3.c();
-        this.a = mo3.b(hm.v2(null, i));
-    }
-
-    public final void a(float[] fArr) {
-        float[] fArr2 = this.b;
-        if (!Arrays.equals(fArr, fArr2)) {
-            System.arraycopy(fArr, 0, fArr2, 0, 4);
-            this.a.setFloatUniform("transformGradient", fArr2);
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return false;
         }
-    }
-
-    public final void b(float[] fArr) {
-        float[] fArr2 = this.c;
-        if (!Arrays.equals(fArr, fArr2)) {
-            System.arraycopy(fArr, 0, fArr2, 0, 4);
-            this.a.setFloatUniform("transformPattern", fArr2);
+        this.a = i2;
+        this.b = kid.a[3 - i3];
+        int i8 = kid.b[i5];
+        this.d = i8;
+        byte b = 2;
+        if (i2 == 2) {
+            i8 /= 2;
+            this.d = i8;
+        } else if (i2 == 0) {
+            i8 /= 4;
+            this.d = i8;
         }
+        int i9 = (i >>> 9) & 1;
+        int i10 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 == 3) {
+                    i10 = 384;
+                } else {
+                    q09.c();
+                    return false;
+                }
+            }
+        } else if (i2 != 3) {
+            i10 = 576;
+        }
+        this.g = i10;
+        if (i3 == 3) {
+            if (i2 == 3) {
+                i7 = kid.c[i4 - 1];
+            } else {
+                i7 = kid.d[i4 - 1];
+            }
+            this.f = i7;
+            this.c = uv6.y(i7, 12, i8, i9) << 2;
+        } else {
+            int i11 = 144;
+            if (i2 == 3) {
+                if (i3 == 2) {
+                    i6 = kid.e[i4 - 1];
+                } else {
+                    i6 = kid.f[i4 - 1];
+                }
+                this.f = i6;
+                this.c = uv6.y(i6, 144, i8, i9);
+            } else {
+                int i12 = kid.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i11 = 72;
+                }
+                this.c = uv6.y(i11, i12, i8, i9);
+            }
+        }
+        if (((i >> 6) & 3) == 3) {
+            b = 1;
+        }
+        this.e = b;
+        return true;
     }
 }

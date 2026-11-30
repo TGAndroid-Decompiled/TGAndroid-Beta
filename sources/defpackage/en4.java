@@ -1,77 +1,103 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
-public final class en4 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final float d;
-    public final mn4 e;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+public final class en4 extends ListView {
+    public final gn4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public en4(mn4 mn4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = mn4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    public en4(gn4 gn4Var) {
+        super(gn4Var.a);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = k25.i;
+        k25.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, gl.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        int[] iArr2 = new int[8];
+        k25.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(16.0f), iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = gn4Var;
+        setVerticalScrollBarEnabled(false);
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        mn4 mn4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = mn4Var.f;
-                mn4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (mn4Var.M) {
-                    RelativeLayout relativeLayout2 = mn4Var.f;
-                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
-                    mn4Var.g();
-                    return;
-                }
-                return;
-            case 1:
-                RelativeLayout relativeLayout3 = mn4Var.f;
-                mn4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
-                RelativeLayout relativeLayout4 = mn4Var.f;
-                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
-                mn4Var.g.setX(relativeLayout4.getWidth() - i);
-                mn4Var.h.setX(relativeLayout4.getWidth() - i2);
-                return;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout5 = mn4Var.f;
-                mn4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
-                if (mn4Var.M) {
-                    RelativeLayout relativeLayout6 = mn4Var.f;
-                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
-                    mn4Var.g();
-                    return;
-                }
-                return;
-            default:
-                RelativeLayout relativeLayout7 = mn4Var.f;
-                mn4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
-                RelativeLayout relativeLayout8 = mn4Var.f;
-                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
-                mn4Var.g.setX(relativeLayout8.getWidth() - i2);
-                mn4Var.h.setX(relativeLayout8.getWidth() - i);
-                return;
-        }
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
     }
 
-    public en4(mn4 mn4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = mn4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        float y = view.getY();
+        float height = y + view.getHeight();
+        if (y < gl.M(16.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (height > getHeight() - gl.M(16.0f)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z && !z2) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (z) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(16.0f), this.c);
+        }
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - gl.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        gn4 gn4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gn4Var.I.getHeight() - gn4Var.H.getHeight(), 1073741824));
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
+        matrix.reset();
+        matrix.postTranslate(0.0f, i2 - gl.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

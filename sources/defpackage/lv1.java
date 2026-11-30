@@ -1,96 +1,34 @@
 package defpackage;
+public final class lv1 {
+    public yq1 a;
+    public int b;
+    public long c;
+    public int d;
+    public boolean e;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class lv1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final zv1 c;
-
-    public lv1(zv1 zv1Var, Context context) {
-        super(context);
-        this.c = zv1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        zv1 zv1Var = this.c;
-        arrayList.add(zv1Var.Z1);
-        arrayList.add(zv1Var.A0);
-        arrayList.add(zv1Var.Z);
-        arrayList.add(zv1Var.Z3);
-        arrayList.add(zv1Var.X1);
-        arrayList.add(zv1Var.m3);
-        arrayList.add(zv1Var.a0);
-        arrayList.add(zv1Var.y1);
-        arrayList.add(zv1Var.U);
-        arrayList.add(zv1Var.g2);
-        arrayList.removeAll(Collections.singleton(null));
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final boolean a(y57 y57Var) {
+        if (y57Var != null) {
+            if (y57Var.e1() != this.b) {
+                if (this.c != 0 && y57Var.c1() == this.c) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zv1 zv1Var = this.c;
-        zv1Var.qd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
+    public final boolean b(int i, long j) {
+        if (this.b == i && this.c == j) {
+            return false;
         }
-        arrayList.clear();
-        zv1Var.qd = false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        zv1 zv1Var = this.c;
-        zv1Var.qd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
+        this.b = i;
+        this.c = j;
+        if (i == 0) {
+            this.e = false;
+            return true;
         }
-        zv1Var.qd = false;
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
-        }
+        return true;
     }
 }

@@ -1,72 +1,32 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class k53 implements Drawable.Callback {
-    public final byte a;
-    public final l53 b;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class k53 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final n53 d;
 
-    public k53(l53 l53Var, byte b) {
-        this.a = b;
-        this.b = l53Var;
+    public k53(n53 n53Var) {
+        this.d = n53Var;
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.invalidateSelf();
-                    return;
-                }
-                return;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.invalidateSelf();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-        }
+    public final void getOutline(View view, Outline outline) {
+        n53 n53Var = this.d;
+        float S1 = gl.S1(n53Var.e, gl.M(8.0f), n53Var.j);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
+        RectF rectF2 = n53Var.f;
+        float f = n53Var.j;
+        RectF rectF3 = this.c;
+        gl.W1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, S1);
     }
 }

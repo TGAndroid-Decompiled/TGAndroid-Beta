@@ -1,67 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class fxc extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public hxc h;
-    public hxc n;
-    public final ixc r;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fxc implements bm3, ed {
+    public final hxc a;
 
-    public fxc(ixc ixcVar, String str, boolean z, boolean z2) {
-        String str2;
-        this.r = ixcVar;
-        this.a = str;
-        if (z) {
-            str2 = ixcVar.Q;
-        } else {
-            str2 = "";
-        }
-        this.b = str2;
-        this.c = z2;
-    }
-
-    public final int a() {
-        int i = this.e;
-        return Math.round((ixc.T.getInterpolation(this.r.J) * (this.f - i)) + i);
+    public fxc(hxc hxcVar) {
+        this.a = hxcVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+    public final void a(ej6 ej6Var, ArrayList arrayList) {
+        hxc hxcVar = this.a;
+        ArrayList arrayList2 = hxcVar.s;
+        if (!hxcVar.r) {
+            arrayList2.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                cm3 cm3Var = (cm3) obj;
+                TLObject tLObject = cm3Var.a;
+                if ((tLObject instanceof TLRPC.User) && hxc.c0((TLRPC.User) tLObject)) {
+                    arrayList2.add((TLRPC.User) cm3Var.a);
+                }
+            }
+            va vaVar = hxcVar.a;
+            if (vaVar != null) {
+                vaVar.g3.O(true);
+            }
         }
-        float f2 = f - this.d;
-        hxc hxcVar = this.n;
-        if (hxcVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            hxcVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
-        }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    public final void w(hd hdVar, int i) {
+        hxc hxcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            hxcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return a();
     }
 }

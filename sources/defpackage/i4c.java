@@ -1,25 +1,12 @@
 package defpackage;
 public final class i4c {
-    public static final i4c a;
-    public static final i4c b;
-    public static final i4c c;
-    public static final i4c[] d;
+    public final boolean a;
+    public final String b;
+    public final n4c c;
+    public final short d;
+    public final byte[] e;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new i4c[]{r0, r1, r3};
-    }
-
-    public static i4c valueOf(String str) {
-        return (i4c) Enum.valueOf(i4c.class, str);
-    }
-
-    public static i4c[] values() {
-        return (i4c[]) d.clone();
+    public i4c(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4c.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
     }
 }

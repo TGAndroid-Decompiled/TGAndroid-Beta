@@ -1,34 +1,17 @@
 package defpackage;
-public enum rxb extends szb {
+public enum rxb extends izb {
     public rxb() {
-        super("ScriptDataEscapedDash", 22);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.j()) {
-            cxbVar.l(this);
-            cxbVar.c = szb.a;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        if (kk1Var.m('/')) {
+            swbVar.f('/');
+            swbVar.e();
+            swbVar.a(izb.W);
             return;
         }
-        char d = il1Var.d();
-        qxb qxbVar = szb.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    cxbVar.f(d);
-                    cxbVar.c = qxbVar;
-                    return;
-                }
-                cxbVar.c = szb.O;
-                return;
-            }
-            cxbVar.f(d);
-            cxbVar.c = szb.N;
-            return;
-        }
-        cxbVar.m(this);
-        cxbVar.f((char) 65533);
-        cxbVar.c = qxbVar;
+        swbVar.c = izb.S;
     }
 }

@@ -1,33 +1,93 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ly1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final Dialog b;
-    public final ChatActivityEnterView c;
+public final class ly1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final ChatActivityEnterView f;
 
-    public ly1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public ly1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
-                return true;
-            default:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
-                return true;
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            int i2 = ChatActivityEnterView.X7;
+            chatActivityEnterView.h0();
+        }
+        paa paaVar = chatActivityEnterView.q0;
+        if (paaVar != null) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            paaVar.setVisibility(i);
+            chatActivityEnterView.q0.setAlpha(this.d);
+            chatActivityEnterView.q0.setTranslationX(this.e);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.B2();
+        chatActivityEnterView.requestLayout();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            paa paaVar = chatActivityEnterView.q0;
+            if (paaVar != null) {
+                paaVar.setVisibility(8);
+            }
+            chatActivityEnterView.R0.setTranslationX(0.0f);
+            chatActivityEnterView.H = 0.0f;
+            chatActivityEnterView.B2();
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            int i = ChatActivityEnterView.X7;
+            chatActivityEnterView.h0();
+            chatActivityEnterView.q0.setVisibility(0);
+        }
+        paa paaVar = chatActivityEnterView.q0;
+        if (paaVar != null) {
+            paaVar.setAlpha(this.b);
+            chatActivityEnterView.q0.setTranslationX(this.c);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.B2();
+        ep0 ep0Var = chatActivityEnterView.m0;
+        if (ep0Var != null && ep0Var.getTag() == null) {
+            chatActivityEnterView.C0.clear();
         }
     }
 }

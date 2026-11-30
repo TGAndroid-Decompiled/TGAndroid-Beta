@@ -1,16 +1,17 @@
 package defpackage;
-public final class a8e extends w9f {
-    public final byte a;
+public final class a8e implements us7 {
+    public static final a8e a = new Object();
+
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class hp7 implements View.OnAttachStateChangeListener {
-    public final gp7 a;
-    public final int b;
-    public final op7 c;
-
-    public hp7(op7 op7Var, gp7 gp7Var, int i) {
-        this.c = op7Var;
-        this.a = gp7Var;
-        this.b = i;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public abstract class hp7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
+        }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

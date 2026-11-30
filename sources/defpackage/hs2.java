@@ -1,12 +1,32 @@
 package defpackage;
-public final class hs2 {
-    public final sh0 a;
-    public final fs2 b;
-    public final gs2 c;
 
-    public hs2(sh0 sh0Var, fs2 fs2Var, gs2 gs2Var) {
-        this.a = sh0Var;
-        this.b = fs2Var;
-        this.c = gs2Var;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class hs2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public hs2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
+        }
+        return this.a;
     }
 }

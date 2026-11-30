@@ -1,51 +1,61 @@
 package defpackage;
 
-import java.util.List;
-public final class x07 implements j17, k17 {
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
+public final class x07 implements Runnable {
     public final byte a;
-    public final p17 b;
-    public final int c;
+    public final long b;
 
-    public x07(p17 p17Var, int i, byte b) {
+    public x07(byte b, long j) {
         this.a = b;
-        this.b = p17Var;
-        this.c = i;
+        this.b = j;
     }
 
     @Override
-    public final void b(zi8 zi8Var, uy6 uy6Var, List list) {
+    public final void run() {
         byte b = this.a;
-        int i = this.c;
-        p17 p17Var = this.b;
-        switch (b) {
-            case 1:
-                zi8Var.Z(p17Var.f(uy6Var, zi8Var, i), list);
-                return;
-            case 2:
-                if (list.size() == 1) {
-                    zi8Var.A0(p17Var.f(uy6Var, zi8Var, i), (dv6) list.get(0));
-                    return;
-                } else {
-                    zi8Var.r0(list, p17Var.f(uy6Var, zi8Var, i), p17Var.f(uy6Var, zi8Var, i + 1));
-                    return;
-                }
-            default:
-                zi8Var.Z(p17Var.f(uy6Var, zi8Var, i), list);
-                return;
-        }
-    }
-
-    @Override
-    public final void f(zi8 zi8Var, uy6 uy6Var) {
-        byte b = this.a;
-        int i = this.c;
-        p17 p17Var = this.b;
+        long j = this.b;
         switch (b) {
             case 0:
-                zi8Var.W(p17Var.f(uy6Var, zi8Var, i));
+                JniCommon.nativeReleaseRef(j);
+                return;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(cv1.ga(j));
+                    return;
+                }
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(cv1.ga(j));
+                    return;
+                }
+                return;
+            case 3:
+                xg8.d.remove(Long.valueOf(j));
+                return;
+            case 4:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
                 return;
             default:
-                zi8Var.O(p17Var.f(uy6Var, zi8Var, i));
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(cv1.ga(j));
+                    return;
+                }
                 return;
         }
     }

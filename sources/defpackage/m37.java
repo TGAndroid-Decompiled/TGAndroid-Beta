@@ -1,10 +1,6 @@
 package defpackage;
-public final class m37 {
-    public final String a;
-    public final long b;
+public interface m37 {
+    void C(j37 j37Var, n37 n37Var);
 
-    public m37(String str, long j) {
-        this.a = str;
-        this.b = j;
-    }
+    void k0(j37 j37Var, n37 n37Var);
 }

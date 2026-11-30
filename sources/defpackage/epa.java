@@ -1,36 +1,20 @@
 package defpackage;
+public final class epa implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class epa implements it5 {
-    public final cm7 a = new cm7();
-    public final jcd b = new jcd((byte) 7);
-    public final e29 c = new e29(new yib(2, null), (byte) 7);
-
-    public epa(String str) {
+    public epa(ax3 ax3Var, int i) {
+        this.a = (byte) 18;
+        this.b = ax3Var;
     }
 
     @Override
-    public final Object a(v93 v93Var) {
-        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.run():void");
     }
 
-    @Override
-    public final Object b(fy2 fy2Var) {
-        return new Integer(((AtomicInteger) this.b.b).get());
-    }
-
-    @Override
-    public final java.lang.Object c(defpackage.ws4 r7, defpackage.fy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.c(ws4, fy2):java.lang.Object");
-    }
-
-    @Override
-    public final pn4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.kt4 r6, defpackage.fy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.e(kt4, fy2):java.lang.Object");
+    public epa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

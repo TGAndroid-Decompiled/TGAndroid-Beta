@@ -1,20 +1,22 @@
 package defpackage;
-public final class kn6 extends cvb {
-    public final dv6 e;
+public abstract class kn6 extends zh2 {
+    public final long s;
 
-    public kn6(dv6 dv6Var) {
-        this.e = dv6Var;
+    public kn6(q73 q73Var, w73 w73Var, ip4 ip4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(q73Var, w73Var, 1, ip4Var, i, obj, j, j2, str);
+        ip4Var.getClass();
+        this.s = j3;
     }
 
-    @Override
-    public final bvb m(int i, bvb bvbVar, long j) {
-        bvbVar.b(bvb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        bvbVar.j = true;
-        return bvbVar;
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
+        }
+        return j + 1;
     }
 
-    @Override
-    public final int o() {
-        return 1;
+    public boolean d() {
+        throw null;
     }
 }

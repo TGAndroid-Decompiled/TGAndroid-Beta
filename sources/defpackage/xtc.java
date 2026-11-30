@@ -1,49 +1,56 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class xtc extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {hm.L(24.0f), hm.L(24.0f), hm.L(24.0f), hm.L(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+import j$.util.Objects;
+public final class xtc extends hn {
+    public final byte s;
+    public final auc w;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    public xtc(auc aucVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = aucVar;
+    }
+
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        auc aucVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = aucVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, aucVar.V / c);
+                } else {
+                    f = 1.0f;
+                }
+                float f2 = ((f - a) * aucVar.U) + a;
+                aucVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - aucVar.U) * aucVar.g0.e(false, aucVar.e0);
+                gn drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                aucVar.c(e, new lvb(drawable, (byte) 17), new fmc(this, canvas, (byte) 19));
+                canvas.restoreToCount(save);
+                return;
+            default:
+                float e2 = (1.0f - aucVar.U) * aucVar.g0.e(false, aucVar.e0);
+                gn drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                aucVar.c(e2, new lvb(drawable2, (byte) 17), new fmc(this, canvas, (byte) 20));
+                return;
+        }
     }
 }

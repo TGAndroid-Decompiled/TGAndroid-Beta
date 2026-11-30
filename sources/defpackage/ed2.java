@@ -1,41 +1,36 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.GradientDrawable;
-import android.text.StaticLayout;
+import org.telegram.tgnet.TLRPC;
 public final class ed2 {
-    public final bd2 a;
-    public GradientDrawable b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public StaticLayout h;
-    public StaticLayout i;
-    public int j;
-    public float k;
-    public int l;
-    public int m;
-    public int n;
-    public int o = 45;
-    public LinearGradient p;
-    public lj7 q;
-    public int r;
-    public uc6 s;
-    private Path t;
-    public Paint u;
-    public boolean v;
-    public v51 w;
-    public hg0 x;
+    public TLRPC.GroupCallParticipant a;
+    public boolean b;
+    public float c;
 
-    public ed2(bd2 bd2Var) {
-        this.a = bd2Var;
+    public ed2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
+        this.a = groupCallParticipant;
+        this.b = z;
     }
 
-    public final void a(android.graphics.Canvas r60, float r61) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed2.a(android.graphics.Canvas, float):void");
+    public final void a(int i, int i2, dd2 dd2Var) {
+        float f = i / i2;
+        if (this.c != f) {
+            this.c = f;
+            if (!ha5.u5 && dd2Var.f.size() % 2 == 1) {
+                dd2Var.D();
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ed2.class == obj.getClass()) {
+            ed2 ed2Var = (ed2) obj;
+            if (this.b == ed2Var.b && y57.B1(this.a.peer) == y57.B1(ed2Var.a.peer)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

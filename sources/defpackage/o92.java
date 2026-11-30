@@ -1,46 +1,41 @@
 package defpackage;
 public final class o92 implements Runnable {
     public final byte a;
-    public final w92 b;
+    public final ba2 b;
 
-    public o92(w92 w92Var, byte b) {
+    public o92(ba2 ba2Var, byte b) {
         this.a = b;
-        this.b = w92Var;
+        this.b = ba2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        w92 w92Var = this.b;
+        ba2 ba2Var = this.b;
         switch (b) {
             case 0:
-                w92Var.h.requestFocus();
+                ba2Var.d0 = true;
+                ba2Var.f0();
                 return;
             case 1:
-                w92Var.h.setFocusableInTouchMode(true);
+                ba2Var.Y = ba2Var.getMessagesController().M0(Long.valueOf(ba2Var.a0));
+                ba2Var.c0();
                 return;
             case 2:
-                w92Var.finishFragment();
+                ba2Var.e0(false);
                 return;
             case 3:
-                if (w92Var.Q && !w92Var.P) {
-                    w92Var.P = true;
-                    op7.e().k(99, 512);
-                    w92Var.c.setVisibility(0);
-                    w92Var.c.setLayerType(2, null);
-                    w92Var.j0(w92Var.R.e);
-                    w92Var.R.a(true, true);
-                    return;
+                ba2Var.d0 = true;
+                if (ba2Var.b.length() > 0) {
+                    ba2Var.a0(ba2Var.b.getText().toString());
                 }
+                ba2Var.f0();
                 return;
             case 4:
-                m11.u(w92Var.getParentActivity(), "https://t.me/stickers");
-                return;
-            case 5:
-                m11.u(w92Var.getParentActivity(), nd6.M0(2131752349, null));
+                ba2Var.c0();
                 return;
             default:
-                w92Var.e0(false);
+                ba2Var.e0(true);
                 return;
         }
     }

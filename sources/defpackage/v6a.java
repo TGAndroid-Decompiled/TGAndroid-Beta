@@ -1,48 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class v6a extends bx7 {
-    public final lfb c;
-    public final Context d;
-    public final y6a e;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public class v6a {
+    public static final AtomicLongFieldUpdater b;
+    public static final AtomicLongFieldUpdater c;
+    public static final AtomicIntegerFieldUpdater d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    private volatile int _availablePermits$volatile;
+    public final wa1 a;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
+    private volatile Object tail$volatile;
 
-    public v6a(y6a y6aVar, lfb lfbVar, Context context) {
-        this.e = y6aVar;
-        this.c = lfbVar;
-        this.d = context;
+    static {
+        Unsafe unsafe = ex.a;
+        f = unsafe.objectFieldOffset(v6a.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(v6a.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(v6a.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(v6a.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(v6a.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(v6a.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    @Override
-    public final void a(hlc hlcVar, Object obj) {
-        hlcVar.removeView((View) obj);
-        this.e.H.remove(obj);
+    public v6a() {
+        x6a x6aVar = new x6a(0L, null, 2);
+        this.head$volatile = x6aVar;
+        this.tail$volatile = x6aVar;
+        this._availablePermits$volatile = 1;
+        this.a = new wa1(this, (byte) 2);
     }
 
-    @Override
-    public final int b() {
-        return this.e.G.size();
+    public final void a(defpackage.gl7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6a.a(gl7):void");
     }
 
-    @Override
-    public final Object e(hlc hlcVar, int i) {
-        y6a y6aVar = this.e;
-        u6a u6aVar = new u6a(this, this.c, this.d, y6aVar.I, new kk9(this, (byte) 5));
-        u6aVar.setTag(Integer.valueOf(i));
-        u6aVar.setShadowDrawable(y6aVar.s);
-        u6aVar.setPadding(0, hm.L(16.0f), 0, 0);
-        u6aVar.f(y6aVar.E, (x6a) y6aVar.G.get(i));
-        u6aVar.setListBottomPadding(y6aVar.d);
-        hlcVar.addView(u6aVar);
-        y6aVar.H.add(u6aVar);
-        return u6aVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6a.b():void");
     }
 }

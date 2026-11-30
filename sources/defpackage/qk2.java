@@ -1,114 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class qk2 extends Drawable {
-    public final Drawable a;
-    private Path b;
-    public final RectF c;
-    public final RectF d;
-    public boolean e;
-    public final float[] f;
+import android.text.SpannableStringBuilder;
+public final class qk2 extends pk2 {
+    public SpannableStringBuilder c;
 
-    public qk2(Drawable drawable) {
-        ko koVar = new ko(this, (byte) 3);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = false;
-        this.f = new float[8];
-        Drawable drawable2 = this.a;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    @Override
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanEnd(obj);
         }
-        this.a = drawable;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.setCallback(koVar);
-        }
-    }
-
-    public final void a() {
-        if (!this.e) {
-            return;
-        }
-        Path path = this.b;
-        if (path == null) {
-            this.b = new Path();
-        } else {
-            path.rewind();
-        }
-        Rect bounds = getBounds();
-        RectF rectF = this.c;
-        rectF.set(bounds);
-        float f = rectF.left;
-        RectF rectF2 = this.d;
-        rectF.left = f + rectF2.left;
-        rectF.top += rectF2.top;
-        rectF.right -= rectF2.right;
-        rectF.bottom -= rectF2.bottom;
-        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
+        return super.getSpanEnd(obj);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            if (!this.e) {
-                canvas.save();
-                canvas.clipRect(getBounds());
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            canvas.save();
-            a();
-            canvas.clipPath(this.b);
-            drawable.draw(canvas);
-            canvas.restore();
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanFlags(obj);
         }
+        return super.getSpanFlags(obj);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicHeight();
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanStart(obj);
         }
-        return super.getIntrinsicHeight();
+        return super.getSpanStart(obj);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicWidth();
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpans(i, i2, cls);
         }
-        return super.getIntrinsicWidth();
+        return super.getSpans(i, i2, cls);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

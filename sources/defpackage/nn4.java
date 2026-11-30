@@ -1,8 +1,20 @@
 package defpackage;
-public interface nn4 {
-    void a(int i, int i2, int i3);
+public final class nn4 extends jx2 {
+    public Object a;
+    public int b;
+    public final on4 c;
+    public Object d;
+    public kn4 e;
 
-    void b(int i, int i2, int i3);
+    public nn4(on4 on4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.c = on4Var;
+    }
 
-    int c(int i, int i2);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.k(null, this);
+    }
 }

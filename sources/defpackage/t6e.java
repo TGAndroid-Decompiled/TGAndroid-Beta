@@ -1,20 +1,10 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class t6e extends c4 {
-    public static final Parcelable.Creator<t6e> CREATOR = new q6e((byte) 11);
-    public final int a;
-
-    public t6e(int i) {
-        this.a = i;
-    }
+public final class t6e implements us7 {
+    public static final t6e a = new Object();
+    public static final ob4 b = new ob4("identifiedLanguage", b00.n(mqb.o(yfd.class, new red(1))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        ((vs7) obj2).a(b, ((vue) obj).a);
     }
 }

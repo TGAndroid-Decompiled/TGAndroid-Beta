@@ -1,86 +1,31 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class br0 extends rg0 {
-    public static volatile br0[] b = new br0[4];
-    public final LongSparseLongArray a;
+import android.content.Context;
+public final class br0 extends fr0 {
+    public final gr0 w;
 
-    public br0(int i) {
-        super(i);
-        this.a = new LongSparseLongArray();
+    public br0(gr0 gr0Var, Context context) {
+        super(gr0Var, context);
+        this.w = gr0Var;
     }
 
-    public static br0 b(int i) {
-        br0 br0Var;
-        br0 br0Var2 = b[i];
-        if (br0Var2 == null) {
-            synchronized (wq0.class) {
-                br0Var = b[i];
-                if (br0Var == null) {
-                    br0[] br0VarArr = b;
-                    br0 br0Var3 = new br0(i);
-                    br0VarArr[i] = br0Var3;
-                    br0Var = br0Var3;
-                }
-            }
-            return br0Var;
+    @Override
+    public final void f() {
+        boolean z;
+        super.f();
+        gr0 gr0Var = this.w;
+        if (gr0Var.r.getVisibility() == 0) {
+            gr0Var.x.f();
         }
-        return br0Var2;
-    }
-
-    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
-        this.a.get(j2, 0L);
-        getNotificationCenter().k(op7.T5, new ar0(j, joinChatBotResult));
-        HashSet hashSet = wx0.b1;
-        if (hashSet != null) {
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                wx0 wx0Var = (wx0) it.next();
-                n2d n2dVar = wx0Var.x0;
-                if (n2dVar != null && n2dVar.g == 5) {
-                    long j3 = n2dVar.b;
-                    if (j3 == j || j3 == 0) {
-                        TLObject tLObject = n2dVar.q;
-                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
-                            wx0Var.m(false);
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public final void c(long j, long j2, long j3, boolean z) {
-        e Q;
-        if (LaunchActivity.H1 == null || (Q = LaunchActivity.Q()) == null) {
-            return;
-        }
-        TLRPC.User Y1 = getMessagesController().Y1(Long.valueOf(j2));
-        if (!z) {
-            if (!f2f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
-                jk.n(Q, Y1, new zq0(this, j, j2, j3), new kd((byte) 10));
-                return;
+        o5b o5bVar = gr0Var.E;
+        if (o5bVar != null) {
+            f8b f8bVar = this.e;
+            if (f8bVar != null && f8bVar.C) {
+                z = true;
             } else {
-                c(j, j2, j3, true);
-                return;
+                z = false;
             }
+            o5bVar.e(z, true);
         }
-        this.a.put(j3, j2);
-        e Q2 = LaunchActivity.Q();
-        n2d b2 = n2d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
-        b2.d = j3;
-        wx0 wx0Var = new wx0(LaunchActivity.H1, null);
-        wx0Var.B(false);
-        wx0Var.C0 = true;
-        wx0Var.m0 = LaunchActivity.H1;
-        wx0Var.x(Q2, b2);
-        wx0Var.show();
     }
 }

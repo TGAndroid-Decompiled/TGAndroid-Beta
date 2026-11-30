@@ -1,43 +1,36 @@
 package defpackage;
 
-import java.util.Random;
-public final class grc extends gl0 {
-    public final void g(float f, float f2) {
-        if (ga6.e(this.r)) {
-            int i = 0;
-            while (true) {
-                float f3 = i;
-                float f4 = this.n;
-                if (f3 < f4) {
-                    float[] fArr = this.i;
-                    float f5 = fArr[i];
-                    float[] fArr2 = this.j;
-                    float f6 = fArr2[i];
-                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-                    fArr[i] = f7;
-                    if (f7 >= 1.0f) {
-                        fArr[i] = 0.0f;
-                        float[] fArr3 = this.g;
-                        this.e[i] = fArr3[i];
-                        float[] fArr4 = this.h;
-                        this.f[i] = fArr4[i];
-                        if (f2 < 1.0f) {
-                            float f8 = 360.0f / f4;
-                            float f9 = this.b;
-                            float f10 = this.a;
-                            Random random = this.m;
-                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                        } else {
-                            c(fArr3, fArr4, i);
-                        }
-                    }
-                    i++;
-                } else {
-                    return;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class grc {
+    public static final kp5 a = new kp5(new int[]{0, 2, 1}, 3);
+    public static final kp5 b = new kp5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final kp5 c = new kp5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final kp5 d = kp5.c(2, 1, 6, 5, 3, 4);
+    public static final kp5 e = kp5.c(2, 1, 7, 5, 6, 3, 4);
+
+    public static ch7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = xec.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                bid.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(rf8.d(new b08(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    bid.g("VorbisUtil", "Failed to parse vorbis picture", e2);
                 }
+            } else {
+                arrayList.add(new drc(split[0], split[1]));
             }
         }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new ch7(arrayList);
     }
 }

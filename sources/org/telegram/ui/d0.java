@@ -10,36 +10,36 @@ public final class d0 extends View {
     public ImageReceiver a;
     public ImageReceiver b;
     public View c;
-    public ta8 d;
+    public ia8 d;
     Path e;
     public Drawable f;
 
     @Override
     public final void draw(Canvas canvas) {
         int measuredWidth = getMeasuredWidth() >> 1;
-        int measuredHeight = getMeasuredHeight() - hm.L(30.0f);
-        int L = hm.L(46.0f) + measuredWidth;
+        int measuredHeight = getMeasuredHeight() - gl.M(30.0f);
+        int M = gl.M(46.0f) + measuredWidth;
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0((measuredWidth - hm.L(46.0f)) - hm.L(30.0f), measuredHeight - hm.L(30.0f), hm.L(60.0f), hm.L(60.0f));
-        this.b.i0(L - hm.L(30.0f), measuredHeight - hm.L(30.0f), hm.L(60.0f), hm.L(60.0f));
+        imageReceiver.i0((measuredWidth - gl.M(46.0f)) - gl.M(30.0f), measuredHeight - gl.M(30.0f), gl.M(60.0f), gl.M(60.0f));
+        this.b.i0(M - gl.M(30.0f), measuredHeight - gl.M(30.0f), gl.M(60.0f), gl.M(60.0f));
         Drawable drawable = this.f;
-        drawable.setBounds(bq1.A(2, measuredWidth, drawable), bq1.y(2, measuredHeight, drawable), bq1.w(2, measuredWidth, drawable), bq1.i(2, measuredHeight, drawable));
+        drawable.setBounds(dp1.A(2, measuredWidth, drawable), dp1.y(2, measuredHeight, drawable), dp1.w(2, measuredWidth, drawable), dp1.i(2, measuredHeight, drawable));
         drawable.draw(canvas);
         this.e.reset();
-        this.e.addCircle(L, measuredHeight, hm.L(30.0f), Path.Direction.CW);
+        this.e.addCircle(M, measuredHeight, gl.M(30.0f), Path.Direction.CW);
         imageReceiver.h(canvas, null);
         if (this.c != null) {
             CropAreaView cropAreaView = this.d.b.a;
-            float L2 = hm.L(60.0f) / cropAreaView.a;
+            float M2 = gl.M(60.0f) / cropAreaView.a;
             float left = (0.0f - this.d.getLeft()) - cropAreaView.b;
             canvas.save();
             canvas.clipPath(this.e);
-            canvas.scale(L2, L2, 0.0f, 0.0f);
+            canvas.scale(M2, M2, 0.0f, 0.0f);
             canvas.translate(left, (0.0f - this.d.getTop()) - cropAreaView.c);
-            canvas.translate((L - hm.L(30.0f)) / L2, (measuredHeight - hm.L(30.0f)) / L2);
-            PhotoViewer.r0().g4 = true;
+            canvas.translate((M - gl.M(30.0f)) / M2, (measuredHeight - gl.M(30.0f)) / M2);
+            PhotoViewer.q0().g4 = true;
             this.c.draw(canvas);
-            PhotoViewer.r0().g4 = false;
+            PhotoViewer.q0().g4 = false;
             canvas.restore();
         }
         super.draw(canvas);
@@ -63,8 +63,8 @@ public final class d0 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        this.a.q0(hm.L(30.0f));
-        this.b.q0(hm.L(30.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(86.0f), 1073741824));
+        this.a.q0(gl.M(30.0f));
+        this.b.q0(gl.M(30.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(86.0f), 1073741824));
     }
 }

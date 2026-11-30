@@ -1,37 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class sk3 implements Runnable {
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sk3 implements RequestDelegate {
     public final byte a;
-    public final uk3 b;
+    public final int b;
+    public final Object c;
+    public final boolean d;
+    public final Object e;
 
-    public sk3(uk3 uk3Var, byte b) {
-        this.a = b;
-        this.b = uk3Var;
+    public sk3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 3;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        uk3 uk3Var = this.b;
+        Object obj = this.c;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                bl3 bl3Var = uk3Var.u0;
-                Context context = uk3Var.getContext();
-                i = ((e) bl3Var).currentAccount;
-                bl3Var.showDialog(new j66(3, i, null, context, bl3Var));
+                gl.d3(new qk3((wk3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                return;
+            case 1:
+                gl.d3(new qk3((yk3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                return;
+            case 2:
+                gl.d3(new qk3((eaa) obj2, tLObject, (p9a) obj, this.d, this.b));
                 return;
             default:
-                bl3 bl3Var2 = uk3Var.u0;
-                uj3 uj3Var = bl3Var2.N0;
-                if (uj3Var != null) {
-                    uj3Var.dismiss();
-                    bl3Var2.N0 = null;
-                    return;
-                }
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
                 return;
         }
+    }
+
+    public sk3(eaa eaaVar, p9a p9aVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = eaaVar;
+        this.c = p9aVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public sk3(ccc cccVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = cccVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
     }
 }

@@ -1,38 +1,46 @@
 package defpackage;
-public final class fqa implements Runnable {
-    public final byte a;
-    public final hqa b;
+public final class fqa implements ah7 {
+    public final float a;
+    public final short b;
 
-    public fqa(hqa hqaVar, byte b) {
-        this.a = b;
-        this.b = hqaVar;
+    public fqa(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hqa hqaVar = this.b;
-        switch (b) {
-            case 0:
-                hqaVar.W0 = false;
-                if (!hqaVar.Z0 && hqaVar.X0) {
-                    hqaVar.x(true);
-                    return;
+    public final ip4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && fqa.class == obj.getClass()) {
+                fqa fqaVar = (fqa) obj;
+                if (this.a == fqaVar.a && this.b == fqaVar.b) {
+                    return true;
                 }
-                return;
-            case 1:
-                hqaVar.W0 = false;
-                return;
-            case 2:
-                hqaVar.Z0 = false;
-                if (!hqaVar.W0 && hqaVar.X0) {
-                    hqaVar.x(true);
-                    return;
-                }
-                return;
-            default:
-                hqaVar.Z0 = false;
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override
+    public final void b(pu6 pu6Var) {
     }
 }

@@ -1,84 +1,133 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import androidx.core.widget.NestedScrollView;
-public final class gf8 extends xpb {
-    public boolean a;
-    public float b;
-    public NestedScrollView c;
-    public FrameLayout d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
+public final class gf8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final PhotoViewer s;
 
-    public gf8(Context context) {
+    public gf8(Context context, PhotoViewer photoViewer) {
         super(context);
-        this.a = false;
-        this.b = 1.0f;
-    }
-
-    public final void b(int i, boolean z) {
-        super.setVisibility(i);
-        if (this.a && z) {
-            this.c.setVisibility(i);
-        }
-    }
-
-    @Override
-    public float getAlpha() {
-        if (this.a) {
-            return this.b;
-        }
-        return super.getAlpha();
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = sc6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = sc6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new p96(this, (byte) 1));
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.d != null && getParent() == this.d) {
-            this.a = true;
-            this.c.setVisibility(getVisibility());
-            this.c.setAlpha(this.b);
-            super.setAlpha(1.0f);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.a) {
-            this.a = false;
-            this.c.setVisibility(8);
-            super.setAlpha(this.b);
-        }
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        this.b = f;
-        if (this.a) {
-            this.c.setAlpha(f);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        if (this.s.e8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.e8)) - (((this.s.e8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.e8 - 1);
         } else {
-            super.setAlpha(f);
+            this.f = ((getMeasuredWidth() - (this.c * this.s.e8)) - (this.d << 1)) - (this.e << 1);
         }
-    }
-
-    public void setContainer(FrameLayout frameLayout) {
-        this.d = frameLayout;
-    }
-
-    public void setScrollView(NestedScrollView nestedScrollView) {
-        this.c = nestedScrollView;
+        int M = gl.M(6.0f) + (getMeasuredHeight() / 2);
+        for (int i2 = 0; i2 < this.s.e8; i2++) {
+            int i3 = this.e;
+            int i4 = this.f + (this.d << 1);
+            int i5 = this.c;
+            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
+            int i7 = this.s.d8;
+            Paint paint = this.a;
+            if (i2 <= i7) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
+            }
+            float f2 = i6;
+            float f3 = M;
+            if (i2 == this.s.d8) {
+                i = gl.M(6.0f);
+            } else {
+                i = this.c / 2;
+            }
+            canvas.drawCircle(f2, f3, i, this.a);
+            if (i2 != 0) {
+                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
+                float f4 = 0.0f;
+                if (i2 == this.s.d8 + 1) {
+                    f = gl.O(2.0f);
+                } else {
+                    f = 0.0f;
+                }
+                if (i2 == this.s.d8) {
+                    f4 = gl.O(2.0f);
+                }
+                canvas.drawRect(f + i8, M - gl.M(1.0f), (i8 + this.f) - f4, gl.M(2.0f) + M, this.a);
+            }
+        }
+        canvas.drawText(this.h, this.e, M - gl.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - gl.M(16.0f), this.b);
     }
 
     @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        if (this.a) {
-            this.c.invalidate();
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = gl.M(8.0f);
+        this.d = gl.M(2.0f);
+        this.e = gl.M(18.0f);
     }
 
     @Override
-    public void setVisibility(int i) {
-        b(i, true);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.d8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.e8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = i5 / 2;
+                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
+                int i8 = (i3 / 2) + i6 + i4;
+                if (x > i7 - i8 && x < i7 + i8) {
+                    if (this.s.d8 != i) {
+                        this.s.d8 = i;
+                        this.s.N();
+                        invalidate();
+                        return true;
+                    }
+                } else {
+                    i++;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.d8 != this.r) {
+                this.s.x1(1);
+            }
+            this.s.K6 = false;
+            return true;
+        }
+        return true;
     }
 }

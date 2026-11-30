@@ -1,135 +1,157 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.Transition;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class ve8 extends Transition {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+public final class ve8 extends fsa {
+    public final zob V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public cm c0;
+    public boolean d0;
+    public zb6 e0;
+    public Layout f0;
+    private Path g0;
 
-    public ve8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ve8(Context context, te8 te8Var, zob zobVar, final zec zecVar, final bfc bfcVar) {
+        super(context);
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new r76(this) {
+            public final ve8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = zecVar;
+                ve8 ve8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((zec) obj).a(clickableSpan, ve8Var);
+                        return;
+                    default:
+                        ((bfc) obj).a(clickableSpan, ve8Var, new h58(ve8Var, (byte) 18));
+                        return;
+                }
+            }
+        };
+        this.H = new r76(this) {
+            public final ve8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = bfcVar;
+                ve8 ve8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((zec) obj).a(clickableSpan, ve8Var);
+                        return;
+                    default:
+                        ((bfc) obj).a(clickableSpan, ve8Var, new h58(ve8Var, (byte) 18));
+                        return;
+                }
+            }
+        };
+        this.V = zobVar;
+        k5f.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(que.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new ls7(te8Var, (byte) 15));
     }
 
     @Override
-    public final void captureEndValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.R1) {
-                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.U1.getPendingMarginTopDiff()));
-                    return;
-                }
-                return;
-            case 1:
-                return;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Y) {
-                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.Z.getPendingMarginTopDiff()));
-                    return;
-                }
-                return;
-            default:
-                transitionValues.values.put("start", Boolean.FALSE);
-                p7b p7bVar = (p7b) obj;
-                transitionValues.values.put("offset", Integer.valueOf(p7bVar.b.getTop() + p7bVar.Y1));
-                return;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ve8.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        gm.release(this, this.c0);
+        this.W = z39.g(null, this.W);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        zob zobVar = this.V;
+        if (zobVar != null && zobVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && zobVar.p0 == this) {
+                zobVar.V(canvas);
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            boolean z = true;
+            int i = 0;
+            this.c0 = gm.update(0, this, this.c0, getLayout());
+            this.W = z39.g(getLayout(), this.W);
+            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((y39[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), y39.class)).length <= 0) {
+                z = false;
+            }
+            this.a0 = z;
+            if (z) {
+                i = 32;
+            }
+            k5f.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            this.b0 = getLayout();
         }
     }
 
     @Override
-    public final void captureStartValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                View view = transitionValues.view;
-                se8 se8Var = ((PhotoViewer) obj).U1;
-                if (view == se8Var) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(se8Var.getScrollY()));
-                    return;
-                }
-                return;
-            case 1:
-                return;
-            case 2:
-                View view2 = transitionValues.view;
-                se8 se8Var2 = ((SecretMediaViewer) obj).Z;
-                if (view2 == se8Var2) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(se8Var2.getScrollY()));
-                    return;
-                }
-                return;
-            default:
-                transitionValues.values.put("start", Boolean.TRUE);
-                p7b p7bVar = (p7b) obj;
-                transitionValues.values.put("offset", Integer.valueOf(p7bVar.b.getTop() + p7bVar.Y1));
-                return;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = gm.update(0, this, this.c0, getLayout());
+        this.W = z39.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
         }
     }
 
     @Override
-    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        int intValue;
-        int intValue2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.U1) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt.addListener(new ue8(this, (byte) 0));
-                    ofInt.addUpdateListener(new fx7(this, (byte) 7));
-                    return ofInt;
-                } else if (transitionValues2.view != photoViewer.R1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                } else {
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.R1, View.TRANSLATION_Y, 0.0f, intValue);
-                    ofFloat.addListener(new ue8(this, (byte) 1));
-                    return ofFloat;
-                }
-            case 1:
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new o69(this, (byte) 12));
-                return ofFloat2;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Z) {
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt2.addListener(new u0a(this, (byte) 0));
-                    ofInt2.addUpdateListener(new o69(this, (byte) 17));
-                    return ofInt2;
-                } else if (transitionValues2.view != secretMediaViewer.Y || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                } else {
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.Y, View.TRANSLATION_Y, 0.0f, intValue2);
-                    ofFloat3.addListener(new u0a(this, (byte) 1));
-                    return ofFloat3;
-                }
-            default:
-                int i = ((p7b) obj).Y1;
-                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat4.setDuration(250L);
-                ofFloat4.addUpdateListener(new co(this, intValue3, i, (byte) 5));
-                return ofFloat4;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
+            return false;
         }
-    }
-
-    private final void a(TransitionValues transitionValues) {
-    }
-
-    private final void b(TransitionValues transitionValues) {
+        return true;
     }
 }

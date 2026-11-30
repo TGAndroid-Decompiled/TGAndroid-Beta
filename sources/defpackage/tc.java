@@ -1,82 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-public final class tc extends ViewGroup {
-    public final TextView a;
-    public final TextView b;
-    public final uc c;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class tc implements Runnable {
+    public final byte a;
+    public final hd b;
 
-    public tc(uc ucVar, Context context) {
-        super(context);
-        this.c = ucVar;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hm.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView);
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(16);
-        addView(textView2);
+    public tc(hd hdVar, byte b) {
+        this.a = b;
+        this.b = hdVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int L = hm.L(10.0f);
-        int L2 = hm.L(6.83f);
-        int i6 = i4 - i2;
-        int i7 = i3 - i;
-        boolean z2 = nd6.a0;
-        TextView textView = this.a;
-        int measuredWidth = textView.getMeasuredWidth();
-        if (z2) {
-            i5 = (i7 - L) - measuredWidth;
-        } else {
-            i5 = L;
+    public final void run() {
+        byte b = this.a;
+        hd hdVar = this.b;
+        switch (b) {
+            case 0:
+                hdVar.dismiss();
+                return;
+            case 1:
+                if (!hdVar.isShowing()) {
+                    try {
+                        hdVar.show();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                try {
+                    hdVar.dismiss();
+                    return;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            case 3:
+                hdVar.dismiss();
+                return;
+            case 4:
+                hdVar.dismiss();
+                return;
+            case 5:
+                String[] strArr = MediaController.W1;
+                try {
+                    hdVar.dismiss();
+                    return;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
+                }
+            default:
+                hdVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    w21 Q = e31.b0(S).Q(2131624012, 36, sc6.M0(2131748298, null));
+                    Q.u = true;
+                    Q.j();
+                    return;
+                }
+                return;
         }
-        int measuredHeight = textView.getMeasuredHeight();
-        int i8 = (i6 - measuredHeight) / 2;
-        textView.layout(i5, i8, textView.getMeasuredWidth() + i5, measuredHeight + i8);
-        int i9 = measuredWidth + L2 + L;
-        TextView textView2 = this.b;
-        if (textView2.getVisibility() != 8) {
-            int measuredWidth2 = textView2.getMeasuredWidth();
-            if (z2) {
-                i9 = (i7 - i9) - measuredWidth2;
-            }
-            int measuredHeight2 = textView2.getMeasuredHeight();
-            int i10 = (i6 - measuredHeight2) / 2;
-            textView2.layout(i9, i10, textView2.getMeasuredWidth() + i9, measuredHeight2 + i10);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        int L = hm.L(10.0f);
-        int L2 = hm.L(6.83f);
-        int i3 = L << 1;
-        int min = Math.min(this.c.e, View.MeasureSpec.getSize(i)) - i3;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        TextView textView = this.b;
-        if (textView.getVisibility() != 8) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, min), Integer.MIN_VALUE), makeMeasureSpec);
-            min -= textView.getMeasuredWidth() + L2;
-            i3 += textView.getMeasuredWidth() + L2;
-        }
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(Math.max(hm.L(48.0f), min), Integer.MIN_VALUE);
-        TextView textView2 = this.a;
-        textView2.measure(makeMeasureSpec2, makeMeasureSpec);
-        setMeasuredDimension(textView2.getMeasuredWidth() + i3, size);
     }
 }

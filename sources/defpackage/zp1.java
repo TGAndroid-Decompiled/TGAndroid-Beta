@@ -1,90 +1,41 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 public final class zp1 implements Runnable {
     public final byte a;
-    public final zv1 b;
+    public final aq1 b;
+    public final int c;
+    public final boolean d;
+    public final q69 e;
+    public final float f;
+    public final float h;
+    public final e79 n;
 
-    public zp1(zv1 zv1Var, byte b) {
+    public zp1(aq1 aq1Var, int i, boolean z, q69 q69Var, float f, float f2, e79 e79Var, byte b) {
         this.a = b;
-        this.b = zv1Var;
+        this.b = aq1Var;
+        this.c = i;
+        this.d = z;
+        this.e = q69Var;
+        this.f = f;
+        this.h = f2;
+        this.n = e79Var;
     }
 
     @Override
     public final void run() {
-        ns1 ns1Var;
-        bd2 bd2Var;
-        s67 primaryMessageObject;
-        TLRPC.Message message;
-        byte b = this.a;
-        zv1 zv1Var = this.b;
-        switch (b) {
+        int i;
+        switch (this.a) {
             case 0:
-                zv1Var.W4();
-                return;
-            case 1:
-                if (!e.hasSheets(zv1Var) && (ns1Var = zv1Var.a0) != null) {
-                    ns1Var.setFieldFocused(true);
-                    zv1Var.a0.q1();
-                    return;
-                }
-                return;
-            case 2:
-                zv1Var.Ed();
-                zv1Var.O7();
-                hm.d0(zv1Var.A0, new gm1(zv1Var, (byte) 4));
-                zv1Var.G5();
-                es1 es1Var = zv1Var.m3;
-                if (es1Var != null) {
-                    es1Var.setTranslationX(zv1Var.o7() / 2.0f);
-                }
-                ds1 ds1Var = zv1Var.n3;
-                if (ds1Var != null) {
-                    ds1Var.setTranslationX(zv1Var.o7() / 2.0f);
-                }
-                FrameLayout frameLayout = zv1Var.f1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationX(zv1Var.o7() / 2.0f);
-                }
-                zv1Var.e5();
-                zv1Var.F5();
-                return;
-            case 3:
-                y0c f0 = y0c.f0(-zv1Var.l6, 0L);
-                f0.E = zv1Var;
-                zv1Var.presentFragment(f0);
-                return;
-            case 4:
-                zv1Var.Ic(true);
-                return;
-            case 5:
-                int i = zv1.Dd;
-                zv1Var.l5();
-                return;
-            case 6:
-                int i2 = zv1.Dd;
-                if (zv1Var.O1 == null) {
-                    bd2 bd2Var2 = null;
-                    for (int childCount = zv1Var.A0.getChildCount() - 1; childCount >= 0; childCount--) {
-                        View childAt = zv1Var.A0.getChildAt(childCount);
-                        if ((childAt instanceof bd2) && (primaryMessageObject = (bd2Var = (bd2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
-                            bd2Var2 = bd2Var;
-                        }
-                    }
-                    zv1Var.Wb(bd2Var2);
-                    return;
-                }
-                return;
-            case 7:
-                int i3 = zv1.Dd;
-                zv1Var.hb();
+                gl.e3(new zp1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 return;
             default:
-                if (zv1Var.getParentLayout() != null) {
-                    u2c.M0(zv1Var);
+                cv1 cv1Var = this.b.s;
+                jf0 K6 = cv1Var.K6(this.c, true);
+                if (this.d) {
+                    i = ((e) cv1Var).currentAccount;
+                    a79.d(cv1Var, this.e, K6, null, this.f, this.h, this.n, i, 1);
+                    a79.f();
                     return;
                 }
                 return;

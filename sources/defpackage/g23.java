@@ -1,40 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-public final class g23 extends c4 {
-    public static final Parcelable.Creator<g23> CREATOR = new g41((byte) 11);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+public final class g23 extends sac {
+    public static final int b = 0;
 
-    public g23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.b(parcel, 2, this.b);
-        m1f.b(parcel, 3, this.c);
-        m1f.l(parcel, 4, this.d);
-        m1f.l(parcel, 5, this.e);
-        m1f.k(parcel, 6, this.f, i);
-        m1f.s(parcel, r);
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        rnb rnbVar = (rnb) view;
+        rnbVar.c(tacVar.m, tacVar.o, !tacVar.j);
+        fsa fsaVar = rnbVar.a;
+        if (tacVar.m instanceof SpannableStringBuilder) {
+            fsaVar.setTextSize(1, 13.0f);
+            fsaVar.setTranslationY(gl.M(2.0f));
+            fsaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
+        }
+    }
+
+    @Override
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        rnb rnbVar = new rnb(kqbVar, context, true);
+        nrb.h(pqb.d6, kqbVar, rnbVar);
+        Drawable mutate = context.getDrawable(2131232111).mutate();
+        nrb.x(rnbVar, mutate, pqb.L6, kqbVar, PorterDuff.Mode.MULTIPLY);
+        rnbVar.setImage(mutate);
+        rnbVar.setImageClickListener(new ub1(this, context, rnbVar));
+        return rnbVar;
     }
 }

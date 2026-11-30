@@ -1,64 +1,32 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class v4b implements p83 {
-    public final p83 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import j$.util.Objects;
+public final class v4b {
+    public final String a;
+    public final String b;
+    public final w4b c;
 
-    public v4b(p83 p83Var) {
-        p83Var.getClass();
-        this.a = p83Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public v4b(String str, String str2, w4b w4bVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = w4bVar;
     }
 
-    @Override
-    public final void addTransferListener(w5c w5cVar) {
-        w5cVar.getClass();
-        this.a.addTransferListener(w5cVar);
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(v83 v83Var) {
-        p83 p83Var = this.a;
-        this.c = v83Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return p83Var.open(v83Var);
-        } finally {
-            Uri uri = p83Var.getUri();
-            if (uri != null) {
-                this.c = uri;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof v4b) {
+                v4b v4bVar = (v4b) obj;
+                if (this.a.equals(v4bVar.a) && this.b.equals(v4bVar.b) && this.c.equals(v4bVar.c)) {
+                    return true;
+                }
+                return false;
             }
-            this.d = p83Var.getResponseHeaders();
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

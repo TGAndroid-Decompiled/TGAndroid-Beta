@@ -1,30 +1,22 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-public abstract class t7d extends Binder implements IInterface {
-    public t7d(String str) {
-        attachInterface(this, str);
-    }
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class t7d extends c4 {
+    public static final Parcelable.Creator<t7d> CREATOR = new qy6((byte) 24);
+    public final ArrayList a;
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        }
-        return a(i, parcel, parcel2, i2);
+    public t7d(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = a1f.r(parcel, 20293);
+        a1f.p(parcel, 1, this.a);
+        a1f.s(parcel, r);
     }
 }

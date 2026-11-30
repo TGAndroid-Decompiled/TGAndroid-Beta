@@ -1,35 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class w22 extends dbc {
-    static {
-        dbc.h(new dbc());
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class w22 {
+    public final int a;
+    public final long b;
+
+    public w22(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static ebc i(CharSequence charSequence, String str) {
-        ebc K = ebc.K(w22.class);
-        K.m = str;
-        K.n = charSequence;
-        return K;
+    public static w22 a(Object obj) {
+        if (obj instanceof rv2) {
+            return new w22(2, ((rv2) obj).a);
+        }
+        if (obj instanceof TLRPC.User) {
+            return new w22(1, ((TLRPC.User) obj).id);
+        }
+        return null;
     }
 
-    @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        x22 x22Var = (x22) view;
-        CharSequence charSequence = ebcVar.m;
-        CharSequence charSequence2 = ebcVar.n;
-        x22Var.b.setText(charSequence);
-        x22Var.c.setText(charSequence2);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && w22.class == obj.getClass()) {
+                w22 w22Var = (w22) obj;
+                if (this.b == w22Var.b && this.a == w22Var.a) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new x22(context, wqbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final int hashCode() {
+        return Objects.hash(km8.b(this.a), Long.valueOf(this.b));
     }
 }

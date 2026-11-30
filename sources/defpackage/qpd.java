@@ -1,46 +1,20 @@
 package defpackage;
-public final class qpd extends xpd {
-    public final transient int r;
-    public final transient int s;
-    public final xpd w;
 
-    public qpd(xpd xpdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = xpdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qpd extends c4 {
+    public static final Parcelable.Creator<qpd> CREATOR = new wnd((byte) 10);
+    public final int a;
+
+    public qpd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object get(int i) {
-        m8f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final xpd subList(int i, int i2) {
-        m8f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.s(parcel, r);
     }
 }

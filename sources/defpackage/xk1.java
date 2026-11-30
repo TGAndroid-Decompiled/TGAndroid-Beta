@@ -1,46 +1,84 @@
 package defpackage;
-public final class xk1 {
-    public static final char[] a = new char[117];
-    public static final byte[] b = new byte[126];
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i < 33) {
-                bArr[i] = Byte.MAX_VALUE;
-                i++;
-            } else {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class xk1 {
+    public static void a(hhb hhbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            hhbVar.a(view.getUniqueDrawingId());
+        } else {
+            hhbVar.b = true;
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
-        }
+    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static void j() {
+    }
+
+    public static RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static void l() {
+    }
+
+    public static RenderNode m() {
+        return new RenderNode("debug");
+    }
+
+    public static void n() {
+    }
+
+    public static RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static void p() {
+    }
+
+    public static RenderNode q() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static void r() {
     }
 }

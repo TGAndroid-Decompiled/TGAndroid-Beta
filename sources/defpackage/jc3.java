@@ -1,33 +1,37 @@
 package defpackage;
 public abstract class jc3 {
-    public static final ff3 a;
+    public static final int[] a;
 
     static {
-        String str;
-        boolean z;
-        ff3 ff3Var;
-        int i = ckb.a;
+        int[] iArr = new int[a46.values().length];
         try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
+            iArr[a46.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        if (str != null) {
-            z = Boolean.parseBoolean(str);
-        } else {
-            z = false;
+        try {
+            iArr[a46.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        if (!z) {
-            ff3Var = ic3.w;
-        } else {
-            yd3 yd3Var = iq3.a;
-            eg5 eg5Var = zk6.a;
-            eg5 eg5Var2 = eg5Var.e;
-            ff3Var = eg5Var;
-            if (eg5Var == null) {
-                ff3Var = ic3.w;
-            }
+        try {
+            iArr[a46.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        a = ff3Var;
+        try {
+            iArr[a46.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[a46.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[a46.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[a46.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

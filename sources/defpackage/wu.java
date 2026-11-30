@@ -1,160 +1,169 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class wu extends l0d {
-    public final o C0;
+public final class wu extends View implements pob, dw {
+    public final wj5 a;
+    public final dx b;
+    public bw c;
+    public TL_iv.pageBlockKicker d;
+    public int e;
+    public int f;
 
-    public wu(o oVar, Activity activity) {
+    public wu(Activity activity, wj5 wj5Var, dx dxVar) {
         super(activity);
-        this.C0 = oVar;
+        this.a = wj5Var;
+        this.b = dxVar;
     }
 
     @Override
-    public final x0d getInstantViewLoader() {
-        m mVar = this.C0.v0[0];
-        if (!mVar.e()) {
-            x0d x0dVar = mVar.F;
-            if (x0dVar != null) {
-                x0dVar.a();
-                x0d x0dVar2 = mVar.F;
-                TLRPC.TL_webPage tL_webPage = x0dVar2.j;
-                if (tL_webPage != null) {
-                    z0d.o(tL_webPage);
-                    x0dVar2.j = null;
-                }
-                mVar.F = null;
-                return null;
-            }
-        } else {
-            mw0 webView = mVar.getWebView();
-            x0d x0dVar3 = mVar.F;
-            if (webView == null) {
-                if (x0dVar3 != null) {
-                    x0dVar3.a();
-                    x0d x0dVar4 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage2 = x0dVar4.j;
-                    if (tL_webPage2 != null) {
-                        z0d.o(tL_webPage2);
-                        x0dVar4.j = null;
-                    }
-                    mVar.F = null;
-                }
-            } else if (x0dVar3 != null && (x0dVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
-                mVar.F.d(mVar.getWebView());
-                return mVar.F;
-            } else if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
-                return mVar.F;
-            } else {
-                x0d x0dVar5 = mVar.F;
-                if (x0dVar5 != null) {
-                    x0dVar5.a();
-                    x0d x0dVar6 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage3 = x0dVar6.j;
-                    if (tL_webPage3 != null) {
-                        z0d.o(tL_webPage3);
-                        x0dVar6.j = null;
-                    }
-                    mVar.F = null;
-                }
-                x0d x0dVar7 = new x0d(mVar.M.Y);
-                mVar.F = x0dVar7;
-                mw0 webView2 = mVar.getWebView();
-                if (!x0dVar7.b) {
-                    x0dVar7.b = true;
-                    x0dVar7.d = webView2.getUrl();
-                    x0dVar7.e = webView2.getProgress();
-                    x0dVar7.f = webView2.b;
-                    x0dVar7.l = z0d.e(webView2, new w0d(x0dVar7, (byte) 0));
-                    TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-                    tL_messages_getWebPage.url = x0dVar7.d;
-                    tL_messages_getWebPage.hash = 0;
-                    x0dVar7.k = ConnectionsManager.getInstance(x0dVar7.a).sendRequest(tL_messages_getWebPage, new qs9(x0dVar7, (byte) 27));
-                }
-                return mVar.F;
-            }
+    public int getBoundLeft() {
+        bw bwVar = this.c;
+        if (bwVar == null) {
+            return -1;
         }
-        return null;
+        int i = bwVar.s;
+        return km8.h(this.a, 18.0f, bwVar.k() + i);
     }
 
-    public final void j(float f) {
-        int f2 = co2.f(this.b0, this.x, this.E);
-        ge0 ge0Var = this.N;
-        ge0Var.a(f2);
-        ge0Var.b(co2.f(this.b0, this.x, this.E));
-        this.M.invalidate();
-        o oVar = this.C0;
-        fb fbVar = oVar.j0;
-        if (fbVar != null) {
-            fbVar.setOpenProgress(f);
+    @Override
+    public int getBoundRight() {
+        bw bwVar = this.c;
+        if (bwVar == null) {
+            return -1;
         }
-        sx sxVar = oVar.L;
-        if (sxVar != null) {
-            sxVar.u();
+        int i = bwVar.s;
+        return km8.C(this.a, 18.0f, bwVar.l() + i);
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        bw bwVar = this.c;
+        if (bwVar == null) {
+            return -1;
+        }
+        int i = bwVar.s;
+        return km8.C(this.a, 18.0f, bwVar.m() + i);
+    }
+
+    public int getMinWidth() {
+        return km8.a(this);
+    }
+
+    @Override
+    public final void k(ArrayList arrayList) {
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            arrayList.add(bwVar);
         }
     }
 
-    public final void k(boolean z) {
-        float f;
-        long j;
-        if (this.a0 != z) {
-            ValueAnimator valueAnimator = this.x0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.a0 = z;
-            wc wcVar = this.c0;
-            if (z) {
-                int i = this.d0;
-                int i2 = rha.m0;
-                if (i != i2) {
-                    this.d0 = i2;
-                    wcVar.setHint(nd6.a0(null, null, 2131754344, ty9.a().a));
-                }
-            }
-            wcVar.setVisibility(0);
-            float f2 = 0.0f;
-            if (!this.v0 && !z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.N.c(true, f);
-            float f3 = this.b0;
-            if (z) {
-                f2 = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-            this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new w1c(this, (byte) 23));
-            this.x0.addListener(new b4a((byte) 18, this, z));
-            this.x0.setInterpolator(r53.h);
-            this.x0.setDuration(360L);
-            this.x0.start();
-            hm.r(new e0d(this, (byte) 0));
-            e0d e0dVar = new e0d(this, (byte) 0);
-            if (this.a0) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            hm.d3(e0dVar, j);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            bwVar.i(this);
         }
-        fb fbVar = this.C0.j0;
-        if (fbVar != null) {
-            fbVar.setOpened(z);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            bwVar.f(this);
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.d != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.e, this.f);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        bw bwVar = this.c;
+        if (bwVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, bwVar)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
+        wu wuVar;
+        int i3;
+        Layout.Alignment alignment;
+        int size = View.MeasureSpec.getSize(i);
+        wj5 wj5Var = this.a;
+        wj5Var.getClass();
+        this.e = gl.M(18.0f);
+        TL_iv.pageBlockKicker pageblockkicker = this.d;
+        if (pageblockkicker != null) {
+            if (pageblockkicker.first) {
+                this.f = gl.M(16.0f);
+                i3 = gl.M(8.0f);
+            } else {
+                this.f = gl.M(8.0f);
+                i3 = 0;
+            }
+            TL_iv.RichText richText = this.d.text;
+            wj5 wj5Var2 = this.a;
+            int h = km8.h(wj5Var2, 36.0f, size);
+            int i4 = this.f;
+            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
+            dx dxVar = this.b;
+            if (dxVar != null && dxVar.H) {
+                alignment = c3b.a();
+            } else {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            }
+            wuVar = this;
+            bw n = o.n(wj5Var2, wuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            wuVar.c = n;
+            if (n != null) {
+                wj5Var.getClass();
+                i3 += wuVar.c.d.getHeight() + gl.M(16.0f);
+                bw bwVar = wuVar.c;
+                bwVar.s = wuVar.e;
+                bwVar.w = wuVar.f;
+            }
+        } else {
+            wuVar = this;
+            i3 = 1;
+        }
+        wuVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
+        this.d = pageblockkicker;
+        requestLayout();
     }
 }

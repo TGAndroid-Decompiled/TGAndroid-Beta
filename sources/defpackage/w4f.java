@@ -1,17 +1,28 @@
 package defpackage;
-public final class w4f implements et7 {
-    public static final w4f a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+import java.util.concurrent.Callable;
+public final class w4f implements Callable {
+    public final byte a;
+    public final xla b;
+
+    public w4f(xla xlaVar, byte b) {
+        this.a = b;
+        this.b = xlaVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
-        throw new ClassCastException();
     }
 }

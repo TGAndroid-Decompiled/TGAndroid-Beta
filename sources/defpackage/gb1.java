@@ -1,33 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class gb1 implements ValueAnimator.AnimatorUpdateListener {
+import com.google.android.gms.tasks.OnFailureListener;
+public final class gb1 implements OnFailureListener {
     public final byte a;
-    public final nb1 b;
+    public final ib1 b;
 
-    public gb1(nb1 nb1Var, byte b) {
+    public gb1(ib1 ib1Var, byte b) {
         this.a = b;
-        this.b = nb1Var;
+        this.b = ib1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onFailure(Exception exc) {
         byte b = this.a;
-        nb1 nb1Var = this.b;
+        String str = "MSG_NULL";
+        ib1 ib1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nb1Var.a0 = floatValue;
-                nb1Var.b.setAlpha(1.0f - floatValue);
-                if (nb1Var.Y == 3) {
-                    nb1Var.c.setAlpha(1.0f - nb1Var.a0);
+                yc4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
-                nb1Var.w.setAlpha(1.0f - nb1Var.a0);
-                nb1Var.y = (nb1Var.a0 * 0.25f) + 0.5f;
-                nb1Var.fragmentView.invalidate();
+                sb.append(str);
+                ib1Var.a(sb.toString());
                 return;
             default:
-                nb1Var.w.invalidate();
+                yc4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                }
+                sb2.append(str);
+                ib1Var.a(sb2.toString());
                 return;
         }
     }

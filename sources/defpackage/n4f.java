@@ -1,19 +1,26 @@
 package defpackage;
-public final class n4f {
-    public static final hg6 k = new hg6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final red a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
 
-    public n4f(red redVar) {
-        this.a = redVar;
+import android.content.Context;
+import java.util.ArrayList;
+public final class n4f implements d5f {
+    public final ArrayList a;
+
+    public n4f(Context context, v3f v3fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        v3fVar.getClass();
+        arrayList.add(new h6f(context, v3fVar));
+    }
+
+    @Override
+    public final void a(qx qxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((d5f) obj).a(qxVar);
+        }
     }
 }

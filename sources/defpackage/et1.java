@@ -1,35 +1,51 @@
 package defpackage;
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
-public final class et1 implements LayoutTransition.TransitionListener {
-    public dc a;
-    public int b;
-    public final r6 c;
-    public final zv1 d;
+import org.telegram.tgnet.TLRPC;
+public final class et1 implements Runnable {
+    public final byte a;
+    public final y57 b;
 
-    public et1(zv1 zv1Var, r6 r6Var) {
-        this.d = zv1Var;
-        this.c = r6Var;
+    public et1(eaa eaaVar, y57 y57Var) {
+        this.a = (byte) 2;
+        this.b = y57Var;
     }
 
     @Override
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 == 0 && this.a != null) {
-            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-            this.a = null;
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        y57 y57Var = this.b;
+        switch (b) {
+            case 0:
+                y57Var.q = false;
+                return;
+            case 1:
+                if (l5c.l(y57Var)) {
+                    l5c.A(y57Var, false, null);
+                    return;
+                }
+                return;
+            case 2:
+                if (y57Var != null && (message = y57Var.k) != null) {
+                    message.reqId = 0;
+                    return;
+                }
+                return;
+            case 3:
+                o40 o40Var = (o40) pqb.e5.remove(y57Var);
+                if (o40Var != null) {
+                    o40Var.i = null;
+                    return;
+                }
+                return;
+            default:
+                ep7.f(y57Var.K1).k(116, y57Var);
+                return;
         }
     }
 
-    @Override
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new dc(this, (byte) 1);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
+    public et1(y57 y57Var, byte b) {
+        this.a = b;
+        this.b = y57Var;
     }
 }

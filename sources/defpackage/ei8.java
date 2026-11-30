@@ -1,321 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Pair;
-import android.view.Surface;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.Executor;
-public final class ei8 implements hjc {
-    public kq5 a;
-    public np4 b;
-    public long c;
-    public int d;
-    public Executor e;
-    public final ii8 f;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ei8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final ju6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public ei8(ii8 ii8Var, Context context) {
-        this.f = ii8Var;
-        ifc.O(context);
-        iq5 iq5Var = kq5.b;
-        this.a = bc9.e;
-        this.e = ii8.q;
+    static {
+        String str = xec.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override
-    public final boolean a() {
-        return false;
-    }
-
-    @Override
-    public final Surface b() {
-        kze.p(false);
-        throw null;
-    }
-
-    @Override
-    public final void c(Surface surface, lpa lpaVar) {
-        ii8 ii8Var = this.f;
-        Pair pair = ii8Var.l;
-        if (pair != null && ((Surface) pair.first).equals(surface) && ((lpa) ii8Var.l.second).equals(lpaVar)) {
-            return;
-        }
-        ii8Var.l = Pair.create(surface, lpaVar);
-        int i = lpaVar.a;
-    }
-
-    @Override
-    public final void d(float f) {
-        ii8 ii8Var = this.f;
-        ii8Var.i.c(f);
-        ii8Var.e.d(f);
-    }
-
-    @Override
-    public final void e() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.e();
-        }
-    }
-
-    @Override
-    public final void f() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.f();
-        }
-    }
-
-    @Override
-    public final void g(ci4 ci4Var) {
-        this.e = tp3.a;
-    }
-
-    @Override
-    public final void h(np4 np4Var, long j, int i, List list) {
-        kze.p(false);
-        this.a = kq5.q(list);
-        this.b = np4Var;
-        mp4 a = np4Var.a();
-        in2 in2Var = np4Var.L;
-        if (in2Var == null || !in2Var.d()) {
-            in2Var = in2.h;
-        }
-        a.K = in2Var;
-        new np4(a);
-        throw null;
-    }
-
-    @Override
-    public final void i(long j) {
-        this.c = j;
-    }
-
-    @Override
-    public final void j() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.o >= -9223372036854775807L) {
-            ii8Var.e.j();
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        this.f.e.k(i);
-    }
-
-    @Override
-    public final void l() {
-        int i = lpa.c.a;
-        this.f.l = null;
-    }
-
-    @Override
-    public final boolean m(long j, xo6 xo6Var) {
-        long j2;
-        long j3;
-        int i;
-        kze.p(false);
-        long j4 = j + this.c;
-        ii8 ii8Var = this.f;
-        xhc xhcVar = ii8Var.i;
-        if (xhcVar.a == -9223372036854775807L) {
-            j3 = -9223372036854775807L;
-        } else {
-            j3 = (long) (((j4 - j2) * xhcVar.c) + xhcVar.b);
-        }
-        if (j3 != -9223372036854775807L) {
-            long j5 = ii8Var.h;
-            if (j5 != -9223372036854775807L && j3 < j5 && (i = this.d) < 2) {
-                this.d = i + 1;
-                ap6 ap6Var = xo6Var.c;
-                ho6 ho6Var = xo6Var.a;
-                int i2 = xo6Var.b;
-                Trace.beginSection("dropVideoBuffer");
-                ho6Var.c(i2);
-                Trace.endSection();
-                ap6Var.Y0(0, 1);
-                return true;
-            }
-        }
-        int i3 = ii8Var.p;
-        if (i3 == -1 || i3 != 0) {
-            return false;
-        }
-        throw null;
-    }
-
-    @Override
-    public final boolean n(np4 np4Var) {
+    public ei8(Object obj, int i, ju6 ju6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
         boolean z;
-        boolean z2;
-        ii8 ii8Var = this.f;
-        boolean z3 = true;
-        if (ii8Var.n == 0) {
+        if (i >= 0) {
             z = true;
         } else {
             z = false;
         }
-        kze.p(z);
-        in2 in2Var = np4Var.L;
-        if (in2Var == null || !in2Var.d()) {
-            in2Var = in2.h;
-        }
-        int i = in2Var.c;
-        if (i == 7) {
-            try {
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 34) {
-                    if (i2 >= 33 && are.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        vjb vjbVar = ii8Var.f;
-                        Looper myLooper = Looper.myLooper();
-                        myLooper.getClass();
-                        ii8Var.k = vjbVar.a(myLooper, null);
-                        ii8Var.b.a();
-                        throw null;
-                    }
-                }
-            } catch (zz4 e) {
-                throw new gjc(e, np4Var);
-            }
-        }
-        if (i == 6) {
-            if (Build.VERSION.SDK_INT < 33 || !are.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                z3 = false;
-            }
-        } else if (i == 7) {
-            z3 = are.b("EGL_EXT_gl_colorspace_bt2020_hlg");
-        }
-        if (!z3 && Build.VERSION.SDK_INT >= 29) {
-            Locale locale = Locale.US;
-            rid.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
-            in2 in2Var2 = in2.h;
-        } else if (i == 2 || i == 10) {
-            in2 in2Var3 = in2.h;
-        }
-        vjb vjbVar2 = ii8Var.f;
-        Looper myLooper2 = Looper.myLooper();
-        myLooper2.getClass();
-        ii8Var.k = vjbVar2.a(myLooper2, null);
-        ii8Var.b.a();
-        throw null;
+        yye.f(z);
+        yye.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = ju6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
     }
 
-    @Override
-    public final void o(boolean z) {
-        ir irVar;
-        ii8 ii8Var = this.f;
-        ze3 ze3Var = ii8Var.e;
-        if (ii8Var.n == 1) {
-            ii8Var.m++;
-            ze3Var.o(z);
-            while (true) {
-                int p = ii8Var.j.p();
-                irVar = ii8Var.j;
-                if (p <= 1) {
-                    break;
-                }
-                irVar.i();
-            }
-            if (irVar.p() != 1) {
-                ii8Var.o = -9223372036854775807L;
-                xjb xjbVar = ii8Var.k;
-                xjbVar.getClass();
-                xjbVar.e(new z48(ii8Var, (byte) 29));
-                return;
-            }
-            ((hi8) ii8Var.j.i()).getClass();
-            throw null;
+    public final boolean a(ei8 ei8Var) {
+        if (this.b == ei8Var.b && this.e == ei8Var.e && this.f == ei8Var.f && this.g == ei8Var.g && this.h == ei8Var.h && this.i == ei8Var.i && Objects.equals(this.c, ei8Var.c)) {
+            return true;
         }
-    }
-
-    @Override
-    public final void p(List list) {
-        if (!this.a.equals(list)) {
-            this.a = kq5.q(list);
-            np4 np4Var = this.b;
-            if (np4Var == null) {
-                return;
-            }
-            mp4 a = np4Var.a();
-            in2 in2Var = np4Var.L;
-            if (in2Var == null || !in2Var.d()) {
-                in2Var = in2.h;
-            }
-            a.K = in2Var;
-            new np4(a);
-            throw null;
-        }
-    }
-
-    @Override
-    public final void q(long j, long j2) {
-        this.f.e.q(j + this.c, j2);
-    }
-
-    @Override
-    public final void r(boolean z) {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.r(z);
-        }
-    }
-
-    @Override
-    public final void release() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.n == 2) {
-            return;
-        }
-        xjb xjbVar = ii8Var.k;
-        if (xjbVar != null) {
-            xjbVar.f();
-        }
-        ii8Var.l = null;
-        ii8Var.n = (byte) 2;
-    }
-
-    @Override
-    public final boolean s(boolean z) {
-        return this.f.e.a.b(false);
-    }
-
-    @Override
-    public final void t(uhc uhcVar) {
-        this.f.e.k = uhcVar;
-    }
-
-    @Override
-    public final boolean v() {
         return false;
     }
 
-    @Override
-    public final void w() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.j.p() == 0) {
-            ii8Var.e.w();
-            return;
+    public final ei8 b(boolean z, boolean z2) {
+        int i;
+        ju6 ju6Var;
+        long j2;
+        long j3;
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
         }
-        ir irVar = new ir();
-        if (ii8Var.j.p() <= 0) {
-            ii8Var.j = irVar;
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
         } else {
-            ((hi8) ii8Var.j.i()).getClass();
-            throw null;
+            i = 0;
         }
+        if (z) {
+            ju6Var = this.c;
+        } else {
+            ju6Var = null;
+        }
+        if (z2) {
+            i4 = this.e;
+        }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new ei8(this.a, i, ju6Var, this.d, i5, j2, j3, i2, i3);
     }
 
-    @Override
-    public final void u() {
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        ju6 ju6Var = this.c;
+        if (ju6Var != null) {
+            bundle.putBundle(k, ju6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ei8.class == obj.getClass()) {
+            ei8 ei8Var = (ei8) obj;
+            if (a(ei8Var) && Objects.equals(this.a, ei8Var.a) && Objects.equals(this.d, ei8Var.d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder l2 = b00.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

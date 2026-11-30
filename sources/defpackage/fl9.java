@@ -1,34 +1,24 @@
 package defpackage;
+public final class fl9 implements ed {
+    public final byte a;
+    public final uk9 b;
 
-import android.view.View;
-public interface fl9 {
-    void H(gl9 gl9Var, View view);
+    public fl9(uk9 uk9Var, byte b) {
+        this.a = b;
+        this.b = uk9Var;
+    }
 
-    void J();
-
-    bw5 L(View view);
-
-    void N();
-
-    void R(el9 el9Var, View view);
-
-    boolean a(float f);
-
-    void b(cp9 cp9Var, String str);
-
-    void d(int i);
-
-    void f();
-
-    void i();
-
-    void k(vi9 vi9Var, boolean z);
-
-    void onContentChanged();
-
-    void u();
-
-    void y(ml0 ml0Var);
-
-    void z(int i);
+    @Override
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        uk9 uk9Var = this.b;
+        switch (b) {
+            case 1:
+                uk9Var.b();
+                return;
+            default:
+                uk9Var.b();
+                return;
+        }
+    }
 }

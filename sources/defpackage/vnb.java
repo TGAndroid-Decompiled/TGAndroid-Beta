@@ -1,34 +1,22 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vnb extends AnimatorListenerAdapter {
-    public final byte a;
+public final class vnb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
     public final int b;
-    public final xnb c;
+    public final int c;
 
-    public vnb(xnb xnbVar, int i, byte b) {
-        this.a = b;
-        this.c = xnbVar;
-        this.b = i;
+    static {
+        String str = xec.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        xnb xnbVar = this.c;
-        switch (b) {
-            case 0:
-                xnbVar.r = 0;
-                xnbVar.setBackgroundColor(i);
-                xnbVar.invalidate();
-                return;
-            default:
-                xnbVar.setBackgroundColor(i);
-                xnbVar.r = 0;
-                xnbVar.invalidate();
-                return;
-        }
+    public vnb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

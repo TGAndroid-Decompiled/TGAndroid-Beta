@@ -1,17 +1,30 @@
 package defpackage;
-public final class hye implements et7 {
-    public static final hye a = new Object();
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+import java.util.Arrays;
+public final class hye {
+    public final xxe a;
+    public final Integer b;
+
+    public hye(z9b z9bVar) {
+        this.a = (xxe) z9bVar.b;
+        this.b = (Integer) z9bVar.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof hye)) {
+            return false;
+        }
+        hye hyeVar = (hye) obj;
+        if (txe.a(this.a, hyeVar.a) && txe.a(this.b, hyeVar.b) && txe.a(null, null) && txe.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

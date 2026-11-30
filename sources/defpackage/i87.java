@@ -1,43 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class i87 extends a02 {
-    public final boolean A0;
-    public final r87 B0;
-    public final a02 z0;
+import org.telegram.tgnet.TLRPC;
+public final class i87 {
+    public final nj a;
+    public final long b;
 
-    public i87(r87 r87Var, Context context, int i, wqb wqbVar, a02 a02Var, boolean z) {
-        super(i, wqbVar, context, false);
-        this.B0 = r87Var;
-        this.z0 = a02Var;
-        this.A0 = z;
+    public i87(nj njVar, long j) {
+        this.a = njVar;
+        this.b = j;
     }
 
-    @Override
-    public final boolean b() {
-        return this.z0.b();
+    public static i87 a() {
+        return new i87(nj.h(0L, oj.a), 0L);
     }
 
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public static i87 b(TLRPC.SuggestedPost suggestedPost) {
+        if (suggestedPost == null) {
+            return a();
         }
-        return true;
+        return new i87(nj.m(suggestedPost.price), suggestedPost.schedule_date);
     }
 
-    @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        nj njVar = this.a;
+        if (njVar != null && !njVar.l()) {
+            suggestedPost.price = njVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

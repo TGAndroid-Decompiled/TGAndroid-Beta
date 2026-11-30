@@ -1,40 +1,39 @@
 package defpackage;
-public final class cb4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
+public final class cb4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final bb4 j;
 
-    public cb4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
+    public cb4(long j, int i, long j2, float f, float f2, float f3, float f4, bb4 bb4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = bb4Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                hb4.j.d(i, iArr[0], 0, false);
-                return;
-            case 1:
-                hm.c3(new cb4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    hb4.a(hb4.j.d(i, i2, 0, false));
-                    return;
-                }
-                return;
+    public final String a() {
+        Object valueOf;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        if (j != 0) {
+            valueOf = uv6.n(j, "g");
+        } else {
+            valueOf = Integer.valueOf(this.e);
         }
-    }
-
-    public cb4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+        sb.append(valueOf);
+        return sb.toString();
     }
 }

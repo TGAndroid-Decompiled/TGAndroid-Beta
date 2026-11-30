@@ -1,68 +1,173 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s56 implements RequestDelegate {
-    public final byte a;
-    public final j66 b;
-
-    public s56(j66 j66Var, byte b) {
-        this.a = b;
-        this.b = j66Var;
+public final class s56 extends pf0 {
+    @Override
+    public final r56 h(pk1 pk1Var) {
+        return new r56(pk1Var, true, null);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        String G;
-        byte b = this.a;
-        j66 j66Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new hi5(j66Var, tLObject, (byte) 29));
-                return;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    hm.c3(j66Var.C2);
-                    return;
-                }
-                return;
-            default:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
-                    int i = 0;
+    public final void k(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s56.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        float f;
+        boolean z;
+        ArrayList arrayList;
+        int i;
+        int i2;
+        float f2;
+        ArrayList arrayList2;
+        int i3;
+        float f3;
+        float f4;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        qk1 qk1Var = this.i0;
+        if (qk1Var != null) {
+            float[] fArr = qk1Var.b;
+            if (fArr.length < 2) {
+                f = 1.0f;
+            } else {
+                f = fArr[1] * this.D0;
+            }
+            int i4 = 0;
+            while (i4 < size) {
+                r56 r56Var = (r56) arrayList3.get(i4);
+                boolean z2 = r56Var.n;
+                Paint paint = r56Var.b;
+                float[] fArr2 = r56Var.l;
+                float f5 = 0.0f;
+                if (!z2 && r56Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                } else {
+                    r56Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = r56Var.a.a;
+                    r56Var.f.reset();
+                    int i5 = 0;
+                    int i6 = 0;
                     while (true) {
-                        j66 j66Var2 = this.b;
-                        if (i < min) {
-                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
-                            int currentTime = (ConnectionsManager.getInstance(j66Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
-                            if (currentTime < 30) {
-                                G = nd6.G(currentTime, "Days", new Object[0]);
-                            } else if (currentTime < 365) {
-                                G = nd6.G(currentTime / 30, "Months", new Object[0]);
-                            } else {
-                                G = nd6.G(currentTime / 365, "Years", new Object[0]);
-                            }
-                            if (de2.n0(chat)) {
-                                arrayList.add(nd6.a0("InactiveChatSignature", null, 2131748933, nd6.G(chat.participants_count, "Members", new Object[0]), G));
-                            } else if (de2.T(chat)) {
-                                arrayList.add(nd6.a0("InactiveChannelSignature", null, 2131748934, G));
-                            } else {
-                                arrayList.add(nd6.a0("InactiveChatSignature", null, 2131748933, nd6.G(chat.participants_count, "Members", new Object[0]), G));
-                            }
-                            i++;
+                        z = pf0.B1;
+                        if (i5 >= length) {
+                            break;
+                        }
+                        int i7 = i4;
+                        long j = jArr[i5];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i3 = size;
+                            f2 = f5;
                         } else {
-                            hm.c3(new v56(j66Var2, arrayList, min, tL_messages_inactiveChats, (byte) 0));
-                            return;
+                            f2 = f5;
+                            qk1 qk1Var2 = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = qk1Var2.b[i5] * this.D0;
+                            if (pf0.C1) {
+                                f4 = this.k0;
+                                f3 = this.l0;
+                                i3 = size;
+                            } else {
+                                i3 = size;
+                                float f7 = (float) qk1Var2.e;
+                                f3 = (float) qk1Var2.f;
+                                f4 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
+                            if (z) {
+                                if (i6 == 0) {
+                                    float f9 = f / 2.0f;
+                                    fArr2[i6] = f6 - f9;
+                                    fArr2[i6 + 1] = f8;
+                                    float f10 = f6 + f9;
+                                    fArr2[i6 + 2] = f10;
+                                    fArr2[i6 + 3] = f8;
+                                    int i8 = i6 + 5;
+                                    fArr2[i6 + 4] = f10;
+                                    i6 += 6;
+                                    fArr2[i8] = f8;
+                                } else if (i5 == length - 1) {
+                                    float f11 = f / 2.0f;
+                                    float f12 = f6 - f11;
+                                    fArr2[i6] = f12;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f12;
+                                    fArr2[i6 + 3] = f8;
+                                    float f13 = f6 + f11;
+                                    fArr2[i6 + 4] = f13;
+                                    fArr2[i6 + 5] = f8;
+                                    fArr2[i6 + 6] = f13;
+                                    fArr2[i6 + 7] = f8;
+                                    int i9 = i6 + 9;
+                                    fArr2[i6 + 8] = f13;
+                                    i6 += 10;
+                                    fArr2[i9] = f2;
+                                } else {
+                                    float f14 = f / 2.0f;
+                                    float f15 = f6 - f14;
+                                    fArr2[i6] = f15;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f15;
+                                    fArr2[i6 + 3] = f8;
+                                    float f16 = f6 + f14;
+                                    fArr2[i6 + 4] = f16;
+                                    fArr2[i6 + 5] = f8;
+                                    int i10 = i6 + 7;
+                                    fArr2[i6 + 6] = f16;
+                                    i6 += 8;
+                                    fArr2[i10] = f8;
+                                }
+                            } else {
+                                Path path = r56Var.e;
+                                float f17 = f6 - (f / 2.0f);
+                                if (i5 == 0) {
+                                    path.moveTo(f17, f8);
+                                } else {
+                                    path.lineTo(f17, f8);
+                                }
+                                r56Var.e.lineTo((f / 2.0f) + f6, f8);
+                            }
+                        }
+                        i5++;
+                        i4 = i7;
+                        f5 = f2;
+                        arrayList3 = arrayList2;
+                        size = i3;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                    float f18 = f5;
+                    r56Var.j = i6;
+                    if (r56Var.n || r56Var.o != f18) {
+                        paint.setAlpha((int) (r56Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr2, 0, r56Var.j, paint);
+                        } else {
+                            canvas.drawPath(r56Var.e, paint);
                         }
                     }
-                } else {
-                    return;
                 }
+                i4 = i2 + 1;
+                arrayList3 = arrayList;
+                size = i;
+            }
         }
+    }
+
+    @Override
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

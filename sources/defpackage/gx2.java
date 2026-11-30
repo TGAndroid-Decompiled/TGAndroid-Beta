@@ -1,13 +1,17 @@
 package defpackage;
+public final class gx2 implements dy2 {
+    public final vx2 a;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public interface gx2 {
-    int a();
+    public gx2(vx2 vx2Var) {
+        this.a = vx2Var;
+    }
 
-    ClipData b();
+    @Override
+    public final vx2 c() {
+        return this.a;
+    }
 
-    ContentInfo e();
-
-    int f();
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
+    }
 }

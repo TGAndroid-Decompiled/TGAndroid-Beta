@@ -1,36 +1,53 @@
 package defpackage;
+public final class r83 extends oib implements ft4 {
+    public final byte a;
+    public byte b;
+    public boolean c;
+    public final x83 d;
+    public final int e;
+    public Object f;
 
-import android.content.Context;
-import android.net.Uri;
-public final class r83 implements xk0 {
-    public static final mib d = z2f.a(new l50((byte) 1));
-    public final ej7 a;
-    public final nz6 b;
-    public final int c;
-
-    public r83(ee eeVar) {
-        this.b = new nz6((Context) eeVar.c, (byte) 20);
-        ej7 ej7Var = (ej7) d.get();
-        ej7Var.getClass();
-        this.a = ej7Var;
-        this.c = eeVar.b;
+    public r83(x83 x83Var, int i, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
+        this.a = b;
+        this.d = x83Var;
+        this.e = i;
     }
 
     @Override
-    public final v96 G(lv6 lv6Var) {
-        byte[] bArr = lv6Var.k;
-        if (bArr != null) {
-            return O(bArr);
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        byte b = this.a;
+        int i = this.e;
+        x83 x83Var = this.d;
+        switch (b) {
+            case 0:
+                r83 r83Var = new r83(x83Var, i, ix2Var, (byte) 0);
+                r83Var.c = ((Boolean) obj).booleanValue();
+                return r83Var;
+            default:
+                r83 r83Var2 = new r83(x83Var, i, ix2Var, (byte) 1);
+                r83Var2.c = ((Boolean) obj).booleanValue();
+                return r83Var2;
         }
-        Uri uri = lv6Var.n;
-        if (uri != null) {
-            return this.a.a(new q83(this, uri, (byte) 1));
-        }
-        return null;
     }
 
     @Override
-    public final v96 O(byte[] bArr) {
-        return this.a.a(new q83(this, bArr, (byte) 0));
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        ix2 ix2Var = (ix2) obj2;
+        switch (b) {
+            case 0:
+                return ((r83) create(bool, ix2Var)).invokeSuspend(xbcVar);
+            default:
+                return ((r83) create(bool, ix2Var)).invokeSuspend(xbcVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

@@ -1,23 +1,79 @@
 package defpackage;
-public final class dz2 {
-    public static final dz2 a;
-    public static final dz2 b;
-    public static final dz2[] c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("LAZY", 1);
-        ?? r3 = new Enum("ATOMIC", 2);
-        b = r3;
-        c = new dz2[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
+public final class dz2 implements NativeLifecycleLock.NativeDisposer, p5c, e96 {
+    public final byte a;
+
+    @Override
+    public final Object apply(Object obj) {
+        y83.b.getClass();
+        return n03.a.O((l03) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    public static dz2 valueOf(String str) {
-        return (dz2) Enum.valueOf(dz2.class, str);
+    @Override
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
     }
 
-    public static dz2[] values() {
-        return (dz2[]) c.clone();
+    @Override
+    public final void invoke(Object obj) {
+        uj ujVar = (uj) obj;
+        switch (this.a) {
+            case 15:
+                ujVar.getClass();
+                return;
+            case 16:
+                ujVar.getClass();
+                return;
+            case 17:
+                ujVar.getClass();
+                return;
+            case 18:
+                ujVar.getClass();
+                return;
+            case 19:
+                ujVar.getClass();
+                return;
+            case 20:
+                ujVar.getClass();
+                return;
+            case 21:
+                ujVar.getClass();
+                return;
+            case 22:
+                ujVar.getClass();
+                return;
+            case 23:
+                ujVar.getClass();
+                return;
+            case 24:
+                ujVar.getClass();
+                return;
+            case 25:
+                ujVar.getClass();
+                return;
+            case 26:
+                ujVar.getClass();
+                return;
+            case 27:
+                ujVar.getClass();
+                return;
+            case 28:
+                ujVar.getClass();
+                return;
+            default:
+                ujVar.getClass();
+                return;
+        }
+    }
+
+    public dz2(tj tjVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public dz2(byte b) {
+        this.a = b;
     }
 }

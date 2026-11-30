@@ -1,26 +1,17 @@
 package defpackage;
+public final class z4f implements us7 {
+    public static final z4f a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class z4f implements p5f {
-    public final ArrayList a;
-
-    public z4f(Context context, h4f h4fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        h4fVar.getClass();
-        arrayList.add(new t6f(context, h4fVar));
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
     }
 
     @Override
-    public final void a(ry ryVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((p5f) obj).a(ryVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,72 +1,54 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class rj5 implements wh7 {
-    public final String a;
-    public final String b;
-    public final List c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+public abstract class rj5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public rj5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
-
-    @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && rj5.class == obj.getClass()) {
-            rj5 rj5Var = (rj5) obj;
-            if (TextUtils.equals(this.a, rj5Var.a) && TextUtils.equals(this.b, rj5Var.b) && this.c.equals(rj5Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
+    public rj5(Context context) {
+        super(context);
+        boolean z;
+        if (kha.o() == 2) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return this.c.hashCode() + ((i3 + i2) * 31);
+        this.a = z;
     }
 
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = b10.k(um8.p(" [", str2, ", "), this.b, "]");
-        } else {
-            str = "";
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
         }
-        return "HlsTrackMetadataEntry".concat(str);
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
     }
 
     @Override
-    public final void b(jv6 jv6Var) {
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

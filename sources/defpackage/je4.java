@@ -1,154 +1,165 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.util.Log;
+import android.content.SharedPreferences;
 import android.util.SparseArray;
-import android.widget.FrameLayout;
-import java.io.File;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicMarkableReference;
+import android.util.SparseIntArray;
+import java.io.RandomAccessFile;
+import java.util.ArrayList;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 public final class je4 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
+    public byte[] A;
+    public final boolean B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public String F;
+    public long G;
+    public int H;
+    public RandomAccessFile I;
+    public boolean J;
+    public int K;
+    public SharedPreferences L;
+    public final int M;
+    public int N;
+    public long O;
+    public boolean P;
+    public long S;
+    public volatile boolean T;
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public ArrayList j;
+    public int k;
+    public final String l;
+    public byte m;
+    public byte[] n;
+    public qc4 o;
+    public int r;
+    public long s;
+    public long t;
+    public int u;
+    public long v;
+    public long w;
+    public int x;
+    public byte[] y;
+    public byte[] z;
+    public byte f = 4;
+    public final int[] g = new int[8];
+    public int h = 65536;
+    public final SparseIntArray p = new SparseIntArray();
+    public final ArrayList q = new ArrayList();
+    public final SparseArray Q = new SparseArray();
+    public final boolean[] R = {false, false};
 
-    public je4(Context context, wqb wqbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.e = new Paint();
-        this.f = new SparseArray();
-        this.g = new HashMap();
-        textPaint.setTextSize(hm.L(12.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(hm.o());
-        Drawable mutate = context.getDrawable(2131232566).mutate();
-        this.c = mutate;
-        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-        Drawable mutate2 = context.getDrawable(2131231188).mutate();
-        this.d = mutate2;
-        mutate2.setBounds(0, 0, (int) (mutate2.getIntrinsicWidth() * 0.7f), (int) (mutate2.getIntrinsicHeight() * 0.7f));
-        paint.setColor(brb.v0(brb.Ci, wqbVar));
-    }
-
-    public static synchronized void c(File file) {
-        synchronized (je4.class) {
-            if (file.exists()) {
-                if (file.isDirectory()) {
-                    return;
-                }
-                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str, null);
-                }
-                file.delete();
-            }
-            if (!file.mkdirs()) {
-                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
-            }
-        }
-    }
-
-    public static boolean d(File file) {
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                d(file2);
-            }
-        }
-        return file.delete();
-    }
-
-    public static List e(Object[] objArr) {
-        if (objArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        return Arrays.asList(objArr);
-    }
-
-    public final void a(String str) {
-        File file = new File((File) this.b, str);
-        if (file.exists() && d(file)) {
-            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str2, null);
-            }
-        }
-    }
-
-    public final File b(String str, String str2) {
-        File file = new File((File) this.d, str);
-        file.mkdirs();
-        return new File(file, str2);
-    }
-
-    public final void f(long j, long j2, boolean z) {
+    public je4(int i, int i2, long j, String str, boolean z) {
         boolean z2;
-        wqb wqbVar = (wqb) this.d;
-        Context context = (Context) this.b;
-        if (!z) {
-            this.f = null;
-            v31 v31Var = (v31) this.g;
-            if (v31Var != null) {
-                v31Var.b();
-                this.g = null;
-                return;
-            }
-            return;
-        }
-        if (((p31) this.f) == null) {
+        this.a = i;
+        this.l = str;
+        this.B = z;
+        this.G = j;
+        this.M = i2;
+        if (j != 0 && !z) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (z2) {
-            p31 p31Var = new p31(context, wqbVar);
-            this.f = p31Var;
-            p31Var.a.setAutoRepeat(true);
-            ((p31) this.f).a.f(2131624005, 32, 32, null);
-            ((p31) this.f).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            ((p31) this.f).b.setText(nd6.a0(null, null, 2131744333, (String) this.a));
-            t31 t31Var = new t31(wqbVar, context, true);
-            t31Var.b = new vs0(this, (byte) 23);
-            ((p31) this.f).setButton(t31Var);
-            this.g = v31.f((FrameLayout) this.c, (p31) this.f, -1);
+        this.P = z2;
+    }
+
+    public final void a() {
+        if (this.P) {
+            boolean z = this.D;
+            long j = this.t;
+            int i = this.h;
+            if (z) {
+                long j2 = i;
+                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
+                return;
+            }
+            long j3 = i;
+            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
+            return;
         }
-        if (j2 > 0) {
-            ((p31) this.f).c.c(nd6.a0(null, null, 2131744332, hm.i0(Math.min(j, j2), false, false), hm.i0(j2, false, false)), !z2, true);
+        long j4 = this.t;
+        long j5 = this.h;
+        this.u = (int) (((j4 + j5) - 1) / j5);
+    }
+
+    public final void b() {
+        SharedPreferences sharedPreferences = this.L;
+        if (sharedPreferences == null) {
+            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
+            this.L = sharedPreferences;
         }
-        if (z2) {
-            ((v31) this.g).k(true);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
+        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
+        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
+        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
+        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
+        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
+        remove6.remove(this.F + "_ivc").commit();
+        try {
+            RandomAccessFile randomAccessFile = this.I;
+            if (randomAccessFile != null) {
+                randomAccessFile.close();
+                this.I = null;
+            }
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+        String str = this.l;
+        if (str == null) {
+            Set set = t60.a;
+        } else {
+            t60.a.remove(str);
         }
     }
 
-    public je4(String str, je4 je4Var, oz6 oz6Var) {
-        this.d = new bj4(this, false);
-        this.e = new bj4(this, true);
-        this.f = new rd9((byte) 1);
-        this.g = new AtomicMarkableReference(null, false);
-        this.a = str;
-        this.b = new uh7(je4Var);
-        this.c = oz6Var;
+    public final void c() {
+        if (this.m != 0) {
+            return;
+        }
+        this.m = (byte) 1;
+        String str = this.l;
+        if (str == null) {
+            Set set = t60.a;
+        } else {
+            t60.a.add(str);
+        }
+        Utilities.d.c(new fe4(this, (byte) 0));
     }
 
-    public je4(Context context, FrameLayout frameLayout, wqb wqbVar, String str, Runnable runnable) {
-        this.b = context;
-        this.c = frameLayout;
-        this.d = wqbVar;
-        this.a = str;
-        this.e = runnable;
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.d():void");
+    }
+
+    public final void e() {
+        int i;
+        while (this.m == 1 && (i = this.K) < this.e) {
+            d();
+            if (this.K == i) {
+                return;
+            }
+        }
+    }
+
+    public final void f() {
+        SharedPreferences.Editor edit = this.L.edit();
+        edit.putInt(b00.k(new StringBuilder(), this.F, "_time"), this.H);
+        edit.putLong(b00.k(new StringBuilder(), this.F, "_size"), this.t);
+        edit.putLong(b00.k(new StringBuilder(), this.F, "_id"), this.s);
+        edit.remove(this.F + "_uploaded");
+        if (this.B) {
+            edit.putString(b00.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
+            edit.putString(b00.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
+            edit.putString(b00.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
+        }
+        edit.commit();
     }
 }

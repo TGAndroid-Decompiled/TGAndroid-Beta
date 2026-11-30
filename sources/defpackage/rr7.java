@@ -1,32 +1,63 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class rr7 implements ToDoubleFunction {
-    public final byte a;
+import android.content.SharedPreferences;
+public final class rr7 {
+    public final int a;
 
-    public rr7(byte b) {
-        this.a = b;
+    public rr7(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return bua.a1((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return bua.a1((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return bua.a1((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((djc) obj).a;
+    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    }
+
+    public final SharedPreferences b() {
+        return ce7.s1(this.a).X3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = dr7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains(str + p)) {
+            return uv6.g(str, p, b(), i);
         }
+        return uv6.g(str, dr7.p(j, 0L, true), b(), i);
+    }
+
+    public final long d(long j, long j2) {
+        String p = dr7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains("sound_document_id_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getLong("sound_document_id_" + p, 0L);
+        }
+        String p2 = dr7.p(j, 0L, true);
+        SharedPreferences b3 = b();
+        return b3.getLong("sound_document_id_" + p2, 0L);
+    }
+
+    public final boolean e(long j, long j2) {
+        String p = dr7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("custom_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getBoolean("custom_" + p, false);
+        }
+        String p2 = dr7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = dr7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("sound_path_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getString("sound_path_" + p, null);
+        }
+        String p2 = dr7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getString("sound_path_" + p2, null);
     }
 }

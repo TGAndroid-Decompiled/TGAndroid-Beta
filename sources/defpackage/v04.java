@@ -1,28 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class v04 extends FrameLayout {
-    public final t34 a;
+public final class v04 extends b66 {
+    public final int r;
 
-    public v04(t34 t34Var, Context context) {
+    public v04(Context context, int i) {
         super(context);
-        this.a = t34Var;
+        this.r = i;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        t34 t34Var = this.a;
-        y04 y04Var = t34Var.p0;
-        if (view == t34Var.i0) {
-            canvas.save();
-            canvas.clipRect(0.0f, y04Var.getY() + y04Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override
+    public final int p() {
+        return -1;
     }
 }

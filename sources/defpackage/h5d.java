@@ -1,19 +1,50 @@
 package defpackage;
-public class h5d extends g5d {
-    public h5d() {
-    }
 
-    @Override
-    public void c(int i, gs5 gs5Var) {
-        this.c.setInsets(r5d.a(i), gs5Var.d());
-    }
-
-    @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(r5d.a(i), z);
-    }
-
-    public h5d(t5d t5dVar) {
-        super(t5dVar);
+import android.view.WindowInsets;
+public abstract class h5d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 != 128) {
+                                                if (i3 == 512) {
+                                                    statusBars = WindowInsets.Type.systemOverlays();
+                                                }
+                                            } else {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
+                        }
+                    } else {
+                        statusBars = WindowInsets.Type.navigationBars();
+                    }
+                } else {
+                    statusBars = WindowInsets.Type.statusBars();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

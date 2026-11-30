@@ -1,9 +1,17 @@
 package defpackage;
+public final class owd implements us7 {
+    public static final owd a = new Object();
 
-import android.graphics.Canvas;
-public abstract class owd {
-    public abstract void b(Canvas canvas, f15 f15Var);
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

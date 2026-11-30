@@ -1,118 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class d0d extends m54 {
-    public final kf6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final a0d w0;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+public final class d0d extends sac {
+    public static final int b = 0;
 
-    public d0d(Context context, PointF pointF, int i, a0d a0dVar, float f, int i2) {
-        super(context, pointF);
-        kf6 kf6Var = new kf6(context, f);
-        this.s0 = kf6Var;
-        kf6Var.setMaxWidth(i2);
-        kf6Var.e(0, this.u0);
-        this.w0 = a0dVar;
-        String str = a0dVar.c;
-        String a = a0dVar.a();
-        kf6Var.d(i, str);
-        kf6Var.setText(a);
-        m();
-        addView(kf6Var, dve.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final l54 a() {
-        return new c0d(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override
-    public p89 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        e0d e0dVar = (e0d) view;
+        CharSequence charSequence = tacVar.o;
+        String str = (String) tacVar.m;
+        long j = tacVar.C;
+        ImageView imageView = e0dVar.a;
+        e0dVar.b.setText(charSequence);
+        fx0 fx0Var = e0dVar.c;
+        fx0Var.setText(str);
+        if (TextUtils.isEmpty(charSequence)) {
+            fx0Var.setTranslationY(-gl.M(14.0f));
+            fx0Var.setScaleX(1.3f);
+            fx0Var.setScaleY(1.3f);
+        } else {
+            fx0Var.setTranslationY(0.0f);
+            fx0Var.setScaleX(1.0f);
+            fx0Var.setScaleY(1.0f);
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float L = (hm.L(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float L2 = (hm.L(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = mk9.e(L, 2.0f, getPositionX(), scaleX);
-        return new p89(e, mk9.e(L2, 2.0f, getPositionY(), scaleX), ((L * scaleX) + e) - e, L2 * scaleX);
+        e0dVar.e = str;
+        if (TextUtils.isEmpty(charSequence)) {
+            if (!str.isEmpty() && !TextUtils.isEmpty(str)) {
+                charSequence = str;
+            } else {
+                charSequence = "";
+            }
+        }
+        String charSequence2 = charSequence.toString();
+        vl vlVar = e0dVar.d;
+        if (vlVar != null) {
+            vlVar.o(imageView);
+            e0dVar.d = null;
+        }
+        e0dVar.h = null;
+        if (j != 0) {
+            vl m = vl.m(pdc.t0, j, null, 1);
+            e0dVar.d = m;
+            m.b(imageView);
+            imageView.setImageDrawable(e0dVar.d);
+        } else {
+            ShapeDrawable b0 = pqb.b0(gl.M(6.0f), pqb.p1(0.1f, pqb.w0(null, pqb.G6, false)));
+            e0dVar.h = b0;
+            in2 in2Var = new in2(b0, new ih5(charSequence2));
+            int M = gl.M(28.0f);
+            int M2 = gl.M(28.0f);
+            in2Var.h = M;
+            in2Var.n = M2;
+            imageView.setImageDrawable(in2Var);
+        }
+        e0dVar.f = z;
+        e0dVar.invalidate();
     }
 
     @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
-    }
-
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
-    }
-
-    @Override
-    public float getStickyPaddingRight() {
-        return this.s0.J;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new e0d(context);
     }
 }

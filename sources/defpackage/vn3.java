@@ -1,4 +1,4 @@
 package defpackage;
 public interface vn3 {
-    void a(boolean z);
+    void a(float[] fArr, long j, int i);
 }

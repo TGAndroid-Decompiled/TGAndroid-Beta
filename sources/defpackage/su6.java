@@ -1,62 +1,222 @@
 package defpackage;
-public class su6 {
-    public static final su6 i = new su6(new ru6());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
 
-    public su6(ru6 ru6Var) {
-        this.a = ifc.i0(ru6Var.a);
-        this.c = ifc.i0(ru6Var.b);
-        this.b = ru6Var.a;
-        this.d = ru6Var.b;
-        this.e = ru6Var.c;
-        this.f = ru6Var.d;
-        this.g = ru6Var.e;
-        this.h = ru6Var.f;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.media.Rating;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class su6 {
+    public final Bundle a;
+
+    public su6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 
-    public final ru6 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.d;
-        obj.c = this.e;
-        obj.d = this.f;
-        obj.e = this.g;
-        obj.f = this.h;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof su6)) {
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
             return false;
         }
-        su6 su6Var = (su6) obj;
-        if (this.b == su6Var.b && this.d == su6Var.d && this.e == su6Var.e && this.f == su6Var.f && this.g == su6Var.g && this.h == su6Var.h) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
-    public final int hashCode() {
-        long j2 = this.b;
-        long j3 = this.d;
-        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+    public static String m(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
+        }
+        return str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
+        } else {
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
+    }
+
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        Integer num = (Integer) tu6.c.get(str);
+        if (num != null && num.intValue() != 2) {
+            kr5.i(me4.y("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
+    }
+
+    public final void i(long j, String str) {
+        Integer num = (Integer) tu6.c.get(str);
+        if (num != null && num.intValue() != 0) {
+            kr5.i(me4.y("The ", str, " key cannot be used to put a long"));
+        } else {
+            this.a.putLong(str, j);
+        }
+    }
+
+    public final void j(String str, c59 c59Var) {
+        Rating rating;
+        float f = c59Var.b;
+        Integer num = (Integer) tu6.c.get(str);
+        if (num != null && num.intValue() != 3) {
+            kr5.i(me4.y("The ", str, " key cannot be used to put a Rating"));
+            return;
+        }
+        Rating rating2 = c59Var.c;
+        if (rating2 == null) {
+            boolean b = c59Var.b();
+            int i = c59Var.a;
+            if (b) {
+                boolean z = true;
+                switch (i) {
+                    case 1:
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newHeartRating(z);
+                        c59Var.c = rating2;
+                        break;
+                    case 2:
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newThumbRating(z);
+                        c59Var.c = rating2;
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        rating2 = Rating.newStarRating(i, c59Var.a());
+                        c59Var.c = rating2;
+                        break;
+                    case 6:
+                        rating2 = Rating.newPercentageRating((i == 6 && c59Var.b()) ? -1.0f : -1.0f);
+                        c59Var.c = rating2;
+                        break;
+                    default:
+                        rating = null;
+                        break;
+                }
+                this.a.putParcelable(str, rating);
+            }
+            rating2 = Rating.newUnratedRating(i);
+            c59Var.c = rating2;
+        }
+        rating = rating2;
+        this.a.putParcelable(str, rating);
+    }
+
+    public final void k(String str, String str2) {
+        Integer num = (Integer) tu6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            kr5.i(me4.y("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
+        }
+    }
+
+    public final void l(CharSequence charSequence, String str) {
+        Integer num = (Integer) tu6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            kr5.i(me4.y("The ", str, " key cannot be used to put a CharSequence"));
+        } else {
+            this.a.putCharSequence(str, charSequence);
+        }
+    }
+
+    public su6() {
+        this.a = new Bundle();
     }
 }

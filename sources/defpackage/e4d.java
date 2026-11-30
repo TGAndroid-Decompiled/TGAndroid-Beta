@@ -1,25 +1,16 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class e4d {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new y30((byte) 12));
-    public static File b;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class e4d {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
-        }
+    public e4d(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public static defpackage.e4d a(java.lang.String r38, defpackage.lvb r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4d.a(java.lang.String, lvb, float):e4d");
     }
 }

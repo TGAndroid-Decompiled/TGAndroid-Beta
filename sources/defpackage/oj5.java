@@ -1,69 +1,111 @@
 package defpackage;
 
-import java.util.Map;
-public final class oj5 extends rv9 {
-    public final Map K;
-    public ps3 L;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class oj5 {
+    public final byte a;
+    public int b;
+    public String c;
 
-    public oj5(oz6 oz6Var, xs3 xs3Var, us3 us3Var, Map map) {
-        super(oz6Var, xs3Var, us3Var);
-        this.K = map;
+    public oj5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
+                return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length >= 2) {
+                    String str2 = split[0];
+                    this.b = Integer.parseInt(split[1]);
+                    if (split.length == 3) {
+                        String str3 = split[2];
+                    }
+                    this.c = str;
+                    return;
+                }
+                q09.c();
+                throw null;
+        }
     }
 
-    @Override
-    public final np4 q(np4 np4Var) {
-        ps3 ps3Var;
-        ps3 ps3Var2 = this.L;
-        if (ps3Var2 == null) {
-            ps3Var2 = np4Var.x;
+    public static oj5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = iyc.a;
+        Point point = gl.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new oj5("r-default_pattern", min);
         }
-        if (ps3Var2 != null && (ps3Var = (ps3) this.K.get(ps3Var2.c)) != null) {
-            ps3Var2 = ps3Var;
-        }
-        yh7 yh7Var = np4Var.m;
-        yh7 yh7Var2 = null;
-        if (yh7Var != null) {
-            wh7[] wh7VarArr = yh7Var.a;
-            int length = wh7VarArr.length;
-            int i = 0;
-            while (true) {
-                if (i < length) {
-                    wh7 wh7Var = wh7VarArr[i];
-                    if ((wh7Var instanceof mp8) && "com.apple.streaming.transportStreamTimestamp".equals(((mp8) wh7Var).b)) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
             }
-            if (i != -1) {
-                if (length != 1) {
-                    wh7[] wh7VarArr2 = new wh7[length - 1];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        if (i2 != i) {
-                            wh7VarArr2[i2 < i ? i2 : i2 - 1] = wh7VarArr[i2];
-                        }
-                    }
-                    yh7Var2 = new yh7(wh7VarArr2);
-                }
-            }
-            if (ps3Var2 == np4Var.x || yh7Var != np4Var.m) {
-                mp4 a = np4Var.a();
-                a.w = ps3Var2;
-                a.l = yh7Var;
-                np4Var = new np4(a);
-            }
-            return super.q(np4Var);
+            sb2.append(charAt);
         }
-        yh7Var = yh7Var2;
-        if (ps3Var2 == np4Var.x) {
+        sb.append(sb2.toString());
+        return new oj5(sb.toString(), min);
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return ck9.l(sb, this.b, "_v1.pgm.gz");
+    }
+
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
         }
-        mp4 a2 = np4Var.a();
-        a2.w = ps3Var2;
-        a2.l = yh7Var;
-        np4Var = new np4(a2);
-        return super.q(np4Var);
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 >= 55296) {
+                i2 |= (charAt2 & 8191) << i3;
+                i3 += 13;
+            } else {
+                return i2 | (charAt2 << i3);
+            }
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public oj5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public oj5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
+    }
+
+    public oj5(String str, int i) {
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

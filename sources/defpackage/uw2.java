@@ -1,89 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-public final class uw2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public zj6 g;
-    public boolean h;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class uw2 extends m8 {
+    public final ww2 o;
+
+    public uw2(ww2 ww2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = ww2Var;
+    }
 
     @Override
-    public final int getCount() {
-        if (this.h) {
-            return 1;
+    public final void dismiss() {
+        d(true);
+        ax2 ax2Var = this.o.a;
+        ax2Var.k = null;
+        ax2Var.K = false;
+        if (ax2Var.R) {
+            ax2Var.b();
         }
-        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (aec.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                zj6 zj6Var = new zj6();
-                nh7 a0 = nh7.a0(i);
-                int i2 = this.c;
-                zj6 zj6Var2 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new vg7(a0, i2, arrayList, 1, zj6Var2, zj6Var, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                ye7.t1(i).k4(arrayList2, true);
-                ye7.t1(i).d4(arrayList3, true);
-            }
-        }
-    }
-
-    @Override
-    public final void onDestroy() {
     }
 }

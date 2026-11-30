@@ -1,26 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.camera.CameraController;
-public final class zc1 extends ir9 {
-    public final bd1 G;
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+public final class zc1 {
+    public static final zc1 b;
+    public final HashSet a;
 
-    public zc1(bd1 bd1Var, Context context) {
-        super(context);
-        this.G = bd1Var;
+    static {
+        new zc1(Collections.EMPTY_LIST);
+        new zc1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new zc1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new zc1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new zc1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new zc1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new zc1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new zc1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
     }
 
-    @Override
-    public final void c() {
-        hm.r(this.h);
-        if (this.c <= 0) {
-            a(true);
-        } else {
-            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
-        }
-        bd1 bd1Var = this.G;
-        if (bd1Var.O1) {
-            bd1Var.z(true, false);
+    public zc1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                kr5.i("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
+            }
         }
     }
 }

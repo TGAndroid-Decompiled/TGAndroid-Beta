@@ -1,71 +1,77 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class fb2 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class fb2 extends AnimatorListenerAdapter {
     public final byte a;
-    public final rb2 b;
-    public final ie[] c;
-    public final int d;
+    public final gc3 b;
+    public final ViewPropertyAnimator c;
+    public final View d;
+    public final ib2 e;
 
-    public fb2(rb2 rb2Var, ie[] ieVarArr, int i, byte b) {
+    public fb2(ib2 ib2Var, gc3 gc3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
         this.a = b;
-        this.b = rb2Var;
-        this.c = ieVarArr;
-        this.d = i;
+        this.e = ib2Var;
+        this.b = gc3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        final int i = this.d;
-        ie[] ieVarArr = this.c;
-        final rb2 rb2Var = this.b;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        ib2 ib2Var = this.e;
+        gc3 gc3Var = this.b;
         switch (b) {
             case 0:
-                ie ieVar = ieVarArr[0];
-                if (ieVar != null) {
-                    ieVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            rb2 rb2Var2 = rb2Var;
-                            switch (b2) {
-                                case 0:
-                                    rb2Var2.c0(i2);
-                                    return;
-                                default:
-                                    rb2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    rb2Var.showDialog(ieVarArr[0]);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ec2) {
+                    ((ec2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (ib2Var.B.remove(gc3Var.a)) {
+                    ib2Var.d(gc3Var.a);
+                    ib2Var.G();
                     return;
                 }
                 return;
             default:
-                ie ieVar2 = ieVarArr[0];
-                if (ieVar2 != null) {
-                    ieVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            rb2 rb2Var2 = rb2Var;
-                            switch (b2) {
-                                case 0:
-                                    rb2Var2.c0(i2);
-                                    return;
-                                default:
-                                    rb2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    rb2Var.showDialog(ieVarArr[0]);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ec2) {
+                    ((ec2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (ib2Var.B.remove(gc3Var.b)) {
+                    ib2Var.d(gc3Var.b);
+                    ib2Var.G();
                     return;
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                na9 na9Var = this.b.a;
+                return;
+            default:
+                na9 na9Var2 = this.b.b;
                 return;
         }
     }

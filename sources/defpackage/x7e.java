@@ -1,17 +1,28 @@
 package defpackage;
-public final class x7e implements et7 {
-    public static final x7e a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)));
+import java.lang.ref.WeakReference;
+public final class x7e extends WeakReference {
+    public final int a;
+
+    public x7e(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == x7e.class) {
+            if (this == obj) {
+                return true;
+            }
+            x7e x7eVar = (x7e) obj;
+            if (this.a == x7eVar.a && get() == x7eVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

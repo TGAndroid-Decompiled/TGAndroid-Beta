@@ -1,44 +1,24 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-public final class f7c extends ScrollView {
-    public Drawable a;
-    public mn b;
-    public boolean c;
+import org.telegram.tgnet.tl.TL_stories;
+public final class f7c implements g06, f06 {
+    public final r7c a;
+    public final TL_stories.StoryItem b;
+    public final p7c c;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        mn mnVar = this.b;
-        if (canScrollVertically(-1)) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = mnVar.e(false, f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131231241);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
+    public f7c(r7c r7cVar, TL_stories.StoryItem storyItem, p7c p7cVar) {
+        this.a = r7cVar;
+        this.b = storyItem;
+        this.c = p7cVar;
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
-        }
+    public final void a(String str) {
+        gl.d3(new uua((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        gl.d3(new nvb(this.a, this.b, this.c, (byte) 5));
     }
 }

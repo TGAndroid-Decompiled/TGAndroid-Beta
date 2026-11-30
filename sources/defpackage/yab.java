@@ -1,19 +1,17 @@
 package defpackage;
-public final class yab {
-    public int a;
-    public int b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
+import android.content.Context;
+public final class yab extends k76 {
+    public final abb u0;
+
+    public yab(abb abbVar, Context context, float f) {
+        super(context, f);
+        this.u0 = abbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

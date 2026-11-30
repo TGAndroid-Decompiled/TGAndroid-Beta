@@ -1,53 +1,145 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
-public final class m45 implements Runnable, kp7 {
-    public boolean a;
-    public final op7 b;
-    public final x56 c;
-    public final c d;
-
-    public m45(op7 op7Var, x56 x56Var, c cVar) {
-        this.b = op7Var;
-        this.c = x56Var;
-        this.d = cVar;
-    }
+import android.app.AlertDialog;
+import android.app.KeyguardManager;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.LaunchActivity;
+public final class m45 {
+    public final CountDownLatch a = new CountDownLatch(1);
+    public volatile boolean b;
+    public String c;
+    public String d;
+    public LaunchActivity e;
+    public boolean f;
+    public int g;
+    public CancellationSignal h;
+    public AlertDialog i;
 
     public final void a() {
-        if (!this.a) {
-            c cVar = this.d;
-            if (cVar.e != null) {
-                ArrayList arrayList = cVar.J;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (((u45) obj).d) {
-                        return;
-                    }
+        if (!this.f && f()) {
+            this.f = true;
+            e();
+            try {
+                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
+                Intent intent = null;
+                if (keyguardManager != null) {
+                    intent = keyguardManager.createConfirmDeviceCredentialIntent(sc6.M0(2131742593, null), null);
                 }
-                run();
+                if (intent == null) {
+                    c("AUTH_UNAVAILABLE");
+                    return;
+                }
+                int i = qqe.a;
+                int i2 = i + 1;
+                qqe.a = i2;
+                this.g = i;
+                if (i2 > 22399) {
+                    qqe.a = 22336;
+                }
+                this.e.startActivityForResult(intent, i);
+            } catch (Exception e) {
+                yc4.g(e, true);
+                c("AUTH_UNAVAILABLE");
             }
         }
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.d4) {
-            a();
-        }
-    }
+    public final void b() {
+        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
+        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
+            this.h = new CancellationSignal();
+            this.i = new AlertDialog.Builder(this.e).setTitle(sc6.M0(2131742593, null)).setMessage(sc6.M0(2131742612, null)).setNegativeButton(sc6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
+                public final m45 b;
 
-    @Override
-    public final void run() {
-        if (this.a) {
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(DialogInterface dialogInterface, int i) {
+                    byte b = r2;
+                    m45 m45Var = this.b;
+                    switch (b) {
+                        case 0:
+                            m45Var.c("AUTH_CANCELED");
+                            return;
+                        default:
+                            m45Var.a();
+                            return;
+                    }
+                }
+            }).setPositiveButton(sc6.M0(2131742588, null), new DialogInterface.OnClickListener(this) {
+                public final m45 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(DialogInterface dialogInterface, int i) {
+                    byte b = r2;
+                    m45 m45Var = this.b;
+                    switch (b) {
+                        case 0:
+                            m45Var.c("AUTH_CANCELED");
+                            return;
+                        default:
+                            m45Var.a();
+                            return;
+                    }
+                }
+            }).setOnCancelListener(new cs0(this, (byte) 9)).show();
+            fingerprintManager.authenticate(null, this.h, 0, new l45(this), new Handler(Looper.getMainLooper()));
             return;
         }
-        this.a = true;
-        hm.r(this);
-        this.b.n(this, op7.d4);
-        this.c.run();
+        a();
+    }
+
+    public final void c(String str) {
+        CountDownLatch countDownLatch = this.a;
+        if (countDownLatch.getCount() == 0) {
+            return;
+        }
+        this.c = str;
+        countDownLatch.countDown();
+    }
+
+    public final void d() {
+        this.h = new CancellationSignal();
+        new BiometricPrompt.Builder(this.e).setTitle(sc6.M0(2131742593, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new k45(this));
+    }
+
+    public final void e() {
+        try {
+            CancellationSignal cancellationSignal = this.h;
+            if (cancellationSignal != null) {
+                cancellationSignal.cancel();
+            }
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+        try {
+            AlertDialog alertDialog = this.i;
+            if (alertDialog != null) {
+                alertDialog.dismiss();
+            }
+        } catch (Exception e2) {
+            yc4.g(e2, true);
+        }
+        this.i = null;
+    }
+
+    public final boolean f() {
+        if (!this.b && this.a.getCount() != 0) {
+            return true;
+        }
+        return false;
     }
 }

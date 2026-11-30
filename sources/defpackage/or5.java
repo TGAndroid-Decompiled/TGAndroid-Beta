@@ -1,4 +1,9 @@
 package defpackage;
-public interface or5 {
-    void a(String str, yk6 yk6Var);
+public final class or5 implements az8, n4a {
+    public final Object a;
+
+    @Override
+    public final Object mo24get() {
+        return this.a;
+    }
 }

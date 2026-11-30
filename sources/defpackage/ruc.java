@@ -1,32 +1,29 @@
 package defpackage;
+public final class ruc implements Runnable {
+    public final byte a;
+    public final uuc b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ruc extends AnimatorListenerAdapter {
-    public final o22 a;
-    public final evc b;
-    public final suc c;
-
-    public ruc(suc sucVar, o22 o22Var, evc evcVar) {
-        this.c = sucVar;
-        this.a = o22Var;
-        this.b = evcVar;
+    public ruc(uuc uucVar, byte b) {
+        this.a = b;
+        this.b = uucVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            hm.t1(this.b);
+    public final void run() {
+        byte b = this.a;
+        uuc uucVar = this.b;
+        switch (b) {
+            case 0:
+                uucVar.i();
+                return;
+            default:
+                Runnable runnable = uucVar.d0;
+                uucVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
     }
 }

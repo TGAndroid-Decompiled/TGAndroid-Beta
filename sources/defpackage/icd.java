@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-public abstract class icd {
-    public static final mi0 a = new mi0("GoogleSignInCommon", new String[0]);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class icd extends c4 {
+    public static final Parcelable.Creator<icd> CREATOR = new zgd((byte) 13);
+    public final String a;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public icd(String str) {
+        this.a = str;
     }
 
-    public static void b(Context context) {
-        jcd.x1(context).B1();
-        Set<e25> set = e25.a;
-        synchronized (set) {
-        }
-        for (e25 e25Var : set) {
-            e25Var.b();
-        }
-        f25.a();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 2, this.a);
+        a1f.s(parcel, r);
     }
 }

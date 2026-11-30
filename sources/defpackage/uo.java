@@ -1,43 +1,61 @@
 package defpackage;
 
-import android.animation.TypeEvaluator;
-public final class uo implements TypeEvaluator {
-    public y38[] a;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+public final class uo implements OnBackInvokedCallback {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        y38[] y38VarArr = (y38[]) obj;
-        y38[] y38VarArr2 = (y38[]) obj2;
-        if (rye.a(y38VarArr, y38VarArr2)) {
-            if (!rye.a(this.a, y38VarArr)) {
-                this.a = rye.e(y38VarArr);
-            }
-            int i = 0;
-            while (true) {
-                int length = y38VarArr.length;
-                y38[] y38VarArr3 = this.a;
-                if (i < length) {
-                    y38 y38Var = y38VarArr3[i];
-                    y38 y38Var2 = y38VarArr[i];
-                    y38 y38Var3 = y38VarArr2[i];
-                    y38Var.getClass();
-                    y38Var.a = y38Var2.a;
-                    int i2 = 0;
-                    while (true) {
-                        float[] fArr = y38Var2.b;
-                        if (i2 < fArr.length) {
-                            y38Var.b[i2] = (y38Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
-                            i2++;
-                        }
-                    }
-                    i++;
+    public uo(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public final void onBackInvoked() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bp) obj).r();
+                return;
+            case 1:
+                ((ps4) obj).invoke();
+                return;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.d9;
+                Activity activity = photoViewer.E;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).onBackPressed();
+                    return;
+                } else if (photoViewer.V0()) {
+                    photoViewer.A(true, false);
+                    return;
                 } else {
-                    return y38VarArr3;
+                    return;
                 }
-            }
-        } else {
-            no5.i("Can't interpolate between two incompatible pathData");
-            return null;
+            case 3:
+                ((jeb) obj).L();
+                return;
+            case 4:
+                cfb cfbVar = (cfb) obj;
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity != null) {
+                    launchActivity.onBackPressed();
+                    return;
+                } else {
+                    cfbVar.p();
+                    return;
+                }
+            case 5:
+                ((Runnable) obj).run();
+                return;
+            default:
+                ((pmc) obj).run();
+                return;
         }
     }
 }

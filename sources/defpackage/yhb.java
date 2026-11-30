@@ -1,25 +1,5 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface yhb {
-    boolean a();
-
-    void d(TextWatcher textWatcher);
-
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+import android.util.AndroidRuntimeException;
+public final class yhb extends AndroidRuntimeException {
 }

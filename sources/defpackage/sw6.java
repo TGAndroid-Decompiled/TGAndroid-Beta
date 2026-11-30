@@ -1,39 +1,71 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-public final class sw6 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final View d;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+public abstract class sw6 extends na9 {
+    public nx6 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final ax6 y;
 
-    public sw6(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+    public sw6(ax6 ax6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = ax6Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = ax6Var.E;
+        Drawable a = vtd.a(context, 2131232002);
+        if (kwe.h(context)) {
+            a.setTint(context.getColor(2131099765));
+        }
+        imageButton.setImageDrawable(a);
+        if (kwe.h(context)) {
+            color = context.getColor(2131099757);
+            color2 = context.getColor(2131099755);
+        } else {
+            color = context.getColor(2131099756);
+            color2 = context.getColor(2131099754);
+        }
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
-    @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                zw6.o(i2 - ((int) ((i2 - i) * f)), view);
-                return;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = ux6.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                return;
+    public final void t(nx6 nx6Var) {
+        boolean z;
+        this.v = nx6Var;
+        int i = nx6Var.p;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new g6(this, (byte) 10));
+        nx6 nx6Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(nx6Var2);
+        mediaRouteVolumeSlider.setMax(nx6Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
+            return;
+        }
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.O;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        } else {
+            hashMap.remove(this.v.c);
         }
     }
 }

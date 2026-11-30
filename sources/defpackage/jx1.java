@@ -1,17 +1,22 @@
 package defpackage;
-public final class jx1 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
 
-    public jx1(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class jx1 implements b99 {
+    public final ChatActivityEnterView a;
+
+    public jx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx1.run():void");
+    public final boolean e(int i, View view) {
+        if (view instanceof cp0) {
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            chatActivityEnterView.setFieldText(((cp0) view).getCommand() + " ");
+            chatActivityEnterView.n0.c();
+            return true;
+        }
+        return false;
     }
 }

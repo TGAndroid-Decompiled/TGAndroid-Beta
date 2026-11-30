@@ -1,83 +1,78 @@
 package defpackage;
 
-import android.widget.TextView;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.Wallet.c;
-public final class d94 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final Object c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
+public final class d94 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static Class d;
+    public final ClassLoader a;
 
-    public d94(int i, File file, String str, ie ieVar, boolean[] zArr, String str2, rfc rfcVar, boolean[] zArr2) {
-        this.d = i;
-        this.e = file;
-        this.b = str;
-        this.f = ieVar;
-        this.h = zArr;
-        this.c = str2;
-        this.n = rfcVar;
-        this.r = zArr2;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d94.run():void");
+    public d94(Class cls, String str) {
+        this.a = cls.getClassLoader();
     }
 
-    public d94(v45 v45Var, String str, byte[] bArr, JSONObject jSONObject, String str2, int i, f75 f75Var, c cVar) {
-        this.e = v45Var;
-        this.b = str;
-        this.f = bArr;
-        this.h = jSONObject;
-        this.c = str2;
-        this.d = i;
-        this.n = f75Var;
-        this.r = cVar;
+    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d94.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
     }
 
-    public d94(TLObject tLObject, e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, go8 go8Var, nnd nndVar, int i, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
-        this.h = tLObject;
-        this.e = eVar;
-        this.f = tL_inputStorePaymentPremiumSubscription;
-        this.n = go8Var;
-        this.r = nndVar;
-        this.d = i;
-        this.b = tL_error;
-        this.c = tL_payments_canPurchaseStore;
+    public static i1d b(ui4 ui4Var, Object obj, Object obj2) {
+        return new i1d(ui4Var, obj, obj2, c, false, (byte) 6);
     }
 
-    public d94(ExternalActionActivity externalActionActivity, ie ieVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
-        this.e = externalActionActivity;
-        this.f = ieVar;
-        this.h = tLObject;
-        this.d = i;
-        this.n = authorizationform;
-        this.r = getauthorizationform;
-        this.b = str;
-        this.c = str2;
+    public static i1d c(ui4 ui4Var, Object obj, Object obj2, Object obj3) {
+        return new i1d(ui4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
     }
 
-    public d94(Runnable[] runnableArr, TextView[] textViewArr, int i, wqb wqbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
-        this.e = runnableArr;
-        this.f = textViewArr;
-        this.d = i;
-        this.h = wqbVar;
-        this.n = wallettransaction;
-        this.r = strArr;
-        this.b = zArr;
-        this.c = bArr;
+    public final ha d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        ha haVar = new ha((byte) 2);
+        haVar.b = 1;
+        haVar.c = str;
+        haVar.e = a;
+        haVar.g = clsArr;
+        haVar.h = a2;
+        return haVar;
+    }
+
+    public final ui4 e(ha haVar) {
+        ui4 ui4Var = new ui4((byte) 8, false);
+        ui4Var.b = haVar;
+        return ui4Var;
     }
 }

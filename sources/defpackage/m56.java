@@ -1,32 +1,15 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class m56 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final p56 b;
-    public final o56 c;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class m56 extends LinearLayout {
+    public TextView a;
+    public TextView b;
+    public final mm0 c;
+    public LinearLayout d;
+    public final o56 e;
 
-    public m56(p56 p56Var, o56 o56Var, byte b) {
-        this.a = b;
-        this.b = p56Var;
-        this.c = o56Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o56 o56Var = this.c;
-        p56 p56Var = this.b;
-        switch (b) {
-            case 0:
-                o56Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p56Var.invalidate();
-                return;
-            default:
-                p56Var.getClass();
-                o56Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p56Var.invalidate();
-                return;
-        }
+    public m56(defpackage.o56 r44, android.content.Context r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m56.<init>(o56, android.content.Context):void");
     }
 }

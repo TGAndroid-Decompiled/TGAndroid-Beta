@@ -1,72 +1,75 @@
 package defpackage;
 
+import android.app.Notification;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-public final class mp7 extends ArrayList {
-    public HashSet a;
+public final class mp7 extends aq7 {
+    public final byte e;
+    public Object f;
 
-    @Override
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        boolean z = false;
-        for (Object obj : collection) {
-            if (add(obj)) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
+    public mp7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
+    public final void b(r31 r31Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) r31Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    return;
+                }
+                return;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) r31Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                return;
         }
-        return remove;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(rp7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = rp7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = rp7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = rp7.c(str);
+        this.d = true;
     }
 }

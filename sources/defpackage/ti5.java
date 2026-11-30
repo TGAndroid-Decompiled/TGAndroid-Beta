@@ -1,69 +1,69 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class ti5 {
-    public final String a;
-    public final Uri b;
-    public final Uri c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final ArrayList h;
-    public final boolean i;
-    public final long j;
-    public final long k;
-    public final kq5 l;
-    public final kq5 m;
-    public final bc9 n;
-    public final boolean o;
-    public final String p;
-    public final String q;
-    public final long r;
-    public final long s;
-    public final String t;
+import java.util.Map;
+public final class ti5 extends hv9 {
+    public final Map K;
+    public rr3 L;
 
-    public ti5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
-        kze.f(uri == null ? uri2 != null : uri2 == null);
-        this.a = str;
-        this.b = uri;
-        this.c = uri2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = j4;
-        this.h = arrayList;
-        this.i = z;
-        this.j = j5;
-        this.k = j6;
-        this.l = kq5.q(arrayList2);
-        this.m = kq5.q(arrayList3);
-        this.n = kq5.w(new k13((byte) 25), arrayList4);
-        this.o = z2;
-        this.p = str2;
-        this.q = str3;
-        this.r = j7;
-        this.s = j8;
-        this.t = str4;
+    public ti5(vy6 vy6Var, zr3 zr3Var, wr3 wr3Var, Map map) {
+        super(vy6Var, zr3Var, wr3Var);
+        this.K = map;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ti5) {
-                ti5 ti5Var = (ti5) obj;
-                if (this.d == ti5Var.d && this.e == ti5Var.e && this.f == ti5Var.f && this.g == ti5Var.g && this.i == ti5Var.i && this.j == ti5Var.j && this.k == ti5Var.k && this.o == ti5Var.o && this.r == ti5Var.r && this.s == ti5Var.s && this.a.equals(ti5Var.a) && Objects.equals(this.b, ti5Var.b) && Objects.equals(this.c, ti5Var.c) && this.h.equals(ti5Var.h) && Objects.equals(this.l, ti5Var.l) && Objects.equals(this.m, ti5Var.m) && Objects.equals(this.n, ti5Var.n) && Objects.equals(this.p, ti5Var.p) && Objects.equals(this.q, ti5Var.q) && Objects.equals(this.t, ti5Var.t)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final ip4 q(ip4 ip4Var) {
+        rr3 rr3Var;
+        rr3 rr3Var2 = this.L;
+        if (rr3Var2 == null) {
+            rr3Var2 = ip4Var.x;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
+        if (rr3Var2 != null && (rr3Var = (rr3) this.K.get(rr3Var2.c)) != null) {
+            rr3Var2 = rr3Var;
+        }
+        ch7 ch7Var = ip4Var.m;
+        ch7 ch7Var2 = null;
+        if (ch7Var != null) {
+            ah7[] ah7VarArr = ch7Var.a;
+            int length = ah7VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    ah7 ah7Var = ah7VarArr[i];
+                    if ((ah7Var instanceof dp8) && "com.apple.streaming.transportStreamTimestamp".equals(((dp8) ah7Var).b)) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i != -1) {
+                if (length != 1) {
+                    ah7[] ah7VarArr2 = new ah7[length - 1];
+                    for (int i2 = 0; i2 < length; i2++) {
+                        if (i2 != i) {
+                            ah7VarArr2[i2 < i ? i2 : i2 - 1] = ah7VarArr[i2];
+                        }
+                    }
+                    ch7Var2 = new ch7(ah7VarArr2);
+                }
+            }
+            if (rr3Var2 == ip4Var.x || ch7Var != ip4Var.m) {
+                hp4 a = ip4Var.a();
+                a.w = rr3Var2;
+                a.l = ch7Var;
+                ip4Var = new ip4(a);
+            }
+            return super.q(ip4Var);
+        }
+        ch7Var = ch7Var2;
+        if (rr3Var2 == ip4Var.x) {
+        }
+        hp4 a2 = ip4Var.a();
+        a2.w = rr3Var2;
+        a2.l = ch7Var;
+        ip4Var = new ip4(a2);
+        return super.q(ip4Var);
     }
 }

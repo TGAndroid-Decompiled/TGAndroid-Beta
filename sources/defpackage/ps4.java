@@ -1,3 +1,4 @@
 package defpackage;
-public final class ps4 extends Exception {
+public interface ps4 extends gt4 {
+    Object invoke();
 }

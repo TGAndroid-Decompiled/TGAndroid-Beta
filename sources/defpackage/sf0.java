@@ -1,23 +1,55 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sf0 extends c4 {
-    public static final Parcelable.Creator<sf0> CREATOR = new q6e((byte) 9);
-    public int a;
-    public String b;
-    public String c;
-    public String d;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+public abstract class sf0 implements q73 {
+    private w73 dataSpec;
+    private final boolean isNetwork;
+    private int listenerCount;
+    private final ArrayList<m5c> listeners = new ArrayList<>(1);
+
+    public sf0(boolean z) {
+        this.isNetwork = z;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        m1f.l(parcel, 3, this.b);
-        m1f.l(parcel, 4, this.c);
-        m1f.l(parcel, 5, this.d);
-        m1f.s(parcel, r);
+    public final void addTransferListener(m5c m5cVar) {
+        m5cVar.getClass();
+        if (!this.listeners.contains(m5cVar)) {
+            this.listeners.add(m5cVar);
+            this.listenerCount++;
+        }
+    }
+
+    public final void bytesTransferred(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf0.bytesTransferred(int):void");
+    }
+
+    @Override
+    public Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    public final void transferEnded() {
+        w73 w73Var = this.dataSpec;
+        String str = xec.a;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((ua3) this.listeners.get(i)).g(w73Var, this.isNetwork);
+        }
+        this.dataSpec = null;
+    }
+
+    public final void transferInitializing(w73 w73Var) {
+        for (int i = 0; i < this.listenerCount; i++) {
+            this.listeners.get(i).getClass();
+        }
+    }
+
+    public final void transferStarted(w73 w73Var) {
+        this.dataSpec = w73Var;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((ua3) this.listeners.get(i)).h(w73Var, this.isNetwork);
+        }
     }
 }

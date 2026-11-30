@@ -1,56 +1,41 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class sh1 extends ka {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class sh1 implements gfc {
+    public final byte a;
+    public final wh1 b;
 
-    public sh1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public sh1(wh1 wh1Var, byte b) {
+        this.a = b;
+        this.b = wh1Var;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && sh1.class == obj.getClass()) {
-                sh1 sh1Var = (sh1) obj;
-                TL_stories.Boost boost = sh1Var.d;
-                boolean z2 = sh1Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = sh1Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
+    @Override
+    public final void a(Object obj) {
+        TLRPC.WallPaper wallPaper;
+        byte b = this.a;
+        wh1 wh1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof ptb) {
+                    view.setBackgroundColor(pqb.v0(pqb.i5, wh1Var.b));
+                    return;
                 }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == sh1Var.g) {
-                        return true;
+                return;
+            default:
+                if (view instanceof ptb) {
+                    ptb ptbVar = (ptb) view;
+                    if (ptbVar.H.a.b) {
+                        wallPaper = null;
+                    } else {
+                        wallPaper = wh1Var.w;
                     }
-                    return false;
+                    ptbVar.setFallbackWallpaper(wallPaper);
+                    return;
                 }
-                return true;
-            }
-            return false;
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public sh1(int i, String str) {
-        super(i, false);
-        this.c = str;
     }
 }

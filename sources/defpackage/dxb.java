@@ -1,11 +1,11 @@
 package defpackage;
-public enum dxb extends szb {
+public enum dxb extends izb {
     public dxb() {
-        super("TagName", 9);
+        super("Data", 0);
     }
 
     @Override
-    public final void c(defpackage.cxb r13, defpackage.il1 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dxb.c(cxb, il1):void");
+    public final void c(defpackage.swb r7, defpackage.kk1 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dxb.c(swb, kk1):void");
     }
 }

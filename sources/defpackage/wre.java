@@ -1,21 +1,17 @@
 package defpackage;
+public final class wre implements us7 {
+    public static final wre a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class wre {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

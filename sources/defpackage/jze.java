@@ -1,56 +1,101 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class jze extends zye {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    @Override
-    public final void a(nve nveVar, nve nveVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) j8f.l(nveVar2, j);
-        int size = list.size();
-        List list2 = (List) j8f.l(nveVar, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof eze) {
-                list2 = new pye(size);
-            } else if ((list2 instanceof y3f) && (list2 instanceof kxe)) {
-                list2 = ((kxe) list2).zza(size);
-            } else {
-                list2 = new ArrayList(size);
-            }
-            j8f.d(j, nveVar, list2);
+import java.nio.ByteBuffer;
+import java.util.UUID;
+public abstract class jze {
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
+        int i;
+        int i2;
+        if (bArr != null) {
+            i = bArr.length;
         } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                j8f.d(j, nveVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof u7f) {
-                u7f u7fVar = (u7f) list2;
-                List pyeVar = new pye(u7fVar.a.size() + size);
-                pyeVar.addAll(u7fVar);
-                j8f.d(j, nveVar, pyeVar);
-                arrayList = pyeVar;
-            } else if ((list2 instanceof y3f) && (list2 instanceof kxe)) {
-                kxe kxeVar = (kxe) list2;
-                if (!kxeVar.zza()) {
-                    list2 = kxeVar.zza(list2.size() + size);
-                    j8f.d(j, nveVar, list2);
-                }
+            i = 0;
+        }
+        int i3 = i + 32;
+        if (uuidArr != null) {
+            i3 += (uuidArr.length << 4) + 4;
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(i3);
+        allocate.putInt(i3);
+        allocate.putInt(1886614376);
+        if (uuidArr != null) {
+            i2 = 16777216;
+        } else {
+            i2 = 0;
+        }
+        allocate.putInt(i2);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
             }
-            list2 = arrayList;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        if (bArr != null && bArr.length != 0) {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
+        } else {
+            allocate.putInt(0);
         }
-        if (size2 > 0) {
-            list = list2;
+        return allocate.array();
+    }
+
+    public static zz8 b(byte[] bArr) {
+        UUID[] uuidArr;
+        b08 b08Var = new b08(bArr);
+        if (b08Var.c < 32) {
+            return null;
         }
-        j8f.d(j, nveVar, list);
+        b08Var.N(0);
+        int a = b08Var.a();
+        int m = b08Var.m();
+        if (m != a) {
+            bid.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
+        }
+        int m2 = b08Var.m();
+        if (m2 != 1886614376) {
+            b00.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = az0.e(b08Var.m());
+        if (e > 1) {
+            b00.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(b08Var.u(), b08Var.u());
+        if (e == 1) {
+            int E = b08Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(b08Var.u(), b08Var.u());
+            }
+        } else {
+            uuidArr = null;
+        }
+        int E2 = b08Var.E();
+        int a2 = b08Var.a();
+        if (E2 != a2) {
+            bid.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+            return null;
+        }
+        byte[] bArr2 = new byte[E2];
+        b08Var.k(0, E2, bArr2);
+        return new zz8(uuid, e, bArr2, uuidArr);
+    }
+
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        zz8 b = b(bArr);
+        if (b == null) {
+            return null;
+        }
+        UUID uuid2 = (UUID) b.c;
+        if (!uuid.equals(uuid2)) {
+            bid.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+            return null;
+        }
+        return b.b;
     }
 }

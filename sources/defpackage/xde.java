@@ -1,25 +1,17 @@
 package defpackage;
+public final class xde implements us7 {
+    public static final xde a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class xde extends c4 implements ch9 {
-    public static final Parcelable.Creator<xde> CREATOR = new q6e((byte) 20);
-    public final Status a;
-
-    public xde(Status status) {
-        this.a = status;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 1, this.a, i);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

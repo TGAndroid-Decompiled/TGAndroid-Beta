@@ -1,26 +1,47 @@
 package defpackage;
 
-import android.view.View;
-public final class kx9 implements View.OnClickListener {
-    public final byte a;
-    public final px9 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class kx9 extends fm {
+    public final lm d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public kx9(px9 px9Var, byte b) {
-        this.a = b;
-        this.b = px9Var;
+    public kx9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new lm(360L, this, t43.h);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        px9 px9Var = this.b;
-        switch (b) {
-            case 0:
-                px9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-            default:
-                px9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (gl.S1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
     }
 }

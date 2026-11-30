@@ -1,13 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zb9 extends c4 {
-    public static final Parcelable.Creator<zb9> CREATOR = new jz6((byte) 16);
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class zb9 implements Executor {
+    public final ExecutorService a;
+    public final kr5 b;
+
+    public zb9(ExecutorService executorService, kr5 kr5Var) {
+        this.a = executorService;
+        this.b = kr5Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        m1f.s(parcel, m1f.r(parcel, 20293));
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

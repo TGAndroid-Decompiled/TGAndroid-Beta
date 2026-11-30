@@ -1,32 +1,42 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class up3 implements Executor {
-    public static final up3 b = new up3((byte) 0);
-    public static final up3 c = new up3((byte) 1);
-    public static final up3 d = new up3((byte) 2);
-    public static final up3 e = new up3((byte) 3);
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+public final class up3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final oqb c;
+    public final nqb d;
 
-    public up3(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
+    public up3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        oqb O0 = pqb.O0(pqb.q0(themeSettings));
+        this.c = O0;
+        O0.getClass();
+        nqb nqbVar = new nqb();
+        oqb.g(nqbVar, themeSettings);
+        nqbVar.b = O0;
+        this.d = nqbVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper instanceof TLRPC.TL_wallPaper) {
+            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+            this.b = document;
+            this.id = document.id;
+            this.access_hash = document.access_hash;
+            this.file_reference = document.file_reference;
+            this.user_id = document.user_id;
+            this.date = document.date;
+            this.file_name = document.file_name;
+            this.mime_type = document.mime_type;
+            this.size = document.size;
+            this.thumbs = document.thumbs;
+            this.version = document.version;
+            this.dc_id = document.dc_id;
+            this.key = document.key;
+            this.iv = document.iv;
+            this.attributes = document.attributes;
+            return;
         }
+        this.id = -2147483648L;
+        this.dc_id = Integer.MIN_VALUE;
     }
 }

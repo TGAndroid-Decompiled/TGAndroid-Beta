@@ -1,144 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class se8 extends df8 {
-    public final byte p0;
-    public final kp7 q0;
+public final class se8 extends k5b {
+    private final Path t0;
+    public boolean u0;
+    public final lm v0;
+    public final PhotoViewer w0;
 
-    public se8(kp7 kp7Var, Context context, gf8 gf8Var, FrameLayout frameLayout, byte b) {
-        super(context, gf8Var, frameLayout);
-        this.p0 = b;
-        this.q0 = kp7Var;
+    public se8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new lm(this, 0L, 420L, t43.h);
+    }
+
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
+        }
+        invalidate();
     }
 
     @Override
-    public final boolean D() {
-        switch (this.p0) {
-            case 0:
-                return !((PhotoViewer) this.q0).s;
-            default:
-                return super.D();
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.t0.addRoundRect(this.n0, gl.M(this.r0), gl.M(this.r0), direction);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.P(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(pqb.p1(d, -1));
+        }
+        setTextColor(en2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void E() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.K && getScrollY() <= 0) {
-                    hm.d3(secretMediaViewer.q1, 3000L);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void F() {
-        switch (this.p0) {
-            case 1:
-                hm.r(((SecretMediaViewer) this.q0).q1);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void G() {
-        boolean z;
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.J0 == null) {
-                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    secretMediaViewer.l(z, true);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        switch (this.p0) {
-            case 0:
-                super.invalidate();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                ud8[] ud8VarArr = photoViewer.X0;
-                ImageView[] imageViewArr = photoViewer.y3;
-                if (photoViewer.K) {
-                    int scrollY = getScrollY();
-                    float translationY = photoViewer.R1.getTranslationY();
-                    float f = 0.0f;
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (!z) {
-                        int b = ud8VarArr[0].b() + ud8VarArr[0].j;
-                        if (D()) {
-                            i = hm.m;
-                        } else {
-                            i = 0;
-                        }
-                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - hm.L(12.0f);
-                        if (top > hm.L(32.0f) + ((int) imageViewArr[0].getY())) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (top > b) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        z2 = z3;
-                    }
-                    if (photoViewer.z3) {
-                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
-                            imageViewArr[0].setTag(2);
-                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new t88(this, (byte) 8)).start();
-                        } else if (imageViewArr[0].getTag() == null && !z2) {
-                            imageViewArr[0].setTag(3);
-                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
-                        }
-                    }
-                    ud8 ud8Var = ud8VarArr[0];
-                    if (z) {
-                        f = 1.0f;
-                    }
-                    ud8Var.e(2, f, true);
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

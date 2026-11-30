@@ -1,10 +1,22 @@
 package defpackage;
-public interface on2 {
-    void a(boolean z);
 
-    void b();
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
+public abstract class on2 {
+    public static final Map a;
 
-    void c(int i, int i2, boolean z);
-
-    int d(int i);
+    static {
+        Map map;
+        try {
+            Field declaredField = cj5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
+        }
+        a = map;
+    }
 }

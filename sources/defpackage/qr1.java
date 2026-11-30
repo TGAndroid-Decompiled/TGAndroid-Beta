@@ -1,66 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class qr1 extends i92 {
-    public final zv1 B0;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class qr1 extends ov1 {
+    public final cv1 d;
 
-    public qr1(zv1 zv1Var, Context context, zv1 zv1Var2, boolean z, wqb wqbVar) {
-        super(context, zv1Var2, z, wqbVar);
-        this.B0 = zv1Var;
+    public qr1(cv1 cv1Var, Context context) {
+        super(context);
+        this.d = cv1Var;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        zv1 zv1Var = this.B0;
-        if (!zv1Var.nb && !zv1Var.isInPreviewMode()) {
-            z = ((e) zv1Var).inBubbleMode;
-            if (!z && zv1Var.k0 != null && !zv1Var.H3) {
-                if (!zv1Var.k8() || zv1Var.x4) {
-                    return true;
-                }
-                return false;
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        cv1 cv1Var = this.d;
+        pr1 pr1Var = cv1Var.a0;
+        if (pr1Var != null) {
+            pr1Var.invalidate();
+        }
+        if (getVisibility() != 8) {
+            cv1Var.G7(true);
+            FrameLayout frameLayout = cv1Var.R;
+            if (frameLayout != null) {
+                frameLayout.setTranslationY(f);
             }
-            return false;
+            cv1Var.N7();
+            cv1Var.P7();
+            View view = cv1Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
         }
-        return false;
     }
 
     @Override
-    public final boolean d() {
-        zv1 zv1Var = this.B0;
-        TLRPC.User user = zv1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            zv1Var.showDialog(new dq2(zv1Var, zv1Var.f.linked_community_id, null, null));
-            return true;
+    public final void setVisibility(int i) {
+        FrameLayout frameLayout;
+        super.setVisibility(i);
+        if (i == 8 && (frameLayout = this.d.R) != null) {
+            frameLayout.setTranslationY(0.0f);
         }
-        TLRPC.Chat chat = zv1Var.e;
-        if (chat != null && chat.linked_community_id != 0) {
-            zv1Var.showDialog(new dq2(zv1Var, zv1Var.e.linked_community_id, null, null));
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        zv1 zv1Var = this.B0;
-        if (zv1Var.j8()) {
-            str = "";
-        } else {
-            str = null;
-        }
-        zv1Var.Ca(str);
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.B0.g4 == 3) {
-            return true;
-        }
-        return false;
     }
 }

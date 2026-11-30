@@ -1,134 +1,106 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class hn3 implements kfc {
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class hn3 implements View.OnClickListener {
     public final byte a = 1;
-    public final long b;
-    public final Object c;
+    public final boolean b;
+    public final int c;
     public final Object d;
     public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public hn3(kn3 kn3Var, boolean[] zArr, long j, in3 in3Var) {
-        this.c = kn3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = in3Var;
+    public hn3(d51 d51Var, boolean z, int i, r61 r61Var, Runnable runnable, Context context, kqb kqbVar) {
+        this.d = d51Var;
+        this.b = z;
+        this.c = i;
+        this.e = r61Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = kqbVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        String str;
+    public final void onClick(View view) {
+        boolean z;
         byte b = this.a;
-        int i = 1;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
+        boolean z2 = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z3 = this.b;
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                in3 in3Var = (in3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((kn3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        hm.d3(new ye3(in3Var, tL_composedMessageWithAI, (byte) 14), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        return;
+                ln3 ln3Var = (ln3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                ww4 ww4Var = (ww4) obj;
+                ln3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String i0 = DictationAsr.i0((xm3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    Context context = ln3Var.h;
+                    String R = ln3.R(str2);
+                    if (z3 && str2.equals(i0)) {
+                        z = true;
                     } else {
-                        in3Var.c(tL_error, null);
-                        return;
+                        z = z2;
                     }
+                    arrayList.add(new k7(context, R, null, this.c, z));
+                    arrayList2.add(new lv2(ln3Var, str, str2, (byte) 11));
+                    i++;
+                    z2 = false;
                 }
-                return;
-            case 1:
-                iu6 iu6Var = (iu6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    fd4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    iu6Var.k();
-                    if (iu6.j((TL_aicompose.inputAiComposeStyle) iu6Var.r1.f(j), inputaicomposestyle)) {
-                        iu6Var.G1(j, inputaicomposestyle2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                sxa sxaVar = (sxa) obj4;
-                ie ieVar = (ie) obj5;
-                uy4 uy4Var = (uy4) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload == null) {
-                    ieVar.dismiss();
-                    new d41(uy4Var.c, sxaVar.J0).g0(tL_error3, false);
-                    return;
-                }
-                fu5 fu5Var = new fu5(sxaVar, new boolean[1], ieVar, uy4Var, this.b, stargiftdepositpayload);
-                naa naaVar = new naa(r1, fu5Var, (byte) 13);
-                hm.d3(naaVar, 5000L);
-                Runnable[] runnableArr = {c.C(sxaVar.a).j(stargiftdepositpayload, new yb7(naaVar, fu5Var, (byte) 11))};
+                ww4Var.h(arrayList, arrayList2);
                 return;
             default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                ic7 ic7Var = (ic7) obj4;
-                y3d y3dVar = (y3d) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    hm.r(ic7Var);
-                    if (tL_messages_botWidgetQueryAnswer != null) {
-                        y3dVar.b(0, r3d.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        return;
-                    }
-                    if (tL_error4 != null) {
-                        str = tL_error4.text;
-                    } else {
-                        str = "";
-                    }
-                    if (!"WIDGET_RESPONSE_TIMEOUT".equals(str)) {
-                        if (str != null && str.startsWith("FLOOD_WAIT")) {
-                            i = 2;
-                        } else {
-                            i = 3;
-                        }
-                    }
-                    y3dVar.b(i, null, j);
+                d51 d51Var = (d51) obj5;
+                r61 r61Var = (r61) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context2 = (Context) obj2;
+                kqb kqbVar = (kqb) obj;
+                d51Var.setLoading(true);
+                int i2 = this.c;
+                if (z3) {
+                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
+                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
+                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new j75(d51Var, r61Var, runnable, (byte) 13));
                     return;
                 }
+                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
+                TLRPC.GlobalPrivacySettings globalPrivacySettings = uv2.r(i2).Y;
+                setglobalprivacysettings.settings = globalPrivacySettings;
+                if (globalPrivacySettings == null) {
+                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
+                    setglobalprivacysettings.settings = globalPrivacySettings;
+                }
+                globalPrivacySettings.hide_read_marks = false;
+                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new in0(context2, kqbVar, d51Var, r61Var, runnable, (byte) 9));
                 return;
         }
     }
 
-    public hn3(iu6 iu6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = iu6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
-    }
-
-    public hn3(sxa sxaVar, ie ieVar, uy4 uy4Var, long j) {
-        this.c = sxaVar;
-        this.d = ieVar;
-        this.e = uy4Var;
-        this.b = j;
-    }
-
-    public hn3(boolean[] zArr, ic7 ic7Var, y3d y3dVar, long j) {
-        this.d = zArr;
-        this.c = ic7Var;
-        this.e = y3dVar;
-        this.b = j;
+    public hn3(ln3 ln3Var, xm3 xm3Var, String str, String[] strArr, int i, boolean z, ww4 ww4Var) {
+        this.d = ln3Var;
+        this.e = xm3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = ww4Var;
     }
 }

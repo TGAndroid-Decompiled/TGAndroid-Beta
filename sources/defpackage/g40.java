@@ -1,16 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class g40 implements cu3 {
-    public int a;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
+public final class g40 implements e96, xt2, NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
 
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return 0;
+    public g40(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return this.a;
+    public final void accept(Object obj) {
+        ((qi8) obj).g(this.b);
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
+        switch (this.a) {
+            case 2:
+                return MediaStream.m(this.b, j);
+            case 3:
+                return MediaStream.f(this.b, j);
+            case 4:
+                return MediaStream.k(this.b, j);
+            case 5:
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
+            default:
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
+        }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        u30 u30Var;
+        qa3 qa3Var = (qa3) obj;
+        sa3 sa3Var = qa3Var.a;
+        if (qa3Var == sa3Var.j && (u30Var = sa3Var.n) != null) {
+            u30Var.n(this.b);
+        }
     }
 }

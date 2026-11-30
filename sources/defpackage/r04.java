@@ -1,47 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class r04 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class r04 extends uy3 {
+    public final TLRPC.StickerSet Q1;
+    public final x24 R1;
 
-    public r04(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    public r04(x24 x24Var, e eVar, Context context, kqb kqbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, kqbVar, arrayList);
+        this.R1 = x24Var;
+        this.Q1 = stickerSet;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((t34) obj).O(false, z2, z);
-                return;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                return;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                return;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                return;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((kfc) obj, z2, z);
-                return;
-            default:
-                ((nmb) ((urc) obj).c).j(z2, z);
-                return;
+    public final void G0(boolean z) {
+        x24 x24Var = this.R1;
+        ArrayList arrayList = x24Var.q1;
+        TLRPC.StickerSet stickerSet = this.Q1;
+        if (z) {
+            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+                arrayList.add(Long.valueOf(stickerSet.id));
+            }
+        } else {
+            arrayList.remove(Long.valueOf(stickerSet.id));
         }
+        x24Var.T();
+    }
+
+    @Override
+    public final void dismiss() {
+        this.R1.w2 = false;
+        super.dismiss();
     }
 }

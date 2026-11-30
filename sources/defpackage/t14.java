@@ -1,34 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class t14 extends FrameLayout {
-    public final t34 a;
+public final class t14 implements View.OnTouchListener {
+    public final byte a;
+    public final Object b;
 
-    public t14(t34 t34Var, Context context) {
-        super(context);
-        this.a = t34Var;
+    public t14(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        t34 t34Var = this.a;
-        y14 y14Var = t34Var.J;
-        t04 t04Var = t34Var.W;
-        g24 g24Var = t34Var.Q;
-        if (view != g24Var && view != t04Var) {
-            return super.drawChild(canvas, view, j);
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                x24 x24Var = ((x14) obj).G;
+                if (motionEvent.getAction() == 0) {
+                    x24Var.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    x24Var.f = false;
+                }
+                return false;
+            case 1:
+                x24 x24Var2 = ((l24) obj).H;
+                if (motionEvent.getAction() == 0) {
+                    x24Var2.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    x24Var2.f = false;
+                }
+                return false;
+            case 2:
+                x24 x24Var3 = ((s24) obj).R;
+                if (motionEvent.getAction() == 0) {
+                    x24Var3.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    x24Var3.f = false;
+                }
+                return false;
+            default:
+                v86 v86Var = (v86) obj;
+                t86 t86Var = v86Var.H;
+                Handler handler = v86Var.L;
+                np npVar = v86Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && npVar != null && npVar.isShowing() && x >= 0 && x < npVar.getWidth() && y >= 0 && y < npVar.getHeight()) {
+                    handler.postDelayed(t86Var, 250L);
+                } else if (action == 1) {
+                    handler.removeCallbacks(t86Var);
+                }
+                return false;
         }
-        canvas.save();
-        float y = y14Var.getY() + y14Var.getMeasuredHeight() + 1.0f;
-        if (view == g24Var && t04Var != null) {
-            y = Math.max(y, t04Var.getY() + t04Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (hm.L(16.0f) * t34Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

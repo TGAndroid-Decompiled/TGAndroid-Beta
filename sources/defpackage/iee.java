@@ -1,17 +1,31 @@
 package defpackage;
-public final class iee implements et7 {
-    public static final iee a = new Object();
+public final class iee extends zee {
+    public final char[] e;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+    public iee(cee ceeVar) {
+        super(ceeVar, (Character) null);
+        this.e = new char[512];
+        if (ceeVar.b.length == 16) {
+            for (int i = 0; i < 256; i++) {
+                char[] cArr = this.e;
+                char[] cArr2 = ceeVar.b;
+                cArr[i] = cArr2[i >>> 4];
+                cArr[i | 256] = cArr2[i & 15];
+            }
+            return;
+        }
+        q09.c();
+        throw null;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        a8f.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw new ClassCastException();
     }
 }

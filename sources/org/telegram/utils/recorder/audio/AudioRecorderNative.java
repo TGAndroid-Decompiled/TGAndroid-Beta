@@ -64,7 +64,7 @@ final class AudioRecorderNative {
         if (!this.b.get()) {
             return nFlush(this.a);
         }
-        okb.g("Native audio recorder is already released");
+        wtb.i("Native audio recorder is already released");
         return 0L;
     }
 
@@ -90,7 +90,7 @@ final class AudioRecorderNative {
         if (!this.b.get()) {
             return nWriteFrame(this.a, byteBuffer, i);
         }
-        okb.g("Native audio recorder is already released");
+        wtb.i("Native audio recorder is already released");
         return 0;
     }
 }

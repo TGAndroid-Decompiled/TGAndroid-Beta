@@ -1,162 +1,26 @@
 package defpackage;
+public class mka extends l99 implements y8b {
+    public int f3;
+    public int g3;
+    public int h3;
+    public int i3;
+    public boolean j3;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class mka extends t99 {
-    public final Context c;
-    public TLRPC.ChatFull d;
-    public ArrayList e;
-    public final zla f;
-
-    public mka(zla zlaVar, Context context) {
-        this.f = zlaVar;
-        this.c = context;
+    @Override
+    public final void b(int[] iArr) {
+        if (this.j3) {
+            iArr[0] = getPaddingTop() - gl.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
+            return;
+        }
+        iArr[0] = (getPaddingTop() - gl.M(2.0f)) - this.h3;
+        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.i3;
     }
 
     @Override
-    public final boolean D(xa9 xa9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 1;
-        }
-        TLRPC.ChatFull chatFull2 = this.d;
-        if (chatFull2 != null) {
-            return chatFull2.participants.participants.size();
-        }
-        return 0;
-    }
-
-    @Override
-    public final int d(int i) {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 20;
-        }
-        return 21;
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        TLRPC.ChatParticipant chatParticipant;
-        String str;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        zla zlaVar = this.f;
-        e eVar = zlaVar.y1;
-        View view = xa9Var.a;
-        if (view instanceof xdc) {
-            xdc xdcVar = (xdc) view;
-            boolean isEmpty = this.e.isEmpty();
-            TLRPC.ChatFull chatFull = this.d;
-            if (!isEmpty) {
-                chatParticipant = chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue());
-            } else {
-                chatParticipant = chatFull.participants.participants.get(i);
-            }
-            if (chatParticipant != null) {
-                boolean z9 = true;
-                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    String str2 = channelParticipant.rank;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = nd6.M0(2131752365, "ChannelCreator");
-                        }
-                        z7 = true;
-                        z8 = true;
-                        z6 = false;
-                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = nd6.M0(2131752463, "ChannelAdmin");
-                        }
-                        if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
-                            z6 = true;
-                        } else {
-                            z6 = false;
-                        }
-                        z7 = true;
-                        z8 = false;
-                    } else {
-                        z6 = false;
-                        z7 = false;
-                        z8 = false;
-                    }
-                    boolean z10 = z8;
-                    z3 = z6;
-                    z = z7;
-                    z2 = z10;
-                    str = str2;
-                } else {
-                    String str3 = chatParticipant.rank;
-                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = nd6.M0(2131752365, "ChannelCreator");
-                        }
-                        str = str3;
-                        z = true;
-                        z2 = true;
-                        z3 = false;
-                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = nd6.M0(2131752463, "ChannelAdmin");
-                        }
-                        if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        z3 = z4;
-                        str = str3;
-                        z = true;
-                        z2 = false;
-                    } else {
-                        str = str3;
-                        z = false;
-                        z2 = false;
-                        z3 = false;
-                    }
-                }
-                TLRPC.User Y1 = eVar.getMessagesController().Y1(Long.valueOf(chatParticipant.user_id));
-                if (nec.D(Y1) && de2.h(eVar.getMessagesController().N0(Long.valueOf(-zlaVar.m1)))) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                xdcVar.a(str, z, z2, z5, new mu5(this, Y1, str, z, z2, z3, (byte) 2));
-                if (i == this.d.participants.participants.size() - 1) {
-                    z9 = false;
-                }
-                xdcVar.d(Y1, null, null, z9);
-            }
-        }
-    }
-
-    @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        zla zlaVar = this.f;
-        if (i == 20) {
-            cj G = zla.G(7, zlaVar.m1, zlaVar.I1, this.c);
-            G.setLayoutParams(new ja9(-1, -1));
-            return new xa9(G);
-        }
-        xdc xdcVar = new xdc(9, 0, zlaVar.I1, this.c, true, false);
-        xdcVar.setLayoutParams(new ja9(-1, -2));
-        return new xa9(xdcVar);
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.f3 = i2;
+        this.g3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

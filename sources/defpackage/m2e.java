@@ -1,162 +1,143 @@
 package defpackage;
-public final class m2e implements et7 {
-    public static final m2e a = new Object();
-    public static final vb4 b = new vb4("systemInfo", b10.n(yqb.o(kgd.class, new dfd(1))));
-    public static final vb4 c = new vb4("eventName", b10.n(yqb.o(kgd.class, new dfd(2))));
-    public static final vb4 d = new vb4("isThickClient", b10.n(yqb.o(kgd.class, new dfd(37))));
-    public static final vb4 e = new vb4("clientType", b10.n(yqb.o(kgd.class, new dfd(61))));
-    public static final vb4 f = new vb4("modelDownloadLogEvent", b10.n(yqb.o(kgd.class, new dfd(3))));
-    public static final vb4 g = new vb4("customModelLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(20))));
-    public static final vb4 h = new vb4("customModelInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(4))));
-    public static final vb4 i = new vb4("customModelCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(29))));
-    public static final vb4 j = new vb4("onDeviceFaceDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(5))));
-    public static final vb4 k = new vb4("onDeviceFaceLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(59))));
-    public static final vb4 l = new vb4("onDeviceTextDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(6))));
-    public static final vb4 m = new vb4("onDeviceTextDetectionLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(79))));
-    public static final vb4 n = new vb4("onDeviceBarcodeDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(7))));
-    public static final vb4 o = new vb4("onDeviceBarcodeLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(58))));
-    public static final vb4 p = new vb4("onDeviceImageLabelCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(48))));
-    public static final vb4 q = new vb4("onDeviceImageLabelLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(49))));
-    public static final vb4 r = new vb4("onDeviceImageLabelDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(18))));
-    public static final vb4 s = new vb4("onDeviceObjectCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(26))));
-    public static final vb4 t = new vb4("onDeviceObjectLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(27))));
-    public static final vb4 u = new vb4("onDeviceObjectInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(28))));
-    public static final vb4 v = new vb4("onDevicePoseDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(44))));
-    public static final vb4 w = new vb4("onDeviceSegmentationLogEvent", b10.n(yqb.o(kgd.class, new dfd(45))));
-    public static final vb4 x = new vb4("onDeviceSmartReplyLogEvent", b10.n(yqb.o(kgd.class, new dfd(19))));
-    public static final vb4 y = new vb4("onDeviceLanguageIdentificationLogEvent", b10.n(yqb.o(kgd.class, new dfd(21))));
-    public static final vb4 z = new vb4("onDeviceTranslationLogEvent", b10.n(yqb.o(kgd.class, new dfd(22))));
-    public static final vb4 A = new vb4("cloudFaceDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(8))));
-    public static final vb4 B = new vb4("cloudCropHintDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(9))));
-    public static final vb4 C = new vb4("cloudDocumentTextDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(10))));
-    public static final vb4 D = new vb4("cloudImagePropertiesDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(11))));
-    public static final vb4 E = new vb4("cloudImageLabelDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(12))));
-    public static final vb4 F = new vb4("cloudLandmarkDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(13))));
-    public static final vb4 G = new vb4("cloudLogoDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(14))));
-    public static final vb4 H = new vb4("cloudSafeSearchDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(15))));
-    public static final vb4 I = new vb4("cloudTextDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(16))));
-    public static final vb4 J = new vb4("cloudWebSearchDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(17))));
-    public static final vb4 K = new vb4("automlImageLabelingCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(23))));
-    public static final vb4 L = new vb4("automlImageLabelingLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(24))));
-    public static final vb4 M = new vb4("automlImageLabelingInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(25))));
-    public static final vb4 N = new vb4("isModelDownloadedLogEvent", b10.n(yqb.o(kgd.class, new dfd(39))));
-    public static final vb4 O = new vb4("deleteModelLogEvent", b10.n(yqb.o(kgd.class, new dfd(40))));
-    public static final vb4 P = new vb4("aggregatedAutomlImageLabelingInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(30))));
-    public static final vb4 Q = new vb4("aggregatedCustomModelInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(31))));
-    public static final vb4 R = new vb4("aggregatedOnDeviceFaceDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(32))));
-    public static final vb4 S = new vb4("aggregatedOnDeviceBarcodeDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(33))));
-    public static final vb4 T = new vb4("aggregatedOnDeviceImageLabelDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(34))));
-    public static final vb4 U = new vb4("aggregatedOnDeviceObjectInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(35))));
-    public static final vb4 V = new vb4("aggregatedOnDeviceTextDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(36))));
-    public static final vb4 W = new vb4("aggregatedOnDevicePoseDetectionLogEvent", b10.n(yqb.o(kgd.class, new dfd(46))));
-    public static final vb4 X = new vb4("aggregatedOnDeviceSegmentationLogEvent", b10.n(yqb.o(kgd.class, new dfd(47))));
-    public static final vb4 Y = new vb4("pipelineAccelerationInferenceEvents", b10.n(yqb.o(kgd.class, new dfd(69))));
-    public static final vb4 Z = new vb4("remoteConfigLogEvent", b10.n(yqb.o(kgd.class, new dfd(42))));
-    public static final vb4 a0 = new vb4("inputImageConstructionLogEvent", b10.n(yqb.o(kgd.class, new dfd(50))));
-    public static final vb4 b0 = new vb4("leakedHandleEvent", b10.n(yqb.o(kgd.class, new dfd(51))));
-    public static final vb4 c0 = new vb4("cameraSourceLogEvent", b10.n(yqb.o(kgd.class, new dfd(52))));
-    public static final vb4 d0 = new vb4("imageLabelOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(53))));
-    public static final vb4 e0 = new vb4("languageIdentificationOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(54))));
-    public static final vb4 f0 = new vb4("faceDetectionOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(60))));
-    public static final vb4 g0 = new vb4("nlClassifierOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(55))));
-    public static final vb4 h0 = new vb4("nlClassifierClientLibraryLogEvent", b10.n(yqb.o(kgd.class, new dfd(56))));
-    public static final vb4 i0 = new vb4("accelerationAllowlistLogEvent", b10.n(yqb.o(kgd.class, new dfd(57))));
-    public static final vb4 j0 = new vb4("toxicityDetectionCreateEvent", b10.n(yqb.o(kgd.class, new dfd(62))));
-    public static final vb4 k0 = new vb4("toxicityDetectionLoadEvent", b10.n(yqb.o(kgd.class, new dfd(63))));
-    public static final vb4 l0 = new vb4("toxicityDetectionInferenceEvent", b10.n(yqb.o(kgd.class, new dfd(64))));
-    public static final vb4 m0 = new vb4("barcodeDetectionOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(65))));
-    public static final vb4 n0 = new vb4("customImageLabelOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(66))));
-    public static final vb4 o0 = new vb4("codeScannerScanApiEvent", b10.n(yqb.o(kgd.class, new dfd(67))));
-    public static final vb4 p0 = new vb4("codeScannerOptionalModuleEvent", b10.n(yqb.o(kgd.class, new dfd(68))));
-    public static final vb4 q0 = new vb4("onDeviceExplicitContentCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(70))));
-    public static final vb4 r0 = new vb4("onDeviceExplicitContentLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(71))));
-    public static final vb4 s0 = new vb4("onDeviceExplicitContentInferenceLogEvent", b10.n(yqb.o(kgd.class, new dfd(72))));
-    public static final vb4 t0 = new vb4("aggregatedOnDeviceExplicitContentLogEvent", b10.n(yqb.o(kgd.class, new dfd(73))));
-    public static final vb4 u0 = new vb4("onDeviceSelfieFaceCreateLogEvent", b10.n(yqb.o(kgd.class, new dfd(74))));
-    public static final vb4 v0 = new vb4("onDeviceSelfieFaceLoadLogEvent", b10.n(yqb.o(kgd.class, new dfd(75))));
-    public static final vb4 w0 = new vb4("onDeviceSelfieFaceLogEvent", b10.n(yqb.o(kgd.class, new dfd(76))));
-    public static final vb4 x0 = new vb4("aggregatedOnDeviceSelfieFaceLogEvent", b10.n(yqb.o(kgd.class, new dfd(77))));
-    public static final vb4 y0 = new vb4("smartReplyOptionalModuleLogEvent", b10.n(yqb.o(kgd.class, new dfd(78))));
+
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class m2e implements Iterable, Serializable {
+    public static final m2e c = new m2e(uae.b);
+    public int a = 0;
+    public final byte[] b;
+
+    static {
+        int i = rzd.a;
+    }
+
+    public m2e(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int k(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    bv3.g(b00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+                    return 0;
+                }
+                bv3.g(b00.h(i2, i3, "End index: ", " >= "));
+                return 0;
+            }
+            bv3.g(me4.n(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        return i4;
+    }
+
+    public static m2e l(int i, int i2, byte[] bArr) {
+        k(i, i + i2, bArr.length);
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return new m2e(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof m2e) && j() == ((m2e) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof m2e) {
+                        m2e m2eVar = (m2e) obj;
+                        int i = this.a;
+                        int i2 = m2eVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= m2eVar.j()) {
+                                if (j <= m2eVar.j()) {
+                                    byte[] bArr = m2eVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                kr5.i(b00.h(j, m2eVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            m6d.b(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        hqe hqeVar = (hqe) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, hqeVar.a);
-        ft7Var.a(c, hqeVar.b);
-        ft7Var.a(d, null);
-        ft7Var.a(e, hqeVar.c);
-        ft7Var.a(f, null);
-        ft7Var.a(g, null);
-        ft7Var.a(h, null);
-        ft7Var.a(i, null);
-        ft7Var.a(j, null);
-        ft7Var.a(k, null);
-        ft7Var.a(l, null);
-        ft7Var.a(m, null);
-        ft7Var.a(n, null);
-        ft7Var.a(o, null);
-        ft7Var.a(p, null);
-        ft7Var.a(q, null);
-        ft7Var.a(r, null);
-        ft7Var.a(s, null);
-        ft7Var.a(t, null);
-        ft7Var.a(u, null);
-        ft7Var.a(v, null);
-        ft7Var.a(w, null);
-        ft7Var.a(x, null);
-        ft7Var.a(y, hqeVar.d);
-        ft7Var.a(z, null);
-        ft7Var.a(A, null);
-        ft7Var.a(B, null);
-        ft7Var.a(C, null);
-        ft7Var.a(D, null);
-        ft7Var.a(E, null);
-        ft7Var.a(F, null);
-        ft7Var.a(G, null);
-        ft7Var.a(H, null);
-        ft7Var.a(I, null);
-        ft7Var.a(J, null);
-        ft7Var.a(K, null);
-        ft7Var.a(L, null);
-        ft7Var.a(M, null);
-        ft7Var.a(N, null);
-        ft7Var.a(O, null);
-        ft7Var.a(P, null);
-        ft7Var.a(Q, null);
-        ft7Var.a(R, null);
-        ft7Var.a(S, null);
-        ft7Var.a(T, null);
-        ft7Var.a(U, null);
-        ft7Var.a(V, null);
-        ft7Var.a(W, null);
-        ft7Var.a(X, null);
-        ft7Var.a(Y, null);
-        ft7Var.a(Z, null);
-        ft7Var.a(a0, null);
-        ft7Var.a(b0, null);
-        ft7Var.a(c0, null);
-        ft7Var.a(d0, null);
-        ft7Var.a(e0, null);
-        ft7Var.a(f0, null);
-        ft7Var.a(g0, null);
-        ft7Var.a(h0, null);
-        ft7Var.a(i0, null);
-        ft7Var.a(j0, null);
-        ft7Var.a(k0, null);
-        ft7Var.a(l0, null);
-        ft7Var.a(m0, null);
-        ft7Var.a(n0, null);
-        ft7Var.a(o0, null);
-        ft7Var.a(p0, null);
-        ft7Var.a(q0, null);
-        ft7Var.a(r0, null);
-        ft7Var.a(s0, null);
-        ft7Var.a(t0, null);
-        ft7Var.a(u0, null);
-        ft7Var.a(v0, null);
-        ft7Var.a(w0, null);
-        ft7Var.a(x0, null);
-        ft7Var.a(y0, null);
+    public final Iterator iterator() {
+        return new l51(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        m2e r1eVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = x9f.a(this);
+        } else {
+            int k = k(0, 47, j());
+            if (k == 0) {
+                r1eVar = c;
+            } else {
+                r1eVar = new r1e(k, this.b);
+            }
+            concat = x9f.a(r1eVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return b00.k(sb, concat, "\">");
     }
 }

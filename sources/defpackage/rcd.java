@@ -1,26 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-public final class rcd implements rkd, cu3, zr2, ymf {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return eu3.d(context, str, z);
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class rcd {
+    public static final mf6 a = new mf6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
+
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final int b(Context context, String str) {
-        return eu3.a(context, str);
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rcd.a(java.lang.String):java.util.Calendar");
     }
 
-    @Override
-    public final Object b0(hn2 hn2Var) {
-        return new pc9(hn2Var.d(dee.class));
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            h0d h0dVar = (h0d) obj;
+            h0dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", h0dVar.b.toString());
+                jSONObject.put("width", h0dVar.c);
+                jSONObject.put("height", h0dVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
+        }
+        return jSONArray;
     }
 
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new h0d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

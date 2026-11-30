@@ -1,18 +1,14 @@
 package defpackage;
+public final class p9d {
+    public final jh7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-import android.os.Bundle;
-public interface p9d {
-    void F0(int i);
-
-    void H1();
-
-    void J(Bundle bundle);
-
-    void a();
-
-    kh0 c(kh0 kh0Var);
-
-    boolean m1();
-
-    void x1(cu2 cu2Var, ap apVar, boolean z);
+    public p9d(jh7 jh7Var, int i, long j, int i2) {
+        this.a = jh7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+    }
 }

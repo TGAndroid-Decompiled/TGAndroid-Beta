@@ -1,25 +1,13 @@
 package defpackage;
-public final class m74 implements z96 {
-    public final byte a;
-    public final v74 b;
+public final class m74 {
+    public final k4c a;
+    public final int[] b;
 
-    public m74(v74 v74Var, byte b) {
-        this.a = b;
-        this.b = v74Var;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        v74 v74Var = this.b;
-        mi8 mi8Var = (mi8) obj;
-        switch (b) {
-            case 2:
-                mi8Var.K(v74Var.P);
-                return;
-            default:
-                mi8Var.C(v74Var.R);
-                return;
+    public m74(k4c k4cVar, int... iArr) {
+        if (iArr.length == 0) {
+            bid.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
         }
+        this.a = k4cVar;
+        this.b = iArr;
     }
 }

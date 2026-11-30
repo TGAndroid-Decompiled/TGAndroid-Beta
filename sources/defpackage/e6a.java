@@ -1,37 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-public final class e6a extends uy9 {
-    public op9 f;
-    public final r6a h;
+import android.view.View;
+public final class e6a extends View {
+    public final byte a;
+    public final g6a b;
 
-    public e6a(r6a r6aVar, Context context, f73 f73Var) {
-        super(context, 13.0f, f73Var);
-        this.h = r6aVar;
+    public e6a(g6a g6aVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = g6aVar;
     }
 
     @Override
-    public final void a(String str) {
-        op9 op9Var = this.f;
-        if (op9Var != null) {
-            hm.r(op9Var);
-        }
-        this.f = new op9(this, str, (byte) 24);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        op9 op9Var2 = this.f;
-        if (!isEmpty) {
-            hm.d3(op9Var2, 300L);
-        } else {
-            op9Var2.run();
-        }
-        if (this.f != null) {
-            r6a r6aVar = this.h;
-            if (!r6aVar.R) {
-                r6aVar.R = true;
-                r6aVar.x.E();
-                r6aVar.y.g1(0, -r6aVar.r.getPaddingTop());
-            }
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        g6a g6aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(g6aVar.d.e), 1073741824));
+                return;
+            default:
+                k6a k6aVar = g6aVar.d;
+                int i3 = k6aVar.y.J;
+                if (i3 >= k6aVar.r.getPaddingTop() && !k6aVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
         }
     }
 }

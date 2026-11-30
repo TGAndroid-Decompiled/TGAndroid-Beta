@@ -1,32 +1,25 @@
 package defpackage;
-public final class bk7 implements s1a {
-    public final long a;
-    public final ck7[] b;
-    public final int c;
 
-    public bk7(long j, ck7[] ck7VarArr, int i) {
-        this.a = j;
-        this.b = ck7VarArr;
-        this.c = i;
-    }
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
+public final class bk7 {
+    public final HashMap a = new HashMap();
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final defpackage.r1a e(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bk7.e(long):r1a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public bk7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ak7 ak7Var = (ak7) it.next();
+            ak7Var.getClass();
+            if (this.a.containsKey(kn5.class)) {
+                Integer num = (Integer) hashMap.get(kn5.class);
+                vye.h(num);
+                if (num.intValue() <= 0) {
+                }
+            }
+            this.a.put(kn5.class, ak7Var.a);
+            hashMap.put(kn5.class, 0);
+        }
     }
 }

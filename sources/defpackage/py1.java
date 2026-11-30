@@ -1,31 +1,24 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class py1 extends r87 {
-    public final byte E0;
-    public final Object F0;
+public final class py1 extends x24 {
+    public final ChatActivityEnterView V2;
 
-    public py1(Object obj, Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public py1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, kqb kqbVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, kqbVar, z3, z4);
+        this.V2 = chatActivityEnterView;
     }
 
     @Override
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                return;
-            default:
-                o22 o22Var = (o22) obj;
-                v12 v12Var = o22Var.F2;
-                o22Var.K2 = j;
-                v12Var.setEffect(j);
-                return;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.V2;
+        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
+            chatActivityEnterView.O3.o(f);
         }
     }
 }

@@ -1,34 +1,44 @@
 package defpackage;
 
 import android.app.Activity;
-import android.widget.ImageView;
-public final class md9 extends n31 {
-    public final nd9 c;
+public final class md9 implements Runnable {
+    public final byte a;
+    public final cv1 b;
+    public final Activity c;
+    public final kqb d;
+    public final y57 e;
 
-    public md9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        nd9 nd9Var = new nd9();
-        this.c = nd9Var;
-        imageView.setImageDrawable(nd9Var);
+    public md9(cv1 cv1Var, Activity activity, kqb kqbVar, y57 y57Var, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = activity;
+        this.d = kqbVar;
+        this.e = y57Var;
     }
 
     @Override
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        nd9 nd9Var = this.c;
-        nd9Var.getClass();
-        nd9Var.g = System.currentTimeMillis();
-        nd9Var.invalidateSelf();
-    }
-
-    @Override
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        nd9 nd9Var = this.c;
-        nd9Var.g = -1L;
-        nd9Var.invalidateSelf();
+    public final void run() {
+        byte b = this.a;
+        y57 y57Var = this.e;
+        kqb kqbVar = this.d;
+        Activity activity = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                e31.b0(cv1Var).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 3), kqbVar)).j();
+                cv1Var.Za(y57Var);
+                cv1Var.bb(y57Var);
+                return;
+            case 1:
+                e31.b0(cv1Var).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 2), kqbVar)).j();
+                cv1Var.Za(y57Var);
+                cv1Var.bb(y57Var);
+                return;
+            default:
+                e31.b0(cv1Var).c(gl.O2(sc6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 4), kqbVar)).j();
+                cv1Var.Za(y57Var);
+                cv1Var.bb(y57Var);
+                return;
+        }
     }
 }

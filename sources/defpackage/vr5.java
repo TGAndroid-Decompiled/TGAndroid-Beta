@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vr5 extends AnimatorListenerAdapter {
-    public final hj8 a;
-    public final float b;
-    public final v11 c;
-    public final boolean d;
-    public final bd9 e;
-    public final wr5 f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
+public final class vr5 extends zr5 {
+    public ImageReceiver a;
+    public float b;
+    public final r c;
 
-    public vr5(wr5 wr5Var, hj8 hj8Var, float f, v11 v11Var, boolean z, bd9 bd9Var) {
-        this.f = wr5Var;
-        this.a = hj8Var;
-        this.b = f;
-        this.c = v11Var;
-        this.d = z;
-        this.e = bd9Var;
+    public vr5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int currentColor;
-        gd9 gd9Var;
-        wr5 wr5Var = this.f;
-        wr5Var.x = null;
-        r38 r38Var = new r38(new hj8[]{this.a});
-        hd9 hd9Var = wr5Var.a;
-        r38Var.c = hd9Var.getCurrentColor();
-        r38Var.d = this.b * 1.0f;
-        v11 v11Var = this.c;
-        r38Var.e = v11Var;
-        v11Var.getClass();
-        if (v11Var instanceof r11) {
-            currentColor = -1;
-        } else {
-            currentColor = hd9Var.getCurrentColor();
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        vq9 vq9Var = rVar.x;
+        ur5 ur5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
-        wz7 painting = hd9Var.getPainting();
-        boolean z = this.d;
-        painting.c(r38Var, currentColor, z, null);
-        if (z && (gd9Var = hd9Var.a) != null) {
-            gd9Var.x();
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
         }
-        bd9 bd9Var = this.e;
-        if (bd9Var != null) {
-            bd9Var.run();
+        canvas.save();
+        canvas.translate(ur5Var.getLeft() + frameLayout.getLeft() + vq9Var.getLeft(), ur5Var.getTop() + frameLayout.getTop() + vq9Var.getTop());
+        if (this.a.N0 != ur5Var.getWidth()) {
+            float width = ur5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
         }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.h(canvas, null);
+        this.a.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

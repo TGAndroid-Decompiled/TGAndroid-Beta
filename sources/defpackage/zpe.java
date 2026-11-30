@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class zpe {
-    public static final java.io.Serializable a(defpackage.pn4 r4, defpackage.qn4 r5, defpackage.fy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpe.a(pn4, qn4, fy2):java.io.Serializable");
+public final class zpe implements us7 {
+    public static final zpe a = new Object();
+
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

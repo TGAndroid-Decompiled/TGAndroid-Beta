@@ -1,35 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class lu implements Runnable {
-    public final byte a = 0;
-    public final bx b;
-    public final View c;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class lu {
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public final mu c;
 
-    public lu(bx bxVar, View view) {
-        this.b = bxVar;
-        this.c = view;
+    public lu(mu muVar) {
+        this.c = muVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.c;
-        bx bxVar = this.b;
-        switch (b) {
-            case 0:
-                view.post(new lu(bxVar, view));
-                return;
-            default:
-                bxVar.J.clear();
-                bxVar.L.set(null);
-                view.invalidate();
-                return;
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-    }
-
-    public lu(View view, bx bxVar) {
-        this.c = view;
-        this.b = bxVar;
+        return 1000.0f / f;
     }
 }

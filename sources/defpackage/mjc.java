@@ -1,7 +1,7 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class mjc {
-    public Bitmap a;
-    public float b;
+public final class mjc implements au7 {
+    @Override
+    public final kw2 a(kw2 kw2Var) {
+        return kw2Var;
+    }
 }

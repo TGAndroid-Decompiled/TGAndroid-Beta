@@ -1,71 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class mx6 extends xa9 {
-    public gy6 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final ux6 y;
+import android.content.ComponentName;
+import java.util.ArrayList;
+public final class mx6 {
+    public final fx6 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final ui4 d;
+    public dp4 e;
 
-    public mx6(ux6 ux6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = ux6Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = ux6Var.E;
-        Drawable a = lud.a(context, 2131232000);
-        if (xwe.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (xwe.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public mx6(fx6 fx6Var, boolean z) {
+        this.a = fx6Var;
+        this.d = (ui4) fx6Var.d;
+        this.c = z;
     }
 
-    public final void t(gy6 gy6Var) {
-        boolean z;
-        this.v = gy6Var;
-        int i = gy6Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final nx6 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            nx6 nx6Var = (nx6) obj;
+            if (nx6Var.b.equals(str)) {
+                return nx6Var;
+            }
         }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new g6(this, (byte) 10));
-        gy6 gy6Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(gy6Var2);
-        mediaRouteVolumeSlider.setMax(gy6Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+        return null;
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
-        }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
-        }
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
     }
 }

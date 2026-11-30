@@ -1,56 +1,128 @@
 package defpackage;
-public final class xd7 implements kp7 {
-    public final int a;
-    public final byte b;
-    public final int c;
-    public final long d;
-    public final ne7 e;
-    public final ye7 f;
 
-    public xd7(ye7 ye7Var, int i, int i2, int i3, long j, ne7 ne7Var) {
-        this.f = ye7Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class xd7 {
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
+
+    public xd7(int i, long j) {
         this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = ne7Var;
+        this.b = j;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = op7.H;
-        ne7 ne7Var = this.e;
-        int i4 = this.a;
-        ye7 ye7Var = this.f;
-        int i5 = op7.G;
-        if (i == i5 && ((Integer) objArr[0]).intValue() == i4) {
-            int intValue = ((Integer) objArr[1]).intValue();
-            boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-            boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-            int intValue2 = ((Integer) objArr[4]).intValue();
-            byte b = this.b;
-            if (intValue < b / 2 && !booleanValue2 && booleanValue) {
-                int i6 = this.c;
-                long j = this.d;
-                if (i6 != 0) {
-                    ye7Var.i3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-                    return;
-                } else {
-                    ye7Var.i3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-                    return;
-                }
-            }
-            ye7Var.getNotificationCenter().n(this, i5);
-            ye7Var.getNotificationCenter().n(this, i3);
-            if (ne7Var != null) {
-                ne7Var.l(booleanValue);
-            }
-        } else if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-            ye7Var.getNotificationCenter().n(this, i5);
-            ye7Var.getNotificationCenter().n(this, i3);
-            if (ne7Var != null) {
-                ne7Var.a();
+    public final TLRPC.Document a() {
+        y57 y57Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (y57Var = (y57) arrayList.get(0)) == null) {
+            return null;
+        }
+        return y57Var.F0();
+    }
+
+    public final void b() {
+        if (!this.f && !this.e) {
+            this.f = true;
+            TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
+            int i = this.a;
+            tL_getSavedMusic.id = ce7.s1(i).o1(this.b);
+            tL_getSavedMusic.offset = this.c.size();
+            tL_getSavedMusic.limit = 30;
+            ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new t25(this, (byte) 14));
+        }
+    }
+
+    public final void c(int i, int i2) {
+        y57 y57Var;
+        TLRPC.Document F0;
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        y57 y57Var2 = (y57) arrayList.get(i);
+        arrayList.set(i, (y57) arrayList.get(i2));
+        arrayList.set(i2, y57Var2);
+        if (a() != a) {
+            e();
+        }
+        if (i2 == 0) {
+            y57Var = null;
+        } else {
+            y57Var = (y57) arrayList.get(i2 - 1);
+        }
+        TLRPC.Document F02 = y57Var2.F0();
+        if (y57Var == null) {
+            F0 = null;
+        } else {
+            F0 = y57Var.F0();
+        }
+        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+        if (F02 == null) {
+            return;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_account_saveMusic.id = tL_inputDocument;
+        tL_inputDocument.id = F02.id;
+        tL_inputDocument.access_hash = F02.access_hash;
+        byte[] bArr = F02.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        if (F0 != null) {
+            tL_account_saveMusic.flags |= 2;
+            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
+            tL_account_saveMusic.after_id = tL_inputDocument2;
+            tL_inputDocument2.id = F0.id;
+            tL_inputDocument2.access_hash = F0.access_hash;
+            byte[] bArr2 = F0.file_reference;
+            tL_inputDocument2.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument2.file_reference = new byte[0];
             }
         }
+        tL_account_saveMusic.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
+    }
+
+    public final y57 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = kha.p();
+        int i = this.a;
+        ce7 s1 = ce7.s1(i);
+        long j = this.b;
+        tL_message.peer_id = s1.y1(j);
+        tL_message.from_id = ce7.s1(i).y1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        y57 y57Var = new y57(i, tL_message, false, false);
+        y57Var.K(true);
+        return y57Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        ce7 s1 = ce7.s1(i);
+        long j = this.b;
+        TLRPC.UserFull Y1 = s1.Y1(j);
+        if (Y1 == null) {
+            return;
+        }
+        int i2 = Y1.flags2;
+        if (a == null) {
+            Y1.flags2 = i2 & (-2097153);
+            Y1.saved_music = null;
+        } else {
+            Y1.flags2 = i2 | 2097152;
+            Y1.saved_music = a;
+        }
+        rg7.a0(i).l2(Y1, false);
+        pdc.h(i).u(true);
+        ep7.f(i).k(ep7.Y3, Long.valueOf(j));
     }
 }

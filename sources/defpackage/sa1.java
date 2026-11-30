@@ -1,147 +1,42 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
-public final class sa1 extends FrameLayout {
-    public final kpc a;
-    public final na1 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-    public final qa1 f;
-    public TLRPC.User h;
-    public boolean n;
-    public long r;
+import java.util.concurrent.ScheduledFuture;
+public final class sa1 implements ta1 {
+    public final byte a;
+    public final Object b;
 
-    public sa1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n = false;
-        this.r = SystemClock.elapsedRealtime();
-        setBackgroundColor(-14999773);
-        kpc kpcVar = new kpc(launchActivity, false, true, false, false);
-        this.a = kpcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        jpc jpcVar = kpcVar.d;
-        jpcVar.setScalingType(scalingType);
-        jpcVar.setEnableHardwareScaler(true);
-        jpcVar.setRotateTextureWithScreen(true);
-        kpcVar.b0 = (byte) 1;
-        jpcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = kpcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(kpcVar, dve.c(-1.0f, -1));
-        na1 na1Var = new na1(launchActivity);
-        this.b = na1Var;
-        addView(na1Var, dve.c(-1.0f, -1));
-        TextView textView = new TextView(launchActivity);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(hm.L(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
-        addView(textView, dve.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
-        TextView textView2 = new TextView(launchActivity);
-        this.d = textView2;
-        textView2.setTextColor(-1275068417);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(1);
-        textView2.setShadowLayer(hm.L(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
-        textView2.setVisibility(8);
-        addView(textView2, dve.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
-        qa1 qa1Var = new qa1(launchActivity);
-        this.f = qa1Var;
-        addView(qa1Var, dve.c(-1.0f, -1));
-        qa1Var.a();
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(brb.K(hm.L(28.0f), 1711276032));
-        addView(imageView, dve.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
+    public sa1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static boolean a(VoIPService voIPService) {
-        if (voIPService != null && voIPService.getRemoteVideoState() == 2) {
-            return true;
+    @Override
+    public final void a(Throwable th) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ScheduledFuture) obj).cancel(false);
+                return;
+            case 1:
+                ((rs4) obj).invoke(th);
+                return;
+            default:
+                ((op3) obj).dispose();
+                return;
         }
-        return false;
     }
 
-    public final void b() {
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        TLRPC.User user = sharedInstance.getUser();
-        TextView textView = this.c;
-        na1 na1Var = this.b;
-        if (user != null && user != this.h) {
-            this.h = user;
-            sharedInstance.getAccount();
-            na1Var.a(user);
-            textView.setText(nec.r(user));
-        }
-        boolean a = a(sharedInstance);
-        boolean z2 = true;
-        kpc kpcVar = this.a;
-        if (a && !kpcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!a || (!kpcVar.d.c.P && !z)) {
-            z2 = false;
-        }
-        if (this.n != z2) {
-            this.n = z2;
-            if (z2) {
-                i2 = 8;
-            } else {
-                i2 = 0;
-            }
-            na1Var.setVisibility(i2);
-            if (z2) {
-                i3 = 8;
-            } else {
-                i3 = 0;
-            }
-            textView.setVisibility(i3);
-        }
-        if (sharedInstance.isMicMute()) {
-            i = 2131232433;
-        } else {
-            i = 2131232437;
-        }
-        this.e.setImageResource(i);
-        this.f.c();
-        int callState = sharedInstance.getCallState();
-        TextView textView2 = this.d;
-        if (callState == 5) {
-            textView2.setText(nd6.M0(2131742873, null));
-            textView2.setVisibility(0);
-        } else if (callState != 3) {
-            textView2.setText(nd6.M0(2131743039, null));
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(8);
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
+            case 1:
+                return "CancelHandler.UserSupplied[" + ((rs4) obj).getClass().getSimpleName() + '@' + u93.a(this) + ']';
+            default:
+                return "DisposeOnCancel[" + ((op3) obj) + ']';
         }
     }
 }

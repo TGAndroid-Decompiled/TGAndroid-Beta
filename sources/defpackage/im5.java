@@ -1,11 +1,33 @@
 package defpackage;
 
+import android.os.IBinder;
 import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
 public interface im5 extends IInterface {
-    void C(em5 em5Var);
+    void A(long j, boolean z);
 
-    void F(em5 em5Var);
+    void D(long j, float f);
 
-    PlaybackStateCompat h();
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, km5 km5Var);
+
+    void H(long j);
+
+    void K(long j, int i, float f, float f2, int i2);
+
+    void L();
+
+    void M(long j, byte[] bArr);
+
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
+
+    void l(long j, long j2, int i, byte[] bArr);
+
+    void r(long j);
+
+    void s(long j, byte[] bArr);
+
+    void u(long j, byte[] bArr);
+
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

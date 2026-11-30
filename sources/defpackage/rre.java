@@ -1,21 +1,18 @@
 package defpackage;
+public enum rre {
+    BROADCAST_ACTION_UNSPECIFIED(0),
+    PURCHASES_UPDATED_ACTION(1),
+    LOCAL_PURCHASES_UPDATED_ACTION(2),
+    ALTERNATIVE_BILLING_ACTION(3);
+    
+    public final byte a;
 
-import java.nio.ByteBuffer;
-public abstract class rre {
-    public static int a(ByteBuffer byteBuffer, int i, int i2) {
-        int i3 = 0;
-        while (i < i2) {
-            int i4 = byteBuffer.get(i) & 255;
-            if (i3 >= 2 && i4 == 1) {
-                return i - 2;
-            }
-            if (i4 == 0) {
-                i3++;
-            } else {
-                i3 = 0;
-            }
-            i++;
-        }
-        return i2;
+    rre(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

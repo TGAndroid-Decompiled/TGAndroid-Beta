@@ -1,12 +1,7 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class mud {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            okb.i(e);
-        }
-    }
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface mud extends Future {
+    void c(Runnable runnable, Executor executor);
 }

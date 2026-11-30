@@ -1,73 +1,115 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ef4 extends FrameLayout implements tqb {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class ef4 extends ye4 {
+    public final ff4 F;
 
-    public ef4(Activity activity) {
+    public ef4(ff4 ff4Var, Activity activity, e eVar) {
         super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(brb.w0(null, brb.Fi, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = hm.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - hm.U1(this.d, 0, hm.L(4.0f)), getMeasuredHeight());
-        a(hm.L(8.0f), hm.U1(this.d, 0, hm.L(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + hm.U1(this.d, 0, hm.L(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(hm.U1(this.d, 0, hm.L(8.0f)), hm.L(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(brb.w0(null, brb.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        this.F = ff4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = gl.M(8.0f);
+        int i = pqb.e7;
+        int w0 = pqb.w0(null, i, false);
+        int w02 = pqb.w0(null, i, false);
+        int i2 = pqb.i6;
+        int v = pqb.v(w02, pqb.w0(null, i2, false));
+        Drawable i0 = pqb.i0(M, M, M, M, w0, v, v);
+        jrb M2 = nrb.M(i);
+        jrb p = nrb.p(i, i2);
+        frameLayout.setBackground(i0);
+        nrb.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new ve4(this, (byte) 0));
+        addView(frameLayout, que.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        qoa qoaVar = new qoa(activity);
+        this.b = qoaVar;
+        qoaVar.setTextSize(16);
+        int i3 = pqb.G6;
+        nrb.W(qoaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new ipb(obj, 0), 0, spannableString.length(), 33);
+        qoaVar.l(spannableString, false);
+        qoaVar.setAlpha(1.0f);
+        frameLayout.addView(qoaVar, que.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        qoa qoaVar2 = new qoa(activity);
+        this.c = qoaVar2;
+        qoaVar2.setTextSize(16);
+        nrb.W(qoaVar2, i3, null);
+        qoaVar2.l(spannableString, false);
+        qoaVar2.setAlpha(0.0f);
+        frameLayout.addView(qoaVar2, que.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        nrb.s(imageView, pqb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(sc6.M0(2131754834, null));
+        imageView.setOnClickListener(new ve4(this, (byte) 1));
+        frameLayout.addView(imageView, que.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        xe4 xe4Var = new xe4(activity);
+        this.e = xe4Var;
+        addView(xe4Var, que.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        wb wbVar = new wb(activity, (byte) 19);
+        this.f = wbVar;
+        wbVar.setGravity(17);
+        int i4 = pqb.Ji;
+        nrb.X(wbVar, i4, null);
+        wbVar.setBackground(pqb.Y(822083583, 8, 8));
+        wbVar.setTypeface(gl.o());
+        wbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new fn2(0, activity.getDrawable(2131232112)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new vf3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) sc6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new vf3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        wbVar.setText(spannableStringBuilder);
+        wbVar.setOnClickListener(new ve4(this, (byte) 2));
+        wbVar.setAlpha(0.0f);
+        wbVar.setVisibility(8);
+        xe4Var.addView(wbVar, que.e(-1, -1, 3));
+        wb wbVar2 = new wb(activity, (byte) 20);
+        this.h = wbVar2;
+        wbVar2.setGravity(17);
+        nrb.X(wbVar2, i4, null);
+        wbVar2.setBackground(pqb.Y(822083583, 8, 8));
+        wbVar2.setTypeface(gl.o());
+        wbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new fn2(0, activity.getDrawable(2131232372)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new vf3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) sc6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new vf3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        wbVar2.setText(spannableStringBuilder2);
+        wbVar2.setOnClickListener(new ve4(this, (byte) 3));
+        wbVar2.setAlpha(0.0f);
+        wbVar2.setVisibility(8);
+        xe4Var.addView(wbVar2, que.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        nrb.X(textView, i4, null);
+        textView.setBackground(pqb.Y(822083583, 8, 8));
+        textView.setTypeface(gl.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new x00(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        xe4Var.addView(textView, que.c(-1.0f, -1));
     }
 }

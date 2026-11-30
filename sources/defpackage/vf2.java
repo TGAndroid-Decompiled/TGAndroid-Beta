@@ -1,44 +1,30 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class vf2 implements Executor {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vf2 implements vd2 {
+    public final TLObject a;
+    public final kg2 b;
 
-    public vf2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vf2(kg2 kg2Var, TLObject tLObject) {
+        this.b = kg2Var;
+        this.a = tLObject;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((aq3) obj).c(runnable);
-                return;
-            case 1:
-                ((xjb) obj).e(runnable);
-                return;
-            case 2:
-                ((q15) obj).post(runnable);
-                return;
-            case 3:
-                ifc.X(((vz6) obj).l, runnable);
-                return;
-            case 4:
-                ((n07) obj).m0(runnable);
-                return;
-            case 5:
-                ((p17) obj).R(runnable);
-                return;
-            case 6:
-                ((ku9) obj).b.post(runnable);
-                return;
-            default:
-                ((bq3) obj).postRunnable(runnable);
-                return;
+    public final void a(TLRPC.User user) {
+        this.b.u0(user);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
     }
 }

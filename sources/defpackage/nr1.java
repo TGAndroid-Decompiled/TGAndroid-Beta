@@ -1,27 +1,25 @@
 package defpackage;
+public final class nr1 implements Runnable {
+    public final cv1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class nr1 implements fh7 {
-    public final boolean a;
-    public final or1 b;
-
-    public nr1(or1 or1Var, boolean z) {
-        this.b = or1Var;
-        this.a = z;
+    public nr1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
     @Override
-    public final void A(boolean z) {
-        zv1 zv1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = zv1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                nh7 messagesStorage = zv1Var.getMessagesStorage();
-                messagesStorage.a.c(new og7(messagesStorage, zv1Var.l6, new mr1((byte) 1, this, z2), (byte) 0));
-                return;
+    public final void run() {
+        String G;
+        cv1 cv1Var = this.a;
+        y57 y57Var = cv1Var.v5;
+        if (y57Var != null && cv1Var.m9 != null) {
+            int max = Math.max(0, y57Var.k.ttl_period - (cv1Var.getConnectionsManager().getCurrentTime() - cv1Var.v5.k.date));
+            if (max < 86400) {
+                G = gl.h0(max, false, true);
+            } else {
+                G = sc6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
             }
+            cv1Var.m9.setSubtext(sc6.a0(null, null, 2131753838, G));
+            gl.e3(cv1Var.n9, 1000L);
         }
-        zv1Var.Ia(zv1Var.s4, z);
     }
 }

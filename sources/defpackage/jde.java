@@ -1,48 +1,25 @@
 package defpackage;
-public final class jde extends vbe {
-    public static final jde w = new jde(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
 
-    public jde(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class jde extends c4 implements sg9 {
+    public static final Parcelable.Creator<jde> CREATOR = new d6e((byte) 20);
+    public final Status a;
+
+    public jde(Status status) {
+        this.a = status;
     }
 
     @Override
-    public final Object get(int i) {
-        r9f.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
+    public final Status a() {
+        return this.a;
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.r;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

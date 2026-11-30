@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class m5f {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
+public final class m5f implements us7 {
+    public static final m5f a = new Object();
+
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        kze.d(j, "out of range: %s", z);
-        return (byte) j;
+        throw new ClassCastException();
     }
 }

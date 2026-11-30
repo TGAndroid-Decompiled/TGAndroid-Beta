@@ -1,8 +1,14 @@
 package defpackage;
-public interface kzc {
-    boolean a(kc3 kc3Var, long j);
 
-    void b(long j);
+import java.util.Arrays;
+public final class kzc implements vn {
+    public static final kzc a = new Object();
 
-    void c(int i, long j);
+    public final boolean equals(Object obj) {
+        return obj instanceof kzc;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{kzc.class});
+    }
 }

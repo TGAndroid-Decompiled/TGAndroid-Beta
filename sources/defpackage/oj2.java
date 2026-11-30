@@ -1,29 +1,21 @@
 package defpackage;
+public final class oj2 {
+    public static final oj2 a;
+    public static final oj2[] b;
+    oj2 EF0;
 
-import android.content.Context;
-public abstract class oj2 extends hlc {
-    public nj2 x0;
-
-    public oj2(Context context) {
-        super(context);
-        b(new mj2((tv8) this, (byte) 0));
+    static {
+        Enum r0 = new Enum("UNKNOWN", 0);
+        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
+        a = r1;
+        b = new oj2[]{r0, r1};
     }
 
-    public void setAdapter(nj2 nj2Var) {
-        this.x0 = nj2Var;
-        super.setAdapter((bx7) nj2Var);
-        if (nj2Var != null) {
-            x(nj2Var.j(), false);
-        }
+    public static oj2 valueOf(String str) {
+        return (oj2) Enum.valueOf(oj2.class, str);
     }
 
-    @Override
-    @Deprecated
-    public void setAdapter(bx7 bx7Var) {
-        if (bx7Var instanceof nj2) {
-            setAdapter((nj2) bx7Var);
-        } else {
-            vr8.c();
-        }
+    public static oj2[] values() {
+        return (oj2[]) b.clone();
     }
 }

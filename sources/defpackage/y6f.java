@@ -1,21 +1,11 @@
 package defpackage;
-
-import android.os.Bundle;
-import java.util.ArrayList;
 public abstract class y6f {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            z7d z7dVar = (z7d) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", z7dVar.a);
-            bundle.putLong("event_timestamp", z7dVar.b);
-            arrayList2.add(bundle);
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                m6d.h(ck9.k(i2, "at index "));
+                return;
+            }
         }
-        return arrayList2;
     }
 }

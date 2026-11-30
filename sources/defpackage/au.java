@@ -1,18 +1,17 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class au implements Runnable {
-    public final byte a;
-    public final AnimatorSet b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.o;
+public final class au extends AnimatorListenerAdapter {
+    public final o a;
 
-    public au(AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = animatorSet;
+    public au(o oVar) {
+        this.a = oVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.start();
+    public final void onAnimationEnd(Animator animator) {
+        gl.d3(new c1(this, (byte) 20));
     }
 }

@@ -1,23 +1,35 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class tud {
-    public static final wvd a = new Object();
-    public static final xvd b = new Object();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tud extends c4 {
+    public static final Parcelable.Creator<tud> CREATOR = new exd((byte) 15);
+    public final long a;
+    public final mf5[] b;
+    public final int c;
+    public final boolean d;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) v7e.l(j, obj);
-        if (list instanceof oud) {
-            unmodifiableList = ((oud) list).g();
-        } else if (wvd.c.isAssignableFrom(list.getClass())) {
-            return;
+    public tud(long j, mf5[] mf5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = mf5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
         } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+            this.c = -1;
         }
-        v7e.d(j, obj, unmodifiableList);
     }
 
-    public abstract void b(vqd vqdVar, vqd vqdVar2, long j);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        a1f.o(parcel, 3, this.b, i);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        a1f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        a1f.s(parcel, r);
+    }
 }

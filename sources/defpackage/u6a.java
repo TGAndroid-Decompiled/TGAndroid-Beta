@@ -1,11 +1,10 @@
 package defpackage;
+public final class u6a extends rt4 implements ft4 {
+    public static final u6a a = new rt4(2, w6a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-import android.content.Context;
-public final class u6a extends r6a {
-    public final v6a d0;
-
-    public u6a(v6a v6aVar, lfb lfbVar, Context context, f6a f6aVar, kk9 kk9Var) {
-        super(lfbVar, context, f6aVar, kk9Var);
-        this.d0 = v6aVar;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        int i = w6a.a;
+        return new x6a(((Number) obj).longValue(), (x6a) obj2, 0);
     }
 }

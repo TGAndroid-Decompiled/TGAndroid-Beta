@@ -1,65 +1,46 @@
 package defpackage;
+public final class akd extends dkd {
+    public final transient int h;
+    public final transient int n;
+    public final dkd r;
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class akd implements kc9 {
-    public final byte a = 1;
-    public final and b;
-    public final String c;
-    public final nc9 d;
-
-    public akd(and andVar, nc9 nc9Var, String str) {
-        this.b = andVar;
-        this.d = nc9Var;
-        this.c = str;
+    public akd(dkd dkdVar, int i, int i2) {
+        super((byte) 1);
+        this.r = dkdVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        boolean z = false;
-        nc9 nc9Var = this.d;
-        String str = this.c;
-        and andVar = this.b;
-        kpf kpfVar = (kpf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                if (andVar.G != 1) {
-                    z = true;
-                }
-                hze.j("Not active connection", z);
-                if (nc9Var != null) {
-                    zed zedVar = (zed) kpfVar.k();
-                    Parcel R = zedVar.R();
-                    R.writeString(str);
-                    zedVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                return;
-            default:
-                if (andVar.G != 1) {
-                    z = true;
-                }
-                hze.j("Not active connection", z);
-                zed zedVar2 = (zed) kpfVar.k();
-                Parcel R2 = zedVar2.R();
-                R2.writeString(str);
-                zedVar2.W(R2, 12);
-                if (nc9Var != null) {
-                    zed zedVar3 = (zed) kpfVar.k();
-                    Parcel R3 = zedVar3.R();
-                    R3.writeString(str);
-                    zedVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                return;
-        }
+    public final Object get(int i) {
+        acf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public akd(and andVar, String str, nc9 nc9Var) {
-        this.b = andVar;
-        this.c = str;
-        this.d = nc9Var;
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final dkd subList(int i, int i2) {
+        acf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

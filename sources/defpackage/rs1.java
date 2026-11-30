@@ -1,28 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-public final class rs1 extends fw1 {
-    public final zv1 N;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+public final class rs1 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public rs1(zv1 zv1Var, Context context, wqb wqbVar, kr1 kr1Var, lm0 lm0Var) {
-        super(context, wqbVar, kr1Var, lm0Var);
-        this.N = zv1Var;
+    public rs1(ypa ypaVar, boolean z, int i, ec2 ec2Var) {
+        this.a = (byte) 9;
+        this.d = ypaVar;
+        this.c = z;
+        this.b = i;
+        this.e = ec2Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        hof hofVar = this.N.Ad;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        hofVar.s(3, z, z2);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rs1.run():void");
+    }
+
+    public rs1(ot6 ot6Var, int i, boolean z, gfc gfcVar) {
+        this.a = (byte) 7;
+        this.d = ot6Var;
+        this.b = i;
+        this.c = z;
+        this.e = gfcVar;
+    }
+
+    public rs1(ss1 ss1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = ss1Var;
+        this.c = z;
+        this.e = arrayList;
+        this.b = i;
+    }
+
+    public rs1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.c = z;
+    }
+
+    public rs1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = i;
+        this.c = z;
+    }
+
+    public rs1(Object obj, TLObject tLObject, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = tLObject;
+        this.c = z;
+        this.b = i;
     }
 }

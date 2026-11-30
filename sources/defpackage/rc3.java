@@ -1,75 +1,107 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
-public final class rc3 implements ij5 {
-    public final uc3 a;
+import java.util.List;
+public final class rc3 implements n84 {
+    public final byte a;
+    public final Object b;
 
-    public rc3(uc3 uc3Var) {
-        this.a = uc3Var;
+    public rc3() {
+        this.a = (byte) 1;
+        this.b = new ij7(ghb.B, 16);
     }
 
     @Override
-    public final void a() {
-        this.a.e.remove(this);
-    }
-
-    @Override
-    public final boolean b(Uri uri, ee eeVar, boolean z) {
-        boolean z2;
-        boolean f;
-        uc3 uc3Var = this.a;
-        HashMap hashMap = uc3Var.d;
-        if (uc3Var.J == null) {
-            oi5 oi5Var = uc3Var.y;
-            if (oi5Var != null && oi5Var.k) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            tc3 tc3Var = (tc3) hashMap.get(uri);
-            tc3Var.getClass();
-            kj5 kj5Var = tc3Var.a;
-            int size = kj5Var.b.size();
-            xcc n = wq5.q(kj5Var.b.values()).n();
-            int i = 0;
-            while (n.hasNext()) {
-                if (uc3Var.e(elapsedRealtime, (Uri) n.next())) {
-                    i++;
-                }
-            }
-            int size2 = uc3Var.E.size();
-            iq5 listIterator = uc3Var.E.listIterator(0);
-            int i2 = 0;
-            while (listIterator.hasNext()) {
-                kj5 kj5Var2 = (kj5) listIterator.next();
-                if (z2) {
-                    f = uc3Var.e(elapsedRealtime, kj5Var2.b());
-                } else {
-                    f = uc3Var.f(kj5Var2, elapsedRealtime);
-                }
-                if (f) {
-                    i2++;
-                }
-            }
-            fc6 fc6Var = new fc6(z2, size, i, size2, i2);
-            uc3Var.c.getClass();
-            gc6 u3 = iaf.u3(fc6Var, eeVar);
-            if (u3 != null) {
-                long j = u3.b;
-                if (z2 && u3.a == 1) {
-                    oi5 oi5Var2 = uc3Var.y;
-                    oi5Var2.getClass();
-                    return oi5Var2.a(j);
-                }
-                tc3 tc3Var2 = (tc3) hashMap.get(uri);
-                if (tc3Var2 != null) {
-                    return tc3Var2.a(j, uri, null);
-                }
-            }
+    public final n84 a() {
+        switch (this.a) {
+            case 0:
+                return this;
+            default:
+                return (ij7) this.b;
         }
-        return false;
+    }
+
+    @Override
+    public final int b(o84 o84Var, w11 w11Var) {
+        switch (this.a) {
+            case 0:
+                if (((lb3) o84Var).l(Integer.MAX_VALUE) == -1) {
+                    return -1;
+                }
+                return 0;
+            default:
+                return ((ij7) this.b).b(o84Var, w11Var);
+        }
+    }
+
+    @Override
+    public final boolean c(o84 o84Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((ij7) this.b).c(o84Var);
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ((ij7) this.b).d(j, j2);
+                return;
+        }
+    }
+
+    @Override
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                mp5 mp5Var = op5.b;
+                return rb9.e;
+            default:
+                return ((ij7) this.b).m;
+        }
+    }
+
+    @Override
+    public final void f(p84 p84Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                o4c e0 = p84Var.e0(0, 3);
+                p84Var.m0(new qc0(-9223372036854775807L));
+                p84Var.D();
+                ip4 ip4Var = (ip4) obj;
+                hp4 a = ip4Var.a();
+                a.s = lh7.n("text/x-unknown");
+                a.k = ip4Var.t;
+                mqb.v(a, e0);
+                return;
+            default:
+                ((ij7) obj).f(new r29(p84Var, (byte) 8));
+                return;
+        }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public rc3(ip4 ip4Var) {
+        this.a = (byte) 0;
+        this.b = ip4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

@@ -1,132 +1,64 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
-public final class o66 extends pg0 {
-    @Override
-    public final m66 h(nl1 nl1Var) {
-        return new m66(nl1Var, false, null);
+public final class o66 implements gj, ed, lpa {
+    public final byte a;
+    public final y66 b;
+
+    public o66(y66 y66Var, byte b) {
+        this.a = b;
+        this.b = y66Var;
     }
 
     @Override
-    public final void k(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o66.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                m66 m66Var = (m66) arrayList3.get(i3);
-                boolean z2 = m66Var.n;
-                float[] fArr = m66Var.l;
-                Paint paint = m66Var.b;
-                float f4 = 0.0f;
-                if (!z2 && m66Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                } else {
-                    m66Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = m66Var.a.a;
-                    m66Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = pg0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            ol1 ol1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = ol1Var.b[i4] * this.D0;
-                            if (pg0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = (float) ol1Var.e;
-                                f2 = (float) ol1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = m66Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    m66Var.j = i5;
-                    if (m66Var.n || m66Var.o != f9) {
-                        paint.setAlpha((int) (m66Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, m66Var.j, paint);
-                        } else {
-                            canvas.drawPath(m66Var.e, paint);
-                        }
-                    }
+    public final void l(int i) {
+        byte b = this.a;
+        y66 y66Var = this.b;
+        switch (b) {
+            case 2:
+                ArrayList arrayList = y66Var.P;
+                if (i < arrayList.size()) {
+                    y66Var.x.setText(sc6.s(y66Var.getConnectionsManager().getCurrentTime() + ((Integer) arrayList.get(i)).intValue(), false));
+                    return;
                 }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
-            }
+                y66Var.x.setText("");
+                return;
+            default:
+                y66Var.G.clearFocus();
+                y66Var.O = true;
+                ArrayList arrayList2 = y66Var.R;
+                int size = arrayList2.size();
+                t66 t66Var = y66Var.G;
+                if (i < size) {
+                    t66Var.setText(((Integer) arrayList2.get(i)).toString());
+                } else {
+                    t66Var.setText("");
+                }
+                y66Var.O = false;
+                return;
         }
     }
 
     @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public final void n() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        y66 y66Var = this.b;
+        y66Var.T.a(y66Var.e);
+        y66Var.finishFragment();
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        this.b.Y(i);
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

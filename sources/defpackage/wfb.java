@@ -1,3 +1,3 @@
 package defpackage;
-public final class wfb extends n63 {
+public abstract class wfb extends vfb {
 }

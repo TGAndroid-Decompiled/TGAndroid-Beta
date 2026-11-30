@@ -1,81 +1,68 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.math.BigDecimal;
-public final class y42 implements InputFilter {
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class y42 implements yt2 {
     public final byte a;
-    public final Object b;
 
-    public y42(Object obj, byte b) {
+    public y42(byte b) {
         this.a = b;
-        this.b = obj;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void accept(Object obj) {
+        boolean z;
+        boolean z2;
+        long j;
+        boolean z3 = true;
+        switch (this.a) {
             case 0:
-                return ((i52) obj).V(charSequence, i, i2, spanned, i3, i4);
-            case 1:
-                vi9 vi9Var = (vi9) obj;
-                if (!vi9Var.n2 || vi9Var.j2) {
-                    return null;
-                }
-                ui9 ui9Var = vi9Var.f2;
-                if (ui9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                    ui9Var.K(charSequence.subSequence(i, i2));
-                }
-                return spanned.subSequence(i3, i4);
-            case 2:
-                s7b s7bVar = (s7b) obj;
-                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(s7bVar.getText()) || i3 == 0) {
-                        return "";
-                    }
-                    return charSequence;
-                }
-                return charSequence;
-            default:
-                jxc jxcVar = (jxc) obj;
-                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
-                int i5 = 9;
-                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (jxcVar.l0) {
-                    BigDecimal j0 = jxcVar.j0();
-                    valueOf = valueOf.multiply(j0);
-                    i5 = jxc.i0(j0);
-                }
-                int max = Math.max(str.indexOf(46), str.indexOf(44));
-                if (max >= 0 && (str.length() - max) - 1 > i5) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (jxc.u0(str).compareTo(valueOf) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < str.length(); i6++) {
-                    char charAt = str.charAt(i6);
-                    if (charAt == '.' || charAt == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
+                View view = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.t1;
+                if (view instanceof ba8) {
+                    ba8 ba8Var = (ba8) view;
+                    if (ba8Var.getPhotoEntry() != null && ba8Var.getPhotoEntry().M) {
                         z = true;
+                    } else {
+                        z = false;
                     }
+                    ba8Var.c(z, Float.valueOf(250.0f));
+                    if (ba8Var.getPhotoEntry() != null && ba8Var.getPhotoEntry().c()) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    ba8Var.setHighQuality(z2);
+                    if (ba8Var.getPhotoEntry() != null) {
+                        j = ba8Var.getPhotoEntry().N;
+                    } else {
+                        j = 0;
+                    }
+                    if (ChatAttachAlertPhotoLayout.v1.size() <= 1) {
+                        z3 = false;
+                    }
+                    ba8Var.f(j, z3);
+                    return;
                 }
-                if (i3 == 0 && (str.startsWith(".") || str.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!str.startsWith("00")) {
-                    return null;
-                } else {
-                    return spanned.subSequence(i3, i4);
+                return;
+            case 1:
+                TLRPC.User user = (TLRPC.User) obj;
+                return;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof yy9) {
+                    ((yy9) view2).a(false, true);
+                    return;
                 }
+                return;
+            default:
+                View view3 = (View) obj;
+                if (view3 instanceof yy9) {
+                    ((yy9) view3).a(false, true);
+                    return;
+                }
+                return;
         }
     }
 }

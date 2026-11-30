@@ -1,32 +1,17 @@
 package defpackage;
-public final class e2e extends z2e {
-    public final int d;
+public final class e2e implements us7 {
+    public static final e2e a = new Object();
 
-    public e2e(int i, byte[] bArr) {
-        super(bArr);
-        z2e.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

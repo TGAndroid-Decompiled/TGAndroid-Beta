@@ -1,15 +1,26 @@
 package defpackage;
-public final class ygc {
-    public final byte a;
-    public final byte b;
 
-    public ygc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class ygc implements Runnable {
+    public final byte a;
+    public final VideoCapturerDevice b;
+
+    public ygc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
     }
 
-    public ygc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                return;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                return;
+        }
     }
 }

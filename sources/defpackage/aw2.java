@@ -1,151 +1,106 @@
 package defpackage;
+public final class aw2 extends pg0 {
+    public final int F;
+    public final long G;
+    public final p31 H;
+    public long I;
+    public volatile boolean J;
+    public boolean K;
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class aw2 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Serializable h;
-    public final Serializable i;
-    public final Object j;
-    public final Object k;
-    public final Object l;
-    public final Cloneable m;
-
-    public aw2(rw2 rw2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
-        this.d = rw2Var;
-        this.e = hashMap;
-        this.j = sparseArray;
-        this.k = zArr;
-        this.f = hashMap2;
-        this.l = tL_contacts_importContacts;
-        this.c = i;
-        this.g = hashMap3;
-        this.b = z;
-        this.h = hashMap4;
-        this.m = arrayList;
-        this.i = hashMap5;
+    public aw2(q73 q73Var, w73 w73Var, ip4 ip4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, p31 p31Var) {
+        super(q73Var, w73Var, ip4Var, i, obj, j, j2, j3, j4, j5);
+        this.F = i2;
+        this.G = j6;
+        this.H = p31Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
+    public final void a() {
         boolean z;
-        switch (this.a) {
-            case 0:
-                rw2 rw2Var = (rw2) this.d;
-                HashMap hashMap = (HashMap) this.e;
-                SparseArray sparseArray = (SparseArray) this.j;
-                boolean[] zArr = (boolean[]) this.k;
-                HashMap hashMap2 = (HashMap) this.f;
-                TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.l;
-                int i2 = this.c;
-                HashMap hashMap3 = (HashMap) this.g;
-                boolean z2 = this.b;
-                HashMap hashMap4 = (HashMap) this.h;
-                ArrayList arrayList = (ArrayList) this.m;
-                HashMap hashMap5 = (HashMap) this.i;
-                boolean z3 = true;
-                rw2Var.n0++;
-                if (tL_error == null) {
-                    if (f21.a) {
-                        fd4.b("contacts imported");
-                    }
-                    TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
-                    if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
-                        int i3 = 0;
-                        while (i3 < tL_contacts_importedContacts.retry_contacts.size()) {
-                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i3).longValue()));
-                            i3++;
-                            z3 = z3;
-                        }
-                        z = z3;
-                        i = 0;
-                        zArr[0] = z;
-                        if (f21.a) {
-                            fd4.b("result has retry contacts");
-                        }
-                    } else {
-                        z = true;
-                        i = 0;
-                    }
-                    for (int i4 = i; i4 < tL_contacts_importedContacts.popular_invites.size(); i4++) {
-                        TLRPC.TL_popularContact tL_popularContact = tL_contacts_importedContacts.popular_invites.get(i4);
-                        ow2 ow2Var = (ow2) hashMap2.get(sparseArray.get((int) tL_popularContact.client_id));
-                        if (ow2Var != null) {
-                            ow2Var.l = tL_popularContact.importers;
-                        }
-                    }
-                    boolean z4 = z;
-                    rw2Var.getMessagesStorage().n1(tL_contacts_importedContacts.users, null, z4, z4);
-                    ArrayList arrayList2 = new ArrayList();
-                    int i5 = i;
-                    while (i5 < tL_contacts_importedContacts.imported.size()) {
-                        TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
-                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i5).user_id;
-                        arrayList2.add(tL_contact);
-                        i5++;
-                        rw2Var = rw2Var;
-                    }
-                    hm.c3(new gw2(rw2Var, tL_contacts_importedContacts.users, 2, arrayList2, (byte) 0));
+        boolean z2;
+        hv9[] hv9VarArr;
+        long j;
+        th2 th2Var = this.y;
+        th2Var.getClass();
+        if (this.I == 0) {
+            long j2 = this.G;
+            for (hv9 hv9Var : (hv9[]) th2Var.c) {
+                if (hv9Var.I != j2) {
+                    hv9Var.I = j2;
+                    hv9Var.C = true;
+                }
+            }
+            p31 p31Var = this.H;
+            long j3 = this.w;
+            long j4 = -9223372036854775807L;
+            if (j3 == -9223372036854775807L) {
+                j = -9223372036854775807L;
+            } else {
+                j = j3 - this.G;
+            }
+            long j5 = this.x;
+            if (j5 != -9223372036854775807L) {
+                j4 = j5 - this.G;
+            }
+            p31Var.b(th2Var, j, j4);
+        }
+        try {
+            w73 b = this.b.b(this.I);
+            p4b p4bVar = this.r;
+            lb3 lb3Var = new lb3(p4bVar, b.e, p4bVar.open(b));
+            while (!this.J) {
+                int b2 = this.H.a.b(lb3Var, p31.s);
+                if (b2 != 1) {
+                    z = true;
                 } else {
-                    int i6 = 0;
-                    int i7 = 0;
-                    while (i7 < tL_contacts_importContacts.contacts.size()) {
-                        hashMap.remove(sparseArray.get((int) tL_contacts_importContacts.contacts.get(i7).client_id));
-                        i7++;
-                        i6 = i6;
-                    }
-                    i = i6;
-                    zArr[i] = true;
-                    if (f21.a) {
-                        mk9.s(tL_error.text, new StringBuilder("import contacts error "));
-                    }
+                    z = false;
                 }
-                if (rw2Var.n0 == i2) {
-                    if (!hashMap.isEmpty()) {
-                        boolean z5 = i;
-                        rw2Var.getMessagesStorage().a1(hashMap, z5, z5);
-                    }
-                    Utilities.d.c(new ms6(rw2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
-                    return;
+                yye.p(z);
+                if (b2 == 0) {
+                    z2 = true;
+                    continue;
+                } else {
+                    z2 = false;
+                    continue;
                 }
-                return;
-            default:
-                int i8 = this.c;
-                Bundle bundle = (Bundle) this.m;
-                String str = LaunchActivity.C1;
-                hm.c3(new g26((LaunchActivity) this.d, (hi5) this.e, tLObject, this.b, (Long) this.f, (l11) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
-                return;
+                if (!z2) {
+                    break;
+                }
+            }
+            ip4 ip4Var = this.d;
+            String str = ip4Var.s;
+            int i = ip4Var.V;
+            int i2 = ip4Var.W;
+            if (lh7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                o4c V = th2Var.V(4);
+                int i3 = i * i2;
+                long j6 = (this.n - this.h) / i3;
+                for (int i4 = 1; i4 < i3; i4++) {
+                    V.e(0, new b08());
+                    V.a(i4 * j6, 0, 0, 0, null);
+                }
+            }
+            this.I = lb3Var.d - this.b.e;
+            ije.a(this.r);
+            this.K = !this.J;
+        } catch (Throwable th) {
+            ije.a(this.r);
+            throw th;
         }
     }
 
-    public aw2(LaunchActivity launchActivity, hi5 hi5Var, boolean z, Long l, l11 l11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.d = launchActivity;
-        this.e = hi5Var;
-        this.b = z;
-        this.f = l;
-        this.g = l11Var;
-        this.h = l2;
-        this.i = num;
-        this.j = num2;
-        this.k = bArr;
-        this.l = eVar;
-        this.c = i;
-        this.m = bundle;
+    @Override
+    public final long b() {
+        return this.s + this.F;
+    }
+
+    @Override
+    public final void c() {
+        this.J = true;
+    }
+
+    @Override
+    public final boolean d() {
+        return this.K;
     }
 }

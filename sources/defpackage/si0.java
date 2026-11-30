@@ -1,38 +1,32 @@
 package defpackage;
-public final class si0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
+public final class si0 implements Runnable {
+    public final byte a;
+    public final bj0 b;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+    public si0(bj0 bj0Var, byte b) {
+        this.a = b;
+        this.b = bj0Var;
     }
 
-    public si0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
-    }
-
-    public final byte a() {
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(this.c - 1);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bj0 bj0Var = this.b;
+        switch (b) {
+            case 0:
+                mj0 mj0Var = bj0Var.m0;
+                ovd ovdVar = mj0Var.c;
+                ovd ovdVar2 = ovdVar;
+                if (ovdVar == null) {
+                    ?? obj = new Object();
+                    mj0Var.c = obj;
+                    ovdVar2 = obj;
+                }
+                ovdVar2.b();
+                return;
+            default:
+                bj0Var.m0.u = false;
+                return;
         }
-        this.c = i - 1;
-        char c = this.d;
-        if (c < 1792) {
-            return e[c];
-        }
-        return Character.getDirectionality(c);
     }
 }

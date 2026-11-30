@@ -1,28 +1,63 @@
 package defpackage;
-public final class zq3 extends ol1 {
-    public float[] l;
 
-    @Override
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((nl1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
-            }
-        }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((nl1) this.d.get(i2)).e;
-            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
-            float[] fArr = this.l;
-            if (i3 == 0) {
-                fArr[i2] = 1.0f;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
+public abstract class zq3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
+
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else if (i6 > i2) {
+                i3 = i5 - 1;
             } else {
-                fArr[i2] = (float) (j / j3);
+                return i5;
             }
         }
+        return ~i4;
+    }
+
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            int i5 = (jArr[i4] > j ? 1 : (jArr[i4] == j ? 0 : -1));
+            if (i5 < 0) {
+                i3 = i4 + 1;
+            } else if (i5 > 0) {
+                i2 = i4 - 1;
+            } else {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public static synchronized long c() {
+        synchronized (zq3.class) {
+            if (b != 0 && SystemClock.elapsedRealtime() - b <= 60000) {
+                return (long) a;
+            }
+            return ua3.d(a.b).b();
+        }
+    }
+
+    public static boolean d() {
+        if (c() >= 3000000) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,94 +1,40 @@
 package defpackage;
+public final class jy8 implements y07 {
+    public final o73 a;
+    public final t08 b;
+    public final vy6 c;
+    public final w9f d;
+    public final int e;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
-public final class jy8 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
-
-    public jy8(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(hm.o());
-        setOutlineProvider(null);
-        w5f.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int L = hm.L(60.0f);
-        setMinWidth(L);
-        setMinimumWidth(L);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(2.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.d = f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
+    public jy8(o73 o73Var, mb3 mb3Var) {
+        t08 t08Var = new t08(mb3Var, (byte) 22);
+        vy6 vy6Var = new vy6();
+        w9f w9fVar = new w9f((byte) 17);
+        this.a = o73Var;
+        this.b = t08Var;
+        this.c = vy6Var;
+        this.d = w9fVar;
+        this.e = 1048576;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.c && this.d == 0.0f) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth() - hm.L(11.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, hm.L(3.0f), hm.L(8.0f) + measuredWidth, hm.L(11.0f));
-        int min = Math.min(255, (int) (this.d * 255.0f));
-        Paint paint = this.b;
-        paint.setAlpha(min);
-        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-            long j = currentTimeMillis - this.e;
-            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
-            this.f = i - ((i / 360) * 360);
-            boolean z = this.c;
-            float f = this.d;
-            if (z) {
-                if (f < 1.0f) {
-                    float f2 = (((float) j) / 200.0f) + f;
-                    this.d = f2;
-                    if (f2 > 1.0f) {
-                        this.d = 1.0f;
-                    }
-                }
-            } else if (f > 0.0f) {
-                float f3 = f - (((float) j) / 200.0f);
-                this.d = f3;
-                if (f3 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
-        }
-        this.e = currentTimeMillis;
-        postInvalidateOnAnimation();
+    public final ky8 d(ju6 ju6Var) {
+        ju6Var.b.getClass();
+        return new ky8(ju6Var, this.a, this.b, this.c.G(ju6Var), this.d, this.e, null);
     }
 
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+    @Override
+    public final y07 a() {
+        return this;
+    }
+
+    @Override
+    public final y07 b() {
+        return this;
+    }
+
+    @Override
+    public final y07 c(rlf rlfVar) {
+        return this;
     }
 }

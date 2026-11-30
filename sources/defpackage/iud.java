@@ -1,39 +1,17 @@
 package defpackage;
+public final class iud implements us7 {
+    public static final iud a = new Object();
 
-import java.io.Serializable;
-public final class iud extends ktd implements Serializable {
-    public final ktd a;
-
-    public iud(ktd ktdVar) {
-        this.a = ktdVar;
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
     @Override
-    public final ktd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        if (obj instanceof iud) {
-            return this.a.equals(((iud) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

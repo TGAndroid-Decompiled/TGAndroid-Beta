@@ -1,29 +1,32 @@
 package defpackage;
 
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
 public final class noc implements Runnable {
     public final byte a;
     public final VoIPService b;
-    public final TLRPC.GroupCallParticipant c;
+    public final HashSet c;
+    public final String d;
 
-    public noc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+    public noc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = groupCallParticipant;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        String str = this.d;
+        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
                 return;
         }
     }

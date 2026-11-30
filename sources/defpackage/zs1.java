@@ -1,85 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 import org.telegram.ui.ActionBar.e;
-public final class zs1 extends iz9 {
-    public final zv1 J;
+import org.telegram.ui.Components.UndoView;
+public final class zs1 extends yy4 {
+    public final cv1 m1;
 
-    public zs1(zv1 zv1Var, Context context, zv1 zv1Var2, int i, long j, wqb wqbVar) {
-        super(context, zv1Var2, i, j, wqbVar);
-        this.J = zv1Var;
+    public zs1(cv1 cv1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.m1 = cv1Var;
     }
 
     @Override
-    public final void b(boolean z) {
-        zv1 zv1Var = this.J;
-        zv1Var.F5();
-        zv1Var.D5();
-        gt1 gt1Var = zv1Var.Nb;
-        if (gt1Var != null) {
-            gt1Var.setTranslationY(zv1Var.U9 + getCurrentHeight());
+    public final void E0() {
+        cv1 cv1Var = this.m1;
+        cv1Var.h6();
+        UndoView undoView = cv1Var.N3;
+        if (undoView == null) {
+            return;
         }
-        if (z) {
-            zv1Var.ba = true;
-            zv1Var.Sc();
-        }
+        undoView.j(75, 0L, null);
+        cv1Var.getMessagesController().v4(cv1Var.l6, "CONVERT_GIGAGROUP");
     }
 
     @Override
-    public final boolean f(l79 l79Var) {
-        boolean z;
-        int i;
-        boolean z2;
-        zv1 zv1Var = this.J;
-        zv1Var.F3 = l79Var;
-        if (l79Var != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        zv1Var.G3 = z;
-        if (l79Var == null) {
-            iu6 mediaDataController = zv1Var.getMediaDataController();
-            mediaDataController.Z0.clear();
-            mediaDataController.a1.clear();
-            mediaDataController.b1.clear();
-            zv1Var.Jb(false);
-            zv1Var.od(0, 0, -1);
-        }
-        zv1Var.rd();
-        zv1Var.ed();
-        zv1Var.I3 = zv1Var.k0.getSearchField().getText().toString();
-        iu6 mediaDataController2 = zv1Var.getMediaDataController();
-        String str = zv1Var.I3;
-        long j = zv1Var.l6;
-        long j2 = zv1Var.d7;
-        i = ((e) zv1Var).classGuid;
-        long j3 = zv1Var.s4;
-        TLRPC.User user = zv1Var.D3;
-        TLRPC.Chat chat = zv1Var.E3;
-        if (TextUtils.isEmpty(zv1Var.I3) && zv1Var.F3 == null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        mediaDataController2.a2(str, j, j2, i, 0, j3, false, user, chat, z2, zv1Var.F3);
-        hm.t1(zv1Var.k0.getSearchField());
-        return true;
-    }
-
-    @Override
-    public final void h(boolean z) {
-        boolean z2;
-        super.h(z);
-        zv1 zv1Var = this.J;
-        r7 r7Var = zv1Var.k0;
-        if (r7Var != null && r7Var.w() && a() && zv1Var.J3 == null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        g(z2);
+    public final void F0() {
+        cv1 cv1Var = this.m1;
+        cv1Var.getMessagesController().Q(cv1Var.getParentActivity(), cv1Var.e, cv1Var, new td1(this, (byte) 10));
     }
 }

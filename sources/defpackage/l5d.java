@@ -1,43 +1,58 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class l5d extends k5d {
-    public gs5 n;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class l5d extends b6f {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public l5d(t5d t5dVar, WindowInsets windowInsets) {
-        super(t5dVar, windowInsets);
-        this.n = null;
+    public l5d(Window window, gh9 gh9Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public t5d b() {
-        return t5d.h(null, this.c.consumeStableInsets());
+    public final void a() {
+        this.a.hide(519);
     }
 
     @Override
-    public t5d c() {
-        return t5d.h(null, this.c.consumeSystemWindowInsets());
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
     @Override
-    public final gs5 i() {
-        gs5 gs5Var = this.n;
-        if (gs5Var == null) {
-            WindowInsets windowInsets = this.c;
-            gs5 b = gs5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
+    public final void c(boolean z) {
+        if (z) {
+            f(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
         }
-        return gs5Var;
+        g(8192);
+        this.a.setSystemBarsAppearance(0, 8);
     }
 
     @Override
-    public boolean n() {
-        return this.c.isConsumed();
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(4096);
     }
 
     @Override
-    public void s(gs5 gs5Var) {
-        this.n = gs5Var;
+    public final void e() {
+        this.a.show(519);
+    }
+
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

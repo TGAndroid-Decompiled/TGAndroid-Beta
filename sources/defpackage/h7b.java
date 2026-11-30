@@ -1,238 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class h7b extends FrameLayout {
-    public int a;
-    public final RectF b;
-    public boolean c;
-    public Boolean d;
-    public final p7b e;
+public final class h7b implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ep b;
+    public final int c;
 
-    public h7b(p7b p7bVar, Context context) {
-        super(context);
-        this.e = p7bVar;
-        this.b = new RectF();
+    public h7b(ep epVar, int i, byte b) {
+        this.a = b;
+        this.b = epVar;
+        this.c = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        Paint paint;
-        boolean z;
-        boolean z2;
-        int min;
-        p7b p7bVar = this.e;
-        int L = hm.L(6.0f) + (p7bVar.Y1 - p7bVar.t0);
-        int L2 = (p7bVar.Y1 - p7bVar.t0) - hm.L(13.0f);
-        int i2 = hm.m;
-        int i3 = L2 + i2;
-        int i4 = L + i2;
-        boolean z3 = true;
-        if (this.c) {
-            int i5 = p7bVar.t0;
-            int i6 = i2 << 1;
-            if (i3 + i5 < i6) {
-                i3 -= Math.min(i2, (i6 - i3) - i5);
-                f = 1.0f - Math.min(1.0f, (min << 1) / hm.m);
-            } else {
-                f = 1.0f;
-            }
-            int i7 = p7bVar.t0;
-            int i8 = i3 + i7;
-            int i9 = hm.m;
-            if (i8 < i9) {
-                i = Math.min(i9, (i9 - i3) - i7);
-            } else {
-                i = 0;
-            }
-        } else {
-            i = 0;
-            f = 1.0f;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        ep epVar = this.b;
+        switch (b) {
+            case 0:
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                ((ArrayList) epVar.d).set(i, f);
+                return;
+            case 1:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                f2.getClass();
+                ((ArrayList) epVar.e).set(i, f2);
+                return;
+            case 2:
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                ((ArrayList) epVar.f).set(i, f3);
+                return;
+            case 3:
+                Float f4 = (Float) valueAnimator.getAnimatedValue();
+                f4.getClass();
+                ((ArrayList) epVar.d).set(i, f4);
+                return;
+            case 4:
+                Float f5 = (Float) valueAnimator.getAnimatedValue();
+                f5.getClass();
+                ((ArrayList) epVar.e).set(i, f5);
+                return;
+            default:
+                Float f6 = (Float) valueAnimator.getAnimatedValue();
+                f6.getClass();
+                ((ArrayList) epVar.f).set(i, f6);
+                return;
         }
-        p7bVar.s0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
-        p7bVar.s0.draw(canvas);
-        int i10 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        RectF rectF = this.b;
-        if (i10 != 0) {
-            brb.s0.setColor(brb.v0(brb.h5, p7bVar.J0));
-            rectF.set(p7bVar.u0, p7bVar.t0 + i3, getMeasuredWidth() - p7bVar.u0, hm.L(24.0f) + p7bVar.t0 + i3);
-            canvas.drawRoundRect(rectF, hm.L(12.0f) * f, hm.L(12.0f) * f, brb.s0);
-        }
-        int L3 = hm.L(36.0f);
-        rectF.set((getMeasuredWidth() - L3) / 2, i4, (getMeasuredWidth() + L3) / 2, hm.L(4.0f) + i4);
-        brb.s0.setColor(brb.v0(brb.zj, p7bVar.J0));
-        brb.s0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - hm.m) / hm.L(16.0f))) * paint.getAlpha()));
-        canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), brb.s0);
-        if (i > hm.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (hm.B(brb.v0(brb.h5, p7bVar.J0)) > 0.721f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (hm.B(brb.v(brb.v0(brb.s8, p7bVar.J0), 855638016)) <= 0.721f) {
-                z3 = false;
-            }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            hm.n3(p7bVar.getWindow(), z2);
-        }
-        if (i > 0) {
-            brb.s0.setColor(brb.v0(brb.h5, p7bVar.J0));
-            canvas.drawRect(p7bVar.u0, hm.m - i, getMeasuredWidth() - p7bVar.u0, hm.m, brb.s0);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            p7b p7bVar = this.e;
-            if (p7bVar.Y1 != 0 && motionEvent.getY() < p7bVar.Y1) {
-                p7bVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.a;
-        int i6 = i3 - i;
-        p7b p7bVar = this.e;
-        if (i5 != i6) {
-            this.a = i6;
-            l7b l7bVar = p7bVar.n1;
-            if (l7bVar != null && p7bVar.Q1 != null) {
-                l7bVar.f();
-            }
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        p7bVar.V0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        int i3;
-        int max;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        int size = View.MeasureSpec.getSize(i2);
-        p7b p7bVar = this.e;
-        ArrayList arrayList = p7bVar.R1;
-        boolean z = true;
-        p7bVar.a2 = true;
-        int i7 = p7bVar.u0;
-        setPadding(i7, hm.m, i7, 0);
-        p7bVar.a2 = false;
-        if (p7bVar.L0()) {
-            int measuredWidth = p7bVar.m1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = hm.q.x;
-            }
-            l7b l7bVar = p7bVar.n1;
-            if (hm.O1()) {
-                f = 60.0f;
-            } else {
-                f = 45.0f;
-            }
-            l7bVar.d = Math.max(1, measuredWidth / hm.L(f));
-            int size2 = (View.MeasureSpec.getSize(i) - hm.L(36.0f)) / p7bVar.n1.d;
-            p7bVar.I1 = size2;
-            p7bVar.J1 = size2;
-        } else {
-            p7bVar.n1.d = 5;
-            p7bVar.I1 = (View.MeasureSpec.getSize(i) - hm.L(36.0f)) / p7bVar.n1.d;
-            p7bVar.J1 = hm.L(82.0f);
-        }
-        float f2 = p7bVar.n1.d;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) p7bVar.m1.getLayoutParams();
-        int i8 = 3;
-        if (arrayList != null) {
-            i5 = (Math.max(3, (int) Math.ceil(arrayList.size() / f2)) * p7bVar.J1) + hm.L(48.0f) + marginLayoutParams.bottomMargin + p7bVar.t0 + hm.m;
-        } else {
-            if (p7bVar.Q1 != null) {
-                i4 = (p7bVar.n1.n * p7bVar.J1) + (p7bVar.Q1.size() * hm.L(60.0f)) + hm.L(8.0f) + marginLayoutParams.bottomMargin + p7bVar.t0;
-                max = hm.L(24.0f);
-            } else {
-                int L = hm.L(48.0f) + marginLayoutParams.bottomMargin;
-                if (p7bVar.L0()) {
-                    i8 = 2;
-                }
-                if (p7bVar.M1 != null) {
-                    i3 = (int) Math.ceil(tL_messages_stickerSet.documents.size() / f2);
-                } else {
-                    i3 = 0;
-                }
-                max = (Math.max(i8, i3) * p7bVar.J1) + L + p7bVar.t0;
-                i4 = hm.m;
-            }
-            i5 = i4 + max;
-        }
-        if (p7bVar.L0()) {
-            i5 = (int) ((p7bVar.J1 * 0.15f) + i5);
-        }
-        float f3 = size / 5.0f;
-        if (i5 < f3 * 3.2d) {
-            i6 = 0;
-        } else {
-            i6 = (int) (f3 * 2.0f);
-        }
-        if (i6 != 0 && i5 < size) {
-            i6 -= size - i5;
-        }
-        if (i6 == 0) {
-            i6 = p7bVar.t0;
-        }
-        if (p7bVar.Q1 != null) {
-            i6 += hm.L(8.0f);
-        }
-        if (p7bVar.m1.getPaddingTop() != i6) {
-            p7bVar.a2 = true;
-            p7bVar.m1.setPadding(hm.L(10.0f), i6, hm.L(10.0f), hm.L(8.0f));
-            p7bVar.E1.setPadding(0, i6, 0, 0);
-            p7bVar.a2 = false;
-        }
-        if (i5 < size) {
-            z = false;
-        }
-        this.c = z;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i5, size), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.J && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.e.a2) {
-            return;
-        }
-        super.requestLayout();
     }
 }

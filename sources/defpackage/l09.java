@@ -1,72 +1,69 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class l09 extends c4 {
-    public static final Parcelable.Creator<l09> CREATOR;
-    public final p09 a;
-    public final qie b;
-    public final ArrayList c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class l09 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    static {
-        mqd.y(2, opd.a, opd.b);
-        CREATOR = new vcd((byte) 27);
+    public l09() {
+        a();
     }
 
-    public l09(String str, byte[] bArr, ArrayList arrayList) {
-        qie qieVar = qie.c;
-        qie o = qie.o(bArr.length, bArr);
-        hze.h(str);
-        try {
-            this.a = p09.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (o09 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l09) {
-            l09 l09Var = (l09) obj;
-            ArrayList arrayList = l09Var.c;
-            if (this.a.equals(l09Var.a) && fye.a(this.b, l09Var.b)) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 == null) {
-                    if (arrayList == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = awd.b(this.b.p());
-        return b10.k(yqb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    public final void a() {
+        int M = gl.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, gl.O(4.98f));
+        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(f, gl.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.O(1.0f));
+        this.c = gl.p;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        this.a.getClass();
-        m1f.l(parcel, 2, "public-key");
-        m1f.c(parcel, 3, this.b.p());
-        m1f.p(parcel, 4, this.c);
-        m1f.s(parcel, r);
+    public final void draw(Canvas canvas) {
+        if (this.c != gl.p) {
+            a();
+        }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

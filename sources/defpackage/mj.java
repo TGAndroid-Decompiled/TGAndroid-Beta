@@ -1,7 +1,10 @@
 package defpackage;
-public final class mj extends ns7 {
-    @Override
-    public final CharSequence d(int i) {
-        return nd6.G(i, "Minutes", new Object[0]);
+public final class mj {
+    public final byte[] a;
+    public final int b;
+
+    public mj(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

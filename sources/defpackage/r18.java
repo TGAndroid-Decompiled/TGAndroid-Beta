@@ -1,50 +1,100 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PasskeysActivity;
-public final class r18 implements kfc {
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class r18 implements View.OnClickListener {
     public final byte a;
-    public final PasskeysActivity b;
+    public final z28 b;
 
-    public r18(PasskeysActivity passkeysActivity, byte b) {
+    public r18(z28 z28Var, byte b) {
         this.a = b;
-        this.b = passkeysActivity;
+        this.b = z28Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
+        z28 z28Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ncc nccVar = (ncc) obj2;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = nd6.M0(2131747324, null);
-                ebc ebcVar = new ebc(2);
-                ebcVar.m = M0;
-                ebcVar.k = 2131624114;
-                arrayList.add(ebcVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    b97 b97Var = new b97(passkeysActivity, (byte) 8);
-                    int i2 = s18.b;
-                    ebc K = ebc.K(s18.class);
-                    K.H = (TL_account.Passkey) arrayList2.get(i);
-                    K.E = b97Var;
-                    arrayList.add(K);
+                z28Var.T0 = (byte) 2;
+                z28Var.F1();
+                return;
+            case 1:
+                z28Var.V0();
+                return;
+            case 2:
+                z28Var.T0 = (byte) 3;
+                z28Var.F1();
+                return;
+            case 3:
+                z28Var.T0 = (byte) 1;
+                z28Var.F1();
+                return;
+            case 4:
+                z28Var.T0 = (byte) 4;
+                z28Var.F1();
+                return;
+            case 5:
+                if (z28Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
+                    z28Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
+                    return;
                 }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().m4.F.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    ebc c = ebc.c(-1, 2131231850, nd6.M0(2131747345, null));
-                    c.r = true;
-                    arrayList.add(c);
+                na1 na1Var = new na1(0);
+                na1Var.O = new hk4(z28Var, (byte) 23);
+                z28Var.presentFragment(na1Var);
+                return;
+            case 6:
+                z28Var.f = true;
+                z28Var.M.callOnClick();
+                z28Var.f = false;
+                return;
+            case 7:
+                z28Var.T0 = (byte) 0;
+                z28Var.F1();
+                return;
+            case 8:
+                z28Var.T0 = (byte) 4;
+                z28Var.F1();
+                return;
+            case 9:
+                z28Var.V0();
+                return;
+            case 10:
+                z28Var.s1();
+                return;
+            case 11:
+                z28Var.r1();
+                return;
+            case 12:
+                z28Var.E1();
+                return;
+            case 13:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(z28Var.getParentActivity());
+                String M0 = sc6.M0(2131743877, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = sc6.M0(2131743878, null);
+                alertDialog$Builder.j(sc6.M0(2131751555, null), new t18(z28Var, (byte) 5));
+                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                z28Var.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    nrb.X(textView, pqb.q7, null);
+                    return;
                 }
-                arrayList.add(ebc.C(hm.D2(hm.N2(nd6.M0(2131747330, null), -1, 0, new c97(passkeysActivity, (byte) 24), null), true)));
+                return;
+            case 14:
+                z28Var.E1();
+                return;
+            case 15:
+                z28Var.u1();
                 return;
             default:
-                passkeysActivity.b0((TL_account.Passkey) obj, (String) obj2);
+                z28Var.f = true;
+                z28Var.M.callOnClick();
+                z28Var.f = false;
                 return;
         }
     }

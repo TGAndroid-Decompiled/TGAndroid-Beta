@@ -1,13 +1,50 @@
 package defpackage;
 
-import android.view.View;
-public final class ua5 extends nd5 {
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.TLRPC;
+public abstract class ua5 extends r99 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
+        }
+        this.c.add(0, groupCallMessage);
+        i(0);
+    }
+
+    @Override
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list != null && !list.isEmpty()) {
+            int size = this.c.size() - 1;
+            this.c.remove(size);
+            s(size);
+        }
+    }
+
+    @Override
+    public final void t(na9 na9Var, int i) {
+        sa5 sa5Var = (sa5) na9Var;
+        List list = this.c;
+        if (list != null && list.size() > i) {
+            ((ta5) sa5Var.a).set((GroupCallMessage) this.c.get(i));
         }
     }
 }

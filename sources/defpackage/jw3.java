@@ -1,88 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
-public final class jw3 extends WebView {
-    public final byte a;
-    public final Context b;
-    public final KeyEvent.Callback c;
+public final class jw3 extends c66 {
+    public final byte q;
+    public final Object r;
 
-    public jw3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public jw3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((mw3) obj).j3 = true;
+                return;
             case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                xe8 xe8Var = (xe8) this.c;
-                if (parent != xe8Var && xe8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    xe8Var.j(canvas, getWidth(), getHeight());
-                    return;
-                }
+                ((x24) obj).g0 = true;
                 return;
+            case 2:
+            case 3:
             default:
-                super.draw(canvas);
+                return;
+            case 4:
+                ((y3a) obj).y1 = true;
                 return;
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
             case 0:
-                hm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
+                ((mw3) obj).j3 = false;
+                return;
+            case 1:
+                ((x24) obj).g0 = false;
+                return;
+            case 2:
+                ((y04) obj).Q.g0 = false;
+                return;
+            case 3:
+                ((m2a) obj).R.y1 = false;
+                return;
+            case 4:
+                ((y3a) obj).y1 = false;
                 return;
             default:
-                hm.u(this.b, true);
-                super.onAttachedToWindow();
+                ((m2a) obj).R.y1 = false;
                 return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                hm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                hm.u(this.b, false);
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    nw3 nw3Var = (nw3) this.c;
-                    if (action == 1) {
-                        nw3Var.E0 = false;
-                    } else {
-                        nw3Var.E0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
         }
     }
 }

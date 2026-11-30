@@ -1,17 +1,20 @@
 package defpackage;
-public final class xqd implements et7 {
-    public static final xqd a = new Object();
+public final class xqd implements Runnable {
+    public final gwd a;
+    public final mud b;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
+    public xqd(gwd gwdVar, mud mudVar) {
+        this.a = gwdVar;
+        this.b = mudVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            mud mudVar = this.b;
+            if (ord.h.f(this.a, this, gwd.h(mudVar))) {
+                gwd.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

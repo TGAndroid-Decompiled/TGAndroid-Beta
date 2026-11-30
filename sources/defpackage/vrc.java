@@ -1,25 +1,39 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class vrc implements xo {
-    public final byte a;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
+public final class vrc implements ed, efc, ffc {
+    public final otc a;
 
-    public vrc(d10 d10Var) {
-        this.a = d10Var.a;
+    public vrc(otc otcVar) {
+        this.a = otcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof vrc) && fye.a(Integer.valueOf(this.a), Integer.valueOf(((vrc) obj).a)) && fye.a(1, 1) && fye.a(null, null)) {
-            Boolean bool = Boolean.TRUE;
-            if (fye.a(bool, bool)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.a0(tacVar, view));
+    }
+
+    @Override
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.Z((tac) obj, (View) obj2);
+    }
+
+    @Override
+    public final void w(hd hdVar, int i) {
+        otc otcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            otcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

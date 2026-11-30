@@ -1,15 +1,24 @@
 package defpackage;
-public final class tn5 extends d6 {
+public final class tn5 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final un5 b;
 
-    public tn5(Object obj, byte b) {
+    public tn5(un5 un5Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = un5Var;
     }
 
     @Override
-    public final void b(int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tn5.b(int):void");
+    public final void run() {
+        byte b = this.a;
+        un5 un5Var = this.b;
+        switch (b) {
+            case 0:
+                un5Var.e.P(true);
+                return;
+            default:
+                un5Var.e.P(true);
+                return;
+        }
     }
 }

@@ -1,9 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class bv1 extends s67 {
+import android.app.Activity;
+import org.telegram.ui.Components.NumberTextView;
+public final class bv1 extends qoa {
+    public boolean N0;
+    public final cv1 O0;
+
+    public bv1(cv1 cv1Var, Activity activity) {
+        super(activity);
+        this.O0 = cv1Var;
+        this.N0 = true;
+    }
+
     @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public final void d(int i) {
+        super.d(i);
+        if (this.N0 && getVisibility() == 0) {
+            int M = gl.M(4.0f) + getTextWidth();
+            cv1 cv1Var = this.O0;
+            cv1Var.V2 = M;
+            NumberTextView numberTextView = cv1Var.U2;
+            if (numberTextView != null) {
+                numberTextView.setTranslationX(M);
+            }
+        }
     }
 }

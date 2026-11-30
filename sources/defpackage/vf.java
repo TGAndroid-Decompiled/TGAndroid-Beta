@@ -1,27 +1,43 @@
 package defpackage;
-public final class vf implements Runnable {
-    public final byte a;
-    public final fh7 b;
 
-    public vf(fh7 fh7Var, byte b) {
-        this.a = b;
-        this.b = fh7Var;
+import android.content.DialogInterface;
+public final class vf implements DialogInterface.OnDismissListener {
+    public final byte a = 0;
+    public final boolean[] b;
+    public final Runnable c;
+
+    public vf(Runnable runnable, boolean[] zArr) {
+        this.c = runnable;
+        this.b = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        fh7 fh7Var = this.b;
+        Runnable runnable = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                fh7Var.A(false);
-                return;
-            case 1:
-                fh7Var.A(false);
+                if (runnable != null && zArr[0]) {
+                    runnable.run();
+                    return;
+                }
                 return;
             default:
-                fh7Var.A(true);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public vf(boolean[] zArr, Runnable runnable) {
+        this.b = zArr;
+        this.c = runnable;
     }
 }

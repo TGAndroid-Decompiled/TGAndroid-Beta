@@ -1,10 +1,28 @@
 package defpackage;
-public final class a39 {
-    public final String a;
-    public final String b;
 
-    public a39(j5 j5Var) {
-        this.a = j5Var.a;
-        this.b = j5Var.b;
+import android.view.View;
+import java.io.Serializable;
+public final class a39 implements efc, ffc {
+    public final f39 a;
+
+    @Override
+    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (tacVar.a == 16) {
+            Object obj = tacVar.H;
+            if (!(obj instanceof i39) || !((i39) obj).g) {
+                this.a.g0(tacVar, view);
+                z = true;
+            }
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.e0((tac) obj, (View) obj2);
     }
 }

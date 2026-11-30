@@ -1,59 +1,70 @@
 package defpackage;
-public abstract class xy8 extends ua1 implements cz5 {
-    public final boolean a;
 
-    public xy8(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy8.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+public final class xy8 implements v34 {
+    public final byte a;
+    public final HashMap b;
+    public final HashMap c;
+
+    public xy8(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+        }
     }
 
     @Override
-    public final cz5 getReflected() {
-        if (!this.a) {
-            zy5 compute = compute();
-            if (compute != this) {
-                return (cz5) compute;
-            }
-            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
-        }
-        xjc.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-        return null;
-    }
-
-    @Override
-    public final zy5 compute() {
-        if (this.a) {
-            return this;
-        }
-        return super.compute();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof xy8) {
-            xy8 xy8Var = (xy8) obj;
-            if (getOwner().equals(xy8Var.getOwner()) && getName().equals(xy8Var.getName()) && getSignature().equals(xy8Var.getSignature()) && pt5.a(getBoundReceiver(), xy8Var.getBoundReceiver())) {
-                return true;
-            }
-            return false;
-        } else if (!(obj instanceof cz5)) {
-            return false;
-        } else {
-            return obj.equals(compute());
+    public final v34 a(Class cls, us7 us7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                return this;
+            case 2:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                return this;
+            default:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                return this;
         }
     }
 
-    public final int hashCode() {
-        int hashCode = getName().hashCode();
-        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        wy8 wy8Var = new wy8(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        us7 us7Var = (us7) hashMap2.get(obj.getClass());
+        if (us7Var != null) {
+            us7Var.a(obj, wy8Var);
+            return;
+        }
+        Class<?> cls = obj.getClass();
+        throw new RuntimeException("No encoder for " + cls);
     }
 
-    public final String toString() {
-        zy5 compute = compute();
-        if (compute != this) {
-            return compute.toString();
-        }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+    public xy8(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

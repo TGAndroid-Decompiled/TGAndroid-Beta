@@ -1,127 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-public final class d19 {
-    public final AtomicReference a;
-    public final Object b;
-    public final Object c;
-    public Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class d19 extends r99 {
+    public final x19 c;
 
-    public d19(Context context, ddb ddbVar) {
-        this.a = new AtomicReference();
-        this.b = new AtomicBoolean(false);
-        this.h = new a19(this, (byte) 0);
-        this.c = ddbVar;
-        this.e = ye7.t1(aec.t0).N2;
-        Utilities.e.c(new lr8(this, context, (byte) 21));
+    public d19(x19 x19Var) {
+        this.c = x19Var;
     }
 
-    public static void e(String str, JSONObject jSONObject) {
-        String str2 = str + jSONObject.toString();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str2, null);
+    @Override
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override
+    public final int d(int i) {
+        x19 x19Var = this.c;
+        h19 h19Var = (h19) x19Var.n.get(x19Var.f(i));
+        if (h19Var.b != null && i == h19Var.d) {
+            return 0;
         }
+        return 1;
     }
 
-    public final void a(xdb xdbVar) {
-        this.f = xdbVar;
-        if (this.a.get() != null && !((AtomicBoolean) this.b).get()) {
-            Utilities.e.a((a19) this.h);
-            Utilities.e.d((a19) this.h, d());
-        }
-    }
-
-    public final aea b(int i) {
-        aea aeaVar = null;
-        try {
-            if (!um8.c(2, i)) {
-                JSONObject E = ((rk6) this.e).E();
-                if (E != null) {
-                    aea d0 = ((dr8) this.d).d0(E);
-                    e("Loaded cached settings: ", E);
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (!um8.c(3, i) && d0.c < currentTimeMillis) {
-                        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                            Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
-                            return null;
-                        }
-                    } else {
-                        try {
-                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
-                            }
-                            return d0;
-                        } catch (Exception e) {
-                            aeaVar = d0;
-                            e = e;
-                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
-                            return aeaVar;
-                        }
-                    }
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
-                }
+    @Override
+    public final void t(na9 na9Var, int i) {
+        String str;
+        int i2;
+        x19 x19Var = this.c;
+        h19 h19Var = (h19) x19Var.n.get(x19Var.f(i));
+        int i3 = na9Var.f;
+        View view = na9Var.a;
+        int i4 = 1;
+        int i5 = 0;
+        if (i3 == 0) {
+            g19 g19Var = (g19) view;
+            String str2 = h19Var.b;
+            if (x19Var.x || h19Var.a != 2) {
+                i4 = 0;
             }
-            return null;
-        } catch (Exception e2) {
-            e = e2;
-        }
-    }
-
-    public final aea c() {
-        return (aea) this.a.get();
-    }
-
-    public final long d() {
-        if (((b19) this.d) == null) {
-            return 750L;
-        }
-        int o = rha.o();
-        if (o != 1) {
-            if (o != 2) {
-                return 800L;
+            TextView textView = g19Var.b;
+            TextView textView2 = g19Var.a;
+            if (str2 != null) {
+                str = str2.replace('\n', ' ');
+            } else {
+                str = null;
             }
-            return 80L;
-        }
-        return 400L;
-    }
-
-    public final void f(boolean z) {
-        if (((AtomicBoolean) this.b).getAndSet(z) != z) {
-            if (z) {
-                Utilities.e.a((a19) this.h);
-                if (((b19) this.d) != null) {
-                    this.d = null;
-                    hm.c3(new a19(this, (byte) 1));
-                    return;
-                }
+            textView2.setText(str);
+            textView2.setTextColor(g19Var.c.y);
+            if (i4 != 0) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            textView.setVisibility(i2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            int M = gl.M(15.0f);
+            if (i4 != 0) {
+                i5 = gl.M(6.0f) + gl.M(20.0f) + gl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString())));
+            }
+            int i6 = M + i5;
+            if (layoutParams.rightMargin != i6) {
+                layoutParams.rightMargin = i6;
+                textView2.setLayoutParams(layoutParams);
                 return;
             }
-            Utilities.e.a((a19) this.h);
-            Utilities.e.d((a19) this.h, d());
+            return;
         }
+        ArrayList arrayList = h19Var.c;
+        int i7 = i - h19Var.d;
+        if (h19Var.b == null) {
+            i4 = 0;
+        }
+        ((e19) view).set((TLRPC.Document) arrayList.get(i7 - i4));
     }
 
-    public d19(Context context, uea ueaVar, i7f i7fVar, dr8 dr8Var, rk6 rk6Var, ae3 ae3Var, x73 x73Var) {
-        AtomicReference atomicReference = new AtomicReference();
-        this.a = atomicReference;
-        this.h = new AtomicReference(new TaskCompletionSource());
-        this.b = context;
-        this.c = ueaVar;
-        this.d = dr8Var;
-        this.e = rk6Var;
-        this.f = ae3Var;
-        this.g = x73Var;
-        atomicReference.set(odf.z0(i7fVar));
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View e19Var;
+        x19 x19Var = this.c;
+        if (i == 0) {
+            e19Var = new g19(x19Var, viewGroup.getContext());
+            e19Var.setLayoutParams(new z99(-1, gl.M(44.0f)));
+        } else {
+            e19Var = new e19(viewGroup.getContext(), x19Var.a);
+            e19Var.setLayoutParams(new z99(-1, -2));
+        }
+        return new na9(e19Var);
     }
 }

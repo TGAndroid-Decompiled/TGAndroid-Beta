@@ -1,20 +1,17 @@
 package defpackage;
+public final class cqd implements us7 {
+    public static final cqd a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cqd extends c4 {
-    public static final Parcelable.Creator<cqd> CREATOR = new iod((byte) 10);
-    public final int a;
-
-    public cqd(int i) {
-        this.a = i;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

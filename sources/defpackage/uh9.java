@@ -1,70 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class uh9 extends View {
-    public final wm9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final rg7 e;
-    public final xh9 f;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class uh9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public uh9(xh9 xh9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = xh9Var;
-        this.b = i;
-        int i2 = xh9Var.n;
-        int d = b10.d(32.0f, hm.q.x, hm.L(240.0f));
-        wqb wqbVar = xh9Var.r;
-        j89 j89Var = new j89(this, (byte) 7);
-        zn9 zn9Var = new zn9(i2, d, wqbVar);
-        SpannableStringBuilder l = zn9Var.l(pageButton.text, zn9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        wm9 wm9Var = new wm9(zn9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, j89Var);
-        this.a = wm9Var;
-        this.e = new rg7(this, i, (byte) 14);
-        wm9Var.e = wm9Var.i();
-        setContentDescription(ep9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public uh9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        hm.r(this.e);
-        this.a.a.f(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        wm9 wm9Var = this.a;
-        canvas.translate(0.0f, (height - wm9Var.d()) / 2.0f);
-        wm9Var.b(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        wm9 wm9Var = this.a;
-        setMeasuredDimension(wm9Var.e, hm.L(8.0f) + wm9Var.d());
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh9.onTouchEvent(android.view.MotionEvent):boolean");
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
+        }
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
+        }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new uh9(2131231565, sc6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new uh9(2131231566, sc6.M0(2131754014, null), "##", "/h2"));
+            d.add(new uh9(2131231567, sc6.M0(2131754013, null), "###", "/h3"));
+            d.add(new uh9(2131231568, sc6.M0(2131754012, null), "####", "/h4"));
+            d.add(new uh9(2131231569, sc6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new uh9(2131231570, sc6.M0(2131754010, null), "######", "/h6"));
+            d.add(new uh9(2131231587, sc6.M0(2131753981, null), "|", "/quote"));
+            d.add(new uh9(2131231586, sc6.M0(2131753982, null), "/pullquote"));
+            d.add(new uh9(2131231558, sc6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new uh9(2131231561, sc6.M0(2131754017, null), "/footer"));
+            d.add(new uh9(2131231571, sc6.M0(2131754036, null), "-", "/list"));
+            d.add(new uh9(2131231583, sc6.M0(2131754033, null), "1."));
+            d.add(new uh9(2131231604, sc6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new uh9(2131231559, sc6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new uh9(2131231555, sc6.M0(2131745730, null), "/button"));
+            d.add(new uh9(2131231591, sc6.M0(2131754032, null), "/table"));
+            d.add(new uh9(2131231576, sc6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new uh9(2131231560, sc6.M0(2131754038, null), "---"));
+            d.add(new uh9(2131231577, sc6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new uh9(2131231577, sc6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new uh9(2131231553, sc6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new uh9(2131231575, sc6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            uh9 uh9Var = (uh9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = uh9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : uh9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    }
+                }
+            }
+            arrayList.add(uh9Var);
+        }
+        return arrayList;
     }
 }

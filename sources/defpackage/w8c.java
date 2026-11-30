@@ -1,43 +1,70 @@
 package defpackage;
+public final class w8c {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class w8c extends na9 {
-    public final e9c a;
-
-    public w8c(e9c e9cVar) {
-        this.a = e9cVar;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        na9 na9Var = this.a.E;
-        if (na9Var != null) {
-            na9Var.a(recyclerView, i);
+    public final void a(o4c o4cVar, n4c n4cVar) {
+        if (this.c > 0) {
+            o4cVar.a(this.d, this.e, this.f, this.g, n4cVar);
+            this.c = 0;
         }
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        e9c e9cVar = this.a;
-        d9c d9cVar = e9cVar.s;
-        t8c t8cVar = e9cVar.n;
-        na9 na9Var = e9cVar.E;
-        if (na9Var != null) {
-            na9Var.b(t8cVar, i, i2);
+    public final void b(o4c o4cVar, long j, int i, int i2, int i3, n4c n4cVar) {
+        boolean z;
+        if (this.g <= i2 + i3) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (i2 > 0 && t8cVar.getAdapter() == d9cVar && e9cVar.K && !d9cVar.r && !d9cVar.s) {
-            if (e9cVar.r.M0() >= ((d9cVar.x + 1) - ((d9cVar.w + 1) * 10)) - 1) {
-                e9c e9cVar2 = d9cVar.y;
-                if (e9cVar2.K && !d9cVar.r && !d9cVar.s) {
-                    d9cVar.r = true;
-                    TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
-                    tL_messages_getOldFeaturedStickers.offset = d9cVar.n.size();
-                    tL_messages_getOldFeaturedStickers.limit = 40;
-                    ConnectionsManager.getInstance(e9cVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new qs9(d9cVar, (byte) 18));
+        yye.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(o4cVar, n4cVar);
+            }
+        }
+    }
+
+    public final void c(o84 o84Var) {
+        char c;
+        if (!this.b) {
+            int i = 0;
+            byte[] bArr = this.a;
+            o84Var.b(0, 10, bArr);
+            o84Var.h();
+            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+                byte b = bArr[7];
+                if ((b & 254) == 186) {
+                    if ((b & 255) == 187) {
+                        i = 1;
+                    }
+                    if (i != 0) {
+                        c = '\t';
+                    } else {
+                        c = '\b';
+                    }
+                    i = 40 << ((bArr[c] >> 4) & 7);
                 }
             }
+            if (i == 0) {
+                return;
+            }
+            this.b = true;
         }
     }
 }

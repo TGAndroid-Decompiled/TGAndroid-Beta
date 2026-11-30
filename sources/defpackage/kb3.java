@@ -1,23 +1,33 @@
 package defpackage;
-public final class kb3 implements z96 {
-    public final byte a = 1;
-    public final ijc b;
+public abstract class kb3 {
+    public static final ee3 a;
 
-    @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                ijc ijcVar = this.b;
-                ((vk) obj).n(ijcVar);
-                int i = ijcVar.a;
-                return;
-            default:
-                ((mi8) obj).a(this.b);
-                return;
+    static {
+        String str;
+        boolean z;
+        ee3 ee3Var;
+        int i = sjb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.main.delay");
+        } catch (SecurityException unused) {
+            str = null;
         }
-    }
-
-    public kb3(ijc ijcVar) {
-        this.b = ijcVar;
+        if (str != null) {
+            z = Boolean.parseBoolean(str);
+        } else {
+            z = false;
+        }
+        if (!z) {
+            ee3Var = jb3.w;
+        } else {
+            zc3 zc3Var = lp3.a;
+            jf5 jf5Var = ek6.a;
+            jf5 jf5Var2 = jf5Var.e;
+            ee3Var = jf5Var;
+            if (jf5Var == null) {
+                ee3Var = jb3.w;
+            }
+        }
+        a = ee3Var;
     }
 }

@@ -1,60 +1,56 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-public final class z72 implements TextWatcher {
-    public final y72 a;
-    public final int b;
-    public final s30 c;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class z72 implements p32 {
+    public final s12 a;
+    public final b82 b;
 
-    public z72(s30 s30Var, y72 y72Var, int i) {
-        this.c = s30Var;
-        this.a = y72Var;
-        this.b = i;
+    public z72(b82 b82Var, s12 s12Var) {
+        this.b = b82Var;
+        this.a = s12Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        d82 d82Var = (d82) this.c.e;
-        y72 y72Var = this.a;
-        if (y72Var.getTag() != null) {
-            return;
-        }
-        int i2 = this.b;
-        if (i2 == 11) {
-            i = d82Var.o0;
-        } else {
-            i = d82Var.n0;
-        }
-        xa9 L = d82Var.s.L(i);
-        if (L != null && d82Var.y != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        String str2;
+        xk9 xk9Var = this.b.r;
+        if (!arrayList.isEmpty()) {
+            xk9Var.a2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            y57 y57Var = (y57) arrayList3.get(0);
+            xk9Var.getClass();
+            if (y57Var != null && y57Var.F0() != null) {
+                TLRPC.Document F0 = y57Var.F0();
+                TLRPC.Message message = y57Var.k;
+                if (message != null) {
+                    str2 = message.attachPath;
+                } else {
+                    str2 = null;
+                }
+                xk9Var.b2(F0, str2);
             }
-            uw3.l(editable, y72Var.getEditField().getPaint().getFontMetricsInt(), false);
-            d82Var.y.setDirection(1);
-            d82Var.y.setDelegate(y72Var);
-            d82Var.y.setTranslationY(L.a.getY());
-            d82Var.y.e();
         }
-        if (i2 == 11) {
-            d82Var.P = editable;
-        } else {
-            d82Var.O = editable;
-        }
-        if (L != null) {
-            d82Var.i0(i, L.a);
-        }
-        d82Var.S();
+        this.a.a(true);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.b.Z1.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void R() {
+    }
+
+    @Override
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

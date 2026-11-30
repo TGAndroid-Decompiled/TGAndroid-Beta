@@ -1,92 +1,93 @@
 package defpackage;
+public abstract class e8f {
+    public static final p8f a;
 
-import android.os.Bundle;
-import android.util.Log;
-import java.math.BigInteger;
-import java.util.Map;
-public final class e8f {
-    public static final hg6 d = new hg6("ApplicationAnalyticsUtils", null);
-    public static final String e = "21.4.0";
-    public final String a;
-    public final Map b;
-    public final Map c;
-
-    public e8f(String str, Bundle bundle) {
-        this.a = str;
-        this.b = f7f.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", bundle);
-        this.c = f7f.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON", bundle);
+    static {
+        p8f p8fVar;
+        if (x7f.e && x7f.d && !xle.a()) {
+            p8fVar = new p8f((byte) 1);
+        } else {
+            p8fVar = new p8f((byte) 0);
+        }
+        a = p8fVar;
     }
 
-    public final defpackage.ybf a(defpackage.n4f r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e8f.a(n4f, int):ybf");
-    }
-
-    public final wbf b(n4f n4fVar) {
-        long j;
-        wbf m = ybf.m();
-        long j2 = n4fVar.d;
-        m.c();
-        ybf.t((ybf) m.b, j2);
-        int i = n4fVar.e;
-        n4fVar.e = i + 1;
-        m.c();
-        ybf.o((ybf) m.b, i);
-        String str = n4fVar.c;
-        if (str != null) {
-            m.c();
-            ybf.y((ybf) m.b, str);
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
         }
-        String str2 = n4fVar.h;
-        if (str2 != null) {
-            m.c();
-            ybf.u((ybf) m.b, str2);
-        }
-        gbf l = jbf.l();
-        l.c();
-        jbf.n((jbf) l.b, e);
-        l.c();
-        jbf.m((jbf) l.b, this.a);
-        m.c();
-        ybf.r((ybf) m.b, (jbf) l.a());
-        kbf l2 = lbf.l();
-        if (n4fVar.b != null) {
-            fef l3 = hef.l();
-            String str3 = n4fVar.b;
-            l3.c();
-            hef.m((hef) l3.b, str3);
-            l2.c();
-            lbf.o((lbf) l2.b, (hef) l3.a());
-        }
-        l2.c();
-        boolean z = false;
-        lbf.p((lbf) l2.b, false);
-        String str4 = n4fVar.f;
-        if (str4 != null) {
-            try {
-                String replace = str4.replace("-", "");
-                j = new BigInteger(replace.substring(0, Math.min(16, replace.length())), 16).longValue();
-            } catch (NumberFormatException e2) {
-                Object[] objArr = {str4};
-                hg6 hg6Var = d;
-                Log.w(hg6Var.a, hg6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
-                j = 0;
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
             }
-            l2.c();
-            lbf.q((lbf) l2.b, j);
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) >= 65536) {
+                                i2++;
+                            } else {
+                                throw new n8f(i2, length2);
+                            }
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
         }
-        int i2 = n4fVar.g;
-        l2.c();
-        lbf.t((lbf) l2.b, i2);
-        if (n4fVar.a.c == 2) {
-            z = true;
+        if (i3 >= length) {
+            return i3;
         }
-        l2.c();
-        lbf.u((lbf) l2.b, z);
-        boolean z2 = n4fVar.i;
-        l2.c();
-        lbf.x((lbf) l2.b, z2);
-        m.c();
-        ybf.p((ybf) m.b, (lbf) l2.a());
-        return m;
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int b(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    kr5.f();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
+        }
     }
 }

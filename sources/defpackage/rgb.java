@@ -1,28 +1,18 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class rgb extends Exception {
-    public final String a;
+import android.graphics.Bitmap;
+public final class rgb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public rgb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = b10.i("; request-id: ", str2);
-        } else {
-            str = "";
-        }
-        return b10.k(new StringBuilder(), super.toString(), str);
-    }
-
-    public rgb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    public rgb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

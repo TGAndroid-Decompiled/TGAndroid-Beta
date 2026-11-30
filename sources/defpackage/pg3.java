@@ -1,68 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pg3 extends n9b {
-    public final xg3 S;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+public final class pg3 implements Runnable {
+    public final byte a;
+    public final ri3 b;
 
-    public pg3(xg3 xg3Var) {
-        super(null, false);
-        this.S = xg3Var;
+    public pg3(ri3 ri3Var, byte b) {
+        this.a = b;
+        this.b = ri3Var;
     }
 
     @Override
-    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        if (((chat != null && chat.linked_community_id != 0) || (user != null && user.linked_community_id != 0)) && !this.S.P0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean d(long j) {
-        xg3 xg3Var = this.S;
-        bl3 bl3Var = xg3Var.E4;
-        if (bl3Var != null && !xg3Var.P0) {
-            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            int i2 = xg3Var.G0;
-            if (i > 0) {
-                TLRPC.User Y1 = ye7.t1(i2).Y1(Long.valueOf(j));
-                if (Y1 != null && Y1.linked_community_id != 0) {
-                    bl3Var.showDialog(new dq2(bl3Var, Y1.linked_community_id));
-                    return true;
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        ri3 ri3Var = this.b;
+        switch (b) {
+            case 0:
+                dk3 dk3Var = ri3Var.P0;
+                if (dk3Var.M && dk3Var.u3().H()) {
+                    dk3Var.F0.h();
+                    return;
+                } else {
+                    dk3Var.Q4(true, true);
+                    return;
                 }
-                return false;
-            }
-            TLRPC.Chat N0 = ye7.t1(i2).N0(Long.valueOf(-j));
-            if (N0 != null && N0.linked_community_id != 0) {
-                bl3Var.showDialog(new dq2(bl3Var, N0.linked_community_id));
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e() {
-        xg3 xg3Var = this.S;
-        tg3 tg3Var = xg3Var.e0;
-        if (tg3Var == null) {
-            return;
-        }
-        tg3Var.u(xg3Var);
-    }
-
-    @Override
-    public final void f(long j) {
-        xg3 xg3Var = this.S;
-        tg3 tg3Var = xg3Var.e0;
-        if (tg3Var == null) {
-            return;
-        }
-        if (xg3Var.K0 != 0) {
-            tg3Var.r();
-        } else {
-            tg3Var.k(xg3Var);
+            case 1:
+                ri3Var.P0.F0.j(0L);
+                return;
+            case 2:
+                Bundle bundle = new Bundle();
+                dk3 dk3Var2 = ri3Var.P0;
+                i = ((e) dk3Var2).currentAccount;
+                bundle.putLong("dialog_id", pdc.h(i).e());
+                bundle.putInt("type", 1);
+                bundle.putInt("start_from", 9);
+                dk3Var2.presentFragment(new jn6(bundle, null));
+                return;
+            default:
+                Bundle bundle2 = new Bundle();
+                dk3 dk3Var3 = ri3Var.P0;
+                i2 = ((e) dk3Var3).currentAccount;
+                bundle2.putLong("dialog_id", pdc.h(i2).e());
+                bundle2.putInt("type", 1);
+                dk3Var3.presentFragment(new jn6(bundle2, null));
+                return;
         }
     }
 }

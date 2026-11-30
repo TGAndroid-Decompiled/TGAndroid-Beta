@@ -1,94 +1,64 @@
 package defpackage;
-public final class ic9 extends wq5 {
-    public static final Object[] r;
-    public static final ic9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
+public final class ic9 implements nea {
+    public static final int g;
+    public static final cb9 h;
+    public final iub a;
+    public final oj4 b;
+    public final sr c;
+    public final kc9 d;
+    public final kea e;
+    public final hl7 f;
 
     static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new ic9(0, 0, 0, objArr, objArr);
+        int i = ls3.d;
+        g = (int) ls3.d(jme.c(24, ps3.HOURS), ps3.SECONDS);
+        h = new cb9("com/google/firebase/sessions//");
     }
 
-    public ic9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
+    public ic9(iub iubVar, oj4 oj4Var, sr srVar, kc9 kc9Var, kea keaVar) {
+        iubVar.getClass();
+        oj4Var.getClass();
+        srVar.getClass();
+        kc9Var.getClass();
+        keaVar.getClass();
+        this.a = iubVar;
+        this.b = oj4Var;
+        this.c = srVar;
+        this.d = kc9Var;
+        this.e = keaVar;
+        this.f = new hl7();
+    }
+
+    public static String e(String str) {
+        cb9 cb9Var = h;
+        cb9Var.getClass();
+        String replaceAll = cb9Var.a.matcher(str).replaceAll("");
+        replaceAll.getClass();
+        return replaceAll;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = kre.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    b = i + 1;
-                }
-            }
+    public final java.lang.Object a(defpackage.ix2 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic9.a(ix2):java.lang.Object");
+    }
+
+    @Override
+    public final Boolean b() {
+        return this.e.a().a;
+    }
+
+    @Override
+    public final ls3 c() {
+        Integer num = this.e.a().c;
+        if (num != null) {
+            int i = ls3.d;
+            return new ls3(jme.c(num.intValue(), ps3.SECONDS));
         }
-        return false;
+        return null;
     }
 
     @Override
-    public final int hashCode() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.n;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final xcc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final kq5 r() {
-        return kq5.o(this.n, this.d);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final Double d() {
+        return this.e.a().b;
     }
 }

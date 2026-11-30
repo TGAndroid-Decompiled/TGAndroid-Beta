@@ -1,56 +1,24 @@
 package defpackage;
+public final class cc5 implements ukc {
+    public final e95 a;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cc5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ec5 b;
-
-    public cc5(ec5 ec5Var, byte b) {
-        this.a = b;
-        this.b = ec5Var;
+    public cc5(e95 e95Var) {
+        this.a = e95Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        ec5 ec5Var = this.b;
-        switch (b) {
-            case 0:
-                ec5Var.F = false;
-                ec5Var.invalidate();
-                return;
-            case 1:
-                dc5 dc5Var = ec5Var.b0;
-                if (!ec5Var.W) {
-                    f = 1.0f;
-                }
-                ec5Var.a0 = f;
-                dc5Var.setAlpha(f);
-                if (ec5Var.W) {
-                    i = 8;
-                }
-                dc5Var.setVisibility(i);
-                ec5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                ec5Var.H0 = null;
-                ac5 ac5Var = ec5Var.a;
-                ac5Var.setRotationY(0.0f);
-                if (!ec5Var.I0) {
-                    ac5Var.d.a();
-                    return;
-                }
-                return;
-            case 3:
-                ec5Var.F = false;
-                return;
-            default:
-                ec5Var.F = false;
-                return;
-        }
+    public final void b(float f, int i, int i2) {
+        e95 e95Var = this.a;
+        e95Var.q1 = i;
+        e95Var.p1 = f;
+        e95Var.E0();
+    }
+
+    @Override
+    public final void a(int i) {
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

@@ -1,30 +1,26 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sy1 implements i99 {
-    public final ChatActivityEnterView a;
+public final class sy1 extends f8c {
+    public final ty1 p1;
 
-    public sy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public sy1(ty1 ty1Var, Context context, e eVar, t8c t8cVar, kqb kqbVar) {
+        super(context, eVar, t8cVar, kqbVar);
+        this.p1 = ty1Var;
     }
 
     @Override
-    public final void d(int i, View view) {
-        if (view instanceof cq0) {
-            String command = ((cq0) view).getCommand();
-            if (!TextUtils.isEmpty(command)) {
-                ChatActivityEnterView chatActivityEnterView = this.a;
-                if (chatActivityEnterView.c()) {
-                    jk.J(chatActivityEnterView.D3, chatActivityEnterView.F3, new h11(this, command, (byte) 21), chatActivityEnterView.K4);
-                    return;
-                }
-                zv1 zv1Var = chatActivityEnterView.E3;
-                if (zv1Var == null || !zv1Var.q5(view)) {
-                    jk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new ox1(this, command, (byte) 1));
-                }
-            }
+    public final void dismiss() {
+        super.dismiss();
+        ChatActivityEnterView chatActivityEnterView = this.p1.a;
+        if (chatActivityEnterView.P3 == this) {
+            chatActivityEnterView.P3 = null;
+        }
+        az1 az1Var = chatActivityEnterView.O3;
+        if (az1Var != null) {
+            az1Var.p(false);
         }
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class yoe implements et7 {
-    public static final yoe a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class yoe {
+    public static final java.io.Serializable a(defpackage.jn4 r4, defpackage.kn4 r5, defpackage.ix2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoe.a(jn4, kn4, ix2):java.io.Serializable");
     }
 }

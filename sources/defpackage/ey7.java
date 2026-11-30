@@ -1,34 +1,31 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class ey7 extends t99 {
-    @Override
-    public final boolean D(xa9 xa9Var) {
-        return true;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class ey7 implements k8, cfc {
+    public final az7 a;
+
+    public ey7(az7 az7Var) {
+        this.a = az7Var;
     }
 
     @Override
-    public final int b() {
-        return dy7.a().size();
-    }
-
-    @Override
-    public final void t(xa9 xa9Var, int i) {
-        tx7 tx7Var = (tx7) xa9Var.a;
-        dy7 dy7Var = (dy7) dy7.a().get(i);
-        tx7Var.getClass();
-        tx7Var.setTypeface(dy7Var.b());
-        String str = dy7Var.c;
-        if (str == null) {
-            str = nd6.N0(dy7Var.b);
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        az7 az7Var = this.a;
+        az7Var.Z1 = true;
+        sy7 k0 = az7Var.k0(obj, document);
+        if (bool.booleanValue()) {
+            k0.setScale(1.5f);
         }
-        tx7Var.setText(str);
+        az7Var.a0(k0);
     }
 
     @Override
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        tx7 tx7Var = new tx7(viewGroup.getContext());
-        tx7Var.setLayoutParams(new ja9(-1, -2));
-        return new xa9(tx7Var);
+    public final void o(KeyEvent keyEvent) {
+        az7 az7Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (az7Var = this.a).r1) != null && m8Var.isShowing()) {
+            az7Var.r1.d(true);
+        }
     }
 }

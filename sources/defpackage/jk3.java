@@ -1,156 +1,139 @@
 package defpackage;
 
-import android.widget.TextView;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class jk3 {
-    public final bl3 a;
+import org.telegram.tgnet.TLRPC;
+public final class jk3 extends nle {
+    public final byte a;
+    public final ArrayList b;
+    public final Object c;
 
-    public jk3(bl3 bl3Var) {
-        this.a = bl3Var;
+    public jk3(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 
-    public final long a() {
-        bl3 bl3Var = this.a;
-        sj3 sj3Var = bl3Var.H3;
-        if (sj3Var != null && (sj3Var.getFragment() instanceof u2c)) {
-            return -((u2c) bl3Var.H3.getFragment()).a;
-        }
-        return 0L;
-    }
-
-    public final void b() {
-        ArrayList arrayList;
-        int i;
-        bl3 bl3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bl3Var.getParentActivity());
-        a0a a0aVar = bl3Var.D0.e0;
-        boolean z = a0aVar.O;
-        ie ieVar = alertDialog$Builder.a;
-        if (z && a0aVar.O()) {
-            ieVar.S = nd6.M0(2131751992, null);
-            a0a a0aVar2 = bl3Var.D0.e0;
-            if (a0aVar2.O) {
-                arrayList = a0aVar2.w0;
-            } else {
-                arrayList = a0aVar2.v0;
-            }
-            if (arrayList != null) {
-                i = arrayList.size();
-            } else {
-                i = 0;
-            }
-            ieVar.U = nd6.G(i, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(nd6.M0(2131752034, null), new fe(this) {
-                public final jk3 b;
-
-                {
-                    this.b = this;
+    @Override
+    public final boolean a(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                if (((nk3) ((pk3) this.c).O.get(i)).a != ((nk3) this.b.get(i2)).a) {
+                    return false;
                 }
+                return true;
+            case 1:
+            case 2:
+                return true;
+            case 3:
+                return b(i, i2);
+            case 4:
+                return true;
+            default:
+                return false;
+        }
+    }
 
-                @Override
-                public final void v(ie ieVar2, int i2) {
-                    byte b = r2;
-                    jk3 jk3Var = this.b;
-                    switch (b) {
-                        case 0:
-                            jk3Var.a.D0.e0.E();
-                            return;
-                        default:
-                            bl3 bl3Var2 = jk3Var.a;
-                            boolean O = bl3Var2.D0.e0.O();
-                            hk3 hk3Var = bl3Var2.D0;
-                            if (O) {
-                                hk3Var.e0.E();
-                                return;
-                            }
-                            a0a a0aVar3 = hk3Var.e0;
-                            a0aVar3.k0.c();
-                            a0aVar3.K.clear();
-                            a0aVar3.f();
-                            return;
+    @Override
+    public final boolean b(int i, int i2) {
+        TLRPC.TL_contact tL_contact;
+        String str;
+        byte b = this.a;
+        Object obj = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                nk3 nk3Var = (nk3) ((pk3) obj).O.get(i);
+                nk3 nk3Var2 = (nk3) arrayList.get(i2);
+                TLRPC.Dialog dialog = nk3Var.c;
+                int i3 = nk3Var.a;
+                int i4 = nk3Var2.a;
+                TLRPC.Dialog dialog2 = nk3Var2.c;
+                if (i3 == i4) {
+                    if (i3 == 0) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && nk3Var.h == nk3Var2.h && nk3Var.f == nk3Var2.f && nk3Var.g == nk3Var2.g) {
+                            return true;
+                        }
+                    } else if (i3 == 14) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
+                            return true;
+                        }
+                    } else if (i3 == 4) {
+                        TLRPC.RecentMeUrl recentMeUrl = nk3Var.d;
+                        if (recentMeUrl != null && nk3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
+                            return true;
+                        }
+                    } else if (i3 == 6) {
+                        TLRPC.TL_contact tL_contact2 = nk3Var.e;
+                        if (tL_contact2 != null && (tL_contact = nk3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
+                            return true;
+                        }
+                    } else if (i3 == 5) {
+                        if (nk3Var.j == nk3Var2.j) {
+                            return true;
+                        }
+                    } else if (i3 != 10) {
+                        return true;
                     }
                 }
-            });
-        } else {
-            ieVar.S = nd6.M0(2131751989, null);
-            ieVar.U = nd6.M0(2131751994, null);
-            alertDialog$Builder.j(nd6.M0(2131752032, null), new fe(this) {
-                public final jk3 b;
-
-                {
-                    this.b = this;
+                return false;
+            case 1:
+                return ((Integer) arrayList.get(i)).equals(((h14) obj).n.get(i2));
+            case 2:
+                qc5 qc5Var = (qc5) obj;
+                if (i >= arrayList.size() || i2 >= qc5Var.e.size()) {
+                    return false;
                 }
-
-                @Override
-                public final void v(ie ieVar2, int i2) {
-                    byte b = r2;
-                    jk3 jk3Var = this.b;
-                    switch (b) {
-                        case 0:
-                            jk3Var.a.D0.e0.E();
-                            return;
-                        default:
-                            bl3 bl3Var2 = jk3Var.a;
-                            boolean O = bl3Var2.D0.e0.O();
-                            hk3 hk3Var = bl3Var2.D0;
-                            if (O) {
-                                hk3Var.e0.E();
-                                return;
-                            }
-                            a0a a0aVar3 = hk3Var.e0;
-                            a0aVar3.k0.c();
-                            a0aVar3.K.clear();
-                            a0aVar3.f();
-                            return;
-                    }
+                return ((ed2) arrayList.get(i)).equals(qc5Var.e.get(i2));
+            case 3:
+                return Objects.equals(arrayList.get(i), ((g99) obj).n.get(i2));
+            case 4:
+                return ((Long) arrayList.get(i)).equals(((y3a) obj).w0.get(i2));
+            default:
+                if (((a3c) arrayList.get(i)).a() == ((a3c) ((z2c) obj).c.get(i2)).a()) {
+                    return true;
                 }
-            });
-        }
-        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-        bl3Var.showDialog(ieVar);
-        TextView textView = (TextView) ieVar.c(-1);
-        if (textView != null) {
-            asb.X(textView, brb.q7, bl3Var.getResourceProvider());
+                return false;
         }
     }
 
-    public final void c() {
-        int i;
-        hk3 hk3Var = this.a.D0;
-        if (hk3Var != null) {
-            x89 x89Var = hk3Var.g0;
-            int i2 = hk3Var.V0;
-            if (i2 > 0) {
-                i = i2 + 1;
-            } else {
-                i = 0;
-            }
-            x89Var.b(i);
-            hk3Var.V0 = hk3Var.e0.b();
+    @Override
+    public final int c() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return this.b.size();
+            case 1:
+                return ((h14) obj).n.size();
+            case 2:
+                return ((qc5) obj).e.size();
+            case 3:
+                return ((g99) obj).n.size();
+            case 4:
+                return ((y3a) obj).w0.size();
+            default:
+                return ((z2c) obj).c.size();
         }
     }
 
-    public final void d(boolean z, boolean z2) {
-        bl3 bl3Var = this.a;
-        if (bl3Var.D0.c0.getVisibility() == 0) {
-            z2 = true;
-        }
-        if (bl3Var.l2 && bl3Var.m2) {
-            hk3 hk3Var = bl3Var.D0;
-            if (hk3Var.c0 != null) {
-                if (!z && hk3Var.e0.b() == 0) {
-                    bl3Var.D0.c0.e(false, z2);
-                } else {
-                    bl3Var.D0.c0.e(true, z2);
-                }
-            }
-        }
-        if (z && bl3Var.D0.e0.b() == 0) {
-            hk3 hk3Var2 = bl3Var.D0;
-            hk3Var2.g0.a();
-            hk3Var2.b0.invalidate();
-            hk3Var2.V0 = 0;
+    @Override
+    public final int d() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                return ((pk3) this.c).O.size();
+            case 1:
+                return arrayList.size();
+            case 2:
+                return arrayList.size();
+            case 3:
+                return arrayList.size();
+            case 4:
+                return arrayList.size();
+            default:
+                return arrayList.size();
         }
     }
 }

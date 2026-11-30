@@ -1,35 +1,34 @@
 package defpackage;
+public final class ls5 {
+    public final int a;
+    public final int b;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
-public final class ls5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final r b;
-
-    public ls5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public ls5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                bs9 bs9Var = rVar.Q;
-                if (bs9Var != null) {
-                    bs9Var.y(floatValue2);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ls5.class == obj.getClass()) {
+            ls5 ls5Var = (ls5) obj;
+            if (this.a == ls5Var.a && this.b == ls5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return ck9.l(sb, this.b, ")");
     }
 }

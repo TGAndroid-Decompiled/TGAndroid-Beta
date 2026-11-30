@@ -1,81 +1,61 @@
 package defpackage;
-public final class hk7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
-        }
-        this.a = i2;
-        this.b = yid.a[3 - i3];
-        int i8 = yid.b[i5];
-        this.d = i8;
-        byte b = 2;
-        if (i2 == 2) {
-            i8 /= 2;
-            this.d = i8;
-        } else if (i2 == 0) {
-            i8 /= 4;
-            this.d = i8;
-        }
-        int i9 = (i >>> 9) & 1;
-        int i10 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 == 3) {
-                    i10 = 384;
-                } else {
-                    vr8.c();
-                    return false;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+public final class hk7 extends c06 implements ps4 {
+    public final byte b;
+    public final kk7 c;
+
+    public hk7(kk7 kk7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = kk7Var;
+    }
+
+    @Override
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        kk7 kk7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                String str = kk7Var.e;
+                File file = new File(kk7Var.b.getAbsolutePath() + str);
+                kk7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = lha.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
+                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                            if (nativeCreateSharedCounter >= 0) {
+                                lha lhaVar = new lha(nativeCreateSharedCounter);
+                                parcelFileDescriptor.close();
+                                return lhaVar;
+                            }
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        throw new IOException("Failed to truncate counter file");
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-            }
-        } else if (i2 != 3) {
-            i10 = 576;
+            default:
+                String str2 = kk7Var.d;
+                File file2 = new File(kk7Var.b.getAbsolutePath() + str2);
+                kk7.f(file2);
+                return file2;
         }
-        this.g = i10;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = yid.c[i4 - 1];
-            } else {
-                i7 = yid.d[i4 - 1];
-            }
-            this.f = i7;
-            this.c = ow6.y(i7, 12, i8, i9) << 2;
-        } else {
-            int i11 = 144;
-            if (i2 == 3) {
-                if (i3 == 2) {
-                    i6 = yid.e[i4 - 1];
-                } else {
-                    i6 = yid.f[i4 - 1];
-                }
-                this.f = i6;
-                this.c = ow6.y(i6, 144, i8, i9);
-            } else {
-                int i12 = yid.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i11 = 72;
-                }
-                this.c = ow6.y(i11, i12, i8, i9);
-            }
-        }
-        if (((i >> 6) & 3) == 3) {
-            b = 1;
-        }
-        this.e = b;
-        return true;
     }
 }

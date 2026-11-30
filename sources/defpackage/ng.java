@@ -1,59 +1,83 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-public final class ng implements View.OnClickListener {
-    public final byte a = 0;
-    public final int[] b;
-    public final LinearLayout c;
+import android.content.Context;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
+public final class ng implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ng(LinearLayout linearLayout, int[] iArr) {
-        this.c = linearLayout;
-        this.b = iArr;
+    public ng(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        boolean z2;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
         byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        int[] iArr = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                int childCount = linearLayout.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    y49 y49Var = (y49) linearLayout.getChildAt(i);
-                    if (y49Var == view) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    y49Var.c.a(z, true);
+                Context context = (Context) obj3;
+                g63 g63Var = (g63) obj2;
+                mg mgVar = (mg) obj;
+                int i3 = ((int[]) obj4)[i];
+                if (i3 == 100) {
+                    new wi(context, i3, g63Var, mgVar).show();
+                    return;
+                } else {
+                    mgVar.a(Integer.valueOf(i3), "");
+                    return;
                 }
-                iArr[0] = znb.f[((Integer) view.getTag()).intValue()];
-                return;
             default:
-                iArr[0] = ((Integer) view.getTag()).intValue();
-                int childCount2 = linearLayout.getChildCount();
-                for (int i2 = 0; i2 < childCount2; i2++) {
-                    View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof y49) {
-                        y49 y49Var2 = (y49) childAt;
-                        if (childAt == view) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        y49Var2.c.a(z2, true);
+                p pVar = (p) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                o48 o48Var = new o48(pVar, (Runnable) obj3);
+                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
+                if (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
+                    if (i >= i2 && i < arrayList.size() + i2) {
+                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i2);
+                        pVar.z0 = tL_paymentSavedCredentialsCard2;
+                        o48Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        return;
+                    } else if (i < arrayList2.size() - 1) {
+                        p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                        pVar2.d1 = pVar.d1;
+                        pVar2.e1 = pVar.e1;
+                        pVar2.G0 = pVar.D0.additional_methods.get((i - arrayList.size()) - i2);
+                        pVar2.U = o48Var;
+                        pVar.presentFragment(pVar2);
+                        return;
+                    } else if (i == arrayList2.size() - 1) {
+                        p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                        pVar3.d1 = pVar.d1;
+                        pVar3.e1 = pVar.e1;
+                        pVar3.U = o48Var;
+                        pVar.presentFragment(pVar3);
+                        return;
+                    } else {
+                        return;
                     }
                 }
                 return;
         }
-    }
-
-    public ng(int[] iArr, LinearLayout linearLayout) {
-        this.b = iArr;
-        this.c = linearLayout;
     }
 }

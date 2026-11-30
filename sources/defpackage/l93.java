@@ -1,20 +1,10 @@
 package defpackage;
-public final class l93 extends gy2 {
-    public w93 a;
-    public cm7 b;
-    public Object c;
-    public final w93 d;
-    public int e;
 
-    public l93(w93 w93Var, gy2 gy2Var) {
-        super(gy2Var);
-        this.d = w93Var;
-    }
-
+import android.view.MotionEvent;
+import android.view.View;
+public final class l93 implements View.OnTouchListener {
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

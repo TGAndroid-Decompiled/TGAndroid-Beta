@@ -1,113 +1,88 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class c78 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+public final class c78 extends AnimatorListenerAdapter {
     public final byte a;
-    public final x88 b;
+    public final boolean b;
+    public final m88 c;
 
-    public c78(x88 x88Var, byte b) {
+    public c78(m88 m88Var, boolean z, byte b) {
         this.a = b;
-        this.b = x88Var;
+        this.c = m88Var;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         float f;
+        float hideInterfaceAlpha;
         byte b = this.a;
-        boolean z = false;
-        x88 x88Var = this.b;
+        boolean z = this.b;
+        m88 m88Var = this.c;
         switch (b) {
             case 0:
-                x88Var.h0(true);
-                return;
-            case 1:
-                x88Var.X0(false);
-                ye7.f1().edit().putInt("taptostorysoundhint", ye7.f1().getInt("taptostorysoundhint", 0) + 1).apply();
-                return;
-            case 2:
-                x88Var.Z1.setVisibility(8);
-                return;
-            case 3:
-                if (!x88Var.z0.H0) {
-                    x88Var.p3 = null;
-                    if (x88Var.x0 == null) {
-                        ei5 ei5Var = new ei5(x88Var.getContext(), 3);
-                        ei5Var.o(1.0f, -22.0f);
-                        x88Var.x0 = ei5Var;
-                        ei5Var.i(co2.p(co2.f(0.13f, -16777216, -1), 240));
-                        ei5 ei5Var2 = x88Var.x0;
-                        ei5Var2.V = false;
-                        ei5Var2.u(nd6.M0(2131746094, null));
-                        x88Var.x0.setPadding(hm.L(8.0f), 0, hm.L(8.0f), hm.L(1.0f));
-                        c88 c88Var = x88Var.S0;
-                        ei5 ei5Var3 = x88Var.x0;
-                        if (x88Var.n2) {
-                            f = 0.0f;
-                        } else {
-                            f = 56.0f;
-                        }
-                        c88Var.addView(ei5Var3, dve.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
-                    }
-                    x88Var.x0.w();
-                    rha.G(true);
-                    return;
-                }
-                return;
-            case 4:
-                x88Var.K0();
-                return;
-            case 5:
-                ((cfb) x88Var.G1).b(true);
-                return;
-            case 6:
-                x88Var.H0();
-                return;
-            case 7:
-                x88Var.A3 = 0L;
-                p78 p78Var = x88Var.R1;
-                if (p78Var != null) {
-                    p78Var.P(true);
-                    x88Var.R1.O2();
-                    x88Var.h0(true);
-                    return;
-                }
-                return;
-            case 8:
-                Activity W = hm.W(x88Var.getContext());
-                if (W != null) {
-                    h78 h78Var = new h78(x88Var, W, (byte) 1);
-                    lfb lfbVar = ((cfb) x88Var.G1).d;
-                    kfb kfbVar = lfbVar.A0;
-                    if (kfbVar != null) {
-                        z = kfbVar.release(h78Var);
-                        lfbVar.A0 = null;
-                    }
-                    if (!z) {
-                        hm.d3(h78Var, 80L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                lfb lfbVar2 = ((cfb) x88Var.G1).d;
-                lfbVar2.i1 = false;
-                lfbVar2.U();
-                return;
-            case 10:
-                x88Var.E0(null);
-                return;
-            case 11:
-                lfb lfbVar3 = x88Var.z0;
-                if (lfbVar3 != null) {
-                    lfbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                if (!z) {
+                    m88Var.b3.setVisibility(8);
+                    m88Var.b3.k();
                     return;
                 }
                 return;
             default:
-                x88Var.J3 = true;
-                x88Var.setActive(false);
+                pcb pcbVar = m88Var.m0;
+                b6 b6Var = m88Var.i0;
+                ImageView imageView = m88Var.h0;
+                ImageView imageView2 = m88Var.g0;
+                j88 j88Var = m88Var.Y0;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                m88Var.N3 = f;
+                j88Var.setTranslationY((-gl.M(8.0f)) * m88Var.N3);
+                j88Var.setAlpha(1.0f - m88Var.N3);
+                imageView2.setTranslationY((-gl.M(8.0f)) * m88Var.N3);
+                imageView2.setAlpha(1.0f - m88Var.N3);
+                imageView.setTranslationY((-gl.M(8.0f)) * m88Var.N3);
+                imageView.setAlpha(1.0f - m88Var.N3);
+                b6Var.setTranslationY((-gl.M(8.0f)) * m88Var.N3);
+                b6Var.setAlpha((1.0f - m88Var.N3) * m88Var.O2);
+                n78 n78Var = m88Var.G1;
+                if (n78Var != null) {
+                    n78Var.setTranslationY(gl.M(8.0f) * m88Var.N3);
+                    m88Var.G1.setAlpha(1.0f - m88Var.N3);
+                }
+                if (pcbVar != null) {
+                    pcbVar.setTranslationY((-gl.M(8.0f)) * m88Var.N3);
+                    pcbVar.setAlpha(1.0f - m88Var.N3);
+                }
+                m88Var.u0.setAlpha(1.0f - m88Var.N3);
+                i88 i88Var = m88Var.A1;
+                if (i88Var != null) {
+                    f2 = ((teb) i88Var).d.W;
+                }
+                hideInterfaceAlpha = m88Var.getHideInterfaceAlpha();
+                n78 n78Var2 = m88Var.n0;
+                if (n78Var2 != null) {
+                    n78Var2.setAlpha((1.0f - m88Var.N3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = m88Var.x0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - m88Var.N3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                n78 n78Var3 = m88Var.z0;
+                if (n78Var3 != null) {
+                    n78Var3.setAlpha((1.0f - m88Var.N3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                f78 f78Var = m88Var.L1;
+                if (f78Var != null) {
+                    f78Var.setAlpha(1.0f - m88Var.N3);
+                    m88Var.invalidate();
+                }
+                m88Var.M0.invalidate();
                 return;
         }
     }

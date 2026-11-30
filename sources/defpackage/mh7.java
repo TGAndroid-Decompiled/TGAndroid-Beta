@@ -1,35 +1,33 @@
 package defpackage;
-
-import j$.util.Objects;
 public final class mh7 {
-    public long a;
-    public long b;
+    public final char a;
+    public final int b;
+    public final mh7 c;
+    public final int d;
 
-    public static mh7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public mh7(char c, ht3 ht3Var, int i, mh7 mh7Var) {
+        char c2;
+        int length;
+        int i2;
+        if (c == 65535) {
+            c2 = 1000;
+        } else {
+            c2 = c;
         }
-        if (obj != null && mh7.class == obj.getClass()) {
-            mh7 mh7Var = (mh7) obj;
-            if (this.a == mh7Var.a && this.b == mh7Var.b) {
-                return true;
-            }
+        this.a = c2;
+        this.b = i;
+        this.c = mh7Var;
+        if (c2 == 1000) {
+            length = 1;
+        } else {
+            length = String.valueOf(c).getBytes(ht3Var.a[i].charset()).length;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+        if (mh7Var == null) {
+            i2 = 0;
+        } else {
+            i2 = mh7Var.b;
+        }
+        length = i2 != i ? length + 3 : length;
+        this.d = mh7Var != null ? length + mh7Var.d : length;
     }
 }

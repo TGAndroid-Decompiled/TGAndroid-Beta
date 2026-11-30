@@ -1,65 +1,67 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class mqa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final kqa d;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
+public final class mqa {
+    public final SocketFactory a;
+    public final qa b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public mqa(kqa kqaVar) {
-        this.d = kqaVar;
+    public mqa(SocketFactory socketFactory, qa qaVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = qaVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        kqa kqaVar = this.d;
-        if (i < kqaVar.a.size() || (!kqaVar.b.isEmpty() && a().hasNext())) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        kqa kqaVar = this.d;
-        if (i < kqaVar.a.size()) {
-            return (Map.Entry) kqaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
-    }
-
-    @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = kqa.f;
-            kqa kqaVar = this.d;
-            kqaVar.c();
-            if (this.a < kqaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                kqaVar.i(i2);
-                return;
+    public final Socket a(InetAddress[] inetAddressArr) {
+        ?? obj = new Object();
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        int length = inetAddressArr.length;
+        int i = 0;
+        dd ddVar = null;
+        short s = 0;
+        int i2 = 0;
+        while (i2 < length) {
+            InetAddress inetAddress = inetAddressArr[i2];
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = s + this.e;
+                dd ddVar2 = new dd(i4, (byte) 17);
+                arrayList.add(new lqa(obj, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, ddVar, ddVar2));
+                ddVar = ddVar2;
+                s = i4;
             }
-            a().remove();
-            return;
+            i2++;
+            s = s;
         }
-        okb.g("remove() was called before next()");
+        obj.b = arrayList;
+        obj.a = new CountDownLatch(((ArrayList) obj.b).size());
+        ArrayList arrayList2 = (ArrayList) obj.b;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((lqa) obj2).start();
+        }
+        ((CountDownLatch) obj.a).await();
+        Socket socket = (Socket) obj.c;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) obj.d;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new p1d(44, "No viable interface to connect");
     }
 }

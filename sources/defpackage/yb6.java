@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
-public final class yb6 implements Runnable {
-    public final byte a;
-    public final ac6 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgressView;
+public final class yb6 extends FrameLayout {
+    public final int a;
 
-    public yb6(ac6 ac6Var, byte b) {
-        this.a = b;
-        this.b = ac6Var;
+    public yb6(Context context, int i, int i2) {
+        super(context);
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, que.e(-2, -2, 17));
     }
 
     @Override
-    public final void run() {
-        xg8 xg8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        ac6 ac6Var = this.b;
-        switch (b) {
-            case 0:
-                xg8 xg8Var2 = ac6Var.a;
-                if (xg8Var2 != null) {
-                    xg8Var2.e();
-                    return;
-                }
-                return;
-            default:
-                lfb lfbVar = ac6Var.c;
-                if (lfbVar != null && ac6Var.P() && (xg8Var = ac6Var.a) != null && xg8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    lfbVar.S();
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    }
+
+    public yb6(Context context) {
+        this(context, gl.M(40.0f), gl.M(54.0f));
     }
 }

@@ -1,225 +1,164 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class ww9 extends View {
-    public boolean E;
-    public vw9 F;
-    public geb G;
-    public Object H;
-    public p59 I;
-    public String J;
-    public final int[] K;
-    public final int[] L;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class ww9 extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public jl0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
     public boolean M;
-    public final int a;
-    public final bdb b;
-    public ddb c;
-    public final mn d;
-    public final RectF e;
-    public final RectF f;
-    public final ImageReceiver h;
-    public boolean n;
-    public qnb r;
-    public qnb s;
-    private final Path w;
-    public final Paint x;
-    public final v51 y;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final kqb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final k05 h;
+    public final ll0 n;
+    public float r;
+    public final f36 s;
+    public final jpa w;
+    public gv5 x;
+    public FrameLayout y;
 
-    public ww9(Activity activity, int i, bdb bdbVar) {
-        super(activity);
-        this.d = new mn(this, 0L, 320L, r53.h);
-        this.e = new RectF();
-        this.f = new RectF();
-        this.h = new ImageReceiver(this);
-        this.w = new Path();
-        this.x = new Paint(1);
-        this.y = new v51(this);
-        this.K = new int[2];
-        this.L = new int[2];
-        this.a = i;
-        this.b = bdbVar;
+    public ww9(Context context, kqb kqbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = kqbVar;
+        f36 f36Var = new f36((byte) 18, context, this);
+        this.s = f36Var;
+        f36Var.setOnClickListener(new up8(this, (byte) 12));
+        jpa jpaVar = new jpa(context, null);
+        this.w = jpaVar;
+        jpaVar.setClipToPadding(false);
+        f36Var.addView(jpaVar, que.e(-1, -1, 119));
+        k05 k05Var = new k05();
+        this.h = k05Var;
+        ll0 ll0Var = new ll0(k05Var, k05Var, k05Var);
+        this.n = ll0Var;
+        ll0Var.h = new plc(f36Var);
+        ll0Var.i = f36Var;
+        gh9 gh9Var = new gh9(this, (byte) 5);
+        WeakHashMap weakHashMap = zjc.a;
+        rjc.i(f36Var, gh9Var);
     }
 
-    public final void a() {
-        vw9 vw9Var = this.F;
-        if (vw9Var == null) {
+    public static void d(zec zecVar) {
+        gl.k2(new ak9(zecVar, (byte) 2), 15.0f);
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new k69(this, (byte) 8));
+        this.O.addListener(new qw(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(t43.h);
+        this.O.setDuration(350L);
+        this.O.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    public final void c() {
+        super.dismiss();
+    }
+
+    @Override
+    public final void dismiss() {
+        if (this.N) {
             return;
         }
-        this.r = new qnb(vw9Var.b(), 16.0f, hm.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.F.a());
-        if (spannableStringBuilder.toString().contains(">")) {
-            spannableStringBuilder.clear();
-            spannableStringBuilder.append((CharSequence) hm.D2(this.F.a(), false));
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) ">");
-            do2 do2Var = new do2(2131232714, 0);
-            do2Var.I = 1.25f;
-            do2Var.J = 1.25f;
-            spannableStringBuilder.setSpan(do2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        this.N = true;
+        a(new fm1(this, (byte) 3), false);
+        this.s.invalidate();
+    }
+
+    public final void e(gv5 gv5Var) {
+        int i = pqb.E8;
+        kqb kqbVar = this.b;
+        gv5Var.W(pqb.p1(0.06f, pqb.v0(i, kqbVar)));
+        gv5Var.T(this.n, awd.k(kqbVar), false);
+        this.x = gv5Var;
+        this.E = gv5Var.F;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, que.c(-2.0f, -2));
+        this.w.addView(this.y, que.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.ec2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ww9.f(ec2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        return !this.N;
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        f36 f36Var = this.s;
+        setContentView(f36Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        gl.m(attributes);
+        window.setAttributes(attributes);
+        f36Var.setSystemUiVisibility(256);
+        gl.k3(f36Var, !pqb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!gl.L1(getContext())) {
+            return;
         }
-        this.s = new qnb(spannableStringBuilder, 14.0f, null);
-        this.F.d(this.h);
-        this.n = true;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Object obj;
-        int[] iArr;
-        int[] iArr2;
-        float d = this.d.d(this.E);
-        qnb qnbVar = this.r;
-        if (qnbVar != null && this.s != null && d > 0.0f) {
-            qnbVar.p = getWidth() * 0.7f;
-            this.s.p = getWidth() * 0.7f;
-            float L = hm.L(5.0f);
-            float L2 = hm.L(10.0f);
-            float L3 = hm.L(32.0f);
-            float L4 = hm.L(2.0f);
-            float L5 = hm.L(11.0f);
-            float min = Math.min(hm.L(200.0f), getWidth() * 0.8f);
-            if (this.n) {
-                f = L5 + L3 + L5;
-            } else {
-                f = 0.0f;
-            }
-            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + L + hm.L(15.0f) + L);
-            if (this.n) {
-                f2 = L3;
-            } else {
-                f2 = 0.0f;
-            }
-            float max2 = Math.max(f2, this.s.h() + this.r.h() + L4) + L2 + L2;
-            float R1 = hm.R1(0.6f, 1.0f, d) * this.y.a(0.05f);
-            float L6 = (1.0f - d) * hm.L(15.0f);
-            RectF rectF = this.e;
-            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            hm.e3(rectF2, R1, rectF2.centerX(), rectF2.centerY());
-            rectF2.offset(0.0f, L6);
-            int i = Build.VERSION.SDK_INT;
-            Paint paint = this.x;
-            if (i >= 29 && (obj = this.H) != null && this.G != null) {
-                RenderNode h = rn0.h(obj);
-                this.w.rewind();
-                f4 = 2.0f;
-                f3 = L;
-                this.w.addRoundRect(rectF2, hm.L(12.0f), hm.L(12.0f), Path.Direction.CW);
-                getLocationOnScreen(this.K);
-                this.G.getLocationOnScreen(this.L);
-                canvas.saveLayerAlpha(rectF2, (int) (255.0f * d), 31);
-                canvas.clipPath(this.w);
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                float max3 = Math.max(this.G.getWidth() / h.getWidth(), this.G.getHeight() / h.getHeight());
-                canvas.scale(max3, max3);
-                canvas.drawRenderNode(h);
-                canvas.restore();
-                paint.setColor(brb.p1(d, 1879048192));
-                canvas.drawRoundRect(rectF2, hm.L(12.0f), hm.L(12.0f), paint);
-            } else {
-                f3 = L;
-                f4 = 2.0f;
-                paint.setColor(brb.p1(d, -587202560));
-                canvas.drawRoundRect(rectF2, hm.L(12.0f), hm.L(12.0f), paint);
-            }
-            canvas.save();
-            float f6 = 0.0f;
-            canvas.translate(0.0f, L6);
-            canvas.scale(R1, R1, rectF.centerX(), rectF.centerY());
-            if (this.n) {
-                float f7 = L3 / f4;
-                ImageReceiver imageReceiver = this.h;
-                imageReceiver.q0((int) f7);
-                imageReceiver.i0(rectF.left + f3 + L5, rectF.centerY() - f7, L3, L3);
-                imageReceiver.setAlpha(d);
-                imageReceiver.h(canvas, null);
-            }
-            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + L4)) / f4);
-            qnb qnbVar2 = this.r;
-            float f8 = rectF.left;
-            if (this.n) {
-                f5 = L5 + L3 + L5;
-            } else {
-                f5 = 0.0f;
-            }
-            qnbVar2.c(f8 + f5 + f3, (qnbVar2.h() / f4) + centerY, d, -1, canvas);
-            qnb qnbVar3 = this.s;
-            float f9 = rectF.left;
-            if (this.n) {
-                f6 = L3 + L5 + L5;
-            }
-            qnbVar3.c(f9 + f6 + f3, (this.s.h() / f4) + this.r.h() + centerY + L4, d, brb.v(-16777216, -1610612737), canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ddb ddbVar;
-        boolean z = this.E;
-        v51 v51Var = this.y;
-        if (z && this.F != null) {
-            int action = motionEvent.getAction();
-            RectF rectF = this.e;
-            if (action == 0) {
-                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.M = true;
-                    v51Var.c(true);
-                }
-            } else if (motionEvent.getAction() == 2) {
-                if (v51Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    v51Var.c(false);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (v51Var.i && (ddbVar = this.c) != null && this.F != null) {
-                    ddbVar.a(new sw9(this, (byte) 1));
-                }
-                v51Var.c(false);
-                this.M = false;
-            } else if (motionEvent.getAction() == 3) {
-                v51Var.c(false);
-                this.M = false;
-            }
-            if (!this.M && !v51Var.i) {
-                return false;
-            }
-            return true;
-        }
-        this.M = false;
-        v51Var.c(false);
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.K();
-    }
-
-    public void setLink(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ww9.setLink(java.lang.String):void");
+        super.show();
+        d(new jl8(this, (byte) 14));
+        a(null, true);
     }
 }

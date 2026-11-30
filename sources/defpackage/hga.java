@@ -1,111 +1,75 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.widget.FrameLayout;
-public final class hga extends FrameLayout {
+public final class hga extends AnimatorListenerAdapter {
     public final byte a;
-    public final dha b;
+    public final boolean b;
+    public final xga c;
 
-    public hga(dha dhaVar, Context context, byte b) {
-        super(context);
+    public hga(xga xgaVar, boolean z, byte b) {
         this.a = b;
-        this.b = dhaVar;
+        this.c = xgaVar;
+        this.b = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        xga xgaVar = this.c;
+        switch (b) {
             case 0:
-                dha dhaVar = this.b;
-                jm0 jm0Var = dhaVar.R2;
-                jm0Var.setBounds(0, (int) dhaVar.p2, getMeasuredWidth(), getMeasuredHeight());
-                jm0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, dhaVar.p2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                dha dhaVar = this.b;
-                hga hgaVar = dhaVar.m1;
-                float f = dhaVar.q2;
-                if (f != 0.0f && f != hgaVar.getTop() + dhaVar.q2) {
-                    ValueAnimator valueAnimator = dhaVar.r2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = dhaVar.q2 - (hgaVar.getTop() + dhaVar.p2);
-                    dhaVar.p2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    dhaVar.r2 = ofFloat;
-                    ofFloat.addUpdateListener(new o69(this, (byte) 27));
-                    dhaVar.r2.setInterpolator(r53.f);
-                    dhaVar.r2.setDuration(200L);
-                    dhaVar.r2.start();
-                    dhaVar.q2 = 0.0f;
-                }
-                dhaVar.N1[1].setTranslationY((-(hgaVar.getMeasuredHeight() - hm.L(48.0f))) + dhaVar.p2 + dhaVar.o2 + ((1.0f - getAlpha()) * (hgaVar.getMeasuredHeight() - hm.L(48.0f))));
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(nd6.G(this.b.P1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.N1[1].setTranslationY(0.0f);
+                AnimatorSet[] animatorSetArr = xgaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
                     return;
                 }
                 return;
             default:
-                super.setVisibility(i);
+                if (animator.equals(xgaVar.y1)) {
+                    xgaVar.y1 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        xga xgaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = xgaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        xgaVar.N1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = xgaVar.q1;
+                if (animator.equals(xgaVar.y1)) {
+                    if (!z) {
+                        xgaVar.m1.setVisibility(4);
+                        FrameLayout frameLayout2 = xgaVar.X1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        xgaVar.p1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    xgaVar.y1 = null;
+                    return;
+                }
                 return;
         }
     }

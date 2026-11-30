@@ -1,78 +1,74 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class us2 {
-    public final vjb a;
-    public boolean b;
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.tgnet.TLRPC;
+public final class us2 extends hs2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
 
-    public us2() {
-        this(vjb.a);
+    public us2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
-                }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        String str;
+        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
             return false;
         }
-        this.b = true;
-        notifyAll();
+        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+        HashSet hashSet = new HashSet();
+        int size = tL_jsonArray.value.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
+                hashSet.add(str);
+            }
+        }
+        if (hashSet.equals(this.f)) {
+            return false;
+        }
+        this.f = DesugarCollections.unmodifiableSet(hashSet);
+        editor.putStringSet(e(), new HashSet(hashSet));
         return true;
     }
 
-    public us2(vjb vjbVar) {
-        this.a = vjbVar;
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2 && !this.f.equals(this.d)) {
+            this.f = this.d;
+            editor.remove(e());
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        Set unmodifiableSet;
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            if (stringSet == null) {
+                unmodifiableSet = this.d;
+            } else {
+                unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+            }
+            this.f = unmodifiableSet;
+        } catch (ClassCastException e) {
+            yc4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

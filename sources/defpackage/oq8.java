@@ -1,42 +1,44 @@
 package defpackage;
+public final class oq8 {
+    public static final nq8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class oq8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final sq8 b;
-
-    public oq8(sq8 sq8Var, byte b) {
-        this.a = b;
-        this.b = sq8Var;
+    public oq8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
+        }
+        tye.a(i, 3, mq8.a.d());
+        throw null;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sq8 sq8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof oq8)) {
+            return false;
+        }
+        oq8 oq8Var = (oq8) obj;
+        if (this.a == oq8Var.a && us5.a(this.b, oq8Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public oq8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

@@ -1,49 +1,46 @@
 package defpackage;
-public final class a0b implements Runnable {
+public final class a0b implements b94, ena {
     public final byte a;
-    public final c0b b;
+    public final b2b b;
 
-    public a0b(c0b c0bVar, byte b) {
+    public a0b(b2b b2bVar, byte b) {
         this.a = b;
-        this.b = c0bVar;
+        this.b = b2bVar;
     }
 
     @Override
-    public final void run() {
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override
+    public final void t(int i, float f, float f2, c94 c94Var) {
         byte b = this.a;
-        c0b c0bVar = this.b;
+        b2b b2bVar = this.b;
         switch (b) {
             case 0:
-                c0bVar.b();
+                b2bVar.r1();
                 return;
             case 1:
-                c0bVar.a();
+                b2bVar.r1();
                 return;
             default:
-                v31 v31Var = c0bVar.d;
-                e0b e0bVar = c0bVar.q;
-                a0b a0bVar = c0bVar.p;
-                s67 s67Var = c0bVar.b;
-                if (!c0bVar.l) {
-                    c0bVar.l = true;
-                    s67Var.f((int) c0bVar.k, c0bVar.c(), true);
-                    long j = e0bVar.g;
-                    int i = e0bVar.a;
-                    e0bVar.g = j + c0bVar.k;
-                    op7.f(i).k(223, new Object[0]);
-                    c0bVar.k = 0L;
-                    op7.f(i).k(104, Long.valueOf(s67.B0(s67Var.k)), Integer.valueOf(s67Var.e1()), s67Var.k.reactions);
-                }
-                if (!c0bVar.m) {
-                    c0bVar.m = true;
-                    c0bVar.f.b = 5000L;
-                    hm.r(a0bVar);
-                    hm.d3(a0bVar, 5000L);
-                    v31Var.k(true);
-                    v31Var.w = a0bVar;
-                }
-                c0bVar.e.b.setText(c0bVar.d());
+                b2bVar.X.setAlpha(f);
                 return;
         }
+    }
+
+    @Override
+    public final void v0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

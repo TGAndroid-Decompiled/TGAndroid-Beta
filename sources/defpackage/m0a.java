@@ -1,56 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class m0a implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class m0a extends AnimatorListenerAdapter {
     public final byte a;
-    public final p0a b;
-    public final Activity c;
-    public final ie d;
+    public final le8 b;
 
-    public m0a(p0a p0aVar, Activity activity, ie ieVar, byte b) {
+    public m0a(le8 le8Var, byte b) {
         this.a = b;
-        this.b = p0aVar;
-        this.c = activity;
-        this.d = ieVar;
+        this.b = le8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ie ieVar = this.d;
-        Activity activity = this.c;
-        p0a p0aVar = this.b;
+        le8 le8Var = this.b;
         switch (b) {
             case 0:
-                p0aVar.n = false;
-                if (!activity.isFinishing()) {
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) le8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                ie8 ie8Var = secretMediaViewer.Z;
+                ie8Var.l0 = false;
+                if (ie8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ie8Var.o0.getLayoutParams()).topMargin = ie8Var.m0;
+                    ie8Var.m0 = -1;
+                    ie8Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                ((SecretMediaViewer) le8Var.b).Y.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ie8 ie8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = ie8Var.f0;
+                if (method != null) {
                     try {
-                        ieVar.dismiss();
+                        method.invoke(ie8Var, null);
                         return;
                     } catch (Exception e) {
-                        fd4.g(e, true);
+                        yc4.g(e, true);
                         return;
                     }
                 }
                 return;
             default:
-                if (!activity.isFinishing()) {
-                    p0aVar.n = false;
-                    try {
-                        ieVar.dismiss();
-                    } catch (Exception e2) {
-                        fd4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = nd6.M0(2131689472, null);
-                    ie ieVar2 = alertDialog$Builder.a;
-                    ieVar2.S = M0;
-                    ieVar2.U = nd6.M0(2131751683, null);
-                    alertDialog$Builder.j(nd6.M0(2131747526, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    return;
-                }
+                super.onAnimationStart(animator);
                 return;
         }
     }

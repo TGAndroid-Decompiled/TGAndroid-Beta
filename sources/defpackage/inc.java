@@ -1,100 +1,93 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class inc extends tpc {
-    private final Path s;
-    public final RectF w;
-    public up x;
-    public final pnc y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class inc implements ax5, ed {
+    public final TLRPC.User a;
+    public final TLRPC.Chat b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final Activity h;
+    public final e n;
+    public final k5 r;
 
-    public inc(Activity activity, boolean z, pnc pncVar) {
-        super(activity);
-        this.y = pncVar;
-        this.c = new qo((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        hm.e2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public inc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
+        this.a = user;
+        this.b = chat;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.h = activity;
+        this.n = eVar;
+        this.r = k5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        pnc pncVar = this.y;
-        if (pncVar.E0 && getAlpha() != 0.0f) {
-            float scaleX = pncVar.d0.getScaleX() * pncVar.d0.getWidth();
-            float scaleY = pncVar.d0.getScaleY() * pncVar.d0.getHeight();
-            float x = pncVar.d0.getX() + ((pncVar.d0.getWidth() - scaleX) / 2.0f);
-            float y = pncVar.d0.getY() + ((pncVar.d0.getHeight() - scaleY) / 2.0f);
-            canvas.save();
-            this.s.rewind();
-            RectF rectF = this.w;
-            rectF.set(x, y, scaleX + x, scaleY + y);
-            float L = hm.L(4.0f);
-            this.s.addRoundRect(rectF, L, L, Path.Direction.CW);
-            this.s.close();
-            canvas.clipPath(this.s);
-            super.dispatchDraw(canvas);
-            canvas.restore();
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.d;
+        Activity activity = this.h;
+        k5 k5Var = this.r;
+        TLRPC.Chat chat = this.b;
+        String str = this.c;
+        if (z4 && z2) {
+            ha5.T0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
             return;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        pnc pncVar = this.y;
-        if (!pncVar.G0 && !pncVar.E0) {
-            int keyCode = keyEvent.getKeyCode();
-            if (keyCode == 4 && keyEvent.getAction() == 1) {
-                pncVar.g();
-                return true;
-            } else if ((keyCode == 25 || keyCode == 24) && pncVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
-                sharedState.stopRinging();
-                return true;
-            } else {
-                return super.dispatchKeyEvent(keyEvent);
+        TLRPC.User user = this.a;
+        boolean z5 = this.e;
+        boolean z6 = this.f;
+        e eVar = this.n;
+        if (!z && str != null) {
+            onc oncVar = new onc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
+            if (eVar != null) {
+                eVar.showDialog(oncVar);
+                return;
             }
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
             return;
         }
-        super.draw(canvas);
+        pnc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
-            this.x = t4.j(this, new anc(this.y, (byte) 14));
+    public final void w(hd hdVar, int i) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        final TLRPC.User user = this.a;
+        final TLRPC.Chat chat = this.b;
+        final String str = this.c;
+        final boolean z = this.d;
+        final boolean z2 = this.e;
+        final boolean z3 = this.f;
+        final Activity activity = this.h;
+        final e eVar = this.n;
+        final k5 k5Var = this.r;
+        if (sharedInstance != null) {
+            VoIPService.getSharedInstance().hangUp(new Runnable() {
+                @Override
+                public final void run() {
+                    pnc.a = 0L;
+                    pnc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                }
+            });
+        } else {
+            pnc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        up upVar;
-        if (Build.VERSION.SDK_INT >= 33 && (upVar = this.x) != null) {
-            t4.l(this, upVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
+    public inc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
+        this.d = z;
+        this.h = activity;
+        this.r = k5Var;
+        this.b = chat;
+        this.c = str;
+        this.a = user;
+        this.e = z2;
+        this.f = z3;
+        this.n = eVar;
     }
 }

@@ -1,18 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class pyc {
-    public final jk5 a;
-    public final String b;
-    public String c;
-    public final ArrayList d = new ArrayList();
-    public TLRPC.Document e;
-    public Object f;
-    public boolean g;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
+public final class pyc implements lyc {
+    public final WallpapersListActivity a;
 
-    public pyc(jk5 jk5Var, String str) {
-        this.a = jk5Var;
-        this.b = str;
+    public pyc(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        ftb ftbVar = new ftb(new vyc(file, file, ""), bitmap, false);
+        ftbVar.g1(0L);
+        this.a.presentFragment(ftbVar, z);
+    }
+
+    @Override
+    public final void a() {
     }
 }

@@ -1,48 +1,49 @@
 package defpackage;
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
-public final class i3c extends na9 {
-    public final int a;
-    public final long b;
-    public final o3c c;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+public final class i3c extends BroadcastReceiver {
+    public j3c a;
+    public final j3c b;
 
-    public i3c(o3c o3cVar, int i, long j) {
-        this.c = o3cVar;
-        this.a = i;
-        this.b = j;
+    public i3c(j3c j3cVar, j3c j3cVar2) {
+        this.b = j3cVar;
+        this.a = j3cVar2;
+    }
+
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            hm.t1(editText);
-            editText.clearFocus();
+    public final synchronized void onReceive(Context context, Intent intent) {
+        boolean z;
+        j3c j3cVar = this.a;
+        if (j3cVar == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        o3c o3cVar = this.c;
-        o3cVar.o();
-        v66 v66Var = (v66) recyclerView.getLayoutManager();
-        if (v66Var != null && v66Var.M0() >= o3cVar.s.c.size() - 3) {
-            if (o3cVar.i()) {
-                o3cVar.j();
-                return;
-            }
-            boolean z = o3cVar.d;
-            int i3 = this.a;
-            if (z) {
-                ye7.t1(i3).G1().g(false);
-                return;
-            }
-            s1c s1cVar = ye7.t1(i3).h4;
-            long j = -this.b;
-            if (!s1cVar.e(j)) {
-                s1cVar.o(j);
-            }
+        if (!j3cVar.d()) {
+            return;
         }
+        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        }
+        j3c j3cVar2 = this.a;
+        j3cVar2.d.e.schedule(j3cVar2, 0L, TimeUnit.SECONDS);
+        context.unregisterReceiver(this);
+        this.a = null;
     }
 }

@@ -1,58 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class yn2 extends LinearLayout {
-    public final xn2 a;
-    public final xn2 b;
-    public final xn2 c;
-    public final EditTextBoldCursor d;
-    public boolean e;
-    public final zn2 f;
+import java.util.HashSet;
+public final class yn2 extends FrameLayout implements hqb {
+    public final de0 a;
+    public final kqb b;
+    public final TextView c;
+    public final TextView d;
 
-    public yn2(zn2 zn2Var, Context context) {
+    public yn2(Context context, kqb kqbVar) {
         super(context);
-        this.f = zn2Var;
-        setOrientation(1);
-        setPadding(hm.L(14.0f), 0, hm.L(14.0f), 0);
-        xn2 xn2Var = new xn2(zn2Var, context);
-        this.a = xn2Var;
-        xn2Var.a(0);
-        addView(xn2Var, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        xn2 xn2Var2 = new xn2(zn2Var, context);
-        this.b = xn2Var2;
-        xn2Var2.a(1);
-        addView(xn2Var2, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        xn2 xn2Var3 = new xn2(zn2Var, context);
-        this.c = xn2Var3;
-        xn2Var3.a(2);
-        addView(xn2Var3, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(21);
-        addView(linearLayout, dve.c(64.0f, -1));
+        this.b = kqbVar;
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setRoundRadius(gl.M(20.0f));
+        addView(de0Var, que.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(nd6.M0(2131747360, null).toUpperCase());
-        textView.setTypeface(hm.o());
-        linearLayout.addView(textView, dve.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.d = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(brb.b0(hm.L(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(nd6.M0(2131751287, null), 6);
-        editTextBoldCursor.setTypeface(hm.o());
-        editTextBoldCursor.addTextChangedListener(new l28(this));
-        editTextBoldCursor.setOnFocusChangeListener(new ut0(this, (byte) 3));
-        editTextBoldCursor.setOnEditorActionListener(new mi((byte) 3));
-        linearLayout.addView(editTextBoldCursor, dve.o(72, 36));
+        this.c = textView;
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, que.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
+        addView(textView2, que.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.G6));
+        hashSet.add(Integer.valueOf(pqb.z6));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = pqb.R0;
+        de0 de0Var = this.a;
+        lr3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(218.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = pqb.G6;
+        kqb kqbVar = this.b;
+        this.c.setTextColor(pqb.v0(i, kqbVar));
+        this.d.setTextColor(pqb.v0(pqb.z6, kqbVar));
     }
 }

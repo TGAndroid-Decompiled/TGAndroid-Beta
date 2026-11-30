@@ -1,4 +1,6 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public interface uu2 {
-    void accept(Object obj);
+    void b(TLRPC.User user);
 }

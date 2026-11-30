@@ -1,104 +1,85 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class d3a extends i3a {
-    public final int n3;
-    public final g4a o3;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class d3a extends FrameLayout {
+    public final TextView a;
+    public final m49 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final y3a f;
 
-    public d3a(g4a g4aVar, Context context, int i) {
-        super(g4aVar, context);
-        this.o3 = g4aVar;
-        this.n3 = i;
+    public d3a(y3a y3aVar, Context context, boolean z) {
+        super(context);
+        int i;
+        this.f = y3aVar;
+        LinearLayout j = ck9.j(context, 0);
+        if (z) {
+            i = 3;
+        } else {
+            i = 17;
+        }
+        addView(j, que.e(-2, -2, i));
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.f(2131624312, 20, 20, null);
+        int i2 = pqb.Lf;
+        kqb kqbVar = y3aVar.a1;
+        nrb.s(imageView, i2, kqbVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView((View) imageView, que.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nrb.X(textView, i2, kqbVar);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, que.r(-2, -2, 17));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232104);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        nrb.s(imageView2, pqb.Nf, kqbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView2, que.e(24, 24, 21));
+    }
+
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
+    }
+
+    public final void b(boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        float M = (1.0f - this.d) * gl.M(-8.0f);
+        m49 m49Var = this.b;
+        m49Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * gl.M(-8.0f));
+        m49Var.setAlpha(this.d);
     }
 
     @Override
-    public final void m0(int i) {
-        int i2;
-        g4a g4aVar = this.o3;
-        x2a x2aVar = g4aVar.g0;
-        if (i == 0) {
-            g4aVar.y1 = false;
-            if (g4aVar.a != -1 && x2aVar.getVisibility() == 0 && x2aVar.getTranslationY() > (-hm.L(51.0f))) {
-                if (x2aVar.getTranslationY() > (-hm.L(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                g4aVar.u(i2, 0);
-            }
-        }
-    }
-
-    @Override
-    public final void n0(int i) {
-        int i2;
-        h24 h24Var;
-        int min;
-        int i3;
-        int i4;
-        g4a g4aVar = this.o3;
-        g4aVar.f();
-        boolean z = false;
-        if (!g4aVar.y1) {
-            int H0 = g4aVar.s0.H0();
-            ArrayList arrayList = g4aVar.E0;
-            SparseIntArray sparseIntArray = g4aVar.x0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || g4aVar.D0) {
-                    i5 = arrayList.size() + (g4aVar.O0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > g4aVar.J0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            h24Var = (h24) g4aVar.N0.get(valueAt);
-                        } else {
-                            h24Var = null;
-                        }
-                        if (h24Var != null) {
-                            boolean z2 = h24Var.h;
-                            ArrayList arrayList2 = h24Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                c04 c04Var = g4aVar.e0;
-                                if (c04Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (c04Var.E != null && c04Var.b0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                c04Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    g4aVar.e0.j(0, true);
-                }
-            }
-        }
-        g4aVar.C();
-        y2a y2aVar = g4aVar.f0;
-        if (g4aVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.n3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
-        }
-        hm.T3(y2aVar, z, 1.0f, true, true);
-        g4aVar.l();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), 1073741824));
     }
 }

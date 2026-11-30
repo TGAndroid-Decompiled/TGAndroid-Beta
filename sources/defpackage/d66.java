@@ -1,25 +1,68 @@
 package defpackage;
-public class d66 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public boolean f;
 
-    public d66(int i, int i2, int i3, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = i3;
+import java.util.Iterator;
+public final class d66 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
+
+    public d66(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    public static d66 a(int i, int i2) {
-        return new d66(i, i2, -1, null, null);
+    @Override
+    public final boolean hasNext() {
+        int i;
+        byte b = this.b;
+        if (b != 0) {
+            if (b != 1) {
+                return false;
+            }
+            return true;
+        }
+        int i2 = 2;
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i2;
+                this.d = length;
+                return true;
+            }
+        }
+        i2 = -1;
+        this.b = (byte) 1;
+        this.e = i2;
+        this.d = length;
+        return true;
     }
 
-    public static d66 b(int i, int i2, String str) {
-        return new d66(i, -1, i2, null, str);
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b = (byte) 0;
+            int i = this.d;
+            int i2 = this.c;
+            this.c = this.e + i;
+            return this.a.subSequence(i2, i).toString();
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

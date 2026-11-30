@@ -1,93 +1,118 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class yy7 implements w69 {
-    public xm0 a;
-    private final Path b = new Path();
-    public final xm0 c;
-    public final Paint d;
-    public final mz7 e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class yy7 extends LinearLayout {
+    public final TextView a;
+    public final xy7 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final az7 r;
 
-    public yy7(mz7 mz7Var, xm0 xm0Var, Paint paint) {
-        this.e = mz7Var;
-        this.c = xm0Var;
-        this.d = paint;
+    public yy7(az7 az7Var, Context context) {
+        super(context);
+        this.r = az7Var;
+        setOrientation(0);
+        int i = pqb.i6;
+        tl5 tl5Var = az7Var.q1;
+        setBackground(pqb.f0(pqb.v0(i, tl5Var), 2, -1));
+        xy7 xy7Var = new xy7(this, context);
+        this.b = xy7Var;
+        addView(xy7Var, que.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = pqb.E8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        nrb.s(imageView2, i2, tl5Var, mode);
+        xy7Var.addView(this.c, que.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        nrb.s(this.d, i2, tl5Var, mode);
+        this.d.setVisibility(8);
+        xy7Var.addView(this.d, que.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nrb.X(textView, i2, tl5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, que.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(2131232406);
+        imageView4.setScaleType(scaleType);
+        nrb.s(imageView4, pqb.h7, tl5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, que.o(50, -1));
     }
 
-    @Override
-    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
-        mz7 mz7Var = this.e;
-        i69 i69Var = mz7Var.Q1;
-        if (i69Var == null) {
+    public final void a(int i, boolean z, boolean z2) {
+        if (z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
+                a(i, false, false);
+                return;
+            }
+            this.f = z;
+            this.d.setImageResource(i);
+            this.d.setVisibility(0);
+            this.d.setAlpha(1.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new d20((byte) 7, this, z));
+            this.h.addListener(new yd5(this, (byte) 22));
+            this.h.setInterpolator(t43.h);
+            this.h.setDuration(420L);
+            this.h.start();
             return;
         }
-        i69Var.s(l79Var, true);
-        mz7Var.N0(false);
+        this.c.setImageResource(i);
     }
 
     @Override
-    public final boolean b() {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return true;
     }
 
     @Override
-    public final boolean c() {
-        return false;
+    public final boolean performClick() {
+        az7 az7Var = this.r;
+        m8 m8Var = az7Var.r1;
+        if (m8Var != null && m8Var.isShowing()) {
+            az7Var.r1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
     }
 
     @Override
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint;
-        tm0 tm0Var;
-        xm0 xm0Var = this.c;
-        Paint paint2 = this.d;
-        mz7 mz7Var = this.e;
-        if (!z && (tm0Var = mz7Var.U1) != null && tm0Var.c()) {
-            if (z) {
-                xm0Var = this.a;
-            }
-            this.b.rewind();
-            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            xm0Var.b(canvas, true);
-            paint2.setAlpha((int) (i * 0.4f));
-            canvas.drawPaint(paint2);
-            canvas.restore();
-            return;
-        }
+    public void setSelected(boolean z) {
+        int i;
         if (z) {
-            xm0 xm0Var2 = this.a;
-            if (xm0Var2 == null) {
-                xm0Var2 = new xm0(mz7Var.U1, mz7Var.P1.getReactionsWindow().c, 0, false);
-                this.a = xm0Var2;
-            }
-            float f4 = -f2;
-            float f5 = -f3;
-            xm0Var2.e(f4, f5, mz7Var.getMeasuredWidth() + f4, mz7Var.getMeasuredHeight() + f5);
-            paint = this.a.h;
+            i = 0;
         } else {
-            float f6 = -f2;
-            float f7 = -f3;
-            xm0Var.e(f6, f7, mz7Var.getMeasuredWidth() + f6, mz7Var.getMeasuredHeight() + f7);
-            paint = xm0Var.h;
+            i = 8;
         }
-        paint.setAlpha(i);
-        paint2.setAlpha((int) (i * 0.4f));
-        canvas.drawRoundRect(rectF, f, f, paint);
-        canvas.drawRoundRect(rectF, f, f, paint2);
+        this.n.setVisibility(i);
     }
 
-    @Override
-    public final boolean n() {
-        return true;
-    }
-
-    @Override
-    public final void m() {
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

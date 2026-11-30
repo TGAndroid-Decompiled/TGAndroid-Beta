@@ -1,33 +1,39 @@
 package defpackage;
-public enum qxb extends szb {
+public enum qxb extends izb {
     public qxb() {
-        super("ScriptDataEscaped", 21);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.j()) {
-            cxbVar.l(this);
-            cxbVar.c = szb.a;
-            return;
-        }
-        char i = il1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    cxbVar.h(il1Var.g('-', '<', 0));
-                    return;
-                } else {
-                    cxbVar.a(szb.O);
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        nxb nxbVar = izb.S;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.f(d);
+                            swbVar.c = nxbVar;
+                            return;
+                        }
+                        swbVar.l(this);
+                        swbVar.c = izb.a;
+                        return;
+                    }
+                    swbVar.f(d);
+                    swbVar.c = izb.f;
                     return;
                 }
+                swbVar.f(d);
+                swbVar.c = izb.V;
+                return;
             }
-            cxbVar.f('-');
-            cxbVar.a(szb.M);
+            swbVar.f(d);
             return;
         }
-        cxbVar.m(this);
-        il1Var.a();
-        cxbVar.f((char) 65533);
+        swbVar.m(this);
+        swbVar.f((char) 65533);
+        swbVar.c = nxbVar;
     }
 }

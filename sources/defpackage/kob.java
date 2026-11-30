@@ -1,372 +1,219 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class kob extends qn5 {
-    public final String b;
-    public final kq5 c;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class kob extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public RadioButton c;
+    public boolean d;
+    public int e;
+    public float f;
+    public boolean h;
+    public byte n;
 
-    public kob(String str, String str2, bc9 bc9Var) {
-        super(str);
-        kze.f(!bc9Var.isEmpty());
-        this.b = str2;
-        kq5 q = kq5.q(bc9Var);
-        this.c = q;
-        String str3 = (String) q.get(0);
+    static {
+        new pm("animationProgress", (byte) 18);
     }
 
-    public static ArrayList d(String str) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
-            } else if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            } else {
-                if (str.length() >= 4) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                }
-                return arrayList;
-            }
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
-        }
+    public void setAnimationProgress(float f) {
+        this.f = f;
+        getMeasuredWidth();
+        gl.M(40.0f);
+        getMeasuredHeight();
     }
 
-    @Override
-    public final void b(jv6 jv6Var) {
-        char c;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        Integer num = null;
-        kq5 kq5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    jv6Var.c = (CharSequence) kq5Var.get(0);
-                    return;
-                case 1:
-                case 11:
-                    jv6Var.A = (CharSequence) kq5Var.get(0);
-                    return;
-                case 2:
-                case '\r':
-                    String str2 = (String) kq5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    jv6Var.u = Integer.valueOf(parseInt);
-                    jv6Var.v = Integer.valueOf(parseInt2);
-                    return;
-                case 3:
-                case 18:
-                    jv6Var.b = (CharSequence) kq5Var.get(0);
-                    return;
-                case 4:
-                case 19:
-                    jv6Var.d = (CharSequence) kq5Var.get(0);
-                    return;
-                case 5:
-                case 20:
-                    jv6Var.B = (CharSequence) kq5Var.get(0);
-                    return;
-                case 6:
-                case 22:
-                    String str3 = ifc.a;
-                    String[] split = ((String) kq5Var.get(0)).split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    if (split.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split[1]));
-                    }
-                    jv6Var.o = Integer.valueOf(parseInt3);
-                    jv6Var.p = num;
-                    return;
-                case 7:
-                case 17:
-                    jv6Var.a = (CharSequence) kq5Var.get(0);
-                    return;
-                case '\b':
-                case 16:
-                    jv6Var.z = (CharSequence) kq5Var.get(0);
-                    return;
-                case '\t':
-                case 24:
-                    jv6Var.t = Integer.valueOf(Integer.parseInt((String) kq5Var.get(0)));
-                    return;
-                case '\f':
-                    Integer f = ite.f((String) kq5Var.get(0));
-                    if (f == null) {
-                        jv6Var.F = (CharSequence) kq5Var.get(0);
-                        return;
-                    }
-                    String a = rn5.a(f.intValue());
-                    if (a != null) {
-                        jv6Var.F = a;
-                        return;
-                    }
-                    return;
-                case 14:
-                    ArrayList d = d((String) kq5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                jv6Var.v = (Integer) d.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        jv6Var.u = (Integer) d.get(1);
-                    }
-                    jv6Var.t = (Integer) d.get(0);
-                    return;
-                case 15:
-                    ArrayList d2 = d((String) kq5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                jv6Var.y = (Integer) d2.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        jv6Var.x = (Integer) d2.get(1);
-                    }
-                    jv6Var.w = (Integer) d2.get(0);
-                    return;
-                case 21:
-                    String str4 = ifc.a;
-                    String[] split2 = ((String) kq5Var.get(0)).split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    if (split2.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split2[1]));
-                    }
-                    jv6Var.D = Integer.valueOf(parseInt4);
-                    jv6Var.E = num;
-                    return;
-                case 23:
-                    jv6Var.C = (CharSequence) kq5Var.get(0);
-                    return;
-                default:
-                    return;
-            }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
-        }
+    public final void b(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.c.a(false, false);
+        this.d = z;
+        textView2.setVisibility(0);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setPadding(0, 0, 0, 0);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = gl.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && kob.class == obj.getClass()) {
-                kob kobVar = (kob) obj;
-                if (this.a.equals(kobVar.a) && Objects.equals(this.b, kobVar.b) && this.c.equals(kobVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    public final void c() {
         int i;
-        int j = ht2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        RadioButton radioButton = this.c;
+        TextView textView = this.b;
+        TextView textView2 = this.a;
+        byte b = this.n;
+        boolean z = this.h;
+        boolean z2 = sc6.a0;
+        if (z == z2) {
+            return;
         }
-        return this.c.hashCode() + ((j + i) * 31);
+        this.h = z2;
+        int i5 = 3;
+        if (z2) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView2.setGravity(i | 16);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        boolean z3 = sc6.a0;
+        if (z3) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        layoutParams.gravity = i2 | 48;
+        float f4 = 64.0f;
+        if (z3) {
+            f = b;
+        } else {
+            f = 64.0f;
+        }
+        layoutParams.leftMargin = gl.M(f);
+        if (sc6.a0) {
+            f2 = 64.0f;
+        } else {
+            f2 = b;
+        }
+        layoutParams.rightMargin = gl.M(f2);
+        textView2.setLayoutParams(layoutParams);
+        if (sc6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        boolean z4 = sc6.a0;
+        if (z4) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        layoutParams2.gravity = i4 | 48;
+        if (z4) {
+            f3 = b;
+        } else {
+            f3 = 64.0f;
+        }
+        layoutParams2.leftMargin = gl.M(f3);
+        if (!sc6.a0) {
+            f4 = b;
+        }
+        layoutParams2.rightMargin = gl.M(f4);
+        textView.setLayoutParams(layoutParams2);
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
+        if (sc6.a0) {
+            i5 = 5;
+        }
+        layoutParams3.gravity = i5 | 16;
+        radioButton.setLayoutParams(layoutParams3);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (sc6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(64.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                i = gl.M(64.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        TextView textView = this.b;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setCheckable(true);
+        RadioButton radioButton = this.c;
+        accessibilityNodeInfo.setChecked(radioButton.f);
+        if (radioButton.f) {
+            i = 2131747611;
+        } else {
+            i = 2131747613;
+        }
+        accessibilityNodeInfo.setContentDescription(sc6.M0(i, null));
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (!TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.b.getVisibility() == 0) {
+            f = 64.0f;
+        } else {
+            f = this.e;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.e = i;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

@@ -1,22 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-public class vq6 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final mz6 e;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class vq6 implements Runnable {
+    public final byte a;
+    public final ot6 b;
+    public final String c;
+    public final boolean d;
 
-    public vq6(Context context, mz6 mz6Var) {
-        this.e = mz6Var;
-        MediaController mediaController = new MediaController(context, mz6Var.b);
-        this.a = mediaController;
-        if (mz6Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new w23(this));
+    public vq6(ot6 ot6Var, String str, boolean z, byte b) {
+        this.a = b;
+        this.b = ot6Var;
+        this.c = str;
+        this.d = z;
+    }
+
+    @Override
+    public final void run() {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        SQLiteCursor queryFinalized;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                this.b.e1(this.c, this.d, false);
+                return;
+            default:
+                ot6 ot6Var = this.b;
+                String str = this.c;
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
+                try {
+                    queryFinalized = ot6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
+                } catch (Throwable th) {
+                    th = th;
+                    tL_messages_stickerSet = null;
+                }
+                try {
+                    if (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                        }
+                        i = queryFinalized.intValue(1);
+                    }
+                    queryFinalized.dispose();
+                } catch (Throwable th2) {
+                    th = th2;
+                    tL_messages_stickerSet = tL_messages_stickerSet2;
+                    sQLiteCursor = queryFinalized;
+                    try {
+                        yc4.g(th, true);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        tL_messages_stickerSet2 = tL_messages_stickerSet;
+                        ot6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                        return;
+                    } catch (Throwable th3) {
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th3;
+                    }
+                }
+                ot6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                return;
         }
     }
 }

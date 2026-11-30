@@ -1,23 +1,17 @@
 package defpackage;
+public final class wie implements us7 {
+    public static final wie a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wie extends c4 {
-    public static final Parcelable.Creator<wie> CREATOR = new q6e((byte) 17);
-    public final int a;
-    public final kxd b;
-
-    public wie(int i, kxd kxdVar) {
-        this.a = i;
-        this.b = kxdVar;
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.k(parcel, 3, this.b, i);
-        m1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

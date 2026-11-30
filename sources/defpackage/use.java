@@ -1,17 +1,17 @@
 package defpackage;
-public final class use implements et7 {
-    public static final use a = new Object();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class use {
+    public static ix2 a(ix2 ix2Var) {
+        jx2 jx2Var;
+        ix2 intercepted;
+        ix2Var.getClass();
+        if (ix2Var instanceof jx2) {
+            jx2Var = (jx2) ix2Var;
+        } else {
+            jx2Var = null;
         }
-        throw new ClassCastException();
+        if (jx2Var != null && (intercepted = jx2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return ix2Var;
     }
 }

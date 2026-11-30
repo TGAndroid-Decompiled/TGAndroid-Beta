@@ -1,27 +1,19 @@
 package defpackage;
-public final class tua implements fe {
-    public final byte a;
-    public final sxa b;
 
-    public tua(sxa sxaVar, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+public final class tua implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public tua(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = sxaVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        sxa sxaVar = this.b;
-        switch (b) {
-            case 0:
-                sxaVar.Y1();
-                return;
-            case 1:
-                ytc.L0(sxaVar.a, sxaVar.J0, sxaVar.getContext());
-                return;
-            default:
-                sxaVar.Y1();
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tua.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

@@ -1,25 +1,28 @@
 package defpackage;
-public final class ew0 implements rfc {
-    public final byte a;
-    public final gv3 b;
 
-    public ew0(gv3 gv3Var, byte b) {
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
+public final class ew0 implements View.OnApplyWindowInsetsListener {
+    public final byte a;
+    public final Object b;
+
+    public ew0(Object obj, byte b) {
         this.a = b;
-        this.b = gv3Var;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        gv3 gv3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                hm.t1(gv3Var);
-                hm.d3((Runnable) obj, 80L);
-                return;
+                return ((xw0) obj).r(view, windowInsets);
+            case 1:
+                return ((nx0) obj).V(windowInsets);
             default:
-                gv3Var.H(((Integer) obj).intValue());
-                return;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

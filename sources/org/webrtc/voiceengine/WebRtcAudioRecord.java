@@ -88,7 +88,7 @@ public class WebRtcAudioRecord {
                             WebRtcAudioRecord webRtcAudioRecord = WebRtcAudioRecord.this;
                             webRtcAudioRecord.nativeDataIsRecorded(read, webRtcAudioRecord.nativeAudioRecord);
                         } catch (UnsatisfiedLinkError e) {
-                            fd4.g(e, true);
+                            yc4.g(e, true);
                             this.keepAlive = false;
                         }
                     }
@@ -152,7 +152,7 @@ public class WebRtcAudioRecord {
         if (z) {
             return;
         }
-        c17.c("Expected condition to be true");
+        l07.e("Expected condition to be true");
     }
 
     private int channelCountToConfiguration(int i) {
@@ -214,7 +214,7 @@ public class WebRtcAudioRecord {
                         try {
                             MediaProjection mediaProjection = VideoCapturerDevice.getMediaProjection();
                             if (mediaProjection != null) {
-                                vl1.r();
+                                xk1.r();
                                 AudioPlaybackCaptureConfiguration.Builder builder = new AudioPlaybackCaptureConfiguration.Builder(mediaProjection);
                                 builder.addMatchingUsage(1);
                                 builder.addMatchingUsage(14);
@@ -253,7 +253,7 @@ public class WebRtcAudioRecord {
                 releaseAudioResources(false);
                 return -1;
             }
-            reportWebRtcAudioRecordInitError(mk9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
+            reportWebRtcAudioRecordInitError(ck9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
             return -1;
         }
         return -1;
@@ -398,7 +398,7 @@ public class WebRtcAudioRecord {
         try {
             this.audioRecord.stop();
         } catch (Throwable th) {
-            fd4.g(th, true);
+            yc4.g(th, true);
         }
         releaseAudioResources(false);
         return true;
@@ -414,7 +414,7 @@ public class WebRtcAudioRecord {
             if (minBufferSize != -1 && minBufferSize != -2) {
                 int max = Math.max(minBufferSize << 1, this.deviceByteBuffer.capacity());
                 try {
-                    vl1.r();
+                    xk1.r();
                     AudioPlaybackCaptureConfiguration.Builder builder = new AudioPlaybackCaptureConfiguration.Builder(mediaProjection);
                     builder.addMatchingUsage(1);
                     builder.addMatchingUsage(14);
@@ -448,7 +448,7 @@ public class WebRtcAudioRecord {
                     return;
                 }
             }
-            reportWebRtcAudioRecordInitError(mk9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
+            reportWebRtcAudioRecordInitError(ck9.k(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
         }
     }
 
@@ -460,7 +460,7 @@ public class WebRtcAudioRecord {
         try {
             audioRecord.stop();
         } catch (Throwable th) {
-            fd4.g(th, true);
+            yc4.g(th, true);
         }
         releaseAudioResources(true);
     }

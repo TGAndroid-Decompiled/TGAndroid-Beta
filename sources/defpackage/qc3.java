@@ -1,71 +1,33 @@
 package defpackage;
+public final class qc3 implements cib {
+    public final byte a;
+    public final Object b;
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
-public final class qc3 implements emc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+    public qc3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 < 7) {
-                if (d[i2] == i) {
-                    break;
+    @Override
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (y07) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    eu9.l(e);
+                    return null;
                 }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
+            case 1:
+                return (nc3) obj;
+            case 2:
+                return (ud3) obj;
+            case 3:
+                return (xc3) obj;
+            default:
+                return (xt9) obj;
         }
-        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
-            arrayList.add(Integer.valueOf(i));
-        }
-    }
-
-    @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
-    }
-
-    public final np4 e(np4 np4Var) {
-        String str;
-        if (this.a && ((dmf) this.c).j(np4Var)) {
-            mp4 a = np4Var.a();
-            String str2 = np4Var.l;
-            a.s = hi7.n("application/x-media3-cues");
-            a.T = ((dmf) this.c).y(np4Var);
-            StringBuilder sb = new StringBuilder();
-            sb.append(np4Var.t);
-            if (str2 != null) {
-                str = " ".concat(str2);
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            a.k = sb.toString();
-            a.x = Long.MAX_VALUE;
-            return new np4(a);
-        }
-        return np4Var;
     }
 }

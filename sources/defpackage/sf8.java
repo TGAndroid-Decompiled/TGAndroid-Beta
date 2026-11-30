@@ -1,13 +1,8 @@
 package defpackage;
-public final class sf8 extends hd3 {
-    public final tf8 F;
+public final class sf8 {
+    public final boolean a;
 
-    public sf8(tf8 tf8Var) {
-        this.F = tf8Var;
-    }
-
-    @Override
-    public final void P(xa9 xa9Var) {
-        this.F.invalidate();
+    public sf8(boolean z) {
+        this.a = z;
     }
 }

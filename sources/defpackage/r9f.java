@@ -1,54 +1,53 @@
 package defpackage;
+
+import java.math.RoundingMode;
 public abstract class r9f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                no5.i(mk9.k(i2, "negative size: "));
-                return;
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 != 0) {
+            int i3 = i / i2;
+            int i4 = i - (i2 * i3);
+            if (i4 != 0) {
+                int i5 = ((i ^ i2) >> 31) | 1;
+                switch (gfe.a[roundingMode.ordinal()]) {
+                    case 1:
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    case 2:
+                        return i3;
+                    case 3:
+                        if (i5 >= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        if (i5 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int abs = Math.abs(i4);
+                        int abs2 = abs - (Math.abs(i2) - abs);
+                        if (abs2 == 0) {
+                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                            return i3;
+                        } else if (abs2 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    default:
+                        kr5.f();
+                        return 0;
+                }
+                return i3 + i5;
             }
-            a = v9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = v9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return i3;
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        et3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = v9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return v9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return v9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        no5.i(mk9.k(i2, "negative size: "));
-        return null;
+        throw new ArithmeticException("/ by zero");
     }
 }

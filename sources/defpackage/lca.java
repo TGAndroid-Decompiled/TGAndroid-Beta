@@ -1,51 +1,27 @@
 package defpackage;
 public final class lca {
-    public static final kca Companion = new Object();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final gj4 a;
+    public final oj4 b;
+    public final oda c;
+    public final g54 d;
+    public final vx2 e;
 
-    public lca(int i, String str, String str2, int i2, long j) {
-        if (15 == (i & 15)) {
-            this.a = str;
-            this.b = str2;
-            this.c = i2;
-            this.d = j;
-            return;
-        }
-        fze.a(i, 15, jca.a.d());
-        throw null;
+    public lca(gj4 gj4Var, oj4 oj4Var, oda odaVar, g54 g54Var, vx2 vx2Var) {
+        gj4Var.getClass();
+        oj4Var.getClass();
+        odaVar.getClass();
+        g54Var.getClass();
+        vx2Var.getClass();
+        this.a = gj4Var;
+        this.b = oj4Var;
+        this.c = odaVar;
+        this.d = g54Var;
+        this.e = vx2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lca)) {
-            return false;
-        }
-        lca lcaVar = (lca) obj;
-        if (pt5.a(this.a, lcaVar.a) && pt5.a(this.b, lcaVar.b) && this.c == lcaVar.c && this.d == lcaVar.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.d;
-        return ((ht2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public lca(long j, String str, String str2, int i) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    public final java.lang.Object a(defpackage.jx2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lca.a(jx2):java.lang.Object");
     }
 }

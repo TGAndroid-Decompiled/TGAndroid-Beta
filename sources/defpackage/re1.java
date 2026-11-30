@@ -1,74 +1,91 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
-public abstract class re1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class re1 extends FrameLayout implements hqb {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final xe1 c;
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject != null && jSONObject.has(str)) {
-            return jSONObject.optString(str);
-        }
-        return null;
-    }
-
-    public static void b(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (str.length() <= 128) {
-                if (str.startsWith("urn:x-cast:")) {
-                    if (str.length() != 11) {
-                        return;
-                    }
-                    no5.i("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
-                    return;
-                }
-                no5.i("Namespace must begin with the prefix \"urn:x-cast:\"");
-                return;
-            }
-            no5.i("Invalid namespace length");
-            return;
-        }
-        no5.i("Namespace cannot be null or empty");
-    }
-
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = te4.g(iArr[i], i, 1, arrayList);
-        }
-        return arrayList;
-    }
-
-    public static boolean d(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        } else if (obj2 != null && obj.equals(obj2)) {
-            return true;
+    public re1(xe1 xe1Var, Activity activity) {
+        super(activity);
+        int i;
+        this.c = xe1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        nrb.D(editTextBoldCursor, pqb.H6, null);
+        int i2 = pqb.G6;
+        nrb.X(editTextBoldCursor, i2, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        if (sc6.a0) {
+            i = 5;
         } else {
-            return false;
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(sc6.M0(2131743295, null));
+        nrb.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setCursorSize(gl.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
+        String str = xe1Var.r;
+        long j = xe1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new b7(this, (byte) 5));
+        int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i3 != 0) {
+            editTextBoldCursor.setEnabled(false);
+        }
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(xe1Var.getMessagesController().N2 + "/");
+        textView.setTextSize(1, 17.0f);
+        nrb.X(textView, i2, null);
+        textView.setGravity((sc6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-gl.M(3.0f));
+        linearLayout.addView(textView, que.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, que.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, que.e(-1, -1, 48));
+        if (i3 != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
         }
     }
 
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setCursorColor(pqb.w0(null, pqb.G6, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return iArr;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

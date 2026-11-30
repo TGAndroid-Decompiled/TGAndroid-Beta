@@ -1,22 +1,16 @@
 package defpackage;
+public abstract class en7 {
+    public static final dn7 a;
+    public static final dn7 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
-public final class en7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<en7> CREATOR = new jz6((byte) 4);
-    public int a;
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return mk9.l(sb, this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
+    static {
+        uy8 uy8Var = uy8.c;
+        dn7 dn7Var = null;
+        try {
+            dn7Var = (dn7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = dn7Var;
+        b = new Object();
     }
 }

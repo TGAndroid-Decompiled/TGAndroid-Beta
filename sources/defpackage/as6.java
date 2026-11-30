@@ -1,116 +1,140 @@
 package defpackage;
 
-import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 public final class as6 implements Runnable {
-    public final byte a;
-    public final Object b;
+    public final byte a = 0;
+    public final int b;
     public final long c;
-    public final Object d;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final boolean h;
+    public final rf0 n;
+    public final Object r;
 
-    public as6(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
+    public as6(ot6 ot6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
+        this.n = ot6Var;
+        this.b = i;
+        this.r = arrayList;
+        this.h = z;
         this.c = j;
-        this.d = obj2;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as6.a():void");
-    }
-
-    private final void b() {
-        vk8 vk8Var = (vk8) this.b;
-        e eVar = (e) this.d;
-        Bundle bundle = new Bundle();
-        long j = this.c;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        eVar.presentFragment(new ProfileActivity(bundle, null));
-        vk8Var.b(false);
-    }
-
-    private final void c() {
-        boolean z;
-        gw9 gw9Var = (gw9) this.b;
-        TLObject tLObject = (TLObject) this.d;
-        zj6 zj6Var = gw9Var.p;
-        int i = gw9Var.a;
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-            int size = messages_messages.messages.size();
-            if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
-                size = ((TLRPC.TL_messages_messagesSlice) messages_messages).count;
-            }
-            ye7.t1(i).k4(messages_messages.users, false);
-            ye7.t1(i).d4(messages_messages.chats, false);
-            nh7.a0(i).n1(messages_messages.users, messages_messages.chats, true, true);
-            if (size > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            long j = this.c;
-            if (size > 0) {
-                if (!gw9Var.q(size, j, true)) {
-                    if (!messages_messages.messages.isEmpty()) {
-                        fw9 a = fw9.a(i, messages_messages.messages.get(0));
-                        a.e = size;
-                        a.i = true;
-                        gw9Var.c.add(a);
-                        gw9Var.k();
-                    }
-                } else {
-                    gw9Var.k();
-                }
-            }
-            ArrayList arrayList = (ArrayList) zj6Var.f(j);
-            zj6Var.l(j);
-            if (arrayList != null) {
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((rfc) arrayList.get(i2)).a(Boolean.valueOf(z));
-                }
-            }
-        }
-    }
-
-    private final void d() {
-        sxa sxaVar = (sxa) this.b;
-        ((l11) this.d).c(false);
-        sxaVar.w2((int) this.c, sxaVar.getContext(), true);
-    }
-
-    private final void e() {
-        TL_stories.Boost boost = (TL_stories.Boost) this.d;
-        my0 my0Var = ((my0[]) this.b)[0];
-        if (my0Var != null) {
-            my0Var.dismiss();
-        }
-        e S = LaunchActivity.S();
-        if (S == null) {
-            return;
-        }
-        S.presentFragment(zv1.ga(boost.giveaway_msg_id, this.c));
+        this.e = i2;
+        this.f = i3;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as6.run():void");
+        SQLitePreparedStatement executeFast;
+        int i;
+        int i2;
+        int i3;
+        byte b = this.a;
+        Object obj = this.r;
+        rf0 rf0Var = this.n;
+        switch (b) {
+            case 0:
+                ot6 ot6Var = (ot6) rf0Var;
+                ArrayList arrayList = (ArrayList) obj;
+                int i4 = this.b;
+                boolean z = this.h;
+                long j = this.c;
+                int i5 = this.e;
+                int i6 = this.f;
+                long j2 = this.d;
+                if (i4 == 0) {
+                    try {
+                        if (arrayList.isEmpty() || z) {
+                            ot6Var.getMessagesStorage().G(i5, i6, j, j2);
+                            j2 = j2;
+                            i6 = i6;
+                            i5 = i5;
+                            j = j;
+                            if (arrayList.isEmpty()) {
+                                return;
+                            }
+                        }
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        return;
+                    }
+                }
+                ot6Var.getMessagesStorage().b.beginTransaction();
+                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                if (i7 != 0) {
+                    executeFast = ot6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
+                } else {
+                    executeFast = ot6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
+                }
+                int size = arrayList.size();
+                int i8 = 0;
+                while (i8 < size) {
+                    Object obj2 = arrayList.get(i8);
+                    i8++;
+                    TLRPC.Message message = (TLRPC.Message) obj2;
+                    if (ot6.t(message)) {
+                        executeFast.requery();
+                        y57.p5(message);
+                        i2 = i7;
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                        message.serializeToStream(nativeByteBuffer);
+                        i3 = i4;
+                        executeFast.bindInteger(1, message.id);
+                        executeFast.bindLong(2, j);
+                        int i9 = 3;
+                        if (i2 != 0) {
+                            executeFast.bindLong(3, j2);
+                            i9 = 4;
+                        }
+                        executeFast.bindInteger(i9, message.date);
+                        executeFast.bindInteger(i9 + 1, i6);
+                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                    } else {
+                        i2 = i7;
+                        i3 = i4;
+                    }
+                    i7 = i2;
+                    i4 = i3;
+                }
+                int i10 = i4;
+                executeFast.dispose();
+                if (!z || i5 != 0 || i10 != 0) {
+                    if (z && i10 == 0) {
+                        i = 1;
+                    } else {
+                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
+                    }
+                    if (i10 != 0) {
+                        ot6Var.getMessagesStorage().u(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
+                    } else if (i5 != 0) {
+                        ot6Var.getMessagesStorage().u(j, i, i5, i6, j2);
+                    } else {
+                        ot6Var.getMessagesStorage().u(j, i, Integer.MAX_VALUE, i6, j2);
+                    }
+                }
+                ot6Var.getMessagesStorage().b.commitTransaction();
+                return;
+            default:
+                int i11 = this.f;
+                boolean z2 = this.h;
+                ((rg7) rf0Var).E0(this.b, this.e, i11, this.c, this.d, (TLRPC.messages_Messages) obj, z2);
+                return;
+        }
     }
 
-    public as6(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
+    public as6(rg7 rg7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
+        this.n = rg7Var;
+        this.b = i;
+        this.r = messages_messages;
         this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = i3;
+        this.h = z;
     }
 }

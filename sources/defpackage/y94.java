@@ -1,24 +1,15 @@
 package defpackage;
 
-import java.util.Random;
-public final class y94 extends ThreadLocal {
-    public final byte a;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class y94 {
+    public final ArrayList a;
+    public final HashSet b;
+    public final sj7 c;
 
-    @Override
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                ?? obj = new Object();
-                obj.a = new byte[4096];
-                return obj;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
-        }
+    public y94(ArrayList arrayList, HashSet hashSet, sj7 sj7Var) {
+        this.a = new ArrayList(arrayList);
+        this.b = new HashSet(hashSet);
+        this.c = sj7Var;
     }
 }

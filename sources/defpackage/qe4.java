@@ -1,165 +1,177 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.RandomAccessFile;
-import java.util.ArrayList;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class qe4 {
-    public byte[] A;
-    public final boolean B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public String F;
-    public long G;
-    public int H;
-    public RandomAccessFile I;
-    public boolean J;
-    public int K;
-    public SharedPreferences L;
-    public final int M;
-    public int N;
-    public long O;
-    public boolean P;
-    public long S;
-    public volatile boolean T;
-    public final int a;
-    public boolean b;
-    public boolean c;
+public final class qe4 extends View {
+    public final Paint a;
+    public final Paint b;
+    private final Path c;
     public int d;
     public int e;
-    public boolean i;
-    public ArrayList j;
-    public int k;
-    public final String l;
-    public byte m;
-    public byte[] n;
-    public xc4 o;
-    public int r;
-    public long s;
-    public long t;
-    public int u;
-    public long v;
-    public long w;
-    public int x;
-    public byte[] y;
-    public byte[] z;
-    public byte f = 4;
-    public final int[] g = new int[8];
-    public int h = 65536;
-    public final SparseIntArray p = new SparseIntArray();
-    public final ArrayList q = new ArrayList();
-    public final SparseArray Q = new SparseArray();
-    public final boolean[] R = {false, false};
+    public enb[] f;
+    public RectF[] h;
+    public float n;
+    public c58 r;
+    public int s;
 
-    public qe4(int i, int i2, long j, String str, boolean z) {
-        boolean z2;
-        this.a = i;
-        this.l = str;
-        this.B = z;
-        this.G = j;
-        this.M = i2;
-        if (j != 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.P = z2;
+    public qe4(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = -1;
+        this.e = -1;
+        this.s = -1;
     }
 
-    public final void a() {
-        if (this.P) {
-            boolean z = this.D;
-            long j = this.t;
-            int i = this.h;
-            if (z) {
-                long j2 = i;
-                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
-                return;
-            }
-            long j3 = i;
-            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
+    public final void a(float f, int i, int i2, Canvas canvas) {
+        enb[] enbVarArr = this.f;
+        int length = enbVarArr.length;
+        int i3 = 0;
+        float f2 = f;
+        while (i3 < length) {
+            enb enbVar = enbVarArr[i3];
+            int i4 = i2;
+            enbVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
+            f2 += enbVar.j() + gl.M(24.0f);
+            i3++;
+            i2 = i4;
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.f == null) {
             return;
         }
-        long j4 = this.t;
-        long j5 = this.h;
-        this.u = (int) (((j4 + j5) - 1) / j5);
-    }
-
-    public final void b() {
-        SharedPreferences sharedPreferences = this.L;
-        if (sharedPreferences == null) {
-            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
-            this.L = sharedPreferences;
-        }
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
-        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
-        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
-        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
-        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
-        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
-        remove6.remove(this.F + "_ivc").commit();
-        try {
-            RandomAccessFile randomAccessFile = this.I;
-            if (randomAccessFile != null) {
-                randomAccessFile.close();
-                this.I = null;
+        int width = getWidth();
+        int height = getHeight();
+        float f2 = 4.0f;
+        int M = gl.M(4.0f) + ck9.y(24.0f, this.f.length, gl.M(4.0f));
+        int i = 0;
+        while (true) {
+            enb[] enbVarArr = this.f;
+            if (i >= enbVarArr.length) {
+                break;
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
+            M = (int) (enbVarArr[i].j() + M);
+            i++;
         }
-        String str = this.l;
-        if (str == null) {
-            Set set = t70.a;
-        } else {
-            t70.a.remove(str);
+        float M2 = (height - gl.M(36.0f)) / 2.0f;
+        float M3 = (gl.M(36.0f) + height) / 2.0f;
+        float f3 = (width - M) / 2.0f;
+        float M4 = gl.M(16.0f) + f3;
+        RectF rectF = gl.P;
+        rectF.set(f3, M2, M + f3, M3);
+        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.a);
+        float M5 = f3 + gl.M(16.0f);
+        int i2 = 0;
+        while (i2 < this.f.length) {
+            this.h[i2].set(M5 - gl.M(16.0f), M2, this.f[i2].j() + M5 + gl.M(16.0f), M3);
+            M5 += this.f[i2].j() + gl.M(24.0f);
+            i2++;
+            f2 = f2;
         }
+        gl.M(f2);
+        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
+        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
+        float M6 = this.h[j].left + gl.M(f);
+        float M7 = this.h[j2].left + gl.M(f);
+        float f4 = this.n;
+        float S1 = gl.S1(M6, M7, (float) (f4 - Math.floor(f4)));
+        float M8 = this.h[j].right - gl.M(f);
+        float M9 = this.h[j2].right - gl.M(f);
+        float f5 = this.n;
+        float S12 = gl.S1(M8, M9, (float) (f5 - Math.floor(f5)));
+        RectF rectF2 = gl.P;
+        rectF2.set(S1, (height - gl.M(28.0f)) / 2.0f, S12, (gl.M(28.0f) + height) / 2.0f);
+        this.c.rewind();
+        this.c.addRoundRect(rectF2, gl.M(15.0f), gl.M(15.0f), Path.Direction.CW);
+        canvas.drawRoundRect(rectF2, gl.M(15.0f), gl.M(15.0f), this.b);
+        a(M4, height, this.d, canvas);
+        canvas.save();
+        canvas.clipPath(this.c);
+        a(M4, height, this.e, canvas);
+        canvas.restore();
     }
 
-    public final void c() {
-        if (this.m != 0) {
-            return;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        kr1 kr1Var;
+        int i = 0;
+        if (this.f == null || this.h == null) {
+            return false;
         }
-        this.m = (byte) 1;
-        String str = this.l;
-        if (str == null) {
-            Set set = t70.a;
-        } else {
-            t70.a.add(str);
-        }
-        Utilities.d.c(new me4(this, (byte) 0));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe4.d():void");
-    }
-
-    public final void e() {
-        int i;
-        while (this.m == 1 && (i = this.K) < this.e) {
-            d();
-            if (this.K == i) {
-                return;
+        while (true) {
+            RectF[] rectFArr = this.h;
+            if (i < rectFArr.length) {
+                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
             }
         }
+        if (i >= 0 && i != this.s) {
+            this.s = i;
+            c58 c58Var = this.r;
+            if (c58Var != null && (kr1Var = c58Var.b.J) != null) {
+                kr1Var.F(i);
+            }
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.s = -1;
+        }
+        if (motionEvent.getAction() == 0 && i >= 0) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = this.L.edit();
-        edit.putInt(b10.k(new StringBuilder(), this.F, "_time"), this.H);
-        edit.putLong(b10.k(new StringBuilder(), this.F, "_size"), this.t);
-        edit.putLong(b10.k(new StringBuilder(), this.F, "_id"), this.s);
-        edit.remove(this.F + "_uploaded");
-        if (this.B) {
-            edit.putString(b10.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
-            edit.putString(b10.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
-            edit.putString(b10.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
+    @Override
+    public void setBackgroundColor(int i) {
+        this.a.setColor(i);
+        invalidate();
+    }
+
+    public void setSelected(float f) {
+        if (Math.abs(f - this.n) > 0.001f) {
+            invalidate();
         }
-        edit.commit();
+        this.n = f;
+    }
+
+    public void setSelectedColor(int i) {
+        this.b.setColor(i);
+        invalidate();
+    }
+
+    public void setSelectedTextColor(int i) {
+        this.e = i;
+        invalidate();
+    }
+
+    public void setTabs(CharSequence... charSequenceArr) {
+        this.f = new enb[charSequenceArr.length];
+        this.h = new RectF[charSequenceArr.length];
+        for (int i = 0; i < charSequenceArr.length; i++) {
+            this.f[i] = new enb(charSequenceArr[i], 14.0f, gl.o());
+            this.h[i] = new RectF();
+        }
+        invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d = i;
+        invalidate();
     }
 }

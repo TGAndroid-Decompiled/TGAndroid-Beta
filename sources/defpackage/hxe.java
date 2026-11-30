@@ -1,9 +1,18 @@
 package defpackage;
 public final class hxe {
-    public Long a;
-    public Long b;
-    public Long c;
-    public Long d;
-    public Long e;
-    public Long f;
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
+
+    public hxe(vwe vweVar) {
+        this.a = vweVar.a;
+        this.b = vweVar.b;
+        this.c = vweVar.c;
+        this.d = vweVar.d;
+        this.e = vweVar.e;
+        this.f = vweVar.f;
+    }
 }

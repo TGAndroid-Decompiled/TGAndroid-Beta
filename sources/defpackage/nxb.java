@@ -1,11 +1,33 @@
 package defpackage;
-public enum nxb extends szb {
+public enum nxb extends izb {
     public nxb() {
-        super("Data", 0);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final void c(defpackage.cxb r7, defpackage.il1 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nxb.c(cxb, il1):void");
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char i = kk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        swbVar.h(kk1Var.g('-', '<', 0));
+                        return;
+                    }
+                    swbVar.l(this);
+                    swbVar.c = izb.a;
+                    return;
+                }
+                swbVar.f(i);
+                swbVar.a(izb.V);
+                return;
+            }
+            swbVar.f(i);
+            swbVar.a(izb.T);
+            return;
+        }
+        swbVar.m(this);
+        kk1Var.a();
+        swbVar.f((char) 65533);
     }
 }

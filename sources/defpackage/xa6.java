@@ -1,109 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-public final class xa6 implements j99, lfc {
-    public final k78 a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xa6 implements RequestDelegate {
+    public final byte a;
+    public final ab6 b;
 
-    public xa6(k78 k78Var) {
-        this.a = k78Var;
+    public xa6(ab6 ab6Var, byte b) {
+        this.a = b;
+        this.b = ab6Var;
     }
 
     @Override
-    public final void h(float f, float f2, int i, View view) {
-        long j;
-        int i2;
-        int i3;
-        int i4;
-        k78 k78Var = this.a;
-        fv fvVar = k78Var.c;
-        ArrayList arrayList = k78Var.r;
-        nb6 nb6Var = ((lb6) view).f;
-        int i5 = k78Var.O;
-        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
-        HashSet hashSet = new HashSet();
-        int i6 = 0;
-        int i7 = 0;
-        while (true) {
-            j = 0;
-            if (i7 >= nb6Var.f.size()) {
-                break;
-            }
-            mb6 mb6Var = (mb6) nb6Var.f.get(i7);
-            long j2 = mb6Var.g;
-            if (j2 > 0 && currentTime - mb6Var.d <= xh5.b(i5, (int) j2, 0)) {
-                hashSet.add(Integer.valueOf(mb6Var.a));
-            }
-            i7++;
-        }
-        wb6 wb6Var = k78Var.Q;
-        if (wb6Var != null) {
-            j = wb6Var.m();
-        }
-        int i8 = 0;
-        int i9 = 0;
-        while (true) {
-            i2 = -1;
-            if (i8 < arrayList.size()) {
-                mb6 mb6Var2 = (mb6) arrayList.get(i8);
-                if (mb6Var2.b || !mb6Var2.e || mb6Var2.g >= j) {
-                    if (!hashSet.contains(Integer.valueOf(mb6Var2.a)) || (k78Var.x == nb6Var.b && (i4 = k78Var.y) != 0 && mb6Var2.a >= i4)) {
-                        i9++;
-                    }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ab6 ab6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ce7.s1(ab6Var.e).Y3((TLRPC.Updates) tLObject, false);
+                    return;
                 }
-                i8++;
-            } else {
-                i3 = -1;
-                break;
-            }
-        }
-        if (i3 < 0) {
-            int i10 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
+                return;
+            case 1:
+                gl.d3(new lt5(ab6Var, tLObject, tL_error, (byte) 15));
+                return;
+            case 2:
+                int i = ab6Var.e;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ce7.s1(i).j4(updates.users, false);
+                    ce7.s1(i).c4(updates.chats, false);
+                    ce7.s1(i).Y3(updates, false);
+                    return;
+                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                    gl.d3(new ya6(ab6Var, (byte) 7));
+                    return;
+                } else {
+                    return;
                 }
-                mb6 mb6Var3 = (mb6) arrayList.get(i6);
-                if (mb6Var3.b || !mb6Var3.e || mb6Var3.g >= j) {
-                    if (hashSet.contains(Integer.valueOf(mb6Var3.a))) {
-                        i2 = mb6Var3.a;
-                        break;
-                    }
-                    i10++;
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ce7.s1(ab6Var.e).Y3((TLRPC.Updates) tLObject, false);
+                    return;
                 }
-                i6++;
-            }
-            i9 = i10;
-        } else {
-            i2 = i3;
+                return;
         }
-        if (i2 < 0) {
-            return;
-        }
-        k78Var.x = nb6Var.b;
-        k78Var.y = i2;
-        k78Var.E = true;
-        fa9 itemAnimator = fvVar.getItemAnimator();
-        fvVar.setItemAnimator(null);
-        k78Var.d.h1(i9, fvVar.getHeight() / 2, true);
-        k78Var.e.g(i9);
-        fvVar.setItemAnimator(itemAnimator);
-    }
-
-    @Override
-    public final Object i(Integer num, Object obj) {
-        Long l = (Long) num;
-        return this.a.f((Long) obj);
-    }
-
-    @Override
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override
-    public final void r(View view, float f, float f2) {
     }
 }

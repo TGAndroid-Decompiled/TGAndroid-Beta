@@ -1,17 +1,16 @@
 package defpackage;
-public final class v85 extends hd3 {
-    public final db5 F;
 
-    public v85(db5 db5Var) {
-        this.F = db5Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class v85 extends AnimatorListenerAdapter {
+    public final ha5 a;
+
+    public v85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 
     @Override
-    public final void P(xa9 xa9Var) {
-        db5 db5Var = this.F;
-        db5Var.J1.invalidate();
-        db5Var.T3.invalidate();
-        db5Var.b.invalidate();
-        db5Var.G1();
+    public final void onAnimationEnd(Animator animator) {
+        this.a.Q2 = null;
     }
 }

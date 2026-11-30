@@ -1,54 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.TextView;
-public final class i22 extends j22 {
-    public byte b;
-    public final o22 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public class i22 extends View implements hqb {
+    public final noa a;
+    public final Paint b;
+    public float c;
+    public hsa d;
+    public final kqb e;
 
-    public i22(o22 o22Var, Context context) {
+    public i22(Context context, kqb kqbVar) {
         super(context);
-        this.c = o22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        int i = o22.G4;
-        wqb wqbVar = o22Var.J0;
-        n15 n15Var = new n15(context);
-        n15Var.d = wqbVar;
-        n15Var.R = true;
-        TextView textView = n15Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(hm.L(8.0f), 0, hm.L(8.0f), 0);
-        n15Var.b(false);
-        n15Var.b.setLayoutParams(dve.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n15Var.x = brb.v0(brb.Tl, wqbVar);
-        n15Var.s = brb.v0(brb.Rl, wqbVar);
-        n15Var.w = brb.v0(brb.Sl, wqbVar);
-        n15Var.a();
-        this.a = n15Var;
-        addView(n15Var, dve.c(-1.0f, -1));
-    }
-
-    public final void a(int i, String str, m15 m15Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(m15Var);
-        this.b = i;
+        noa noaVar = new noa(new h22((byte) 0), new h22((byte) 1));
+        noaVar.c = 100.0f;
+        this.a = noaVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = kqbVar;
+        paint.setColor(pqb.v0(pqb.Fi, kqbVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            Paint paint = this.b;
+            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+        }
     }
 
     @Override
     public final void onAttachedToWindow() {
-        boolean z;
         super.onAttachedToWindow();
-        if (this.b == this.c.T2) {
-            z = true;
-        } else {
-            z = false;
+        hsa hsaVar = new hsa(this, this.a);
+        isa isaVar = new isa();
+        isaVar.b(400.0f);
+        isaVar.a(1.0f);
+        hsaVar.m = isaVar;
+        this.d = hsaVar;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        hsa hsaVar = this.d;
+        if (hsaVar == null) {
+            setLoadProgress(f);
+            return;
         }
-        this.a.f(z, false);
+        hsaVar.m.i = f * 100.0f;
+        hsaVar.h();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.setColor(pqb.v0(pqb.Fi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

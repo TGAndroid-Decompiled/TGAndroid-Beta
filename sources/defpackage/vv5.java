@@ -1,27 +1,55 @@
 package defpackage;
+public final class vv5 extends y1 {
+    public final uv5 a = new dk6();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class vv5 extends m8 {
-    public final ViewGroup o;
-    public final bw5 p;
-
-    public vv5(bw5 bw5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = bw5Var;
-        this.o = viewGroup;
+    public vv5(int i) {
+        this.c = i;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        bw5 bw5Var = this.p;
-        bw5Var.v(viewGroup);
-        Runnable runnable = bw5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            bw5Var.p = null;
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override
+    public final hk0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final zk2 h(wp3 wp3Var) {
+        int i;
+        int i2 = wp3Var.e;
+        String str = wp3Var.a;
+        int length = str.length();
+        if (wp3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 < length) {
+                    if ('$' != str.charAt(i3)) {
+                        i = i3 - i2;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i = length - i2;
+                    break;
+                }
+            }
+            int i4 = this.c;
+            if (i == i4 && eye.b(' ', str, i2 + i4, length) == length) {
+                return new zk2(-1, -1, true);
+            }
         }
+        return zk2.a(wp3Var.b);
     }
 }

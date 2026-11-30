@@ -1,17 +1,9 @@
 package defpackage;
-public final class m0e implements et7 {
-    public static final m0e a = new Object();
-
-    static {
-        yqb.y(yqb.n(ifd.class, new fed(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+public abstract class m0e {
+    public static final Object a(Object obj) {
+        if (obj instanceof hq2) {
+            return k0f.a(((hq2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

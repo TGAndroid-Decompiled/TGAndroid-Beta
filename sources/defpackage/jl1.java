@@ -1,67 +1,82 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public enum jl1 {
-    Cp437(new int[]{0, 2}, new String[0]),
-    ISO8859_1(new int[]{1, 3}, "ISO-8859-1"),
-    ISO8859_2(4, "ISO-8859-2"),
-    ISO8859_3(5, "ISO-8859-3"),
-    ISO8859_4(6, "ISO-8859-4"),
-    ISO8859_5(7, "ISO-8859-5"),
-    ISO8859_6(8, "ISO-8859-6"),
-    ISO8859_7(9, "ISO-8859-7"),
-    ISO8859_8(10, "ISO-8859-8"),
-    ISO8859_9(11, "ISO-8859-9"),
-    ISO8859_10(12, "ISO-8859-10"),
-    ISO8859_11(13, "ISO-8859-11"),
-    ISO8859_13(15, "ISO-8859-13"),
-    ISO8859_14(16, "ISO-8859-14"),
-    ISO8859_15(17, "ISO-8859-15"),
-    ISO8859_16(18, "ISO-8859-16"),
-    SJIS(20, "Shift_JIS"),
-    Cp1250(21, "windows-1250"),
-    Cp1251(22, "windows-1251"),
-    Cp1252(23, "windows-1252"),
-    Cp1256(24, "windows-1256"),
-    UnicodeBigUnmarked(25, "UTF-16BE", "UnicodeBig"),
-    UTF8(26, "UTF-8"),
-    ASCII(new int[]{27, 170}, "US-ASCII"),
-    Big5(new int[]{28}, new String[0]),
-    GB18030(29, "GB2312", "EUC_CN", "GBK"),
-    EUC_KR(30, "EUC-KR");
-    
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
+public final class jl1 implements Runnable {
+    public final byte a;
+    public final cv1 b;
+    public final String c;
 
-    static {
-        jl1[] values;
-        for (jl1 jl1Var : values()) {
-            if (Charset.isSupported(jl1Var.name())) {
-                for (int i : jl1Var.a) {
-                    c.put(Integer.valueOf(i), jl1Var);
+    public jl1(cv1 cv1Var, String str, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                cv1 cv1Var = this.b;
+                String str = this.c;
+                cv1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    cv1Var.getMessagesController().M4(str, cv1Var.f);
+                    return;
+                } else {
+                    cv1Var.getSendMessagesHelper().q0(caa.b("/start", cv1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    return;
                 }
-                d.put(jl1Var.name(), jl1Var);
-                for (String str : jl1Var.b) {
-                    d.put(str, jl1Var);
+            case 1:
+                this.b.Ba(this.c);
+                return;
+            case 2:
+                this.b.V8(this.c);
+                return;
+            case 3:
+                this.b.sa(this.c, false);
+                return;
+            case 4:
+                cv1 cv1Var2 = this.b;
+                String str2 = this.c;
+                cv1Var2.getClass();
+                cv1Var2.presentFragment(new zwc(str2));
+                return;
+            case 5:
+                cv1 cv1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = cv1Var3.getMessagesController().l4.O1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
                 }
-            }
+                Activity parentActivity = cv1Var3.getParentActivity();
+                n01.w(parentActivity, str4 + Uri.encode(str3), false);
+                return;
+            case 6:
+                n01.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 7:
+                cv1 cv1Var4 = this.b;
+                gl.g(this.c);
+                e31.b0(cv1Var4).i(sc6.M0(2131747014, null)).j();
+                return;
+            case 8:
+                this.b.W8(this.c);
+                return;
+            case 9:
+                n01.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 10:
+                cv1 cv1Var5 = this.b;
+                gl.g(this.c);
+                e31.b0(cv1Var5).i(sc6.M0(2131747014, null)).j();
+                return;
+            default:
+                n01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                return;
         }
-    }
-
-    jl1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static jl1 a(Charset charset) {
-        return (jl1) d.get(charset.name());
-    }
-
-    jl1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
     }
 }

@@ -1,63 +1,164 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xg2 implements ah2 {
-    public final hh2 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.CheckBoxBase;
+public class xg2 extends View {
+    public final CheckBoxBase a;
+    public Drawable b;
+    public int c;
 
-    public xg2(hh2 hh2Var) {
-        this.a = hh2Var;
+    public xg2(int i, kqb kqbVar, Context context) {
+        super(context);
+        this.a = new CheckBoxBase(i, kqbVar, this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a.f(-1, z, z2);
+    }
+
+    public final void b(int i, int i2, int i3) {
+        this.a.h(i, i2, i3);
+    }
+
+    public CheckBoxBase getCheckBoxBase() {
+        return this.a;
+    }
+
+    public boolean getDrawUnchecked() {
+        return this.a.z;
+    }
+
+    public float getProgress() {
+        return this.a.getProgress();
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.a.w0(user);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.l = true;
     }
 
     @Override
-    public final void b(long j) {
-        hh2 hh2Var = this.a;
-        ye7 messagesController = hh2Var.getMessagesController();
-        ArrayList arrayList = hh2Var.F;
-        zj6 zj6Var = hh2Var.K;
-        TLRPC.User Y1 = messagesController.Y1(Long.valueOf(j));
-        if (Y1 != null) {
-            hm.d3(new hb2(this, Y1, (byte) 17), 200L);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.l = false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth() >> 1;
+            int measuredHeight = getMeasuredHeight() >> 1;
+            Drawable drawable = this.b;
+            drawable.setBounds(dp1.A(2, measuredWidth, drawable), dp1.y(2, measuredHeight, this.b), dp1.w(2, measuredWidth, this.b), dp1.i(2, measuredHeight, this.b));
+            this.b.draw(canvas);
+            Paint paint = new Paint();
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(gl.M(1.2f));
+            paint.setColor(pqb.w0(null, pqb.U6, false));
+            canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - gl.M(1.5f), paint);
+            return;
         }
-        if (zj6Var.f(j) == null) {
-            bh2 A0 = hh2Var.A0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = Y1.id;
-            tL_channelParticipantAdmin.date = hh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = aec.h(hh2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            zj6Var.k(Y1.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new ta((byte) 26));
-            hh2Var.D0(A0);
-        }
+        this.a.a(canvas);
     }
 
     @Override
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            hh2 hh2Var = this.a;
-            zj6 zj6Var = hh2Var.K;
-            ArrayList arrayList = hh2Var.F;
-            if (zj6Var.f(j) == null) {
-                bh2 A0 = hh2Var.A0();
-                arrayList.add(tLObject);
-                hh2Var.K.k(j, tLObject);
-                Collections.sort(arrayList, new ta((byte) 26));
-                hh2Var.D0(A0);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.a.q);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.e(0, 0, i3 - i, i4 - i2);
+    }
+
+    public void setCirclePaintProvider(kv4 kv4Var) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.G == kv4Var) {
+            return;
+        }
+        checkBoxBase.G = kv4Var;
+        checkBoxBase.b();
+    }
+
+    public void setDrawBackgroundAsArc(int i) {
+        this.a.d(i);
+    }
+
+    public void setDrawUnchecked(boolean z) {
+        this.a.k(z);
+    }
+
+    public void setDuration(long j) {
+        this.a.H = j;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.k != z) {
+            checkBoxBase.k = z;
+            checkBoxBase.b();
+        }
+        super.setEnabled(z);
+    }
+
+    public void setForbidden(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.n == z) {
+            return;
+        }
+        checkBoxBase.n = z;
+        checkBoxBase.b();
+    }
+
+    public void setIcon(int i) {
+        if (i != this.c) {
+            this.c = i;
+            if (i == 0) {
+                this.b = null;
+                return;
             }
+            Drawable mutate = getContext().getDrawable(i).mutate();
+            this.b = mutate;
+            nrb.x(this, mutate, pqb.U6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 
-    @Override
-    public final void d(long j) {
+    public void setNum(int i) {
+        String str;
+        CheckBoxBase checkBoxBase = this.a;
+        if (i >= 0) {
+            checkBoxBase.getClass();
+            str = String.valueOf(i + 1);
+        } else if (checkBoxBase.p != null) {
+            str = checkBoxBase.C;
+        } else {
+            str = null;
+        }
+        String str2 = checkBoxBase.C;
+        if (str2 == null) {
+            if (str == null) {
+                return;
+            }
+        } else if (str2.equals(str)) {
+            return;
+        }
+        checkBoxBase.C = str;
+        checkBoxBase.b();
+    }
+
+    public void setProgressDelegate(yg2 yg2Var) {
+        this.a.D = yg2Var;
     }
 }

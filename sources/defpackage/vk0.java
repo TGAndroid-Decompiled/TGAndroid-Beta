@@ -1,93 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class vk0 implements go6, ly3 {
-    public final Context a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
+public final class vk0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final wk0 d;
 
-    public vk0(Context context, byte b) {
-        switch (b) {
-            case 1:
-                context.getClass();
-                this.a = context;
-                return;
-            case 2:
-            default:
-                context.getClass();
-                this.a = context;
-                return;
-            case 3:
-                this.a = context.getApplicationContext();
-                return;
-        }
-    }
-
-    public static int f(defpackage.np4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk0.f(np4):int");
+    public vk0(wk0 wk0Var) {
+        this.d = wk0Var;
     }
 
     @Override
-    public final ho6 a(eq eqVar) {
-        Context context;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 31 || ((context = this.a) != null && i >= 28 && context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
-            int h = hi7.h(((np4) eqVar.c).t);
-            rid.e("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(ifc.K(h)));
-            ry ryVar = new ry(new qy(h, (byte) 0), new qy(h, (byte) 1));
-            ryVar.b = true;
-            return ryVar.a(eqVar);
+    public final void run() {
+        int i;
+        Bitmap bitmap;
+        wk0 wk0Var = this.d;
+        Paint paint = wk0Var.w;
+        if (wk0Var.f == null) {
+            wk0Var.f = new Bitmap[2];
+            wk0Var.i = new Canvas[2];
         }
-        return new vi7((byte) 27).a(eqVar);
-    }
-
-    @Override
-    public final void b(ene eneVar) {
-        rs2 rs2Var = new rs2("EmojiCompatInitializer", (byte) 0);
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), rs2Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        threadPoolExecutor.execute(new iw2(this, eneVar, threadPoolExecutor, (byte) 21));
-    }
-
-    public final Object c(Context context, z23 z23Var, x18 x18Var) {
-        xb1 xb1Var = new xb1(1, hte.a(x18Var));
-        xb1Var.s();
-        CancellationSignal cancellationSignal = new CancellationSignal();
-        xb1Var.u(new m33(cancellationSignal, (byte) 0));
-        n33 n33Var = new n33(xb1Var);
-        lc lcVar = new lc((byte) 1);
-        context.getClass();
-        r33 a = ek0.a(new ek0(this.a, (byte) 1), z23Var);
-        if (a == null) {
-            n33Var.a(new a23("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else if (context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
-            n33Var.a(new a23("createCredential is not supported on this device", (byte) 3));
-        } else {
-            a.onCreateCredential(context, z23Var, cancellationSignal, lcVar, n33Var);
+        int i2 = (int) (this.b / 15.0f);
+        for (int i3 = 0; i3 < 2; i3++) {
+            if (i3 == 0) {
+                i = wk0Var.s;
+            } else {
+                i = this.c;
+            }
+            int i4 = (int) (i / 15.0f);
+            Bitmap bitmap2 = wk0Var.f[i3];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || wk0Var.f[i3].getWidth() != i2) && (bitmap = wk0Var.f[i3]) != null)) {
+                bitmap.recycle();
+                wk0Var.f[i3] = null;
+            }
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = wk0Var.f;
+            if (bitmapArr[i3] == null) {
+                try {
+                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
+                    wk0Var.i[i3] = new Canvas(wk0Var.f[i3]);
+                    wk0Var.i[i3].scale(i2 / wk0Var.e[i3].getWidth(), i4 / wk0Var.e[i3].getHeight());
+                } catch (Throwable th) {
+                    yc4.g(th, true);
+                }
+            }
+            Bitmap[] bitmapArr2 = wk0Var.f;
+            if (i3 == 1) {
+                bitmapArr2[i3].eraseColor(pqb.v0(pqb.d6, wk0Var.y));
+            } else {
+                bitmapArr2[i3].eraseColor(0);
+            }
+            paint.setAlpha(255);
+            Utilities.stackBlurBitmap(wk0Var.e[i3], 15);
+            Canvas canvas = wk0Var.i[i3];
+            if (canvas != null) {
+                canvas.drawBitmap(wk0Var.e[i3], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            }
         }
-        return xb1Var.q();
-    }
-
-    public final void d(Context context, sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var) {
-        executor.getClass();
-        r33 a = ek0.a(new ek0(context, (byte) 1), sw4Var);
-        if (a == null) {
-            o33Var.a(new pw4("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else {
-            a.onGetCredential(context, sw4Var, cancellationSignal, executor, o33Var);
-        }
-    }
-
-    public final PackageInfo e(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
-    }
-
-    public vk0(Context context, int i) {
-        this.a = context;
+        gl.d3(new oz(this, (byte) 10));
     }
 }

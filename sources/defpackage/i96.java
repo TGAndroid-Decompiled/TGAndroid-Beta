@@ -1,48 +1,56 @@
 package defpackage;
-public final class i96 extends y1 {
-    public final h96 a = new yk6();
-    public final int b;
-    public boolean c;
 
-    public i96(int i) {
-        this.b = i;
+import java.util.AbstractList;
+import java.util.ListIterator;
+public final class i96 extends o5c implements ListIterator {
+    public final byte b;
+    public final AbstractList c;
+
+    public i96(AbstractList abstractList, ListIterator listIterator, byte b) {
+        super(listIterator);
+        this.b = b;
+        this.c = abstractList;
     }
 
     @Override
-    public final boolean b(hl0 hl0Var) {
-        if (this.c) {
-            hl0 hl0Var2 = (hl0) ((yk6) this.a.b);
-            return true;
+    public final Object a(Object obj) {
+        byte b = this.b;
+        AbstractList abstractList = this.c;
+        switch (b) {
+            case 0:
+                return ((j96) abstractList).b.apply(obj);
+            default:
+                return ((k96) abstractList).b.apply(obj);
         }
-        return true;
     }
 
     @Override
-    public final hl0 e() {
-        return this.a;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean f() {
-        return true;
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.a).hasPrevious();
     }
 
     @Override
-    public final xl2 h(tq3 tq3Var) {
-        boolean z = false;
-        if (tq3Var.h) {
-            if (((yk6) this.a.c) != null) {
-                hl0 e = tq3Var.h().e();
-                this.c = ((e instanceof j08) || (e instanceof h96)) ? true : true;
-                return xl2.a(tq3Var.e);
-            }
-            return null;
-        }
-        int i = tq3Var.g;
-        int i2 = this.b;
-        if (i >= i2) {
-            return new xl2(-1, tq3Var.c + i2, false);
-        }
-        return null;
+    public final int nextIndex() {
+        return ((ListIterator) this.a).nextIndex();
+    }
+
+    @Override
+    public final Object previous() {
+        return a(((ListIterator) this.a).previous());
+    }
+
+    @Override
+    public final int previousIndex() {
+        return ((ListIterator) this.a).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

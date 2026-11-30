@@ -1,19 +1,18 @@
 package defpackage;
+public enum h0f implements mrd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class h0f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = j09.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
-        }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+    h0f(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

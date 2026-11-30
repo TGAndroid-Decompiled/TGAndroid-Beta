@@ -1,50 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class je6 extends ue6 {
-    public boolean e0;
-    public final te6 f0;
+import android.location.Location;
+import java.io.Serializable;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+public final class je6 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
+    public final Serializable d;
+    public final Object e;
+    public final Object f;
 
-    public je6(te6 te6Var, Context context, int i, long j, wqb wqbVar, boolean z, boolean z2) {
-        super(context, i, j, false, wqbVar, false, z, z2);
-        this.f0 = te6Var;
-        this.e0 = true;
+    public je6(rg7 rg7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 2;
+        this.c = rg7Var;
+        this.d = str;
+        this.b = i;
+        this.e = objArr;
+        this.f = countDownLatch;
     }
 
     @Override
-    public final void J() {
-        this.f0.B0(null);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je6.run():void");
     }
 
-    @Override
-    public final void N(ArrayList arrayList) {
-        int i;
-        te6 te6Var = this.f0;
-        s67 s67Var = te6Var.J0;
-        if (s67Var != null && s67Var.C3()) {
-            int i2 = 0;
-            if (arrayList != null) {
-                i = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    oe6 oe6Var = (oe6) arrayList.get(i3);
-                    if (oe6Var != null && !nec.D(oe6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                te6Var.q0 = ((oe6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            moa moaVar = te6Var.W;
-            if (i != 1) {
-                i2 = 8;
-            }
-            moaVar.setVisibility(i2);
-        }
-        super.N(arrayList);
+    public je6(rf0 rf0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
+        this.a = b;
+        this.c = rf0Var;
+        this.d = serializable;
+        this.e = obj;
+        this.b = i;
+        this.f = serializable2;
+    }
+
+    public je6(Locale locale, Location location, int i, Locale locale2, zd6 zd6Var) {
+        this.a = (byte) 0;
+        this.c = locale;
+        this.e = location;
+        this.b = i;
+        this.d = locale2;
+        this.f = zd6Var;
     }
 }

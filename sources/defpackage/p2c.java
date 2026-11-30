@@ -1,21 +1,30 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class p2c extends na9 {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+public final class p2c extends ja {
+    public final TLRPC.TL_forumTopic c;
 
-    public p2c(byte b) {
-        this.a = b;
+    public p2c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-    }
-
-    private final void c(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    private final void d(RecyclerView recyclerView, int i, int i2) {
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || p2c.class != obj.getClass()) {
+            return false;
+        }
+        p2c p2cVar = (p2c) obj;
+        if (this.a != p2cVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = p2cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

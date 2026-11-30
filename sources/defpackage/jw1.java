@@ -1,24 +1,17 @@
 package defpackage;
+public final class jw1 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-public final class jw1 extends LinearLayout {
-    public final kw1[] a;
-
-    public jw1(Context context) {
-        super(context);
-        this.a = new kw1[2];
+    public jw1(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a(ps1 ps1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = ps1Var;
-            addView(ps1Var, layoutParams);
-        }
-    }
-
-    public kw1[] getButtons() {
-        return this.a;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jw1.run():void");
     }
 }

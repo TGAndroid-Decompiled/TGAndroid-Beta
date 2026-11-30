@@ -1,12 +1,14 @@
 package defpackage;
 public abstract class k0f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+    public static final qg9 a(Throwable th) {
+        th.getClass();
+        return new qg9(th);
+    }
+
+    public static final void b(Object obj) {
+        if (!(obj instanceof qg9)) {
+            return;
         }
-        return false;
+        throw ((qg9) obj).a;
     }
 }

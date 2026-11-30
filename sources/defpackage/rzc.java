@@ -1,14 +1,15 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class rzc extends FrameLayout implements tqb {
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.a7));
-    }
+import java.util.TimeZone;
+public abstract class rzc {
+    public static String a;
+    public static qzc b;
 
-    @Override
-    public final void updateColors() {
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
     }
 }

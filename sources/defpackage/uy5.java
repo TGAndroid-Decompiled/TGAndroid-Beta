@@ -1,6 +1,13 @@
 package defpackage;
-public class uy5 extends kba {
-    public uy5(int i) {
-        super(mk9.k(i, "An unknown field for index "));
+
+import android.app.KeyguardManager;
+import android.content.Context;
+public abstract class uy5 {
+    public static KeyguardManager a(Context context) {
+        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
+    }
+
+    public static boolean b(KeyguardManager keyguardManager) {
+        return keyguardManager.isDeviceSecure();
     }
 }

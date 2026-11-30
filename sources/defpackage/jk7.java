@@ -1,19 +1,25 @@
 package defpackage;
-public final class jk7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
+
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+public final class jk7 extends jx2 {
+    public hl7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public Object e;
+    public final kk7 f;
     public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+
+    public jk7(kk7 kk7Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.f = kk7Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.e(null, this);
+    }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class ryd implements et7 {
-    public static final ryd a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import java.io.Closeable;
+public abstract class ryd {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                hne.a(th, th2);
+            }
         }
-        throw new ClassCastException();
     }
 }

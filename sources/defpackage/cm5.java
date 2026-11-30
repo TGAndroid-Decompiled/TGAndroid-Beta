@@ -1,50 +1,33 @@
 package defpackage;
 
 import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class cm5 implements em5 {
-    public IBinder a;
+public final class cm5 implements em5, IInterface {
+    public final IBinder a;
 
-    @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
+    public cm5(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final Parcel a(Parcel parcel, int i) {
         Parcel obtain = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(1);
-            playbackStateCompat.writeToParcel(obtain, 0);
-            this.a.transact(3, obtain, null, 1);
+            try {
+                this.a.transact(i, parcel, obtain, 0);
+                obtain.readException();
+                return obtain;
+            } catch (RuntimeException e) {
+                obtain.recycle();
+                throw e;
+            }
         } finally {
-            obtain.recycle();
+            parcel.recycle();
         }
     }
 
     @Override
     public final IBinder asBinder() {
         return this.a;
-    }
-
-    @Override
-    public final void g(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(9, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
     }
 }

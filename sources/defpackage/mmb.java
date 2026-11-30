@@ -1,11 +1,27 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class mmb extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(16.0f));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class mmb {
+    public final j94[] a;
+    public final boolean b;
+    public final char c;
+
+    public mmb(j94[] j94VarArr, boolean z, int i) {
+        this.a = j94VarArr;
+        boolean z2 = false;
+        if (j94VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static lmb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
+    }
+
+    public abstract void c(a15 a15Var, TaskCompletionSource taskCompletionSource);
 }

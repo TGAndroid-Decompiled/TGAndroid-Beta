@@ -1,24 +1,36 @@
 package defpackage;
-public final class bi1 implements Runnable {
-    public final byte a;
-    public final wi1 b;
 
-    public bi1(wi1 wi1Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bi1 implements RequestDelegate {
+    public final byte a;
+    public final ii1 b;
+
+    public bi1(ii1 ii1Var, byte b) {
         this.a = b;
-        this.b = wi1Var;
+        this.b = ii1Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        wi1 wi1Var = this.b;
+        ii1 ii1Var = this.b;
         switch (b) {
             case 0:
-                wi1Var.getClass();
-                ht2.v(null, 2131752193, d41.b0(wi1Var), 2131624000, 36);
+                gl.d3(new a31(ii1Var, tLObject, (byte) 26));
+                return;
+            case 1:
+                gl.d3(new a31(ii1Var, tL_error, (byte) 25));
+                return;
+            case 2:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    gl.d3(new zh1(ii1Var, (byte) 3));
+                    return;
+                }
                 return;
             default:
-                wi1Var.Y0();
+                gl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
                 return;
         }
     }

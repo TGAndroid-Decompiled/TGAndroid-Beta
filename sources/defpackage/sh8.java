@@ -1,20 +1,13 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public final class sh8 extends yx6 {
-    public final MediaRouter.RouteInfo a;
-
-    public sh8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+public abstract class sh8 {
+    public static Bundle a(PlaybackState playbackState) {
+        return playbackState.getExtras();
     }
 
-    @Override
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    public static void b(PlaybackState.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
     }
 }

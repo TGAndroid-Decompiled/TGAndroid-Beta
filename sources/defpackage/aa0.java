@@ -1,35 +1,40 @@
 package defpackage;
-
-import java.util.List;
-public final class aa0 extends u03 {
+public final class aa0 {
     public final String a;
-    public final int b;
-    public final List c;
+    public final String b;
 
-    public aa0(String str, int i, List list) {
+    public aa0(String str, String str2) {
         this.a = str;
-        this.b = i;
-        this.c = list;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            m6d.h("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof u03) {
-            aa0 aa0Var = (aa0) ((u03) obj);
-            if (this.a.equals(aa0Var.a) && this.b == aa0Var.b && this.c.equals(aa0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof aa0) {
+                aa0 aa0Var = (aa0) obj;
+                if (this.a.equals(aa0Var.a) && this.b.equals(aa0Var.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return b00.k(sb, this.b, "}");
     }
 }

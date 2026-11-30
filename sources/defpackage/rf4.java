@@ -1,32 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class rf4 implements rfc {
-    public final byte a;
-    public final rg4 b;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class rf4 extends FrameLayout {
+    public ImageView a;
+    public TextView b;
+    public int c;
+    public boolean d;
+    public Boolean e;
 
-    public rf4(rg4 rg4Var, byte b) {
-        this.a = b;
-        this.b = rg4Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        TextView textView = this.b;
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), pqb.j0);
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        rg4 rg4Var = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                rg4Var.finishFragment();
-                return;
-            case 1:
-            case 3:
-                rg4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
-            case 2:
-            default:
-                rg4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
     }
 }

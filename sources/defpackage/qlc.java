@@ -1,45 +1,50 @@
 package defpackage;
 
 import android.view.View;
-public final class qlc implements j99, k99 {
-    public final wlc a;
+import java.lang.ref.WeakReference;
+public final class qlc {
+    public final WeakReference a;
 
-    public qlc(wlc wlcVar) {
-        this.a = wlcVar;
+    public qlc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        lfc lfcVar = this.a.b;
-        if (lfcVar == null) {
-            return false;
-        }
-        return ((Boolean) lfcVar.i(Integer.valueOf(((ulc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        wlc wlcVar = this.a;
-        vlc vlcVar = wlcVar.E;
-        if (vlcVar == null || vlcVar.b()) {
-            ulc ulcVar = (ulc) view;
-            if (i == wlcVar.G && wlcVar.E != null) {
-                return;
-            }
-            lfc lfcVar = wlcVar.m0;
-            if (lfcVar != null && ((Boolean) lfcVar.i(Integer.valueOf(ulcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            wlcVar.e(ulcVar.a.a, i);
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
         }
     }
 
-    @Override
-    public final boolean u(View view) {
-        return false;
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
     }
 
-    @Override
-    public final void r(View view, float f, float f2) {
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(tlc tlcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (tlcVar != null) {
+                view.animate().setListener(new xf8((Object) tlcVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
     }
 }

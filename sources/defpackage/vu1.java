@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vu1 implements Runnable {
+import android.animation.ValueAnimator;
+public final class vu1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final jv1 b;
-    public final TLRPC.Chat c;
+    public final pi7 b;
 
-    public vu1(jv1 jv1Var, TLRPC.Chat chat, byte b) {
+    public vu1(pi7 pi7Var, byte b) {
         this.a = b;
-        this.b = jv1Var;
-        this.c = chat;
+        this.b = pi7Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        jv1 jv1Var = this.b;
+        pi7 pi7Var = this.b;
         switch (b) {
             case 0:
-                d41.b0(jv1Var.a).Q(2131623990, 36, nd6.a0(null, null, 2131742435, chat.title)).k(true);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 1:
-                jv1Var.n(chat);
-                return;
-            case 2:
-                jv1Var.a(chat);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                jv1Var.a.Ba(chat);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

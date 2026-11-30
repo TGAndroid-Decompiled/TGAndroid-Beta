@@ -1,12 +1,12 @@
 package defpackage;
+public final class ki4 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ki4 extends FrameLayout {
-    public t49 a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public ki4(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 }

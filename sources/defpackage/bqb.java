@@ -1,80 +1,71 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class bqb extends tmc implements TextureView.SurfaceTextureListener {
-    public cqb M;
-    public final Object N;
-    public boolean O;
-    public boolean P;
-    public int Q;
-    public int R;
-    public int S;
-
-    public bqb(String str) {
-        super(str);
-        this.N = new Object();
-    }
-
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+public final class bqb implements SensorEventListener {
     @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.N) {
-            if (f == 0.0f) {
-                z = true;
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (!a.x && a.w) {
+            if (f > 500.0f) {
+                ceil = 1.0f;
+                pqb.h = 1.0f;
             } else {
-                z = false;
+                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+                pqb.h = ceil;
             }
-            this.O = z;
-        }
-        super.g(f);
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.N) {
-            if (!this.O) {
-                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    cqb cqbVar = this.M;
-                    if (cqbVar != null) {
-                        cqbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+            long j = 1800;
+            if (ceil <= pqb.q) {
+                MediaController z = MediaController.z();
+                if (z.J) {
+                    if (!z.I()) {
+                        y57 y57Var = z.v0;
+                        if (y57Var != null && (y57.Q4(y57Var.k) || z.v0.g4())) {
+                            return;
+                        }
+                    } else {
+                        return;
                     }
-                    this.Q = videoFrame.getRotatedWidth();
-                    this.R = videoFrame.getRotatedHeight();
-                    this.S = videoFrame.getRotation();
                 }
+                if (pqb.j) {
+                    pqb.j = false;
+                    gl.r(pqb.l);
+                }
+                if (!pqb.k) {
+                    pqb.k = true;
+                    sv svVar = pqb.m;
+                    if (Math.abs(pqb.i - SystemClock.elapsedRealtime()) < 12000) {
+                        j = 12000;
+                    }
+                    gl.e3(svVar, j);
+                    return;
+                }
+                return;
+            }
+            if (pqb.k) {
+                pqb.k = false;
+                gl.r(pqb.m);
+            }
+            if (!pqb.j) {
+                pqb.j = true;
+                sv svVar2 = pqb.l;
+                if (Math.abs(pqb.i - SystemClock.elapsedRealtime()) < 12000) {
+                    j = 12000;
+                }
+                gl.e3(svVar2, j);
             }
         }
-        super.onFrame(videoFrame);
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new uo3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,25 +1,18 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class ut1 extends if8 {
-    public final Bitmap a;
-    public final ArrayList b;
-    public final zv1 c;
+import android.content.Context;
+public abstract class ut1 extends l99 implements y8b {
+    public final cv1 f3;
 
-    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = zv1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public ut1(cv1 cv1Var, Context context, av1 av1Var) {
+        super(context, av1Var);
+        this.f3 = cv1Var;
     }
 
     @Override
-    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.G((lq6) this.b.get(0), qhcVar, z, i2, z2, 0L);
-    }
-
-    @Override
-    public final hp5 k(int i) {
-        return new hp5(this.a, null, 0);
+    public final void b(int[] iArr) {
+        cv1 cv1Var = this.f3;
+        iArr[0] = ((int) cv1Var.Q9) - gl.M(4.0f);
+        iArr[1] = ck9.f(3.0f, cv1Var.A0.getPaddingBottom(), cv1Var.A0.getMeasuredHeight());
     }
 }

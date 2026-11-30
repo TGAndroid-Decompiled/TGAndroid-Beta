@@ -1,14 +1,48 @@
 package defpackage;
-public interface z43 {
-    boolean a();
 
-    void b();
+import java.util.List;
+public final class z43 implements ygb {
+    public static final e51 c = new e51(new q31((byte) 3), am7.b);
+    public final op5 a;
+    public final long[] b;
 
-    void c();
+    public z43(defpackage.rb9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z43.<init>(rb9):void");
+    }
 
-    boolean d();
+    @Override
+    public final int b(long j) {
+        int b = xec.b(this.b, j, false);
+        if (b < this.a.size()) {
+            return b;
+        }
+        return -1;
+    }
 
-    void e();
+    @Override
+    public final long i(int i) {
+        boolean z;
+        if (i < this.a.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yye.f(z);
+        return this.b[i];
+    }
 
-    void f(float f);
+    @Override
+    public final List l(long j) {
+        int f = xec.f(this.b, j, false);
+        if (f == -1) {
+            mp5 mp5Var = op5.b;
+            return rb9.e;
+        }
+        return (op5) this.a.get(f);
+    }
+
+    @Override
+    public final int q() {
+        return this.a.size();
+    }
 }

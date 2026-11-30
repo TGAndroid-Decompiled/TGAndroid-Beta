@@ -1,18 +1,17 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class ln8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class ln8 extends uy3 {
+    public final on8 Q1;
 
-    @Override
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public ln8(on8 on8Var, qu0 qu0Var, Context context, kqb kqbVar, ArrayList arrayList) {
+        super(qu0Var, context, kqbVar, arrayList);
+        this.Q1 = on8Var;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void H0() {
+        this.Q1.dismiss();
     }
 }

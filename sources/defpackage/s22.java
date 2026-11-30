@@ -1,21 +1,42 @@
 package defpackage;
 
 import android.view.View;
-import java.io.Serializable;
-public final class s22 implements pfc, qfc {
-    public final y22 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class s22 implements b99, x22 {
+    public final g32 a;
 
-    @Override
-    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
-        this.a.P(ebcVar, view);
-        return Boolean.TRUE;
+    public s22(g32 g32Var) {
+        this.a = g32Var;
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.P((ebc) obj, (View) obj2);
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        g32 g32Var = this.a;
+        g32Var.b.a(true);
+        g32Var.K.b(tL_userContact_old2, z, i, j);
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        Object O;
+        g32 g32Var = this.a;
+        r99 adapter = g32Var.s.getAdapter();
+        c32 c32Var = g32Var.G;
+        if (adapter == c32Var) {
+            O = c32Var.E(i);
+        } else {
+            a32 a32Var = g32Var.F;
+            O = a32Var.O(a32Var.S(i), a32Var.Q(i));
+        }
+        if (O != null) {
+            g32Var.P((f32) view, O);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

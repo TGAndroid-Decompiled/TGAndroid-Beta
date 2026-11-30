@@ -1,13 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class ikc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+import java.util.LinkedHashMap;
+public final class ikc {
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (ekc ekcVar : linkedHashMap.values()) {
+            ekcVar.a();
+        }
+        linkedHashMap.clear();
     }
 }

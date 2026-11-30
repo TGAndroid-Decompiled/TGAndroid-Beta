@@ -1,74 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class bz1 implements qx4 {
+import org.telegram.ui.Components.l;
+public final class bz1 implements Runnable {
     public final byte a;
-    public final c b;
-    public final FrameLayout c;
+    public final l b;
+    public final gz1 c;
 
-    public bz1(c cVar, FrameLayout frameLayout, byte b) {
+    public bz1(l lVar, gz1 gz1Var, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+        this.b = lVar;
+        this.c = gz1Var;
     }
 
     @Override
-    public final void b(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        wr1 wr1Var = null;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
+        gz1 gz1Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout.getLocationInWindow(iArr);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                rpa rpaVar = chatActivityEnterView.b2;
-                rpaVar.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = rpaVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
+                lVar.removeView(gz1Var);
+                return;
+            case 1:
+                lVar.removeView(gz1Var);
+                return;
+            case 2:
+                lVar.removeView(gz1Var);
+                if (lVar.a == gz1Var) {
+                    lVar.a = null;
+                    return;
                 }
-                zv1 zv1Var = chatActivityEnterView.E3;
-                if (zv1Var != null) {
-                    wr1Var = zv1Var.A0;
-                }
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
-                }
-                canvas.restore();
                 return;
             default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout.getLocationInWindow(iArr3);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                rpa rpaVar2 = chatActivityEnterView2.b2;
-                rpaVar2.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = rpaVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
+                lVar.removeView(gz1Var);
+                if (lVar.b == gz1Var) {
+                    lVar.b = null;
+                    return;
                 }
-                zv1 zv1Var2 = chatActivityEnterView2.E3;
-                if (zv1Var2 != null) {
-                    wr1Var = zv1Var2.A0;
-                }
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
-                }
-                canvas.restore();
                 return;
         }
     }

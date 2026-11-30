@@ -1,59 +1,22 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class hp5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
-
-    public hp5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            dp5.z().D(this.a);
-        }
-    }
-
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
+public abstract class hp5 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
             }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = dp5.z().l(this.a);
-        if (!dp5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof q49) {
-                        ((q49) drawable).x(false);
-                    } else if (drawable instanceof ln) {
-                        ((ln) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
             }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
         }
-        this.a = null;
-        this.c = null;
-        this.d = null;
+        kr5.i("cannot store more than MAX_VALUE elements");
+        return 0;
     }
 
-    public hp5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
-    }
+    public abstract hp5 a(Object obj);
 }

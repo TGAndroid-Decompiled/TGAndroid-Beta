@@ -1,31 +1,210 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class cw2 implements Comparator {
-    public final byte a;
-    public final Collator b;
-    public final Object c;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+public final class cw2 extends sf0 {
+    public final ContentResolver a;
+    public Uri b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public cw2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    public cw2(Context context) {
+        super(false);
+        this.a = context.getContentResolver();
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                rw2 rw2Var = (rw2) obj3;
-                return collator.compare(nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
-            default:
-                zj6 zj6Var = (zj6) obj3;
-                return collator.compare(nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj).user_id), true), nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new t73(e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new t73(e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new t73(e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
         }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(w73 w73Var) {
+        int i;
+        int i2;
+        AssetFileDescriptor openAssetFileDescriptor;
+        long j;
+        long min;
+        try {
+            try {
+                Uri uri = w73Var.a;
+                long j2 = w73Var.f;
+                long j3 = w73Var.e;
+                Uri normalizeScheme = uri.normalizeScheme();
+                this.b = normalizeScheme;
+                transferInitializing(w73Var);
+                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
+                ContentResolver contentResolver = this.a;
+                if (equals) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
+                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
+                } else {
+                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
+                }
+                this.c = openAssetFileDescriptor;
+                if (openAssetFileDescriptor != null) {
+                    long length = openAssetFileDescriptor.getLength();
+                    FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
+                    this.d = fileInputStream;
+                    int i3 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
+                    if (i3 != 0 && j3 > length) {
+                        throw new t73((Exception) null, 2008);
+                    }
+                    long startOffset = openAssetFileDescriptor.getStartOffset();
+                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                    if (skip == j3) {
+                        if (i3 == 0) {
+                            FileChannel channel = fileInputStream.getChannel();
+                            long size = channel.size();
+                            if (size == 0) {
+                                this.e = -1L;
+                                j = -1;
+                            } else {
+                                j = size - channel.position();
+                                this.e = j;
+                                if (j < 0) {
+                                    throw new t73((Exception) null, 2008);
+                                }
+                            }
+                        } else {
+                            j = length - skip;
+                            this.e = j;
+                            if (j < 0) {
+                                throw new t73((Exception) null, 2008);
+                            }
+                        }
+                        int i4 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+                        if (i4 != 0) {
+                            if (j == -1) {
+                                min = j2;
+                            } else {
+                                min = Math.min(j, j2);
+                            }
+                            this.e = min;
+                        }
+                        this.f = true;
+                        transferStarted(w73Var);
+                        if (i4 != 0) {
+                            return j2;
+                        }
+                        return this.e;
+                    }
+                    throw new t73((Exception) null, 2008);
+                }
+                i = 2000;
+                try {
+                    throw new t73(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
+                } catch (IOException e) {
+                    e = e;
+                    if (e instanceof FileNotFoundException) {
+                        i2 = 2005;
+                    } else {
+                        i2 = i;
+                    }
+                    throw new t73(e, i2);
+                }
+            } catch (bw2 e2) {
+                throw e2;
+            }
+        } catch (IOException e3) {
+            e = e3;
+            i = 2000;
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new t73(e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = xec.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.e;
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

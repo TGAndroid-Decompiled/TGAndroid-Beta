@@ -1,27 +1,44 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
-public final class zz8 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final byte a;
-    public final e b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+public final class zz8 {
+    public final short a;
+    public final byte[] b;
+    public final Object c;
+    public final Object d;
 
-    public zz8(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public zz8(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
+        List unmodifiableList;
+        this.c = str;
+        this.a = i2;
+        if (arrayList == null) {
+            unmodifiableList = Collections.EMPTY_LIST;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+        }
+        this.d = unmodifiableList;
+        this.b = bArr;
     }
 
-    @Override
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((d09) eVar).c0();
-                return;
-            default:
-                ((rxc) eVar).k0(true);
-                return;
+    public final int a() {
+        short s = this.a;
+        if (s != 2) {
+            if (s != 3) {
+                return 0;
+            }
+            return 512;
         }
+        return 2048;
+    }
+
+    public zz8(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
+        this.c = uuid;
+        this.a = i;
+        this.b = bArr;
+        this.d = uuidArr;
     }
 }

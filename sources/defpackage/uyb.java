@@ -1,17 +1,39 @@
 package defpackage;
-public enum uyb extends szb {
+public enum uyb extends izb {
     public uyb() {
-        super("CharacterReferenceInRcdata", 3);
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        int[] c = cxbVar.c(null, false);
-        if (c == null) {
-            cxbVar.f('&');
-        } else {
-            cxbVar.h(new String(c, 0, c.length));
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    dxb dxbVar = izb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            swbVar.m(this);
+                            swbVar.c = izb.D0;
+                            return;
+                        }
+                        swbVar.l(this);
+                        swbVar.j();
+                        swbVar.c = dxbVar;
+                        return;
+                    }
+                    swbVar.j();
+                    swbVar.c = dxbVar;
+                    return;
+                }
+                swbVar.m(this);
+                swbVar.c = izb.B0;
+                return;
+            }
+            swbVar.m(this);
+            swbVar.c = izb.A0;
+            return;
         }
-        cxbVar.c = szb.c;
+        swbVar.c = izb.x0;
     }
 }

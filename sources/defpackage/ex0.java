@@ -1,55 +1,49 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ex0 implements RequestDelegate {
-    public final byte a;
-    public final int b;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+public final class ex0 extends lx0 {
+    public final nx0 I;
 
-    public ex0(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public ex0(nx0 nx0Var, Context context) {
+        super(nx0Var, context);
+        this.I = nx0Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new fx0(i, (byte) 0));
-                return;
-            case 1:
-                String str = LaunchActivity.C1;
-                hm.c3(new y26(tLObject, i, (byte) 1));
-                return;
-            case 2:
-                String str2 = LaunchActivity.C1;
-                hm.c3(new y26(tLObject, i, (byte) 0));
-                return;
-            case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                return;
-            case 4:
-                hm.c3(new y26(i, tLObject));
-                return;
-            case 5:
-                VoIPGroupNotification.a(i, tLObject, tL_error);
-                return;
-            case 6:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    ye7.t1(i).Z3((TLRPC.TL_updates) tLObject, false);
-                    return;
-                }
-                return;
-            default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.I.W(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            yc4.g(e, true);
+            return true;
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(2131296353, new oy((byte) 3));
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        nx0 nx0Var = this.I;
+        nx0Var.h = null;
+        nx0Var.c.requestApplyInsets();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
     }
 }

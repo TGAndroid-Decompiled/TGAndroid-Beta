@@ -1,49 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class q71 extends my0 {
-    public static final int m1 = 0;
-    public final byte l1;
+import j$.util.Objects;
+public final class q71 extends ja {
+    public u61 c;
+    public d71 d;
 
-    public q71(int i, wqb wqbVar, Context context, boolean z) {
-        super(i, wqbVar, context, z);
-        this.l1 = (byte) 2;
-    }
-
-    @Override
-    public final boolean E() {
-        switch (this.l1) {
-            case 0:
-                return false;
-            default:
-                return super.E();
+    public final boolean equals(Object obj) {
+        d71 d71Var;
+        d71 d71Var2;
+        u61 u61Var;
+        u61 u61Var2;
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void q0() {
-        switch (this.l1) {
-            case 2:
-                super.q0();
-                try {
-                    int v0 = brb.v0(brb.h5, this.J0);
-                    if (this.H0 != v0) {
-                        K(v0);
-                        return;
+        if (obj != null && q71.class == obj.getClass()) {
+            q71 q71Var = (q71) obj;
+            int i = this.a;
+            if (i == q71Var.a) {
+                if (i == 1 && (u61Var = this.c) != null && (u61Var2 = q71Var.c) != null) {
+                    if (u61Var.a == u61Var2.a) {
+                        return true;
                     }
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
+                    return false;
+                } else if (i == 2 && (d71Var = this.d) != null && (d71Var2 = q71Var.d) != null) {
+                    return Objects.equals(d71Var.a, d71Var2.a);
                 }
-            default:
-                super.q0();
-                return;
+            }
         }
-    }
-
-    public q71(byte b, Context context, boolean z) {
-        super(context, z);
-        this.l1 = b;
+        return false;
     }
 }

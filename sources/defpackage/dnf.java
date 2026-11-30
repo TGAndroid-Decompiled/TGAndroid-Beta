@@ -1,17 +1,170 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import j$.util.DesugarCollections;
 import java.nio.charset.Charset;
-public abstract class dnf {
-    public static final Charset a;
-    public static final byte[] b;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class dnf extends ykf implements RandomAccess, fnf {
+    public final List b;
 
     static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+        new dnf();
+    }
+
+    public dnf(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof fnf) {
+            collection = ((fnf) collection).zzh();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final Object b(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof klf) {
+            klf klfVar = (klf) obj;
+            Charset charset = rmf.a;
+            if (klfVar.j() == 0) {
+                str = "";
+            } else {
+                str = new String(klfVar.b, 0, klfVar.j(), charset);
+            }
+            int j = klfVar.j();
+            byte[] bArr = klfVar.b;
+            vof.a.getClass();
+            if (bjd.b(j, bArr)) {
+                list.set(i, str);
+            }
+            return str;
+        }
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, rmf.a);
+        bjd bjdVar = vof.a;
+        int length = bArr2.length;
+        bjdVar.getClass();
+        if (bjd.b(length, bArr2)) {
+            list.set(i, str2);
+        }
+        return str2;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (remove instanceof klf) {
+            klf klfVar = (klf) remove;
+            Charset charset = rmf.a;
+            if (klfVar.j() == 0) {
+                return "";
+            }
+            return new String(klfVar.b, 0, klfVar.j(), charset);
+        }
+        return new String((byte[]) remove, rmf.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof klf) {
+            klf klfVar = (klf) obj2;
+            Charset charset = rmf.a;
+            if (klfVar.j() == 0) {
+                return "";
+            }
+            return new String(klfVar.b, 0, klfVar.j(), charset);
+        }
+        return new String((byte[]) obj2, rmf.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override
+    public final fnf zzd() {
+        if (this.a) {
+            return new rof(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final qmf zzg(int i) {
+        List list = this.b;
+        if (i >= list.size()) {
+            ArrayList arrayList = new ArrayList(i);
+            arrayList.addAll(list);
+            return new dnf(arrayList);
+        }
+        q09.c();
+        return null;
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    public dnf(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
+    }
+
+    public dnf() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

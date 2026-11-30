@@ -1,6 +1,17 @@
 package defpackage;
-public interface lge {
-    vie zzb(Class cls);
+public final class lge implements us7 {
+    public static final lge a = new Object();
 
-    boolean zzc(Class cls);
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

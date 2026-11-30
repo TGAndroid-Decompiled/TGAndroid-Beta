@@ -1,43 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class y8c implements n7b {
-    public final TLRPC.InputStickerSet a;
-    public final e9c b;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class y8c extends do4 implements RunnableFuture {
+    public volatile x8c n;
 
-    public y8c(e9c e9cVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = e9cVar;
-        this.a = inputStickerSet;
+    public y8c(Callable callable) {
+        this.n = new x8c(this, callable);
     }
 
     @Override
-    public final void a() {
-        e9c e9cVar = this.b;
-        aa9 adapter = e9cVar.n.getAdapter();
-        d9c d9cVar = e9cVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == d9cVar) {
-            while (i < d9cVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) d9cVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    d9cVar.F(stickerSetCovered, null);
-                    return;
+    public final void d() {
+        x8c x8cVar;
+        Object obj = this.a;
+        if ((obj instanceof i2) && ((i2) obj).a && (x8cVar = this.n) != null) {
+            sv svVar = x8c.e;
+            sv svVar2 = x8c.d;
+            Runnable runnable = (Runnable) x8cVar.get();
+            if (runnable instanceof Thread) {
+                ts5 ts5Var = new ts5(x8cVar);
+                ts5Var.a(Thread.currentThread());
+                if (x8cVar.compareAndSet(runnable, ts5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
                 }
-                i++;
             }
-            return;
         }
-        w7b w7bVar = e9cVar.w;
-        ArrayList arrayList = w7bVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                w7bVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+        this.n = null;
+    }
+
+    @Override
+    public final String j() {
+        x8c x8cVar = this.n;
+        if (x8cVar != null) {
+            return "task=[" + x8cVar + "]";
         }
+        return super.j();
+    }
+
+    @Override
+    public final void run() {
+        x8c x8cVar = this.n;
+        if (x8cVar != null) {
+            x8cVar.run();
+        }
+        this.n = null;
     }
 }

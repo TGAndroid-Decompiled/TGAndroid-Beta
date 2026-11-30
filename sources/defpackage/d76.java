@@ -1,17 +1,24 @@
 package defpackage;
+public final class d76 implements Runnable {
+    public final byte a;
+    public final h76 b;
 
-import android.content.Context;
-public final class d76 extends z09 {
-    public final g76 t1;
-
-    public d76(g76 g76Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.t1 = g76Var;
+    public d76(h76 h76Var, byte b) {
+        this.a = b;
+        this.b = h76Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.t1.F = null;
+    public final void run() {
+        byte b = this.a;
+        h76 h76Var = this.b;
+        switch (b) {
+            case 0:
+                h76Var.b();
+                return;
+            default:
+                h76Var.c();
+                return;
+        }
     }
 }

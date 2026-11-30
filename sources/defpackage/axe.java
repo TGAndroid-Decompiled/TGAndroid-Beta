@@ -1,35 +1,91 @@
 package defpackage;
 public abstract class axe {
-    public static ki8 a(ki8 ki8Var, ki8 ki8Var2) {
-        if (ki8Var != null) {
-            pl4 pl4Var = ki8Var.a;
-            if (ki8Var2 != null) {
-                ji8 ji8Var = new ji8();
-                for (int i = 0; i < pl4Var.a.size(); i++) {
-                    if (ki8Var2.a(pl4Var.a(i))) {
-                        ji8Var.a.b(pl4Var.a(i));
-                    }
-                }
-                return ji8Var.b();
-            }
+    public static int a(be1 be1Var, int i, int i2, int i3) {
+        boolean z;
+        if (Math.max(Math.max(i, i2), i3) <= 31) {
+            z = true;
+        } else {
+            z = false;
         }
-        return ki8.b;
+        yye.f(z);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        rse.a(rse.a(i4, i5), 1 << i3);
+        if (be1Var.b() >= i) {
+            int f = be1Var.f(i);
+            if (f == i4) {
+                if (be1Var.b() >= i2) {
+                    int f2 = be1Var.f(i2);
+                    f += f2;
+                    if (f2 == i5) {
+                        if (be1Var.b() < i3) {
+                            return -1;
+                        }
+                        return be1Var.f(i3) + f;
+                    }
+                } else {
+                    return -1;
+                }
+            }
+            return f;
+        }
+        return -1;
     }
 
-    public static void b(oi8 oi8Var, vy6 vy6Var) {
-        int i = vy6Var.b;
-        long j = vy6Var.c;
-        kq5 kq5Var = vy6Var.a;
-        if (i == -1) {
-            if (oi8Var.m0(20)) {
-                oi8Var.N0(kq5Var);
-            } else if (!kq5Var.isEmpty()) {
-                oi8Var.D0((dv6) kq5Var.get(0));
+    public static void b(be1 be1Var) {
+        be1Var.n(3);
+        be1Var.n(8);
+        boolean e = be1Var.e();
+        boolean e2 = be1Var.e();
+        if (e) {
+            be1Var.n(5);
+        }
+        if (e2) {
+            be1Var.n(6);
+        }
+    }
+
+    public static void c(be1 be1Var) {
+        int i;
+        int f;
+        int f2 = be1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            be1Var.n(6);
+            return;
+        }
+        int i3 = 5;
+        int a = a(be1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            be1Var.n(a * 7);
+        } else if (f2 == 2) {
+            if (be1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
+            } else {
+                i = 5;
             }
-        } else if (oi8Var.m0(20)) {
-            oi8Var.T(kq5Var, vy6Var.b, j);
-        } else if (!kq5Var.isEmpty()) {
-            oi8Var.r((dv6) kq5Var.get(0), j);
+            int i4 = 0;
+            while (i4 < a) {
+                if (be1Var.e()) {
+                    be1Var.n(7);
+                    f = 0;
+                } else {
+                    if (be1Var.f(2) == 3 && be1Var.f(i3) * i != 0) {
+                        be1Var.m();
+                    }
+                    f = be1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        be1Var.m();
+                    }
+                    be1Var.m();
+                }
+                if (f != 0 && f != 180 && be1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
         }
     }
 }

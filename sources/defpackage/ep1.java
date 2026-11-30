@@ -1,37 +1,47 @@
 package defpackage;
 
-import android.text.style.URLSpan;
-import android.view.View;
-public final class ep1 implements sfc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ep1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final cv1 d;
 
-    public ep1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public ep1(cv1 cv1Var, boolean z, boolean z2, boolean z3) {
+        this.d = cv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
     @Override
-    public final Object a(Object obj) {
-        byte b = this.a;
-        bd2 bd2Var = null;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = (zv1) obj3;
-                View view = (View) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                s67 s67Var = zv1Var.v5;
-                if (view instanceof bd2) {
-                    bd2Var = (bd2) view;
-                }
-                zv1Var.m6(uRLSpan, false, s67Var, bd2Var);
-                return Boolean.TRUE;
-            default:
-                return oj8.d((View) obj, (String) obj3, (String) obj2, null, null);
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        cv1 cv1Var = this.d;
+        cv1Var.b3 = null;
+        ImageView imageView = cv1Var.Y2;
+        int i3 = 4;
+        if (this.a) {
+            i = 0;
+        } else {
+            i = 4;
         }
+        imageView.setVisibility(i);
+        ImageView imageView2 = cv1Var.a3;
+        if (this.b) {
+            i2 = 0;
+        } else {
+            i2 = 4;
+        }
+        imageView2.setVisibility(i2);
+        RadialProgressView radialProgressView = cv1Var.Z2;
+        if (this.c) {
+            i3 = 0;
+        }
+        radialProgressView.setVisibility(i3);
     }
 }

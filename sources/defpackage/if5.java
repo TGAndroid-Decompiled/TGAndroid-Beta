@@ -1,57 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class if5 implements Runnable {
+import java.util.LinkedHashMap;
+public final class if5 implements op3 {
     public final byte a;
-    public final kf5 b;
-    public final String c;
-    public final int d;
+    public final Object b;
+    public final Object c;
 
-    public if5(kf5 kf5Var, String str, int i, byte b) {
+    public if5(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = kf5Var;
-        this.c = str;
-        this.d = i;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
+    public final void dispose() {
         switch (this.a) {
             case 0:
-                kf5 kf5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (kf5Var.e != null) {
-                    kf5Var.e = null;
-                    hm.c3(new if5(kf5Var, str, i, (byte) 1));
-                    return;
-                }
+                ((jf5) this.b).c.removeCallbacks((dvb) this.c);
                 return;
             default:
-                kf5 kf5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                kf5Var2.e = null;
-                if (!de2.T(kf5Var2.x.P1) && kf5Var2.x.Q1 != null) {
-                    arrayList = new ArrayList(kf5Var2.x.Q1.participants.participants);
+                String str = (String) this.b;
+                mk7 mk7Var = (mk7) this.c;
+                synchronized (nk7.b) {
+                    LinkedHashMap linkedHashMap = nk7.c;
+                    nk7 nk7Var = (nk7) linkedHashMap.get(str);
+                    if (nk7Var != null) {
+                        nk7Var.a.remove(mk7Var);
+                        if (nk7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            nk7Var.stopWatching();
+                        }
+                    }
                 }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.c(new er6(kf5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    kf5Var2.h = false;
-                }
-                ky9 ky9Var = kf5Var2.d;
-                boolean w = de2.w(3, kf5Var2.x.P1);
-                if (de2.T(kf5Var2.x.P1)) {
-                    j = kf5Var2.x.P1.id;
-                } else {
-                    j = 0;
-                }
-                ky9Var.g(str2, w, false, true, false, j, false, 2, i2);
                 return;
         }
     }

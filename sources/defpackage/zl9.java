@@ -1,26 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class zl9 extends dbc {
-    public static final int b = 0;
+import org.telegram.tgnet.TLRPC;
+public interface zl9 {
+    void a();
 
-    static {
-        dbc.h(new dbc());
-    }
+    void b(int i, int i2);
 
-    @Override
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ((am9) view).g((ml0) ebcVar.H, (nk9) ebcVar.I);
-    }
+    void c(TLRPC.Photo photo);
 
-    @Override
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new am9(context, wqbVar);
-    }
+    void d(TLRPC.Document document);
 
-    @Override
-    public final boolean f() {
-        return false;
-    }
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

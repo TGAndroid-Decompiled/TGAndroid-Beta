@@ -1,104 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class wp9 extends x4b {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
+public final class wp9 {
+    public final String a;
+    public final mr9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final nr9 f;
+    public final or9 g;
+    public final Range h;
+    public final kp i;
+    public final float j;
 
-    public wp9(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
-        }
-    }
-
-    @Override
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = brb.c2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        float L = hm.L(6.0f);
-        if (this.a) {
-            f = 8.0f;
-        } else {
-            f = 9.0f;
-        }
-        canvas.drawCircle(L, hm.L(f), hm.L(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f2 = this.d;
-            int i = this.e;
-            float f3 = (((float) (i * j)) / 400.0f) + f2;
-            this.d = f3;
-            if (i > 0 && f3 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f3 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
-        }
-    }
-
-    @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hm.L(10.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hm.L(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public wp9(String str, mr9 mr9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, nr9 nr9Var, or9 or9Var, Range range, kp kpVar, float f) {
+        this.a = str;
+        this.b = mr9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = nr9Var;
+        this.g = or9Var;
+        this.h = range;
+        this.i = kpVar;
+        this.j = f;
     }
 }

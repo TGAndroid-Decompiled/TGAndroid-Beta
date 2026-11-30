@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ng3 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ng3 implements Runnable {
     public final byte a;
-    public final xg3 b;
+    public final yg3 b;
 
-    public ng3(xg3 xg3Var, byte b) {
+    public ng3(yg3 yg3Var, byte b) {
         this.a = b;
-        this.b = xg3Var;
+        this.b = yg3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        xg3 xg3Var = this.b;
+        yg3 yg3Var = this.b;
         switch (b) {
             case 0:
-                xg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3Var.invalidate();
+                yg3Var.p(true, false);
                 return;
             case 1:
-                xg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3Var.invalidate();
+                jh5 jh5Var = yg3Var.K;
+                if (jh5Var != null) {
+                    jh5Var.f(true);
+                }
+                yg3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             default:
-                xg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg3Var.invalidate();
+                yg3Var.c();
                 return;
         }
     }

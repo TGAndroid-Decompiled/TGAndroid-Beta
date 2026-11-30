@@ -1,91 +1,191 @@
 package defpackage;
 
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public class jmc {
-    public static long g;
-    public final z8b a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final l0c f = new l0c(this, (byte) 24);
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public abstract class jmc implements VideoSink {
+    public VideoFrame E;
+    public final Object F;
+    public float G;
+    public boolean H;
+    public int I;
+    public final GlTextureFrameBuffer J;
+    public final imc K;
+    public final imc L;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public d1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public emc r;
+    public final gpc s;
+    public fnc w;
+    public final Matrix x;
+    public final Object y;
 
-    public jmc(int i, long j, z8b z8bVar) {
-        this.b = i;
-        this.a = z8bVar;
-        this.c = j;
+    public jmc(String str) {
+        gpc gpcVar = new gpc();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.F = new Object();
+        this.J = new GlTextureFrameBuffer(6408);
+        this.K = new imc(this, false);
+        this.L = new imc(this, true);
+        this.b = str;
+        this.s = gpcVar;
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x != null && x.stories != null) {
-            int i = 0;
-            while (i < x.stories.size()) {
-                i = te4.g(x.stories.get(i).id, i, 1, arrayList);
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+        if (z) {
+            this.L.a(surfaceTexture);
+            synchronized (this.c) {
+                d1 d1Var = this.d;
+                if (d1Var != null) {
+                    d1Var.post(this.L);
+                } else {
+                    yc4.b("can't create background surface. render thread is null");
+                }
+            }
+            return;
+        }
+        this.K.a(surfaceTexture);
+        e(this.K);
+    }
+
+    public final void b(EglBase.Context context, int[] iArr, fnc fncVar) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Initializing VoIPEglRenderer");
+                this.w = fncVar;
+                this.a = false;
+                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+                handlerThread.start();
+                d1 d1Var = new d1(handlerThread.getLooper(), new hmc((qpb) this), (byte) 14);
+                this.d = d1Var;
+                d1Var.post(new nvb((qpb) this, context, iArr, (byte) 20));
+                this.d.post(this.K);
+            } else {
+                throw new IllegalStateException(this.b + "Already initialized");
             }
         }
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-            return;
-        }
-        this.e = false;
-        hm.r(this.f);
-        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-        this.d = 0;
+    public final void c(String str) {
+        Logging.d("VoIPEglRenderer", this.b + str);
     }
 
-    public final void c() {
-        if (!this.e) {
-            return;
+    public final void d(boolean z) {
+        float f;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            Matrix matrix = this.x;
+            matrix.reset();
+            matrix.preTranslate(0.5f, 0.5f);
+            matrix.preRotate(this.I);
+            if (this.H) {
+                f = -1.0f;
+            } else {
+                f = 1.0f;
+            }
+            matrix.preScale(f, 1.0f);
+            matrix.preScale(1.0f, -1.0f);
+            matrix.preTranslate(-0.5f, -0.5f);
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    if (!z) {
+                        throw null;
+                    }
+                    it.remove();
+                    throw null;
+                }
+                wtb.o();
+            }
         }
-        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-        if (currentTimeMillis > 0) {
-            l0c l0cVar = this.f;
-            hm.r(l0cVar);
-            hm.d3(l0cVar, currentTimeMillis);
-            return;
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(runnable);
+            }
         }
-        if (this.d == 0) {
-            TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
-            a(tL_stories_getStoriesViews.id);
-            if (!tL_stories_getStoriesViews.id.isEmpty()) {
-                int i = this.b;
-                tL_stories_getStoriesViews.peer = ye7.t1(i).k1(this.c);
-                this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new dva(this, tL_stories_getStoriesViews, (byte) 22));
+    }
+
+    public final void f(xn3 xn3Var, boolean z) {
+        this.K.a(null);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.removeCallbacks(this.K);
+                this.d.postAtFrontOfQueue(new zs6(this, z, xn3Var, (byte) 28));
+            } else if (xn3Var != null) {
+                xn3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = 1.0E9f / f;
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.F) {
+            this.H = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.F) {
+            this.I = i;
+        }
+    }
+
+    @Override
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
                 return;
             }
-        }
-        this.d = 0;
-        this.e = false;
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            z8b z8bVar = this.a;
-            TL_stories.PeerStories x = z8bVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
+            synchronized (this.y) {
+                VideoFrame videoFrame2 = this.E;
+                if (videoFrame2 != null) {
+                    videoFrame2.release();
                 }
-                l9b l9bVar = z8bVar.k;
-                l9bVar.b.a.c(new k9b(l9bVar, x, (byte) 0));
-                return true;
+                this.E = videoFrame;
+                videoFrame.retain();
+                this.d.post(new gmc(this, (byte) 0));
             }
         }
-        return false;
     }
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class ije implements et7 {
-    public static final ije a = new Object();
 
-    static {
-        yqb.y(yqb.n(ifd.class, new fed(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class ije {
+    public static void a(q73 q73Var) {
+        if (q73Var != null) {
+            try {
+                q73Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,140 +1,105 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-public final class jo2 extends FrameLayout {
-    public final ImageView a;
-    public final io b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class jo2 extends FrameLayout implements hqb {
+    public final kqb a;
+    public final de0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public jo2(Context context, cm0 cm0Var) {
+    public jo2(Context context, kqb kqbVar) {
         super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        s1f.a(this);
-        io ioVar = new io(false, true, true);
-        this.b = ioVar;
-        ioVar.u(-9866632);
-        ioVar.w(hm.L(9.0f));
-        ioVar.setCallback(this);
-        ioVar.x(hm.n1("fonts/num.otf"));
-        ioVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        tgb tgbVar = new tgb();
-        tgbVar.a = cm0Var;
-        tgbVar.a();
-        tgbVar.g.setColor(-14670806);
-        tgbVar.invalidateSelf();
-        tgbVar.f = hm.L(1.0f);
-        frameLayout.setBackground(tgbVar);
-        addView(frameLayout, dve.e(40, 40, 17));
-        ImageView k = te4.k(context, 2131231783);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, dve.e(20, 20, 17));
+        this.a = kqbVar;
+        de0 de0Var = new de0(context);
+        this.b = de0Var;
+        de0Var.setRoundRadius(gl.M(9.0f));
+        addView(de0Var, que.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, que.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, que.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, que.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
         ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231784);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, dve.e(20, 20, 17));
-        imageView.setPivotX(hm.L(10.27f));
-        imageView.setPivotY(hm.L(9.58f));
+        this.e = imageView;
+        imageView.setImageResource(2131232197);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, que.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
+    public final void a(int i, TLRPC.Chat chat) {
+        int i2;
+        if (chat == null) {
             return;
         }
-        this.e = z;
-        float f = 180.0f;
-        ImageView imageView = this.a;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (z) {
-                f = 0.0f;
-            }
-            um8.t(animate.rotation(f), r53.h, 420L);
-            return;
+        TLRPC.ChatFull N0 = ce7.s1(i).N0(chat.id);
+        setTitle(fg3.t(chat));
+        if (N0 != null) {
+            i2 = N0.linked_peers.size();
+        } else {
+            i2 = 0;
         }
-        if (z) {
-            f = 0.0f;
-        }
-        imageView.setRotation(f);
+        setSubtitle(sc6.G(i2, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new rb0(chat));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.z6));
+        hashSet.add(Integer.valueOf(pqb.G6));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        Drawable drawable = pqb.R0;
+        de0 de0Var = this.b;
+        lr3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
         super.dispatchDraw(canvas);
-        float f = this.h;
-        io ioVar = this.b;
-        float i = ioVar.i() * f;
-        float max = Math.max(hm.L(12.0f), ioVar.c() + hm.L(6.0f));
-        canvas.save();
-        RectF rectF = hm.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), hm.L(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-hm.L(2.0f), -hm.L(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), hm.L(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - ioVar.c()) / 2.0f) + rectF.left, hm.L(7.0f));
-        ioVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        String E;
-        if (i <= 0) {
-            E = "";
-        } else {
-            E = nd6.E(i, ',');
-        }
-        this.b.t(E, true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new ft1(this, (byte) 15));
-            this.n.addListener(new wh2(this, (byte) 2));
-            b10.o(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
-        }
-        invalidate();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = pqb.z6;
+        kqb kqbVar = this.a;
+        this.e.setColorFilter(pqb.v0(i, kqbVar));
+        this.c.setTextColor(pqb.v0(pqb.G6, kqbVar));
+        this.d.setTextColor(pqb.v0(i, kqbVar));
     }
 }

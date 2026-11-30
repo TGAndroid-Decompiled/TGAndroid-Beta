@@ -1,113 +1,138 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
 import android.text.SpannableStringBuilder;
-public final class aqc extends ei5 {
-    public final byte X0 = 1;
-    public final Object Y0;
-    public final Object Z0;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class aqc implements Runnable {
+    public final byte a;
+    public final eqc b;
 
-    public aqc(Activity activity) {
-        super(activity, 3);
+    public aqc(eqc eqcVar, byte b) {
+        this.a = b;
+        this.b = eqcVar;
+    }
+
+    @Override
+    public final void run() {
+        eqc eqcVar;
+        qx qxVar;
         int i;
-        int i2;
-        this.Y0 = new q49[2];
-        this.Z0 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i3 = 0; i3 < 2; i3++) {
-            q49[] q49VarArr = (q49[]) this.Y0;
-            if (i3 == 0) {
-                i = 2131624286;
-            } else {
-                i = 2131624285;
-            }
-            q49VarArr[i3] = new q49(i, hm.L(24.0f), hm.L(24.0f));
-            ((q49[]) this.Y0)[i3].setCallback(this);
-            if (i3 > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new bi2(((q49[]) this.Y0)[i3]), length, spannableStringBuilder.length(), 33);
-            if (i3 == 0) {
-                i2 = 2131749020;
-            } else {
-                i2 = 2131749021;
-            }
-            spannableStringBuilder.append((CharSequence) nd6.M0(i2, null));
-        }
-        u(spannableStringBuilder);
-    }
-
-    @Override
-    public final void c(Canvas canvas, float f) {
-        switch (this.X0) {
+        byte b = this.a;
+        eqc eqcVar2 = this.b;
+        switch (b) {
             case 0:
-                Paint paint = (Paint) this.Y0;
-                mmc mmcVar = (mmc) this.Z0;
-                paint.setShader(mmcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), mmcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (mmcVar.e) {
-                    paint.setShader(((Paint) mmcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+                if (!eqcVar2.R && eqcVar2.W <= 0.0f && (eqcVar = ((mqc) eqcVar2.a.e).L) != null) {
+                    gl.C2(eqcVar);
+                    return;
                 }
-                canvas.restore();
                 return;
             default:
-                super.c(canvas, f);
-                return;
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.X0) {
-            case 0:
-                ((mmc) this.Z0).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.X0) {
-            case 1:
-                q49[] q49VarArr = (q49[]) this.Y0;
-                if ((q49VarArr != null && (drawable == q49VarArr[0] || drawable == q49VarArr[1])) || super.verifyDrawable(drawable)) {
-                    return true;
+                if (eqcVar2.f0 == 0) {
+                    eqcVar2.f0 = -1;
+                    eqcVar2.invalidate();
+                    try {
+                        eqcVar2.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    mqc mqcVar = (mqc) eqcVar2.a.e;
+                    String trim = mqcVar.n.trim();
+                    if (!trim.isEmpty() && mqcVar.c == 4) {
+                        c cVar = mqcVar.b;
+                        boolean z = true;
+                        fqc fqcVar = new fqc(mqcVar, (byte) 1);
+                        eqc eqcVar3 = mqcVar.L;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        int i2 = ChatActivityEnterView.X7;
+                        kqb kqbVar = chatActivityEnterView.K4;
+                        cv1 cv1Var = chatActivityEnterView.E3;
+                        ex1 ex1Var = chatActivityEnterView.K0;
+                        if (ex1Var != null && ex1Var.getWidth() > 0) {
+                            x77 x77Var = chatActivityEnterView.M0;
+                            if (x77Var != null) {
+                                x77Var.f(false);
+                            }
+                            gl.r(chatActivityEnterView.p6);
+                            by1 by1Var = new by1(chatActivityEnterView, chatActivityEnterView.getContext(), kqbVar, eqcVar3);
+                            chatActivityEnterView.M0 = by1Var;
+                            by1Var.setOnDismissListener(new dw1(chatActivityEnterView, (byte) 0));
+                            if (eqcVar3 != null) {
+                                qxVar = new qx(eqcVar3);
+                            } else {
+                                qxVar = null;
+                            }
+                            boolean[] zArr = new boolean[1];
+                            if (qxVar != null) {
+                                x77 x77Var2 = chatActivityEnterView.M0;
+                                ?? obj = new Object();
+                                obj.c = zArr;
+                                obj.d = qxVar;
+                                obj.b = new float[4];
+                                x77Var2.m0 = obj;
+                                x77Var2.n0 = qxVar;
+                            }
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            tL_message.out = true;
+                            tL_message.peer_id = ce7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
+                            tL_message.from_id = ce7.s1(chatActivityEnterView.R).y1(pdc.h(chatActivityEnterView.R).e());
+                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
+                            y57.d(charSequenceArr[0], true);
+                            tL_message.entities.addAll(ot6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
+                            tL_message.message = charSequenceArr[0].toString();
+                            y57 y57Var = chatActivityEnterView.I3;
+                            if (y57Var != null && !y57Var.p) {
+                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                                y57 y57Var2 = chatActivityEnterView.J3;
+                                if (y57Var2 != null) {
+                                    tL_messageReplyHeader.flags |= 2;
+                                    tL_messageReplyHeader.reply_to_top_id = y57Var2.e1();
+                                }
+                                tL_messageReplyHeader.flags |= 16;
+                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.e1();
+                                tL_message.reply_to = tL_messageReplyHeader;
+                            }
+                            y57 y57Var3 = new y57(chatActivityEnterView.R, tL_message, false, false);
+                            y57 y57Var4 = chatActivityEnterView.I3;
+                            if (y57Var4 != null && !y57Var4.p) {
+                                y57Var3.C = y57Var4;
+                            }
+                            y57Var3.B0 = true;
+                            y57Var3.W2 = Boolean.TRUE;
+                            y57Var3.D = 0;
+                            y57Var3.n0(null);
+                            y57Var3.w1 = true;
+                            chatActivityEnterView.M0.r(me4.t(y57Var3));
+                            ew1 ew1Var = new ew1(chatActivityEnterView, zArr, fqcVar, trim, (byte) 0);
+                            chatActivityEnterView.M0.s(ex1Var, true, new t81(ew1Var, (byte) 10));
+                            if (chatActivityEnterView.F3 >= 0) {
+                                chatActivityEnterView.M0.a(cv1Var);
+                                chatActivityEnterView.M0.p(chatActivityEnterView.o7);
+                            }
+                            gv5 I = gv5.I(chatActivityEnterView, kqbVar, ex1Var);
+                            if (cv1Var == null || !cec.D(cv1Var.h())) {
+                                z = false;
+                            }
+                            if (cv1Var != null && cv1Var.L4()) {
+                                if (z) {
+                                    i = 2131745234;
+                                } else {
+                                    i = 2131745579;
+                                }
+                                I.b(2131232085, sc6.M0(i, null), new lj1(chatActivityEnterView, ew1Var, (byte) 26), false);
+                            }
+                            if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
+                                I.b(2131231515, sc6.M0(2131745303, null), new io1(ew1Var, (byte) 11), false);
+                            }
+                            I.b0();
+                            chatActivityEnterView.M0.q(I);
+                            chatActivityEnterView.M0.show();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                return false;
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public aqc(Activity activity, int i, mmc mmcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.Y0 = paint;
-        this.Z0 = mmcVar;
-        mmcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+                return;
         }
     }
 }

@@ -1,92 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class obb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final jo d;
-    public final jo e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+import android.widget.TextView;
+public abstract class obb extends FrameLayout implements ml4 {
+    public final nbb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public gfc x;
+    public gfc y;
 
-    public obb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131231131);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, dve.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new rh2(hm.L(20.0f), hm.L(2.4f), -15033089));
-        addView(imageView2, dve.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        joVar.setTextColor(-15033089);
-        joVar.setTextSize(hm.L(14.21f));
-        joVar.setTypeface(hm.o());
-        joVar.setEllipsizeByGradient(true);
-        io drawable = joVar.getDrawable();
-        Point point = hm.q;
-        drawable.N = point.x;
-        addView(joVar, dve.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        jo joVar2 = new jo(context, false, false, false);
-        this.e = joVar2;
-        joVar2.setTextColor(-8355712);
-        joVar2.setTextSize(hm.L(14.21f));
-        joVar2.setEllipsizeByGradient(true);
-        joVar2.getDrawable().N = point.x;
-        addView(joVar2, dve.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = joVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        xc6 xc6Var = new xc6(hm.L(200.0f), joVar);
-        xc6Var.e = 0.8f;
-        xc6Var.a(brb.p1(0.4f, textColor), brb.p1(0.08f, textColor));
-        spannableString.setSpan(xc6Var, 0, spannableString.length(), 33);
-        int textColor2 = joVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        xc6 xc6Var2 = new xc6(hm.L(140.0f), joVar2);
-        xc6Var2.e = 0.8f;
-        xc6Var2.a(brb.p1(0.4f, textColor2), brb.p1(0.08f, textColor2));
-        spannableString2.setSpan(xc6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(2131231504);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(brb.f0(436207615, 1, hm.L(18.0f)));
-        addView(imageView3, dve.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    public obb(Activity activity) {
+        super(activity);
+        nbb nbbVar = new nbb(this, activity);
+        this.a = nbbVar;
+        nbbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        textView.setTextColor(-1);
+        textView.setText(sc6.M0(2131744277, null));
+        frameLayout.addView(textView, que.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        nbbVar.addView(frameLayout, que.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final obb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                obb obbVar = this.b;
+                switch (b) {
+                    case 0:
+                        obbVar.b(-1);
+                        return;
+                    case 1:
+                        obbVar.b(0);
+                        return;
+                    default:
+                        obbVar.b(1);
+                        return;
+                }
+            }
+        });
+        g1f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setTextColor(-1);
+        textView2.setText(sc6.M0(2131744231, null));
+        frameLayout2.addView(textView2, que.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        nbbVar.addView(frameLayout2, que.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
+            public final obb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                obb obbVar = this.b;
+                switch (b) {
+                    case 0:
+                        obbVar.b(-1);
+                        return;
+                    case 1:
+                        obbVar.b(0);
+                        return;
+                    default:
+                        obbVar.b(1);
+                        return;
+                }
+            }
+        });
+        g1f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(gl.o());
+        textView3.setTextColor(-1);
+        textView3.setText(sc6.M0(2131744096, null));
+        frameLayout3.addView(textView3, que.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        nbbVar.addView(frameLayout3, que.t(-2, -1, 112, 0, 0, 0, 0));
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
+            public final obb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                obb obbVar = this.b;
+                switch (b) {
+                    case 0:
+                        obbVar.b(-1);
+                        return;
+                    case 1:
+                        obbVar.b(0);
+                        return;
+                    default:
+                        obbVar.b(1);
+                        return;
+                }
+            }
+        });
+        g1f.a(frameLayout3);
+        addView(nbbVar, que.e(-2, -1, 113));
+    }
+
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
+        }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new hoa(this, (byte) 17));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(t43.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            gfc gfcVar = this.x;
+            if (gfcVar != null) {
+                gfcVar.a(Integer.valueOf(i));
+            }
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, getWidth(), hm.e1(), paint);
-        canvas.drawRect(0.0f, getHeight() - hm.e1(), getWidth(), getHeight(), paint);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((gdb) this).E.H()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), 1073741824));
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(en2.f(f, -1, -16777216));
+        this.e.setTextColor(en2.f(f, -1, -16777216));
+        this.h.setTextColor(en2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(gfc gfcVar) {
+        this.x = gfcVar;
+    }
+
+    public void setOnSwitchingModeListener(gfc gfcVar) {
+        this.y = gfcVar;
     }
 }

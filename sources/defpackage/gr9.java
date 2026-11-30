@@ -1,41 +1,33 @@
 package defpackage;
+public final class gr9 implements Runnable {
+    public final byte a;
+    public final tr9 b;
+    public final Exception c;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class gr9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final ir9 a;
-
-    public gr9(ir9 ir9Var) {
-        this.a = ir9Var;
+    public gr9(tr9 tr9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = tr9Var;
+        this.c = exc;
     }
 
     @Override
-    public final void onCameraInit() {
-        ir9 ir9Var = this.a;
-        hr9 hr9Var = ir9Var.a;
-        if (ir9Var.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(hr9Var.getCameraSessionObject(), ir9Var.b, false, new gr9(ir9Var), new fr9(ir9Var, (byte) 1), hr9Var, true);
-    }
-
-    @Override
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        ir9 ir9Var = this.a;
-        ir9Var.d = currentTimeMillis;
-        hm.r(ir9Var.h);
-        if (!ir9Var.y) {
-            if (j > 1000) {
-                ir9Var.a.destroy(true, null);
-                qp0 qp0Var = ir9Var.n;
-                if (qp0Var != null) {
-                    qp0Var.a(ir9Var.b, str, Long.valueOf(j));
-                    return;
-                }
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        tr9 tr9Var = this.b;
+        switch (b) {
+            case 0:
+                tr9Var.h(exc);
                 return;
-            }
-            ir9Var.a(false);
+            case 1:
+                tr9Var.h(exc);
+                return;
+            case 2:
+                tr9Var.h(exc);
+                return;
+            default:
+                tr9Var.h(exc);
+                return;
         }
     }
 }

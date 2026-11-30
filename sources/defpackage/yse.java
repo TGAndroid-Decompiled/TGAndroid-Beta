@@ -1,9 +1,17 @@
 package defpackage;
+public final class yse implements us7 {
+    public static final yse a = new Object();
 
-import android.content.Context;
-public abstract class yse {
-    public static rbd a(Context context) {
-        hze.h(context);
-        return new rbd(context, new Object());
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,31 +1,45 @@
 package defpackage;
-public final class yz6 implements m07 {
-    public final byte a;
-    public final n07 b;
-    public final long c;
 
-    public yz6(n07 n07Var, long j, byte b) {
-        this.a = b;
-        this.b = n07Var;
-        this.c = j;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class yz6 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public yz6(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void a(uy6 uy6Var) {
-        byte b = this.a;
-        long j = this.c;
-        n07 n07Var = this.b;
-        switch (b) {
-            case 0:
-                vz6 vz6Var = n07Var.j;
-                vz6Var.t();
-                vz6Var.t.W((int) j);
-                return;
-            default:
-                vz6 vz6Var2 = n07Var.j;
-                vz6Var2.t();
-                vz6Var2.t.g(j);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof yz6)) {
+            return false;
+        }
+        yz6 yz6Var = (yz6) obj;
+        int i = yz6Var.c;
+        String str = yz6Var.a;
+        int i2 = yz6Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

@@ -1,44 +1,57 @@
 package defpackage;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class c5d extends d5d {
-    public final WindowInsetsAnimation e;
+import android.view.WindowInsets;
+public class c5d extends b5d {
+    public lr5 o;
+    public lr5 p;
+    public lr5 q;
 
-    public c5d(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
-    }
-
-    public static gs5 e(WindowInsetsAnimation.Bounds bounds) {
-        return gs5.c(bounds.getUpperBound());
-    }
-
-    public static gs5 f(WindowInsetsAnimation.Bounds bounds) {
-        return gs5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, r4d r4dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new b5d(r4dVar));
+    public c5d(i5d i5dVar, WindowInsets windowInsets) {
+        super(i5dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
     @Override
-    public final long a() {
-        return this.e.getDurationMillis();
+    public lr5 h() {
+        lr5 lr5Var = this.p;
+        if (lr5Var == null) {
+            lr5 c = lr5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
+        }
+        return lr5Var;
     }
 
     @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
+    public lr5 j() {
+        lr5 lr5Var = this.o;
+        if (lr5Var == null) {
+            lr5 c = lr5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
+        }
+        return lr5Var;
     }
 
     @Override
-    public final int c() {
-        return this.e.getTypeMask();
+    public lr5 l() {
+        lr5 lr5Var = this.q;
+        if (lr5Var == null) {
+            lr5 c = lr5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
+        }
+        return lr5Var;
     }
 
     @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public i5d m(int i, int i2, int i3, int i4) {
+        return i5d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(lr5 lr5Var) {
     }
 }

@@ -1,53 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class m44 extends e {
-    public long a;
-    public TLRPC.Chat b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public i44 f;
-    public qp0 h;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class m44 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final q44 b;
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231244);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new qh2(this, (byte) 15));
-        this.simpleActionBar.setTitle(nd6.M0(2131743604, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        i44 i44Var = new i44(this, new q92(this, (byte) 27), new ks3(this, (byte) 9), null, (byte) 0);
-        this.f = i44Var;
-        i44Var.t1();
-        this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, dve.e(-1, -1, 119));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    public m44(q44 q44Var, byte b) {
+        this.a = b;
+        this.b = q44Var;
     }
 
     @Override
-    public final u99 getListViewForSimpleGlass() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.b = getMessagesController().N0(Long.valueOf(-this.a));
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        q44 q44Var = this.b;
+        switch (b) {
+            case 0:
+                q44Var.g(gl.a2(q44Var.N, q44Var.k0, q44Var.S.getAnimatedFraction()));
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q44Var.p0 = floatValue;
+                q44Var.setAlpha(floatValue);
+                p44 p44Var = q44Var.J;
+                if (p44Var != null) {
+                    p44Var.setScaleX(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
+                    q44Var.J.setScaleY(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
+                    q44Var.J.setAlpha(Math.max(0.0f, q44Var.p0 - 0.8f) * q44Var.l0 * 5.0f);
+                }
+                q44Var.invalidate();
+                return;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q44Var.l0 = floatValue2;
+                p44 p44Var2 = q44Var.J;
+                if (p44Var2 != null) {
+                    p44Var2.setScaleX(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, floatValue2));
+                    q44Var.J.setScaleY(Utilities.i(q44Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, q44Var.l0));
+                    q44Var.J.setAlpha(Math.max(0.0f, q44Var.p0 - 0.8f) * q44Var.l0 * 5.0f);
+                    return;
+                }
+                return;
+            case 3:
+                q44Var.k();
+                return;
+            case 4:
+                q44Var.k();
+                return;
+            default:
+                float a2 = gl.a2(q44Var.k0, q44Var.N, valueAnimator.getAnimatedFraction());
+                q44Var.Q = a2;
+                q44Var.g(a2);
+                return;
+        }
     }
 }

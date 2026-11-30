@@ -1,28 +1,30 @@
 package defpackage;
-public final class oz5 {
-    public static final oz5 a;
-    public static final oz5 b;
-    public static final oz5 c;
-    public static final oz5 d;
-    public static final oz5[] e;
 
-    static {
-        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
-        a = r0;
-        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = r1;
-        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = r3;
-        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
-        d = r5;
-        e = new oz5[]{r0, r1, r3, r5};
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class oz5 extends l6b {
+    public final yz5 A0;
+
+    public oz5(yz5 yz5Var, Context context, PointF pointF, float f, float f2, cpa cpaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, cpaVar, document, obj);
+        this.A0 = yz5Var;
     }
 
-    public static oz5 valueOf(String str) {
-        return (oz5) Enum.valueOf(oz5.class, str);
-    }
-
-    public static oz5[] values() {
-        return (oz5[]) e.clone();
+    @Override
+    public final void q(j49 j49Var) {
+        PhotoViewer photoViewer = ((he8) this.A0).d2;
+        bic bicVar = photoViewer.G2;
+        if (bicVar == null) {
+            return;
+        }
+        long S = bicVar.S();
+        long j = photoViewer.r8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        j49Var.P(S - j2);
     }
 }

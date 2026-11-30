@@ -1,163 +1,205 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-public final class o05 {
-    public static e15 F;
-    public static int G;
-    public int A;
-    public k05 a;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
-    public int j;
-    public int k;
-    public int l;
-    public View m;
-    public long p;
-    public long q;
-    public long r;
-    public long s;
-    public long t;
-    public int u;
-    public boolean y;
-    public int z;
-    public final f05 b = new f05(this);
-    public final ArrayList c = new ArrayList();
-    public z05 d = z05.b;
-    public final RectF e = new RectF();
-    public final jb9 n = new jb9(0, false);
-    public final ArrayList o = new ArrayList();
-    public final RectF v = new RectF();
-    public final Rect w = new Rect();
-    public final Rect x = new Rect();
-    public final y05 B = new y05();
-    public final y05 C = new y05();
-    public final y05 D = new y05();
-    public final ArrayList E = new ArrayList();
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+public final class o05 implements j05, kl0, tz4 {
+    public final j05 a;
+    public oc9 c;
+    public dr3 d;
+    public int e;
+    public j05 f;
+    public fz4 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final za9 w = new za9(0, false);
+    public final RenderNode b = xk1.k();
 
-    public static e15 f() {
-        boolean e = ga6.e(256);
-        boolean e2 = ga6.e(262144);
-        e15 e15Var = F;
-        if (e15Var != null && e15Var.a == e && e15Var.b == e2) {
-            return e15Var;
+    public o05(j05 j05Var) {
+        this.a = j05Var;
+    }
+
+    @Override
+    public final int a() {
+        fz4 fz4Var = this.h;
+        if (fz4Var == null) {
+            fz4Var = null;
         }
-        e15 e15Var2 = new e15(e, e2);
-        F = e15Var2;
-        G++;
-        return e15Var2;
+        if (fz4Var != null) {
+            return fz4Var.a();
+        }
+        return 0;
     }
 
-    public final void a(as3 as3Var) {
-        this.o.add(as3Var);
+    @Override
+    public final jl0 b() {
+        jl0 jl0Var = new jl0(this, this, this);
+        c(jl0Var);
+        return jl0Var;
     }
 
-    public final void b(u99 u99Var) {
-        if (u99Var == null) {
+    @Override
+    public final void c(jl0 jl0Var) {
+        this.w.add(jl0Var);
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        dr3 dr3Var;
+        fz4 fz4Var = this.h;
+        if (fz4Var == null) {
+            fz4Var = null;
+        }
+        if (this.f != null || fz4Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            j05 j05Var = this.f;
+            if (j05Var != null) {
+                float f4 = i << 1;
+                j05Var.e(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (fz4Var == null && Build.VERSION.SDK_INT >= 31 && (dr3Var = this.d) != null) {
+                dr3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (fz4Var != null) {
+            fz4Var.d(f, f2, i, canvas, rectF);
+        }
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            j05 j05Var = this.a;
+            if (j05Var != null) {
+                j05Var.e(f, f2, f3, f4, canvas);
+            }
+        } else if (!this.r) {
+            j05 j05Var2 = this.f;
+            if (j05Var2 != null) {
+                j05Var2.e(f, f2, f3, f4, canvas);
+            }
+            canvas.save();
+            if (!this.n) {
+                canvas.clipRect(f, f2, f3, f4);
+            }
+            if (Build.VERSION.SDK_INT >= 31) {
+                fz4 fz4Var = this.h;
+                if (fz4Var != null) {
+                    fz4Var.e(f, f2, f3, f4, canvas);
+                } else {
+                    dr3 dr3Var = this.d;
+                    if (dr3Var != null) {
+                        dr3Var.c(canvas, this.e);
+                    }
+                }
+                canvas.restore();
+            }
+            canvas.drawRenderNode(this.b);
+            canvas.restore();
+        } else {
+            wtb.g();
+        }
+    }
+
+    @Override
+    public final int f() {
+        dr3 dr3Var;
+        br3 br3Var;
+        fz4 fz4Var = this.h;
+        if (fz4Var == null) {
+            fz4Var = null;
+        }
+        if (fz4Var != null) {
+            return fz4Var.f();
+        }
+        if (Build.VERSION.SDK_INT >= 31 && (dr3Var = this.d) != null) {
+            int i = this.e;
+            if (dr3Var.a && dr3Var.k != 0) {
+                cr3 cr3Var = (cr3) dr3Var.j.get(0);
+                if ((i == -2 || i == -4) && (br3Var = cr3Var.c) != null) {
+                    return br3Var.e;
+                }
+                return cr3Var.b.e;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int g() {
+        fz4 fz4Var = this.h;
+        if (fz4Var == null) {
+            fz4Var = null;
+        }
+        if (fz4Var != null) {
+            return fz4Var.g();
+        }
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        if (f() > 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final RecordingCanvas i(int i, int i2) {
+        if (!this.r) {
+            this.r = true;
+            this.b.setPosition(0, 0, i, i2);
+            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+            this.s = beginRecording;
+            return beginRecording;
+        }
+        wtb.g();
+        return null;
+    }
+
+    public final void j() {
+        if (this.r) {
+            this.b.endRecording();
+            this.r = false;
+            this.s = null;
             return;
         }
-        this.n.add(u99Var);
-        u99Var.E2.b.add(new pu3(this, (byte) 1));
-        h05 h05Var = new h05(this);
-        ArrayList arrayList = u99Var.Q;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            u99Var.Q = arrayList;
-        }
-        arrayList.add(h05Var);
-        u99Var.j(new wp2(this, (byte) 15));
+        wtb.g();
     }
 
-    public final void c(xlc xlcVar) {
-        if (xlcVar != null) {
-            e05 e05Var = new e05(this);
-            ArrayList arrayList = xlcVar.S;
-            if (!arrayList.contains(e05Var)) {
-                arrayList.add(e05Var);
-            }
+    public final boolean k(int i, int i2) {
+        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
+            return false;
         }
+        return true;
     }
 
-    public final h15 d(l05 l05Var) {
-        h15 h15Var = new h15();
-        this.E.add(new m05(h15Var, l05Var));
-        h15Var.a(l05Var.i());
-        return h15Var;
+    public final void l(float f) {
+        RenderEffect renderEffect;
+        RenderNode renderNode = this.b;
+        if (f > 0.0f) {
+            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
+        } else {
+            renderEffect = null;
+        }
+        renderNode.setRenderEffect(renderEffect);
     }
 
-    public final y05 e() {
-        y05 y05Var = this.D;
-        y05 y05Var2 = this.C;
-        if (y05Var == y05Var2) {
-            y05Var.getClass();
-            return y05Var;
-        }
-        y05Var.b = 0;
-        int i = y05Var2.b;
-        for (int i2 = 0; i2 < i; i2++) {
-            RectF rectF = (RectF) y05Var2.a.get(i2);
-            y05Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        }
-        return y05Var;
+    public final void m(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
     }
 
-    public final void g() {
-        this.i++;
-    }
-
-    public final void h(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return;
-        }
-        this.g++;
-        this.k += i;
-        this.l += i2;
-    }
-
-    public final void i(View view) {
-        wkc a;
-        ykc ykcVar;
-        View view2 = this.m;
-        if (view2 != view) {
-            f05 f05Var = this.b;
-            if (view2 != null && (ykcVar = (ykc) view2.getTag(2131296699)) != null) {
-                ArrayList arrayList = ykcVar.a;
-                if (arrayList.remove(f05Var)) {
-                    wkc wkcVar = ykcVar.b;
-                    if (wkcVar != null) {
-                        ((jb9) wkcVar.a.b).remove(f05Var);
-                    }
-                    if (arrayList.isEmpty()) {
-                        ykcVar.b = null;
-                        view2.removeOnAttachStateChangeListener(ykcVar.c);
-                        view2.setTag(2131296699, null);
-                    }
-                }
-            }
-            if (view != null) {
-                if (view.isAttachedToWindow() && view == view.getRootView()) {
-                    no5.i("Cannot add OnPostDrawListener to root view");
-                    return;
-                }
-                ykc ykcVar2 = (ykc) view.getTag(2131296699);
-                if (ykcVar2 == null) {
-                    ykcVar2 = new ykc();
-                    view.setTag(2131296699, ykcVar2);
-                    view.addOnAttachStateChangeListener(ykcVar2.c);
-                }
-                ArrayList arrayList2 = ykcVar2.a;
-                if (!arrayList2.contains(f05Var)) {
-                    arrayList2.add(f05Var);
-                    if (view.isAttachedToWindow() && (a = x5f.a(view, ykcVar2)) != null) {
-                        ((jb9) a.a.b).add(f05Var);
-                    }
-                }
-            }
-            this.m = view;
-        }
+    public final void n(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

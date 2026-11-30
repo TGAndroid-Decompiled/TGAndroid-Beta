@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class ew3 {
-    public long a;
+
+import org.telegram.tgnet.TLRPC;
+public final class ew3 extends TLRPC.Document {
 }

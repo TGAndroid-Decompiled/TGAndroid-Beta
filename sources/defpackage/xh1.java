@@ -1,30 +1,108 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class xh1 {
-    public final ye7 a;
-    public final ConnectionsManager b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public final class xh1 implements kqb {
+    public final yh1 a;
 
-    public xh1(int i) {
-        this.a = ye7.t1(i);
-        this.b = ConnectionsManager.getInstance(i);
+    public xh1(yh1 yh1Var) {
+        this.a = yh1Var;
     }
 
-    public final void a(long j, rfc rfcVar) {
-        TL_stories.TL_premium_getBoostsStatus tL_premium_getBoostsStatus = new TL_stories.TL_premium_getBoostsStatus();
-        tL_premium_getBoostsStatus.peer = this.a.k1(j);
-        this.b.sendRequest(tL_premium_getBoostsStatus, new uh1(rfcVar, (byte) 0));
+    @Override
+    public final boolean a() {
+        return this.a.K;
     }
 
-    public final void b(long j, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, rfc rfcVar) {
-        wh1 wh1Var = new wh1();
-        ye7 ye7Var = this.a;
-        ye7Var.z1(j);
-        wh1Var.j = j;
-        wh1Var.k = ye7Var.N0(Long.valueOf(-j));
-        gu guVar = new gu(wh1Var, tL_premium_boostsStatus, rfcVar, (byte) 6);
-        y0 y0Var = new y0(wh1Var, rfcVar, (byte) 14);
-        ConnectionsManager.getInstance(aec.t0).sendRequest(new TL_stories.TL_premium_getMyBoosts(), new fo0((rfc) y0Var, ye7.t1(aec.t0), (rfc) guVar, (byte) 1));
+    @Override
+    public final void b(float f, float f2, int i, int i2) {
+        pqb.q(f, f2, i, i2);
+    }
+
+    @Override
+    public final ColorFilter c() {
+        return pqb.v3;
+    }
+
+    @Override
+    public final Paint d(String str) {
+        if (str.equals("paintDivider")) {
+            return this.a.z0;
+        }
+        return pqb.T0(str);
+    }
+
+    @Override
+    public final boolean e() {
+        return kha.D0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        yh1 yh1Var = this.a;
+        Drawable drawable = yh1Var.y0;
+        Drawable drawable2 = yh1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return yh1Var.t0;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            return yh1Var.u0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return yh1Var.v0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return yh1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        } else if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        } else {
+            kqb kqbVar = yh1Var.r0;
+            if (kqbVar != null) {
+                return kqbVar.getDrawable(str);
+            }
+            return pqb.P0(str);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        yh1 yh1Var = this.a;
+        SparseIntArray sparseIntArray = yh1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        kqb kqbVar = yh1Var.r0;
+        if (kqbVar != null) {
+            return kqbVar.h(i);
+        }
+        return pqb.w0(null, i, false);
+    }
+
+    @Override
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

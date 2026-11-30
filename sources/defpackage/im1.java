@@ -1,100 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class im1 implements Runnable {
-    public final byte a;
-    public final zv1 b;
-    public final boolean c;
+    public final byte a = 1;
+    public final cv1 b;
+    public final ce7 c;
+    public final CharSequence d;
+    public final boolean e;
 
-    public im1(zv1 zv1Var, int i) {
-        this.a = (byte) 4;
-        this.b = zv1Var;
-        this.c = i;
+    public im1(cv1 cv1Var, ce7 ce7Var, CharSequence charSequence, boolean z) {
+        this.b = cv1Var;
+        this.c = ce7Var;
+        this.d = charSequence;
+        this.e = z;
     }
 
     @Override
     public final void run() {
-        int i;
-        String str;
-        int i2;
-        int i3;
-        bd2 bd2Var;
-        s67 messageObject;
-        byte b = this.a;
-        boolean z = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                zv1Var.e = zv1Var.getMessagesController().N0(Long.valueOf(zv1Var.e.id));
-                if (zv1Var.Z7()) {
-                    TLRPC.Chat chat = zv1Var.e;
-                    if (chat.in_news || !de2.r0(chat)) {
-                        zv1Var.tb = false;
-                        if (z && !zv1Var.e.in_news) {
-                            zv1Var.P4(true, false, true);
-                            return;
-                        }
-                        if (zv1Var.e.in_news) {
-                            i = 2131752464;
-                        } else {
-                            i = 2131752466;
-                        }
-                        zv1Var.Zb(i);
-                    }
-                }
-                zv1Var.Qc(false);
-                return;
-            case 1:
-                if (z) {
-                    str = "upload_speed";
-                } else {
-                    str = "download_speed";
-                }
-                zv1Var.presentFragment(new PremiumPreviewFragment(0, str));
-                return;
-            case 2:
-                zv1Var.getNotificationsController().G(zv1Var.l6, 0L, !z ? 1 : 0);
-                zv1Var.Qc(false);
-                if (z) {
-                    i2 = 2131752278;
-                } else {
-                    i2 = 2131752356;
-                }
-                zv1Var.Zb(i2);
-                return;
-            case 3:
-                zv1Var.getMessagesController().b(!z ? 1 : 0, 0, zv1Var.l6);
-                if (z) {
-                    i3 = 2131752208;
-                } else {
-                    i3 = 2131752401;
-                }
-                zv1Var.Zb(i3);
-                return;
-            case 4:
-                wr1 wr1Var = zv1Var.A0;
-                if (wr1Var != null) {
-                    int childCount = wr1Var.getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt = zv1Var.A0.getChildAt(i4);
-                        if ((childAt instanceof bd2) && (messageObject = (bd2Var = (bd2) childAt).getMessageObject()) != null && messageObject.T(zv1Var.V3)) {
-                            bd2Var.J3(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                zv1Var.V3 = null;
+                this.b.B9(this.d, this.c, this.e);
                 return;
             default:
-                zv1Var.hd(0, z);
+                cv1 cv1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var.Ca, cv1Var.getParentActivity());
+                String M0 = sc6.M0(2131689472, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                String M02 = sc6.M0(2131747550, null);
+                ce7 ce7Var = this.c;
+                alertDialog$Builder.j(M02, new zf(cv1Var, ce7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                hdVar.U = sc6.M0(2131745405, null);
+                cv1Var.showDialog(hdVar);
+                ce7Var.z2 = 0;
+                ce7.e1().edit().putInt("secretWebpage2", ce7Var.z2).commit();
                 return;
         }
     }
 
-    public im1(zv1 zv1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = z;
+    public im1(cv1 cv1Var, CharSequence charSequence, ce7 ce7Var, boolean z) {
+        this.b = cv1Var;
+        this.d = charSequence;
+        this.c = ce7Var;
+        this.e = z;
     }
 }

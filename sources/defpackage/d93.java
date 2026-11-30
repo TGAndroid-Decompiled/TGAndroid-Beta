@@ -1,65 +1,63 @@
 package defpackage;
 
-import android.util.Log;
-public final class d93 extends yib implements kt4 {
-    public final byte a;
-    public Object b;
+import android.content.Context;
+public final class d93 extends a61 {
+    public final e93 f0;
 
-    public d93(eca ecaVar, fy2 fy2Var) {
-        super(2, fy2Var);
-        this.a = (byte) 2;
-        this.b = ecaVar;
+    public d93(e93 e93Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.f0 = e93Var;
     }
 
     @Override
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        switch (this.a) {
-            case 0:
-                d93 d93Var = new d93(2, fy2Var, (byte) 0);
-                d93Var.b = obj;
-                return d93Var;
-            case 1:
-                d93 d93Var2 = new d93(2, fy2Var, (byte) 1);
-                d93Var2.b = obj;
-                return d93Var2;
-            default:
-                return new d93((eca) this.b, fy2Var);
+    public final int b() {
+        return 216;
+    }
+
+    @Override
+    public final void c(int i, boolean z) {
+        int i2;
+        g93 g93Var = (g93) this.f0.e;
+        if (!z) {
+            g93Var.p1();
+        } else if (i >= 0 && i < g93Var.o3.length) {
+            int i3 = 0;
+            while (true) {
+                f93[] f93VarArr = g93Var.o3;
+                i2 = -1;
+                if (i3 < f93VarArr.length) {
+                    if (f93VarArr[i3].d == i) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i3 = -1;
+                    break;
+                }
+            }
+            int i4 = 0;
+            while (true) {
+                if (i4 < g93Var.k3.size()) {
+                    b93 b93Var = (b93) g93Var.k3.get(i4);
+                    if (b93Var != null && b93Var.a == 2 && b93Var.h == i3) {
+                        i2 = i4;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                g93Var.i1(new xd(i2, (byte) 2), 0, true);
+            } else {
+                g93Var.p1();
+            }
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        icc iccVar = icc.a;
-        switch (b) {
-            case 0:
-                return ((d93) create((c3b) obj, (fy2) obj2)).invokeSuspend(iccVar);
-            case 1:
-                ((d93) create((String) obj, (fy2) obj2)).invokeSuspend(iccVar);
-                return iccVar;
-            default:
-                return ((d93) create((eca) obj, (fy2) obj2)).invokeSuspend(iccVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
-            case 0:
-                w0f.b(obj);
-                return Boolean.valueOf(!(((c3b) this.b) instanceof yi4));
-            case 1:
-                w0f.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return icc.a;
-            default:
-                w0f.b(obj);
-                return (eca) this.b;
-        }
-    }
-
-    public d93(int i, fy2 fy2Var, byte b) {
-        super(i, fy2Var);
-        this.a = b;
+    public final int d() {
+        return 10;
     }
 }

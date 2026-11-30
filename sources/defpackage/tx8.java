@@ -1,26 +1,28 @@
 package defpackage;
-public final class tx8 implements Runnable {
-    public final byte a;
-    public final vx8 b;
-    public final int c;
 
-    public tx8(vx8 vx8Var, int i, byte b) {
+import android.animation.ValueAnimator;
+public final class tx8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final yx8 b;
+
+    public tx8(yx8 yx8Var, byte b) {
         this.a = b;
-        this.b = vx8Var;
-        this.c = i;
+        this.b = yx8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        int i = this.c;
-        vx8 vx8Var = this.b;
+        yx8 yx8Var = this.b;
         switch (b) {
             case 0:
-                vx8Var.b.e(i, vx8Var.d.i(i));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx8Var.R = floatValue;
+                yx8Var.r.setUseGyroscope(floatValue);
                 return;
             default:
-                vx8Var.b.e(i, vx8Var.d.i(i));
+                yx8Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx8Var.e();
                 return;
         }
     }

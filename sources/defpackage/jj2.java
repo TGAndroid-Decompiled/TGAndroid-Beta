@@ -1,54 +1,41 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public final class jj2 {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public int[] i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public boolean n;
-    Path o;
-    public float p;
-    public float q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+    public static final yn j = new yn("ClearcutLogger.API", new rs5((byte) 10), new Object());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final uee f;
+    public final mb4 g;
+    public final pde h;
+    public final cff i;
 
-    public jj2() {
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        Paint paint3 = new Paint();
-        this.d = paint3;
-        this.e = 0.0f;
-        this.f = 0.0f;
-        this.g = 0.0f;
-        this.h = 5.0f;
-        this.p = 1.0f;
-        this.t = 255;
-        paint.setStrokeCap(Paint.Cap.SQUARE);
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setStyle(Paint.Style.FILL);
-        paint2.setAntiAlias(true);
-        paint3.setColor(0);
-    }
-
-    public final void a(int i) {
-        this.j = i;
-        this.u = this.i[i];
+    public jj2(Context context) {
+        ?? e15Var = new e15(context, j, (vn) null, new rlf((byte) 13));
+        pde pdeVar = pde.a;
+        cff cffVar = new cff(context);
+        this.e = -1;
+        uee ueeVar = uee.DEFAULT;
+        this.f = ueeVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = e15Var;
+        this.h = pdeVar;
+        this.f = ueeVar;
+        this.i = cffVar;
     }
 }

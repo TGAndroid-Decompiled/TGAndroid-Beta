@@ -1,20 +1,19 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class w79 extends AnimatorListenerAdapter {
-    public final v79 a;
-    public final x79 b;
+import android.content.Context;
+import android.view.View;
+public final class w79 extends sac {
+    public static final int b = 0;
 
-    public w79(x79 x79Var, v79 v79Var) {
-        this.b = x79Var;
-        this.a = v79Var;
+    static {
+        sac.h(new sac());
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        v79 v79Var = this.a;
-        v79Var.setLayerType(0, null);
-        this.b.d.removeView(v79Var);
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        pl4 pl4Var = new pl4(context, null);
+        pl4Var.setViewType(16);
+        pl4Var.setMinimumHeight(gl.M(48.0f));
+        return pl4Var;
     }
 }

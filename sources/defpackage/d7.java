@@ -1,15 +1,15 @@
 package defpackage;
 
 import android.widget.FrameLayout;
-public final class d7 extends zk2 {
+public final class d7 extends ak2 {
     public final byte h;
     public final Object i;
 
-    public d7(h34 h34Var) {
+    public d7(l24 l24Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = h34Var;
-        this.f = hm.L(7.0f);
+        this.i = l24Var;
+        this.f = gl.M(7.0f);
     }
 
     @Override
@@ -20,13 +20,13 @@ public final class d7 extends zk2 {
             case 0:
                 return ((r7) obj).c.b.s0;
             case 1:
-                return brb.v0(brb.Bf, (wqb) obj);
+                return pqb.v0(pqb.Bf, (kqb) obj);
             case 2:
-                return brb.v0(brb.Bf, ((h34) obj).H.a2);
+                return pqb.v0(pqb.Bf, ((l24) obj).H.a2);
             case 3:
-                return brb.v0(brb.Q5, ((uy9) obj).e);
+                return pqb.v0(pqb.Q5, ((my9) obj).e);
             default:
-                return brb.v0(brb.Bf, ((x2a) obj).G.a1);
+                return pqb.v0(pqb.Bf, ((p2a) obj).G.a1);
         }
     }
 
@@ -35,17 +35,17 @@ public final class d7 extends zk2 {
         this.i = frameLayout;
     }
 
-    public d7(wqb wqbVar) {
+    public d7(kqb kqbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = wqbVar;
-        this.f = hm.L(7.0f);
+        this.i = kqbVar;
+        this.f = gl.M(7.0f);
     }
 
-    public d7(x2a x2aVar) {
+    public d7(p2a p2aVar) {
         super(1.25f);
         this.h = (byte) 4;
-        this.i = x2aVar;
-        this.f = hm.L(7.0f);
+        this.i = p2aVar;
+        this.f = gl.M(7.0f);
     }
 }

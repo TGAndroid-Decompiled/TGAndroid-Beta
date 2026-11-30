@@ -1,35 +1,50 @@
 package defpackage;
 
-import android.util.Pair;
-public final class a27 implements Runnable {
-    public final byte a;
-    public final c27 b;
-    public final Pair c;
-    public final ic6 d;
-    public final hv6 e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class a27 implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public a27(c27 c27Var, Pair pair, ic6 ic6Var, hv6 hv6Var, byte b) {
-        this.a = b;
-        this.b = c27Var;
-        this.c = pair;
-        this.d = ic6Var;
-        this.e = hv6Var;
+    public a27(i27 i27Var, boolean z, z17 z17Var, String str, boolean z2) {
+        this.d = i27Var;
+        this.b = z;
+        this.e = z17Var;
+        this.f = str;
+        this.c = z2;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        hv6 hv6Var = this.e;
-        ic6 ic6Var = this.d;
-        Pair pair = this.c;
-        c27 c27Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                c27Var.b.i.s(((Integer) pair.first).intValue(), (s17) pair.second, ic6Var, hv6Var);
+                i27 i27Var = (i27) obj3;
+                i27Var.getClass();
+                gl.d3(new is6(i27Var, this.b, (z17) obj2, (String) obj, tL_error, tLObject, this.c));
                 return;
             default:
-                c27Var.b.i.u(((Integer) pair.first).intValue(), (s17) pair.second, ic6Var, hv6Var);
+                kxa kxaVar = (kxa) obj3;
+                kxaVar.getClass();
+                gl.d3(new is6(kxaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
                 return;
         }
+    }
+
+    public a27(kxa kxaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = kxaVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

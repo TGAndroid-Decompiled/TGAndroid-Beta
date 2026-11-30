@@ -1,19 +1,16 @@
 package defpackage;
+public final class w62 extends ic3 {
+    public final g72 F;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class w62 extends qc0 {
-    public final x62 F;
-
-    public w62(x62 x62Var, Context context) {
-        super(context);
-        this.F = x62Var;
+    public w62(g72 g72Var) {
+        this.F = g72Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.w;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, 1073741824), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, 1073741824));
+    public final void P(na9 na9Var) {
+        if (na9Var.b() == 0) {
+            g72 g72Var = this.F;
+            g72Var.b.I1(g72Var, 0);
+        }
     }
 }

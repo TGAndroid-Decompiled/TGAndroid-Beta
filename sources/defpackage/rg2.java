@@ -1,46 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rg2 implements te2 {
-    public final TLObject a;
-    public final long b;
-    public final boolean c;
-    public final hh2 d;
+import android.view.View;
+import java.io.Serializable;
+public final class rg2 implements ed, efc {
+    public final byte a;
+    public final vg2 b;
 
-    public rg2(hh2 hh2Var, TLObject tLObject, long j, boolean z) {
-        this.d = hh2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public rg2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.d.w0(user);
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.b.c0((tac) obj, (View) obj2);
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-        }
-        hh2 hh2Var = this.d;
-        ah2 ah2Var = hh2Var.m1;
-        if (ah2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                ah2Var.b(j);
-            } else {
-                ah2Var.c(j, tLObject);
-            }
-        }
-        if (this.c) {
-            hh2Var.removeSelfFromStack();
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.d0();
+                return;
+            case 1:
+                vg2Var.finishFragment();
+                return;
+            default:
+                vg2Var.d0();
+                return;
         }
     }
 }

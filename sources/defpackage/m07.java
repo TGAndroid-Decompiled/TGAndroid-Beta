@@ -1,4 +1,7 @@
 package defpackage;
-public interface m07 {
-    void a(uy6 uy6Var);
+public final class m07 implements ct2 {
+    @Override
+    public final a96 run() {
+        return cp5.b;
+    }
 }

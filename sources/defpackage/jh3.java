@@ -1,31 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class jh3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public a c;
-    public u99 d;
-    public az9 e;
-    public int f;
-    public final kh3 h;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class jh3 implements Runnable {
+    public final byte a = 0;
+    public final dk3 b;
+    public final ArrayList c;
+    public final int d;
+    public final boolean e;
+    public final HashSet f;
 
-    public jh3(kh3 kh3Var, Context context) {
-        super(context);
-        this.h = kh3Var;
+    public jh3(dk3 dk3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = dk3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        jh3 jh3Var;
-        super.setTranslationX(f);
-        kh3 kh3Var = this.h;
-        jh3[] jh3VarArr = kh3Var.f;
-        if (kh3Var.n && (jh3Var = jh3VarArr[0]) == this) {
-            kh3Var.e.i(Math.abs(jh3Var.getTranslationX()) / jh3VarArr[0].getMeasuredWidth(), jh3VarArr[1].f);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.X3(this.d, this.c, this.e, this.f);
+                return;
+            default:
+                this.b.J4(this.c, this.d, false, this.e, this.f);
+                return;
         }
+    }
+
+    public jh3(dk3 dk3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = dk3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

@@ -1,43 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class g00 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final m00 c;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
+public abstract class g00 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public g00(m00 m00Var, Context context) {
-        super(context);
-        this.c = m00Var;
-        this.a = new RectF();
-        this.b = new RectF();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        m00 m00Var = this.c;
-        h00 h00Var = m00Var.V1;
-        FrameLayout frameLayout = h00Var.b;
-        RectF rectF = this.a;
-        if (amc.c(frameLayout, this, rectF)) {
-            TextView textView = m00Var.W1;
-            RectF rectF2 = this.b;
-            if (amc.c(textView, this, rectF2)) {
-                float L = rectF2.right - hm.L(32.0f);
-                float centerY = rectF2.centerY() - hm.L(16.0f);
-                if (!rectF.isEmpty()) {
-                    canvas.save();
-                    canvas.translate(L, centerY);
-                    canvas.scale(hm.L(32.0f) / rectF.width(), hm.L(32.0f) / rectF.height());
-                    h00Var.b.draw(canvas);
-                    canvas.restore();
-                }
+    public static g00 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new qj6(bufferedInputStream);
             }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                dw7 dw7Var = new dw7(file);
+                if (!dw7Var.s) {
+                    return dw7Var;
+                }
+                return null;
+            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
+                dw7 dw7Var2 = new dw7(file);
+                if (!dw7Var2.s) {
+                    return dw7Var2;
+                }
+                return null;
+            } else {
+                return new ak6(bufferedInputStream, file.length());
+            }
+        } catch (Exception unused) {
+            return null;
         }
     }
 }

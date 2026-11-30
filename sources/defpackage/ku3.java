@@ -1,46 +1,51 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ku3 extends f2 {
-    public static final tk3 n;
-    public static final tk3 r;
+import java.util.ArrayList;
+public final class ku3 implements Runnable {
+    public final byte a;
+    public final lu3 b;
 
-    static {
-        x94 x94Var = new x94(ku3.class, "ESDescriptorBox.java");
-        x94Var.e(x94Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        x94Var.e(x94Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = x94Var.e(x94Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = x94Var.e(x94Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    public ku3(lu3 lu3Var, byte b) {
+        this.a = b;
+        this.b = lu3Var;
     }
 
-    public final boolean equals(Object obj) {
-        bq1.r(x94.c(n, this, this, obj));
-        if (this != obj) {
-            if (obj != null && ku3.class == obj.getClass()) {
-                ByteBuffer byteBuffer = this.e;
-                ByteBuffer byteBuffer2 = ((ku3) obj).e;
-                if (byteBuffer != null) {
-                    if (byteBuffer.equals(byteBuffer2)) {
-                        return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        lu3 lu3Var = this.b;
+        switch (b) {
+            case 0:
+                lu3Var.post(new ku3(lu3Var, (byte) 1));
+                return;
+            case 1:
+                lu3Var.h();
+                lu3Var.d();
+                return;
+            case 2:
+                lu3Var.y = false;
+                lu3Var.d = false;
+                lu3Var.h();
+                ArrayList arrayList = lu3Var.a;
+                if (!arrayList.isEmpty()) {
+                    ((zra) arrayList.get(0)).q = new ku3(lu3Var, (byte) 3);
+                    float sqrt = (float) Math.sqrt(Math.pow(lu3Var.getHeight(), 2.0d) + Math.pow(lu3Var.getWidth(), 2.0d));
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((zra) obj).k(lu3Var.w, lu3Var.x, sqrt, true);
                     }
-                    return false;
-                } else if (byteBuffer2 == null) {
-                    return true;
-                } else {
-                    return false;
+                    return;
                 }
-            }
-            return false;
+                return;
+            case 3:
+                lu3Var.post(new ku3(lu3Var, (byte) 4));
+                return;
+            default:
+                lu3Var.j(false, true);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        bq1.r(x94.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
-        }
-        return 0;
     }
 }

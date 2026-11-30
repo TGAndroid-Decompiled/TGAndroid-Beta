@@ -1,274 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public class vtb extends LinearLayout {
-    public final bab E;
-    public Drawable F;
-    public boolean G;
-    public final mn H;
-    public xe0 a;
-    public xe0 b;
-    public Drawable c;
-    public Drawable d;
-    public ColorDrawable e;
-    public boolean f;
-    public boolean h;
-    public final bd2[] n;
-    public final Drawable r;
-    public final qm5 s;
-    public final int w;
-    public e x;
-    public int y;
+import sun.misc.Unsafe;
+public final class vtb extends jw5 {
+    public static final long h = ex.a.objectFieldOffset(vtb.class.getDeclaredField("_state$volatile"));
+    private volatile int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public op3 f;
 
-    public vtb(android.content.Context r25, defpackage.qm5 r26, int r27, long r28, defpackage.wqb r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vtb.<init>(android.content.Context, qm5, int, long, wqb):void");
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
-    private Drawable getCompactBackground() {
-        int w0 = brb.w0(null, brb.ua, false);
-        ColorDrawable colorDrawable = this.e;
-        if (colorDrawable == null || colorDrawable.getColor() != w0) {
-            this.e = new ColorDrawable(w0);
-        }
-        return this.e;
-    }
-
-    public final boolean a() {
-        int i = this.w;
-        if (i != 3 && i != 0) {
-            return false;
-        }
+    @Override
+    public final boolean k() {
         return true;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public bd2[] getCells() {
-        return this.n;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        int i = 0;
+    public final void l(Throwable th) {
         while (true) {
-            bd2[] bd2VarArr = this.n;
-            if (i < bd2VarArr.length) {
-                bd2VarArr[i].invalidate();
-                i++;
-            } else {
+            Unsafe unsafe = ex.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
+                    n(intVolatile);
+                    throw null;
+                }
                 return;
             }
+            vtb vtbVar = this;
+            if (unsafe.compareAndSwapInt(vtbVar, h, intVolatile, 2)) {
+                vtbVar.e.interrupt();
+                unsafe.putIntVolatile(vtbVar, j, 3);
+                return;
+            }
+            this = vtbVar;
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.F;
-        if (drawable instanceof j92) {
-            ((j92) drawable).f(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        xe0 xe0Var = this.a;
-        if (xe0Var != null) {
-            xe0Var.dispose();
-            this.a = null;
-        }
-        xe0 xe0Var2 = this.b;
-        if (xe0Var2 != null) {
-            xe0Var2.dispose();
-            this.b = null;
-        }
-        Drawable drawable = this.F;
-        if (drawable instanceof j92) {
-            ((j92) drawable).g(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        float e;
-        Drawable drawable;
-        int i;
-        boolean z2;
-        Drawable drawable2 = this.F;
-        if (drawable2 == null) {
-            drawable2 = brb.s0();
-        }
-        if (brb.d != null) {
-            invalidate();
-        }
-        if (this.F == null && rha.D0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            drawable2 = getCompactBackground();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (this.c != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.h = z2;
-        }
-        Drawable drawable3 = this.c;
-        mn mnVar = this.H;
-        if (drawable2 != drawable3 && drawable2 != null) {
-            if (!brb.f1() && !this.G && !this.h) {
-                xe0 xe0Var = this.a;
-                if (xe0Var != null) {
-                    xe0Var.dispose();
-                    this.a = null;
-                }
-            } else {
-                this.d = this.c;
-                this.b = this.a;
-            }
-            this.c = drawable2;
-            mnVar.e(true, 0.0f);
-        }
-        boolean z3 = this.G;
-        qm5 qm5Var = this.s;
-        if (!z3 && !this.h) {
-            e = qm5Var.getThemeAnimationValue();
-        } else {
-            e = mnVar.e(false, 1.0f);
-        }
-        for (int i2 = 0; i2 < 2; i2++) {
-            if (i2 == 0) {
-                drawable = this.d;
-            } else {
-                drawable = this.c;
-            }
-            if (drawable != null) {
-                if (i2 == 1 && this.d != null && (qm5Var != null || this.G)) {
-                    i = (int) (255.0f * e);
-                } else {
-                    i = 255;
-                }
-                if (i > 0) {
-                    drawable.setAlpha(i);
-                    if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof lj7)) {
-                        if (drawable instanceof BitmapDrawable) {
-                            BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-                            bitmapDrawable.setFilterBitmap(true);
-                            if (bitmapDrawable.getTileModeX() == Shader.TileMode.REPEAT) {
-                                canvas.save();
-                                float f = 2.0f / hm.p;
-                                canvas.scale(f, f);
-                                drawable.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                            } else {
-                                int measuredHeight = getMeasuredHeight();
-                                float max = Math.max(getMeasuredWidth() / drawable.getIntrinsicWidth(), measuredHeight / drawable.getIntrinsicHeight());
-                                int ceil = (int) Math.ceil(drawable.getIntrinsicWidth() * max);
-                                int ceil2 = (int) Math.ceil(drawable.getIntrinsicHeight() * max);
-                                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                                int i3 = (measuredHeight - ceil2) / 2;
-                                canvas.save();
-                                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                                drawable.setBounds(measuredWidth, i3, ceil + measuredWidth, ceil2 + i3);
-                            }
-                            drawable.draw(canvas);
-                            canvas.restore();
-                        } else {
-                            zab.j(canvas, drawable, getWidth(), getHeight());
-                        }
+    public final void m() {
+        vtb vtbVar;
+        while (true) {
+            Unsafe unsafe = ex.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
                     } else {
-                        drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                        if (drawable instanceof ye0) {
-                            this.a = ((ye0) drawable).b(canvas, this);
-                        } else {
-                            drawable.draw(canvas);
-                        }
-                    }
-                    if (i2 == 0 && this.d != null && e >= 1.0f) {
-                        xe0 xe0Var2 = this.b;
-                        if (xe0Var2 != null) {
-                            xe0Var2.dispose();
-                            this.b = null;
-                        }
-                        this.d = null;
-                        this.h = false;
-                        invalidate();
+                        n(intVolatile);
+                        throw null;
                     }
                 }
+                vtbVar = this;
+            } else {
+                vtbVar = this;
+                if (unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 1)) {
+                    op3 op3Var = vtbVar.f;
+                    if (op3Var != null) {
+                        op3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
             }
+            this = vtbVar;
         }
-        if ((getParent() instanceof u99) && ((u99) getParent()).e1()) {
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable4 = this.r;
-        drawable4.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable4.draw(canvas);
-    }
-
-    @Override
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setOverrideBackground(Drawable drawable) {
-        this.F = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        if ((this.F instanceof j92) && isAttachedToWindow()) {
-            ((j92) this.F).f(this);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.F && drawable != this.d && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
-    }
-
-    public vtb(Context context, qm5 qm5Var, int i) {
-        this(context, qm5Var, i, 0L, null);
     }
 }

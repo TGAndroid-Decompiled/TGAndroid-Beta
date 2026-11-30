@@ -1,3 +1,3 @@
 package defpackage;
-public final class sgd extends e7d {
+public final class sgd extends s6d implements dhd {
 }

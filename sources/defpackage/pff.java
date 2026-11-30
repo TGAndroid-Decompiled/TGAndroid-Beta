@@ -1,50 +1,41 @@
 package defpackage;
+public final class pff extends imf {
+    private static final pff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private byte zzh = 2;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class pff extends w15 {
+    static {
+        pff pffVar = new pff();
+        zzb = pffVar;
+        imf.e(pff.class, pffVar);
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            byte b = 1;
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            if (imfVar == null) {
+                                b = 0;
+                            }
+                            this.zzh = b;
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new pff();
+            }
+            return new fof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", og5.s, "zzf", "zzg", pmf.F});
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        if (queryLocalInterface instanceof pkf) {
-            return (pkf) queryLocalInterface;
-        }
-        return new pkf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-    }
-
-    @Override
-    public final da4[] f() {
-        return new da4[]{emd.b, emd.a};
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 13000000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return Byte.valueOf(this.zzh);
     }
 }

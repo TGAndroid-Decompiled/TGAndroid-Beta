@@ -1,24 +1,16 @@
 package defpackage;
+public interface o4c {
+    void a(long j, int i, int i2, int i3, n4c n4cVar);
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class o4c {
-    public static final int a = 0;
+    void b(b08 b08Var, int i, int i2);
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
-        }
-    }
+    int c(i73 i73Var, int i, boolean z);
+
+    void d(long j);
+
+    void e(int i, b08 b08Var);
+
+    int f(i73 i73Var, int i, boolean z);
+
+    void g(ip4 ip4Var);
 }

@@ -1,29 +1,42 @@
 package defpackage;
-public final class c9d extends q9d {
-    public final byte b = 0;
-    public final Object c;
 
-    public c9d(d9d d9dVar, d9d d9dVar2) {
-        super(d9dVar2);
-        this.c = d9dVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class c9d extends a15 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        if (queryLocalInterface instanceof mad) {
+            return (mad) queryLocalInterface;
+        }
+        return new s6d(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((d9d) obj).F0(1);
-                return;
-            default:
-                ((gh0) obj).a(new cu2(16, null, null));
-                return;
-        }
+    public final j94[] f() {
+        return jld.c;
     }
 
-    public c9d(g9d g9dVar, p9d p9dVar, gh0 gh0Var) {
-        super(p9dVar);
-        this.c = gh0Var;
+    @Override
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

@@ -1,91 +1,136 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
+import android.app.Person;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 public final class tma {
-    public final uda a;
-    public final sca b;
-    public final rca c;
-    public final uub d;
-    public final w83 e;
-    public final xq8 f;
-    public final sy2 g;
-    public hca h;
-    public boolean i;
-    public boolean j;
-    public String k;
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public z88[] i;
+    public Set j;
+    public df6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public tma(uda udaVar, sca scaVar, rca rcaVar, uub uubVar, w83 w83Var, xq8 xq8Var, sy2 sy2Var) {
-        udaVar.getClass();
-        scaVar.getClass();
-        rcaVar.getClass();
-        uubVar.getClass();
-        w83Var.getClass();
-        xq8Var.getClass();
-        sy2Var.getClass();
-        this.a = udaVar;
-        this.b = scaVar;
-        this.c = rcaVar;
-        this.d = uubVar;
-        this.e = w83Var;
-        this.f = xq8Var;
-        this.g = sy2Var;
-        this.k = "";
-        vxd.b(nhe.a(sy2Var), new pma(this, null, (byte) 0));
-    }
-
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new sma(context, (ShortcutInfo) it.next()).a());
         }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        vxd.b(nhe.a(this.g), new pma(this, null, (byte) 1));
+        return arrayList;
     }
 
-    public final void b() {
-        this.i = true;
-        hca hcaVar = this.h;
-        if (hcaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (hcaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(hcaVar) && !c(hcaVar)) {
-                return;
+    public final Intent b() {
+        Intent[] intentArr = this.c;
+        return intentArr[intentArr.length - 1];
+    }
+
+    public final ShortcutInfo c() {
+        String str;
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(gse.a(iconCompat, this.a));
+        }
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
+        }
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
+        }
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
+        }
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
+        }
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
+        }
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            z88[] z88VarArr = this.i;
+            if (z88VarArr != null && z88VarArr.length > 0) {
+                int length = z88VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    z88 z88Var = this.i[i];
+                    z88Var.getClass();
+                    personArr[i] = fo.G(z88Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
             }
-            vxd.b(nhe.a(this.g), new kk4(this, hcaVar, null, (byte) 1));
+            df6 df6Var = this.k;
+            if (df6Var != null) {
+                intents.setLocusId(df6Var.b);
+            }
+            intents.setLongLived(this.l);
         } else {
-            pt5.e("localSessionData");
-            throw null;
-        }
-    }
-
-    public final boolean c(hca hcaVar) {
-        Map map = hcaVar.c;
-        boolean z = true;
-        xq8 xq8Var = this.f;
-        if (map != null) {
-            xq8Var.getClass();
-            vq8 vq8Var = (vq8) map.get(xq8Var.a());
-            if (vq8Var != null && vq8Var.a == xq8Var.c && pt5.a(vq8Var.b, (String) xq8Var.d.getValue())) {
-                z = false;
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
             }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + xq8Var.a() + " is stale");
+            z88[] z88VarArr2 = this.i;
+            if (z88VarArr2 != null && z88VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", z88VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    z88 z88Var2 = this.i[i];
+                    z88Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = z88Var2.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    } else {
+                        str = null;
+                    }
+                    persistableBundle4.putString("name", str);
+                    persistableBundle4.putString("uri", z88Var2.c);
+                    persistableBundle4.putString("key", z88Var2.d);
+                    persistableBundle4.putBoolean("isBot", z88Var2.e);
+                    persistableBundle4.putBoolean("isImportant", z88Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
+                }
             }
-            return z;
+            df6 df6Var2 = this.k;
+            if (df6Var2 != null) {
+                this.n.putString("extraLocusId", df6Var2.a);
+            }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
         }
-        Log.d("FirebaseSessions", "No process data for " + xq8Var.a());
-        return true;
-    }
-
-    public final boolean d(defpackage.hca r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tma.d(hca):boolean");
-    }
-
-    public final java.lang.Object e(java.lang.String r6, defpackage.qma r7, defpackage.fy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tma.e(java.lang.String, qma, fy2):java.lang.Object");
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.k(intents);
+        }
+        return intents.build();
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public final class sc4 implements lc4 {
-    @Override
-    public final void a() {
-    }
+public final class sc4 {
+    public kc4 a;
 }

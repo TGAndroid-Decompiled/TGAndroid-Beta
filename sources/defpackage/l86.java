@@ -1,31 +1,16 @@
 package defpackage;
+public abstract class l86 {
+    public static final k86 a;
+    public static final k86 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class l86 extends yoa {
-    public final wqb N0;
-    public final k86 O0;
-    public o86 P0;
-
-    public l86(Context context, wqb wqbVar) {
-        super(context);
-        this.O0 = new k86(this);
-        this.N0 = wqbVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.O0.g(canvas)) {
-            invalidate();
+    static {
+        uy8 uy8Var = uy8.c;
+        k86 k86Var = null;
+        try {
+            k86Var = (k86) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l86.onTouchEvent(android.view.MotionEvent):boolean");
+        a = k86Var;
+        b = new Object();
     }
 }

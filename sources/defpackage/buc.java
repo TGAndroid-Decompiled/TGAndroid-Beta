@@ -1,26 +1,25 @@
 package defpackage;
-public final class buc implements Runnable {
-    public final byte a;
-    public final euc b;
 
-    public buc(euc eucVar, byte b) {
-        this.a = b;
-        this.b = eucVar;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
+public final class buc implements Runnable {
+    public final cuc a;
+
+    public buc(cuc cucVar) {
+        this.a = cucVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        euc eucVar = this.b;
-        switch (b) {
-            case 0:
-                eucVar.performClick();
-                return;
-            default:
-                eucVar.h.invalidate();
-                eucVar.n.invalidate();
-                eucVar.e.invalidate();
-                return;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        cuc cucVar = this.a;
+        WeakHashMap weakHashMap = cucVar.e;
+        Collection.EL.removeIf(weakHashMap.entrySet(), new gh((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            cucVar.a();
+        } else {
+            cucVar.d.postDelayed(this, 250L);
         }
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class d implements b16 {
+public final class d implements g06 {
     public final byte a;
     public final b1 b;
 

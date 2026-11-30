@@ -1,17 +1,100 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public abstract class kl1 {
-    public static final Charset a;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class kl1 implements Runnable {
+    public final byte a;
+    public final cv1 b;
+    public final boolean c;
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public kl1(cv1 cv1Var, int i) {
+        this.a = (byte) 4;
+        this.b = cv1Var;
+        this.c = i;
+    }
+
+    @Override
+    public final void run() {
+        int i;
+        String str;
+        int i2;
+        int i3;
+        ec2 ec2Var;
+        y57 messageObject;
+        byte b = this.a;
+        boolean z = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                cv1Var.e = cv1Var.getMessagesController().M0(Long.valueOf(cv1Var.e.id));
+                if (cv1Var.Y7()) {
+                    TLRPC.Chat chat = cv1Var.e;
+                    if (chat.in_news || !fd2.r0(chat)) {
+                        cv1Var.tb = false;
+                        if (z && !cv1Var.e.in_news) {
+                            cv1Var.O4(true, false, true);
+                            return;
+                        }
+                        if (cv1Var.e.in_news) {
+                            i = 2131752488;
+                        } else {
+                            i = 2131752490;
+                        }
+                        cv1Var.Xb(i);
+                    }
+                }
+                cv1Var.Oc(false);
+                return;
+            case 1:
+                if (z) {
+                    str = "upload_speed";
+                } else {
+                    str = "download_speed";
+                }
+                cv1Var.presentFragment(new PremiumPreviewFragment(0, str));
+                return;
+            case 2:
+                cv1Var.getNotificationsController().G(cv1Var.l6, 0L, !z ? 1 : 0);
+                cv1Var.Oc(false);
+                if (z) {
+                    i2 = 2131752302;
+                } else {
+                    i2 = 2131752380;
+                }
+                cv1Var.Xb(i2);
+                return;
+            case 3:
+                cv1Var.getMessagesController().b(!z ? 1 : 0, 0, cv1Var.l6);
+                if (z) {
+                    i3 = 2131752232;
+                } else {
+                    i3 = 2131752425;
+                }
+                cv1Var.Xb(i3);
+                return;
+            case 4:
+                yq1 yq1Var = cv1Var.A0;
+                if (yq1Var != null) {
+                    int childCount = yq1Var.getChildCount();
+                    for (int i4 = 0; i4 < childCount; i4++) {
+                        View childAt = cv1Var.A0.getChildAt(i4);
+                        if ((childAt instanceof ec2) && (messageObject = (ec2Var = (ec2) childAt).getMessageObject()) != null && messageObject.T(cv1Var.V3)) {
+                            ec2Var.J3(z ? 1 : 0, true, true);
+                        }
+                    }
+                }
+                cv1Var.V3 = null;
+                return;
+            default:
+                cv1Var.fd(0, z);
+                return;
+        }
+    }
+
+    public kl1(cv1 cv1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = z;
     }
 }

@@ -1,5 +1,8 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface xpe extends IInterface {
+import android.view.View;
+public abstract class xpe {
+    public abstract View b(int i);
+
+    public abstract boolean c();
 }

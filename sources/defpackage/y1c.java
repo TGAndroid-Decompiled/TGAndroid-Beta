@@ -1,15 +1,32 @@
 package defpackage;
-public final class y1c extends na9 {
-    public int a;
-    public int b;
-    public final u2c c;
 
-    public y1c(u2c u2cVar) {
-        this.c = u2cVar;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class y1c extends da9 {
+    public final byte a;
+    public final k2c b;
+
+    public y1c(k2c k2cVar, byte b) {
+        this.a = b;
+        this.b = k2cVar;
     }
 
     @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y1c.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dr3 dr3Var;
+        byte b = this.a;
+        k2c k2cVar = this.b;
+        switch (b) {
+            case 0:
+                k2cVar.y0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (dr3Var = k2cVar.i1) != null) {
+                    dr3Var.f(i, i2);
+                    k2cVar.x0();
+                    return;
+                }
+                return;
+        }
     }
 }

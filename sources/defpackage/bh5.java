@@ -1,29 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-public final class bh5 extends zxa {
-    public final eh5 r;
+public final class bh5 extends p2b {
+    public final gfc[] n0;
 
-    public bh5(eh5 eh5Var, Context context) {
-        super(context);
-        this.r = eh5Var;
+    public bh5(Context context, g63 g63Var, gfc[] gfcVarArr) {
+        super(context, g63Var);
+        this.n0 = gfcVarArr;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hm.L(52.0f));
+    public final void e(int i) {
+        this.n0[0].a(Integer.valueOf(i));
     }
 }

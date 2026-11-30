@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class x7d extends c4 {
-    public static final Parcelable.Creator<x7d> CREATOR = new jz6((byte) 21);
+    public static final Parcelable.Creator<x7d> CREATOR = new qy6((byte) 25);
     public final String a;
 
     public x7d(String str) {
@@ -14,8 +14,8 @@ public final class x7d extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.s(parcel, r);
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.s(parcel, r);
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
 public interface bfc {
-    void a(int i, ArrayList arrayList);
+    void a(Object obj, Object obj2, Object obj3);
 }

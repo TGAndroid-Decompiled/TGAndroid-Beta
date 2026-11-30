@@ -1,36 +1,36 @@
 package defpackage;
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
-public final class e45 implements mfc {
-    public final c a;
-    public final bp1 b;
-    public final jaa c;
-    public final s67 d;
-    public final TL_wallet.walletTransaction e;
-    public final String f;
-    public final b g;
-    public final long h;
-    public final TLRPC.User i;
-    public final t45 j;
+public final class e45 implements Runnable {
+    public final byte a = 0;
+    public final gfc b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public e45(c cVar, bp1 bp1Var, jaa jaaVar, s67 s67Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, t45 t45Var) {
-        this.a = cVar;
-        this.b = bp1Var;
-        this.c = jaaVar;
-        this.d = s67Var;
-        this.e = wallettransaction;
+    public e45(h45 h45Var, String str, z35 z35Var, long j, long j2, gfc gfcVar) {
+        this.e = h45Var;
         this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = t45Var;
+        this.h = z35Var;
+        this.c = j;
+        this.d = j2;
+        this.b = gfcVar;
     }
 
     @Override
-    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e45.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e45.run():void");
+    }
+
+    public e45(kxa kxaVar, gfc gfcVar, TLRPC.TL_error tL_error, TLObject tLObject, long j, long j2) {
+        this.e = kxaVar;
+        this.b = gfcVar;
+        this.f = tL_error;
+        this.h = tLObject;
+        this.c = j;
+        this.d = j2;
     }
 }

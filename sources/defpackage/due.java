@@ -1,17 +1,10 @@
 package defpackage;
-public final class due implements et7 {
-    public static final due a = new Object();
+
+import java.util.logging.Logger;
+public abstract class due {
+    public static final int a = 0;
 
     static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(due.class.getName());
     }
 }

@@ -1,30 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class vu5 extends job {
-    public final wu5 E;
-    public final e14 x;
-    public boolean y;
+import android.view.KeyEvent;
+public final class vu5 implements k8 {
+    public final byte a;
+    public final gv5 b;
 
-    public vu5(wu5 wu5Var, Context context) {
-        super(context);
-        this.E = wu5Var;
-        this.x = new e14(this, (byte) 16);
+    public vu5(gv5 gv5Var, byte b) {
+        this.a = b;
+        this.b = gv5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        e14 e14Var = this.x;
-        hm.r(e14Var);
-        if (this.y) {
-            hm.d3(e14Var, 500L);
+    public final void o(KeyEvent keyEvent) {
+        av5 av5Var;
+        av5 av5Var2;
+        byte b = this.a;
+        gv5 gv5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (av5Var = gv5Var.m) != null && av5Var.isShowing()) {
+                    gv5Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (av5Var2 = gv5Var.m) != null && av5Var2.isShowing()) {
+                    gv5Var.v();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hm.r(this.x);
     }
 }

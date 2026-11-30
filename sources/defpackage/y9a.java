@@ -4,16 +4,16 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class y9a implements RequestDelegate {
-    public final String a;
-    public final aaa b;
+    public final TLRPC.TL_stickers_createStickerSet a;
+    public final z9a b;
 
-    public y9a(aaa aaaVar, String str) {
-        this.b = aaaVar;
-        this.a = str;
+    public y9a(z9a z9aVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = z9aVar;
+        this.a = tL_stickers_createStickerSet;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hm.c3(new op9(this, this.a, (byte) 27));
+        gl.d3(new rr8(this, tL_error, this.a, tLObject));
     }
 }

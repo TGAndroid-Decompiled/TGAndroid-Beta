@@ -1,43 +1,41 @@
 package defpackage;
 
-import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hx1 implements lr0, fe, ev3, k8 {
-    public final ChatActivityEnterView a;
+public final class hx1 implements gjc, gj {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public hx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public hx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void c() {
-        int i = ChatActivityEnterView.f8;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F0.f();
-        xz1 xz1Var = chatActivityEnterView.O3;
-        if (xz1Var != null) {
-            xz1Var.c1(chatActivityEnterView.F0.getTextToUse());
-        }
-    }
-
-    @Override
-    public final void q(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        oy1 oy1Var;
-        int i = ChatActivityEnterView.f8;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (oy1Var = (chatActivityEnterView = this.a).O0) != null && oy1Var.isShowing()) {
-            chatActivityEnterView.O0.dismiss();
-        }
-    }
-
-    @Override
-    public final void v(ie ieVar, int i) {
-        int i2 = ChatActivityEnterView.f8;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.T();
-        ty1 ty1Var = chatActivityEnterView.F0;
-        if (ty1Var != null) {
-            ty1Var.setText("");
+    public final void y(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.b.F1(z, i, 0, 0L, true);
+                return;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                boolean F1 = chatActivityEnterView.F1(z, i, i2, 0L, true);
+                x77 x77Var = chatActivityEnterView.M0;
+                if (x77Var != null) {
+                    x77Var.f(!F1);
+                    chatActivityEnterView.M0 = null;
+                    return;
+                }
+                return;
+            default:
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                boolean F12 = chatActivityEnterView2.F1(z, i, i2, 0L, true);
+                x77 x77Var2 = chatActivityEnterView2.M0;
+                if (x77Var2 != null) {
+                    x77Var2.f(!F12);
+                    chatActivityEnterView2.M0 = null;
+                    return;
+                }
+                return;
         }
     }
 }

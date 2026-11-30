@@ -1,71 +1,54 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-public class lpb extends opb {
-    public final dab p0;
-
-    public lpb(dab dabVar, f73 f73Var) {
-        this.p0 = dabVar;
-        this.g0 = f73Var;
-    }
-
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int v0 = brb.v0(brb.De, this.g0);
-        this.o.setColor(v0);
-        this.p.setColor(v0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
-
-    @Override
-    public final void h(int i, kk2 kk2Var, boolean z) {
-        kk2Var.d = this.p0.getStaticTextLayout();
-        kk2Var.b = 0.0f;
-        kk2Var.c = 0.0f;
-        kk2Var.a = 0;
-    }
-
-    @Override
-    public final int j(int i, int i2, int i3, int i4, jpb jpbVar, boolean z) {
-        kpb kpbVar = (kpb) jpbVar;
-        if (i2 < 0) {
-            i2 = 1;
+import android.content.ClipData;
+import android.content.Context;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
+public final class lpb {
+    public static kw2 a(View view, kw2 kw2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + kw2Var);
         }
-        Layout staticTextLayout = kpbVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        jw2 jw2Var = kw2Var.a;
+        if (jw2Var.f() == 2) {
+            return kw2Var;
         }
-        kk2 kk2Var = this.a0;
-        Layout layout = (Layout) kk2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - kk2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 < layout.getLineCount()) {
-                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                        break;
-                    }
-                    i6++;
+        ClipData b = jw2Var.b();
+        int a = jw2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
+                }
+            } else {
+                coerceToStyledText = itemAt.coerceToStyledText(context);
+            }
+            if (coerceToStyledText != null) {
+                if (!z) {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
                 } else {
-                    i6 = -1;
-                    break;
-                }
-            }
-            if (i6 >= 0) {
-                try {
-                    return kk2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    fd4.g(e, true);
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
                 }
             }
         }
-        return -1;
-    }
-
-    @Override
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
+        return null;
     }
 }

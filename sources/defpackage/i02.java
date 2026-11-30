@@ -1,222 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
-public final class i02 extends View implements tqb {
-    public LinearGradient E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public rm0 a;
-    public rm0 b;
-    public int c;
-    public int d;
-    public h15 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public wqb w;
-    public final Paint x;
-    public LinearGradient y;
+import android.view.KeyEvent;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+public final class i02 implements at3 {
+    public final byte a = 1;
+    public final boolean b;
+    public final float c;
+    public final float d;
+    public final KeyEvent.Callback e;
 
-    public i02(Context context) {
-        super(context);
-        this.n = new Paint();
-        this.x = new Paint();
-    }
-
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
+    public i02(s12 s12Var, float f, float f2, boolean z) {
+        this.e = s12Var;
+        this.c = f;
+        this.d = f2;
+        this.b = z;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int p = co2.p(i, (Color.alpha(i) << 1) / 3);
-        int p2 = co2.p(this.h, 0);
-        if (z) {
-            return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, p, p2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        return new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{p2, p, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
-    }
-
-    public final void c(lm0 lm0Var, om0 om0Var) {
-        jm0 c = lm0Var.c(this, null, false);
-        c.q(om0Var);
-        rm0 rm0Var = new rm0(c);
-        this.a = rm0Var;
-        rm0Var.b(-hm.L(30.0f), true);
-        jm0 c2 = lm0Var.c(this, null, false);
-        c2.q(om0Var);
-        rm0 rm0Var2 = new rm0(c2);
-        this.b = rm0Var2;
-        rm0Var2.b(hm.L(30.0f), true);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (brb.g1(this.w)) {
-            int w0 = brb.w0(null, brb.Ca, false);
-            int w02 = brb.w0(null, brb.Da, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = w0;
-                this.F = w02;
-                this.H = this.c;
-                this.I = this.d;
-                this.J = measuredHeight;
-                int[] iArr = {w0, w02, co2.p(w02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.H > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.H);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.E);
-                paint2.setAlpha(255);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-        } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
-        }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 > 0 && this.a.H > 0) {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
+    public final void a(hsa hsaVar, float f, float f2) {
+        byte b = this.a;
+        float f3 = this.d;
+        float f4 = this.c;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.e;
+        switch (b) {
+            case 0:
+                s12 s12Var = (s12) callback;
+                LinearLayout linearLayout = s12Var.i3;
+                LinearLayout linearLayout2 = s12Var.k3;
+                float f5 = f / 500.0f;
+                d12 d12Var = s12Var.Y1;
+                k12 k12Var = s12Var.v2;
+                Float valueOf = Float.valueOf(f5);
+                d12Var.getClass();
+                d12Var.a(k12Var, valueOf);
+                s12Var.U2.setAlpha(gl.S1(f4, f3, f5));
+                s12Var.I1(s12Var.v2, 0);
+                s12Var.I1(s12Var.w2, 0);
+                if (!(s12Var.w2 instanceof i62) || z) {
+                    f5 = 1.0f - f5;
                 }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.H);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
-            } else {
-                paint = paint3;
-            }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
+                float i = Utilities.i(f5, 1.0f, 0.0f);
+                linearLayout2.setAlpha(i);
+                float f6 = 1.0f - i;
+                linearLayout.setAlpha(f6);
+                linearLayout.setTranslationX(i * (-gl.M(16.0f)));
+                linearLayout2.setTranslationX(f6 * gl.M(16.0f));
+                return;
+            default:
+                paa paaVar = (paa) callback;
+                if (z) {
+                    if (f > f4 / 2.0f || !paaVar.s) {
+                        return;
+                    }
+                } else if (f < f3 / 2.0f || !paaVar.r) {
+                    return;
                 }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(255);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
+                paaVar.s = !z;
+                paaVar.r = z;
+                return;
         }
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
-
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
-
-    public void setFadeTopAlpha(int i) {
-        rm0 rm0Var = this.a;
-        if (rm0Var.H != i) {
-            rm0Var.H = i;
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setIgnoreFastWay(boolean z) {
-        this.a.G = z;
-        this.b.G = z;
-    }
-
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
-
-    public void setResourcesProvider(wqb wqbVar) {
-        this.w = wqbVar;
-    }
-
-    public void setup(lm0 lm0Var) {
-        c(lm0Var, null);
-    }
-
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            h15 h15Var = new h15();
-            this.e = h15Var;
-            h15Var.a(brb.w0(null, i, false));
-            h15 h15Var2 = this.e;
-            setup(new lm0(h15Var2, h15Var2, h15Var2));
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        h15 h15Var = this.e;
-        if (h15Var != null && (i = this.f) != -1) {
-            h15Var.a(brb.w0(null, i, false));
-            invalidate();
-        }
+    public i02(paa paaVar, boolean z, float f, float f2) {
+        this.e = paaVar;
+        this.b = z;
+        this.c = f;
+        this.d = f2;
     }
 }

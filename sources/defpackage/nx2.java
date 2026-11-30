@@ -1,91 +1,59 @@
 package defpackage;
 
-import android.view.View;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class nx2 implements View.OnClickListener {
-    public final byte a = 2;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class nx2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    public nx2(tx2 tx2Var, ArrayList arrayList, boolean z) {
-        this.c = tx2Var;
-        this.d = arrayList;
-        this.b = z;
+    public final int h(wr3 wr3Var) {
+        int i;
+        synchronized (this.a) {
+            if (this.b.containsKey(wr3Var)) {
+                i = ((Integer) this.b.get(wr3Var)).intValue();
+            } else {
+                i = 0;
+            }
+        }
+        return i;
     }
 
-    @Override
-    public final void onClick(View view) {
-        String str;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                xx2 xx2Var = ((tx2) obj2).a;
-                if (xx2Var.w != null && xx2Var.l != null) {
-                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
-                    if (intValue == 0) {
-                        xx2Var.l.A(xx2Var.W);
-                    } else if (intValue == 1) {
-                        xx2Var.l.t(xx2Var.W);
-                    } else if (intValue == 2) {
-                        xx2Var.l.t(null);
-                    } else if (intValue == 3) {
-                        xx2Var.l.H(xx2Var.W);
-                    } else if (intValue == 4) {
-                        xx2Var.l.p(xx2Var.W);
-                    } else if (intValue == 5) {
-                        iu6.d0(xx2Var.r).d(2, xx2Var.b0, xx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                    }
-                    xx2Var.d();
-                    return;
-                }
+    public final void i(wr3 wr3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(wr3Var);
+            if (num == null) {
                 return;
-            case 1:
-                q71 q71Var = (q71) obj2;
-                Runnable runnable = (Runnable) obj;
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    if (z) {
-                        str = "lastseen";
-                    } else {
-                        str = "readtime";
-                    }
-                    Q.presentFragment(new PremiumPreviewFragment(0, str));
-                    q71Var.dismiss();
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                et8 et8Var = (et8) obj2;
-                Runnable runnable2 = (Runnable) obj;
-                if (z) {
-                    ((zla) et8Var.b).J.p();
-                }
-                runnable2.run();
-                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(wr3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(wr3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(wr3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(wr3Var, Integer.valueOf(num.intValue() - 1));
+            }
         }
     }
 
-    public nx2(et8 et8Var, boolean z, Runnable runnable) {
-        this.c = et8Var;
-        this.b = z;
-        this.d = runnable;
-    }
-
-    public nx2(boolean z, q71 q71Var, Runnable runnable) {
-        this.b = z;
-        this.c = q71Var;
-        this.d = runnable;
+    @Override
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

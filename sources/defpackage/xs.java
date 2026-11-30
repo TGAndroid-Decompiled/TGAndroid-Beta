@@ -1,31 +1,98 @@
 package defpackage;
 
-import android.os.Looper;
-public final class xs extends e3f {
-    public static volatile xs b;
-    public final fe3 a = new fe3();
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.a;
+import org.telegram.ui.o;
+public final class xs implements Runnable {
+    public final byte a;
+    public final o b;
 
-    public static xs a() {
-        if (b != null) {
-            return b;
-        }
-        synchronized (xs.class) {
-            if (b == null) {
-                b = new xs();
-            }
-        }
-        return b;
+    public xs(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    public final void b(Runnable runnable) {
-        fe3 fe3Var = this.a;
-        if (fe3Var.c == null) {
-            synchronized (fe3Var.a) {
-                if (fe3Var.c == null) {
-                    fe3Var.c = fe3.a(Looper.getMainLooper());
+    @Override
+    public final void run() {
+        float f;
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
+                if (currentProgress > 0.0f) {
+                    if (currentProgress < 0.25f) {
+                        f = 0.01f;
+                    } else {
+                        f = 0.02f;
+                    }
+                    q56 q56Var = oVar.i0.e0;
+                    q56Var.a(true, q56Var.getCurrentProgress() + f);
+                    gl.e3(oVar.k0, 100L);
+                    return;
                 }
-            }
+                return;
+            case 1:
+                gl.d3(new xs(oVar, (byte) 10));
+                return;
+            case 2:
+                oVar.L.a(true);
+                return;
+            case 3:
+                oVar.L.a(true);
+                return;
+            case 4:
+                gl.d3(new xs(oVar, (byte) 10));
+                return;
+            case 5:
+                oVar.a0();
+                return;
+            case 6:
+                a aVar = oVar.h0;
+                if (aVar != null) {
+                    aVar.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    oVar.K();
+                    return;
+                }
+                return;
+            case 7:
+                oVar.f0();
+                return;
+            case 8:
+                e S = LaunchActivity.S();
+                if (S != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    S.showAsSheet(new f0d(new us(oVar, (byte) 3)), obj);
+                    return;
+                }
+                return;
+            case 9:
+                a aVar2 = oVar.h0;
+                if (aVar2 != null && oVar.g0 != null) {
+                    aVar2.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    gl.u1(oVar.M.getCurrentFocus());
+                    return;
+                }
+                return;
+            case 10:
+                oVar.d0();
+                return;
+            default:
+                try {
+                    if (oVar.g0.getParent() != null) {
+                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
         }
-        fe3Var.c.post(runnable);
     }
 }

@@ -1,169 +1,221 @@
 package defpackage;
 
-import android.app.Dialog;
+import android.app.Application;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
+import android.content.IntentFilter;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
+import android.os.Trace;
 import android.util.Log;
-import android.util.TypedValue;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-public class gj4 extends ch3 {
-    public final Handler B0 = new Handler(Looper.getMainLooper());
-    public final e14 C0 = new e14(this, (byte) 4);
-    public mk0 D0;
-    public int E0;
-    public int F0;
-    public ImageView G0;
-    public TextView H0;
+import com.google.firebase.FirebaseCommonRegistrar;
+import com.google.firebase.components.ComponentDiscoveryService;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import com.google.firebase.provider.FirebaseInitProvider;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+public final class gj4 {
+    public static final Object k = new Object();
+    public static final ps l = new goa(0);
+    public final Context a;
+    public final String b;
+    public final vj4 c;
+    public final gr2 d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
+    public final k36 g;
+    public final bz8 h;
+    public final CopyOnWriteArrayList i;
+    public final CopyOnWriteArrayList j;
 
-    @Override
-    public final void E() {
-        this.V = true;
-        this.B0.removeCallbacksAndMessages(null);
+    public gj4(Context context, String str, vj4 vj4Var) {
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        this.e = atomicBoolean;
+        this.f = new AtomicBoolean();
+        CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
+        this.i = copyOnWriteArrayList;
+        this.j = new CopyOnWriteArrayList();
+        this.a = context;
+        vye.f(str);
+        this.b = str;
+        this.c = vj4Var;
+        na0 na0Var = FirebaseInitProvider.a;
+        Trace.beginSection("Firebase");
+        Trace.beginSection("ComponentDiscovery");
+        ArrayList q = new th2(context, new wj6(ComponentDiscoveryService.class, (byte) 20), (byte) 17).q();
+        Trace.endSection();
+        Trace.beginSection("Runtime");
+        dbc dbcVar = dbc.a;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        arrayList.addAll(q);
+        arrayList.add(new br2(new FirebaseCommonRegistrar(), (byte) 1));
+        arrayList.add(new br2(new ExecutorsRegistrar(), (byte) 1));
+        arrayList2.add(oq2.c(context, Context.class, new Class[0]));
+        arrayList2.add(oq2.c(this, gj4.class, new Class[0]));
+        arrayList2.add(oq2.c(vj4Var, vj4.class, new Class[0]));
+        cdf cdfVar = new cdf((byte) 15);
+        if ((Build.VERSION.SDK_INT >= 24 ? lh0.j(context) : true) && FirebaseInitProvider.b.get()) {
+            arrayList2.add(oq2.c(na0Var, na0.class, new Class[0]));
+        }
+        gr2 gr2Var = new gr2(dbcVar, arrayList, arrayList2, cdfVar);
+        this.d = gr2Var;
+        Trace.endSection();
+        this.g = new k36(new fr2(this, context, (byte) 2));
+        this.h = gr2Var.d(qb3.class);
+        dj4 dj4Var = new dj4(this);
+        a();
+        if (atomicBoolean.get()) {
+            qd0.e.a.get();
+        }
+        copyOnWriteArrayList.add(dj4Var);
+        Trace.endSection();
     }
 
-    @Override
-    public final void F() {
-        this.V = true;
-        mk0 mk0Var = this.D0;
-        mk0Var.w = 0;
-        mk0Var.d(1);
-        mk0 mk0Var2 = this.D0;
-        String q = q(2131689608);
-        vl7 vl7Var = mk0Var2.y;
-        if (vl7Var == null) {
-            vl7Var = new vl7();
-            mk0Var2.y = vl7Var;
+    public static gj4 c() {
+        gj4 gj4Var;
+        synchronized (k) {
+            gj4Var = (gj4) l.get("[DEFAULT]");
+            if (gj4Var != null) {
+                ((qb3) gj4Var.h.get()).c();
+            } else {
+                throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + fo.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
+            }
         }
-        mk0.f(vl7Var, q);
+        return gj4Var;
     }
 
-    @Override
-    public final Dialog P() {
-        String str;
-        String str2;
-        ee eeVar = new ee(K(), (byte) 0);
-        ik0 ik0Var = this.D0.d;
-        String str3 = null;
-        if (ik0Var != null) {
-            str = ik0Var.a;
-        } else {
-            str = null;
-        }
-        qd qdVar = (qd) eeVar.c;
-        qdVar.d = str;
-        View inflate = LayoutInflater.from(qdVar.a).inflate(2131492911, (ViewGroup) null);
-        TextView textView = (TextView) inflate.findViewById(2131296438);
-        if (textView != null) {
-            this.D0.getClass();
-            textView.setVisibility(8);
-        }
-        TextView textView2 = (TextView) inflate.findViewById(2131296435);
-        if (textView2 != null) {
-            ik0 ik0Var2 = this.D0.d;
-            if (ik0Var2 != null) {
-                str2 = ik0Var2.b;
-            } else {
-                str2 = null;
+    public static gj4 f(Context context) {
+        synchronized (k) {
+            if (l.containsKey("[DEFAULT]")) {
+                return c();
             }
-            if (TextUtils.isEmpty(str2)) {
-                textView2.setVisibility(8);
-            } else {
-                textView2.setVisibility(0);
-                textView2.setText(str2);
+            vj4 a = vj4.a(context);
+            if (a == null) {
+                Log.w("FirebaseApp", "Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.");
+                return null;
             }
+            return g(context, a);
         }
-        this.G0 = (ImageView) inflate.findViewById(2131296437);
-        this.H0 = (TextView) inflate.findViewById(2131296436);
-        if (xud.b(this.D0.c())) {
-            str3 = q(2131689577);
-        } else {
-            mk0 mk0Var = this.D0;
-            String str4 = mk0Var.i;
-            if (str4 != null) {
-                str3 = str4;
-            } else {
-                ik0 ik0Var3 = mk0Var.d;
-                if (ik0Var3 != null && (str3 = ik0Var3.c) == null) {
-                    str3 = "";
+    }
+
+    public static gj4 g(Context context, vj4 vj4Var) {
+        gj4 gj4Var;
+        AtomicReference atomicReference = ej4.a;
+        if (context.getApplicationContext() instanceof Application) {
+            Application application = (Application) context.getApplicationContext();
+            AtomicReference atomicReference2 = ej4.a;
+            if (atomicReference2.get() == null) {
+                ?? obj = new Object();
+                while (true) {
+                    if (atomicReference2.compareAndSet(null, obj)) {
+                        qd0.b(application);
+                        qd0.e.a(obj);
+                        break;
+                    } else if (atomicReference2.get() != null) {
+                        break;
+                    }
                 }
             }
         }
-        lk0 lk0Var = new lk0(this);
-        qdVar.f = str3;
-        qdVar.g = lk0Var;
-        qdVar.k = inflate;
-        je a0 = eeVar.a0();
-        a0.setCanceledOnTouchOutside(false);
-        return a0;
+        if (context.getApplicationContext() != null) {
+            context = context.getApplicationContext();
+        }
+        synchronized (k) {
+            ps psVar = l;
+            vye.j("FirebaseApp name [DEFAULT] already exists!", !psVar.containsKey("[DEFAULT]"));
+            vye.i(context, "Application context cannot be null.");
+            gj4Var = new gj4(context, "[DEFAULT]", vj4Var);
+            psVar.put("[DEFAULT]", gj4Var);
+        }
+        gj4Var.e();
+        return gj4Var;
     }
 
-    public final int Q(int i) {
-        Context n = n();
-        mq4 k = k();
-        if (n != null && k != null) {
-            TypedValue typedValue = new TypedValue();
-            n.getTheme().resolveAttribute(i, typedValue, true);
-            TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
-            int color = obtainStyledAttributes.getColor(0, 0);
-            obtainStyledAttributes.recycle();
-            return color;
-        }
-        Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
-        return 0;
+    public final void a() {
+        vye.j("FirebaseApp was deleted", !this.f.get());
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        mk0 mk0Var = this.D0;
-        vl7 vl7Var = mk0Var.v;
-        if (vl7Var == null) {
-            vl7Var = new vl7();
-            mk0Var.v = vl7Var;
-        }
-        mk0.f(vl7Var, Boolean.TRUE);
+    public final Object b(Class cls) {
+        a();
+        return this.d.a(cls);
     }
 
-    @Override
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        mq4 k = k();
-        int i = 0;
-        if (k != null) {
-            mk0 mk0Var = (mk0) new et8(k).j(mk0.class);
-            this.D0 = mk0Var;
-            vl7 vl7Var = mk0Var.x;
-            if (vl7Var == null) {
-                vl7Var = new vl7();
-                mk0Var.x = vl7Var;
-            }
-            vl7Var.d(this, new dj4(this, (byte) 0));
-            mk0 mk0Var2 = this.D0;
-            vl7 vl7Var2 = mk0Var2.y;
-            if (vl7Var2 == null) {
-                vl7Var2 = new vl7();
-                mk0Var2.y = vl7Var2;
-            }
-            vl7Var2.d(this, new tk3(this, (byte) 3));
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            this.E0 = Q(fj4.a());
+    public final String d() {
+        StringBuilder sb = new StringBuilder();
+        a();
+        sb.append(ivd.b(this.b.getBytes(Charset.defaultCharset())));
+        sb.append("+");
+        a();
+        sb.append(ivd.b(this.c.b.getBytes(Charset.defaultCharset())));
+        return sb.toString();
+    }
+
+    public final void e() {
+        boolean z;
+        int i = Build.VERSION.SDK_INT;
+        Context context = this.a;
+        if (i >= 24) {
+            z = lh0.j(context);
         } else {
-            Context n = n();
-            if (n != null) {
-                i = n.getColor(2131099681);
-            }
-            this.E0 = i;
+            z = true;
         }
-        this.F0 = Q(16842808);
+        String str = this.b;
+        if (!z) {
+            StringBuilder sb = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
+            a();
+            sb.append(str);
+            Log.i("FirebaseApp", sb.toString());
+            AtomicReference atomicReference = fj4.b;
+            if (atomicReference.get() == null) {
+                fj4 fj4Var = new fj4(context);
+                while (!atomicReference.compareAndSet(null, fj4Var)) {
+                    if (atomicReference.get() != null) {
+                        return;
+                    }
+                }
+                context.registerReceiver(fj4Var, new IntentFilter("android.intent.action.USER_UNLOCKED"));
+                return;
+            }
+            return;
+        }
+        StringBuilder sb2 = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
+        a();
+        sb2.append(str);
+        Log.i("FirebaseApp", sb2.toString());
+        a();
+        this.d.o("[DEFAULT]".equals(str));
+        ((qb3) this.h.get()).c();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gj4)) {
+            return false;
+        }
+        gj4 gj4Var = (gj4) obj;
+        gj4Var.a();
+        return this.b.equals(gj4Var.b);
+    }
+
+    public final boolean h() {
+        boolean z;
+        a();
+        z63 z63Var = (z63) this.g.get();
+        synchronized (z63Var) {
+            z = z63Var.a;
+        }
+        return z;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        rn4 rn4Var = new rn4(this);
+        rn4Var.a(this.b, "name");
+        rn4Var.a(this.c, "options");
+        return rn4Var.toString();
     }
 }

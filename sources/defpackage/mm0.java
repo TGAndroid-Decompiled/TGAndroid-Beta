@@ -1,59 +1,100 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class mm0 implements nm0, z96, uz6, tu2, NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class mm0 extends View {
+    public final gn a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public mm0(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public mm0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        gn gnVar = new gn(false, false, true);
+        this.a = gnVar;
+        gnVar.n(0.3f, 250L, t43.h);
+        gnVar.setCallback(this);
+        gnVar.w(gl.M(11.5f));
+        gnVar.x(gl.o());
+        gnVar.u(-1);
+        gnVar.t("", true, true);
+        gnVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((zi8) obj).J(this.b, this.c);
-                return;
-            default:
-                ((zi8) obj).s0(this.b, this.c);
-                return;
+    public final void a(int i, boolean z) {
+        if (!on0.k()) {
+            i = 0;
         }
-    }
-
-    @Override
-    public final void c(ty6 ty6Var, int i) {
-        ty6Var.c(i, this.b, this.c);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override
-    public final int e(wqb wqbVar, boolean z) {
+        if (i > 0) {
+            setVisibility(0);
+        }
+        gn gnVar = this.a;
         if (z) {
-            return this.b;
+            gnVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 15));
+                this.c.addListener(new h0(this, (byte) 20));
+                b00.o(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
         }
-        return this.c;
+        this.d = i;
+        int length = gnVar.i.length();
+        gnVar.t("x" + i, z, true);
+        int length2 = gnVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
     }
 
     @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 1:
-                ((mi8) obj).M(this.b, this.c);
-                return;
-            default:
-                ((mi8) obj).M(this.b, this.c);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(gl.M(3.0f), gl.M(3.0f));
+        Rect rect = gl.Q;
+        int M = gl.M(8.0f);
+        gn gnVar = this.a;
+        rect.set(0, 0, M + ((int) gnVar.c()), gl.M(20.0f));
+        RectF rectF = gl.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
+        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), gl.M(19.0f));
+        gnVar.setBounds(rect);
+        gnVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + gl.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(26.0f), 1073741824));
     }
 }

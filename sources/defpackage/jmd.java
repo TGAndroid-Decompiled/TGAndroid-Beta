@@ -1,26 +1,26 @@
 package defpackage;
-public final class jmd extends cid {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public jmd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class jmd implements Serializable {
+    public final Object a;
+
+    public jmd(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final Object get(int i) {
-        oaf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean equals(Object obj) {
+        if (obj instanceof jmd) {
+            return w7f.a(this.a, ((jmd) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return me4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

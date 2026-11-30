@@ -1,66 +1,88 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ba3 implements f99, fe {
-    public final fa3 a;
+import java.nio.ByteBuffer;
+public class ba3 extends x01 {
+    public ip4 a;
+    public final p43 b = new p43();
+    public ByteBuffer c;
+    public boolean d;
+    public long e;
+    public ByteBuffer f;
+    public final byte h;
+    public final int n;
 
-    public ba3(fa3 fa3Var) {
-        this.a = fa3Var;
+    static {
+        ku6.a("media3.decoder");
+    }
+
+    public ba3(int i, int i2) {
+        this.h = i;
+        this.n = i2;
+    }
+
+    public final ByteBuffer a(int i) {
+        int capacity;
+        byte b = this.h;
+        if (b == 1) {
+            return ByteBuffer.allocate(i);
+        }
+        if (b == 2) {
+            return ByteBuffer.allocateDirect(i);
+        }
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            capacity = 0;
+        } else {
+            capacity = byteBuffer.capacity();
+        }
+        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
+    }
+
+    public final void c(int i) {
+        int i2 = i + this.n;
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            this.c = a(i2);
+            return;
+        }
+        int capacity = byteBuffer.capacity();
+        int position = byteBuffer.position();
+        int i3 = i2 + position;
+        if (capacity >= i3) {
+            this.c = byteBuffer;
+            return;
+        }
+        ByteBuffer a = a(i3);
+        a.order(byteBuffer.order());
+        if (position > 0) {
+            byteBuffer.flip();
+            a.put(byteBuffer);
+        }
+        this.c = a;
     }
 
     @Override
-    public final int run() {
-        fa3 fa3Var = this.a;
-        ArrayList arrayList = fa3Var.k3;
-        int i = 0;
-        while (true) {
-            if (i < arrayList.size()) {
-                if (((aa3) arrayList.get(i)).a == 5) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
+    public void clear() {
+        super.clear();
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.clear();
         }
-        if (i < 0) {
-            return -1;
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.clear();
         }
-        fa3Var.h3.g1(i, hm.L(60.0f));
-        return i;
+        this.d = false;
     }
 
-    @Override
-    public final void v(ie ieVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        fa3 fa3Var = this.a;
-        ia3 ia3Var = fa3Var.w3;
-        ArrayList arrayList = fa3Var.n3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            ea3[] ea3VarArr = fa3Var.o3;
-            if (i5 >= ea3VarArr.length) {
-                i2 = ((e) ia3Var).currentAccount;
-                u4b.c(i2).l(0);
-                i3 = ((e) ia3Var).currentAccount;
-                u4b.c(i3).l(1);
-                i4 = ((e) ia3Var).currentAccount;
-                u4b.c(i4).l(2);
-                fa3Var.f3 = true;
-                fa3Var.E1();
-                fa3Var.F1(true);
-                return;
-            }
-            ea3 ea3Var = ea3VarArr[i5];
-            if (ea3Var.c > 0) {
-                arrayList.add(Integer.valueOf(ea3Var.d));
-            }
-            i5++;
+    public final void d() {
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.flip();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.flip();
         }
     }
 }

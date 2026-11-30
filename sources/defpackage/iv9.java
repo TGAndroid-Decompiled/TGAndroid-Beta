@@ -1,63 +1,81 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class iv9 implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import java.nio.ByteBuffer;
+public final class iv9 extends h2 {
+    public static final ui4 n;
+    public static final ui4 r;
+    public static final ui4 s;
+    public static final ui4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public iv9(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    static {
+        d94 d94Var = new d94(iv9.class, "SampleSizeBox.java");
+        n = d94Var.e(d94Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        d94Var.e(d94Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        d94Var.e(d94Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = d94Var.e(d94Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        d94Var.e(d94Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = d94Var.e(d94Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = d94Var.e(d94Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    zve.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) pi7.b.get();
-                hze.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                pi7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = wse.g(byteBuffer);
+        int a = zxd.a(wse.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = wse.g(byteBuffer);
+            }
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e == 0) {
+            byteBuffer.putInt(this.f.length);
+            long[] jArr = this.f;
+            for (long j : jArr) {
+                byteBuffer.putInt((int) j);
+            }
+            return;
         }
+        byteBuffer.putInt(this.h);
+    }
+
+    @Override
+    public final long getContentSize() {
+        int i;
+        if (this.e == 0) {
+            i = this.f.length << 2;
+        } else {
+            i = 0;
+        }
+        return i + 12;
+    }
+
+    public final String toString() {
+        int length;
+        i1d b = d94.b(w, this, this);
+        je9.a().getClass();
+        je9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        dp1.r(d94.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        dp1.r(d94.b(r, this, this));
+        if (this.e > 0) {
+            length = this.h;
+        } else {
+            length = this.f.length;
+        }
+        return uv6.p(sb, length, "]");
     }
 }

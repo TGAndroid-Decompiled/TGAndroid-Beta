@@ -1,24 +1,53 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wcd extends c4 {
-    public static final Parcelable.Creator<wcd> CREATOR = new iod((byte) 4);
-    public final PointF[] a;
-    public final int b;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class wcd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public wcd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.o(parcel, 2, this.a, i);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m1f.s(parcel, r);
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (wcd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

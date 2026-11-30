@@ -1,59 +1,62 @@
 package defpackage;
-public final class m14 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final byte g;
-    public final kp7 h;
-    public boolean d = false;
-    public long f = -1;
 
-    public m14(kp7 kp7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = kp7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class m14 extends FrameLayout implements hqb {
+    public int a;
+    public boolean b;
+    public final FrameLayout c;
+    public final x24 d;
+
+    public m14(x24 x24Var, Context context) {
+        super(context);
+        this.d = x24Var;
+        mrb mrbVar = nrb.a;
+        hn hnVar = new hn(getContext(), false, false, false);
+        hnVar.b(0.3f, 250L, t43.h);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setTypeface(gl.o());
+        int i = pqb.Ji;
+        kqb kqbVar = x24Var.a2;
+        nrb.U(hnVar, i, kqbVar);
+        hnVar.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.c = frameLayout;
+        frameLayout.setBackground(gqb.e(x24Var.y(pqb.Fi), 8.0f));
+        frameLayout.addView(hnVar, que.e(-1, -2, 17));
+        addView(frameLayout, que.c(-1.0f, -1));
+        rm8 rm8Var = new rm8(kqbVar, getContext(), false);
+        rm8Var.setIcon(2131624312);
+        addView(rm8Var, que.c(-1.0f, -1));
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        kp7 kp7Var = this.h;
-        switch (b) {
-            case 0:
-                t34 t34Var = (t34) kp7Var;
-                if (t34Var.u1 != null && t34Var.getVisibility() == 0 && t34Var.L0) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            default:
-                z = ((p37) kp7Var).N();
-                break;
-        }
-        this.d = z;
-        if (!z) {
-            if (this.e) {
-                ye7.t1(this.a).Q4(2, 0, this.b, this.c, null);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setPadding(gl.M(6.0f), gl.M(11.0f), gl.M(6.0f), gl.M(11.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int y = this.d.y(pqb.Fi);
+            FrameLayout frameLayout = this.c;
+            if (frameLayout != null && (y != this.a || this.b != pqb.I.o())) {
+                this.b = pqb.I.o();
+                this.a = y;
+                pqb.F1(frameLayout.getBackground(), y, false);
+                pqb.F1(frameLayout.getBackground(), gqb.b(y), true);
+                frameLayout.invalidate();
             }
-            this.f = -1L;
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                ye7.t1(this.a).Q4(10, 0, this.b, this.c, null);
-            }
-        }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

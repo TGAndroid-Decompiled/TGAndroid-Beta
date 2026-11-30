@@ -1,639 +1,123 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
 public abstract class tof {
-    public static final Class a;
-    public static final cpf b;
-    public static final cpf c;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final tcc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
     static {
-        Class<?> cls;
-        Class<?> cls2;
-        cpf cpfVar = null;
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tof.<clinit>():void");
+    }
+
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = alf.a;
         try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
         } catch (Throwable unused) {
-            cls = null;
+            field = null;
         }
-        a = cls;
-        try {
-            cls2 = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused2) {
-            cls2 = null;
-        }
-        if (cls2 != null) {
+        if (field == null) {
             try {
-                cpfVar = (cpf) cls2.getConstructor(null).newInstance(null);
-            } catch (Throwable unused3) {
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
             }
+            if (field2 == null || field2.getType() != Long.TYPE) {
+                return null;
+            }
+            return field2;
         }
-        b = cpfVar;
-        c = new Object();
+        return field;
     }
 
-    public static void a(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    int intValue = ((Integer) list.get(i4)).intValue();
-                    i3 += gmf.o((intValue << 1) ^ (intValue >> 31));
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue2 = ((Integer) list.get(i2)).intValue();
-                    gmfVar.j((intValue2 << 1) ^ (intValue2 >> 31));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue3 = ((Integer) list.get(i2)).intValue();
-                gmfVar.j(i << 3);
-                gmfVar.j((intValue3 << 1) ^ (intValue3 >> 31));
-                i2++;
-            }
-        }
+    public static void c(Object obj, long j, byte b2) {
+        tcc tccVar = c;
+        long j2 = (-4) & j;
+        int i = tccVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        tccVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
     }
 
-    public static void b(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    long longValue = ((Long) list.get(i4)).longValue();
-                    i3 += gmf.p((longValue << 1) ^ (longValue >> 63));
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    long longValue2 = ((Long) list.get(i2)).longValue();
-                    gmfVar.l((longValue2 << 1) ^ (longValue2 >> 63));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                long longValue3 = ((Long) list.get(i2)).longValue();
-                gmfVar.k(i, (longValue3 << 1) ^ (longValue3 >> 63));
-                i2++;
-            }
-        }
+    public static void d(Object obj, long j, byte b2) {
+        tcc tccVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        tccVar.a.putInt(obj, j2, (tccVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
     }
 
-    public static void c(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += gmf.o(((Integer) list.get(i4)).intValue());
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.j(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue = ((Integer) list.get(i2)).intValue();
-                gmfVar.j(i << 3);
-                gmfVar.j(intValue);
-                i2++;
-            }
-        }
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
     }
 
-    public static void d(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += gmf.p(((Long) list.get(i4)).longValue());
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.l(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.k(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
     }
 
-    public static boolean e(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
             return true;
         }
         return false;
     }
 
-    public static int f(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
         }
-        if (list instanceof vmf) {
-            vmf vmfVar = (vmf) list;
-            int i2 = 0;
-            while (i < size) {
-                vmfVar.i(i);
-                i2 += gmf.m(vmfVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += gmf.m(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
+        return false;
     }
 
-    public static int g(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (gmf.o(i << 3) + 4) * size;
-    }
-
-    public static int h(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (gmf.o(i << 3) + 8) * size;
-    }
-
-    public static int i(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof vmf) {
-            vmf vmfVar = (vmf) list;
-            int i2 = 0;
-            while (i < size) {
-                vmfVar.i(i);
-                i2 += gmf.m(vmfVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += gmf.m(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int j(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof ynf) {
-            ynf ynfVar = (ynf) list;
-            int i2 = 0;
-            while (i < size) {
-                ynfVar.i(i);
-                i2 += gmf.p(ynfVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += gmf.p(((Long) list.get(i)).longValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int k(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof vmf) {
-            vmf vmfVar = (vmf) list;
-            int i2 = 0;
-            while (i < size) {
-                vmfVar.i(i);
-                int i3 = vmfVar.b[i];
-                i2 += gmf.o((i3 << 1) ^ (i3 >> 31));
-                i++;
-            }
-            return i2;
-        }
-        int i4 = 0;
-        while (i < size) {
-            int intValue = ((Integer) list.get(i)).intValue();
-            i4 += gmf.o((intValue << 1) ^ (intValue >> 31));
-            i++;
-        }
-        return i4;
-    }
-
-    public static int l(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof ynf) {
-            ynf ynfVar = (ynf) list;
-            int i2 = 0;
-            while (i < size) {
-                ynfVar.i(i);
-                long j = ynfVar.b[i];
-                i2 += gmf.p((j << 1) ^ (j >> 63));
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            long longValue = ((Long) list.get(i)).longValue();
-            i3 += gmf.p((longValue << 1) ^ (longValue >> 63));
-            i++;
-        }
-        return i3;
-    }
-
-    public static int m(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof vmf) {
-            vmf vmfVar = (vmf) list;
-            int i2 = 0;
-            while (i < size) {
-                vmfVar.i(i);
-                i2 += gmf.o(vmfVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += gmf.o(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int n(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof ynf) {
-            ynf ynfVar = (ynf) list;
-            int i2 = 0;
-            while (i < size) {
-                ynfVar.i(i);
-                i2 += gmf.p(ynfVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += gmf.p(((Long) list.get(i)).longValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static void o(cpf cpfVar, Object obj, Object obj2) {
-        cpfVar.getClass();
-        umf umfVar = (umf) obj;
-        bpf bpfVar = umfVar.zzc;
-        bpf bpfVar2 = ((umf) obj2).zzc;
-        bpf bpfVar3 = bpf.e;
-        if (!bpfVar3.equals(bpfVar2)) {
-            if (bpfVar3.equals(bpfVar)) {
-                bpfVar.getClass();
-                bpfVar2.getClass();
-                int[] copyOf = Arrays.copyOf(bpfVar.a, 0);
-                System.arraycopy(bpfVar2.a, 0, copyOf, 0, 0);
-                Object[] copyOf2 = Arrays.copyOf(bpfVar.b, 0);
-                System.arraycopy(bpfVar2.b, 0, copyOf2, 0, 0);
-                bpfVar = new bpf(copyOf, copyOf2, true);
-            } else {
-                bpfVar.getClass();
-                if (!bpfVar2.equals(bpfVar3)) {
-                    if (bpfVar.d) {
-                        System.arraycopy(bpfVar2.a, 0, bpfVar.a, 0, 0);
-                        System.arraycopy(bpfVar2.b, 0, bpfVar.b, 0, 0);
-                    } else {
-                        w3d.b();
-                        return;
-                    }
-                }
-            }
-        }
-        umfVar.zzc = bpfVar;
-    }
-
-    public static void p(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Boolean) list.get(i4)).getClass();
-                    i3++;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.a(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                boolean booleanValue = ((Boolean) list.get(i2)).booleanValue();
-                gmfVar.j(i << 3);
-                gmfVar.a(booleanValue ? (byte) 1 : (byte) 0);
-                i2++;
-            }
+    public static boolean l(Class cls) {
+        int i = alf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    public static void q(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Double) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.g(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.f(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                i2++;
-            }
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-    }
-
-    public static void r(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += gmf.m(((Integer) list.get(i4)).intValue());
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    if (intValue >= 0) {
-                        gmfVar.j(intValue);
-                    } else {
-                        gmfVar.l(intValue);
-                    }
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue2 = ((Integer) list.get(i2)).intValue();
-                gmfVar.j(i << 3);
-                if (intValue2 >= 0) {
-                    gmfVar.j(intValue2);
-                } else {
-                    gmfVar.l(intValue2);
-                }
-                i2++;
-            }
-        }
-    }
-
-    public static void s(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Integer) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.e(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.d(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void t(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Long) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.g(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.f(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void u(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Float) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.e(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.d(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                i2++;
-            }
-        }
-    }
-
-    public static void v(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += gmf.m(((Integer) list.get(i4)).intValue());
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    if (intValue >= 0) {
-                        gmfVar.j(intValue);
-                    } else {
-                        gmfVar.l(intValue);
-                    }
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue2 = ((Integer) list.get(i2)).intValue();
-                gmfVar.j(i << 3);
-                if (intValue2 >= 0) {
-                    gmfVar.j(intValue2);
-                } else {
-                    gmfVar.l(intValue2);
-                }
-                i2++;
-            }
-        }
-    }
-
-    public static void w(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += gmf.p(((Long) list.get(i4)).longValue());
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.l(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.k(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void x(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Integer) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.e(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.d(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void y(int i, List list, zee zeeVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            gmf gmfVar = (gmf) zeeVar.a;
-            int i2 = 0;
-            if (z) {
-                gmfVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Long) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                gmfVar.j(i3);
-                while (i2 < list.size()) {
-                    gmfVar.g(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                gmfVar.f(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
+        return -1;
     }
 }

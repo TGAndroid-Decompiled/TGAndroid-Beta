@@ -1,118 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class eld implements Serializable, Iterable {
-    public static final eld c = new eld(erd.b);
-    public static final rkd d;
-    public int a = 0;
-    public final byte[] b;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
+public abstract class eld {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    static {
-        ?? r0;
-        if (lid.a()) {
-            r0 = new Object();
-        } else {
-            r0 = new Object();
-        }
-        d = r0;
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    public eld(byte[] bArr) {
-        this.b = bArr;
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
     }
 
-    public static eld i(int i, int i2, byte[] bArr) {
-        return new eld(d.c(i, i2, bArr));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof eld) && size() == ((eld) obj).size()) {
-                if (size() != 0) {
-                    if (obj instanceof eld) {
-                        eld eldVar = (eld) obj;
-                        int i = this.a;
-                        int i2 = eldVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int size = size();
-                            if (size <= eldVar.size()) {
-                                if (size <= eldVar.size()) {
-                                    byte[] bArr = eldVar.b;
-                                    int h = h() + size;
-                                    int h2 = h();
-                                    int h3 = eldVar.h();
-                                    while (h2 < h) {
-                                        if (this.b[h2] != bArr[h3]) {
-                                            return false;
-                                        }
-                                        h2++;
-                                        h3++;
-                                    }
-                                    return true;
-                                }
-                                int size2 = eldVar.size();
-                                StringBuilder sb = new StringBuilder(59);
-                                sb.append("Ran off end of other: 0, ");
-                                sb.append(size);
-                                sb.append(", ");
-                                sb.append(size2);
-                                throw new IllegalArgumentException(sb.toString());
-                            }
-                            int size3 = size();
-                            StringBuilder sb2 = new StringBuilder(40);
-                            sb2.append("Length too large: ");
-                            sb2.append(size);
-                            sb2.append(size3);
-                            throw new IllegalArgumentException(sb2.toString());
-                        }
-                        return false;
-                    }
-                    return obj.equals(this);
-                }
-                return true;
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
             }
-            return false;
         }
         return true;
     }
 
-    public final int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int size = size();
-            int h = h();
-            int i2 = size;
-            for (int i3 = h; i3 < h + size; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
         }
-        return i;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new k61(this);
-    }
-
-    public final byte j(int i) {
-        return this.b[i];
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

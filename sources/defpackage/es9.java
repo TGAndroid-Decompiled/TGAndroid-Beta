@@ -1,107 +1,131 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public abstract class es9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance(Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
+import android.app.BroadcastOptions;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+public final class es9 {
+    public static int h;
+    public static PendingIntent i;
+    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
+    public final Context b;
+    public final mof c;
+    public final ScheduledThreadPoolExecutor d;
+    public Messenger f;
+    public vud g;
+    public final goa a = new goa(0);
+    public final Messenger e = new Messenger(new cpf(this, Looper.getMainLooper()));
 
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            if (i == 0) {
-                return 680;
-            }
-            return 630;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+    public es9(Context context) {
+        this.b = context;
+        this.c = new mof(context);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new fs7("fcm-rpc-timeout-executor"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = scheduledThreadPoolExecutor;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (!e) {
-            e = true;
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-            int i = 0;
-            while (true) {
-                String[] strArr = a;
-                if (i < 2) {
-                    String string = sharedPreferences.getString(strArr[i], null);
-                    if (string != null && !string.isEmpty()) {
-                        String[] split = string.split(",");
-                        for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
-                            try {
-                                int max2 = Math.max(200, Math.min(2000, Integer.parseInt(split[max])));
-                                int[] iArr2 = b[i];
-                                int i2 = iArr[i];
-                                iArr[i] = i2 + 1;
-                                iArr2[i2] = max2;
-                            } catch (NumberFormatException unused) {
-                            }
-                        }
-                        d[i] = iArr[i] % 8;
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-
-    public static void c(int i) {
-        int i2;
-        int i3 = c[i];
-        if (i3 == 8) {
-            i2 = d[i];
-        } else {
-            i2 = 0;
-        }
-        StringBuilder sb = new StringBuilder(i3 * 5);
-        for (int i4 = 0; i4 < i3; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i2 + i4) % 8]);
-        }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
-    }
-
-    public static synchronized int d(ur9 ur9Var, ur9 ur9Var2, int i) {
-        int i2;
-        int a2;
+    public static synchronized void a(Context context, Intent intent) {
         synchronized (es9.class) {
-            b();
-            if (ur9Var != ur9Var2) {
-                if (ur9Var == ur9.b) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int max = Math.max(200, Math.min(2000, i));
-                int[] iArr = b[i2];
-                int[] iArr2 = d;
-                iArr[iArr2[i2]] = max;
-                iArr2[i2] = (iArr2[i2] + 1) % 8;
-                int[] iArr3 = c;
-                int i3 = iArr3[i2];
-                if (i3 < 8) {
-                    iArr3[i2] = i3 + 1;
-                }
-                c(i2);
-                a2 = a(i2);
-            } else {
-                throw new IllegalArgumentException("Camera switch direction must change");
+            PendingIntent pendingIntent = i;
+            if (pendingIntent == null) {
+                Intent intent2 = new Intent();
+                intent2.setPackage("com.google.example.invalidpackage");
+                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, tif.a);
+                i = pendingIntent;
             }
+            intent.putExtra("app", pendingIntent);
         }
-        return a2;
+    }
+
+    public static synchronized String c() {
+        String num;
+        synchronized (es9.class) {
+            int i2 = h;
+            h = i2 + 1;
+            num = Integer.toString(i2);
+        }
+        return num;
+    }
+
+    public final void b(String str, Bundle bundle) {
+        goa goaVar = this.a;
+        synchronized (goaVar) {
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) goaVar.remove(str);
+            if (taskCompletionSource == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
+                sb.append("Missing callback for ");
+                sb.append(str);
+                Log.w("Rpc", sb.toString());
+                return;
+            }
+            taskCompletionSource.setResult(bundle);
+        }
+    }
+
+    public final Task d(Bundle bundle) {
+        String c = c();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        goa goaVar = this.a;
+        synchronized (goaVar) {
+            goaVar.put(c, taskCompletionSource);
+        }
+        Intent intent = new Intent();
+        intent.setPackage("com.google.android.gms");
+        if (this.c.a() == 2) {
+            intent.setAction("com.google.iid.TOKEN_REQUEST");
+        } else {
+            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+        }
+        intent.putExtras(bundle);
+        a(this.b, intent);
+        intent.putExtra("kid", uv6.o("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        }
+        intent.putExtra("google.messenger", this.e);
+        if (this.f != null || this.g != null) {
+            Message obtain = Message.obtain();
+            obtain.obj = intent;
+            try {
+                Messenger messenger = this.f;
+                if (messenger != null) {
+                    messenger.send(obtain);
+                } else {
+                    this.g.a.send(obtain);
+                }
+            } catch (RemoteException unused) {
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Messenger failed, fallback to startService");
+                }
+            }
+            taskCompletionSource.getTask().addOnCompleteListener(xo3.d, new uq9(this, c, this.d.schedule(new pxa(taskCompletionSource, (byte) 25), 30L, TimeUnit.SECONDS), (byte) 18));
+            return taskCompletionSource.getTask();
+        }
+        int a = this.c.a();
+        Context context = this.b;
+        if (a == 2) {
+            if (Build.VERSION.SDK_INT < 34) {
+                context.sendBroadcast(intent);
+            } else {
+                context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
+            }
+        } else {
+            context.startService(intent);
+        }
+        taskCompletionSource.getTask().addOnCompleteListener(xo3.d, new uq9(this, c, this.d.schedule(new pxa(taskCompletionSource, (byte) 25), 30L, TimeUnit.SECONDS), (byte) 18));
+        return taskCompletionSource.getTask();
     }
 }

@@ -98,9 +98,9 @@ public class TL_feed {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new mkb((byte) 0), z);
-            this.chats = Vector.deserialize(inputSerializedData, new vpa((byte) 25), z);
-            this.users = Vector.deserialize(inputSerializedData, new vpa((byte) 19), z);
+            this.items = Vector.deserialize(inputSerializedData, new bkb((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new p0b((byte) 19), z);
+            this.users = Vector.deserialize(inputSerializedData, new p0b((byte) 13), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.recommendation_id = inputSerializedData.readInt64(z);
             }
@@ -227,7 +227,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.messages = Vector.deserialize(inputSerializedData, new ikb((byte) 15), z);
+            this.messages = Vector.deserialize(inputSerializedData, new yjb((byte) 9), z);
         }
 
         @Override
@@ -260,9 +260,9 @@ public class TL_feed {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.read_max_position = FeedPosition.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new ikb((byte) 15), z);
-            this.chats = Vector.deserialize(inputSerializedData, new vpa((byte) 25), z);
-            this.users = Vector.deserialize(inputSerializedData, new vpa((byte) 19), z);
+            this.messages = Vector.deserialize(inputSerializedData, new yjb((byte) 9), z);
+            this.chats = Vector.deserialize(inputSerializedData, new p0b((byte) 19), z);
+            this.users = Vector.deserialize(inputSerializedData, new p0b((byte) 13), z);
         }
 
         @Override
@@ -323,7 +323,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.categories = Vector.deserialize(inputSerializedData, new mkb((byte) 1), z);
+            this.categories = Vector.deserialize(inputSerializedData, new bkb((byte) 22), z);
             this.selected = Vector.deserializeInt(inputSerializedData, z);
         }
 

@@ -1,52 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 public final class ki8 {
-    public static final ki8 b = new ji8().b();
-    public static final String c;
-    public final pl4 a;
+    public static final ki8 c;
+    public final String a;
+    public final ji8 b;
 
     static {
-        String str = ifc.a;
-        c = "0";
+        new ki8("");
+        c = new ki8("preload");
     }
 
-    public ki8(pl4 pl4Var) {
-        this.a = pl4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            pl4 pl4Var = this.a;
-            if (i < pl4Var.a.size()) {
-                arrayList.add(Integer.valueOf(pl4Var.a(i)));
-                i++;
-            } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
+    public ki8(String str) {
+        ji8 ji8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            ji8Var = new ji8();
+        } else {
+            ji8Var = null;
         }
+        this.b = ji8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ki8)) {
-            return false;
-        }
-        return this.a.equals(((ki8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final synchronized LogSessionId a() {
+        ji8 ji8Var;
+        ji8Var = this.b;
+        ji8Var.getClass();
+        return ji8Var.a;
     }
 }

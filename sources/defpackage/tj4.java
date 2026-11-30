@@ -1,45 +1,43 @@
 package defpackage;
-public final class tj4 {
-    public final String a;
-    public final String b;
 
-    public tj4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class tj4 implements OnSuccessListener {
+    public final byte a;
+    public final FirebaseMessaging b;
+
+    public tj4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                h3c h3cVar = (h3c) obj;
+                if (firebaseMessaging.f.x() && h3cVar.g.a() != null) {
+                    synchronized (h3cVar) {
+                        z = h3cVar.f;
+                    }
+                    if (!z) {
+                        h3cVar.e(0L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ek2 ek2Var = (ek2) obj;
+                if (ek2Var != null) {
+                    owe.b(ek2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
         }
-        if (!(obj instanceof tj4)) {
-            return false;
-        }
-        tj4 tj4Var = (tj4) obj;
-        if (pt5.a(this.a, tj4Var.a) && pt5.a(this.b, tj4Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = hashCode * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i = str2.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

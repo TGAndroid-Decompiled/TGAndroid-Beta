@@ -1,38 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class fvc implements Runnable {
     public final byte a;
-    public final WalletEngine2 b;
-    public final kfc c;
-    public final TL_wallet.sendTransfer d;
-    public final String e;
+    public final AtomicBoolean b;
+    public final FutureTask c;
 
-    public fvc(WalletEngine2 walletEngine2, kfc kfcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+    public fvc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = kfcVar;
-        this.d = sendtransfer;
-        this.e = str;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        kfc kfcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(kfcVar, sendtransfer, str);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(kfcVar, sendtransfer, str);
+                WalletEngine2.R(atomicBoolean, futureTask);
                 return;
             default:
-                walletEngine2.lambda$prepareSendNFT$28(kfcVar, sendtransfer, str);
+                WalletEngine2.D(atomicBoolean, futureTask);
                 return;
         }
     }

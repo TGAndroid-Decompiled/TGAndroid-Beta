@@ -1,37 +1,79 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gmd extends xid {
-    public final transient mmd h;
-    public final transient jmd n;
+import java.util.ListIterator;
+public final class gmd extends mcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final smd d;
 
-    public gmd(mmd mmdVar, jmd jmdVar) {
-        super((byte) 0);
-        this.h = mmdVar;
-        this.n = jmdVar;
+    public gmd(smd smdVar, int i) {
+        super((byte) 9);
+        int size = smdVar.size();
+        j7f.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = smdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        kr5.n();
+        return null;
     }
 
     @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        kr5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

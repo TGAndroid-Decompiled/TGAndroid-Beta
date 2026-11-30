@@ -1,82 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class oa extends FrameLayout {
-    public final yoa a;
-    public final ImageView b;
+import android.animation.ValueAnimator;
+public final class oa implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final pa b;
+    public final v53 c;
 
-    public oa(Context context, wqb wqbVar) {
-        super(context);
-        int i;
-        yoa yoaVar = new yoa(context);
-        this.a = yoaVar;
-        yoaVar.setTextSize(16);
-        if (nd6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        yoaVar.setGravity(i);
-        int i2 = brb.L6;
-        asb.W(yoaVar, i2, wqbVar);
-        yoaVar.setTag(Integer.valueOf(i2));
-        addView(yoaVar);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        yoaVar.l(nd6.M0(2131753564, null), false);
-        Drawable drawable = getResources().getDrawable(2131232576);
-        Drawable drawable2 = getResources().getDrawable(2131232577);
-        int i3 = brb.N6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        asb.x(this, drawable, i3, wqbVar, mode);
-        asb.x(this, drawable2, brb.k7, wqbVar, mode);
-        imageView.setImageDrawable(new go2(drawable, drawable2));
-        asb.h(brb.h5, wqbVar, this);
+    public oa(pa paVar, v53 v53Var, byte b) {
+        this.a = b;
+        this.b = paVar;
+        this.c = v53Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int L;
-        int measuredWidth;
-        int i5 = i3 - i;
-        yoa yoaVar = this.a;
-        int textHeight = ((i4 - i2) - yoaVar.getTextHeight()) / 2;
-        boolean z2 = nd6.a0;
-        float f = 23.0f;
-        ImageView imageView = this.b;
-        if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - yoaVar.getMeasuredWidth();
-            if (imageView.getVisibility() == 0) {
-                f = 68.0f;
-            }
-            L = measuredWidth2 - hm.L(f);
-        } else {
-            if (imageView.getVisibility() == 0) {
-                f = 68.0f;
-            }
-            L = hm.L(f);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        v53 v53Var = this.c;
+        pa paVar = this.b;
+        switch (b) {
+            case 0:
+                paVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                v53Var.invalidate();
+                return;
+            default:
+                paVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                v53Var.invalidate();
+                return;
         }
-        yoaVar.layout(L, textHeight, yoaVar.getMeasuredWidth() + L, yoaVar.getMeasuredHeight() + textHeight);
-        if (!nd6.a0) {
-            measuredWidth = hm.L(24.0f);
-        } else {
-            measuredWidth = (i5 - imageView.getMeasuredWidth()) - hm.L(24.0f);
-        }
-        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a.measure(um8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hm.L(20.0f), 1073741824));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), 1073741824));
-        setMeasuredDimension(size, hm.L(50.0f));
     }
 }

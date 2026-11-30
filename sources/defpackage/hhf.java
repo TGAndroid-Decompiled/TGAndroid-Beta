@@ -1,67 +1,35 @@
 package defpackage;
+public final class hhf extends imf {
+    private static final hhf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class hhf extends ymb implements lh0 {
-    public TaskCompletionSource d;
-    public final fpd[] e;
-
-    public hhf(fpd[] fpdVarArr) {
-        super(null, false, 9004);
-        this.e = fpdVarArr;
+    static {
+        ?? imfVar = new imf();
+        zzb = imfVar;
+        imf.e(hhf.class, imfVar);
     }
 
     @Override
-    public final void a(ch9 ch9Var) {
-        v40 v40Var;
-        Status status = (Status) ch9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new hmf(zzb);
+                }
+                return new imf();
+            }
+            og5 og5Var = og5.w;
+            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", og5Var, "zzf", og5Var});
         }
-        String str = status.b;
-        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
-        switch (status.a) {
-            case 17510:
-                v40Var = new v40(str);
-                break;
-            case 17511:
-                v40Var = new v40(str);
-                break;
-            case 17512:
-            default:
-                v40Var = new v40(str);
-                break;
-            case 17513:
-                v40Var = new v40(str);
-                break;
-            case 17514:
-                v40Var = new v40(str);
-                break;
-        }
-        taskCompletionSource.setException(v40Var);
-    }
-
-    @Override
-    public final void c(w15 w15Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        jdd jddVar = (jdd) ((ked) w15Var).k();
-        w63 w63Var = new w63(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = pod.a;
-        obtain.writeStrongBinder(w63Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            jddVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
+        return (byte) 1;
     }
 }

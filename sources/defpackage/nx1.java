@@ -1,45 +1,33 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nx1 implements DialogInterface.OnDismissListener {
+public final class nx1 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final boolean b;
-    public final kp7 c;
+    public final Dialog b;
+    public final ChatActivityEnterView c;
 
-    public nx1(kp7 kp7Var, boolean z, byte b) {
+    public nx1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
         this.a = b;
-        this.c = kp7Var;
-        this.b = z;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        boolean z = true;
-        boolean z2 = this.b;
-        kp7 kp7Var = this.c;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kp7Var;
-                int i = ChatActivityEnterView.f8;
-                if (gd.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
-                    z = false;
-                }
-                if (z || z2) {
-                    hm.d3(new vw1(chatActivityEnterView, z, (byte) 0), 180L);
-                    return;
-                }
-                return;
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new io1(dialog, (byte) 12), 100L);
+                return true;
             default:
-                seb sebVar = (seb) kp7Var;
-                sebVar.B2 = false;
-                sebVar.Y0.x(7, true);
-                if (z2) {
-                    sebVar.p(true);
-                    return;
-                }
-                return;
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new io1(dialog, (byte) 12), 100L);
+                return true;
         }
     }
 }

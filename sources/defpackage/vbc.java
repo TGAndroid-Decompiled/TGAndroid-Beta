@@ -1,69 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vbc implements Runnable {
-    public final byte a;
-    public final wbc b;
-    public final TLObject c;
-    public final i71 d;
-    public final TLRPC.TL_error e;
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class vbc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public vbc(wbc wbcVar, TLObject tLObject, i71 i71Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = wbcVar;
-        this.c = tLObject;
-        this.d = i71Var;
-        this.e = tL_error;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        i71 i71Var = this.d;
-        wbc wbcVar = this.b;
-        switch (b) {
-            case 0:
-                xbc xbcVar = wbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    xbcVar.getClass();
-                    z = false;
-                }
-                i71Var.a(Boolean.valueOf(z));
-                xbcVar.getClass();
-                return;
-            case 1:
-                xbc xbcVar2 = wbcVar.i;
-                boolean z2 = tLObject instanceof TLRPC.Updates;
-                if (z2) {
-                    ye7.t1(xbcVar2.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                y41.a(xbcVar2.a).b();
-                if (!z2 || tL_error != null) {
-                    z = false;
-                }
-                i71Var.a(Boolean.valueOf(z));
-                return;
-            default:
-                xbc xbcVar3 = wbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    xbcVar3.getClass();
-                    z = false;
-                }
-                i71Var.a(Boolean.valueOf(z));
-                xbcVar3.getClass();
-                return;
+    public vbc(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
+        } else {
+            i = 0;
+        }
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
+        } else {
+            kr5.i("Product type cannot be empty.");
+            throw null;
         }
     }
 
-    public vbc(wbc wbcVar, i71 i71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = wbcVar;
-        this.d = i71Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vbc)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((vbc) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return ck9.l(sb, this.d, "}");
     }
 }

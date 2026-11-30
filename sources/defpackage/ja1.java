@@ -1,68 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ja1 extends FrameLayout implements tqb {
-    public final rx8 a;
-    public final jy8 b;
-    public TLRPC.Chat c;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class ja1 extends nx0 {
+    public final ia1 l1;
+    public final vl5[] m1;
+    public final ma1 n1;
 
-    public ja1(Context context) {
-        super(context);
-        int i;
-        int L;
-        String M0 = nd6.M0(2131743062, null);
-        jy8 jy8Var = new jy8(context);
-        this.b = jy8Var;
-        int ceil = (int) Math.ceil(jy8Var.getPaint().measureText(M0));
-        rx8 rx8Var = new rx8(context, null);
-        this.a = rx8Var;
-        rx8Var.O0 = true;
-        rx8Var.G0 = true;
-        if (nd6.a0) {
-            i = hm.L(44.0f) + ceil;
-        } else {
-            i = 0;
+    public ja1(Activity activity, vl5[] vl5VarArr, int i, ma1 ma1Var) {
+        super(activity, false);
+        this.m1 = vl5VarArr;
+        this.n1 = ma1Var;
+        vl5VarArr[0].setFragmentStack(new ArrayList());
+        ia1 ia1Var = new ia1(this, i);
+        this.l1 = ia1Var;
+        ia1Var.E = true;
+        ((ActionBarLayout) vl5VarArr[0]).b(-1, ia1Var);
+        ((ActionBarLayout) vl5VarArr[0]).e0();
+        ViewGroup view = vl5VarArr[0].getView();
+        int i2 = this.u0;
+        view.setPadding(i2, 0, i2, 0);
+        ia1Var.O = ma1Var;
+        if (ma1Var.I() != null) {
+            ia1Var.c.setText(ma1Var.I());
         }
-        if (nd6.a0) {
-            L = 0;
-        } else {
-            L = hm.L(44.0f) + ceil;
-        }
-        rx8Var.setPadding(i, 0, L, 0);
-        rx8Var.c0 = 0;
-        rx8Var.d0 = -hm.L(4.0f);
-        addView(rx8Var, dve.c(-1.0f, -1));
-        jy8Var.setText(M0);
-        jy8Var.setTextSize(1, 14.0f);
-        asb.X(jy8Var, brb.Ji, null);
-        jy8Var.setProgressColor(brb.w0(null, brb.Ei, false));
-        int i2 = brb.Yl;
-        int w0 = brb.w0(null, i2, false);
-        brb.w0(null, brb.Hi, false);
-        jy8Var.setBackground(sqb.e(w0, 16.0f));
-        Drawable background = jy8Var.getBackground();
-        wrb M = asb.M(i2);
-        jy8Var.setBackground(background);
-        asb.j(jy8Var, background, M, null, null);
-        jy8Var.setPadding(hm.L(14.0f), 0, hm.L(14.0f), 0);
-        addView(jy8Var, dve.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        this.b = vl5VarArr[0].getView();
+        this.w0 = false;
+        setOnDismissListener(new o1(this, (byte) 10));
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(brb.w0(null, brb.Ei, false));
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
+    public final boolean D() {
+        return false;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void dismiss() {
+        super.dismiss();
+        this.m1[0] = null;
+        this.n1.onDismiss();
+    }
+
+    @Override
+    public final void onBackPressed() {
+        vl5[] vl5VarArr = this.m1;
+        vl5 vl5Var = vl5VarArr[0];
+        if (vl5Var != null && vl5Var.getFragmentStack().size() > 1) {
+            ((ActionBarLayout) vl5VarArr[0]).G();
+        } else {
+            super.onBackPressed();
+        }
     }
 }

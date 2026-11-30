@@ -1,84 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class rl1 {
-    public final long[] a;
-    public final CharSequence[] b;
-    public final CharSequence[] c;
-    public final StaticLayout[] d;
-    public final StaticLayout[] e;
-    public int f;
-    public int g;
-    public DecimalFormat h;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import org.telegram.tgnet.TLRPC;
+public final class rl1 implements zec {
+    public final byte a;
+    public final cv1 b;
 
-    public rl1(long r24, long r26, boolean r28, float r29, int r30, android.text.TextPaint r31, android.text.TextPaint r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl1.<init>(long, long, boolean, float, int, android.text.TextPaint, android.text.TextPaint):void");
+    public rl1(cv1 cv1Var, byte b) {
+        this.a = b;
+        this.b = cv1Var;
     }
 
-    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
-        StaticLayout[] staticLayoutArr;
-        CharSequence[] charSequenceArr;
-        StaticLayout[] staticLayoutArr2 = this.e;
-        StaticLayout[] staticLayoutArr3 = this.d;
-        if (i == 0) {
-            staticLayoutArr = staticLayoutArr3;
-        } else {
-            staticLayoutArr = staticLayoutArr2;
-        }
-        StaticLayout staticLayout = staticLayoutArr[i2];
-        if (staticLayout == null) {
-            if (i == 0) {
-                charSequenceArr = this.b;
-            } else {
-                charSequenceArr = this.c;
-            }
-            CharSequence charSequence = charSequenceArr[i2];
-            if (i == 0) {
-                staticLayoutArr2 = staticLayoutArr3;
-            }
-            staticLayout = new StaticLayout(charSequence, textPaint, hm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            staticLayoutArr2[i2] = staticLayout;
-        }
-        canvas.save();
-        canvas.translate(f, textPaint.ascent() + f2);
-        staticLayout.draw(canvas);
-        canvas.restore();
-    }
-
-    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
-        int i3 = 2;
-        if (i2 == 1) {
-            if (i == 1) {
-                return "≈" + dj0.h().e(j, "USD");
-            }
-            if (this.h == null) {
-                DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-                decimalFormatSymbols.setDecimalSeparator('.');
-                DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-                this.h = decimalFormat;
-                decimalFormat.setMinimumFractionDigits(2);
-                this.h.setMaximumFractionDigits(6);
-                this.h.setGroupingUsed(false);
-            }
-            DecimalFormat decimalFormat2 = this.h;
-            if (j <= 1000000000) {
-                i3 = 6;
-            }
-            decimalFormat2.setMaximumFractionDigits(i3);
-            return jk1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -hm.L(0.66f), false);
-        } else if (i2 == 2) {
-            if (i == 1) {
-                return "≈" + dj0.h().e(j, "USD");
-            }
-            return h2b.b1(false, "XTR ".concat(nd6.E(j, ' ')), 0.65f, null);
-        } else {
-            return hm.o0((int) j, 0);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        e31 Y;
+        byte b = this.a;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                k05 k05Var = cv1Var.Q8;
+                k05Var.a((Bitmap) obj2);
+                uk0.c(k05Var, cv1Var.fragmentView);
+                cv1Var.R8.d();
+                return;
+            case 1:
+                cv1Var.S8 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                cv1Var.U8 = paint;
+                Bitmap bitmap2 = cv1Var.S8;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+                cv1Var.T8 = bitmapShader;
+                paint.setShader(bitmapShader);
+                cv1Var.V8 = new Matrix();
+                k05 k05Var2 = cv1Var.Q8;
+                k05Var2.a((Bitmap) obj2);
+                uk0.c(k05Var2, cv1Var.fragmentView);
+                cv1Var.R8.d();
+                return;
+            case 2:
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                cv1Var.Rc = false;
+                if (!cv1Var.isFinished && e31.a(cv1Var)) {
+                    z = true;
+                }
+                if (z) {
+                    Y = e31.b0(cv1Var);
+                } else {
+                    Y = e31.Y();
+                }
+                if (bool.booleanValue()) {
+                    Y.I(2131623990, sc6.M0(2131747842, null), sc6.M0(2131747843, null)).j();
+                } else {
+                    Y.Z(tL_error).j();
+                }
+                if (z) {
+                    cv1Var.yd(true);
+                    return;
+                }
+                return;
+            case 3:
+                cv1Var.z8((Integer) obj, (Boolean) obj2);
+                return;
+            default:
+                cv1Var.A8((Long) obj, (Boolean) obj2);
+                return;
         }
     }
 }

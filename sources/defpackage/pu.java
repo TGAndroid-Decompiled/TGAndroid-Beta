@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.net.Uri;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.o;
-public final class pu implements jfc {
-    public final o a;
-    public final String b;
-    public final boolean[] c;
-    public final vu d;
+public final class pu extends View {
+    public final RectF a;
 
-    public pu(o oVar, String str, boolean[] zArr, vu vuVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = vuVar;
+    public pu(Activity activity) {
+        super(activity);
+        this.a = new RectF();
+        setImportantForAccessibility(2);
     }
 
     @Override
-    public final Object run() {
-        String str = this.b;
-        if (!m11.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
-        }
-        o oVar = this.a;
-        vu vuVar = this.d;
-        if (vuVar != null) {
-            vuVar.c = new bg2(oVar, vuVar, (byte) 26);
-        } else {
-            sx sxVar = oVar.L;
-            if (sxVar != null) {
-                sxVar.a(true);
-            }
-        }
-        m11.t(oVar.M, Uri.parse(str), true, true, false, vuVar, null, true, true, false, false);
-        return Boolean.TRUE;
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() / 3;
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, gl.M(8.0f), measuredWidth << 1, gl.M(10.0f));
+        canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), o.t1);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(18.0f));
     }
 }

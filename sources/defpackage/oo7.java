@@ -1,31 +1,17 @@
 package defpackage;
+public final class oo7 extends j79 {
+    public static final oo7 c;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_feed;
-public final class oo7 {
-    public no7 f;
-    public ey6 g;
-    public za4 h;
-    public ViewGroup i;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public TL_feed.FeedPosition r;
-    public TL_feed.FeedPosition s;
-    public do7 t;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public int j = Utilities.b.nextInt(3);
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(j79.b);
+    }
+
+    public static oo7 a() {
+        if (j79.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

@@ -1,67 +1,70 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class qj5 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+import android.view.View;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
+public abstract class qj5 {
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
 
-    public qj5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public static void a() {
+        bx2 bx2Var = ho5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) bx2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            bx2Var.c = null;
+        }
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        a.clear();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
         }
-        if (obj != null && qj5.class == obj.getClass()) {
-            qj5 qj5Var = (qj5) obj;
-            if (this.a == qj5Var.a && this.b == qj5Var.b && TextUtils.equals(this.c, qj5Var.c) && TextUtils.equals(this.d, qj5Var.d) && TextUtils.equals(this.e, qj5Var.e) && TextUtils.equals(this.f, qj5Var.f)) {
-                return true;
+        return b;
+    }
+
+    public static boolean c(View... viewArr) {
+        boolean z;
+        Boolean bool = h;
+        if (bool == null) {
+            if (kha.o() != 2) {
+                z = true;
+            } else {
+                z = false;
             }
+            bool = Boolean.valueOf(z);
+            h = bool;
         }
-        return false;
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((this.a * 31) + this.b) * 31;
-        int i5 = 0;
-        String str = this.c;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+    public static boolean d() {
+        if (!b && !e && !g) {
+            return false;
         }
-        int i6 = (i4 + i) * 31;
-        String str2 = this.d;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.e;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.f;
-        if (str4 != null) {
-            i5 = str4.hashCode();
-        }
-        return i8 + i5;
+        return true;
     }
 }

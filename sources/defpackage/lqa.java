@@ -1,97 +1,91 @@
 package defpackage;
 
-import java.util.Map;
-public final class lqa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final kqa c;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
+public final class lqa extends Thread {
+    public final hba a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final dd e;
+    public final dd f;
 
-    public lqa(kqa kqaVar, Comparable comparable, Object obj) {
-        this.c = kqaVar;
-        this.a = comparable;
-        this.b = obj;
+    public lqa(hba hbaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, dd ddVar, dd ddVar2) {
+        this.a = hbaVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = ddVar;
+        this.f = ddVar2;
+    }
+
+    public final void a(Exception exc) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.H(exc);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    public final void b(Socket socket) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.J(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((lqa) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            dd ddVar = this.e;
+            if (ddVar != null) {
+                ((CountDownLatch) ddVar.c).await(ddVar.b, TimeUnit.MILLISECONDS);
+            }
+            hba hbaVar = this.a;
+            synchronized (hbaVar) {
+                if (((Socket) hbaVar.c) != null) {
+                    z = true;
                 } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
+                    z = false;
                 }
             }
-            return false;
+            if (!z) {
+                socket = this.b.createSocket();
+                int i = ju9.a;
+                socket.connect(this.c, this.d);
+                b(socket);
+            }
+        } catch (Exception e) {
+            a(e);
+            if (socket != null) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
+            }
         }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
     }
 }

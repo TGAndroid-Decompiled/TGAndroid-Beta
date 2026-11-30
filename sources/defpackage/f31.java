@@ -1,69 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class f31 implements w69 {
-    public final g31 a;
+import java.util.Collection;
+public abstract class f31 {
+    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
 
-    public f31(g31 g31Var) {
-        this.a = g31Var;
-    }
-
-    @Override
-    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
-        boolean z3;
-        g31 g31Var = this.a;
-        e eVar = g31Var.f;
-        if (g31Var.e == null) {
-            return;
+    public static String a(byte[] bArr) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if (bArr == 0) {
+            return null;
         }
-        long e = aec.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof zv1) && ((zv1) eVar).a() == e) {
-            z3 = true;
-        } else {
-            z3 = false;
+        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
+        StringBuilder sb = new StringBuilder(length);
+        int i6 = 0;
+        while (true) {
+            int i7 = i6 / 8;
+            if (bArr.length <= i7) {
+                i3 = -1;
+            } else {
+                if (bArr.length - 1 == i7) {
+                    i = 0;
+                } else {
+                    i = bArr[i7 + 1];
+                }
+                int i8 = (i6 % 24) / 6;
+                if (i8 != 0) {
+                    if (i8 != 1) {
+                        if (i8 != 2) {
+                            if (i8 != 3) {
+                                i3 = 0;
+                            } else {
+                                i2 = bArr[i7];
+                            }
+                        } else {
+                            i4 = (bArr[i7] << 2) & 60;
+                            i5 = (i >> 6) & 3;
+                        }
+                    } else {
+                        i4 = (bArr[i7] << 4) & 48;
+                        i5 = (i >> 4) & 15;
+                    }
+                    i3 = i4 | i5;
+                } else {
+                    i2 = bArr[i7] >> 2;
+                }
+                i3 = i2 & 63;
+            }
+            if (i3 < 0) {
+                break;
+            }
+            sb.append((char) a[i3]);
+            i6 += 6;
         }
-        int i = 0;
-        for (int i2 = 0; i2 < g31Var.e.size(); i2++) {
-            int keyAt = g31Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            s67 s67Var = new s67(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(l79Var);
-            eVar.getSendMessagesHelper().r0(s67Var, arrayList, l79Var, false, false, g31Var.f, null);
-            i = message.id;
+        for (int length2 = sb.length(); length2 < length; length2++) {
+            sb.append('=');
         }
-        g31Var.j();
-        v31.e();
-        hm.d3(new e31(this, l79Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        return sb.toString();
     }
 
-    @Override
-    public final boolean b() {
-        return true;
+    public static rb9 b(bt4 bt4Var, ArrayList arrayList) {
+        lp5 p = op5.p();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Bundle bundle = (Bundle) arrayList.get(i);
+            bundle.getClass();
+            p.c(bt4Var.apply(bundle));
+        }
+        return p.f();
     }
 
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public static ArrayList c(Collection collection, bt4 bt4Var) {
+        ArrayList arrayList = new ArrayList(collection.size());
+        for (Object obj : collection) {
+            arrayList.add((Bundle) bt4Var.apply(obj));
+        }
+        return arrayList;
     }
 }

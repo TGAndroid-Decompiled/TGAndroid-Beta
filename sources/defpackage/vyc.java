@@ -1,9 +1,16 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import java.io.File;
-public interface vyc {
-    void a();
+public final class vyc {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    void b(File file, Bitmap bitmap, boolean z);
+    public vyc(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
+    }
 }

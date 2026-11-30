@@ -1,6 +1,11 @@
 package defpackage;
 
-import android.location.Location;
-public interface jl5 {
-    void onLocationChanged(Location location);
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface jl5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
+
+    void g(int i);
+
+    void i(int i);
 }

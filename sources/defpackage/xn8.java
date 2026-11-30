@@ -1,29 +1,15 @@
 package defpackage;
-
-import org.telegram.ui.PremiumPreviewFragment;
-public final class xn8 implements Runnable {
+public final class xn8 {
     public final byte a;
-    public final PremiumPreviewFragment b;
+    public final int b;
+    public final String c;
+    public final String d;
+    public int e;
 
-    public xn8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
-        this.a = b;
-        this.b = premiumPreviewFragment;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.b;
-        switch (b) {
-            case 0:
-                premiumPreviewFragment.a.postOnAnimation(new xn8(premiumPreviewFragment, (byte) 2));
-                return;
-            case 1:
-                premiumPreviewFragment.getMediaDataController().U0(false);
-                return;
-            default:
-                premiumPreviewFragment.n0();
-                return;
-        }
+    public xn8(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
     }
 }

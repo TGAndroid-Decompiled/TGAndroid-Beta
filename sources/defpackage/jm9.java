@@ -1,18 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface jm9 {
-    void a();
+import org.telegram.tgnet.tl.TL_iv;
+public final class jm9 {
+    public final TL_iv.RichText a;
+    public final int b;
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    public jm9(TL_iv.RichText richText, int i) {
+        this.a = richText;
+        this.b = i;
+    }
 }

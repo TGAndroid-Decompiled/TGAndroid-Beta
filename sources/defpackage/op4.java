@@ -1,17 +1,58 @@
 package defpackage;
-public final class op4 extends q79 {
-    public static final op4 c;
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(q79.b);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class op4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
+
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    public static op4 a() {
-        if (q79.a) {
-            return new Exception();
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) ck9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) ck9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) b00.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) b00.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
-        return c;
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

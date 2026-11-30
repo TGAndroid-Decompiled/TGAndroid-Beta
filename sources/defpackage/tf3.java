@@ -1,13 +1,14 @@
 package defpackage;
-public final class tf3 extends hd3 {
-    public final vf3 F;
+public interface tf3 {
+    void k(xf3 xf3Var);
 
-    public tf3(vf3 vf3Var) {
-        this.F = vf3Var;
-    }
+    boolean m();
 
-    @Override
-    public final void P(xa9 xa9Var) {
-        this.F.b.invalidate();
-    }
+    void o(xf3 xf3Var);
+
+    void r();
+
+    void v(xf3 xf3Var);
+
+    void w(xf3 xf3Var);
 }

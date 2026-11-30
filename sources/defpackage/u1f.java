@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class u1f {
-    public static final i1f a;
-    public static final i1f b;
+public final class u1f implements us7 {
+    public static final u1f a = new Object();
 
     static {
-        i1f i1fVar = null;
-        try {
-            i1fVar = (i1f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
-        a = i1fVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

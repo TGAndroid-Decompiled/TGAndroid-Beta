@@ -1,63 +1,75 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
-public final class fj6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gj6 b;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
+public abstract class fj6 extends hs2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public fj6(gj6 gj6Var, byte b) {
-        this.a = b;
-        this.b = gj6Var;
+    public fj6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gj6 gj6Var = this.b;
-        switch (b) {
-            case 0:
-                if (hm.A1()) {
-                    gj6Var.h.requestFocus();
-                    return;
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
                 }
-                return;
-            default:
-                if (gj6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) gj6Var.getParent()).removeView(gj6Var);
-                }
-                gj6Var.c.setVisibility(0);
-                return;
+                return false;
+            }
+            return false;
         }
+        return false;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                gj6 gj6Var = this.b;
-                gj6Var.c.setVisibility(8);
-                int measuredWidth = (int) (gj6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (gj6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(brb.w0(null, brb.d6, false));
-                gj6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
-                gj6Var.d.setBackground(new BitmapDrawable(gj6Var.getContext().getResources(), createBitmap));
-                gj6Var.d.setAlpha(0.0f);
-                gj6Var.d.setVisibility(0);
-                gj6Var.b.addView(gj6Var);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
+                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            yc4.g(e, true);
+            this.h = false;
+        }
+    }
+
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

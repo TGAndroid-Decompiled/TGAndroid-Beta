@@ -1,22 +1,31 @@
 package defpackage;
+public final class uq1 implements o7, mt1 {
+    public final cv1 a;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class uq1 extends cb2 {
-    public final zv1 N;
-
-    public uq1(zv1 zv1Var, Activity activity, int i, TLRPC.Document document, wqb wqbVar) {
-        super(activity, i, document, wqbVar);
-        this.N = zv1Var;
+    public uq1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        zv1 zv1Var = this.N;
-        float y2 = zv1Var.g1.getY() + y;
-        this.K = zv1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    public final void O(String str) {
+        this.a.sa(str, false);
+    }
+
+    @Override
+    public final void W() {
+        ww9.d(new rl1(this.a, (byte) 0));
+    }
+
+    @Override
+    public final void c0(int i) {
+        this.a.I(i, 0, 0, 0, true, true);
+    }
+
+    @Override
+    public final void A() {
+    }
+
+    @Override
+    public final void F(boolean z, boolean z2) {
     }
 }

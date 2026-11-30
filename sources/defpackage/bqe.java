@@ -1,17 +1,11 @@
 package defpackage;
-public final class bqe implements et7 {
-    public static final bqe a = new Object();
+public final class bqe {
+    public static final p4a a;
 
     static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ft7 ft7Var = (ft7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = aqd.r;
+        Object[] objArr = gtd.F;
+        new nud("FIDO");
+        a = new p4a(Boolean.FALSE);
     }
 }

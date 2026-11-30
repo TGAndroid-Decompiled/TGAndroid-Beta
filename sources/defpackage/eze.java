@@ -1,12 +1,17 @@
 package defpackage;
+public final class eze implements us7 {
+    public static final eze a = new Object();
 
-import java.util.List;
-public interface eze extends List {
-    Object d(int i);
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
 
-    void e(sqe sqeVar);
-
-    List zzd();
-
-    eze zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,35 +1,27 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class kt9 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final ie b;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class kt9 extends jl0 {
+    public final RectF j0;
 
-    public kt9(ie ieVar, byte b) {
-        this.a = b;
-        this.b = ieVar;
+    public kt9(lt9 lt9Var) {
+        super(lt9Var, lt9Var, lt9Var);
+        this.j0 = new RectF();
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        ie ieVar = this.b;
-        switch (b) {
-            case 0:
-                hm.t1(textView);
-                View c = ieVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                ieVar.c(-1).callOnClick();
-                return true;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (!rect.isEmpty() && this.c != 0) {
+            RectF rectF = this.j0;
+            rectF.set(rect);
+            canvas.save();
+            canvas.clipPath(m());
+            m19.c(canvas, rectF, 0.0f, this.c / 255.0f);
+            canvas.restore();
         }
     }
 }

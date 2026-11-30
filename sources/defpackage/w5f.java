@@ -1,8 +1,17 @@
 package defpackage;
+public final class w5f implements us7 {
+    public static final w5f a = new Object();
 
-import android.view.View;
-public abstract class w5f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(hm.L(f), hm.L(f2), hm.L(f3), hm.L(f4));
+    static {
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

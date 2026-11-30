@@ -1,226 +1,224 @@
 package defpackage;
 
+import android.content.SharedPreferences;
 import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-public final class pe7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final zj6 d = new zj6();
+public final class pe7 implements Runnable {
+    public final byte a;
+    public final rg7 b;
 
-    public pe7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public pe7(rg7 rg7Var, byte b) {
+        this.a = b;
+        this.b = rg7Var;
     }
 
-    public static defpackage.pe7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pe7.b(int, java.lang.String):pe7");
-    }
-
-    public static pe7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            pe7 pe7Var = new pe7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                oe7 b = oe7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        pe7Var.c.add(b);
-                    }
-                    pe7Var.d.k(b.c, b);
-                }
-            }
-            return pe7Var;
-        } catch (Exception e) {
-            fd4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                oe7 oe7Var = (oe7) arrayList.get(i2);
-                if (!oe7Var.d && i >= oe7Var.l(z)) {
-                    i3++;
-                }
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final oe7 d(int i) {
-        return (oe7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
+    private final void a() {
+        rg7 rg7Var;
         int i = 0;
-        int i2 = 0;
         while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                oe7 oe7Var = (oe7) arrayList.get(i);
-                if (!oe7Var.d) {
-                    i2 = Math.max(i2, oe7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                oe7 oe7Var = (oe7) arrayList.get(i);
-                if (!oe7Var.d) {
-                    e = Math.min(e, oe7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
+            rg7Var = this.b;
+            if (i >= 2) {
                 break;
             }
-            if (((oe7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((oe7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
+            rg7Var.getUserConfig().w(i, 0, 0, 0L, 0L, 0L, 0L);
+            rg7Var.getUserConfig().y(i, 0);
             i++;
         }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((oe7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
-                } else {
-                    z = true;
-                    break;
-                }
+        pdc userConfig = rg7Var.getUserConfig();
+        userConfig.j().edit().remove("filtersLoaded").apply();
+        userConfig.Q = false;
+        pdc userConfig2 = rg7Var.getUserConfig();
+        SharedPreferences.Editor edit = userConfig2.j().edit();
+        for (String str : userConfig2.j().getAll().keySet()) {
+            if (str.startsWith("2pinnedDialogsLoaded")) {
+                edit.remove(str);
             }
         }
-        if (z || (!z3 && !z2)) {
-            return true;
-        }
-        return false;
+        edit.apply();
+        rg7Var.getNotificationCenter().k(ep7.O4, new Object[0]);
+        rg7Var.getMediaDataController().H0(false, true, null);
+        rg7Var.getNotificationCenter().k(ep7.w5, new Object[0]);
+        rg7Var.getMessagesController().O1().p();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pe7.b():void");
+    }
+
+    private final void c() {
+        rg7 rg7Var = this.b;
+        try {
+            rg7Var.b.executeFast("DELETE FROM story_pushes").stepThis().dispose();
+        } catch (Exception e) {
+            rg7Var.p(e, true);
         }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                oe7 oe7Var = (oe7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = oe7Var.h;
-                int[] iArr2 = oe7Var.g;
-                sb.append("#");
-                if (oe7Var.d) {
-                    sb.append("H");
-                }
-                if (oe7Var.e != 0 || oe7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(oe7Var.e);
-                    sb.append(",");
-                    sb.append(oe7Var.f);
-                    sb.append("]");
-                }
-                sb.append(oe7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
-                        }
-                    }
-                }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
-                            }
-                        }
-                    }
-                }
-                sb.append("}");
-                i2++;
-            } else {
-                return sb.toString();
+    }
+
+    private final void d() {
+        rg7 rg7Var = this.b;
+        try {
+            rg7Var.b.executeFast("DELETE FROM unread_push_messages WHERE is_reaction = 2").stepThis().dispose();
+        } catch (Exception e) {
+            rg7Var.p(e, true);
+        }
+    }
+
+    private final void e() {
+        rg7 rg7Var = this.b;
+        rg7Var.q(true);
+        rg7Var.t();
+        rg7Var.W0(1);
+        gl.d3(new pe7(rg7Var, (byte) 22));
+    }
+
+    private final void f() {
+        Throwable th;
+        SQLiteCursor queryFinalized;
+        boolean z;
+        rg7 rg7Var = this.b;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                queryFinalized = rg7Var.b.queryFinalized("SELECT * FROM contacts WHERE 1", new Object[0]);
+            } catch (Exception e) {
+                e = e;
             }
+        } catch (Throwable th2) {
+            th = th2;
         }
+        try {
+            ArrayList arrayList3 = new ArrayList();
+            while (queryFinalized.next()) {
+                TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                tL_contact.user_id = queryFinalized.intValue(0);
+                if (queryFinalized.intValue(1) == 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                tL_contact.mutual = z;
+                arrayList.add(tL_contact);
+                arrayList3.add(Long.valueOf(tL_contact.user_id));
+            }
+            queryFinalized.dispose();
+            if (!arrayList3.isEmpty()) {
+                rg7Var.m0(arrayList3, arrayList2, false);
+            }
+        } catch (Exception e2) {
+            e = e2;
+            sQLiteCursor = queryFinalized;
+            arrayList.clear();
+            arrayList2.clear();
+            rg7Var.p(e, true);
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            uv2 contactsController = rg7Var.getContactsController();
+            contactsController.getClass();
+            gl.d3(new jv2((byte) 0, 1, arrayList, contactsController, arrayList2));
+        } catch (Throwable th3) {
+            th = th3;
+            sQLiteCursor = queryFinalized;
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+        uv2 contactsController2 = rg7Var.getContactsController();
+        contactsController2.getClass();
+        gl.d3(new jv2((byte) 0, 1, arrayList, contactsController2, arrayList2));
+    }
+
+    private final void g() {
+        rg7 rg7Var = this.b;
+        ArrayList arrayList = rg7Var.getMessagesController().G0;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((id7) arrayList.get(i)).d = ((id7) arrayList.get(i)).e;
+        }
+        rg7Var.L = rg7Var.N;
+        rg7Var.M = rg7Var.O;
+        ep7 notificationCenter = rg7Var.getNotificationCenter();
+        int i2 = ce7.s5;
+        notificationCenter.k(2, 256);
+    }
+
+    private final void h() {
+        rg7 rg7Var = this.b;
+        if (rg7Var.X == null && !rg7Var.a0) {
+            rg7Var.Y = 0;
+            rg7Var.F1(15000L);
+        }
+    }
+
+    private final void i() {
+        rg7 rg7Var = this.b;
+        rg7Var.getNotificationCenter().k(ep7.w5, new Object[0]);
+        rg7Var.getNotificationCenter().k(ep7.O4, new Object[0]);
+        rg7Var.getMessagesController().F1().a();
+    }
+
+    private final void j() {
+        rg7 rg7Var = this.b;
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                sQLiteCursor = rg7Var.b.queryFinalized("SELECT data FROM wallpapers2 WHERE 1 ORDER BY num ASC", new Object[0]);
+                ArrayList arrayList = new ArrayList();
+                while (sQLiteCursor.next()) {
+                    NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        TLRPC.WallPaper TLdeserialize = TLRPC.WallPaper.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        byteBufferValue.reuse();
+                        if (TLdeserialize != null) {
+                            arrayList.add(TLdeserialize);
+                        }
+                    }
+                }
+                gl.d3(new re(arrayList, (byte) 7));
+                sQLiteCursor.dispose();
+            } catch (Exception e) {
+                rg7Var.p(e, true);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+    }
+
+    private final void k() {
+        this.b.C0();
+    }
+
+    private final void l() {
+        this.b.getNotificationCenter().k(ep7.w5, new Object[0]);
+    }
+
+    private final void m() {
+        rg7 rg7Var = this.b;
+        ArrayList arrayList = rg7Var.getMessagesController().G0;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((id7) arrayList.get(i)).d = ((id7) arrayList.get(i)).e;
+        }
+        rg7Var.L = rg7Var.N;
+        rg7Var.M = rg7Var.O;
+        ep7 notificationCenter = rg7Var.getNotificationCenter();
+        int i2 = ce7.s5;
+        notificationCenter.k(2, 256);
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pe7.run():void");
     }
 }

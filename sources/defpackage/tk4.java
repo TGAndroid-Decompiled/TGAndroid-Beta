@@ -1,3 +1,4 @@
 package defpackage;
-public final class tk4 {
+public interface tk4 {
+    void h(float f);
 }

@@ -1,56 +1,59 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class ubb extends LinearLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final vbb e;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ubb extends k99 {
+    public final vbb c;
 
-    public ubb(vbb vbbVar, Activity activity) {
-        super(activity);
-        this.e = vbbVar;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
-    }
-
-    public final void a(RectF rectF, int i) {
-        FrameLayout frameLayout;
-        vbb vbbVar = this.e;
-        if (i <= -1) {
-            frameLayout = vbbVar.b;
-        } else if (i >= 1) {
-            frameLayout = vbbVar.f;
-        } else {
-            frameLayout = vbbVar.d;
-        }
-        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - hm.L(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    public ubb(vbb vbbVar) {
+        this.c = vbbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        vbb vbbVar = this.e;
-        RectF rectF = this.a;
-        a(rectF, (int) Math.floor(vbbVar.r));
-        int ceil = (int) Math.ceil(vbbVar.r);
-        RectF rectF2 = this.b;
-        a(rectF2, ceil);
-        float f = vbbVar.r;
-        float floor = f - ((float) Math.floor(f));
-        RectF rectF3 = this.c;
-        hm.X1(rectF, rectF2, floor, rectF3);
-        int p1 = brb.p1(0.15f, co2.f(vbbVar.n, -1, -16777216));
-        Paint paint = this.d;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
-        super.dispatchDraw(canvas);
+    public final boolean D(na9 na9Var) {
+        if (na9Var.f == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.m1.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(defpackage.na9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ubb.t(na9, int):void");
+    }
+
+    @Override
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int M;
+        vbb vbbVar = this.c;
+        if (i != 0 && i != 1) {
+            view = new ncb(vbbVar.getContext(), vbbVar.J0);
+        } else {
+            view = new View(vbbVar.getContext());
+            if (i == 0) {
+                M = (gl.q.y + gl.m) - gl.M(306.0f);
+            } else {
+                M = gl.M(54.0f);
+            }
+            view.setLayoutParams(new z99(-1, M));
+        }
+        return new na9(view);
     }
 }

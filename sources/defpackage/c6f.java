@@ -1,20 +1,37 @@
 package defpackage;
-public final class c6f implements et7 {
-    public static final c6f a = new Object();
-    public static final vb4 b = new vb4("isForegroundConfidenceMaskEnabled", b10.n(yqb.p(gqd.class, new bod(1))));
-    public static final vb4 c = new vb4("isForegroundBitmapEnabled", b10.n(yqb.p(gqd.class, new bod(2))));
-    public static final vb4 d = new vb4("isMultipleSubjectsEnabled", b10.n(yqb.p(gqd.class, new bod(3))));
-    public static final vb4 e = new vb4("isSubjectConfidenceMaskEnabled", b10.n(yqb.p(gqd.class, new bod(4))));
-    public static final vb4 f = new vb4("isSubjectBitmapEnabled", b10.n(yqb.p(gqd.class, new bod(5))));
+public abstract class c6f {
+    public static final bba a(bba bbaVar, pmf pmfVar) {
+        bbaVar.getClass();
+        pmfVar.getClass();
+        if (us5.a(bbaVar.e(), dba.b)) {
+            k1e.a(bbaVar);
+            return bbaVar;
+        } else if (bbaVar.isInline()) {
+            return a(bbaVar.i(0), pmfVar);
+        } else {
+            return bbaVar;
+        }
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        nkf nkfVar = (nkf) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, nkfVar.a);
-        ft7Var.a(c, nkfVar.b);
-        ft7Var.a(d, nkfVar.c);
-        ft7Var.a(e, nkfVar.d);
-        ft7Var.a(f, nkfVar.e);
+    public static final h6d b(rx5 rx5Var, bba bbaVar) {
+        bbaVar.getClass();
+        m1f e = bbaVar.e();
+        if (e instanceof xk8) {
+            return h6d.f;
+        }
+        if (us5.a(e, kgb.c)) {
+            return h6d.d;
+        }
+        if (us5.a(e, kgb.d)) {
+            bba a = a(bbaVar.i(0), rx5Var.b);
+            m1f e2 = a.e();
+            if (!(e2 instanceof so8) && !us5.a(e2, dba.c)) {
+                String a2 = a.a();
+                m1f e3 = a.e();
+                throw new IllegalArgumentException("Value of type '" + a2 + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + e3 + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+            }
+            return h6d.e;
+        }
+        return h6d.c;
     }
 }

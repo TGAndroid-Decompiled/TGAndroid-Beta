@@ -1,10 +1,7 @@
 package defpackage;
 
+import android.os.Binder;
 import android.os.IInterface;
-public interface dm5 extends IInterface {
-    void g(int i);
-
-    void i(int i);
-
-    void j(di8 di8Var);
+public abstract class dm5 extends Binder implements em5, IInterface {
+    public static final int a = 0;
 }

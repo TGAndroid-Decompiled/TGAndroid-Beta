@@ -41,6 +41,10 @@ public class RtpSender {
         this.dtmfSender = null;
     }
 
+    public static Boolean b(RtpSender rtpSender, MediaStreamTrack mediaStreamTrack, boolean z, long j) {
+        return rtpSender.lambda$setTrack$1(mediaStreamTrack, z, j);
+    }
+
     public static RtpParameters e(long j) {
         return lambda$getParameters$5(j);
     }
@@ -98,7 +102,7 @@ public class RtpSender {
         if (mediaStreamTrack == null) {
             booleanValue = RtpSenderJni.get().setTrack(j, 0L);
         } else {
-            booleanValue = ((Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<g50>) new g50((byte) 5, j), (g50) Boolean.FALSE)).booleanValue();
+            booleanValue = ((Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<g40>) new g40((byte) 5, j), (g40) Boolean.FALSE)).booleanValue();
         }
         if (!booleanValue) {
             return Boolean.FALSE;
@@ -113,7 +117,7 @@ public class RtpSender {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new y89(this, (byte) 21));
+        this.lifecycleLock.dispose(new ud9(this, (byte) 19));
     }
 
     public DtmfSender dtmf() {
@@ -125,31 +129,31 @@ public class RtpSender {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new vr8((byte) 29));
+        return (RtpParameters) this.lifecycleLock.call(new q09((byte) 23));
     }
 
     public List<String> getStreams() {
-        return (List) this.lifecycleLock.call(new ou9((byte) 0));
+        return (List) this.lifecycleLock.call(new q09((byte) 24));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new vr8((byte) 28));
+        return (String) this.lifecycleLock.call(new q09((byte) 22));
     }
 
     public void setFrameEncryptor(FrameEncryptor frameEncryptor) {
-        this.lifecycleLock.run(new y89(frameEncryptor, (byte) 19));
+        this.lifecycleLock.run(new ud9(frameEncryptor, (byte) 17));
     }
 
     public boolean setParameters(RtpParameters rtpParameters) {
-        return ((Boolean) this.lifecycleLock.call(new y89(rtpParameters, (byte) 20))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new ud9(rtpParameters, (byte) 18))).booleanValue();
     }
 
     public void setStreams(List<String> list) {
-        this.lifecycleLock.run(new nu9(list));
+        this.lifecycleLock.run(new du9(list));
     }
 
     public boolean setTrack(MediaStreamTrack mediaStreamTrack, boolean z) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<bi>) new bi(this, mediaStreamTrack, z, (byte) 12), (bi) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<ah>) new ah(this, mediaStreamTrack, z, (byte) 12), (ah) Boolean.FALSE)).booleanValue();
     }
 
     public MediaStreamTrack track() {

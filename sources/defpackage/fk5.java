@@ -1,45 +1,128 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class fk5 extends s83 {
-    public final byte b;
+import java.io.EOFException;
+import java.io.InputStream;
+public final class fk5 {
+    public static final e94 e = new e94((byte) 1);
+    public final u49 a;
+    public final ik5 b;
+    public final gk5 c;
+    public final ui4 d;
 
-    public fk5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fk5.<init>(java.io.IOException, int, int):void");
+    public fk5(InputStream inputStream, long j, int i, ik5 ik5Var, gk5 gk5Var) {
+        u49 u49Var = new u49(inputStream, j, i);
+        this.a = u49Var;
+        this.d = new ui4(u49Var, (byte) 7);
+        this.b = ik5Var;
+        this.c = gk5Var;
     }
 
-    public static fk5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && wud.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
+    public static String a(byte[] bArr, int i, ck5 ck5Var, boolean z) {
+        if (z) {
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                if (bArr[i3] == 0 && (ck5Var != ck5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                    i2++;
+                    byte b = ck5Var.b;
+                    if (i2 == b) {
+                        i = (i3 + 1) - b;
+                        break;
+                    }
+                } else {
+                    i2 = 0;
+                }
+            }
         }
-        if (i2 == 2007) {
-            return new fk5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        try {
+            String str = new String(bArr, 0, i, ck5Var.a.name());
+            if (str.length() > 0 && str.charAt(0) == 65279) {
+                return str.substring(1);
+            }
+            return str;
+        } catch (Exception unused) {
+            return "";
         }
-        return new fk5(iOException, i2, i);
     }
 
-    public fk5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    public final ck5 b() {
+        byte J = this.d.J();
+        if (J != 0) {
+            if (J != 1) {
+                if (J != 2) {
+                    if (J == 3) {
+                        return ck5.UTF_8;
+                    }
+                    throw new Exception(ck9.k(J, "Invalid encoding: "));
+                }
+                return ck5.UTF_16BE;
+            }
+            return ck5.UTF_16;
+        }
+        return ck5.ISO_8859_1;
     }
 
-    public fk5() {
-        super(2008);
-        this.b = (byte) 1;
+    public final String c(int i, ck5 ck5Var) {
+        if (i <= this.a.e()) {
+            ek5 ek5Var = (ek5) e.get();
+            byte[] bArr = ek5Var.a;
+            if (i > bArr.length) {
+                int length = bArr.length << 1;
+                while (i > length) {
+                    length <<= 1;
+                }
+                bArr = new byte[length];
+                ek5Var.a = bArr;
+            }
+            int i2 = 0;
+            while (i2 < i) {
+                int read = ((j51) this.d.b).read(bArr, i2, i - i2);
+                if (read > 0) {
+                    i2 += read;
+                } else {
+                    throw new EOFException();
+                }
+            }
+            return a(bArr, i, ck5Var, true);
+        }
+        throw new Exception(ck9.k(i, "Could not read fixed-length string of length: "));
     }
 
-    public fk5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    public final String d(int i, ck5 ck5Var) {
+        int min = Math.min(i, (int) this.a.e());
+        ek5 ek5Var = (ek5) e.get();
+        byte[] bArr = ek5Var.a;
+        if (min > bArr.length) {
+            int length = bArr.length;
+            do {
+                length <<= 1;
+            } while (min > length);
+            bArr = new byte[length];
+            ek5Var.a = bArr;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < min; i3++) {
+            byte J = this.d.J();
+            bArr[i3] = J;
+            if (J == 0 && (ck5Var != ck5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                i2++;
+                byte b = ck5Var.b;
+                if (i2 == b) {
+                    return a(bArr, (i3 + 1) - b, ck5Var, false);
+                }
+            } else {
+                i2 = 0;
+            }
+        }
+        throw new Exception("Could not read zero-termiated string");
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("id3v2frame[pos=");
+        u49 u49Var = this.a;
+        sb.append(u49Var.b);
+        sb.append(", ");
+        sb.append(u49Var.e());
+        sb.append(" left]");
+        return sb.toString();
     }
 }

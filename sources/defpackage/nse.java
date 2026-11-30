@@ -1,14 +1,17 @@
 package defpackage;
+public final class nse implements us7 {
+    public static final nse a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class nse {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            vs7 vs7Var = (vs7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

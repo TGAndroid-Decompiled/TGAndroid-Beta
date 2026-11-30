@@ -1,16 +1,17 @@
 package defpackage;
-public enum oxb extends szb {
+public enum oxb extends izb {
     public oxb() {
-        super("ScriptDataEscapeStart", 19);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.m('-')) {
-            cxbVar.f('-');
-            cxbVar.a(szb.K);
-            return;
+    public final void c(swb swbVar, kk1 kk1Var) {
+        int[] c = swbVar.c(null, false);
+        if (c == null) {
+            swbVar.f('&');
+        } else {
+            swbVar.h(new String(c, 0, c.length));
         }
-        cxbVar.c = szb.f;
+        swbVar.c = izb.a;
     }
 }

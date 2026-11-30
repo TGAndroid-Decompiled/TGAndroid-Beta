@@ -1,154 +1,68 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class q5b extends FrameLayout {
-    public df0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
-    public boolean h;
-    public on8 n;
-    public boolean r;
-    public boolean s;
-    public wqb w;
+public abstract class q5b extends View {
+    public final Paint a;
+    private final Path b;
 
-    static {
-        new AccelerateInterpolator(0.5f);
+    public q5b(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        df0 df0Var = this.a;
-        if (view == df0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (((float) j2) / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        df0Var.setScaleX(f);
-                        df0Var.setScaleY(this.f);
-                        df0Var.invalidate();
-                        invalidate();
-                    }
-                }
-                f2 = (((float) j2) / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    df0Var.setScaleX(f);
-                    df0Var.setScaleY(this.f);
-                    df0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                df0Var.setScaleX(f);
-                df0Var.setScaleY(this.f);
-                df0Var.invalidate();
-                invalidate();
-            }
-        }
-        return drawChild;
-    }
-
-    public Object getParentObject() {
-        return this.c;
-    }
-
-    public o67 getSendAnimationData() {
-        df0 df0Var = this.a;
-        ImageReceiver imageReceiver = df0Var.getImageReceiver();
-        if (!imageReceiver.E()) {
-            return null;
-        }
-        ?? obj = new Object();
-        int[] iArr = new int[2];
-        df0Var.getLocationInWindow(iArr);
-        obj.a = imageReceiver.r() + iArr[0];
-        obj.b = imageReceiver.s() + iArr[1];
-        obj.c = imageReceiver.N0;
-        return obj;
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
-            return;
-        }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                if (str2 != null && str2.length() > 0) {
-                    str = documentAttribute.alt;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = gl.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = gl.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
                 } else {
-                    str = null;
+                    canvas2 = canvas;
                 }
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
             }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
-        if (str != null) {
-            StringBuilder l = b10.l(str, " ");
-            l.append(nd6.M0(2131753897, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(nd6.M0(2131753897, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + hm.L(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(78.0f), 1073741824));
-    }
-
-    public void setClearsInputField(boolean z) {
-        this.h = z;
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        df0 df0Var = this.a;
-        if (df0Var.getImageReceiver().f1 != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2 != z) {
-            df0Var.getImageReceiver().f1 = z ? 1 : 0;
-            df0Var.invalidate();
-        }
-        super.setPressed(z);
-    }
-
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }
